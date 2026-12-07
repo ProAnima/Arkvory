@@ -24,8 +24,8 @@
     "text": "このサーバーではフィードバックが無効になっています。代わりにinfo@proanima.netまでご連絡ください。"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "現在、サーバーからProAnimaStudioに接続できません。後でもう一度お試しいただくか、info@proanima.netまでご連絡ください。"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "現在、サーバーからProAnima Studioに接続できません。後でもう一度お試しいただくか、info@proanima.netまでご連絡ください。"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,12 +964,12 @@
     "text": "設定を保存"
   },
   "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "匿名の統計情報をProAnimaStudioに送信する"
+    "en": "Send anonymous statistics to ProAnima Studio",
+    "text": "匿名の統計情報をProAnima Studioに送信する"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "チャネル：{channel}。バージョンはProAnimaStudioのハブで承認されます。GitHubは、ハブに接続できない場合にのみ使用されます。統計情報：ランダムなインストールID、バージョン、システム、インストール済みの更新。名前、アドレス、コンテンツは含まれません。統計情報を送信しない場合、新しいバージョンは全員に展開されたときにのみ届きます。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "チャネル：{channel}。バージョンはProAnima Studioのハブで承認されます。GitHubは、ハブに接続できない場合にのみ使用されます。統計情報：ランダムなインストールID、バージョン、システム、インストール済みの更新。名前、アドレス、コンテンツは含まれません。統計情報を送信しない場合、新しいバージョンは全員に展開されたときにのみ届きます。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,12 +2128,12 @@
     "text": "フィードバック"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudioへのフィードバック"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studioへのフィードバック"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "メッセージはProAnimaStudioのハブを経由してArkvoryの開発者に届きます。送信されるのは、このフォームに表示されている内容だけです。"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "メッセージはProAnima Studioのハブを経由してArkvoryの開発者に届きます。送信されるのは、このフォームに表示されている内容だけです。"
   },
   "reportMessage": {
     "en": "What happened, or what should work better?",
@@ -2224,20 +2224,20 @@
     "text": "合計が15 MBを超えています。画像をいくつか削除してください。"
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© 2026 ProAnima Studio",
+    "text": "© 2026 ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",

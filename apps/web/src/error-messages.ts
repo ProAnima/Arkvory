@@ -10,7 +10,7 @@ export const errorEnglish = {
   errorFeedbackDisabled:
     'Feedback is turned off on this server. Write to info@proanima.net instead.',
   errorHubUnreachable:
-    'The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.',
+    'The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.',
   errorReplicationDegraded:
     'The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.',
   errorMirrorReadOnly:
@@ -89,7 +89,7 @@ export const errorRussian: Record<keyof typeof errorEnglish, string> = {
   errorUnavailable: 'Сервис временно недоступен. Повторите чуть позже.',
   errorFeedbackDisabled: 'Обратная связь на этом сервере выключена. Напишите на info@proanima.net.',
   errorHubUnreachable:
-    'Сервер сейчас не может связаться с ProAnimaStudio. Повторите позже или напишите на info@proanima.net.',
+    'Сервер сейчас не может связаться с ProAnima Studio. Повторите позже или напишите на info@proanima.net.',
   errorReplicationDegraded:
     'В кластере не хватает копии данных, поэтому изменения приостановлены. Скачивание работает; повторите позже.',
   errorMirrorReadOnly:

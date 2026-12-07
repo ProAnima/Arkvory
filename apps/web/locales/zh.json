@@ -24,8 +24,8 @@
     "text": "此服务器已关闭反馈功能。请改为发送邮件至 info@proanima.net。"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "服务器目前无法连接 ProAnimaStudio。请稍后重试，或发送邮件至 info@proanima.net。"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "服务器目前无法连接 ProAnima Studio。请稍后重试，或发送邮件至 info@proanima.net。"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,12 +964,12 @@
     "text": "保存设置"
   },
   "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "向 ProAnimaStudio 发送匿名统计信息"
+    "en": "Send anonymous statistics to ProAnima Studio",
+    "text": "向 ProAnima Studio 发送匿名统计信息"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "通道：{channel}。版本由 ProAnimaStudio 中心审核批准；仅当无法连接中心时才使用 GitHub。统计信息包括随机的安装 ID、版本、系统和已安装的更新，不含名称、地址或内容。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "通道：{channel}。版本由 ProAnima Studio 中心审核批准；仅当无法连接中心时才使用 GitHub。统计信息包括随机的安装 ID、版本、系统和已安装的更新，不含名称、地址或内容。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,12 +2128,12 @@
     "text": "反馈"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "向 ProAnimaStudio 反馈"
+    "en": "Feedback to ProAnima Studio",
+    "text": "向 ProAnima Studio 反馈"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "您的消息将通过 ProAnimaStudio 中心发送给 Arkvory 的开发人员。只会发送此表单中显示的内容。"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "您的消息将通过 ProAnima Studio 中心发送给 Arkvory 的开发人员。只会发送此表单中显示的内容。"
   },
   "reportMessage": {
     "en": "What happened, or what should work better?",
@@ -2224,20 +2224,20 @@
     "text": "总大小超过 15 MB：请移除部分图片。"
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© 2026 ProAnima Studio",
+    "text": "© 2026 ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",

@@ -198,7 +198,7 @@ button.link-button {
   border-color: var(--color-error-border);
 }
 .badge[data-tone='info'] {
-  color: var(--color-nav-text);
+  color: var(--color-info);
   background: var(--color-info-bg);
   border-color: var(--color-info-border);
 }
@@ -229,7 +229,10 @@ button.link-button {
 .group-row th {
   background: var(--color-raised);
   color: var(--color-text);
+  font-family: var(--font-sans);
   font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
 }
 .catalog-card > .search-form {
   align-items: center;
@@ -254,12 +257,16 @@ table {
   min-width: var(--table-min);
   font-size: var(--text-sm);
 }
-/* Headers line up with their cells: the browser centers th by default. */
+/* Headers line up with their cells: the browser centers th by default. They take the brand's
+   label style: monospaced capitals with tracking. */
 th {
   background: var(--color-subtle);
   color: var(--color-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   text-align: start;
   white-space: nowrap;
   border-block: var(--border-width) solid var(--color-border);
@@ -270,6 +277,7 @@ td {
   vertical-align: middle;
 }
 td {
+  height: var(--table-row-height);
   border-bottom: var(--border-width) solid var(--color-border);
   overflow-wrap: anywhere;
 }

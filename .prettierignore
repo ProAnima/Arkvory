@@ -19,3 +19,5 @@ wiki/*/api/errors.md
 wiki/.vitepress/cache/
 # Golden vectors of the hub, byte for byte (tests/fixtures/licence-vectors/README.md)
 tests/fixtures/licence-vectors/
+# Files of ProAnima Brand, byte for byte (scripts/brand-sync.mjs, tests/web-brand.test.mjs)
+apps/web/brand/

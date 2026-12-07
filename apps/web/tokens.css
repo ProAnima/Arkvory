@@ -1,12 +1,36 @@
 /*
  * Design tokens of the console. Components use these roles only: no palette value, length or
- * duration of their own. Sections: type, spacing, shape, sizing, layout, component sizes,
- * layers, motion, the light palette with its roles, then the dark roles.
+ * duration of their own. Colours, faces, radii and motion come from ProAnima Brand
+ * (brand/proanima.css, taken by scripts/brand-sync.mjs): this file names the roles of the
+ * console and binds them to the brand's --pa-* values, which follow the theme by themselves.
+ * Sections: faces, type, spacing, shape, sizing, layout, component sizes, layers, motion, roles.
  */
+/* The brand's faces, shipped with the console (OFL, brand/fonts/OFL.txt); variable weights. */
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter-opsz-wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('fonts/Sora-wght.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-wght.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: swap;
+}
 :root {
-  /* Type: system faces; a 12/13/14/16/20 scale with the body at 14px. */
-  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  /* Type: Inter for the interface, Sora for titles (Inter in Cyrillic and Greek, which Sora
+     lacks: brand/proanima.css switches it by lang), JetBrains Mono for labels, keys, versions
+     and code. A 12/13/14/16/22 scale with the body at 14px. */
+  --font-sans: var(--pa-font-body);
+  --font-display: var(--pa-font-display);
+  --font-mono: var(--pa-font-mono);
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
   --text-base: 0.875rem;
@@ -23,7 +47,7 @@
   --leading-relaxed: 1.6;
   --tracking-tight: -0.02em;
   --tracking-normal: 0;
-  --tracking-label: 0.06em;
+  --tracking-label: 0.08em;
 
   /* Spacing: a 4px grid. */
   --space-1: 0.25rem;
@@ -36,16 +60,16 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* Shape. */
-  --radius-xs: 0.25rem;
-  --radius-control: 0.625rem;
-  --radius-card: 1rem;
-  --radius-large: 1.25rem;
+  /* Shape: tags 4, controls 8, cards and dialogs 14. */
+  --radius-xs: var(--pa-radius-sm);
+  --radius-control: var(--pa-radius-md);
+  --radius-card: var(--pa-radius-lg);
+  --radius-large: var(--pa-radius-lg);
   --radius-pill: 999px;
   --border-width: 1px;
-  --focus-width: 2px;
-  --focus-offset: 2px;
-  --indicator-width: 3px;
+  --focus-width: var(--pa-focus-width);
+  --focus-offset: var(--pa-focus-offset);
+  --indicator-width: 2px;
   --icon-stroke: 1.75;
 
   /* Sizing: 32px controls for a mouse; touch raises them to 44px below. */
@@ -68,11 +92,12 @@
   --disclosure-closed: -45deg;
   --disclosure-open: 45deg;
 
-  /* Layout. The top bar and the brand row share one height, so their borders meet. */
-  --sidebar-width: 14rem;
+  /* Layout of a web console by the brand: a 240px navigation, a 56px top bar and content up
+     to 1280px. The top bar and the brand row share one height, so their borders meet. */
+  --sidebar-width: 15rem;
   --sidebar-rail-width: 3.5rem;
-  --topbar-height: 3.25rem;
-  --content-max: 92rem;
+  --topbar-height: 3.5rem;
+  --content-max: 80rem;
   --page-gutter: clamp(1rem, 2vw, 1.5rem);
   --panel-padding: 1rem;
   /* One rhythm between the cards and notices of a screen. */
@@ -111,6 +136,8 @@
   --update-dialog-width: 36rem;
   --table-actions-width: 9rem;
   --table-min: 36rem;
+  /* Dense tables of a web console: a 40px row. */
+  --table-row-height: 2.5rem;
   --label-min: 8rem;
   --file-picker-height: 8rem;
   --upload-symbol-size: 1.5rem;
@@ -131,135 +158,78 @@
   --z-skip: 30;
   --z-tooltip: 40;
 
-  /* Motion. */
-  --motion-fast: 160ms;
-  --motion-normal: 220ms;
-  --motion-theme: 180ms;
-  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Motion: the brand's hover (120), appearance (200) and standard curve; no bounce. */
+  --motion-fast: var(--pa-dur-fast);
+  --motion-normal: var(--pa-dur-base);
+  --motion-theme: var(--pa-dur-fast);
+  --motion-ease: var(--pa-ease-standard);
   --motion-none: 0ms;
-  --motion-distance: 0.25rem;
-  --motion-press: 0.98;
+  --motion-distance: var(--pa-move-enter);
+  --motion-press: var(--pa-press-scale);
   --opacity-disabled: 0.45;
 
-  /* Light palette: Indigo Ink. Cool paper, an ink-blue navigation and an indigo accent. */
-  --palette-white: #ffffff;
-  --palette-ink: #0f172a;
-  --palette-slate: #545d72;
-  --palette-paper: #f6f7fb;
-  --palette-line: #e4e7f0;
-  --palette-line-strong: #7a84a0;
-  --palette-navy: #0e1330;
-  --palette-night: #0b0f1e;
-  --palette-panel: #121832;
-  --palette-raised: #1a2244;
-  --palette-dark-line: #263056;
-  --palette-silver: #e7eaf6;
-  --palette-muted: #9aa3c2;
-  --palette-indigo: #4f46e5;
-  --palette-indigo-hover: #4338ca;
-  --palette-periwinkle: #8b8dff;
-  --palette-periwinkle-hover: #a5a8ff;
-  --palette-lavender: #a5b4fc;
-  --palette-red: #be123c;
-  --palette-rose: #fb7185;
-
-  /* Light roles. */
-  --color-bg: var(--palette-paper);
-  --color-surface: var(--palette-white);
-  --color-raised: #eef0f7;
-  --color-subtle: #f7f8fc;
-  --color-text: var(--palette-ink);
-  --color-muted: var(--palette-slate);
-  --color-border: var(--palette-line);
-  --color-border-strong: var(--palette-line-strong);
-  /* The navigation is ink in both themes; it has its own text, hover and selection roles. */
-  --color-sidebar: var(--palette-navy);
-  --color-sidebar-text: var(--palette-silver);
-  --color-sidebar-muted: #a3acce;
-  --color-sidebar-border: #1f2650;
-  --color-sidebar-hover: #1a2148;
-  --color-sidebar-active: #262e66;
-  --color-sidebar-active-text: var(--palette-white);
-  --color-sidebar-indicator: var(--palette-lavender);
-  --color-sidebar-focus: var(--palette-lavender);
-  --color-nav-hover: #f0f1fa;
-  --color-nav-active: #eef0ff;
-  --color-nav-text: var(--palette-indigo-hover);
-  --color-accent: var(--palette-indigo);
-  --color-accent-hover: var(--palette-indigo-hover);
-  --color-on-accent: var(--palette-white);
-  --color-focus: var(--palette-indigo);
-  --color-success: #047857;
-  --color-success-bg: #ecfdf5;
-  --color-success-border: #a7e9cc;
-  --color-warning: #a14a06;
-  --color-warning-bg: #fff7e6;
-  --color-warning-border: #f6d49b;
-  --color-error: var(--palette-red);
-  --color-error-bg: #fff1f3;
-  --color-error-border: #f9c0cc;
-  --color-info-bg: #eef0ff;
-  --color-info-border: #c7cbf5;
-  --color-selection: #dcdeff;
+  /*
+   * Roles on the brand's palette "proanima" with the Arkvory accent (data-product on <html>).
+   * The --pa-* values switch with data-theme, so each role is written once for both themes.
+   * Tints follow the brand's components: a tone mixed toward transparent over its ground.
+   */
+  --color-bg: var(--pa-canvas);
+  --color-surface: var(--pa-surface-2);
+  --color-raised: var(--pa-surface-4);
+  --color-subtle: var(--pa-surface-1);
+  --color-text: var(--pa-ink);
+  --color-muted: var(--pa-muted);
+  --color-border: var(--pa-line);
+  /* Outlines of fields and controls need 3:1 against their ground (WCAG 1.4.11); the brand's
+     --pa-line-strong has about 2.6:1 in the dark theme and 2:1 in the light, --pa-dim passes. */
+  --color-border-strong: var(--pa-dim);
+  /* The navigation is a panel on --pa-surface-1; the chosen section gets a quiet ground and the
+     accent edge, as in the brand's Navigation component. */
+  --color-sidebar: var(--pa-surface-1);
+  --color-sidebar-text: var(--pa-ink);
+  --color-sidebar-muted: var(--pa-muted);
+  --color-sidebar-border: var(--pa-line);
+  --color-sidebar-hover: color-mix(in srgb, var(--pa-ink) 5%, transparent);
+  --color-sidebar-active: color-mix(in srgb, var(--pa-ink) 8%, transparent);
+  --color-sidebar-active-text: var(--pa-ink);
+  --color-sidebar-indicator: var(--pa-accent);
+  --color-sidebar-focus: var(--pa-accent);
+  --color-nav-hover: color-mix(in srgb, var(--pa-ink) 6%, transparent);
+  --color-nav-active: color-mix(in srgb, var(--pa-ink) 8%, transparent);
+  --color-nav-text: var(--pa-accent);
+  --color-accent: var(--pa-accent);
+  /* Hover mixes toward the ink colour: lighter in the dark theme, darker in the light one. */
+  --color-accent-hover: color-mix(in srgb, var(--pa-accent) 86%, var(--pa-ink));
+  --color-on-accent: var(--pa-on-accent);
+  --color-focus: var(--pa-accent);
+  --color-success: var(--pa-success);
+  --color-success-bg: color-mix(in srgb, var(--pa-success) 8%, transparent);
+  --color-success-border: color-mix(in srgb, var(--pa-success) 45%, transparent);
+  --color-warning: var(--pa-warning);
+  --color-warning-bg: color-mix(in srgb, var(--pa-warning) 8%, transparent);
+  --color-warning-border: color-mix(in srgb, var(--pa-warning) 45%, transparent);
+  --color-error: var(--pa-critical);
+  --color-error-bg: color-mix(in srgb, var(--pa-critical) 8%, transparent);
+  --color-error-border: color-mix(in srgb, var(--pa-critical) 45%, transparent);
+  --color-info: var(--pa-info);
+  --color-info-bg: color-mix(in srgb, var(--pa-info) 8%, transparent);
+  --color-info-border: color-mix(in srgb, var(--pa-info) 45%, transparent);
+  --color-selection: color-mix(in srgb, var(--pa-accent) 28%, transparent);
   --color-on-selection: var(--color-text);
-  --color-brand: var(--palette-indigo);
-  --color-on-brand: var(--palette-white);
-  --color-tooltip: var(--palette-white);
-  --color-input: var(--palette-white);
-  --color-update-backdrop: rgb(11 15 30 / 55%);
-  --gradient-brand: linear-gradient(135deg, #6366f1, #8b5cf6);
-  --gradient-ambient: radial-gradient(ellipse at 95% 0%, #e2e4ff99, transparent 55%);
-  --shadow-card: 0 1px 2px #0f172a0a, 0 4px 14px #1e25590a;
-  --shadow-control: 0 1px 2px #0f172a0d;
-  --shadow-accent: 0 4px 12px #4f46e540;
-  --shadow-float: 0 18px 40px #1e255926, 0 2px 6px #0f172a14;
-  color-scheme: light;
-}
-:root[data-theme='dark'] {
-  --color-bg: var(--palette-night);
-  --color-surface: var(--palette-panel);
-  --color-raised: var(--palette-raised);
-  --color-subtle: #10162c;
-  --color-text: var(--palette-silver);
-  --color-muted: var(--palette-muted);
-  --color-border: var(--palette-dark-line);
-  --color-border-strong: #5d6894;
-  --color-sidebar: #080b18;
-  --color-sidebar-muted: var(--palette-muted);
-  --color-sidebar-border: #1a2040;
-  --color-sidebar-hover: #141a36;
-  --color-sidebar-active: #1e2559;
-  --color-sidebar-indicator: var(--palette-periwinkle);
-  --color-nav-hover: #1b2347;
-  --color-nav-active: #1e2559;
-  --color-nav-text: var(--palette-lavender);
-  --color-accent: var(--palette-periwinkle);
-  --color-accent-hover: var(--palette-periwinkle-hover);
-  --color-on-accent: var(--palette-night);
-  --color-focus: var(--palette-lavender);
-  --color-success: #5eead4;
-  --color-success-bg: #0f2a2b;
-  --color-success-border: #1d4f4c;
-  --color-warning: #fbbf24;
-  --color-warning-bg: #2c230e;
-  --color-warning-border: #5a4419;
-  --color-error: var(--palette-rose);
-  --color-error-bg: #34172a;
-  --color-error-border: #66304a;
-  --color-info-bg: #172046;
-  --color-info-border: #2d3a75;
-  --color-selection: #34407a;
-  --color-brand: var(--palette-periwinkle);
-  --color-on-brand: var(--palette-night);
-  --color-tooltip: #1e2650;
-  --color-input: #0e1430;
-  --gradient-brand: linear-gradient(135deg, #818cf8, #a78bfa);
-  --gradient-ambient: radial-gradient(ellipse at 95% 0%, #312e8140, transparent 55%);
-  --shadow-card: 0 1px 2px #00000026, 0 4px 14px #0000001f;
-  --shadow-control: 0 1px 2px #00000024;
-  --shadow-accent: 0 4px 12px #00000059;
-  --shadow-float: 0 18px 40px #00000073, 0 2px 6px #00000040;
-  color-scheme: dark;
+  --color-brand: var(--pa-accent);
+  --color-on-brand: var(--pa-on-accent);
+  /* Menus, tooltips and toasts. */
+  --color-tooltip: var(--pa-surface-3);
+  --color-input: var(--pa-surface-1);
+  --color-update-backdrop: var(--pa-scrim);
+  /* Switched off: --pa-dim is meant for this; it is not text that has to be read. */
+  --color-disabled: var(--pa-dim);
+  --color-disabled-bg: color-mix(in srgb, var(--pa-ink) 6%, transparent);
+  /* Flat panels: depth only for what is raised (a card, a menu, a dialog). */
+  --shadow-card: var(--pa-elevation-1);
+  --shadow-control: none;
+  --shadow-accent: inset 0 1px 0 var(--pa-highlight);
+  --shadow-float: var(--pa-elevation-2);
 }
 /* Breakpoints: custom properties cannot be used in media-query conditions. */
 @media (max-width: 1100px) {

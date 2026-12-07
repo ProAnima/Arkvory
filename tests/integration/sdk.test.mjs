@@ -33,9 +33,14 @@ test('portable SDK uploads parts, edits annotations and streams HTTP ranges', as
   const page = await fetch(address + '/console/');
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
-  assert.match(await page.text(), /ProAnima Arkvory/);
+  assert.match(page.headers.get('content-security-policy'), /font-src 'self'/);
+  assert.match(await page.text(), /data-product="arkvory"/);
   for (const [file, type] of [
     ['tokens.css', 'text/css'],
+    ['proanima.css', 'text/css'],
+    ['fonts/Inter-opsz-wght.ttf', 'font/ttf'],
+    ['fonts/Sora-wght.ttf', 'font/ttf'],
+    ['fonts/JetBrainsMono-wght.ttf', 'font/ttf'],
     ['appearance-init.js', 'text/javascript'],
     ['arkvory.svg', 'image/svg\\+xml'],
     ['arkvory.ico', 'image/x-icon'],

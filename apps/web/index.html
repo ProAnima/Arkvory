@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="ru" data-navigation="compact">
+<html lang="ru" data-product="arkvory" data-navigation="compact">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="arkvory-api-base-url" content="" />
-    <title data-i18n="productName">ProAnima Arkvory</title>
+    <title data-i18n="productName">Arkvory</title>
     <script src="/console/appearance-init.js"></script>
     <link rel="icon" href="/console/arkvory.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/console/arkvory.ico" />
     <link rel="apple-touch-icon" href="/console/arkvory.png" />
+    <link rel="stylesheet" href="/console/proanima.css" />
     <link rel="stylesheet" href="/console/tokens.css" />
     <link rel="stylesheet" href="/console/style.css" />
     <script type="module" src="/console/console.js"></script>
@@ -22,7 +23,7 @@
         href="/console/"
         data-go="catalog"
         data-i18n-label="productName"
-        aria-label="ProAnima Arkvory"
+        aria-label="Arkvory"
         ><img
           class="brand-mark"
           src="/console/arkvory.svg"
@@ -31,10 +32,8 @@
           alt=""
           aria-hidden="true"
         /><span
-          ><strong
-            ><span data-i18n="productShortName">Arkvory</span
-            ><span class="brand-dot">.</span></strong
-          ><small data-i18n="studioName">PROANIMA STUDIO</small></span
+          ><strong data-i18n="productShortName">Arkvory</strong
+          ><small data-i18n="studioName">by ProAnima</small></span
         ></a
       >
       <button
@@ -530,7 +529,7 @@
               <label id="update-statistics-field" class="check" hidden
                 ><input id="update-statistics" type="checkbox" disabled /><span
                   data-i18n="updateStatistics"
-                  >Отправлять анонимную статистику в ProAnimaStudio</span
+                  >Отправлять анонимную статистику в ProAnima Studio</span
                 ></label
               >
               <p id="update-hub" class="hint" hidden></p>
@@ -1539,7 +1538,7 @@
           aria-describedby="report-intro"
         >
           <form id="report-form" novalidate>
-            <h2 id="report-title" data-i18n="reportTitle">Обратная связь с ProAnimaStudio</h2>
+            <h2 id="report-title" data-i18n="reportTitle">Обратная связь с ProAnima Studio</h2>
             <p id="report-intro" class="hint" data-i18n="reportIntro"></p>
             <label
               ><span data-i18n="reportMessage">Что случилось или что стоит улучшить?</span
@@ -2894,8 +2893,8 @@ GET /api/v1/operations?repository=releases</code></pre>
         <noscript data-i18n="noScript">Включите JavaScript / Enable JavaScript.</noscript>
       </main>
       <footer>
-        <span data-i18n="productName">ProAnima Arkvory</span
-        ><span data-i18n="copyright">© Ian Panaev · ProAnimaStudio</span>
+        <span data-i18n="productName">Arkvory</span
+        ><span data-i18n="copyright">© 2026 ProAnima Studio</span>
       </footer>
     </div>
   </body>
