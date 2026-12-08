@@ -71,7 +71,7 @@
   },
   "homepage": "https://github.com/ProAnima/Arkvory",
   "overrides": {
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.10"
   },
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Ian Panaev",
