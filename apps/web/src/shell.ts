@@ -34,6 +34,11 @@ export function showView(
   options: { readonly route?: string; readonly history?: HistoryMode } = {},
 ) {
   element('global-feedback', HTMLDivElement).hidden = true;
+  const root = document.documentElement;
+  root.dataset['screen'] = view;
+  // The sign-in page shows its card without the header that folds it: keep the card open.
+  if (root.dataset['session'] !== 'active' && view !== 'onboarding' && view !== 'help')
+    element('connection-card', HTMLDetailsElement).open = true;
   for (const panel of document.querySelectorAll<HTMLElement>('[data-view]'))
     panel.hidden = panel.dataset['view'] !== view;
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-nav]')) {

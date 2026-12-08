@@ -34,7 +34,7 @@ Some sections appear only for some users:
 
 ## Signing in {#signing-in}
 
-The [[ui:connection]] card is at the top of the page.
+Before you sign in, the console shows one sign-in card in the middle of the page. After you sign in, it folds into the [[ui:connection]] card at the top of the page.
 
 1. Enter your [[ui:accountName]] and [[ui:password]].
 2. Select [[ui:signIn]]. A session lasts 12 hours.

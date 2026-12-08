@@ -1,4 +1,10 @@
-import { exerciseAdminConfirmations, exerciseSignIn, fillKey, jargon } from './session.mjs';
+import {
+  exerciseAdminConfirmations,
+  exerciseSignIn,
+  exerciseSignInPage,
+  fillKey,
+  jargon,
+} from './session.mjs';
 import { exerciseStoragePolicy } from './storage-policy.mjs';
 import { exerciseGuides } from './guides.mjs';
 import { exerciseAppearance } from './appearance.mjs';
@@ -74,7 +80,7 @@ try {
   const origin = await f.listen();
   await page.goto(`${origin}/console/`);
   await chooseLanguage(page, 'en');
-  await exerciseAppearance(page);
+  await exerciseSignInPage(page);
   assert.equal(await page.locator('#login-name').isVisible(), true);
   assert.equal(await page.locator('#token').isVisible(), false);
   assert.equal(await page.locator('#logout').isVisible(), false);
@@ -82,6 +88,9 @@ try {
   await page.locator('#connect-submit').click();
   await page.locator('#artifacts tr').waitFor();
   assert.equal(await page.locator('#connection-card').getAttribute('open'), null);
+  // The workspace is behind the sign-in page: its appearance is exercised once connected.
+  await exerciseAppearance(page);
+  await page.locator('#artifacts tr').waitFor();
   await page.locator('#query').fill('not-present');
   await page.locator('#search button').first().click();
   await page.locator('#catalog-empty').waitFor();
