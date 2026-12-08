@@ -34,7 +34,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ## 登录 {#signing-in}
 
-[[ui:connection]] 卡片位于页面顶部。
+登录之前，控制台只在页面中央显示一张登录卡片。登录之后，它会折叠为页面顶部的 [[ui:connection]] 卡片。
 
 1. 输入您的 [[ui:accountName]] 和 [[ui:password]]。
 2. 选择 [[ui:signIn]]。会话持续 12 小时。

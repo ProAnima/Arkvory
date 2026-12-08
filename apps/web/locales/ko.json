@@ -24,8 +24,8 @@
     "text": "이 서버에서는 피드백이 꺼져 있습니다. 대신 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "지금은 서버가 ProAnimaStudio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "지금은 서버가 ProAnima Studio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,12 +964,12 @@
     "text": "설정 저장"
   },
   "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "ProAnimaStudio에 익명 통계 보내기"
+    "en": "Send anonymous statistics to ProAnima Studio",
+    "text": "ProAnima Studio에 익명 통계 보내기"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "채널: {channel}. 버전은 ProAnimaStudio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다. 통계에는 임의의 설치 ID, 버전, 시스템, 설치된 업데이트만 포함되며 이름, 주소, 콘텐츠는 포함되지 않습니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "채널: {channel}. 버전은 ProAnima Studio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다. 통계에는 임의의 설치 ID, 버전, 시스템, 설치된 업데이트만 포함되며 이름, 주소, 콘텐츠는 포함되지 않습니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,12 +2128,12 @@
     "text": "피드백"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudio에 피드백 보내기"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studio에 피드백 보내기"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "메시지는 ProAnimaStudio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "메시지는 ProAnima Studio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
   },
   "reportMessage": {
     "en": "What happened, or what should work better?",
@@ -2224,20 +2224,20 @@
     "text": "전체 크기가 15 MB를 넘습니다. 이미지 일부를 제거하세요."
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© 2026 ProAnima Studio",
+    "text": "© 2026 ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",

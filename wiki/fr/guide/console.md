@@ -34,7 +34,7 @@ Certaines sections n’apparaissent que pour certains utilisateurs :
 
 ## Connexion {#signing-in}
 
-La carte [[ui:connection]] se trouve en haut de la page.
+Avant la connexion, la console affiche une seule carte de connexion au centre de la page. Après la connexion, elle se replie dans la carte [[ui:connection]], en haut de la page.
 
 1. Renseignez [[ui:accountName]] et [[ui:password]].
 2. Sélectionnez [[ui:signIn]]. Une session dure 12 heures.

@@ -34,7 +34,7 @@ Algumas seções aparecem somente para alguns usuários:
 
 ## Entrar {#signing-in}
 
-O cartão [[ui:connection]] fica no topo da página.
+Antes de você entrar, o console mostra um único cartão de entrada no centro da página. Depois que você entra, ele se recolhe no cartão [[ui:connection]], no topo da página.
 
 1. Preencha os campos [[ui:accountName]] e [[ui:password]].
 2. Selecione [[ui:signIn]]. Uma sessão dura 12 horas.

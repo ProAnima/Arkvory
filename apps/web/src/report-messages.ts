@@ -1,9 +1,9 @@
-/** Feedback to ProAnimaStudio (ADR 0060). */
+/** Feedback to ProAnima Studio (ADR 0060). */
 export const reportEnglish = {
   reportOpen: 'Feedback',
-  reportTitle: 'Feedback to ProAnimaStudio',
+  reportTitle: 'Feedback to ProAnima Studio',
   reportIntro:
-    'Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.',
+    'Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.',
   reportMessage: 'What happened, or what should work better?',
   reportEmail: 'Email for a reply (optional)',
   reportScreenshots:
@@ -30,9 +30,9 @@ export const reportEnglish = {
 };
 export const reportRussian: Record<keyof typeof reportEnglish, string> = {
   reportOpen: 'Обратная связь',
-  reportTitle: 'Обратная связь с ProAnimaStudio',
+  reportTitle: 'Обратная связь с ProAnima Studio',
   reportIntro:
-    'Сообщение уйдёт разработчикам Arkvory через хаб ProAnimaStudio. Отправится только то, что показано в этой форме.',
+    'Сообщение уйдёт разработчикам Arkvory через хаб ProAnima Studio. Отправится только то, что показано в этой форме.',
   reportMessage: 'Что случилось или что стоит улучшить?',
   reportEmail: 'Адрес для ответа (необязательно)',
   reportScreenshots:

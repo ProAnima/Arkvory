@@ -6,11 +6,13 @@
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--section-gap);
 }
-/* A guide card's title is the card's own heading, as large as any card title. */
+/* A guide card's title is the card's own heading: the size and the face of any card title. */
 .guide-grid .card > h3 {
+  font-family: var(--font-display);
   font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
 }
 .guide-grid .card {
   padding: var(--panel-padding);
@@ -29,6 +31,10 @@
 .guide-grid details,
 .guide-operations {
   margin-top: var(--space-4);
+}
+/* Nothing loaded yet: the empty list takes no room under the toolbar. */
+.guide-operations:empty {
+  margin-top: 0;
 }
 .guide-operation {
   padding: var(--space-4);

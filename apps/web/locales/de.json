@@ -24,8 +24,8 @@
     "text": "Feedback ist auf diesem Server deaktiviert. Schreiben Sie stattdessen an info@proanima.net."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "Der Server erreicht ProAnimaStudio derzeit nicht. Versuchen Sie es später erneut oder schreiben Sie an info@proanima.net."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "Der Server erreicht ProAnima Studio derzeit nicht. Versuchen Sie es später erneut oder schreiben Sie an info@proanima.net."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,12 +964,12 @@
     "text": "Einstellungen speichern"
   },
   "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "Anonyme Statistiken an ProAnimaStudio senden"
+    "en": "Send anonymous statistics to ProAnima Studio",
+    "text": "Anonyme Statistiken an ProAnima Studio senden"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnimaStudio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist. Statistiken: eine zufällige Installations-ID, Version, System und installierte Updates – keine Namen, Adressen oder Inhalte. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnima Studio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist. Statistiken: eine zufällige Installations-ID, Version, System und installierte Updates – keine Namen, Adressen oder Inhalte. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,12 +2128,12 @@
     "text": "Feedback"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "Feedback an ProAnimaStudio"
+    "en": "Feedback to ProAnima Studio",
+    "text": "Feedback an ProAnima Studio"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "Ihre Nachricht geht über den Hub von ProAnimaStudio an die Entwickler von Arkvory. Gesendet wird nur, was dieses Formular anzeigt."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "Ihre Nachricht geht über den Hub von ProAnima Studio an die Entwickler von Arkvory. Gesendet wird nur, was dieses Formular anzeigt."
   },
   "reportMessage": {
     "en": "What happened, or what should work better?",
@@ -2224,20 +2224,20 @@
     "text": "Zusammen sind es mehr als 15 MB: Entfernen Sie einige Bilder."
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© 2026 ProAnima Studio",
+    "text": "© 2026 ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",

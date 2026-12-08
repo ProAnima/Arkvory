@@ -34,7 +34,7 @@ Algunas secciones solo aparecen para determinados usuarios:
 
 ## Inicio de sesión {#signing-in}
 
-La tarjeta [[ui:connection]] está en la parte superior de la página.
+Antes de iniciar sesión, la consola muestra una sola tarjeta de inicio de sesión en el centro de la página. Después de iniciar sesión, se pliega en la tarjeta [[ui:connection]], en la parte superior de la página.
 
 1. Rellene los campos [[ui:accountName]] y [[ui:password]].
 2. Seleccione [[ui:signIn]]. Una sesión dura 12 horas.

@@ -1,0 +1,345 @@
+/* ProAnima Brand 2.6.2 — generated from tokens/tokens.json. Do not edit. */
+/* Dark is the default. Light: [data-theme="light"] or the OS preference when no data-theme is set. */
+/* Per product: put data-product="<id>" on the root; use var(--pa-accent). */
+:root {
+  --pa-canvas: #05070A;
+  --pa-surface-1: #0A0E14;
+  --pa-surface-2: #111317;
+  --pa-surface-3: #171B21;
+  --pa-surface-4: #1C2128;
+  --pa-line: rgba(232,241,255,0.14);
+  --pa-line-strong: rgba(232,241,255,0.32);
+  --pa-ink: #F7F8FB;
+  --pa-muted: #AAB4C3;
+  --pa-dim: #6D7787;
+  --pa-paper: #F2EFE7;
+  --pa-cyan: #43D9FF;
+  --pa-success: #8BFFCA;
+  --pa-warning: #FFBD54;
+  --pa-critical: #FF6478;
+  --pa-info: #43D9FF;
+  --pa-on-accent: #05070A;
+  --pa-highlight: rgba(255,255,255,0.05);
+  --pa-font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --pa-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pa-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --pa-font-reading: "Literata", Georgia, serif;
+  --pa-font-serif: "Cormorant Garamond", "Literata", Georgia, serif;
+  --pa-radius-sm: 4px;
+  --pa-radius-md: 8px;
+  --pa-radius-lg: 14px;
+  --pa-radius-icon-tile: 168px;
+  --pa-space-1: 4px;
+  --pa-space-2: 8px;
+  --pa-space-3: 12px;
+  --pa-space-4: 16px;
+  --pa-space-5: 24px;
+  --pa-space-6: 32px;
+  --pa-space-7: 48px;
+  --pa-space-8: 64px;
+  --pa-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pa-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --pa-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --pa-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --pa-ease-draw: cubic-bezier(0.7, 0, 0.2, 1);
+  --pa-ease: var(--pa-ease-standard);
+  --pa-dur-instant: 80ms;
+  --pa-dur-fast: 120ms;
+  --pa-dur-base: 200ms;
+  --pa-dur-slow: 320ms;
+  --pa-dur-draw: 560ms;
+  --pa-dur-reveal: 480ms;
+  --pa-dur-ring: 600ms;
+  --pa-dur-splash: 1000ms;
+  --pa-dur-intro: 2600ms;
+  --pa-dur-loop: 1400ms;
+  --pa-dur-stagger: 40ms;
+  --pa-move-enter: 8px;
+  --pa-move-toast: 12px;
+  --pa-move-panel: 24px;
+  --pa-press-scale: 0.98;
+  --pa-focus-width: 2px;
+  --pa-focus-offset: 2px;
+  --pa-scrim: rgba(5,7,10,0.6);
+  --pa-glass-alpha: 0.72;
+  --pa-glass-blur: 16px;
+  --pa-grid-step: 32px;
+  --pa-grid-line: rgba(232,241,255,0.045);
+  --pa-glow-blur: 24px;
+  --pa-glow-alpha: 0.45;
+  --pa-aura-alpha: 0.16;
+  --pa-slant: 59.04deg;
+  --pa-slant-grad: 120.96deg;
+  --pa-slant-run: 0.6;
+  --pa-tempo: 1;
+  --pa-sheen-alpha: 0.14;
+  --pa-sheen-width: 28%;
+  --pa-hatch-step: 8px;
+  --pa-hatch-alpha: 0.1;
+  --pa-elevation-1: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.40);
+  --pa-elevation-2: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px -8px rgba(0,0,0,0.60);
+  --pa-elevation-3: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 64px -16px rgba(0,0,0,0.72);
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+  --pa-accent: var(--pa-accent-dark);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --pa-canvas: #F3F5F9;
+    --pa-surface-1: #FAFBFD;
+    --pa-surface-2: #FFFFFF;
+    --pa-surface-3: #FFFFFF;
+    --pa-surface-4: #EBEFF5;
+    --pa-line: rgba(10,20,40,0.12);
+    --pa-line-strong: rgba(10,20,40,0.28);
+    --pa-ink: #0A0E14;
+    --pa-muted: #4A5566;
+    --pa-dim: #7A8494;
+    --pa-paper: #FBF8F1;
+    --pa-cyan: #117991;
+    --pa-success: #107E58;
+    --pa-warning: #936406;
+    --pa-critical: #C9304D;
+    --pa-info: #117991;
+    --pa-on-accent: #FFFFFF;
+    --pa-highlight: rgba(255,255,255,0);
+    --pa-accent: var(--pa-accent-light);
+    --pa-elevation-1: 0 1px 2px rgba(10,20,40,0.08);
+    --pa-elevation-2: 0 8px 24px -8px rgba(10,20,40,0.18);
+    --pa-elevation-3: 0 24px 64px -16px rgba(10,20,40,0.24);
+    --pa-scrim: rgba(10,14,20,0.32);
+    --pa-grid-line: rgba(10,20,40,0.06);
+    --pa-glow-alpha: 0.28;
+    --pa-aura-alpha: 0.1;
+    --pa-data-1: #1393B0;
+    --pa-data-2: #C37506;
+    --pa-data-3: #897AE1;
+    --pa-data-4: #3B9B53;
+    --pa-data-5: #E15887;
+    --pa-data-6: #A58510;
+    --pa-data-7: #4D8AD9;
+    --pa-data-8: #D2694D;
+    --pa-data-seq-1: #E5EEF2;
+    --pa-data-seq-2: #B5D0D9;
+    --pa-data-seq-3: #86B3C1;
+    --pa-data-seq-4: #5596A9;
+    --pa-data-seq-5: #117991;
+    --pa-data-div-1: #E95066;
+    --pa-data-div-2: #F6A3A8;
+    --pa-data-div-3: #EBEFF5;
+    --pa-data-div-4: #8EC6AA;
+    --pa-data-div-5: #099A6B;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --pa-canvas: #F3F5F9;
+  --pa-surface-1: #FAFBFD;
+  --pa-surface-2: #FFFFFF;
+  --pa-surface-3: #FFFFFF;
+  --pa-surface-4: #EBEFF5;
+  --pa-line: rgba(10,20,40,0.12);
+  --pa-line-strong: rgba(10,20,40,0.28);
+  --pa-ink: #0A0E14;
+  --pa-muted: #4A5566;
+  --pa-dim: #7A8494;
+  --pa-paper: #FBF8F1;
+  --pa-cyan: #117991;
+  --pa-success: #107E58;
+  --pa-warning: #936406;
+  --pa-critical: #C9304D;
+  --pa-info: #117991;
+  --pa-on-accent: #FFFFFF;
+  --pa-highlight: rgba(255,255,255,0);
+  --pa-accent: var(--pa-accent-light);
+  --pa-elevation-1: 0 1px 2px rgba(10,20,40,0.08);
+  --pa-elevation-2: 0 8px 24px -8px rgba(10,20,40,0.18);
+  --pa-elevation-3: 0 24px 64px -16px rgba(10,20,40,0.24);
+  --pa-scrim: rgba(10,14,20,0.32);
+  --pa-grid-line: rgba(10,20,40,0.06);
+  --pa-glow-alpha: 0.28;
+  --pa-aura-alpha: 0.1;
+  --pa-data-1: #1393B0;
+  --pa-data-2: #C37506;
+  --pa-data-3: #897AE1;
+  --pa-data-4: #3B9B53;
+  --pa-data-5: #E15887;
+  --pa-data-6: #A58510;
+  --pa-data-7: #4D8AD9;
+  --pa-data-8: #D2694D;
+  --pa-data-seq-1: #E5EEF2;
+  --pa-data-seq-2: #B5D0D9;
+  --pa-data-seq-3: #86B3C1;
+  --pa-data-seq-4: #5596A9;
+  --pa-data-seq-5: #117991;
+  --pa-data-div-1: #E95066;
+  --pa-data-div-2: #F6A3A8;
+  --pa-data-div-3: #EBEFF5;
+  --pa-data-div-4: #8EC6AA;
+  --pa-data-div-5: #099A6B;
+  color-scheme: light;
+}
+/* Sora has no glyphs for these languages: headings take the body face whole instead of mixing letters. */
+[lang|="ru"], [lang|="uk"], [lang|="be"], [lang|="bg"], [lang|="sr"], [lang|="mk"], [lang|="kk"], [lang|="ky"], [lang|="tg"], [lang|="mn"], [lang|="el"] { --pa-font-display: var(--pa-font-body); }
+[data-product="studio"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+[data-product="arkvory"] {
+  --pa-accent-dark: #FFA94D;
+  --pa-accent-light: #9F5E03;
+}
+[data-product="signal-lab"] {
+  --pa-accent-dark: #3CEABF;
+  --pa-accent-light: #047B62;
+}
+[data-product="vds-guardian"] {
+  --pa-accent-dark: #D3EF1C;
+  --pa-accent-light: #66750A;
+}
+[data-product="cartalith"] {
+  --pa-accent-dark: #7DDB8F;
+  --pa-accent-light: #167F38;
+}
+[data-product="urbemachina"] {
+  --pa-accent-dark: #E77C5F;
+  --pa-accent-light: #B44E32;
+}
+[data-product="plotale"] {
+  --pa-accent-dark: #FD729F;
+  --pa-accent-light: #C13B6C;
+}
+[data-product="kodeks-nexus"] {
+  --pa-accent-dark: #A193FC;
+  --pa-accent-light: #6F5FC2;
+}
+[data-product="sketchover"] {
+  --pa-accent-dark: #DE80ED;
+  --pa-accent-light: #A348B1;
+}
+[data-product="focusnook"] {
+  --pa-accent-dark: #6EADFE;
+  --pa-accent-light: #316FBB;
+}
+[data-product="animadrop"] {
+  --pa-accent-dark: #4DDCDC;
+  --pa-accent-light: #027B7C;
+}
+[data-product="animaplay"] {
+  --pa-accent-dark: #E8BF3A;
+  --pa-accent-light: #866B01;
+}
+[data-product="kodeks-gateway"] {
+  --pa-accent-dark: #A193FC;
+  --pa-accent-light: #6F5FC2;
+}
+[data-product="uvcs-mcp"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+[data-product="nearspan"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+[data-product="hub"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+[data-product="nearspan-relay"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+[data-product="vision-tracker"] {
+  --pa-accent-dark: #43D9FF;
+  --pa-accent-light: #117991;
+}
+/* Tempo: each line scales the UI durations (Worlds slower, Daily faster). Set by data-product, or by data-line for apps outside the product list. */
+/* tempo:start */
+[data-line="systems"], [data-product="arkvory"], [data-product="signal-lab"], [data-product="vds-guardian"] {
+  --pa-tempo: 0.9;
+  --pa-dur-fast: 110ms;
+  --pa-dur-base: 180ms;
+  --pa-dur-slow: 290ms;
+  --pa-dur-draw: 500ms;
+  --pa-dur-reveal: 430ms;
+  --pa-dur-stagger: 35ms;
+}
+[data-line="ai"], [data-product="kodeks-nexus"], [data-product="kodeks-gateway"] {
+  --pa-tempo: 1.1;
+  --pa-dur-fast: 130ms;
+  --pa-dur-base: 220ms;
+  --pa-dur-slow: 350ms;
+  --pa-dur-draw: 620ms;
+  --pa-dur-reveal: 530ms;
+  --pa-dur-stagger: 45ms;
+}
+[data-line="daily"], [data-product="sketchover"], [data-product="focusnook"], [data-product="animadrop"], [data-product="animaplay"] {
+  --pa-tempo: 0.85;
+  --pa-dur-fast: 100ms;
+  --pa-dur-base: 170ms;
+  --pa-dur-slow: 270ms;
+  --pa-dur-draw: 480ms;
+  --pa-dur-reveal: 410ms;
+  --pa-dur-stagger: 35ms;
+}
+[data-line="worlds"], [data-product="cartalith"], [data-product="urbemachina"], [data-product="plotale"] {
+  --pa-tempo: 1.3;
+  --pa-dur-fast: 160ms;
+  --pa-dur-base: 260ms;
+  --pa-dur-slow: 420ms;
+  --pa-dur-draw: 730ms;
+  --pa-dur-reveal: 620ms;
+  --pa-dur-stagger: 50ms;
+}
+/* tempo:end */
+/* Data palette: charts, legends, node categories. Always with a label. The light theme takes its own values (in the light blocks above). */
+:root {
+  --pa-data-1: #43D9FF;
+  --pa-data-2: #FFA94D;
+  --pa-data-3: #A193FC;
+  --pa-data-4: #7DDB8F;
+  --pa-data-5: #FD729F;
+  --pa-data-6: #E8BF3A;
+  --pa-data-7: #6EADFE;
+  --pa-data-8: #E77C5F;
+  --pa-data-seq-1: #0A2A33;
+  --pa-data-seq-2: #0F4A5A;
+  --pa-data-seq-3: #146B82;
+  --pa-data-seq-4: #1A8DAA;
+  --pa-data-seq-5: #43D9FF;
+  --pa-data-div-1: #FF6478;
+  --pa-data-div-2: #A84452;
+  --pa-data-div-3: #2A2F38;
+  --pa-data-div-4: #2E8A6A;
+  --pa-data-div-5: #8BFFCA;
+}
+/* Worlds extension: put data-line="worlds" on the root next to data-product. Dark only; light Worlds uses pa-paper as canvas. */
+:root[data-line="worlds"]:not([data-theme="light"]) {
+  --pa-canvas: #0E0D0B;
+  --pa-surface-1: #15130F;
+  --pa-surface-2: #1B1914;
+  --pa-surface-3: #22201A;
+  --pa-ink: #ECE6D8;
+  --pa-muted: #B3AA98;
+  --pa-line: rgba(236,230,216,0.14);
+  --pa-on-accent: #0E0D0B;
+}
+:root[data-line="worlds"][data-theme="light"] { --pa-canvas: #FBF8F1; }
+:root[data-line="worlds"] {
+  --pa-font-display: "Cormorant Garamond", "Literata", Georgia, serif;
+  --pa-brass: #C9A45C;
+  --pa-parchment: #EFE2C3;
+  --pa-parchment-ink: #3B3326;
+  --pa-label-halo: rgba(14,13,11,0.72);
+}
+.pa-hero { font-family: var(--pa-font-display); font-size: 56px; line-height: 1.08; font-weight: 800; letter-spacing: -0.01em; }
+.pa-h1 { font-family: var(--pa-font-display); font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -0.005em; }
+.pa-h2 { font-family: var(--pa-font-display); font-size: 28px; line-height: 1.25; font-weight: 700; }
+.pa-h3 { font-family: var(--pa-font-display); font-size: 20px; line-height: 1.35; font-weight: 600; }
+.pa-body { font-family: var(--pa-font-body); font-size: 15px; line-height: 1.6; font-weight: 400; }
+.pa-ui { font-family: var(--pa-font-body); font-size: 13px; line-height: 1.45; font-weight: 500; }
+.pa-caption { font-family: var(--pa-font-body); font-size: 12px; line-height: 1.4; font-weight: 400; }
+.pa-label { font-family: var(--pa-font-mono); font-size: 11px; line-height: 1.3; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.pa-code { font-family: var(--pa-font-mono); font-size: 13px; line-height: 1.55; font-weight: 400; }
+.pa-metric { font-family: var(--pa-font-mono); font-size: 28px; line-height: 1.1; font-weight: 500; }

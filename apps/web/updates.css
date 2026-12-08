@@ -70,7 +70,7 @@
   color: var(--color-text);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-dialog);
 }
 #update-confirm::backdrop {
   background: var(--color-update-backdrop);
@@ -79,7 +79,7 @@
   display: flex;
   justify-content: end;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin-top: var(--space-6);
 }
 @media (max-width: 760px) {

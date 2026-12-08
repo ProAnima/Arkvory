@@ -1,4 +1,4 @@
-// Feedback to ProAnimaStudio (ADR 0060) against the real API and a recording hub on loopback.
+// Feedback to ProAnima Studio (ADR 0060) against the real API and a recording hub on loopback.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';

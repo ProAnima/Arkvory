@@ -1,0 +1,15 @@
+{
+  "brand": "ProAnima Brand",
+  "version": "2.6.2",
+  "commit": "3bf06df0bd9283b631613515f6541ec3e1ce286b",
+  "product": "arkvory",
+  "files": {
+    "proanima.css": "00d0b7d4de2f03773dc4794b9858097f9615ce78f9fe3bf7465600559c1bc196",
+    "fonts/Inter-opsz-wght.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "fonts/Sora-wght.ttf": "84ff7096ae3ec6c8be47d906d1a0ba4de7f2ce78c615275c77301964a316e16c",
+    "fonts/JetBrainsMono-wght.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "arkvory.svg": "0e1580c55b43a85eb5262f77b3280bcd392439112517deb7f8307367ddd18c7f",
+    "arkvory.ico": "375e7da32a7b10cbdaeed1d0b6a5655b68ef8ffa6a338f67643f1d5ea2589c09",
+    "arkvory.png": "d7d77644e47dfc9164b43b48cda5d1965527d3a22682d2d7009069969842b14e"
+  }
+}

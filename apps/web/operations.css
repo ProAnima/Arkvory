@@ -98,13 +98,9 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 }
 .fleet-badge[data-state='ok'] {
   color: var(--color-success);
-  background: var(--color-success-bg);
-  border-color: var(--color-success-border);
 }
 .fleet-badge:is([data-state='pending'], [data-state='unreachable']) {
   color: var(--color-warning);
-  background: var(--color-warning-bg);
-  border-color: var(--color-warning-border);
 }
 .fleet-badge:is(
   [data-state='certificate'],
@@ -113,8 +109,6 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
   [data-state='refused']
 ) {
   color: var(--color-error);
-  background: var(--color-error-bg);
-  border-color: var(--color-error-border);
 }
 .fleet-add {
   display: grid;
@@ -188,13 +182,9 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 }
 .fleet-alerts > li[data-severity='critical'] > .badge {
   color: var(--color-error);
-  background: var(--color-error-bg);
-  border-color: var(--color-error-border);
 }
 .fleet-alerts > li[data-severity='warning'] > .badge {
   color: var(--color-warning);
-  background: var(--color-warning-bg);
-  border-color: var(--color-warning-border);
 }
 .fleet-map-frame {
   overflow: auto;
@@ -202,6 +192,10 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-bg);
+}
+/* No links: the table below says so in words; an empty frame would only look broken. */
+#fleet-overview:has(#fleet-link-rows:empty) .fleet-map-frame {
+  display: none;
 }
 .fleet-map {
   display: block;

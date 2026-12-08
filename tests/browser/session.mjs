@@ -23,6 +23,42 @@ export async function connectWithKey(page, secret) {
   await page.locator('#connect-submit').click();
 }
 
+/**
+ * Signed out, a screen with data is the sign-in page: one card of the brand's width in the middle
+ * with the product lockup and nothing of the workspace. The two guides are readable without an
+ * account and keep the plain card with its header.
+ */
+export async function exerciseSignInPage(page) {
+  const card = page.locator('#connection-card');
+  const header = card.locator(':scope > summary');
+  const lockup = card.locator('.sign-in-lockup');
+  for (const view of ['catalog', 'packages', 'upload']) {
+    await page.locator(`[data-nav=${view}]`).click();
+    assert.equal(await page.locator('main > [data-view]:visible').count(), 0, view);
+    assert.equal(await header.isVisible(), false, view);
+    assert.equal(await lockup.isVisible(), true, view);
+    assert.equal(await page.locator('#login-name').isVisible(), true, view);
+  }
+  assert.match(await lockup.textContent(), /Arkvorys*by ProAnima/);
+  const [box, main] = [await card.boundingBox(), await page.locator('#main').boundingBox()];
+  assert.equal(Math.round(box.width), 360);
+  assert.ok(Math.abs(box.x + box.width / 2 - (main.x + main.width / 2)) <= 1, 'card is centred');
+  for (const view of ['onboarding', 'help']) {
+    await page.locator(`[data-nav=${view}]`).click();
+    assert.equal(await page.locator(`#${view}-panel`).isVisible(), true);
+    assert.equal(await header.isVisible(), true, view);
+    assert.equal(await lockup.isVisible(), false, view);
+  }
+  // A card folded on a guide opens again on the sign-in page, which has no header to unfold it.
+  await header.click();
+  assert.equal(await page.locator('#login-name').isVisible(), false);
+  await page.locator('[data-nav=catalog]').click();
+  assert.equal(await page.locator('#login-name').isVisible(), true);
+  console.log(
+    'PASS sign-in page: 360px card in the middle with the lockup, no workspace behind it, guides keep the plain card',
+  );
+}
+
 /** Every word of every visible button label renders on one line (no mid-word wrapping). */
 async function splitWords(page, scope) {
   return page.locator(scope).evaluate((root) => {

@@ -24,8 +24,8 @@
     "text": "इस सर्वर पर फ़ीडबैक बंद है। इसके बजाय info@proanima.net पर लिखें।"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "सर्वर अभी ProAnimaStudio से संपर्क नहीं कर पा रहा है। बाद में फिर से प्रयास करें या info@proanima.net पर लिखें।"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "सर्वर अभी ProAnima Studio से संपर्क नहीं कर पा रहा है। बाद में फिर से प्रयास करें या info@proanima.net पर लिखें।"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,12 +964,12 @@
     "text": "सेटिंग्स सहेजें"
   },
   "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "ProAnimaStudio को अनाम आँकड़े भेजें"
+    "en": "Send anonymous statistics to ProAnima Studio",
+    "text": "ProAnima Studio को अनाम आँकड़े भेजें"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "चैनल: {channel}। संस्करण ProAnimaStudio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके। आँकड़े: एक रैंडम इंस्टॉलेशन ID, संस्करण, सिस्टम और इंस्टॉल किए गए अपडेट — कोई नाम, पता या सामग्री नहीं। आँकड़ों के बिना नया संस्करण तभी मिलता है जब वह सभी के लिए जारी हो जाता है।"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "चैनल: {channel}। संस्करण ProAnima Studio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके। आँकड़े: एक रैंडम इंस्टॉलेशन ID, संस्करण, सिस्टम और इंस्टॉल किए गए अपडेट — कोई नाम, पता या सामग्री नहीं। आँकड़ों के बिना नया संस्करण तभी मिलता है जब वह सभी के लिए जारी हो जाता है।"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,12 +2128,12 @@
     "text": "फ़ीडबैक"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudio को फ़ीडबैक"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studio को फ़ीडबैक"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "आपका संदेश ProAnimaStudio हब के ज़रिए Arkvory के डेवलपरों तक पहुँचता है। केवल वही भेजा जाता है जो यह फ़ॉर्म दिखाता है।"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "आपका संदेश ProAnima Studio हब के ज़रिए Arkvory के डेवलपरों तक पहुँचता है। केवल वही भेजा जाता है जो यह फ़ॉर्म दिखाता है।"
   },
   "reportMessage": {
     "en": "What happened, or what should work better?",
@@ -2224,20 +2224,20 @@
     "text": "सब मिलाकर 15 MB से अधिक है: कुछ चित्र हटाएँ।"
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© 2026 ProAnima Studio",
+    "text": "© 2026 ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",

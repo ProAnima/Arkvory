@@ -41,20 +41,32 @@ await build({
 });
 for (const file of ['index.html', 'tokens.css'])
   await copyFile(`apps/web/${file}`, `apps/web/public/${file}`);
-for (const name of ['arkvory.svg', 'arkvory.ico', 'arkvory.png'])
-  await copyFile(`branding/icons/${name}`, `apps/web/public/${name}`);
+// ProAnima Brand files (scripts/brand-sync.mjs): its CSS, the faces and the Arkvory mark.
+await mkdir('apps/web/public/fonts', { recursive: true });
+for (const name of [
+  'proanima.css',
+  'arkvory.svg',
+  'arkvory.ico',
+  'arkvory.png',
+  'fonts/Inter-opsz-wght.ttf',
+  'fonts/Sora-wght.ttf',
+  'fonts/JetBrainsMono-wght.ttf',
+])
+  await copyFile(`apps/web/brand/${name}`, `apps/web/public/${name}`);
 await build({
   entryPoints: ['apps/web/style.css'],
   outfile: 'apps/web/public/style.css',
   bundle: true,
 });
-// Third-party texts shipped with the console: the hash library and the flags beside the languages.
+// Third-party texts shipped with the console: the hash library, the flags beside the languages
+// and the faces of the brand.
 await writeFile(
   'apps/web/public/THIRD-PARTY.txt',
   [
     await readFile('node_modules/@noble/hashes/LICENSE', 'utf8'),
     'flag-icons (flags of the language switch, apps/web/flags)',
     await readFile('apps/web/flags/LICENSE', 'utf8'),
+    await readFile('apps/web/brand/fonts/OFL.txt', 'utf8'),
   ].join('\n\n'),
 );
 await mkdir('apps/web/public/flags', { recursive: true });

@@ -1,6 +1,7 @@
 import { element } from './dom.js';
 import { icon } from './icons.js';
 import { message, onLanguageChange, t } from './i18n.js';
+import { savePreference } from './preferences.js';
 
 export function initializeAppearanceControls() {
   const theme = element('theme', HTMLSelectElement);
@@ -28,8 +29,10 @@ export function initializeAppearanceControls() {
     message(toggle, compact ? 'navigationExpand' : 'navigationCollapse');
   };
   toggle.onclick = () => {
-    document.documentElement.dataset['navigation'] =
+    const next =
       document.documentElement.dataset['navigation'] === 'compact' ? 'expanded' : 'compact';
+    document.documentElement.dataset['navigation'] = next;
+    savePreference('navigation', next);
     sync();
   };
   sync();

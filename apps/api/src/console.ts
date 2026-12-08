@@ -12,8 +12,9 @@ function send(reply: FastifyReply, type: string, body: Buffer) {
     .header('Content-Type', type)
     .header(
       'Content-Security-Policy',
-      // blob: only for images the page itself made from local files (feedback screenshots).
-      "default-src 'none'; img-src 'self' blob:; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      // blob: only for images the page itself made from local files (feedback screenshots);
+      // font-src only for the brand faces the console ships (sec-net-headers).
+      "default-src 'none'; img-src 'self' blob:; font-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     )
     .header('Referrer-Policy', 'no-referrer')
     .send(body);
@@ -30,6 +31,10 @@ export function registerConsole(app: FastifyInstance, directory: string) {
     ['/console/hash-worker.js', 'hash-worker.js', 'text/javascript; charset=utf-8'],
     ['/console/style.css', 'style.css', 'text/css; charset=utf-8'],
     ['/console/tokens.css', 'tokens.css', 'text/css; charset=utf-8'],
+    ['/console/proanima.css', 'proanima.css', 'text/css; charset=utf-8'],
+    ['/console/fonts/Inter-opsz-wght.ttf', 'fonts/Inter-opsz-wght.ttf', 'font/ttf'],
+    ['/console/fonts/Sora-wght.ttf', 'fonts/Sora-wght.ttf', 'font/ttf'],
+    ['/console/fonts/JetBrainsMono-wght.ttf', 'fonts/JetBrainsMono-wght.ttf', 'font/ttf'],
     ['/console/appearance-init.js', 'appearance-init.js', 'text/javascript; charset=utf-8'],
   ] as const;
   for (const [url, file, type] of files)

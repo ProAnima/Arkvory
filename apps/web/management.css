@@ -65,7 +65,12 @@ fieldset.management-stack {
   color: var(--color-text);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-dialog);
+}
+/* The answer to a dialog sits at its end, the main action last, as in the brand's Dialog. */
+dialog .management-actions {
+  justify-content: flex-end;
+  gap: var(--space-2);
 }
 .management-dialog > * + * {
   margin-top: var(--space-4);

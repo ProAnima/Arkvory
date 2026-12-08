@@ -34,7 +34,7 @@ Einige Bereiche erscheinen nur für bestimmte Benutzer:
 
 ## Anmelden {#signing-in}
 
-Die Karte [[ui:connection]] befindet sich oben auf der Seite.
+Vor der Anmeldung zeigt die Konsole eine einzelne Anmeldekarte in der Mitte der Seite. Nach der Anmeldung wird sie zur Karte [[ui:connection]] oben auf der Seite eingeklappt.
 
 1. Füllen Sie die Felder [[ui:accountName]] und [[ui:password]] aus.
 2. Wählen Sie [[ui:signIn]]. Eine Sitzung dauert 12 Stunden.
