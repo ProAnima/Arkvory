@@ -80,7 +80,6 @@ button {
 button.primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-weight: var(--weight-semibold);
   box-shadow: var(--shadow-accent);
 }
 button.secondary {

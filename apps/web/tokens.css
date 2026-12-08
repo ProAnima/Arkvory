@@ -110,7 +110,7 @@
   --language-menu-height: min(72vh, 32rem);
   --empty-height: 10rem;
   --compact-empty-height: 7rem;
-  --empty-copy-width: 28rem;
+  --empty-copy-width: 20rem;
   /* A form of a few fields, such as pairing a site: wide enough for a fingerprint. */
   --form-width: 42rem;
   --fleet-map-height: 28rem;
@@ -211,6 +211,9 @@
   --color-error: var(--pa-critical);
   --color-error-bg: color-mix(in srgb, var(--pa-critical) 8%, transparent);
   --color-error-border: color-mix(in srgb, var(--pa-critical) 45%, transparent);
+  /* A notice that stays in place while the page scrolls under it: the tint on the card's ground. */
+  --color-success-ground: color-mix(in srgb, var(--pa-success) 8%, var(--pa-surface-2));
+  --color-error-ground: color-mix(in srgb, var(--pa-critical) 8%, var(--pa-surface-2));
   --color-info: var(--pa-info);
   --color-info-bg: color-mix(in srgb, var(--pa-info) 8%, transparent);
   --color-info-border: color-mix(in srgb, var(--pa-info) 45%, transparent);
@@ -230,6 +233,7 @@
   --shadow-control: none;
   --shadow-accent: inset 0 1px 0 var(--pa-highlight);
   --shadow-float: var(--pa-elevation-2);
+  --shadow-dialog: var(--pa-elevation-3);
 }
 /* Breakpoints: custom properties cannot be used in media-query conditions. */
 @media (max-width: 1100px) {

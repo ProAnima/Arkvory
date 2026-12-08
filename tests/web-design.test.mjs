@@ -5,6 +5,7 @@ import { en, ru, translate } from '../apps/web/dist/messages.js';
 import {
   themePreference,
   languagePreference,
+  navigationPreference,
   readPreference,
   savePreference,
 } from '../apps/web/dist/preferences.js';
@@ -31,6 +32,10 @@ test('localization covers every UI key and keeps interpolation parameters consis
 test('preferences fall back safely and denied browser storage is optional', () => {
   assert.equal(themePreference('unknown'), 'system');
   assert.equal(themePreference('dark'), 'dark');
+  // The menu shows names until the person chooses the rail of icons.
+  assert.equal(navigationPreference(null), 'expanded');
+  assert.equal(navigationPreference('rail'), 'expanded');
+  assert.equal(navigationPreference('compact'), 'compact');
   assert.equal(languagePreference(null, 'ru-RU'), 'ru');
   assert.equal(languagePreference('invalid', 'de-DE'), 'de');
   assert.equal(languagePreference('invalid', 'nl-NL'), 'en');
@@ -144,6 +149,10 @@ test('both themes meet text contrast requirements and components use centralized
       ['warning', 'warning-bg'],
       ['error', 'error-bg'],
       ['text', 'info-bg'],
+      // A notice keeps ink words; the tone is in its dot, outline and ground.
+      ['text', 'error-ground'],
+      ['text', 'success-ground'],
+      ['info', 'surface'],
       ['text', 'subtle'],
       ['muted', 'subtle'],
     ])
@@ -168,6 +177,12 @@ test('both themes meet text contrast requirements and components use centralized
     await Promise.all(componentFiles.map((file) => readFile(`apps/web/${file}`, 'utf8')))
   ).join('\n');
   assert.doesNotMatch(components, /#[a-f\d]{3,8}\b|\b(?:rgb|hsl|oklch)\(/i);
+  // A state is the brand's status badge: a dot and an outline in its tone, no tinted ground.
+  assert.doesNotMatch(
+    components,
+    /(?:\.badge\[data-|[\w-]+-badge[:[])[^{]*\{[^}]*background: var\(--color-\w+-bg\)/,
+  );
+  assert.match(components, /\.badge:is\(\[data-tone\][^{]*::before/);
   // Components name roles of tokens.css, never the brand's --pa-* values directly.
   for (const match of components.matchAll(/var\((--[\w-]+)\)/g))
     assert(Object.hasOwn(roles, match[1]), match[1]);
