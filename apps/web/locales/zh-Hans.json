@@ -940,8 +940,8 @@
     "text": "上次检查"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "立即检查"
+    "en": "Check for updates",
+    "text": "检查更新"
   },
   "updateInstall": {
     "en": "Install update",
@@ -2232,8 +2232,8 @@
     "text": "PROANIMA STUDIO"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3080,7 +3080,7 @@
     "text": "深色"
   },
   "system": {
-    "en": "System",
+    "en": "Same as system",
     "text": "跟随系统"
   },
   "connection": {
@@ -4990,5 +4990,105 @@
   "languageSystem": {
     "en": "Same as system",
     "text": "跟随系统"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "主题"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "通用"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "外观"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "账户与许可证"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "高级"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "关于"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "重置设置"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "测试版"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "版本 {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "产品网站"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "新功能"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "第三方许可"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "法律信息"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "隐私"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "复制详细信息"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "设置"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "管理模块和许可证"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "管理更新"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "管理统计信息"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "此浏览器只保存控制台的语言和主题，不保存任何关于您的账户或仓库的信息。"
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "此浏览器中的语言和主题将恢复为默认值。仓库、文件和账户保持不变。"
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "已复制信息。"
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "无法复制。请选中下方的信息后复制。"
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

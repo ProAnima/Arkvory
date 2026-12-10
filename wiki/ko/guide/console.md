@@ -139,6 +139,8 @@ title: 웹 콘솔
 
 [[ui:theme]] 설정에는 세 가지 옵션이 있습니다: [[ui:system]], [[ui:light]], [[ui:dark]]. [[ui:language]] 목록의 첫 항목은 기본값인 [[ui:languageSystem]]입니다. 콘솔은 브라우저의 언어 설정을 따르고, 맞는 언어가 없으면 영어를 사용합니다. 그다음에 콘솔의 모든 언어가 각 언어 자신의 이름으로 표시됩니다: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी, العربية. 페이지는 새로 고침 없이, 입력한 내용을 잃지 않고 즉시 전환됩니다. 아랍어는 오른쪽에서 왼쪽으로 표시됩니다. [[ui:help]] 섹션의 [[ui:helpDocs]] 카드에서 콘솔 언어로 된 이 문서를 열 수 있습니다. 브라우저에는 테마와 언어만 저장되며, 계정이나 리포지토리에 관한 정보는 저장되지 않습니다.
 
+[[ui:settings]]는 Ctrl+, 또는 Cmd+,로 열리며, 이 설정들을 다른 ProAnima 제품과 같은 순서로 보여 줍니다: [[ui:settingsGeneral]] (언어), [[ui:settingsAppearance]] (테마), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]], [[ui:settingsAbout]]. 변경 사항은 바로 적용됩니다. 관리자에게는 라이선스, 업데이트, 통계 페이지로 가는 링크도 표시됩니다. [[ui:settingsReset]]은 이 브라우저의 언어와 테마를 기본값으로 되돌립니다. [[ui:settingsAbout]]은 관리자에게 버전을 보여 주고 제품 웹사이트, 릴리스 노트, 타사 라이선스, 법적 정보, 개인정보 보호로 연결합니다. [[ui:aboutCopy]]는 피드백에 필요한 정보를 복사합니다.
+
 ## 관련 페이지 {#related-pages}
 
 - [빠른 시작](./quick-start)

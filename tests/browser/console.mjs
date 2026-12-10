@@ -23,6 +23,7 @@ import { exerciseCluster } from './cluster.mjs';
 import { exerciseModules } from './modules.mjs';
 import { exerciseCapacity } from './capacity.mjs';
 import { exerciseLanguageMenu, exerciseLanguages } from './languages.mjs';
+import { exerciseSettings } from './settings.mjs';
 import { chromium } from 'playwright';
 import { chooseLanguage } from './language.mjs';
 const browser = await chromium.launch({
@@ -243,6 +244,7 @@ try {
           'metadata',
           'administration',
           'mirrors',
+          'settings',
         ]) {
           await go(view);
           const overflow = await page.evaluate(
@@ -280,6 +282,7 @@ try {
       }
   await exerciseLanguageMenu(page);
   await exerciseLanguages(page, go);
+  await exerciseSettings(page);
   assert.equal(await page.locator('#labels').inputValue(), 'unsaved-label');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#navigation-toggle').click();

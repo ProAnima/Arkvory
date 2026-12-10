@@ -19,6 +19,7 @@ const VIEWS = [
   'metadata',
   'mirrors',
   'help',
+  'settings',
 ];
 
 /**

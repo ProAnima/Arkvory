@@ -940,8 +940,8 @@
     "text": "마지막 확인"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "지금 확인"
+    "en": "Check for updates",
+    "text": "업데이트 확인"
   },
   "updateInstall": {
     "en": "Install update",
@@ -2232,8 +2232,8 @@
     "text": "PROANIMA STUDIO"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3073,15 +3073,15 @@
   },
   "light": {
     "en": "Light",
-    "text": "밝게"
+    "text": "라이트"
   },
   "dark": {
     "en": "Dark",
-    "text": "어둡게"
+    "text": "다크"
   },
   "system": {
-    "en": "System",
-    "text": "시스템 설정"
+    "en": "Same as system",
+    "text": "시스템 설정과 동일"
   },
   "connection": {
     "en": "Repository connection",
@@ -4990,5 +4990,105 @@
   "languageSystem": {
     "en": "Same as system",
     "text": "시스템 설정과 동일"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "테마"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "일반"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "화면"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "계정 및 라이선스"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "고급"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "정보"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "설정 초기화"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "베타"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "버전 {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "제품 웹사이트"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "새로운 기능"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "타사 라이선스"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "법률 정보"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "개인정보 보호"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "정보 복사"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "설정"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "모듈 및 라이선스 관리"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "업데이트 관리"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "통계 관리"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "이 브라우저에는 콘솔의 언어와 테마만 저장되며, 계정이나 리포지토리에 관한 정보는 저장되지 않습니다."
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "이 브라우저의 언어와 테마가 기본값으로 돌아갑니다. 리포지토리, 파일, 계정은 그대로 유지됩니다."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "정보를 복사했습니다."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "복사하지 못했습니다. 아래 정보를 선택해 복사하세요."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

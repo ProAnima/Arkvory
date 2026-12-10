@@ -15,6 +15,7 @@ import { modulesEnglish, capacityEnglish } from './modules-messages.js';
 import { fleetEnglish } from './fleet-messages.js';
 import { fleetChangeEnglish } from './fleet-change-messages.js';
 import { reportEnglish } from './report-messages.js';
+import { settingsEnglish } from './settings-messages.js';
 export const en = {
   ...errorEnglish,
   ...managementEnglish,
@@ -33,6 +34,7 @@ export const en = {
   ...modulesEnglish,
   ...capacityEnglish,
   ...reportEnglish,
+  ...settingsEnglish,
   ...consoleEnglish,
   storageTitle: 'Storage & automatic cleanup',
   storageHelp:
@@ -201,7 +203,7 @@ export const en = {
   language: 'Language',
   light: 'Light',
   dark: 'Dark',
-  system: 'System',
+  system: 'Same as system',
   connection: 'Repository connection',
   repository: 'Repository',
   serviceKey: 'Service key',

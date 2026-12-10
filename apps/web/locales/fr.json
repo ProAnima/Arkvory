@@ -940,8 +940,8 @@
     "text": "Dernière vérification"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "Vérifier maintenant"
+    "en": "Check for updates",
+    "text": "Rechercher des mises à jour"
   },
   "updateInstall": {
     "en": "Install update",
@@ -2232,8 +2232,8 @@
     "text": "PROANIMA STUDIO"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3080,8 +3080,8 @@
     "text": "Sombre"
   },
   "system": {
-    "en": "System",
-    "text": "Système"
+    "en": "Same as system",
+    "text": "Comme le système"
   },
   "connection": {
     "en": "Repository connection",
@@ -4990,5 +4990,105 @@
   "languageSystem": {
     "en": "Same as system",
     "text": "Comme le système"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "Thème"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "Général"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "Apparence"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "Compte et licence"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "Avancé"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "À propos"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "Réinitialiser les paramètres"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "Bêta"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "Version {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "Site du produit"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "Nouveautés"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "Licences tierces"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "Informations légales"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "Confidentialité"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "Copier les informations"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "Paramètres"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "Gérer les modules et la licence"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "Gérer les mises à jour"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "Gérer les statistiques"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "Ce navigateur n’enregistre que la langue et le thème de la console, rien sur votre compte ni sur vos dépôts."
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "La langue et le thème de ce navigateur reprennent leurs valeurs par défaut. Les dépôts, fichiers et comptes restent inchangés."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "Informations copiées."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "Copie impossible. Sélectionnez les informations ci-dessous et copiez-les."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

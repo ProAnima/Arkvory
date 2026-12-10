@@ -137,6 +137,8 @@ After you sign in, [[ui:reportOpen]] sends a message to ProAnimaStudio through t
 
 [[ui:theme]] has three options: [[ui:system]], [[ui:light]] and [[ui:dark]]. [[ui:language]] starts with [[ui:languageSystem]], the default: the console follows the browser's languages and falls back to English. Then it lists every language of the console by its own name: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी and العربية. The page switches at once, without reloading and without losing what you typed; in Arabic it reads right to left. [[ui:helpDocs]] in [[ui:help]] opens this documentation in the language of the console. The browser saves only the theme and the language, nothing about your account or repositories.
 
+[[ui:settings]] opens with Ctrl+, or Cmd+, and keeps these choices in the same order as other ProAnima products: [[ui:settingsGeneral]] (language), [[ui:settingsAppearance]] (theme), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] and [[ui:settingsAbout]]. A change applies at once. Administrators also see links to the licence, update and statistics pages. [[ui:settingsReset]] returns the language and the theme of this browser to their defaults. [[ui:settingsAbout]] shows the version to administrators and links to the product website, the release notes, third-party licences, legal information and privacy; [[ui:aboutCopy]] copies what a feedback message needs.
+
 ## Related pages {#related-pages}
 
 - [Quick start](./quick-start)

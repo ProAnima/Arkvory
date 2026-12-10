@@ -187,6 +187,10 @@
           <span class="nav-icon" data-icon="code" aria-hidden="true"></span>
           <span data-i18n="help">API &amp; CLI</span>
         </button>
+        <button type="button" data-nav="settings" aria-controls="settings-panel">
+          <span class="nav-icon" data-icon="toggle" aria-hidden="true"></span>
+          <span data-i18n="settings">Settings</span>
+        </button>
       </nav>
       <div class="sidebar-bottom">
         <button
@@ -227,7 +231,7 @@
             ><span class="sr-only" data-i18n="theme">Appearance</span
             ><span id="theme-icon" class="preference-icon" aria-hidden="true"></span
             ><select id="theme">
-              <option value="system" data-i18n="system">System</option>
+              <option value="system" data-i18n="system">Same as system</option>
               <option value="light" data-i18n="light">Light</option>
               <option value="dark" data-i18n="dark">Dark</option>
             </select></label
@@ -486,7 +490,7 @@
                 data-i18n="updateCheck"
                 disabled
               >
-                Check now
+                Check for updates
               </button>
             </div>
             <dl class="update-facts">
@@ -2937,11 +2941,175 @@ GET /api/v1/operations?repository=releases</code></pre>
           <fieldset id="services-controls" class="management-stack"></fieldset>
           <output id="services-status" aria-live="polite"></output>
         </section>
+        <section id="settings-panel" data-view="settings" aria-labelledby="page-title" hidden>
+          <section class="card padded settings-section" aria-labelledby="settings-general-title">
+            <h2 id="settings-general-title" data-i18n="settingsGeneral">General</h2>
+            <label class="settings-field"
+              ><span data-i18n="language">Language</span
+              ><select id="settings-language"></select
+            ></label>
+          </section>
+          <section class="card padded settings-section" aria-labelledby="settings-appearance-title">
+            <h2 id="settings-appearance-title" data-i18n="settingsAppearance">Appearance</h2>
+            <label class="settings-field"
+              ><span data-i18n="themeMode">Theme</span
+              ><select id="settings-theme">
+                <option value="system" data-i18n="system">Same as system</option>
+                <option value="light" data-i18n="light">Light</option>
+                <option value="dark" data-i18n="dark">Dark</option>
+              </select></label
+            >
+          </section>
+          <section
+            id="settings-account"
+            class="card padded settings-section"
+            aria-labelledby="settings-account-title"
+            hidden
+          >
+            <h2 id="settings-account-title" data-i18n="settingsAccount">Account and licence</h2>
+            <p>
+              <button
+                type="button"
+                class="secondary"
+                data-go="modules"
+                data-i18n="settingsManageLicence"
+              >
+                Manage modules and licence
+              </button>
+            </p>
+          </section>
+          <section
+            id="settings-updates"
+            class="card padded settings-section"
+            aria-labelledby="settings-updates-title"
+            hidden
+          >
+            <h2 id="settings-updates-title" data-i18n="updates">Updates</h2>
+            <p>
+              <button
+                type="button"
+                class="secondary"
+                data-go="updates"
+                data-i18n="settingsManageUpdates"
+              >
+                Manage updates
+              </button>
+            </p>
+          </section>
+          <section class="card padded settings-section" aria-labelledby="settings-privacy-title">
+            <h2 id="settings-privacy-title" data-i18n="privacy">Privacy</h2>
+            <p class="hint" data-i18n="settingsBrowser">
+              This browser keeps only the language and the theme of the console, nothing about your
+              account or repositories.
+            </p>
+            <p id="settings-privacy-admin" hidden>
+              <button
+                type="button"
+                class="secondary"
+                data-go="privacy"
+                data-i18n="settingsManagePrivacy"
+              >
+                Manage statistics
+              </button>
+            </p>
+          </section>
+          <section class="card padded settings-section" aria-labelledby="settings-advanced-title">
+            <h2 id="settings-advanced-title" data-i18n="settingsAdvanced">Advanced</h2>
+            <p class="hint" data-i18n="settingsResetHint">
+              The language and the theme of this browser go back to their defaults. Repositories,
+              files and accounts stay as they are.
+            </p>
+            <p>
+              <button id="settings-reset" type="button" class="secondary" data-i18n="settingsReset">
+                Reset settings
+              </button>
+            </p>
+          </section>
+          <section
+            class="card padded settings-section about"
+            aria-labelledby="settings-about-title"
+          >
+            <h2 id="settings-about-title" data-i18n="settingsAbout">About</h2>
+            <div class="about-identity">
+              <img src="arkvory.svg" alt="" width="48" height="48" />
+              <p translate="no">
+                <span class="about-name" data-i18n="aboutName">Arkvory</span>
+                <span class="about-by" data-i18n="aboutBy">by ProAnima</span>
+              </p>
+            </div>
+            <p class="about-version">
+              <span id="about-version" hidden></span>
+              <span id="about-channel" class="badge" hidden></span>
+            </p>
+            <p class="hint" data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</p>
+            <ul class="about-links">
+              <li>
+                <a
+                  id="about-site"
+                  data-i18n="aboutSite"
+                  href="https://proanima.net/en/products/arkvory/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Product website</a
+                >
+              </li>
+              <li>
+                <a
+                  data-i18n="aboutWhatsNew"
+                  href="https://github.com/ProAnima/Arkvory/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >What is new</a
+                >
+              </li>
+              <li id="about-feedback-item" hidden>
+                <button id="about-feedback" type="button" class="link" data-i18n="reportOpen">
+                  Feedback
+                </button>
+              </li>
+              <li>
+                <a
+                  data-i18n="aboutLicences"
+                  href="THIRD-PARTY.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Third-party licences</a
+                >
+              </li>
+              <li>
+                <a
+                  data-i18n="aboutLegal"
+                  href="https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Legal information</a
+                >
+              </li>
+              <li>
+                <a
+                  data-i18n="aboutPrivacy"
+                  data-docs="install/updates#statistics"
+                  href="https://proanima.github.io/Arkvory/install/updates#statistics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Privacy</a
+                >
+              </li>
+            </ul>
+            <p>
+              <button id="about-copy" type="button" class="secondary" data-i18n="aboutCopy">
+                Copy details
+              </button>
+              <output id="about-status" class="hint" aria-live="polite"></output>
+            </p>
+            <pre id="about-details" class="about-details"></pre>
+          </section>
+        </section>
         <noscript data-i18n="noScript">Enable JavaScript to use the storage console.</noscript>
       </main>
       <footer>
         <span data-i18n="productName">ProAnima Arkvory</span
-        ><span data-i18n="copyright">© Ian Panaev · ProAnimaStudio</span>
+        ><span data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</span>
       </footer>
     </div>
   </body>

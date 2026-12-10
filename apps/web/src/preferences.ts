@@ -12,16 +12,30 @@ export function languagePreference(
     typeof browserLanguages === 'string' ? [browserLanguages] : browserLanguages,
   );
 }
-export function readPreference(key: 'theme' | 'language'): string | null {
+/**
+ * Where a preference lives in this browser: the key of ProAnima Brand's `standard.settings`
+ * (rule set-keys), the same in every product and store. Console versions before the brand keys
+ * wrote `arkvory.ui.<name>`; that value is read once more and moved.
+ */
+export const PREFERENCE_KEYS = { theme: 'theme.mode', language: 'language' } as const;
+type PreferenceName = keyof typeof PREFERENCE_KEYS;
+const LEGACY_PREFIX = 'arkvory.ui.';
+
+export function readPreference(name: PreferenceName): string | null {
   try {
-    return localStorage.getItem(`arkvory.ui.${key}`);
+    const value = localStorage.getItem(PREFERENCE_KEYS[name]);
+    if (value !== null) return value;
+    const legacy = localStorage.getItem(`${LEGACY_PREFIX}${name}`);
+    if (legacy !== null) savePreference(name, legacy);
+    return legacy;
   } catch {
     return null;
   }
 }
-export function savePreference(key: 'theme' | 'language', value: string) {
+export function savePreference(name: PreferenceName, value: string) {
   try {
-    localStorage.setItem(`arkvory.ui.${key}`, value);
+    localStorage.setItem(PREFERENCE_KEYS[name], value);
+    localStorage.removeItem(`${LEGACY_PREFIX}${name}`);
   } catch {
     /* Preferences are optional in restricted browsers. */
   }

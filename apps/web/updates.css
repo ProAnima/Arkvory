@@ -102,3 +102,52 @@
     flex: 1 1 100%;
   }
 }
+/* Settings and About (brand rules set-order, about-content): one card per section. */
+.settings-section > h2 {
+  margin-bottom: var(--space-3);
+}
+.settings-section > .hint + p {
+  margin-top: var(--space-3);
+}
+.settings-field {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.about-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.about-identity p {
+  display: grid;
+}
+.about-name {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+.about-by {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.about-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+.about-details {
+  margin-top: var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}

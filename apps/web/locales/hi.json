@@ -940,8 +940,8 @@
     "text": "पिछली जाँच"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "अभी जाँचें"
+    "en": "Check for updates",
+    "text": "अपडेट जांचें"
   },
   "updateInstall": {
     "en": "Install update",
@@ -2232,8 +2232,8 @@
     "text": "PROANIMA STUDIO"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3080,8 +3080,8 @@
     "text": "डार्क"
   },
   "system": {
-    "en": "System",
-    "text": "सिस्टम"
+    "en": "Same as system",
+    "text": "सिस्टम के अनुसार"
   },
   "connection": {
     "en": "Repository connection",
@@ -4990,5 +4990,105 @@
   "languageSystem": {
     "en": "Same as system",
     "text": "सिस्टम के अनुसार"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "थीम"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "सामान्य"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "रूप-रंग"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "खाता और लाइसेंस"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "उन्नत"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "परिचय"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "सेटिंग्स रीसेट करें"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "बीटा"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "संस्करण {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "उत्पाद की वेबसाइट"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "नया क्या है"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "तृतीय-पक्ष लाइसेंस"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "कानूनी जानकारी"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "गोपनीयता"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "विवरण कॉपी करें"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "सेटिंग्स"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "मॉड्यूल और लाइसेंस प्रबंधित करें"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "अपडेट प्रबंधित करें"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "आँकड़े प्रबंधित करें"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "यह ब्राउज़र केवल कंसोल की भाषा और थीम सहेजता है, आपके खाते या रिपॉज़िटरी के बारे में कुछ नहीं।"
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "इस ब्राउज़र में भाषा और थीम अपने डिफ़ॉल्ट पर लौट आएँगे। रिपॉज़िटरी, फ़ाइलें और खाते जैसे हैं वैसे ही रहेंगे।"
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "जानकारी कॉपी हो गई।"
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "कॉपी नहीं हो सका। नीचे दी गई जानकारी चुनें और कॉपी करें।"
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }
