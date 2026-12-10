@@ -28,5 +28,14 @@
   "aboutLegal": "about.legal",
   "aboutPrivacy": "about.privacy",
   "aboutCopy": "about.copy",
-  "reportOpen": "feedback.title"
+  "reportOpen": "feedback.title",
+  "licenseValid": "licence.state.active",
+  "licenseOfflineGrace": "licence.state.offline",
+  "licenseGrace": "licence.state.grace",
+  "licenseMismatch": "licence.state.mismatch",
+  "licenseExpired": "licence.state.expired",
+  "reportMessage": "feedback.message",
+  "reportEmail": "feedback.email",
+  "reportSend": "feedback.send",
+  "reportSent": "feedback.sent"
 }

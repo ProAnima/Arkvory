@@ -24,8 +24,8 @@
     "text": "このサーバーではフィードバックが無効になっています。代わりにinfo@proanima.netまでご連絡ください。"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "現在、サーバーからProAnimaStudioに接続できません。後でもう一度お試しいただくか、info@proanima.netまでご連絡ください。"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "現在、サーバーからProAnima Studioに接続できません。後でもう一度お試しいただくか、info@proanima.netまでご連絡ください。"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,8 +964,8 @@
     "text": "設定を保存"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "チャネル：{channel}。バージョンはProAnimaStudioのハブで承認されます。GitHubは、ハブに接続できない場合にのみ使用されます。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "チャネル：{channel}。バージョンはProAnima Studioのハブで承認されます。GitHubは、ハブに接続できない場合にのみ使用されます。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "フィードバック"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudioへのフィードバック"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studioへのフィードバック"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "メッセージはProAnimaStudioのハブを経由してArkvoryの開発者に届きます。送信されるのは、このフォームに表示されている内容だけです。"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "メッセージはProAnima Studioのハブを経由してArkvoryの開発者に届きます。送信されるのは、このフォームに表示されている内容だけです。"
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "何が起きたか、または何を改善すべきかを教えてください"
+    "en": "What happened or what could be better",
+    "text": "起きたこと、または改善できること"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "返信用のメールアドレス（省略可）"
+    "en": "Reply address, optional",
+    "text": "返信先アドレス（任意）"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,8 +2160,8 @@
     "text": "ログ"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "このページのログ — エントリ数：{count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "このページのログ（エントリ数：{count}）"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2188,8 +2188,8 @@
     "text": "送信しています…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "ありがとうございます。メッセージを送信しました。参照番号：{id}"
+    "en": "Message sent. Reference: {id}.",
+    "text": "メッセージを送信しました。受付番号：{id}。"
   },
   "reportClose": {
     "en": "Close",
@@ -4796,20 +4796,20 @@
     "text": "期限なし"
   },
   "licenseValid": {
-    "en": "Valid",
+    "en": "Active",
     "text": "有効"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "オフライン、猶予期間内"
+    "en": "Licence server unreachable",
+    "text": "ライセンスサーバーに接続できません"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "期間終了、更新猶予中"
+    "en": "Grace period",
+    "text": "猶予期間"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "別のインストールのものです"
+    "en": "Does not match this installation",
+    "text": "このインストールには対応していません"
   },
   "licenseExpired": {
     "en": "Expired",

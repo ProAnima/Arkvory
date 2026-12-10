@@ -74,6 +74,13 @@
   --topbar-height: 3.25rem;
   --content-max: 92rem;
   --page-gutter: clamp(1rem, 2vw, 1.5rem);
+  /* Safe area of the screen (ProAnima Brand sys-edge): notch, rounded corners, gesture bar.
+     Backgrounds run under it; text and controls stay inside. Sides use the larger inset. */
+  --pa-safe-top: env(safe-area-inset-top, 0px);
+  --pa-safe-right: env(safe-area-inset-right, 0px);
+  --pa-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pa-safe-left: env(safe-area-inset-left, 0px);
+  --pa-safe-x: max(var(--pa-safe-left), var(--pa-safe-right));
   --panel-padding: 1rem;
   /* One rhythm between the cards and notices of a screen. */
   --section-gap: var(--space-3);

@@ -24,8 +24,8 @@
     "text": "이 서버에서는 피드백이 꺼져 있습니다. 대신 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "지금은 서버가 ProAnimaStudio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "지금은 서버가 ProAnima Studio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,8 +964,8 @@
     "text": "설정 저장"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "채널: {channel}. 버전은 ProAnimaStudio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "채널: {channel}. 버전은 ProAnima Studio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "피드백"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudio에 피드백 보내기"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studio에 피드백 보내기"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "메시지는 ProAnimaStudio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "메시지는 ProAnima Studio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "어떤 문제가 있었나요? 또는 무엇이 더 나아지면 좋을까요?"
+    "en": "What happened or what could be better",
+    "text": "무슨 일이 있었는지, 무엇을 개선하면 좋을지"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "회신받을 이메일(선택 사항)"
+    "en": "Reply address, optional",
+    "text": "회신 주소(선택 사항)"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,8 +2160,8 @@
     "text": "로그"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "이 페이지의 로그 — 항목: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "이 페이지의 로그(항목: {count})"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2188,8 +2188,8 @@
     "text": "보내는 중…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "감사합니다! 메시지를 보냈습니다. 참조 번호: {id}"
+    "en": "Message sent. Reference: {id}.",
+    "text": "메시지를 보냈습니다. 접수 번호: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -4796,20 +4796,20 @@
     "text": "종료일 없음"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "유효"
+    "en": "Active",
+    "text": "활성"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "오프라인, 유예 기간 내"
+    "en": "Licence server unreachable",
+    "text": "라이선스 서버에 연결할 수 없음"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "기간 종료, 갱신 유예 중"
+    "en": "Grace period",
+    "text": "유예 기간"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "다른 설치에 속함"
+    "en": "Does not match this installation",
+    "text": "이 설치와 맞지 않음"
   },
   "licenseExpired": {
     "en": "Expired",

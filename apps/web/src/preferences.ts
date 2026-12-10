@@ -47,4 +47,21 @@ export function applyTheme(theme: Theme) {
         ? 'dark'
         : 'light'
       : theme;
+  syncThemeColor();
+}
+/**
+ * The browser and system bars take the canvas of the theme in use (ProAnima Brand sys-edge-bars).
+ * The colour comes from the tokens, so the page carries no colour of its own: before the
+ * stylesheet arrives the property is empty and the console calls this again once it starts.
+ */
+export function syncThemeColor() {
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim();
+  if (color === '') return;
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta === null) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+  }
+  meta.content = color;
 }

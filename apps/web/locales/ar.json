@@ -24,8 +24,8 @@
     "text": "الملاحظات معطّلة على هذا الخادم. راسلنا بدلًا من ذلك على info@proanima.net."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "يتعذّر على الخادم الوصول إلى ProAnimaStudio حاليًا. حاول لاحقًا أو راسلنا على info@proanima.net."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "يتعذّر على الخادم الوصول إلى ProAnima Studio حاليًا. حاول لاحقًا أو راسلنا على info@proanima.net."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,8 +964,8 @@
     "text": "حفظ الإعدادات"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnimaStudio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnima Studio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "الملاحظات"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ملاحظات إلى ProAnimaStudio"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ملاحظات إلى ProAnima Studio"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "تصل رسالتك إلى مطوّري Arkvory عبر مركز ProAnimaStudio. ولا يُرسل إلا ما يظهر في هذا النموذج."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "تصل رسالتك إلى مطوّري Arkvory عبر مركز ProAnima Studio. ولا يُرسل إلا ما يظهر في هذا النموذج."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "ماذا حدث، أو ما الذي ينبغي أن يعمل بشكل أفضل؟"
+    "en": "What happened or what could be better",
+    "text": "ما الذي حدث أو ما الذي يمكن تحسينه"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "البريد الإلكتروني للرد (اختياري)"
+    "en": "Reply address, optional",
+    "text": "عنوان للرد، اختياري"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,8 +2160,8 @@
     "text": "السجلات"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "سجل هذه الصفحة — الإدخالات: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "سجل هذه الصفحة، الإدخالات: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2188,8 +2188,8 @@
     "text": "جارٍ الإرسال…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "شكرًا لك! أُرسلت رسالتك، ورقمها المرجعي {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "تم إرسال الرسالة. الرقم المرجعي: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -4796,24 +4796,24 @@
     "text": "بلا تاريخ انتهاء"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "صالح"
+    "en": "Active",
+    "text": "نشط"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "غير متصل، ضمن فترة السماح"
+    "en": "Licence server unreachable",
+    "text": "تعذّر الاتصال بخادم التراخيص"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "انتهت المدة، فترة سماح للتجديد"
+    "en": "Grace period",
+    "text": "فترة سماح"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "يخص تثبيتًا آخر"
+    "en": "Does not match this installation",
+    "text": "لا يطابق هذا التثبيت"
   },
   "licenseExpired": {
     "en": "Expired",
-    "text": "منتهٍ"
+    "text": "منتهي الصلاحية"
   },
   "licenseRevoked": {
     "en": "Revoked",

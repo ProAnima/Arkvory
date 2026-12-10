@@ -44,6 +44,17 @@ export async function exerciseSettings(page) {
   await page.waitForFunction(() => document.documentElement.lang === 'de');
   await page.locator('#settings-theme').selectOption('dark');
   assert.equal(await page.locator('#theme').inputValue(), 'dark');
+  // The browser bar takes the canvas of the theme in use, whatever the system says (sys-edge-bars).
+  assert.deepEqual(
+    await page.evaluate(() => {
+      const canvas = getComputedStyle(document.documentElement).getPropertyValue('--color-bg');
+      const bars = [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) =>
+        meta.getAttribute('content'),
+      );
+      return { canvas: canvas.trim(), bars };
+    }),
+    { canvas: '#0b0f1e', bars: ['#0b0f1e'] },
+  );
   assert.deepEqual(
     await page.evaluate(() => [
       localStorage.getItem('language'),

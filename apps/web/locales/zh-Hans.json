@@ -24,8 +24,8 @@
     "text": "此服务器已关闭反馈功能。请改为发送邮件至 info@proanima.net。"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "服务器目前无法连接 ProAnimaStudio。请稍后重试，或发送邮件至 info@proanima.net。"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "服务器目前无法连接 ProAnima Studio。请稍后重试，或发送邮件至 info@proanima.net。"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,8 +964,8 @@
     "text": "保存设置"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "通道：{channel}。版本由 ProAnimaStudio 中心审核批准；仅当无法连接中心时才使用 GitHub。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "通道：{channel}。版本由 ProAnima Studio 中心审核批准；仅当无法连接中心时才使用 GitHub。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "反馈"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "向 ProAnimaStudio 反馈"
+    "en": "Feedback to ProAnima Studio",
+    "text": "向 ProAnima Studio 反馈"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "您的消息将通过 ProAnimaStudio 中心发送给 Arkvory 的开发人员。只会发送此表单中显示的内容。"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "您的消息将通过 ProAnima Studio 中心发送给 Arkvory 的开发人员。只会发送此表单中显示的内容。"
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "发生了什么问题，或者哪些地方可以改进？"
+    "en": "What happened or what could be better",
+    "text": "发生了什么，或有哪些可以改进"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "回复邮箱（可选）"
+    "en": "Reply address, optional",
+    "text": "回复地址（可选）"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,7 +2160,7 @@
     "text": "日志"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
+    "en": "Log of this page, entries: {count}",
     "text": "此页面的日志（共 {count} 条）"
   },
   "reportServerLog": {
@@ -2188,8 +2188,8 @@
     "text": "正在发送…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "谢谢！您的消息已发送，编号为 {id}。"
+    "en": "Message sent. Reference: {id}.",
+    "text": "消息已发送。编号：{id}。"
   },
   "reportClose": {
     "en": "Close",
@@ -4796,20 +4796,20 @@
     "text": "无截止日期"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "有效"
+    "en": "Active",
+    "text": "已激活"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "离线，处于宽限期内"
+    "en": "Licence server unreachable",
+    "text": "无法连接许可证服务器"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "期限已到，续期宽限中"
+    "en": "Grace period",
+    "text": "宽限期"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "属于另一个安装"
+    "en": "Does not match this installation",
+    "text": "与此安装不匹配"
   },
   "licenseExpired": {
     "en": "Expired",

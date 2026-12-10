@@ -24,8 +24,8 @@
     "text": "O feedback está desativado neste servidor. Em vez disso, escreva para info@proanima.net."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "No momento, o servidor não consegue se conectar à ProAnimaStudio. Tente novamente mais tarde ou escreva para info@proanima.net."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "No momento, o servidor não consegue se conectar à ProAnima Studio. Tente novamente mais tarde ou escreva para info@proanima.net."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -964,8 +964,8 @@
     "text": "Salvar configurações"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "Canal: {channel}. As versões são aprovadas no hub da ProAnimaStudio; o GitHub é usado somente quando o hub está inacessível."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "Canal: {channel}. As versões são aprovadas no hub da ProAnima Studio; o GitHub é usado somente quando o hub está inacessível."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "Feedback"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "Feedback para a ProAnimaStudio"
+    "en": "Feedback to ProAnima Studio",
+    "text": "Feedback para a ProAnima Studio"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "Sua mensagem chega aos desenvolvedores do Arkvory pelo hub da ProAnimaStudio. Só é enviado o que este formulário mostra."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "Sua mensagem chega aos desenvolvedores do Arkvory pelo hub da ProAnima Studio. Só é enviado o que este formulário mostra."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "O que aconteceu ou o que deveria funcionar melhor?"
+    "en": "What happened or what could be better",
+    "text": "O que aconteceu ou o que poderia melhorar"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "E-mail para resposta (opcional)"
+    "en": "Reply address, optional",
+    "text": "Endereço para resposta, opcional"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,8 +2160,8 @@
     "text": "Logs"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "Log desta página — entradas: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "Log desta página, entradas: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2188,8 +2188,8 @@
     "text": "Enviando…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "Obrigado! Sua mensagem foi enviada; referência {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "Mensagem enviada. Protocolo: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -4796,20 +4796,20 @@
     "text": "Sem data de término"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "Válida"
+    "en": "Active",
+    "text": "Ativa"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "Offline, dentro do período de carência"
+    "en": "Licence server unreachable",
+    "text": "Servidor de licenças inacessível"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "Prazo encerrado, carência de renovação"
+    "en": "Grace period",
+    "text": "Período de carência"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "Pertence a outra instalação"
+    "en": "Does not match this installation",
+    "text": "Não corresponde a esta instalação"
   },
   "licenseExpired": {
     "en": "Expired",
