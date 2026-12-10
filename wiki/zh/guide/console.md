@@ -135,7 +135,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ## 外观与语言 {#appearance-and-language}
 
-[[ui:theme]] 有三个选项：[[ui:system]]、[[ui:light]] 和 [[ui:dark]]。[[ui:language]] 以各自的名称列出控制台的所有语言：English、Русский、Español、Français、Deutsch、Português、中文、日本語、한국어、हिन्दी 和 العربية。页面会立即切换，无需重新加载，也不会丢失您已输入的内容；阿拉伯语从右向左显示。首次访问时，控制台会遵循浏览器的首选语言，若无匹配则回退到英语。[[ui:help]] 中的 [[ui:helpDocs]] 会用控制台当前的语言打开本文档。浏览器只保存主题和语言，不保存任何关于您的账户或仓库的信息。
+[[ui:theme]] 有三个选项：[[ui:system]]、[[ui:light]] 和 [[ui:dark]]。[[ui:language]] 的第一项是默认的 [[ui:languageSystem]]：控制台遵循浏览器的首选语言，若无匹配则回退到英语。其后以各自的名称列出控制台的所有语言：Русский、English、Deutsch、Français、Español、Português (Brasil)、简体中文、日本語、한국어、हिन्दी 和 العربية。页面会立即切换，无需重新加载，也不会丢失您已输入的内容；阿拉伯语从右向左显示。[[ui:help]] 中的 [[ui:helpDocs]] 会用控制台当前的语言打开本文档。浏览器只保存主题和语言，不保存任何关于您的账户或仓库的信息。
 
 ## 相关页面 {#related-pages}
 

@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+  "consent.no": "Do not send",
+  "consent.title": "Help improve {product}?",
+  "consent.yes": "Send statistics",
+  "settings.language.label": "Language",
+  "settings.language.system": "Same as system",
+  "settings.section.privacy": "Privacy",
+  "settings.statistics.enabled.label": "Send usage statistics",
+  "settings.statistics.hint": "Version, system, launches and session length. No files, names or addresses."
+}

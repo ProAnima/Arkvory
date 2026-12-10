@@ -4986,5 +4986,9 @@
   "consentNo": {
     "en": "Do not send",
     "text": "보내지 않기"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "시스템 설정과 동일"
   }
 }

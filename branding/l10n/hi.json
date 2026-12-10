@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product} स्टूडियो को गुमनाम आंकड़े भेज सकता है: संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते कभी नहीं भेजे जाते। आप इसे सेटिंग्स में बदल सकते हैं।",
+  "consent.no": "न भेजें",
+  "consent.title": "क्या आप {product} को बेहतर बनाने में मदद करेंगे?",
+  "consent.yes": "आंकड़े भेजें",
+  "settings.language.label": "भाषा",
+  "settings.language.system": "सिस्टम के अनुसार",
+  "settings.section.privacy": "गोपनीयता",
+  "settings.statistics.enabled.label": "उपयोग के आंकड़े भेजें",
+  "settings.statistics.hint": "संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते नहीं।"
+}

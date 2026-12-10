@@ -137,7 +137,7 @@ Depois de entrar, o botão [[ui:reportOpen]] envia uma mensagem para a ProAnimaS
 
 ## Aparência e idioma {#appearance-and-language}
 
-A opção [[ui:theme]] tem três valores: [[ui:system]], [[ui:light]] e [[ui:dark]]. A lista [[ui:language]] mostra todos os idiomas do console pelo nome próprio de cada um: English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी e العربية. A página muda na hora, sem recarregar e sem perder o que você digitou; em árabe, ela é lida da direita para a esquerda. Na primeira visita, o console segue os idiomas do navegador e, se nenhum estiver disponível, usa o inglês. O link [[ui:helpDocs]] em [[ui:help]] abre esta documentação no idioma do console. O navegador salva apenas o tema e o idioma, nada sobre sua conta ou seus repositórios.
+A opção [[ui:theme]] tem três valores: [[ui:system]], [[ui:light]] e [[ui:dark]]. A lista [[ui:language]] começa com [[ui:languageSystem]], a opção padrão: o console segue os idiomas do navegador e, se nenhum estiver disponível, usa o inglês. Depois vêm todos os idiomas do console pelo nome próprio de cada um: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी e العربية. A página muda na hora, sem recarregar e sem perder o que você digitou; em árabe, ela é lida da direita para a esquerda. O link [[ui:helpDocs]] em [[ui:help]] abre esta documentação no idioma do console. O navegador salva apenas o tema e o idioma, nada sobre sua conta ou seus repositórios.
 
 ## Páginas relacionadas {#related-pages}
 

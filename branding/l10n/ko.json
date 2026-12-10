@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product}은(는) 익명 통계를 스튜디오에 보낼 수 있습니다: 버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 절대 보내지 않습니다. 이 선택은 설정에서 바꿀 수 있습니다.",
+  "consent.no": "보내지 않기",
+  "consent.title": "{product} 개선에 도움을 주시겠습니까?",
+  "consent.yes": "통계 보내기",
+  "settings.language.label": "언어",
+  "settings.language.system": "시스템 설정과 동일",
+  "settings.section.privacy": "개인정보 보호",
+  "settings.statistics.enabled.label": "사용 통계 보내기",
+  "settings.statistics.hint": "버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 포함되지 않습니다."
+}

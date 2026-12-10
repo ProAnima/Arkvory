@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product} puede enviar estadísticas anónimas al estudio: versión, sistema, inicios y duración de las sesiones. Nunca se envían archivos, nombres ni direcciones. Puede cambiarlo en la configuración.",
+  "consent.no": "No enviar",
+  "consent.title": "¿Quiere ayudar a mejorar {product}?",
+  "consent.yes": "Enviar estadísticas",
+  "settings.language.label": "Idioma",
+  "settings.language.system": "Igual que el sistema",
+  "settings.section.privacy": "Privacidad",
+  "settings.statistics.enabled.label": "Enviar estadísticas de uso",
+  "settings.statistics.hint": "Versión, sistema, inicios y duración de las sesiones. Sin archivos, nombres ni direcciones."
+}

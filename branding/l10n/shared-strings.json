@@ -1,0 +1,11 @@
+{
+  "language": "settings.language.label",
+  "languageSystem": "settings.language.system",
+  "privacy": "settings.section.privacy",
+  "privacyStatistics": "settings.statistics.enabled.label",
+  "privacyStatisticsHint": "settings.statistics.hint",
+  "consentTitle": "consent.title",
+  "consentBody": "consent.body",
+  "consentYes": "consent.yes",
+  "consentNo": "consent.no"
+}

@@ -4986,5 +4986,9 @@
   "consentNo": {
     "en": "Do not send",
     "text": "न भेजें"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "सिस्टम के अनुसार"
   }
 }

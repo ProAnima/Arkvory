@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product} は匿名の統計をスタジオに送信できます。内容はバージョン、システム、起動回数、セッションの長さです。ファイル、名前、アドレスは送信されません。この設定はあとから変更できます。",
+  "consent.no": "送信しない",
+  "consent.title": "{product} の改善にご協力いただけますか？",
+  "consent.yes": "統計を送信する",
+  "settings.language.label": "言語",
+  "settings.language.system": "システムと同じ",
+  "settings.section.privacy": "プライバシー",
+  "settings.statistics.enabled.label": "使用統計を送信",
+  "settings.statistics.hint": "バージョン、システム、起動回数、セッションの長さ。ファイル、名前、アドレスは含みません。"
+}

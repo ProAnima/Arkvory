@@ -1,0 +1,11 @@
+{
+  "consent.body": "{product} 可以向工作室发送匿名统计：版本、系统、启动次数和会话时长。绝不发送文件、姓名和地址。您可以在设置中更改此选项。",
+  "consent.no": "不发送",
+  "consent.title": "帮助改进 {product}？",
+  "consent.yes": "发送统计",
+  "settings.language.label": "语言",
+  "settings.language.system": "跟随系统",
+  "settings.section.privacy": "隐私",
+  "settings.statistics.enabled.label": "发送使用统计",
+  "settings.statistics.hint": "版本、系统、启动次数和会话时长。不含文件、姓名和地址。"
+}

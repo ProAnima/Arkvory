@@ -1,0 +1,11 @@
+{
+  "consent.body": "يمكن لـ {product} إرسال إحصاءات مجهولة الهوية إلى الاستوديو: الإصدار والنظام ومرات التشغيل ومدة الجلسات. لا تُرسَل الملفات والأسماء والعناوين أبدًا. يمكن تغيير ذلك من الإعدادات.",
+  "consent.no": "عدم الإرسال",
+  "consent.title": "المساعدة في تحسين {product}؟",
+  "consent.yes": "إرسال الإحصاءات",
+  "settings.language.label": "اللغة",
+  "settings.language.system": "مثل النظام",
+  "settings.section.privacy": "الخصوصية",
+  "settings.statistics.enabled.label": "إرسال إحصاءات الاستخدام",
+  "settings.statistics.hint": "الإصدار والنظام ومرات التشغيل ومدة الجلسات. من دون ملفات أو أسماء أو عناوين."
+}

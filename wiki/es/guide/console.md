@@ -135,7 +135,7 @@ Después de iniciar sesión, el botón [[ui:reportOpen]] envía un mensaje a Pro
 
 ## Apariencia e idioma {#appearance-and-language}
 
-El control [[ui:theme]] tiene tres opciones: [[ui:system]], [[ui:light]] y [[ui:dark]]. El control [[ui:language]] enumera todos los idiomas de la consola con su propio nombre: English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी y العربية. La página cambia al instante, sin recargarse y sin perder lo que haya escrito; en árabe se lee de derecha a izquierda. En la primera visita, la consola sigue los idiomas del navegador y, si ninguno coincide, recurre al inglés. El botón [[ui:helpDocs]] de la sección [[ui:help]] abre esta documentación en el idioma de la consola. El navegador guarda solo el tema y el idioma, nada sobre su cuenta ni sobre sus repositorios.
+El control [[ui:theme]] tiene tres opciones: [[ui:system]], [[ui:light]] y [[ui:dark]]. El control [[ui:language]] empieza por [[ui:languageSystem]], la opción predeterminada: la consola sigue los idiomas del navegador y, si ninguno coincide, recurre al inglés. Después enumera todos los idiomas de la consola con su propio nombre: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी y العربية. La página cambia al instante, sin recargarse y sin perder lo que haya escrito; en árabe se lee de derecha a izquierda. El botón [[ui:helpDocs]] de la sección [[ui:help]] abre esta documentación en el idioma de la consola. El navegador guarda solo el tema y el idioma, nada sobre su cuenta ni sobre sus repositorios.
 
 ## Páginas relacionadas {#related-pages}
 

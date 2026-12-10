@@ -1,0 +1,22 @@
+{
+  "version": "2.13.1",
+  "codes": ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"],
+  "names": {
+    "ru": "Русский",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "pt-BR": "Português (Brasil)",
+    "zh-Hans": "简体中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "hi": "हिन्दी",
+    "ar": "العربية"
+  },
+  "aliases": {
+    "pt": "pt-BR",
+    "zh": "zh-Hans",
+    "zh-cn": "zh-Hans"
+  }
+}

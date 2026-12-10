@@ -47,12 +47,23 @@ test('portable SDK uploads parts, edits annotations and streams HTTP ranges', as
     assert.match(asset.headers.get('content-security-policy'), /script-src 'self'/);
     assert((await asset.text()).length > 0);
   }
-  // A dictionary of the console is fetched by its two letters; any other name is not a file.
-  const german = await fetch(address + '/console/locales/de.json');
-  assert.equal(german.status, 200);
-  assert.match(german.headers.get('content-type'), /application\/json/);
-  assert.equal(typeof (await german.json()).catalog, 'string');
-  for (const name of ['xx.json', 'DE.json', 'de.js', '..%2Fconsole.js', '%2E%2E%2Fconsole.js'])
+  // A dictionary of the console is fetched by its brand code; any other name is not a file.
+  for (const code of ['de', 'pt-BR', 'zh-Hans']) {
+    const dictionary = await fetch(address + `/console/locales/${code}.json`);
+    assert.equal(dictionary.status, 200, code);
+    assert.match(dictionary.headers.get('content-type'), /application\/json/);
+    assert.equal(typeof (await dictionary.json()).catalog, 'string');
+  }
+  for (const name of [
+    'xx.json',
+    'DE.json',
+    'de.js',
+    'pt.json',
+    'pt-br.json',
+    'zh-Hans-CN.json',
+    '..%2Fconsole.js',
+    '%2E%2E%2Fconsole.js',
+  ])
     assert.equal((await fetch(address + '/console/locales/' + name)).status, 404, name);
   // The flags beside the languages: pictures under the same rule (two letters and .svg).
   const flag = await fetch(address + '/console/flags/gb.svg');

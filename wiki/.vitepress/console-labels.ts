@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as console from '../../apps/web/dist/messages.js';
-import { CODES } from './languages.ts';
+import { LANGUAGES } from './languages.ts';
 
 const locales = join(dirname(fileURLToPath(import.meta.url)), '../../apps/web/locales');
 
@@ -19,14 +19,18 @@ function translated(code: string): Record<string, string> | undefined {
 }
 
 /**
- * The console's texts by language, for `[[ui:key]]` in pages: a page names a button or a
- * screen by the console's own key and shows it as the console does in that language. English
- * and Russian are the console's bundled dictionaries; the others are its locale files.
+ * The console's texts by folder of the site, for `[[ui:key]]` in pages: a page names a button or
+ * a screen by the console's own key and shows it as the console does in that language. English
+ * and Russian are the console's bundled dictionaries; the others are its locale files, named by
+ * the brand's code (`lang`).
  */
 export function dictionaries(): Record<string, Record<string, string>> {
   const bundled = console as unknown as Record<string, Record<string, string> | undefined>;
   const english = bundled['en'] ?? {};
   return Object.fromEntries(
-    CODES.map((code) => [code, { ...english, ...(bundled[code] ?? translated(code) ?? {}) }]),
+    LANGUAGES.map(({ code, lang }) => [
+      code,
+      { ...english, ...(bundled[lang] ?? translated(lang) ?? {}) },
+    ]),
   );
 }

@@ -137,7 +137,7 @@ Une fois connecté, [[ui:reportOpen]] envoie un message à ProAnimaStudio par l�
 
 ## Apparence et langue {#appearance-and-language}
 
-[[ui:theme]] propose trois options : [[ui:system]], [[ui:light]] et [[ui:dark]]. [[ui:language]] liste chaque langue de la console sous son propre nom : English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी et العربية. La page change aussitôt, sans rechargement et sans perdre ce que vous avez saisi ; en arabe, elle se lit de droite à gauche. À la première visite, la console suit les langues du navigateur et se rabat sur l’anglais. [[ui:helpDocs]] dans [[ui:help]] ouvre cette documentation dans la langue de la console. Le navigateur n’enregistre que le thème et la langue, rien sur votre compte ni sur vos dépôts.
+[[ui:theme]] propose trois options : [[ui:system]], [[ui:light]] et [[ui:dark]]. [[ui:language]] commence par [[ui:languageSystem]], le choix par défaut : la console suit les langues du navigateur et se rabat sur l’anglais. Viennent ensuite toutes les langues de la console, chacune sous son propre nom : Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी et العربية. La page change aussitôt, sans rechargement et sans perdre ce que vous avez saisi ; en arabe, elle se lit de droite à gauche. [[ui:helpDocs]] dans [[ui:help]] ouvre cette documentation dans la langue de la console. Le navigateur n’enregistre que le thème et la langue, rien sur votre compte ni sur vos dépôts.
 
 ## Pages associées {#related-pages}
 

@@ -1,9 +1,19 @@
 import { en, ru, dictionaryFrom, isMessageKey, translate } from './messages.js';
 import type { Dictionary, MessageKey } from './messages.js';
-import { directionOf, intlOf, type Language } from './languages.js';
+import {
+  SYSTEM,
+  directionOf,
+  docsFolderOf,
+  intlOf,
+  matchLanguage,
+  type Language,
+} from './languages.js';
 import { languagePreference, readPreference, savePreference } from './preferences.js';
 import { presentAction } from './action-presentation.js';
 import { relativeParts } from './relative-time.js';
+/** What the person chose: a language, or `system` (the default) to follow the browser. */
+export type LanguageChoice = Language | typeof SYSTEM;
+let choice: LanguageChoice = choiceOf(readPreference('language'));
 let language: Language = languagePreference(readPreference('language'), navigator.languages);
 // English and Russian are in the bundle; another language is fetched once, when first chosen.
 const dictionaries = new Map<Language, Dictionary>([
@@ -20,7 +30,11 @@ export function onLanguageChange(listener: () => void) {
 /** The documentation site; English at its root, another language in its own folder. */
 const DOCUMENTATION = 'https://proanima.github.io/Arkvory/';
 export function documentationUrl(value: Language, page = '') {
-  return `${DOCUMENTATION}${value === 'en' ? '' : `${value}/`}${page}`;
+  return `${DOCUMENTATION}${value === 'en' ? '' : `${docsFolderOf(value)}/`}${page}`;
+}
+/** A saved language (one saved before the brand's codes, `pt` or `zh`, too); else `system`. */
+function choiceOf(saved: string | null): LanguageChoice {
+  return matchLanguage(saved) ?? SYSTEM;
 }
 function text(node: HTMLElement, value: string) {
   // Progress updates must not replace unchanged live-region text or disturb text selection.
@@ -189,11 +203,12 @@ async function fetchDictionary(value: Language): Promise<Dictionary> {
   return dictionaryFrom(await response.json());
 }
 /**
- * Shows the console in a language and remembers the choice. A bundled or already fetched
- * dictionary applies at once; otherwise false when it cannot be fetched (the page stays as it
- * is) or when a later choice was made while it loaded.
+ * Shows the console in a language, or in the browser's for `system`, and remembers the choice. A
+ * bundled or already fetched dictionary applies at once; otherwise false when it cannot be
+ * fetched (the page stays as it is) or when a later choice was made while it loaded.
  */
-export async function setLanguage(value: Language): Promise<boolean> {
+export async function setLanguage(chosen: LanguageChoice): Promise<boolean> {
+  const value = chosen === SYSTEM ? languagePreference(null, navigator.languages) : chosen;
   const request = ++requests;
   let next = dictionaries.get(value);
   if (!next) {
@@ -205,16 +220,21 @@ export async function setLanguage(value: Language): Promise<boolean> {
     dictionaries.set(value, next);
   }
   if (request !== requests) return false;
+  choice = chosen;
   apply(value, next);
-  savePreference('language', value);
+  savePreference('language', chosen);
   return true;
 }
 /** The saved or browser language; English this time when its dictionary cannot be fetched. */
 export async function initializeLanguage(): Promise<Language> {
-  if (await setLanguage(language)) return language;
+  if (await setLanguage(choice)) return language;
   apply('en', en);
   return 'en';
 }
 export function currentLanguage(): Language {
   return language;
+}
+/** The language the person chose, or `system` while the console follows the browser. */
+export function currentChoice(): LanguageChoice {
+  return choice;
 }
