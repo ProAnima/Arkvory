@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "설정 저장"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "ProAnimaStudio에 익명 통계 보내기"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "채널: {channel}. 버전은 ProAnimaStudio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다. 통계에는 임의의 설치 ID, 버전, 시스템, 설치된 업데이트만 포함되며 이름, 주소, 콘텐츠는 포함되지 않습니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
+    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "채널: {channel}. 버전은 ProAnimaStudio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -4958,5 +4954,37 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "사용량을 읽을 수 없는 저장소 {count}개는 합계에서 빠졌습니다."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "개인정보 보호"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "사용 통계 보내기"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 포함되지 않습니다."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "업데이트 확인은 별도로 작동하며 버전, 시스템, 업데이트 채널을 보냅니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "{product} 개선에 도움을 주시겠습니까?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product}은(는) 익명 통계를 스튜디오에 보낼 수 있습니다: 버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 절대 보내지 않습니다. 이 선택은 설정에서 바꿀 수 있습니다."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "통계 보내기"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "보내지 않기"
   }
 }

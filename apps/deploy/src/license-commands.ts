@@ -1,7 +1,7 @@
 import { chmod, chown, mkdir, stat } from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
 import { inside, jsonFile } from './files.js';
-import { installId } from './hub-settings.js';
+import { licenceInstallId } from './hub-settings.js';
 import { parseInstallation } from './model.js';
 import { DeploymentCommandFailed, command, commandOutput } from './process.js';
 
@@ -121,7 +121,7 @@ export async function licenseCommand(args: readonly string[]): Promise<void> {
     );
   await prepareLicenceDirectory(invocation.root);
   // The id an activation binds to; created here if the installation never had one.
-  await installId(invocation.root);
+  await licenceInstallId(invocation.root);
   const launcher = join(
     invocation.root,
     'releases',

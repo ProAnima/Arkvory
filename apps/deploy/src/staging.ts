@@ -9,7 +9,8 @@ import { GitHubReleases } from './github.js';
 import type { ReleaseAssets, ReleaseSource } from './github.js';
 import { HubReleases } from './hub.js';
 import type { HubClient } from './hub.js';
-import { hubSettings, installId } from './hub-settings.js';
+import { hubSettings } from './hub-settings.js';
+import { statisticsId } from './statistics-consent.js';
 import { report } from './output.js';
 import { ReleaseHttpError } from './release-http.js';
 import { releaseKeys } from './release-keys.js';
@@ -28,7 +29,7 @@ export async function hubClient(root: string): Promise<HubClient | null> {
   if (settings.url === null) return null;
   return {
     settings: { ...settings, url: settings.url },
-    installId: settings.statistics ? await installId(root) : null,
+    installId: statisticsId(settings.statistics),
   };
 }
 /** No answer at all, or a server failure: the only cases in which GitHub replaces the hub. */

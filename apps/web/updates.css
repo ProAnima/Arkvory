@@ -63,7 +63,8 @@
   justify-content: flex-end;
   margin-bottom: 0;
 }
-#update-confirm {
+#update-confirm,
+#statistics-consent {
   max-width: min(var(--update-dialog-width), calc(100vw - var(--space-8)));
   padding: var(--panel-padding);
   background: var(--color-surface);
@@ -72,15 +73,24 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
-#update-confirm::backdrop {
+#update-confirm::backdrop,
+#statistics-consent::backdrop {
   background: var(--color-update-backdrop);
 }
-#update-confirm .form-actions {
+#update-confirm .form-actions,
+#statistics-consent .form-actions {
   display: flex;
   justify-content: end;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-6);
+}
+/* Two equal answers (brand rule stat-consent): same class, same width, neither preselected. */
+#statistics-consent .consent-actions > button {
+  flex: 1 1 0;
+}
+.privacy-card > .hint {
+  margin-top: var(--space-3);
 }
 @media (max-width: 760px) {
   /* The icon stays beside the message; the action takes its own full row. */

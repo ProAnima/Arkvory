@@ -39,7 +39,6 @@ export class UpdateSettingsForm {
         expectedRevision: snapshot.revision,
         automatic: this.automatic.checked,
         hourUTC: Number(this.hour.value),
-        ...(snapshot.statistics === undefined ? {} : { statistics: snapshot.statistics }),
       });
     };
     element('fleet-update-check', HTMLButtonElement).onclick = () => {

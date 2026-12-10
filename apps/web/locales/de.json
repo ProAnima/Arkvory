@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "Einstellungen speichern"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "Anonyme Statistiken an ProAnimaStudio senden"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnimaStudio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist. Statistiken: eine zufällige Installations-ID, Version, System und installierte Updates – keine Namen, Adressen oder Inhalte. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
+    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnimaStudio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -4958,5 +4954,37 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "Die Summen lassen {count} Repositorys aus, deren Nutzung nicht gelesen werden konnte."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "Datenschutz"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "Nutzungsstatistiken senden"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "Version, System, Starts und Sitzungsdauer. Keine Dateien, Namen oder Adressen."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "Die Suche nach Updates läuft getrennt davon und überträgt Version, System und Update-Kanal. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "Möchten Sie helfen, {product} zu verbessern?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} kann anonyme Statistiken an das Studio senden: Version, System, Starts und Sitzungsdauer. Dateien, Namen und Adressen werden nie gesendet. Sie können das in den Einstellungen ändern."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "Statistiken senden"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "Nicht senden"
   }
 }

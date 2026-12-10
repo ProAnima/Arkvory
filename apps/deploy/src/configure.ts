@@ -9,7 +9,14 @@ import { Services } from './services.js';
 import { configureTls } from './tls-setup.js';
 import { configureMirror } from './mirror-setup.js';
 import { configureWebhook } from './webhook-setup.js';
-import { hubSettings, hubUrl, saveHubSettings, writeRuntimeHub } from './hub-settings.js';
+import {
+  hubSettings,
+  hubUrl,
+  recordStatistics,
+  saveHubSettings,
+  writeRuntimeHub,
+} from './hub-settings.js';
+import { statisticsChoice } from './statistics-consent.js';
 import { clusterChange, configureCluster } from './cluster-setup.js';
 
 const clusterOptions = ['cluster', 'cluster-resource'];
@@ -171,7 +178,10 @@ async function configureWebhooks(root: string, state: Installation, options: Map
   );
 }
 
-/** The hub of ADR 0060: address or off, update channel, anonymous statistics. */
+/**
+ * The hub of ADR 0060: address or off, update channel. `--statistics` is an administrator's
+ * answer to the statistics question (ADR 0092); main asks it in a terminal when nobody has.
+ */
 async function configureHub(root: string, options: Map<string, string>) {
   const url = options.get('hub-url'),
     channel = options.get('update-channel'),
@@ -186,20 +196,22 @@ async function configureHub(root: string, options: Map<string, string>) {
   if (url !== undefined && options.has('hub-off')) throw new Error('Use --hub-url or --hub-off');
   if (channel !== undefined && channel !== 'stable' && channel !== 'beta')
     throw new Error('--update-channel is stable or beta');
-  if (statistics !== undefined && statistics !== 'on' && statistics !== 'off')
-    throw new Error('--statistics is on or off');
-  const current = await hubSettings(root);
+  const enabled =
+    statistics === undefined ? undefined : statisticsChoice(statistics, '--statistics');
+  const current =
+    enabled === undefined ? await hubSettings(root) : await recordStatistics(root, enabled);
   const next = {
     ...current,
     url: options.has('hub-off') ? null : url === undefined ? current.url : hubUrl(url),
     channel: channel ?? current.channel,
-    statistics: statistics === undefined ? current.statistics : statistics === 'on',
   };
   await saveHubSettings(root, next);
   if (next.url !== current.url) await writeRuntimeHub(root, next.url);
+  const answer =
+    next.statistics.asked === null ? 'not answered, off' : next.statistics.enabled ? 'on' : 'off';
   report(
     'info',
-    `Updates from ${next.url ?? 'GitHub only'} (${next.channel}); anonymous statistics ${next.statistics ? 'on' : 'off'}${next.url !== current.url ? '; console feedback follows after the next service restart' : ''}`,
+    `Updates from ${next.url ?? 'GitHub only'} (${next.channel}); anonymous statistics ${answer}${next.url !== current.url ? '; console feedback follows after the next service restart' : ''}`,
   );
 }
 

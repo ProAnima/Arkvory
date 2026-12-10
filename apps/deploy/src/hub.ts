@@ -5,11 +5,15 @@ import type { ReleaseAssets, ReleaseSource } from './github.js';
 import { ReleaseHttp } from './release-http.js';
 import { releaseKeys } from './release-keys.js';
 import { verifyReleaseSignature } from './release-signature.js';
+import { statisticsId } from './statistics-consent.js';
 import type { ReleaseKey } from './release-signature.js';
 
 export interface HubClient {
   readonly settings: HubSettings & { readonly url: string };
-  /** Sent only with statistics on: without it the hub offers a version only at a full rollout. */
+  /**
+   * The statistics id (`statisticsId`): null until an administrator said yes and after a refusal.
+   * Without it the hub offers a version only at a full rollout.
+   */
   readonly installId: string | null;
 }
 /** The platform names of the hub's update endpoint, as Tauri's updater sends them. */
@@ -80,10 +84,12 @@ export class HubReleases implements ReleaseSource {
 
 /**
  * Anonymous statistics: one `updated` event after an installed update. Best effort and bounded;
- * nothing is sent with statistics off, and a failure never affects the installation.
+ * nothing is sent before an administrator's yes or after a refusal (ADR 0092), and a failure
+ * never affects the installation.
  */
 export async function reportUpdated(hub: HubClient, release: Release): Promise<void> {
-  if (!hub.settings.statistics || !hub.installId) return;
+  const id = statisticsId(hub.settings.statistics);
+  if (!id) return;
   const { target, arch } = hubPlatform();
   const { url, project, channel } = hub.settings;
   try {
@@ -91,7 +97,7 @@ export async function reportUpdated(hub: HubClient, release: Release): Promise<v
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'User-Agent': 'ProAnima-Arkvory-Installer' },
       body: JSON.stringify({
-        install_id: hub.installId,
+        install_id: id,
         version: release.version,
         os: target,
         arch,

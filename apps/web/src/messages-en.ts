@@ -5,6 +5,7 @@ import { interfaceEnglish } from './interface-messages.js';
 import { guideEnglish } from './guide-messages.js';
 import { cleanupEnglish } from './cleanup-messages.js';
 import { updateEnglish } from './update-messages.js';
+import { privacyEnglish } from './privacy-messages.js';
 import { backupEnglish } from './backup-messages.js';
 import { promotionEnglish } from './promotion-messages.js';
 import { errorEnglish } from './error-messages.js';
@@ -22,6 +23,7 @@ export const en = {
   ...interfaceEnglish,
   ...cleanupEnglish,
   ...updateEnglish,
+  ...privacyEnglish,
   ...fleetEnglish,
   ...fleetChangeEnglish,
   ...backupEnglish,

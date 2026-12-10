@@ -22,8 +22,8 @@ Arkvoryには2種類の設定があります。
 | `config/keys.json`                                                             | 回復キーと準備状態確認用キーのSHA-256ハッシュ。キー自体は含みません                                 | [回復キーを置き換える](#replace-recovery-key)場合のみ |
 | `config/bootstrap-token.txt`                                                   | 回復キー                                                                                            | 置き換える場合のみ                                    |
 | `config/health-token.txt`                                                      | インストール用のツールが準備状態チェックに使うキー                                                  | 変更しないでください                                  |
-| `config/hub.json`                                                              | ハブのアドレス、更新チャネル、統計情報の設定                                                        | `configure`                                           |
-| `config/install-id`                                                            | ランダムなインストールID。統計情報が有効な場合にのみハブに送信します                                | 変更しないでください                                  |
+| `config/hub.json`                                                              | ハブのアドレス、更新チャネル、統計情報への回答、統計情報が有効な間はそのインストールID              | `configure`                                           |
+| `config/install-id`                                                            | 有料モジュールのライセンスが紐付くランダムなID。統計情報と一緒に送信することはありません            | 変更しないでください                                  |
 | `config/mirrors/`                                                              | ミラーの一覧と、ワーカーがミラー元にアクセスするためのキー                                          | `configure --mirror`                                  |
 | `config/webhooks/`                                                             | ワーカーが使うサブスクリプション一覧、署名用シークレット、受信側の認証局（CA）証明書                | `configure --webhook`                                 |
 | `installation.json`                                                            | モード、エンジン、自動更新の設定、バージョンの固定、インストール済みのリリース                      | コマンドのみ                                          |

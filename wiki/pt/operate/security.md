@@ -165,7 +165,7 @@ As atualizações são aprovadas no hub da ProAnimaStudio (`https://hub.proanima
 | Evento `updated`           | Após uma atualização instalada, com as estatísticas ativadas | A versão e o ID da instalação                                                                                                                                                                                                                                       |
 | Feedback                   | Somente quando um usuário envia o formulário no console      | O texto, um endereço de email opcional para resposta, até 6 capturas de tela e o log da página do navegador. Um administrador pode acrescentar os últimos 1,5 MiB do log da API e um resumo do sistema. O formulário mostra tudo antes do envio ([[ui:reportShow]]) |
 
-O ID da instalação é um UUID aleatório em `config/install-id`. Não contém nome, endereço ou conteúdo. O projeto informa que o hub não armazena endereços IP, nomes ou conteúdo de arquivos. Sem estatísticas, o ID não é enviado e o hub oferece uma versão somente quando ela é liberada para todas as instalações. O resumo do sistema contém versões, o número do esquema e o estado de atualizações e espelhos, sem endereços ou segredos. O log da API também não tem segredos.
+As estatísticas ficam desativadas até que um administrador as ative: o console e `arkvory configure` perguntam uma vez, e uma instalação sem perguntas as mantém desativadas. Consulte [Estatísticas](../install/updates#statistics). O ID da instalação das estatísticas é um UUID aleatório em `config/hub.json`. Não contém nome, endereço ou conteúdo e é excluído cada vez que as estatísticas são desativadas. O projeto informa que o hub não armazena endereços IP, nomes ou conteúdo de arquivos. Sem estatísticas, o ID não é enviado e o hub oferece uma versão somente quando ela é liberada para todas as instalações. O resumo do sistema contém versões, o número do esquema e o estado de atualizações e espelhos, sem endereços ou segredos. O log da API também não tem segredos.
 
 Para desativar:
 
@@ -174,7 +174,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --statistics off
 sudo arkvory configure --root /opt/proanima-arkvory --hub-off
 ```
 
-- `--statistics off` interrompe o envio do ID da instalação e do evento `updated`. O console tem a mesma opção: [[ui:updateStatistics]] em [[ui:updates]].
+- `--statistics off` interrompe o envio do ID da instalação e do evento `updated`. O console tem a mesma opção: [[ui:privacyStatistics]] em [[ui:privacy]].
 - `--hub-off` interrompe todo contato com o hub. As atualizações passam a vir somente do GitHub, e o feedback do console é desativado após a próxima reinicialização dos serviços. Os usuários recebem o endereço de contato mostrado no console.
 - `--hub-url https://hub.example` aponta o servidor para outro hub. Somente HTTPS, ou HTTP em loopback, é aceito.
 

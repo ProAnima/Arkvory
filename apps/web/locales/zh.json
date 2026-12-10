@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "保存设置"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "向 ProAnimaStudio 发送匿名统计信息"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "通道：{channel}。版本由 ProAnimaStudio 中心审核批准；仅当无法连接中心时才使用 GitHub。统计信息包括随机的安装 ID、版本、系统和已安装的更新，不含名称、地址或内容。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "通道：{channel}。版本由 ProAnimaStudio 中心审核批准；仅当无法连接中心时才使用 GitHub。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -4958,5 +4954,37 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "合计未包含 {count} 个无法读取用量的仓库。"
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "隐私"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "发送使用统计"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "版本、系统、启动次数和会话时长。不含文件、姓名和地址。"
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "更新检查单独进行，会发送版本、系统和更新通道。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "帮助改进 {product}？"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} 可以向工作室发送匿名统计：版本、系统、启动次数和会话时长。绝不发送文件、姓名和地址。您可以在设置中更改此选项。"
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "发送统计"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "不发送"
   }
 }

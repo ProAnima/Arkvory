@@ -8,6 +8,7 @@ export const views = [
   'fleet',
   'cluster',
   'updates',
+  'privacy',
   'modules',
   'capacity',
   'backups',

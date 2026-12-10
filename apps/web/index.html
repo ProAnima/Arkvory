@@ -155,6 +155,16 @@
         </button>
         <button
           type="button"
+          data-nav="privacy"
+          aria-controls="privacy-panel"
+          id="privacy-nav"
+          hidden
+        >
+          <span class="nav-icon" data-icon="shield" aria-hidden="true"></span>
+          <span data-i18n="privacy">Конфиденциальность</span>
+        </button>
+        <button
+          type="button"
           data-nav="modules"
           aria-controls="modules-panel"
           id="modules-nav"
@@ -527,15 +537,24 @@
                 ><span data-i18n="updateHour">Час обслуживания (UTC)</span
                 ><select id="update-hour" disabled></select
               ></label>
-              <label id="update-statistics-field" class="check" hidden
-                ><input id="update-statistics" type="checkbox" disabled /><span
-                  data-i18n="updateStatistics"
-                  >Отправлять анонимную статистику в ProAnimaStudio</span
-                ></label
-              >
               <p id="update-hub" class="hint" hidden></p>
               <button class="secondary" data-i18n="updateSave" disabled>Сохранить настройки</button>
             </form>
+          </div>
+        </section>
+        <section id="privacy-panel" data-view="privacy" aria-labelledby="page-title" hidden>
+          <div class="card padded privacy-card">
+            <label class="check"
+              ><input id="privacy-statistics" type="checkbox" role="switch" disabled /><span
+                data-i18n="privacyStatistics"
+                >Отправлять статистику использования</span
+              ></label
+            >
+            <p class="hint" data-i18n="privacyStatisticsHint">
+              Версия, система, запуски и длительность сеансов. Без файлов, имён и адресов.
+            </p>
+            <p class="hint" data-i18n="privacyUpdates"></p>
+            <output id="privacy-status" class="hint" aria-live="polite"></output>
           </div>
         </section>
         <section id="mirrors-panel" data-view="mirrors" aria-labelledby="page-title" hidden>
@@ -1596,6 +1615,40 @@
               </button>
             </div>
           </form>
+        </dialog>
+        <dialog
+          id="statistics-consent"
+          aria-labelledby="statistics-consent-title"
+          aria-describedby="statistics-consent-body"
+        >
+          <h2
+            id="statistics-consent-title"
+            tabindex="-1"
+            autofocus
+            data-i18n="consentTitle"
+            data-param-product="Arkvory"
+          >
+            Помочь улучшить приложение Arkvory?
+          </h2>
+          <p id="statistics-consent-body" data-i18n="consentBody" data-param-product="Arkvory"></p>
+          <p class="hint" data-i18n="privacyUpdates"></p>
+          <div class="form-actions consent-actions">
+            <button
+              id="statistics-consent-yes"
+              type="button"
+              class="secondary"
+              data-i18n="consentYes"
+            >
+              Отправлять статистику</button
+            ><button
+              id="statistics-consent-no"
+              type="button"
+              class="secondary"
+              data-i18n="consentNo"
+            >
+              Не отправлять
+            </button>
+          </div>
         </dialog>
         <dialog id="update-confirm" aria-labelledby="update-confirm-title">
           <h2 id="update-confirm-title"></h2>

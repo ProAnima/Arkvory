@@ -23,7 +23,7 @@ Ein Update ist kein Rolling Update. Die Dienste stoppen für kurze Zeit, und lau
 3. Es stoppt den Backup-Agent, den Worker und die API. Jeder bekommt bis zu 120 Sekunden zum Abschluss.
 4. Es schaltet die Installation auf die neue Version um. Eine Schemaänderung führt jetzt ihre Migration aus.
 5. Es startet die API und den Worker und wartet, bis die API dreimal hintereinander Bereitschaft meldet. Dann startet es den Backup-Agent. Der Agent ist nicht Teil der Prüfung: Wenn er nicht innerhalb von etwa 90 Sekunden meldet, gibt das Update eine Warnung aus und bleibt.
-6. Es sendet das anonyme Ereignis `updated` an den Hub, wenn Statistiken eingeschaltet sind. Ein Fehler hier macht das Update nie rückgängig.
+6. Es sendet das anonyme Ereignis `updated` an den Hub, wenn ein Administrator Statistiken eingeschaltet hat. Ein Fehler hier macht das Update nie rückgängig.
 
 Die alte Version bleibt in `releases/`. Alle Daten, Schlüssel und die Konfiguration bleiben unverändert.
 
@@ -156,15 +156,27 @@ Um eine neuere Version zu installieren, nachdem Sie eine ältere angeheftet habe
 
 Kein Schlüssel, Konto, Hostname oder gespeicherter Inhalt wird gesendet, und keine Anmeldedaten erreichen den Hub. Die Installations-ID ist ein Zufallswert, der nichts außer der Installation identifiziert. Nach Angaben des Projekts speichert der Hub keine IP-Adressen, Namen oder Inhalte. Der Hub empfängt auch Feedback, das ein Benutzer aus der Konsole sendet. Das ist eine separate Handlung des Benutzers.
 
-Bei ausgeschalteten Statistiken sendet der Server keine Installations-ID und keine Ereignisse. Der Hub bietet dann eine Version nur an, wenn er sie für alle Installationen freigegeben hat.
+Statistiken bleiben ausgeschaltet, bis ein Administrator sie einschaltet. Bei ausgeschalteten Statistiken sendet der Server keine Installations-ID und keine Ereignisse. Der Hub bietet dann eine Version nur an, wenn er sie für alle Installationen freigegeben hat.
+
+### Statistiken {#statistics}
+
+Arkvory fragt einmal, dort, wo ein Administrator es zuerst einrichtet, und sendet vor der Antwort nichts an das Studio:
+
+- **Konsole.** Der erste Administrator, der sich anmeldet, wird gefragt, ob Arkvory anonyme Statistiken senden darf, mit zwei gleichwertigen Antworten: [[ui:consentYes]] und [[ui:consentNo]]. Später ändert der Schalter [[ui:privacyStatistics]] auf der Seite [[ui:privacy]] die Antwort. Die Änderung geht sofort ohne Speichern-Schaltfläche an den Host-Updater und wirkt innerhalb einer Minute.
+- **Befehlszeile.** `arkvory configure` stellt in einem Terminal dieselbe Frage, solange niemand sie beantwortet hat. `--statistics on` oder `--statistics off` beantwortet sie in einem Skript.
+- **Installation ohne Fragen.** `install.sh`, `install.ps1`, die Pakete und das Setup fragen nie. Statistiken bleiben ausgeschaltet, es sei denn, Sie übergeben `--statistics on` an `arkvory install` oder setzen die Umgebungsvariable `ARKVORY_STATISTICS=on`.
+
+Jedes Mal, wenn Statistiken ausgeschaltet werden, wird die Installations-ID gelöscht. Erneutes Einschalten erzeugt eine neue, sodass der Hub die beiden Zeiträume nicht verbinden kann. Diese ID ist getrennt von der Lizenz-ID in `config/install-id`, die nie mit Statistiken gesendet wird.
+
+In Version 0.7 und früher waren Statistiken standardmäßig eingeschaltet. Solche Installationen werden nach dem Update erneut gefragt: Dieser Standard zählt nicht als Antwort. Wenn Sie Statistiken ausgeschaltet hatten, bleiben sie aus, und Sie werden nicht gefragt.
 
 ### Optionen {#hub-options}
 
-| Einstellung | Standard                   | Ändern mit                                                                                                                          |
-| ----------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Statistiken | an                         | Konsole: [[ui:updateStatistics]] unter [[ui:updateSettings]]. Befehl: `--statistics off` oder `--statistics on`                     |
-| Kanal       | `stable`                   | `--update-channel beta`, um Versionen zu erhalten, die ProAnimaStudio früher anbietet, `--update-channel stable`, um zurückzukehren |
-| Hub-Adresse | `https://hub.proanima.net` | `--hub-url https://hub.example` für einen eigenen Hub, `--hub-off`, um nur GitHub zu verwenden. Die Adresse muss HTTPS verwenden    |
+| Einstellung | Standard                             | Ändern mit                                                                                                                          |
+| ----------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Statistiken | aus, bis ein Administrator antwortet | Konsole: [[ui:privacyStatistics]] auf [[ui:privacy]]. Befehl: `--statistics off` oder `--statistics on`                             |
+| Kanal       | `stable`                             | `--update-channel beta`, um Versionen zu erhalten, die ProAnimaStudio früher anbietet, `--update-channel stable`, um zurückzukehren |
+| Hub-Adresse | `https://hub.proanima.net`           | `--hub-url https://hub.example` für einen eigenen Hub, `--hub-off`, um nur GitHub zu verwenden. Die Adresse muss HTTPS verwenden    |
 
 Sie alle sind Optionen von `arkvory configure --root <root>` und wirken ohne Neustart. Die Einstellungen werden in `config/hub.json` gespeichert. Eine Änderung der Hub-Adresse ändert auch, wohin die Konsole Feedback sendet, nach dem nächsten Neustart der Dienste.
 

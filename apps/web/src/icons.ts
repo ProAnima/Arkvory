@@ -62,6 +62,7 @@ const paths = {
   flag: 'M5 21V4m0 0h11.5l-2 4 2 4H5',
   module: 'm12 3.5 8 4.5v8l-8 4.5L4 16V8Zm-8 4.5 8 4.5 8-4.5M12 12.5v8',
   code: 'm8 7-5 5 5 5m8-10 5 5-5 5m-2.5-12-3 14',
+  shield: 'M12 3.5 19 6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6Z',
 } as const;
 export type IconName = keyof typeof paths;
 export function initializeStaticIcons() {

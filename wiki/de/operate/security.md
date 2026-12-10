@@ -165,7 +165,7 @@ Updates werden im Hub von ProAnimaStudio (`https://hub.proanima.net`) freigegebe
 | Ereignis `updated` | Nach einem installierten Update, bei eingeschalteten Statistiken | Die Version und die Installations-ID                                                                                                                                                                                                                                                |
 | Feedback           | Nur wenn ein Benutzer das Formular in der Konsole sendet         | Der Text, eine optionale E-Mail-Adresse für die Antwort, bis zu 6 Screenshots und das Log der Browserseite. Ein Administrator kann die letzten 1,5 MiB des API-Logs und eine Systemzusammenfassung hinzufügen. Das Formular zeigt alles davon, bevor Sie senden ([[ui:reportShow]]) |
 
-Die Installations-ID ist eine zufällige UUID in `config/install-id`. Sie trägt keinen Namen, keine Adresse und keinen Inhalt. Das Projekt gibt an, dass der Hub keine IP-Adressen, Namen oder Dateiinhalte speichert. Ohne Statistiken wird die ID nicht gesendet, und der Hub bietet eine Version nur an, wenn sie für alle Installationen freigegeben ist. Die Systemzusammenfassung enthält Versionen, die Schemanummer und den Zustand von Updates und Spiegeln, ohne Adressen und Geheimnisse. Auch das API-Log enthält keine Geheimnisse.
+Statistiken sind ausgeschaltet, bis ein Administrator sie einschaltet: Die Konsole und `arkvory configure` fragen einmal, und eine Installation ohne Fragen bleibt ausgeschaltet. Siehe [Statistiken](../install/updates#statistics). Die Installations-ID der Statistiken ist eine zufällige UUID in `config/hub.json`. Sie trägt keinen Namen, keine Adresse und keinen Inhalt und wird jedes Mal gelöscht, wenn Statistiken ausgeschaltet werden. Das Projekt gibt an, dass der Hub keine IP-Adressen, Namen oder Dateiinhalte speichert. Ohne Statistiken wird die ID nicht gesendet, und der Hub bietet eine Version nur an, wenn sie für alle Installationen freigegeben ist. Die Systemzusammenfassung enthält Versionen, die Schemanummer und den Zustand von Updates und Spiegeln, ohne Adressen und Geheimnisse. Auch das API-Log enthält keine Geheimnisse.
 
 Schalten Sie es ab:
 
@@ -174,7 +174,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --statistics off
 sudo arkvory configure --root /opt/proanima-arkvory --hub-off
 ```
 
-- `--statistics off` stoppt die Installations-ID und das Ereignis `updated`. Die Konsole hat denselben Schalter: [[ui:updateStatistics]] in [[ui:updates]].
+- `--statistics off` stoppt die Installations-ID und das Ereignis `updated`. Die Konsole hat denselben Schalter: [[ui:privacyStatistics]] auf [[ui:privacy]].
 - `--hub-off` stoppt jeden Kontakt mit dem Hub. Updates kommen dann nur von GitHub, und das Konsolen-Feedback ist nach dem nächsten Neustart der Dienste aus. Die Benutzer erhalten stattdessen die in der Konsole angezeigte Kontaktadresse.
 - `--hub-url https://hub.example` verweist den Server auf einen anderen Hub. Nur HTTPS oder HTTP auf Loopback wird akzeptiert.
 

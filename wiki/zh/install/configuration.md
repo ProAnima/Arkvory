@@ -22,8 +22,8 @@ Arkvory 有两类设置：
 | `config/keys.json`                                                             | 恢复密钥和就绪密钥的 SHA-256 哈希。它从不包含密钥                         | 仅用于[替换恢复密钥](#replace-recovery-key) |
 | `config/bootstrap-token.txt`                                                   | 恢复密钥                                                                  | 仅用于替换它                                |
 | `config/health-token.txt`                                                      | 安装工具用于就绪检查的密钥                                                | 不要更改                                    |
-| `config/hub.json`                                                              | 中心地址、更新通道和统计设置                                              | 使用 `configure`                            |
-| `config/install-id`                                                            | 随机的安装 ID，仅在开启统计时发送到中心                                   | 不要更改                                    |
+| `config/hub.json`                                                              | 中心地址、更新通道、统计回答，以及统计开启期间的统计安装 ID               | 使用 `configure`                            |
+| `config/install-id`                                                            | 付费模块许可证所绑定的随机 ID。它从不随统计发送                           | 不要更改                                    |
 | `config/mirrors/`                                                              | 镜像列表以及工作进程用于源的密钥                                          | 使用 `configure --mirror`                   |
 | `config/webhooks/`                                                             | 订阅列表、签名密钥，以及 worker 使用的接收方证书颁发机构的证书            | 使用 `configure --webhook`                  |
 | `installation.json`                                                            | 模式、引擎、自动更新设置、版本固定和已安装的发行版                        | 仅使用命令                                  |

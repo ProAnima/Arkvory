@@ -54,7 +54,7 @@ PostgreSQL，每个安装实例一个数据库。Windows 安装程序包含 Post
 存储的内容保留在您的服务器上。安装会为以下用途联系 ProAnimaStudio 中心（`hub.proanima.net`）。GitHub 是发行版发现的后备来源，不用于许可证激活：
 
 - **更新检查。** 请求携带项目名称、操作系统、处理器架构、已安装版本和更新渠道。开启统计后，它还会携带一个随机安装 ID。
-- **匿名统计。** 每次安装更新后有一个事件，包含安装 ID、版本、系统、架构和渠道。不会存储名称、地址、内容或 IP 地址。统计默认开启；通过 [[ui:updates]] 中的 [[ui:updateStatistics]] 或 `arkvory configure --statistics off` 关闭它们。没有统计时，新版本只有在向所有人推出时才会到达您这里。
+- **匿名统计。** 每次安装更新后有一个事件，包含安装 ID、版本、系统、架构和渠道。不会存储名称、地址、内容或 IP 地址。在管理员于控制台或 `arkvory configure` 中回答问题之前，统计保持关闭；可通过 [[ui:privacy]] 页面上的 [[ui:privacyStatistics]]，或通过 `arkvory configure --statistics on` 或 `off` 更改回答。没有统计时，新版本只有在向所有人推出时才会到达您这里。
 - **反馈。** 仅当已登录的人员从 [[ui:reportOpen]] 发送它时。它包含消息、可选的电子邮件地址、最多 6 张截图和控制台日志。管理员可以添加服务器日志以及不含机密的版本和状态摘要。[[ui:reportShow]] 会准确显示将要发送的内容。
 
 `arkvory configure --hub-off` 会停止联系中心：此后发行版仅来自 GitHub，反馈会在服务重启后关闭。空的 `ARKVORY_HUB_URL` 会仅关闭反馈。参见[许可证](https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md)第 7 节。

@@ -23,7 +23,7 @@ Uma atualização não é uma atualização contínua (rolling update). Os servi
 3. Ela para o agente de backup, o worker e a API. Cada um recebe até 120 segundos para terminar.
 4. Ela muda a instalação para a nova versão. Uma alteração de esquema executa sua migração agora.
 5. Ela inicia a API e o worker e espera até que a API informe prontidão três vezes seguidas. Em seguida, inicia o agente de backup. O agente não faz parte da verificação: se ele não informar em cerca de 90 segundos, a atualização imprime um aviso e permanece.
-6. Ela envia o evento anônimo `updated` ao hub, se as estatísticas estiverem ativadas. Uma falha aqui nunca desfaz a atualização.
+6. Ela envia o evento anônimo `updated` ao hub, se um administrador tiver ativado as estatísticas. Uma falha aqui nunca desfaz a atualização.
 
 A versão antiga permanece em `releases/`. Todos os dados, chaves e configuração permanecem como estavam.
 
@@ -156,15 +156,27 @@ Para instalar uma versão mais nova depois de ter fixado uma mais antiga, fixe a
 
 Nenhuma chave, conta, nome de host ou conteúdo armazenado é enviado, e nenhuma credencial chega ao hub. O ID de instalação é um valor aleatório que não identifica nada além da instalação. Segundo o projeto, o hub não armazena endereços IP, nomes ou conteúdo. O hub também recebe o feedback que um usuário envia pelo console. Essa é uma ação separada do usuário.
 
-Com as estatísticas desativadas, o servidor não envia ID de instalação nem eventos. O hub então oferece uma versão somente quando a liberou para todas as instalações.
+As estatísticas ficam desativadas até que um administrador as ative. Com as estatísticas desativadas, o servidor não envia ID de instalação nem eventos. O hub então oferece uma versão somente quando a liberou para todas as instalações.
+
+### Estatísticas {#statistics}
+
+O Arkvory pergunta uma vez, onde um administrador o configura primeiro, e não envia nada ao estúdio antes da resposta:
+
+- **Console.** Ao primeiro administrador que entrar no console, o Arkvory pergunta se pode enviar estatísticas anônimas, com duas respostas equivalentes: [[ui:consentYes]] e [[ui:consentNo]]. Depois, a opção [[ui:privacyStatistics]] na página [[ui:privacy]] muda a resposta. A mudança vai para o atualizador do host na hora, sem botão de salvar, e é aplicada em até um minuto.
+- **Linha de comando.** `arkvory configure` em um terminal faz a mesma pergunta enquanto ninguém a tiver respondido. `--statistics on` ou `--statistics off` responde a ela em um script.
+- **Instalação sem perguntas.** `install.sh`, `install.ps1`, os pacotes e o Setup nunca perguntam. As estatísticas ficam desativadas, a menos que você passe `--statistics on` para `arkvory install` ou defina a variável de ambiente `ARKVORY_STATISTICS=on`.
+
+Cada vez que as estatísticas são desativadas, o ID de instalação é excluído. Ativá-las de novo cria um novo, então o hub não consegue ligar os dois períodos. Esse ID é separado do ID de licença em `config/install-id`, que nunca vai com as estatísticas.
+
+Na versão 0.7 e anteriores, as estatísticas vinham ativadas por padrão. Essas instalações recebem a pergunta de novo após a atualização: aquele padrão não conta como resposta. Se você tinha desativado as estatísticas, elas continuam desativadas e a pergunta não é feita.
 
 ### Opções {#hub-options}
 
-| Configuração    | Padrão                     | Como alterar                                                                                                               |
-| --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Estatísticas    | ativadas                   | Console: [[ui:updateStatistics]] em [[ui:updateSettings]]. Comando: `--statistics off` ou `--statistics on`                |
-| Canal           | `stable`                   | `--update-channel beta` para receber versões que a ProAnimaStudio oferece mais cedo, `--update-channel stable` para voltar |
-| Endereço do hub | `https://hub.proanima.net` | `--hub-url https://hub.example` para um hub próprio, `--hub-off` para usar somente o GitHub. O endereço deve usar HTTPS    |
+| Configuração    | Padrão                                        | Como alterar                                                                                                               |
+| --------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Estatísticas    | desativadas até que um administrador responda | Console: [[ui:privacyStatistics]] em [[ui:privacy]]. Comando: `--statistics off` ou `--statistics on`                      |
+| Canal           | `stable`                                      | `--update-channel beta` para receber versões que a ProAnimaStudio oferece mais cedo, `--update-channel stable` para voltar |
+| Endereço do hub | `https://hub.proanima.net`                    | `--hub-url https://hub.example` para um hub próprio, `--hub-off` para usar somente o GitHub. O endereço deve usar HTTPS    |
 
 Todas elas são opções de `arkvory configure --root <root>` e entram em vigor sem reinicialização. As configurações são armazenadas em `config/hub.json`. Uma mudança do endereço do hub também altera para onde o console envia o feedback, após a próxima reinicialização dos serviços.
 

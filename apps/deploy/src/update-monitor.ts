@@ -7,8 +7,9 @@ import { BackupRequired } from './backup-guard.js';
 export interface UpdateMonitorPort {
   save(snapshot: UpdateSnapshot): Promise<void>;
   resolve(): Promise<Release>;
-  /** `statistics` only when the console asked to change it. */
-  configure(automatic: boolean, statistics?: boolean): Promise<void>;
+  configure(automatic: boolean): Promise<void>;
+  /** Stores an administrator's answer about statistics and returns what the hub settings hold. */
+  statistics(enabled: boolean): Promise<HubView>;
   apply(version: string, sha256: string): Promise<Installation>;
 }
 export function initialUpdateSnapshot(state: Installation, now: string): UpdateSnapshot {
@@ -28,9 +29,11 @@ export function initialUpdateSnapshot(state: Installation, now: string): UpdateS
     lastRequestId: null,
   };
 }
-/** The hub settings the console shows and changes (ADR 0060). */
+/** The hub settings the console shows and changes (ADR 0060, ADR 0092). */
 export interface HubView {
   readonly statistics: boolean;
+  /** When an administrator answered the statistics question; null until someone did. */
+  readonly statisticsAsked: string | null;
   readonly channel: 'stable' | 'beta';
 }
 /** Called under the installation lock. Persist intent before any operation that can stop services. */
@@ -70,13 +73,22 @@ function synchronize(
   hub: HubView | undefined,
 ): UpdateSnapshot {
   const snapshot = { ...previous, heartbeatAt: now };
-  if (hub && (snapshot.statistics !== hub.statistics || snapshot.channel !== hub.channel)) {
+  if (
+    hub &&
+    (snapshot.statistics !== hub.statistics ||
+      snapshot.statisticsAsked !== hub.statisticsAsked ||
+      snapshot.channel !== hub.channel)
+  ) {
     // A change made on the host (configure) invalidates a console form that showed the old
     // value. Filling in fields a snapshot did not know yet (new installation, update from an
     // older updater) changes nothing a console showed: a queued request must still apply.
-    if (snapshot.statistics !== undefined && snapshot.channel !== undefined) snapshot.revision++;
-    snapshot.statistics = hub.statistics;
-    snapshot.channel = hub.channel;
+    if (
+      snapshot.statistics !== undefined &&
+      snapshot.statisticsAsked !== undefined &&
+      snapshot.channel !== undefined
+    )
+      snapshot.revision++;
+    showHub(snapshot, hub);
   }
   if (
     snapshot.currentVersion !== state.current.version ||
@@ -91,6 +103,25 @@ function synchronize(
   }
   return snapshot;
 }
+function showHub(snapshot: UpdateSnapshot, hub: HubView) {
+  snapshot.statistics = hub.statistics;
+  snapshot.statisticsAsked = hub.statisticsAsked;
+  snapshot.channel = hub.channel;
+}
+/**
+ * The statistics question of ADR 0092. `configure.statistics` comes from consoles that showed a
+ * switch on the updates page, pre-checked while it was on by default, or echoed the snapshot:
+ * on there is no answer, and off counts only as turning statistics off.
+ */
+async function answer(snapshot: UpdateSnapshot, request: UpdateRequest, port: UpdateMonitorPort) {
+  const enabled =
+    request.kind === 'statistics'
+      ? request.enabled
+      : request.kind === 'configure' && request.statistics === false && snapshot.statistics
+        ? false
+        : undefined;
+  if (enabled !== undefined) showHub(snapshot, await port.statistics(enabled));
+}
 async function execute(
   snapshot: UpdateSnapshot,
   request: UpdateRequest | null,
@@ -101,10 +132,14 @@ async function execute(
   const due =
     snapshot.checkedAt === null || Date.parse(now) - Date.parse(snapshot.checkedAt) >= 6 * 3600000;
   try {
-    if (request?.kind === 'configure') {
-      await port.configure(request.automatic, request.statistics);
+    if (request?.kind === 'statistics') {
+      await answer(snapshot, request, port);
+      snapshot.error = null;
+      snapshot.phase = 'idle';
+    } else if (request?.kind === 'configure') {
+      await port.configure(request.automatic);
+      await answer(snapshot, request, port);
       snapshot.automatic = request.automatic;
-      if (request.statistics !== undefined) snapshot.statistics = request.statistics;
       snapshot.hourUTC = request.hourUTC;
       snapshot.error = null;
       snapshot.phase = 'idle';

@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "सेटिंग्स सहेजें"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "ProAnimaStudio को अनाम आँकड़े भेजें"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "चैनल: {channel}। संस्करण ProAnimaStudio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके। आँकड़े: एक रैंडम इंस्टॉलेशन ID, संस्करण, सिस्टम और इंस्टॉल किए गए अपडेट — कोई नाम, पता या सामग्री नहीं। आँकड़ों के बिना नया संस्करण तभी मिलता है जब वह सभी के लिए जारी हो जाता है।"
+    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "चैनल: {channel}। संस्करण ProAnimaStudio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके।"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -4958,5 +4954,37 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "योग में वे {count} रिपॉज़िटरी शामिल नहीं हैं जिनका उपयोग पढ़ा नहीं जा सका।"
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "गोपनीयता"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "उपयोग के आंकड़े भेजें"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते नहीं।"
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "अपडेट की जाँच अलग से चलती है और संस्करण, सिस्टम और अपडेट चैनल भेजती है। आँकड़ों के बिना नया संस्करण तभी मिलता है जब वह सभी के लिए जारी हो जाता है।"
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "क्या आप {product} को बेहतर बनाने में मदद करेंगे?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} स्टूडियो को गुमनाम आंकड़े भेज सकता है: संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते कभी नहीं भेजे जाते। आप इसे सेटिंग्स में बदल सकते हैं।"
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "आंकड़े भेजें"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "न भेजें"
   }
 }

@@ -38,11 +38,14 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const base = await f.listen();
-  const connect = async () => {
+  const signIn = async () => {
     await page.goto(base + '/console/');
     await chooseLanguage(page, 'en');
     await fillKey(page, f.headers.authorization.slice(7));
     await page.locator('#connect-submit').click();
+  };
+  const connect = async () => {
+    await signIn();
     await page.locator('#update-banner').waitFor();
     await page.locator('#update-banner button').click();
     await page.locator('#updates-panel').waitFor();
@@ -96,19 +99,81 @@ try {
   assert.equal(await page.locator('#update-install').isDisabled(), true);
   assert.match(await page.locator('#updates-status').innerText(), /fresh verified backup/);
   // After a new check the schema change is installable again: the server backs up first.
-  // Older updaters do not report the hub: the statistics switch stays away.
-  assert.equal(await page.locator('#update-statistics-field').isVisible(), false);
+  // Older updaters do not report the hub or the statistics question: no question, no page.
+  assert.equal(await page.locator('#privacy-nav').isVisible(), false);
+  assert.equal(await page.locator('#statistics-consent').isVisible(), false);
+  // ADR 0092: an updater that reports nobody has answered gets the question from an administrator.
   snapshot.revision++;
   snapshot.phase = 'idle';
   snapshot.error = null;
-  snapshot.statistics = true;
+  snapshot.statistics = false;
+  snapshot.statisticsAsked = null;
   snapshot.channel = 'stable';
   await save();
+  await signIn();
+  const consent = page.locator('#statistics-consent');
+  await consent.waitFor();
+  assert.match(
+    await page.locator('#statistics-consent-title').innerText(),
+    /Help improve Arkvory\?/,
+  );
+  assert.match(
+    await page.locator('#statistics-consent-body').innerText(),
+    /Files, names and addresses/,
+  );
+  // Two equal answers: same class, neither preselected, and Escape is not a third one.
+  const answers = await consent
+    .locator('.consent-actions > button')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => [button.className, button === document.activeElement]),
+    );
+  assert.deepEqual(answers, [
+    ['secondary', false],
+    ['secondary', false],
+  ]);
+  await page.keyboard.press('Escape');
+  assert.equal(await consent.isVisible(), true);
+  // Nothing is asked of the updater before the answer.
+  await assert.rejects(readFile(join(directory, 'inbox/request.json')), { code: 'ENOENT' });
+  await page.locator('#statistics-consent-no').click();
+  await page.waitForFunction(() => !document.querySelector('#statistics-consent').open);
+  await page.waitForFunction(
+    () => document.querySelector('#privacy-status').dataset.i18n === 'updatePending',
+  );
+  const refusal = JSON.parse(await readFile(join(directory, 'inbox/request.json'), 'utf8'));
+  assert.equal(refusal.kind, 'statistics');
+  assert.equal(refusal.enabled, false);
+  // The updater stores the refusal; the question is not asked again.
+  await unlink(join(directory, 'inbox/request.json'));
+  snapshot.revision++;
+  snapshot.lastRequestId = refusal.id;
+  snapshot.statisticsAsked = new Date().toISOString();
+  await save();
   await connect();
+  assert.equal(await consent.isVisible(), false);
   assert.equal(await page.locator('#update-install').isDisabled(), false);
-  assert.equal(await page.locator('#update-statistics').isChecked(), true);
   assert.match(await page.locator('#update-hub').innerText(), /stable/);
-  await page.locator('#update-statistics').uncheck();
+  assert.doesNotMatch(await page.locator('#update-hub').innerText(), /[Ss]tatistic/);
+  // The switch lives on the Privacy page and acts at once, without a Save button.
+  await page.locator('#privacy-nav').click();
+  await page.locator('#privacy-panel').waitFor();
+  assert.equal(await page.locator('#page-title').innerText(), 'Privacy');
+  const toggle = page.locator('#privacy-statistics');
+  assert.equal(await toggle.isChecked(), false);
+  assert.equal(await toggle.getAttribute('role'), 'switch');
+  await toggle.check();
+  await page.waitForFunction(
+    () => document.querySelector('#privacy-status').dataset.i18n === 'updatePending',
+  );
+  const yes = JSON.parse(await readFile(join(directory, 'inbox/request.json'), 'utf8'));
+  assert.deepEqual([yes.kind, yes.enabled], ['statistics', true]);
+  assert.equal(await toggle.isDisabled(), true, 'one answer at a time');
+  await unlink(join(directory, 'inbox/request.json'));
+  snapshot.revision++;
+  snapshot.lastRequestId = yes.id;
+  snapshot.statistics = true;
+  await save();
+  await connect();
   assert.match(await page.locator('#updates-status').innerText(), /captures and verifies a backup/);
   await page.locator('#update-automatic').check();
   await page.locator('#update-hour').selectOption('22');
@@ -120,12 +185,13 @@ try {
   assert.equal(policy.kind, 'configure');
   assert.equal(policy.automatic, true);
   assert.equal(policy.hourUTC, 22);
-  assert.equal(policy.statistics, false);
+  assert.equal('statistics' in policy, false, 'update settings no longer carry statistics');
   await page.locator('#connection-card > summary').click();
   await page.locator('#logout').click();
   // Logout clears local state after the server has acknowledged session revocation.
   await page.waitForFunction(() => document.querySelector('#token').value === '');
   assert.equal(await page.locator('#updates-nav').isVisible(), false);
+  assert.equal(await page.locator('#privacy-nav').isVisible(), false);
   assert.equal(await page.locator('#update-banner').isVisible(), false);
   assert.equal(await page.locator('#update-current').textContent(), '—');
   assert.equal(await page.locator('#update-automatic').isChecked(), false);
@@ -137,7 +203,7 @@ try {
   assert.equal(await page.locator('#updates-nav').isVisible(), false);
   assert.deepEqual(errors, []);
   console.log(
-    'Update notifications, confirmation, queued settings, permissions and responsive themes passed',
+    'Update notifications, confirmation, queued settings, statistics consent, permissions and responsive themes passed',
   );
 } finally {
   await browser?.close();
