@@ -23,7 +23,7 @@ Une mise à jour n’est pas une mise à jour progressive. Les services s’arr�
 3. Il arrête l’agent de sauvegarde, le processus de traitement (worker) et l’API. Chacun dispose de jusqu’à 120 secondes pour se terminer.
 4. Il bascule l’installation vers la nouvelle version. Une modification du schéma exécute sa migration à ce moment-là.
 5. Il démarre l’API et le processus de traitement (worker) et attend que l’API se déclare prête trois fois de suite. Il démarre ensuite l’agent de sauvegarde. L’agent ne fait pas partie du contrôle : s’il ne se manifeste pas dans un délai d’environ 90 secondes, la mise à jour affiche un avertissement et continue.
-6. Il envoie l’événement anonyme `updated` au hub, si les statistiques sont activées. Un échec ici n’annule jamais la mise à jour.
+6. Il envoie l’événement anonyme `updated` au hub, si un administrateur a activé les statistiques. Un échec ici n’annule jamais la mise à jour.
 
 L’ancienne version reste dans `releases/`. Toutes les données, les clés et la configuration restent inchangées.
 
@@ -156,15 +156,27 @@ Pour installer une version plus récente après avoir épinglé une version plus
 
 Aucune clé, aucun compte, aucun nom d’hôte et aucun contenu stocké n’est envoyé, et aucun identifiant n’atteint le hub. L’ID d’installation est une valeur aléatoire qui n’identifie que l’installation. Selon le projet, le hub ne stocke ni adresses IP, ni noms, ni contenus. Le hub reçoit aussi les commentaires qu’un utilisateur envoie depuis la console. Il s’agit d’une action distincte de l’utilisateur.
 
-Lorsque les statistiques sont désactivées, le serveur n’envoie aucun ID d’installation ni aucun événement. Le hub ne propose alors une version que lorsqu’il l’a diffusée à toutes les installations.
+Les statistiques restent désactivées tant qu’un administrateur ne les active pas. Lorsque les statistiques sont désactivées, le serveur n’envoie aucun ID d’installation ni aucun événement. Le hub ne propose alors une version que lorsqu’il l’a diffusée à toutes les installations.
+
+### Statistiques {#statistics}
+
+Arkvory pose la question une fois, là où un administrateur le configure en premier, et n’envoie rien au studio avant la réponse :
+
+- **Console.** On demande au premier administrateur qui se connecte si Arkvory peut envoyer des statistiques anonymes, avec deux réponses équivalentes : [[ui:consentYes]] et [[ui:consentNo]]. Ensuite, le commutateur [[ui:privacyStatistics]] de la page [[ui:privacy]] modifie la réponse. La modification part immédiatement vers le programme de mise à jour de l’hôte, sans bouton d’enregistrement, et s’applique en moins d’une minute.
+- **Ligne de commande.** `arkvory configure` dans un terminal pose la même question tant que personne n’y a répondu. `--statistics on` ou `--statistics off` y répond dans un script.
+- **Installation sans questions.** `install.sh`, `install.ps1`, les paquets et le programme d’installation ne posent jamais la question. Les statistiques restent désactivées, sauf si vous passez `--statistics on` à `arkvory install` ou définissez la variable d’environnement `ARKVORY_STATISTICS=on`.
+
+Chaque fois que les statistiques sont désactivées, l’ID d’installation est supprimé. Les réactiver en crée un nouveau, si bien que le hub ne peut pas relier les deux périodes. Cet ID est distinct de l’ID de licence dans `config/install-id`, qui n’est jamais envoyé avec les statistiques.
+
+Dans la version 0.7 et les versions antérieures, les statistiques étaient activées par défaut. Ces installations reçoivent à nouveau la question après la mise à jour : cette valeur par défaut ne compte pas comme une réponse. Si vous aviez désactivé les statistiques, elles restent désactivées et la question n’est pas posée.
 
 ### Options {#hub-options}
 
-| Réglage        | Valeur par défaut          | Comment le modifier                                                                                                                    |
-| -------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Statistiques   | activées                   | Console : [[ui:updateStatistics]] sous [[ui:updateSettings]]. Commande : `--statistics off` ou `--statistics on`                       |
-| Canal          | `stable`                   | `--update-channel beta` pour recevoir des versions que ProAnimaStudio propose plus tôt, `--update-channel stable` pour revenir         |
-| Adresse du hub | `https://hub.proanima.net` | `--hub-url https://hub.example` pour un hub qui vous est propre, `--hub-off` pour n’utiliser que GitHub. L’adresse doit utiliser HTTPS |
+| Réglage        | Valeur par défaut                                  | Comment le modifier                                                                                                                    |
+| -------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Statistiques   | désactivées jusqu’à la réponse d’un administrateur | Console : [[ui:privacyStatistics]] dans [[ui:privacy]]. Commande : `--statistics off` ou `--statistics on`                             |
+| Canal          | `stable`                                           | `--update-channel beta` pour recevoir des versions que ProAnimaStudio propose plus tôt, `--update-channel stable` pour revenir         |
+| Adresse du hub | `https://hub.proanima.net`                         | `--hub-url https://hub.example` pour un hub qui vous est propre, `--hub-off` pour n’utiliser que GitHub. L’adresse doit utiliser HTTPS |
 
 Ce sont toutes des options de `arkvory configure --root <root>` et elles prennent effet sans redémarrage. Les réglages sont stockés dans `config/hub.json`. Un changement de l’adresse du hub change aussi l’endroit où la console envoie les commentaires, après le prochain redémarrage des services.
 

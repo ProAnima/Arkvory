@@ -5,15 +5,14 @@ export const updateEnglish = {
   updateCurrent: 'Installed version',
   updateLatest: 'Latest stable release',
   updateChecked: 'Last check',
-  updateCheck: 'Check now',
+  updateCheck: 'Check for updates',
   updateInstall: 'Install update',
   updateSettings: 'Automatic updates',
   updateAutomatic: 'Install compatible stable releases automatically',
   updateHour: 'Maintenance hour (UTC)',
   updateSave: 'Save settings',
-  updateStatistics: 'Send anonymous statistics to ProAnima Studio',
   updateHub:
-    'Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.',
+    'Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.',
   updatePolicyHelp:
     'Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.',
   updateUnavailable:
@@ -59,15 +58,14 @@ export const updateRussian: Record<keyof typeof updateEnglish, string> = {
   updateCurrent: 'Установленная версия',
   updateLatest: 'Последний стабильный релиз',
   updateChecked: 'Последняя проверка',
-  updateCheck: 'Проверить сейчас',
+  updateCheck: 'Проверить обновления',
   updateInstall: 'Установить обновление',
   updateSettings: 'Автообновление',
   updateAutomatic: 'Автоматически устанавливать совместимые стабильные релизы',
   updateHour: 'Час обслуживания (UTC)',
   updateSave: 'Сохранить настройки',
-  updateStatistics: 'Отправлять анонимную статистику в ProAnima Studio',
   updateHub:
-    'Канал: {channel}. Версии одобряются в хабе ProAnima Studio; GitHub используется, только если хаб недоступен. Статистика: случайный идентификатор установки, версия, система и установленные обновления — без имён, адресов и содержимого. Без статистики версия приходит, только когда её раскатывают на всех.',
+    'Канал: {channel}. Версии одобряются в хабе ProAnima Studio; GitHub используется, только если хаб недоступен.',
   updatePolicyHelp:
     'Проверка выполняется каждые 6 часов, даже если автоустановка выключена. Автоустановка запускается один раз в сутки в выбранный час UTC. Релиз, меняющий схему БД, устанавливается только после того, как сервер сделает и проверит свежую резервную копию.',
   updateUnavailable:

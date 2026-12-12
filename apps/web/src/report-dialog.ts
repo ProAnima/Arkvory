@@ -216,7 +216,7 @@ async function showPreview(client: ArkvoryClient, v: Nodes, admin: boolean) {
 }
 
 /**
- * Feedback to ProAnimaStudio (ADR 0060): text, screenshots (pasted, dropped or chosen) and the
+ * Feedback to ProAnima Studio (ADR 0060): text, screenshots (pasted, dropped or chosen) and the
  * logs this form shows. The server adds its own log only for administrators who keep it ticked.
  */
 export function installReportDialog(client: ArkvoryClient) {

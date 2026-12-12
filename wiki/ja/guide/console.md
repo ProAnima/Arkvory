@@ -137,7 +137,9 @@ Webコンソールは、ArkvoryのブラウザーUIです。サーバーの一�
 
 ## 外観と言語 {#appearance-and-language}
 
-[[ui:theme]]には3つの選択肢があります。[[ui:system]]、[[ui:light]]、[[ui:dark]]です。[[ui:language]]には、コンソールのすべての言語が、その言語自身の名前で一覧表示されます。English、Русский、Español、Français、Deutsch、Português、中文、日本語、한국어、हिन्दी、العربيةです。ページは、再読み込みも入力内容の消失もなく、すぐに切り替わります。アラビア語は右から左に表示されます。初回アクセス時は、コンソールはブラウザーの言語に従い、一致するものがなければ英語になります。[[ui:help]]の[[ui:helpDocs]]を開くと、コンソールの言語でこのドキュメントが開きます。ブラウザーが保存するのはテーマと言語だけで、アカウントやリポジトリに関する情報は保存しません。
+[[ui:theme]]には3つの選択肢があります。[[ui:system]]、[[ui:light]]、[[ui:dark]]です。[[ui:language]]の最初の項目は既定の[[ui:languageSystem]]で、コンソールはブラウザーの言語に従い、一致するものがなければ英語になります。その後に、コンソールのすべての言語が、その言語自身の名前で一覧表示されます。Русский、English、Deutsch、Français、Español、Português (Brasil)、简体中文、日本語、한국어、हिन्दी、العربيةです。ページは、再読み込みも入力内容の消失もなく、すぐに切り替わります。アラビア語は右から左に表示されます。[[ui:help]]の[[ui:helpDocs]]を開くと、コンソールの言語でこのドキュメントが開きます。ブラウザーが保存するのはテーマと言語だけで、アカウントやリポジトリに関する情報は保存しません。
+
+[[ui:settings]]はCtrl+,またはCmd+,で開き、これらの設定を他のProAnima製品と同じ順序で並べます。[[ui:settingsGeneral]]（言語）、[[ui:settingsAppearance]]（テーマ）、[[ui:settingsAccount]]、[[ui:updates]]、[[ui:privacy]]、[[ui:settingsAdvanced]]、[[ui:settingsAbout]]です。変更はすぐに反映されます。管理者には、ライセンス、更新、統計の各ページへのリンクも表示されます。[[ui:settingsReset]]は、このブラウザーの言語とテーマを既定値に戻します。[[ui:settingsAbout]]は管理者にバージョンを表示し、製品サイト、リリースノート、サードパーティのライセンス、法的情報、プライバシーへのリンクを示します。[[ui:aboutCopy]]はフィードバックに必要な情報をコピーします。
 
 ## 関連ページ {#related-pages}
 

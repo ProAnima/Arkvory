@@ -63,7 +63,8 @@
   justify-content: flex-end;
   margin-bottom: 0;
 }
-#update-confirm {
+#update-confirm,
+#statistics-consent {
   max-width: min(var(--update-dialog-width), calc(100vw - var(--space-8)));
   padding: var(--panel-padding);
   background: var(--color-surface);
@@ -72,15 +73,24 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-dialog);
 }
-#update-confirm::backdrop {
+#update-confirm::backdrop,
+#statistics-consent::backdrop {
   background: var(--color-update-backdrop);
 }
-#update-confirm .form-actions {
+#update-confirm .form-actions,
+#statistics-consent .form-actions {
   display: flex;
   justify-content: end;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-6);
+}
+/* Two equal answers (brand rule stat-consent): same class, same width, neither preselected. */
+#statistics-consent .consent-actions > button {
+  flex: 1 1 0;
+}
+.privacy-card > .hint {
+  margin-top: var(--space-3);
 }
 @media (max-width: 760px) {
   /* The icon stays beside the message; the action takes its own full row. */
@@ -91,4 +101,53 @@
   .update-banner > button {
     flex: 1 1 100%;
   }
+}
+/* Settings and About (brand rules set-order, about-content): one card per section. */
+.settings-section > h2 {
+  margin-bottom: var(--space-3);
+}
+.settings-section > .hint + p {
+  margin-top: var(--space-3);
+}
+.settings-field {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.about-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.about-identity p {
+  display: grid;
+}
+.about-name {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+.about-by {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.about-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+.about-details {
+  margin-top: var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
 }

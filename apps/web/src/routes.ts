@@ -8,6 +8,7 @@ export const views = [
   'fleet',
   'cluster',
   'updates',
+  'privacy',
   'modules',
   'capacity',
   'backups',
@@ -17,6 +18,7 @@ export const views = [
   'metadata',
   'onboarding',
   'help',
+  'settings',
 ] as const;
 export type View = (typeof views)[number];
 

@@ -54,8 +54,8 @@ test('a fetched dictionary falls back to English for a text it lacks', () => {
 
 test('the language follows the saved choice, then the browser, then English', () => {
   assert.equal(preferredLanguage('de', ['ru-RU']), 'de');
-  assert.equal(preferredLanguage('xx', ['pt-BR', 'en']), 'pt');
-  assert.equal(preferredLanguage(null, ['nl-NL', 'ZH-hans']), 'zh');
+  assert.equal(preferredLanguage('xx', ['pt-BR', 'en']), 'pt-BR');
+  assert.equal(preferredLanguage(null, ['nl-NL', 'ZH-hans']), 'zh-Hans');
   assert.equal(preferredLanguage(null, []), 'en');
   assert.equal(directionOf('ar'), 'rtl');
   assert.equal(directionOf('ja'), 'ltr');

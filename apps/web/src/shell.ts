@@ -3,7 +3,13 @@ import { initializeFileInputs } from './file-inputs.js';
 import { element } from './dom.js';
 import { message } from './i18n.js';
 import { installLanguageMenu } from './language-menu.js';
-import { themePreference, readPreference, savePreference, applyTheme } from './preferences.js';
+import {
+  themePreference,
+  readPreference,
+  savePreference,
+  applyTheme,
+  syncThemeColor,
+} from './preferences.js';
 import { initializeGuides } from './guides.js';
 import { initializeActionTooltips } from './action-tooltips.js';
 import { initializeAppearanceControls } from './appearance-controls.js';
@@ -88,6 +94,7 @@ export function initializeShell() {
   installLanguageMenu();
   const theme = element('theme', HTMLSelectElement);
   theme.value = themePreference(readPreference('theme'));
+  syncThemeColor();
   theme.onchange = () => {
     const value = themePreference(theme.value);
     savePreference('theme', value);

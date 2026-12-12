@@ -25,6 +25,11 @@ import { moduleCommand } from './module-commands.js';
 import { storageCommand } from './storage-commands.js';
 import { licenseCommand } from './license-commands.js';
 import { expectMount, initializeVolume } from './storage-volume.js';
+import {
+  processTerminal,
+  recordStatisticsOption,
+  settleStatisticsOption,
+} from './statistics-setup.js';
 
 function argumentsOf(args: string[]): Map<string, string> {
   const options = new Map<string, string>();
@@ -201,13 +206,16 @@ async function locked(operation: string, root: string, options: Map<string, stri
     case 'install':
       await install(root, options);
       if (options.get('owner-file')) await createOwner(root, options.get('owner-file') ?? '');
+      await recordStatisticsOption(root, options);
       break;
     case 'finish-install':
       await finishInstall(root);
       if (options.get('owner-file')) await createOwner(root, options.get('owner-file') ?? '');
+      await recordStatisticsOption(root, options);
       break;
     case 'apply-installer':
       await applyInstaller(root, options);
+      await recordStatisticsOption(root, options);
       break;
     case 'update':
       await update(root, options);
@@ -339,6 +347,13 @@ async function main(): Promise<void> {
   }
   if (await nodeOperation(operation, root, options)) return;
   if (await capturedUpdater(operation, options, root)) return;
+  await settleStatisticsOption(
+    operation,
+    root,
+    options,
+    process.env['ARKVORY_STATISTICS'],
+    processTerminal(),
+  );
   // The timer's own tick tries again in a minute; an operator's command waits for it instead.
   const waitMs = operation === 'updates-poll' ? 0 : 120_000;
   await exclusive(

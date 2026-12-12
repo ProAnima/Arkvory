@@ -165,7 +165,7 @@ Las actualizaciones se aprueban en el hub de ProAnimaStudio (`https://hub.proani
 | Evento `updated`              | Tras una actualización instalada, con las estadísticas activadas | La versión y el ID de instalación                                                                                                                                                                                                                                                             |
 | Comentarios                   | Solo cuando un usuario envía el formulario en la consola         | El texto, una dirección de correo opcional para la respuesta, hasta 6 capturas y el registro de la página del navegador. Un administrador puede añadir el último 1.5 MiB del registro de la API y un resumen del sistema. El formulario lo muestra todo antes de enviarlo ([[ui:reportShow]]) |
 
-El ID de instalación es un UUID aleatorio en `config/install-id`. No lleva nombre, dirección ni contenido. El proyecto declara que el hub no almacena direcciones IP, nombres ni contenido de archivos. Sin estadísticas no se envía el ID, y el hub ofrece una versión solo cuando se publica para todas las instalaciones. El resumen del sistema contiene versiones, el número de esquema y el estado de las actualizaciones y los espejos, sin direcciones ni secretos. El registro de la API tampoco tiene secretos.
+Las estadísticas están desactivadas hasta que un administrador las activa: la consola y `arkvory configure` preguntan una vez, y una instalación sin preguntas las deja desactivadas. Consulte [Estadísticas](../install/updates#statistics). El ID de instalación de las estadísticas es un UUID aleatorio en `config/hub.json`. No lleva nombre, dirección ni contenido, y se elimina cada vez que se desactivan las estadísticas. El proyecto declara que el hub no almacena direcciones IP, nombres ni contenido de archivos. Sin estadísticas no se envía el ID, y el hub ofrece una versión solo cuando se publica para todas las instalaciones. El resumen del sistema contiene versiones, el número de esquema y el estado de las actualizaciones y los espejos, sin direcciones ni secretos. El registro de la API tampoco tiene secretos.
 
 Desactívelo:
 
@@ -174,7 +174,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --statistics off
 sudo arkvory configure --root /opt/proanima-arkvory --hub-off
 ```
 
-- `--statistics off` detiene el ID de instalación y el evento `updated`. La consola tiene el mismo interruptor: [[ui:updateStatistics]] en [[ui:updates]].
+- `--statistics off` detiene el ID de instalación y el evento `updated`. La consola tiene el mismo interruptor: [[ui:privacyStatistics]] en [[ui:privacy]].
 - `--hub-off` detiene todo contacto con el hub. Entonces las actualizaciones solo vienen de GitHub, y los comentarios de la consola se desactivan tras el siguiente reinicio de los servicios. En su lugar, los usuarios ven la dirección de contacto que muestra la consola.
 - `--hub-url https://hub.example` apunta el servidor a otro hub. Solo se acepta HTTPS, o HTTP en loopback.
 

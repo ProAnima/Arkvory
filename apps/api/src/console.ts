@@ -2,8 +2,12 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 
-/** A dictionary of the console other than the bundled English and Russian: `xx.json`. */
-const dictionaryName = /^[a-z]{2}\.json$/;
+/**
+ * A dictionary of the console other than the bundled English and Russian, named by its BCP 47
+ * code of ProAnima Brand: `de.json`, `pt-BR.json`, `zh-Hans.json` (a language, then a region or
+ * a script). No dot, slash or percent sign can pass.
+ */
+const dictionaryName = /^[a-z]{2}(?:-(?:[A-Z]{2}|[A-Z][a-z]{3}))?\.json$/;
 /** The flag beside a language in the switch: `gb.svg`. */
 const flagName = /^[a-z]{2}\.svg$/;
 
@@ -41,7 +45,7 @@ export function registerConsole(app: FastifyInstance, directory: string) {
     app.get(url, async (_request, reply) =>
       send(reply, type, await readFile(resolve(directory, file))),
     );
-  // A name is checked before it reaches the file system: two letters and the extension.
+  // A name is checked before it reaches the file system: the language code and the extension.
   named(
     app,
     '/console/locales/:file',

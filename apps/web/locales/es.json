@@ -940,8 +940,8 @@
     "text": "Última comprobación"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "Comprobar ahora"
+    "en": "Check for updates",
+    "text": "Buscar actualizaciones"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "Guardar configuración"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnima Studio",
-    "text": "Enviar estadísticas anónimas a ProAnima Studio"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "Canal: {channel}. Las versiones se aprueban en el hub de ProAnima Studio; GitHub solo se usa cuando no se puede acceder al hub. Estadísticas: un ID de instalación aleatorio, la versión, el sistema y las actualizaciones instaladas, sin nombres, direcciones ni contenido. Sin estadísticas, una versión solo llega cuando se distribuye a todos."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "Canal: {channel}. Las versiones se aprueban en el hub de ProAnima Studio; GitHub solo se usa cuando no se puede acceder al hub."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2136,12 +2132,12 @@
     "text": "Su mensaje llega a los desarrolladores de Arkvory a través del hub de ProAnima Studio. Solo se envía lo que muestra este formulario."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "¿Qué ha pasado o qué debería funcionar mejor?"
+    "en": "What happened or what could be better",
+    "text": "Qué ocurrió o qué se podría mejorar"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "Correo electrónico para la respuesta (opcional)"
+    "en": "Reply address, optional",
+    "text": "Dirección para responder, opcional"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,8 +2160,8 @@
     "text": "Registros"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "Registro de esta página — entradas: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "Registro de esta página, entradas: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2192,8 +2188,8 @@
     "text": "Enviando…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "¡Gracias! Su mensaje se envió con la referencia {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "Mensaje enviado. Referencia: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -2236,8 +2232,8 @@
     "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© 2026 ProAnima Studio",
-    "text": "© 2026 ProAnima Studio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3084,8 +3080,8 @@
     "text": "Oscuro"
   },
   "system": {
-    "en": "System",
-    "text": "Sistema"
+    "en": "Same as system",
+    "text": "Igual que el sistema"
   },
   "connection": {
     "en": "Repository connection",
@@ -4800,24 +4796,24 @@
     "text": "Sin fecha de fin"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "Válida"
+    "en": "Active",
+    "text": "Activa"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "Sin conexión, dentro del periodo de gracia"
+    "en": "Licence server unreachable",
+    "text": "Servidor de licencias inaccesible"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "Plazo terminado, periodo de renovación"
+    "en": "Grace period",
+    "text": "Período de gracia"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "Pertenece a otra instalación"
+    "en": "Does not match this installation",
+    "text": "No corresponde a esta instalación"
   },
   "licenseExpired": {
     "en": "Expired",
-    "text": "Caducada"
+    "text": "Vencida"
   },
   "licenseRevoked": {
     "en": "Revoked",
@@ -4958,5 +4954,141 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "Los totales no incluyen {count} repositorios cuyo uso no se pudo leer."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "Privacidad"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "Enviar estadísticas de uso"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "Versión, sistema, inicios y duración de las sesiones. Sin archivos, nombres ni direcciones."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "La búsqueda de actualizaciones funciona por separado y envía la versión, el sistema y el canal de actualizaciones. Sin estadísticas, una versión solo llega cuando se distribuye a todos."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "¿Quiere ayudar a mejorar {product}?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} puede enviar estadísticas anónimas al estudio: versión, sistema, inicios y duración de las sesiones. Nunca se envían archivos, nombres ni direcciones. Puede cambiarlo en la configuración."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "Enviar estadísticas"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "No enviar"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "Igual que el sistema"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "Tema"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "General"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "Apariencia"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "Cuenta y licencia"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "Avanzado"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "Acerca de"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "Restablecer la configuración"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "Beta"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "Versión {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "Sitio web del producto"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "Novedades"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "Licencias de terceros"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "Información legal"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "Privacidad"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "Copiar los datos"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "Configuración"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "Gestionar módulos y licencia"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "Gestionar actualizaciones"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "Gestionar estadísticas"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "Este navegador guarda solo el idioma y el tema de la consola, nada sobre su cuenta ni sobre sus repositorios."
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "El idioma y el tema de este navegador vuelven a sus valores predeterminados. Los repositorios, archivos y cuentas no cambian."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "Información copiada."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "No se pudo copiar. Seleccione la información de abajo y cópiela."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

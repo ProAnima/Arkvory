@@ -23,7 +23,7 @@ ProAnimaStudio 通过中心（hub）发布 Arkvory 的每个稳定版。您的�
 3. 它停止备份代理、工作进程和 API。每个都有最多 120 秒来完成。
 4. 它将安装切换到新版本。架构更改此时运行其迁移。
 5. 它启动 API 和工作进程，并等待 API 连续三次报告就绪。然后它启动备份代理。代理不属于检查的一部分：如果它没有在约 90 秒内报告，更新会打印警告并保持。
-6. 如果统计已开启，它向中心发送匿名的 `updated` 事件。这里的失败绝不会撤销更新。
+6. 如果管理员已开启统计，它向中心发送匿名的 `updated` 事件。这里的失败绝不会撤销更新。
 
 旧版本保留在 `releases/` 中。所有数据、密钥和配置保持不变。
 
@@ -156,15 +156,27 @@ sudo arkvory configure --root <root> --unpin
 
 不会发送任何密钥、账户、主机名或存储内容，也不会有任何凭据到达中心。安装 ID 是一个随机值，除了该安装之外不标识任何内容。据项目称，中心不存储 IP 地址、名称或内容。中心还会接收用户从控制台发送的反馈。那是用户的单独操作。
 
-关闭统计时，服务器不发送安装 ID，也不发送事件。此时中心只会在向所有安装发布某个版本后才提供它。
+在管理员开启统计之前，统计保持关闭。 关闭统计时，服务器不发送安装 ID，也不发送事件。此时中心只会在向所有安装发布某个版本后才提供它。
+
+### 统计 {#statistics}
+
+Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在得到回答之前不向工作室发送任何内容：
+
+- **控制台。** 第一个登录的管理员会被询问是否允许 Arkvory 发送匿名统计，有两个同等的回答：[[ui:consentYes]] 和 [[ui:consentNo]]。之后，[[ui:privacy]] 页面上的开关 [[ui:privacyStatistics]] 可以更改回答。更改会立即发送给主机更新程序，无需保存按钮，并在一分钟内生效。
+- **命令行。** 只要还没有人回答，在终端中运行 `arkvory configure` 就会提出同样的问题。在脚本中用 `--statistics on` 或 `--statistics off` 回答。
+- **无提问的安装。** `install.sh`、`install.ps1`、软件包和安装程序从不询问。除非向 `arkvory install` 传入 `--statistics on` 或设置环境变量 `ARKVORY_STATISTICS=on`，否则统计保持关闭。
+
+每次关闭统计时，安装 ID 都会被删除。再次开启会创建一个新的 ID，因此中心无法将两个时间段关联起来。此 ID 与 `config/install-id` 中的许可证 ID 相互独立，后者从不随统计发送。
+
+0.7 及更早版本默认开启统计。这类安装在更新后会被再次询问：那个默认值不算作回答。如果您曾关闭统计，它会保持关闭，也不会再询问您。
 
 ### 选项 {#hub-options}
 
-| 设置     | 默认值                     | 更改方式                                                                                                  |
-| -------- | -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 统计     | 开启                       | 控制台：[[ui:updateSettings]] 下的 [[ui:updateStatistics]]。命令：`--statistics off` 或 `--statistics on` |
-| 通道     | `stable`                   | `--update-channel beta` 以接收 ProAnimaStudio 更早提供的版本，`--update-channel stable` 以返回            |
-| 中心地址 | `https://hub.proanima.net` | `--hub-url https://hub.example` 使用您自己的中心，`--hub-off` 仅使用 GitHub。该地址必须使用 HTTPS         |
+| 设置     | 默认值                     | 更改方式                                                                                            |
+| -------- | -------------------------- | --------------------------------------------------------------------------------------------------- |
+| 统计     | 关闭，直到管理员回答       | 控制台：[[ui:privacy]] 上的 [[ui:privacyStatistics]]。命令：`--statistics off` 或 `--statistics on` |
+| 通道     | `stable`                   | `--update-channel beta` 以接收 ProAnimaStudio 更早提供的版本，`--update-channel stable` 以返回      |
+| 中心地址 | `https://hub.proanima.net` | `--hub-url https://hub.example` 使用您自己的中心，`--hub-off` 仅使用 GitHub。该地址必须使用 HTTPS   |
 
 它们都是 `arkvory configure --root <root>` 的选项，无需重启即可生效。这些设置存储在 `config/hub.json` 中。更改中心地址也会更改控制台发送反馈的位置，在服务下次重启之后生效。
 

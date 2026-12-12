@@ -940,8 +940,8 @@
     "text": "آخر فحص"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "التحقق الآن"
+    "en": "Check for updates",
+    "text": "البحث عن تحديثات"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "حفظ الإعدادات"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnima Studio",
-    "text": "إرسال إحصاءات مجهولة الهوية إلى ProAnima Studio"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnima Studio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز. الإحصاءات: معرّف تثبيت عشوائي، والإصدار، والنظام، والتحديثات المثبّتة — دون أسماء أو عناوين أو محتوى. ومن دون الإحصاءات لا يصلك الإصدار إلا عند طرحه للجميع."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnima Studio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2136,12 +2132,12 @@
     "text": "تصل رسالتك إلى مطوّري Arkvory عبر مركز ProAnima Studio. ولا يُرسل إلا ما يظهر في هذا النموذج."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "ماذا حدث، أو ما الذي ينبغي أن يعمل بشكل أفضل؟"
+    "en": "What happened or what could be better",
+    "text": "ما الذي حدث أو ما الذي يمكن تحسينه"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "البريد الإلكتروني للرد (اختياري)"
+    "en": "Reply address, optional",
+    "text": "عنوان للرد، اختياري"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,8 +2160,8 @@
     "text": "السجلات"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "سجل هذه الصفحة — الإدخالات: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "سجل هذه الصفحة، الإدخالات: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2192,8 +2188,8 @@
     "text": "جارٍ الإرسال…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "شكرًا لك! أُرسلت رسالتك، ورقمها المرجعي {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "تم إرسال الرسالة. الرقم المرجعي: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -2236,8 +2232,8 @@
     "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© 2026 ProAnima Studio",
-    "text": "© 2026 ProAnima Studio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3084,8 +3080,8 @@
     "text": "داكن"
   },
   "system": {
-    "en": "System",
-    "text": "حسب النظام"
+    "en": "Same as system",
+    "text": "مثل النظام"
   },
   "connection": {
     "en": "Repository connection",
@@ -4800,24 +4796,24 @@
     "text": "بلا تاريخ انتهاء"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "صالح"
+    "en": "Active",
+    "text": "نشط"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "غير متصل، ضمن فترة السماح"
+    "en": "Licence server unreachable",
+    "text": "تعذّر الاتصال بخادم التراخيص"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "انتهت المدة، فترة سماح للتجديد"
+    "en": "Grace period",
+    "text": "فترة سماح"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "يخص تثبيتًا آخر"
+    "en": "Does not match this installation",
+    "text": "لا يطابق هذا التثبيت"
   },
   "licenseExpired": {
     "en": "Expired",
-    "text": "منتهٍ"
+    "text": "منتهي الصلاحية"
   },
   "licenseRevoked": {
     "en": "Revoked",
@@ -4958,5 +4954,141 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "لا تشمل الإجماليات {count} من المستودعات تعذّرت قراءة استخدامها."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "الخصوصية"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "إرسال إحصاءات الاستخدام"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "الإصدار والنظام ومرات التشغيل ومدة الجلسات. من دون ملفات أو أسماء أو عناوين."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "يعمل التحقق من التحديثات بشكل منفصل ويرسل الإصدار والنظام وقناة التحديثات. ومن دون الإحصاءات لا يصلك الإصدار إلا عند طرحه للجميع."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "المساعدة في تحسين {product}؟"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "يمكن لـ {product} إرسال إحصاءات مجهولة الهوية إلى الاستوديو: الإصدار والنظام ومرات التشغيل ومدة الجلسات. لا تُرسَل الملفات والأسماء والعناوين أبدًا. يمكن تغيير ذلك من الإعدادات."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "إرسال الإحصاءات"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "عدم الإرسال"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "مثل النظام"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "السمة"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "عام"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "المظهر"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "الحساب والترخيص"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "متقدم"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "حول"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "إعادة ضبط الإعدادات"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "تجريبي"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "الإصدار {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "موقع المنتج"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "ما الجديد"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "تراخيص الجهات الخارجية"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "معلومات قانونية"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "الخصوصية"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "نسخ التفاصيل"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "الإعدادات"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "إدارة الوحدات والترخيص"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "إدارة التحديثات"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "إدارة الإحصاءات"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "لا يحفظ هذا المتصفح سوى لغة وحدة التحكم ومظهرها، ولا شيء عن حسابك أو مستودعاتك."
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "تعود اللغة والمظهر في هذا المتصفح إلى قيمهما الافتراضية. وتبقى المستودعات والملفات والحسابات كما هي."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "تم نسخ المعلومات."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "تعذّر النسخ. حدّد المعلومات أدناه وانسخها."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

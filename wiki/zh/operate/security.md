@@ -165,7 +165,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 | 事件 `updated` | 安装更新之后，且统计已开启   | 版本和安装 ID                                                                                                                                                                |
 | 反馈           | 仅当用户在控制台中提交表单时 | 文本、用于回复的可选电子邮件地址、最多 6 张截图，以及浏览器页面的日志。管理员可以添加 API 日志的最后 1.5 MiB 和系统摘要。表单会在您发送之前显示全部内容（[[ui:reportShow]]） |
 
-安装 ID 是 `config/install-id` 中的一个随机 UUID。它不包含名称、地址或内容。项目声明中心（hub）不存储 IP 地址、名称或文件内容。不启用统计时不会发送该 ID，并且只有当某个版本向所有安装发布时，中心才会提供它。系统摘要包含版本、模式编号以及更新和镜像的状态，不含地址和机密。API 日志也没有机密。
+在管理员开启统计之前，统计保持关闭：控制台和 `arkvory configure` 只询问一次，无提问的安装保持关闭。参见[统计](../install/updates#statistics)。统计的安装 ID 是 `config/hub.json` 中的一个随机 UUID。它不包含名称、地址或内容，并且每次关闭统计时都会被删除。项目声明中心（hub）不存储 IP 地址、名称或文件内容。不启用统计时不会发送该 ID，并且只有当某个版本向所有安装发布时，中心才会提供它。系统摘要包含版本、模式编号以及更新和镜像的状态，不含地址和机密。API 日志也没有机密。
 
 关闭它：
 
@@ -174,7 +174,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --statistics off
 sudo arkvory configure --root /opt/proanima-arkvory --hub-off
 ```
 
-- `--statistics off` 会停止安装 ID 和 `updated` 事件。控制台有相同的开关：[[ui:updates]] 中的 [[ui:updateStatistics]]。
+- `--statistics off` 会停止安装 ID 和 `updated` 事件。控制台有相同的开关：[[ui:privacy]] 页面上的 [[ui:privacyStatistics]]。
 - `--hub-off` 会停止与中心（hub）的所有联系。之后更新仅来自 GitHub，并且控制台反馈会在服务下次重启后关闭。用户会改为获得控制台中显示的联系地址。
 - `--hub-url https://hub.example` 将服务器指向另一个中心（hub）。只接受 HTTPS，或回环地址上的 HTTP。
 

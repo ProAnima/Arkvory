@@ -5,6 +5,7 @@ import { interfaceRussian } from './interface-messages.js';
 import { guideRussian } from './guide-messages.js';
 import { cleanupRussian } from './cleanup-messages.js';
 import { updateRussian } from './update-messages.js';
+import { privacyRussian } from './privacy-messages.js';
 import { backupRussian } from './backup-messages.js';
 import { promotionRussian } from './promotion-messages.js';
 import { errorRussian } from './error-messages.js';
@@ -14,6 +15,7 @@ import { modulesRussian, capacityRussian } from './modules-messages.js';
 import { fleetRussian } from './fleet-messages.js';
 import { fleetChangeRussian } from './fleet-change-messages.js';
 import { reportRussian } from './report-messages.js';
+import { settingsRussian } from './settings-messages.js';
 import type { en } from './messages-en.js';
 export const ru: Record<keyof typeof en, string> = {
   ...errorRussian,
@@ -23,6 +25,7 @@ export const ru: Record<keyof typeof en, string> = {
   ...interfaceRussian,
   ...cleanupRussian,
   ...updateRussian,
+  ...privacyRussian,
   ...backupRussian,
   ...promotionRussian,
   ...mirrorRussian,
@@ -32,6 +35,7 @@ export const ru: Record<keyof typeof en, string> = {
   ...fleetRussian,
   ...fleetChangeRussian,
   ...reportRussian,
+  ...settingsRussian,
   ...consoleRussian,
   storageTitle: 'Хранение и автоочистка',
   storageHelp:
@@ -238,7 +242,7 @@ export const ru: Record<keyof typeof en, string> = {
   language: 'Язык',
   light: 'Светлая',
   dark: 'Тёмная',
-  system: 'Системная',
+  system: 'Как в системе',
   connection: 'Подключение к репозиторию',
   repository: 'Репозиторий',
   serviceKey: 'Ключ сервиса',

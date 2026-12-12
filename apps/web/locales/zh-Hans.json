@@ -940,8 +940,8 @@
     "text": "上次检查"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "立即检查"
+    "en": "Check for updates",
+    "text": "检查更新"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +963,9 @@
     "en": "Save settings",
     "text": "保存设置"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnima Studio",
-    "text": "向 ProAnima Studio 发送匿名统计信息"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "通道：{channel}。版本由 ProAnima Studio 中心审核批准；仅当无法连接中心时才使用 GitHub。统计信息包括随机的安装 ID、版本、系统和已安装的更新，不含名称、地址或内容。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "通道：{channel}。版本由 ProAnima Studio 中心审核批准；仅当无法连接中心时才使用 GitHub。"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2136,12 +2132,12 @@
     "text": "您的消息将通过 ProAnima Studio 中心发送给 Arkvory 的开发人员。只会发送此表单中显示的内容。"
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "发生了什么问题，或者哪些地方可以改进？"
+    "en": "What happened or what could be better",
+    "text": "发生了什么，或有哪些可以改进"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "回复邮箱（可选）"
+    "en": "Reply address, optional",
+    "text": "回复地址（可选）"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,7 +2160,7 @@
     "text": "日志"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
+    "en": "Log of this page, entries: {count}",
     "text": "此页面的日志（共 {count} 条）"
   },
   "reportServerLog": {
@@ -2192,8 +2188,8 @@
     "text": "正在发送…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "谢谢！您的消息已发送，编号为 {id}。"
+    "en": "Message sent. Reference: {id}.",
+    "text": "消息已发送。编号：{id}。"
   },
   "reportClose": {
     "en": "Close",
@@ -2236,8 +2232,8 @@
     "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© 2026 ProAnima Studio",
-    "text": "© 2026 ProAnima Studio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3084,7 +3080,7 @@
     "text": "深色"
   },
   "system": {
-    "en": "System",
+    "en": "Same as system",
     "text": "跟随系统"
   },
   "connection": {
@@ -4800,20 +4796,20 @@
     "text": "无截止日期"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "有效"
+    "en": "Active",
+    "text": "已激活"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "离线，处于宽限期内"
+    "en": "Licence server unreachable",
+    "text": "无法连接许可证服务器"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "期限已到，续期宽限中"
+    "en": "Grace period",
+    "text": "宽限期"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "属于另一个安装"
+    "en": "Does not match this installation",
+    "text": "与此安装不匹配"
   },
   "licenseExpired": {
     "en": "Expired",
@@ -4958,5 +4954,141 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "合计未包含 {count} 个无法读取用量的仓库。"
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "隐私"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "发送使用统计"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "版本、系统、启动次数和会话时长。不含文件、姓名和地址。"
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "更新检查单独进行，会发送版本、系统和更新通道。不发送统计信息时，只有在某个版本向所有人推出后才会收到它。"
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "帮助改进 {product}？"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} 可以向工作室发送匿名统计：版本、系统、启动次数和会话时长。绝不发送文件、姓名和地址。您可以在设置中更改此选项。"
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "发送统计"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "不发送"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "跟随系统"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "主题"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "通用"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "外观"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "账户与许可证"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "高级"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "关于"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "重置设置"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "测试版"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "版本 {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "产品网站"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "新功能"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "第三方许可"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "法律信息"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "隐私"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "复制详细信息"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "设置"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "管理模块和许可证"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "管理更新"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "管理统计信息"
+  },
+  "settingsBrowser": {
+    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
+    "text": "此浏览器只保存控制台的语言和主题，不保存任何关于您的账户或仓库的信息。"
+  },
+  "settingsResetHint": {
+    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "此浏览器中的语言和主题将恢复为默认值。仓库、文件和账户保持不变。"
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "已复制信息。"
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "无法复制。请选中下方的信息后复制。"
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   }
 }

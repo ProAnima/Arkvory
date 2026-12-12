@@ -36,6 +36,11 @@ export const updateRequestSchema = {
       }),
       { statistics: { type: 'boolean' } },
     ),
+    object({
+      ...base,
+      kind: { type: 'string', enum: ['statistics'] },
+      enabled: { type: 'boolean' },
+    }),
   ],
 };
 const snapshot = optional(
@@ -68,6 +73,7 @@ const snapshot = optional(
   {
     statistics: { type: 'boolean' },
     channel: { type: 'string', enum: ['stable', 'beta'] },
+    statisticsAsked: { ...time, nullable: true },
   },
 );
 export const updatePaths = {

@@ -2,8 +2,9 @@
   position: fixed;
   inset-block: 0;
   inset-inline: 0 auto;
-  width: var(--sidebar-width);
-  padding: 0 0 var(--space-3);
+  width: calc(var(--sidebar-width) + var(--pa-safe-x));
+  padding: var(--pa-safe-top) 0 calc(var(--space-3) + var(--pa-safe-bottom));
+  padding-inline-start: var(--pa-safe-x);
   background: var(--color-sidebar);
   color: var(--color-sidebar-text);
   border-inline-end: var(--border-width) solid var(--color-sidebar-border);
@@ -151,7 +152,9 @@ nav button span[data-i18n] {
   flex-shrink: 0;
 }
 .workspace {
-  margin-inline-start: var(--sidebar-width);
+  margin-inline-start: calc(var(--sidebar-width) + var(--pa-safe-x));
+  padding-inline-end: var(--pa-safe-x);
+  padding-bottom: var(--pa-safe-bottom);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -161,8 +164,8 @@ nav button span[data-i18n] {
   align-items: center;
   gap: var(--space-3);
   border-bottom: var(--border-width) solid var(--color-border);
-  padding: var(--space-2) var(--page-gutter);
-  min-height: var(--topbar-height);
+  padding: calc(var(--space-2) + var(--pa-safe-top)) var(--page-gutter) var(--space-2);
+  min-height: calc(var(--topbar-height) + var(--pa-safe-top));
 }
 .topbar h1 {
   flex: 1;

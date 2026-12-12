@@ -8,10 +8,12 @@ import { UpdateView } from './update-view.js';
 import { ReplicationBanner } from './replication-banner.js';
 import type { MessageKey } from './messages.js';
 import { errorKey, showFailure } from './feedback.js';
+import { PrivacyConsole } from './privacy.js';
 
 class UpdateConsole {
   private readonly view = new UpdateView();
   private readonly replication: ReplicationBanner;
+  private readonly privacy = new PrivacyConsole((enabled, output) => this.answer(enabled, output));
   private snapshot: UpdateSnapshot | null = null;
   private selected: UpdateSnapshot['latest'] = null;
   private generation = 0;
@@ -42,7 +44,6 @@ class UpdateConsole {
           expectedRevision: this.snapshot.revision,
           automatic: v.automatic.checked,
           hourUTC: Number(v.hour.value),
-          ...(this.snapshot.statistics === undefined ? {} : { statistics: v.statistics.checked }),
         });
     };
     v.install.onclick = () => {
@@ -76,10 +77,12 @@ class UpdateConsole {
       if (current !== this.generation || !this.active) return;
       this.snapshot = data.snapshot;
       this.view.render(data.snapshot, !!data.pending || this.busy, this.dirty);
+      this.privacy.render(data.snapshot, !!data.pending || this.busy);
     } catch {
       if (current === this.generation && this.active) {
         message(this.view.output, 'updateConnection');
         this.view.disable();
+        this.privacy.disable();
       }
     }
   }
@@ -91,7 +94,20 @@ class UpdateConsole {
         void this.poll(generation);
       }, 30000);
   }
-  private async send(request: UpdateRequest) {
+  /** The statistics answer of ADR 0092, through the same revision-checked mailbox. */
+  private async answer(enabled: boolean, output: HTMLOutputElement) {
+    if (this.snapshot && !this.busy)
+      await this.send(
+        {
+          id: crypto.randomUUID(),
+          kind: 'statistics',
+          expectedRevision: this.snapshot.revision,
+          enabled,
+        },
+        output,
+      );
+  }
+  private async send(request: UpdateRequest, output = this.view.output) {
     const generation = this.generation;
     let failure: { key: MessageKey; error: unknown } | undefined;
     this.busy = true;
@@ -99,8 +115,8 @@ class UpdateConsole {
     try {
       await this.client.updates.request(request);
       if (generation !== this.generation) return;
-      this.dirty = false;
-      message(this.view.output, 'updatePending');
+      if (request.kind !== 'statistics') this.dirty = false;
+      message(output, 'updatePending');
     } catch (error) {
       const key =
         error instanceof ArkvoryHttpError
@@ -115,7 +131,7 @@ class UpdateConsole {
         await this.refresh();
         // Reconciliation must not erase why the requested action was refused.
         if (failure && generation === this.generation)
-          showFailure(this.view.output, failure.error, failure.key);
+          showFailure(output, failure.error, failure.key);
       }
     }
   }
@@ -130,6 +146,7 @@ class UpdateConsole {
     this.view.nav.hidden = true;
     this.view.banner.hidden = true;
     this.replication.clear();
+    this.privacy.clear();
     clearMessage(this.view.output);
     this.view.clear();
     this.view.dialog.close();

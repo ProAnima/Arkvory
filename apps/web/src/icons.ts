@@ -27,6 +27,8 @@ const paths = {
   trash: 'M4 7h16m-10-3h4M6 7l1 12.1a1 1 0 0 0 1 .9h8a1 1 0 0 0 1-.9L18 7m-8 4v5m4-5v5',
   history: 'M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2',
   settings: 'M4 7h8m4 0h4M4 17h4m4 0h8M14 5v4M10 15v4',
+  // A switch: the Settings page (the sliders are the artifact's details).
+  toggle: 'M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7Zm0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   login: 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11m-4-4 4 4-4 4',
   logout: 'M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m-1-8h11m-4-4 4 4-4 4',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-13v2m0 14v2M5.6 5.6 7 7m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17M17 7l1.4-1.4',
@@ -62,6 +64,7 @@ const paths = {
   flag: 'M5 21V4m0 0h11.5l-2 4 2 4H5',
   module: 'm12 3.5 8 4.5v8l-8 4.5L4 16V8Zm-8 4.5 8 4.5 8-4.5M12 12.5v8',
   code: 'm8 7-5 5 5 5m8-10 5 5-5 5m-2.5-12-3 14',
+  shield: 'M12 3.5 19 6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6Z',
 } as const;
 export type IconName = keyof typeof paths;
 export function initializeStaticIcons() {

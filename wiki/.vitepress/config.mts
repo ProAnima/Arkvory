@@ -170,7 +170,7 @@ export default defineConfig({
       key(language.code),
       {
         label: language.name,
-        lang: language.code,
+        lang: language.lang,
         dir: 'dir' in language ? language.dir : 'ltr',
         link: language.code === SOURCE ? '/' : `/${language.code}/`,
         description: siteText(language.code).description,

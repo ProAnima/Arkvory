@@ -91,7 +91,8 @@ configure      --cluster ha-2|ha-3 [--cluster-resource r]: on the primary of a r
 configure      --enable-updates | --disable-updates | --pin --version X.Y.Z | --unpin
                --hub-url <https://origin> | --hub-off, --update-channel stable|beta,
                --statistics on|off: updates approved in the ProAnimaStudio hub (GitHub when it
-               cannot be reached), anonymous statistics / Хаб обновлений, канал, статистика
+               cannot be reached), anonymous statistics (off until answered; asked in a
+               terminal) / Хаб обновлений, канал, статистика (выключена до ответа)
                --tls-cert <pem> --tls-key <pem> [--listen-host <addr>] | --tls-off
                Built-in HTTPS; restarts, verifies, rolls back on failure / HTTPS с откатом
                --backup-vault <absolute dir> [--vault-key-file <file>] | --backup-vault-off
@@ -127,6 +128,8 @@ Installation options:
   --database-bin <path>   Dedicated local database; cannot combine with external DB
   --owner-file <json>     Private {name,password}; deleted after creating first owner
   --automatic            Opt in to stable automatic updates
+  --statistics on|off     Answer about anonymous statistics (or ARKVORY_STATISTICS);
+                          without it nothing is sent until an administrator answers
 
 Examples:
   arkvory status --root /opt/proanima-arkvory

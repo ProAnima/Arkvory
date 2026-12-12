@@ -4,20 +4,28 @@ import { join } from 'node:path';
 import { atomicJson, atomicText, jsonFile } from './files.js';
 import { record } from './model.js';
 import { runtimeEnvironment } from './runtime.js';
+import {
+  answerStatistics,
+  migrateStatistics,
+  parseStatistics,
+  statisticsFields,
+} from './statistics-consent.js';
+import type { StatisticsConsent } from './statistics-consent.js';
 
 /** The ProAnimaStudio hub of this installation (ADR 0060); `url: null` turns it off. */
 export interface HubSettings {
   readonly url: string | null;
   readonly project: string;
   readonly channel: 'stable' | 'beta';
-  /** Anonymous statistics: the install id with update checks, and `updated` events. */
-  readonly statistics: boolean;
+  /** The administrator's answer about anonymous statistics (ADR 0092). */
+  readonly statistics: StatisticsConsent;
 }
+/** A new installation sends nothing to the studio until an administrator answers (ADR 0092). */
 export const defaultHub: HubSettings = {
   url: 'https://hub.proanima.net',
   project: 'arkvory',
   channel: 'stable',
-  statistics: true,
+  statistics: { enabled: false, asked: null, installId: null },
 };
 const loopback = new Set(['127.0.0.1', 'localhost', '[::1]']);
 
@@ -36,39 +44,70 @@ export function hubUrl(value: string): string {
   return url.href.replace(/\/+$/, '');
 }
 
-export function parseHubSettings(value: unknown): HubSettings {
+/**
+ * Format 2 keeps the shared keys of the brand standard (`statistics.enabled`,
+ * `statistics.asked`, `install_id`). Format 1 had one `statistics` switch that was on by default;
+ * it is read as an answer only when it was off (`migrateStatistics`), so `now` dates that refusal.
+ */
+export function parseHubSettings(value: unknown, now: string): HubSettings {
   const data = record(value);
-  const { url, project, channel, statistics } = data;
-  if (data['format'] !== 1 || typeof statistics !== 'boolean')
-    throw new Error('Invalid hub settings');
+  const { url, project, channel } = data;
+  const format = data['format'];
+  if (format !== 1 && format !== 2) throw new Error('Invalid hub settings');
   if (typeof project !== 'string' || !/^[a-z0-9][a-z0-9-]{0,62}$/.test(project))
     throw new Error('Invalid hub project');
   if (channel !== 'stable' && channel !== 'beta') throw new Error('Invalid update channel');
   if (url !== null && typeof url !== 'string') throw new Error('Invalid hub address');
+  const statistics =
+    format === 1 ? migrateStatistics(data['statistics'], now) : parseStatistics(data);
   return { url: url === null ? null : hubUrl(url), project, channel, statistics };
 }
 
 const settingsPath = (root: string) => join(root, 'config', 'hub.json');
 
-/** Defaults until the operator changes them; a damaged file is an error, never a silent default. */
-export async function hubSettings(root: string): Promise<HubSettings> {
+/**
+ * Defaults until the operator changes them; a damaged file is an error, never a silent default.
+ * A format 1 file is rewritten once, so a migrated refusal keeps the date it was first read; only
+ * callers holding the installation lock may do that (`persist`), others just read.
+ */
+export async function hubSettings(root: string, persist = true): Promise<HubSettings> {
+  let value: unknown;
   try {
-    return parseHubSettings(await jsonFile(settingsPath(root)));
+    value = await jsonFile(settingsPath(root));
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return defaultHub;
     throw error;
   }
+  const settings = parseHubSettings(value, new Date().toISOString());
+  if (persist && record(value)['format'] === 1) await saveHubSettings(root, settings);
+  return settings;
 }
 
 export function saveHubSettings(root: string, settings: HubSettings): Promise<void> {
-  return atomicJson(settingsPath(root), { format: 1, ...settings });
+  const { statistics, ...rest } = settings;
+  return atomicJson(settingsPath(root), { format: 2, ...rest, ...statisticsFields(statistics) });
+}
+
+/** Stores an administrator's answer (console, `configure`, installer flag) and returns it. */
+export async function recordStatistics(root: string, enabled: boolean): Promise<HubSettings> {
+  const current = await hubSettings(root);
+  const statistics = answerStatistics(
+    current.statistics,
+    enabled,
+    new Date().toISOString(),
+    randomUUID,
+  );
+  const next = { ...current, statistics };
+  await saveHubSettings(root, next);
+  return next;
 }
 
 /**
- * The installation's random id, made once. It identifies nothing but the installation; the hub
- * uses it to place the installation in a staged rollout and to count active installations.
+ * The installation's random licence id (`config/install-id`), made once: paid-module activations
+ * are bound to it (ADR 0078). It is never sent with update checks or statistics, which use their
+ * own `install_id` that is replaced whenever statistics are turned off.
  */
-export async function installId(root: string): Promise<string> {
+export async function licenceInstallId(root: string): Promise<string> {
   const path = join(root, 'config', 'install-id');
   try {
     const id = (await readFile(path, 'utf8')).trim();
