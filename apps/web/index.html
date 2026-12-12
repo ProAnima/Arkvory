@@ -1672,6 +1672,25 @@
             </button>
           </div>
         </dialog>
+        <dialog
+          id="unsaved-confirm"
+          class="management-dialog"
+          role="alertdialog"
+          aria-labelledby="unsaved-title"
+          aria-describedby="unsaved-body"
+        >
+          <h2 id="unsaved-title" data-i18n="unsavedTitle">Close without saving?</h2>
+          <p id="unsaved-body" data-i18n="unsavedBody">
+            What you entered in this window will be lost.
+          </p>
+          <div class="management-actions">
+            <button id="unsaved-discard" type="button" class="secondary" data-i18n="unsavedDiscard">
+              Close without saving</button
+            ><button id="unsaved-keep" type="button" class="primary" data-i18n="unsavedKeep">
+              Keep editing
+            </button>
+          </div>
+        </dialog>
         <section
           id="catalog-panel"
           data-view="catalog"

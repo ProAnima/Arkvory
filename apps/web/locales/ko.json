@@ -5090,5 +5090,21 @@
   "aboutBy": {
     "en": "by ProAnima",
     "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "저장하지 않고 닫을까요?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "이 창에 입력한 내용이 사라집니다."
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "계속 편집"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "저장하지 않고 닫기"
   }
 }

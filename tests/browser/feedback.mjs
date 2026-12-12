@@ -100,6 +100,17 @@ try {
   assert.equal(await status(), 'reportMessageRequired');
   await page.locator('#report-message').fill('Пакет не скачивается через прокси');
   await page.locator('#report-email').fill('ops@example.com');
+  // Brand rules dlg-outside and dlg-keep: the backdrop does nothing; Escape on typed text asks,
+  // and "Keep editing", which has the focus, keeps the text.
+  await page.mouse.click(4, 4);
+  assert.equal(await page.locator('#report-dialog').isVisible(), true, 'backdrop does nothing');
+  await page.keyboard.press('Escape');
+  await page.locator('#unsaved-confirm').waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'unsaved-keep');
+  await page.keyboard.press('Enter');
+  await page.locator('#unsaved-confirm').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#report-dialog').isVisible(), true);
+  assert.equal(await page.locator('#report-email').inputValue(), 'ops@example.com');
   for (const [width, theme, language] of [
     [1440, 'dark', 'en'],
     [390, 'light', 'ru'],
@@ -150,14 +161,23 @@ try {
   await connect(f.readerHeaders.authorization.slice(7));
   await page.locator('#report-open').click();
   assert.equal(await page.locator('#report-server-field').isVisible(), false);
+  await page.keyboard.type('draft');
   await page.keyboard.press('Escape');
+  await page.locator('#unsaved-discard').click();
+  await page.locator('#report-dialog').waitFor({ state: 'hidden' });
+  await page.locator('#report-open').click();
+  assert.equal(await page.locator('#report-message').inputValue(), '', 'discarded text is gone');
+  // An unchanged form closes on Escape without a question.
+  await page.keyboard.press('Escape');
+  await page.locator('#report-dialog').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#unsaved-confirm').isVisible(), false);
   await page.locator('#connection-card > summary').click();
   await page.locator('#logout').click();
   await page.waitForFunction(() => document.querySelector('#token').value === '');
   assert.equal(await page.locator('#report-open').isVisible(), false);
   assert.deepEqual(errors, []);
   console.log(
-    'PASS feedback: paste/choose/remove screenshots, type refusal, attachment preview, server log for administrators only, sent form, RU/EN, light/dark, 390px/1440px',
+    'PASS feedback: paste/choose/remove screenshots, type refusal, attachment preview, server log for administrators only, sent form, backdrop does nothing, Escape asks before typed text is lost, RU/EN, light/dark, 390px/1440px',
   );
 } finally {
   await browser?.close();

@@ -37,5 +37,9 @@
   "reportMessage": "feedback.message",
   "reportEmail": "feedback.email",
   "reportSend": "feedback.send",
-  "reportSent": "feedback.sent"
+  "reportSent": "feedback.sent",
+  "unsavedTitle": "dialog.unsaved.title",
+  "unsavedBody": "dialog.unsaved.body",
+  "unsavedKeep": "dialog.unsaved.keep",
+  "unsavedDiscard": "dialog.unsaved.discard"
 }

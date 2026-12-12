@@ -5090,5 +5090,21 @@
   "aboutBy": {
     "en": "by ProAnima",
     "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "सहेजे बिना बंद करें?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "इस विंडो में आपने जो लिखा है, वह मिट जाएगा।"
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "लिखना जारी रखें"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "सहेजे बिना बंद करें"
   }
 }

@@ -6,6 +6,7 @@ import { message, t } from './i18n.js';
 import type { MessageKey } from './messages.js';
 import { feedback, showFailure } from './feedback.js';
 import { clientLogCount, clientLogText } from './client-log.js';
+import { guardUnsaved } from './unsaved-dialog.js';
 
 interface Shot {
   readonly file: File;
@@ -146,16 +147,19 @@ function bindSources(v: Nodes, shots: Screenshots) {
   };
 }
 
-/** One message per click: a failed send leaves the form as it was, nothing is retried. */
+/**
+ * One message per click: a failed send leaves the form as it was, nothing is retried. True once
+ * the hub has the message.
+ */
 async function submit(client: ArkvoryClient, v: Nodes, shots: Screenshots, admin: boolean) {
   const text = v.message.value.trim();
   if (!text) {
     fail(v, 'reportMessageRequired');
-    return;
+    return false;
   }
   if (v.email.value && !v.email.checkValidity()) {
     fail(v, 'reportEmailInvalid');
-    return;
+    return false;
   }
   const serverLog = admin && v.serverLog.checked;
   const clientLog = v.clientLog.checked ? clientLogText() : null;
@@ -165,7 +169,7 @@ async function submit(client: ArkvoryClient, v: Nodes, shots: Screenshots, admin
     (serverLog ? 2 * feedbackLimits.logBytes : 0);
   if (total > feedbackLimits.totalBytes) {
     fail(v, 'reportTooLarge');
-    return;
+    return false;
   }
   v.send.disabled = true;
   feedback(v.status, 'reportSending');
@@ -191,8 +195,10 @@ async function submit(client: ArkvoryClient, v: Nodes, shots: Screenshots, admin
     v.message.value = '';
     feedback(v.status, 'reportSent', { id: receipt.id }, 'success');
     message(v.cancel, 'reportClose');
+    return true;
   } catch (error) {
     showFailure(v.status, error);
+    return false;
   } finally {
     v.send.disabled = false;
   }
@@ -224,7 +230,31 @@ export function installReportDialog(client: ArkvoryClient) {
   const shots = screenshots(v);
   let administrator = false;
   let busy = false;
+  // `sent`: what the form holds has reached the hub; `discard`: an explicit "close and forget".
+  let sent = false;
+  let discard = false;
+  const dirty = () =>
+    !sent &&
+    (v.message.value.trim() !== '' ||
+      v.email.value.trim() !== '' ||
+      shots.items.length > 0 ||
+      v.clientLog.checked !== v.clientLog.defaultChecked ||
+      v.serverLog.checked !== v.serverLog.defaultChecked);
+  const reset = () => {
+    shots.clear();
+    v.form.reset();
+    v.preview.open = false;
+    v.status.replaceChildren();
+    message(v.cancel, 'confirmCancel');
+    sent = false;
+  };
   bindSources(v, shots);
+  v.form.addEventListener('input', () => {
+    sent = false;
+  });
+  v.form.addEventListener('change', () => {
+    sent = false;
+  });
   v.preview.addEventListener('toggle', () => {
     if (v.preview.open) void showPreview(client, v, administrator);
   });
@@ -234,24 +264,33 @@ export function installReportDialog(client: ArkvoryClient) {
     v.dialog.showModal();
     v.message.focus();
   };
+  // Cancel is an explicit no and closes at once; Escape on a changed form asks first.
   v.cancel.onclick = () => {
+    discard = true;
     v.dialog.close();
   };
+  guardUnsaved(v.dialog, dirty, () => {
+    discard = true;
+  });
   v.dialog.addEventListener('close', () => {
-    if (busy) return;
-    shots.clear();
-    v.form.reset();
-    v.preview.open = false;
-    v.status.replaceChildren();
-    message(v.cancel, 'confirmCancel');
+    const forget = discard || !dirty();
+    discard = false;
+    // A browser may close the window on a repeated Escape without asking: the text stays for
+    // the next open instead of being thrown away.
+    if (busy || !forget) return;
+    reset();
   });
   v.form.onsubmit = (event) => {
     event.preventDefault();
     if (busy) return;
     busy = true;
-    void submit(client, v, shots, administrator).finally(() => {
-      busy = false;
-    });
+    void submit(client, v, shots, administrator)
+      .then((ok) => {
+        if (ok) sent = true;
+      })
+      .finally(() => {
+        busy = false;
+      });
   };
   return {
     /** Signed in: the form becomes available; administrators may attach the server log. */
@@ -264,6 +303,8 @@ export function installReportDialog(client: ArkvoryClient) {
       administrator = false;
       v.open.hidden = true;
       if (v.dialog.open) v.dialog.close();
+      // Nothing typed under one key is shown to the next.
+      reset();
     },
   };
 }

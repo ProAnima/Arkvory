@@ -5090,5 +5090,21 @@
   "aboutBy": {
     "en": "by ProAnima",
     "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "Fechar sem salvar?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "O que você digitou nesta janela será perdido."
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "Continuar editando"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "Fechar sem salvar"
   }
 }

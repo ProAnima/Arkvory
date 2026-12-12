@@ -18,6 +18,11 @@ export const interfaceEnglish = {
   attachmentHelpLabel: 'About build attachments',
   historyHelpLabel: 'About file history',
   adminHelpLabel: 'About access management',
+  // `unsaved*` are the shared strings `dialog.unsaved.*` of ProAnima Brand: copy, do not reword.
+  unsavedTitle: 'Close without saving?',
+  unsavedBody: 'What you entered in this window will be lost.',
+  unsavedKeep: 'Keep editing',
+  unsavedDiscard: 'Close without saving',
 };
 export const interfaceRussian: Record<keyof typeof interfaceEnglish, string> = {
   navigationExpand: 'Развернуть меню',
@@ -39,4 +44,8 @@ export const interfaceRussian: Record<keyof typeof interfaceEnglish, string> = {
   attachmentHelpLabel: 'О вложениях сборок',
   historyHelpLabel: 'Об истории файлов',
   adminHelpLabel: 'Об управлении доступом',
+  unsavedTitle: 'Закрыть без сохранения?',
+  unsavedBody: 'То, что вы ввели в этом окне, пропадёт.',
+  unsavedKeep: 'Продолжить ввод',
+  unsavedDiscard: 'Закрыть без сохранения',
 };
