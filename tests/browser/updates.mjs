@@ -1,10 +1,10 @@
+import { launchBrowser } from './launch.mjs';
 import { fillKey } from './session.mjs';
 // Real HTTP/DB/UI acceptance. The privileged updater is represented by its durable mailbox snapshot.
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { chromium } from 'playwright';
 import { setup } from '../integration/fixture.mjs';
 import { removeTestDirectory } from '../helpers.mjs';
 import { initialUpdateSnapshot } from '../../apps/deploy/dist/update-monitor.js';
@@ -25,12 +25,7 @@ try {
   const save = () => writeFile(join(directory, 'status/snapshot.json'), JSON.stringify(snapshot));
   await save();
   const f = await setup({ after: (fn) => cleanup.push(fn) }, { updateControlDirectory: directory });
-  browser = await chromium.launch({
-    headless: true,
-    ...(process.env.ARKVORY_BROWSER_CHANNEL
-      ? { channel: process.env.ARKVORY_BROWSER_CHANNEL }
-      : {}),
-  });
+  browser = await launchBrowser();
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce',

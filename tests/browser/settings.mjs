@@ -13,7 +13,7 @@ export async function exerciseSettings(page) {
   await page.waitForFunction(() => location.hash === '#/settings');
   assert.equal(await page.locator('#settings-panel').isVisible(), true);
   const headings = await page
-    .locator('#settings-panel > section:not([hidden]) > h2')
+    .locator('#settings-panel .settings-page > section:not([hidden]) > h2')
     .evaluateAll((nodes) => nodes.map((node) => node.dataset.i18n));
   const brandOrder = [
     'settingsGeneral',
@@ -42,8 +42,17 @@ export async function exerciseSettings(page) {
   // A choice applies without a Save button and is stored under the brand's keys.
   await page.locator('#settings-language').selectOption('de');
   await page.waitForFunction(() => document.documentElement.lang === 'de');
-  await page.locator('#settings-theme').selectOption('dark');
+  await page.locator('#settings-theme [data-theme-choice="dark"]').click();
   assert.equal(await page.locator('#theme').inputValue(), 'dark');
+  assert.equal(
+    await page.locator('#settings-theme [data-theme-choice="dark"]').getAttribute('aria-pressed'),
+    'true',
+  );
+  // Guided tours: the brand's switch `tours` applies at once (scenarios start with it off).
+  const tours = page.locator('#settings-tours');
+  assert.equal(await tours.isChecked(), false);
+  await tours.click();
+  assert.equal(await page.evaluate(() => localStorage.getItem('tours')), 'true');
   // The browser bar takes the canvas of the theme in use, whatever the system says (sys-edge-bars).
   assert.deepEqual(
     await page.evaluate(() => {
@@ -53,7 +62,7 @@ export async function exerciseSettings(page) {
       );
       return { canvas: canvas.trim(), bars };
     }),
-    { canvas: '#0b0f1e', bars: ['#0b0f1e'] },
+    { canvas: '#05070A', bars: ['#05070A'] },
   );
   assert.deepEqual(
     await page.evaluate(() => [
@@ -77,6 +86,10 @@ export async function exerciseSettings(page) {
   assert.equal(await page.locator('#settings-language').inputValue(), 'system');
   assert.equal(await page.locator('#theme').inputValue(), 'system');
   assert.equal(await page.evaluate(() => localStorage.getItem('theme.mode')), 'system');
+  assert.equal(await tours.isChecked(), true, 'the reset turns tours back on');
+  // The scenarios after this one run without tours.
+  await tours.click();
+  assert.equal(await page.evaluate(() => localStorage.getItem('tours')), 'false');
   await chooseLanguage(page, 'en');
   await page.locator('#theme').selectOption('light');
 }

@@ -24,9 +24,11 @@ test('the settings page has the brand sections in order and the studio copyright
   assert.ok(views.includes('settings'));
   const html = await readFile('apps/web/index.html', 'utf8');
   const panel = html.slice(html.indexOf('id="settings-panel"'), html.indexOf('<noscript'));
-  const sections = [...panel.matchAll(/<h2 id="settings-[a-z]+-title" data-i18n="(\w+)"/g)].map(
-    (match) => match[1],
-  );
+  const sections = [
+    ...panel.matchAll(
+      /<h2\s+id="settings-[a-z]+-title"\s+class="pa-section-title"\s+data-i18n="(\w+)"/g,
+    ),
+  ].map((match) => match[1]);
   assert.deepEqual(sections, [
     'settingsGeneral',
     'settingsAppearance',

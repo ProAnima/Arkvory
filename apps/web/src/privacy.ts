@@ -2,6 +2,7 @@ import type { UpdateSnapshot } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, message } from './i18n.js';
 import { showView } from './shell.js';
+import { afterTour } from './tour.js';
 
 /** Queues an administrator's statistics answer with the host updater; failures go to `output`. */
 export type StatisticsSender = (enabled: boolean, output: HTMLOutputElement) => Promise<void>;
@@ -20,6 +21,10 @@ export class PrivacyConsole {
   private readonly output = element('privacy-status', HTMLOutputElement);
   private readonly dialog = element('statistics-consent', HTMLDialogElement);
   private answering = false;
+  /** The question waits for a tour; render() must not queue it twice. */
+  private asking = false;
+  /** Nobody has answered yet, as the latest snapshot says. */
+  private unanswered = false;
   constructor(private readonly send: StatisticsSender) {
     this.toggle.onchange = () => {
       void this.answer(this.toggle.checked);
@@ -64,13 +69,23 @@ export class PrivacyConsole {
     if (stale) message(this.output, 'updateStale');
     else if (pending) message(this.output, 'updatePending');
     else clearMessage(this.output);
-    if (snapshot.statisticsAsked === null && !waiting && !this.dialog.open) this.ask();
+    this.unanswered = snapshot.statisticsAsked === null;
+    if (snapshot.statisticsAsked === null && !waiting && !this.dialog.open && !this.asking)
+      this.ask();
     else if (snapshot.statisticsAsked !== null) this.close();
   }
-  /** Focus starts on the question, not on either answer, so neither is the default. */
+  /**
+   * Focus starts on the question, not on either answer, so neither is the default. The question
+   * is the last step of the first run (brand rule set-first-run): it waits for a tour to end.
+   */
   private ask() {
-    this.dialog.showModal();
-    element('statistics-consent-title', HTMLElement).focus();
+    this.asking = true;
+    afterTour(() => {
+      this.asking = false;
+      if (this.dialog.open || this.nav.hidden || !this.unanswered) return;
+      this.dialog.showModal();
+      element('statistics-consent-title', HTMLElement).focus();
+    });
   }
   /** The updater cannot be reached: keep what is shown, change nothing. */
   disable() {
@@ -80,6 +95,7 @@ export class PrivacyConsole {
     if (this.dialog.open) this.dialog.close();
   }
   clear() {
+    this.unanswered = false;
     this.nav.hidden = true;
     this.close();
     this.toggle.checked = false;

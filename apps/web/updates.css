@@ -102,17 +102,35 @@
     flex: 1 1 100%;
   }
 }
-/* Settings and About (brand rules set-order, about-content): one card per section. */
-.settings-section > h2 {
-  margin-bottom: var(--space-3);
+/* Settings and About (brand rules set-order, about-content; the Settings component): sections
+   in the brand's order, each a titled group of rows, label and hint left, control right. */
+.settings-page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--settings-width);
 }
-.settings-section > .hint + p {
-  margin-top: var(--space-3);
-}
-.settings-field {
+.settings-section {
   display: grid;
   gap: var(--space-2);
-  justify-items: start;
+}
+.settings-section .pa-group {
+  background: var(--color-surface);
+}
+.settings-section .pa-row-text {
+  flex: 1 1 auto;
+}
+.settings-section .pa-row > select {
+  flex: 0 1 auto;
+  max-width: 50%;
+}
+.settings-section .pa-row > button {
+  flex: 0 0 auto;
+}
+.settings-section > output:empty {
+  display: none;
+}
+.about-body {
+  padding: var(--panel-padding);
 }
 .about-identity {
   display: flex;

@@ -1,5 +1,5 @@
 {
-  "version": "2.13.6",
+  "version": "2.13.9",
   "codes": ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"],
   "names": {
     "ru": "Русский",

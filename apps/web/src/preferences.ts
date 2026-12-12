@@ -27,6 +27,8 @@ export const PREFERENCE_KEYS = {
   theme: 'theme.mode',
   language: 'language',
   navigation: 'arkvory.navigation',
+  tours: 'tours',
+  toursSeen: 'arkvory.tours.seen',
 } as const;
 type PreferenceName = keyof typeof PREFERENCE_KEYS;
 const LEGACY_PREFIX = 'arkvory.ui.';

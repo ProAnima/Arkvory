@@ -70,7 +70,8 @@
   --focus-width: var(--pa-focus-width);
   --focus-offset: var(--pa-focus-offset);
   --indicator-width: 2px;
-  --icon-stroke: 1.75;
+  /* The brand's Lucide line (stroke.ui-icon) on its 24px grid. */
+  --icon-stroke: 2;
 
   /* Sizing: 32px controls for a mouse; touch raises them to 44px below. */
   --control-height: 2rem;
@@ -161,12 +162,21 @@
   --report-preview-height: 16rem;
   --help-width: 20rem;
   --help-max-height: 40dvh;
+  /* Guided tours: the brand's popover beside a part of the screen and the ring around it. */
+  --tour-width: 20rem;
+  --tour-ring: 0.1875rem;
+  /* The brand's Paywall: a 440px window with a 36px product icon. */
+  --paywall-width: 27.5rem;
+  --paywall-icon: 2.25rem;
+  /* Settings as rows in groups (brand Settings component). */
+  --settings-width: 45rem;
 
   /* Layers. */
   --z-status: 10;
   --z-sidebar: 20;
   --z-skip: 30;
   --z-tooltip: 40;
+  --z-tour: 50;
 
   /* Motion: the brand's hover (120), appearance (200) and standard curve; no bounce. */
   --motion-fast: var(--pa-dur-fast);

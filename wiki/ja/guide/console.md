@@ -141,6 +141,14 @@ Webコンソールは、ArkvoryのブラウザーUIです。サーバーの一�
 
 [[ui:settings]]はCtrl+,またはCmd+,で開き、これらの設定を他のProAnima製品と同じ順序で並べます。[[ui:settingsGeneral]]（言語）、[[ui:settingsAppearance]]（テーマ）、[[ui:settingsAccount]]、[[ui:updates]]、[[ui:privacy]]、[[ui:settingsAdvanced]]、[[ui:settingsAbout]]です。変更はすぐに反映されます。管理者には、ライセンス、更新、統計の各ページへのリンクも表示されます。[[ui:settingsReset]]は、このブラウザーの言語とテーマを既定値に戻します。[[ui:settingsAbout]]は管理者にバージョンを表示し、製品サイト、リリースノート、サードパーティのライセンス、法的情報、プライバシーへのリンクを示します。[[ui:aboutCopy]]はフィードバックに必要な情報をコピーします。
 
+## ガイドツアー {#guided-tours}
+
+最初にサインインすると、短いツアーでウィンドウの主な部分（ライブラリ、転送、リソース、リポジトリ接続、フィードバック、言語、設定）を案内します。主要な画面（アーティファクト、パッケージ、アーティファクトの詳細、アップロード、ダウンロード、ユーザーとアクセス、サイト、バックアップ、モジュール、設定）は、初めて開いたときにそれぞれのツアーを表示します。[[ui:tourSkip]] は常に表示されます。[[ui:tourSkip]]、Esc、[[ui:tourDone]] でツアーは終わり、その後は自動では開きません。上部バーの [[ui:tourStart]] で、いつでも現在の画面のツアーを表示できます。[[ui:settings]] › [[ui:settingsGeneral]] で [[ui:settingsTours]] をオフにするか、[[ui:tourRestart]] を選びます。[[ui:settingsReset]] でもツアーは再びオンになります。ブラウザーが保存するのは、完了したツアーの一覧だけです。
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:modules]] と [[ui:settings]] › [[ui:settingsAccount]] の [[ui:proOpen]] では、有料モジュールで追加される機能（重複排除と差分転送）を確認できます。ライセンスがなくてもデータは読み取れます。コンソールでは Pro を販売していません。同じウィンドウから ProAnima Studio に連絡でき、[[ui:licenceHaveKey]] でサーバー上でキーを有効化するコマンドを確認できます。[ライセンス](../operate/licenses)を参照してください。
+
 ## 関連ページ {#related-pages}
 
 - [クイックスタート](./quick-start)

@@ -1,3 +1,4 @@
+import { launchBrowser } from './launch.mjs';
 import {
   exerciseAdminConfirmations,
   exerciseSignIn,
@@ -30,12 +31,9 @@ import { exerciseModules } from './modules.mjs';
 import { exerciseCapacity } from './capacity.mjs';
 import { exerciseLanguageMenu, exerciseLanguages } from './languages.mjs';
 import { exerciseSettings } from './settings.mjs';
-import { chromium } from 'playwright';
+import { exerciseTours } from './tours.mjs';
 import { chooseLanguage } from './language.mjs';
-const browser = await chromium.launch({
-  headless: true,
-  ...(process.env.ARKVORY_BROWSER_CHANNEL ? { channel: process.env.ARKVORY_BROWSER_CHANNEL } : {}),
-});
+const browser = await launchBrowser();
 const cleanup = [];
 try {
   const f = await setup({
@@ -317,6 +315,7 @@ try {
   // Before density: that pass then also measures the populated Backups screen.
   await exerciseBackups(browser, origin, f);
   await exerciseModules(browser, origin, f);
+  await exerciseTours(browser, origin, f);
   await exerciseCapacity(browser, origin, f);
   await exerciseDesktopDensity(browser, origin, f);
   // It exhausts the sign-in budget of this server's loopback client.

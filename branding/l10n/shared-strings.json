@@ -41,5 +41,18 @@
   "unsavedTitle": "dialog.unsaved.title",
   "unsavedBody": "dialog.unsaved.body",
   "unsavedKeep": "dialog.unsaved.keep",
-  "unsavedDiscard": "dialog.unsaved.discard"
+  "unsavedDiscard": "dialog.unsaved.discard",
+  "tourStart": "tour.start",
+  "tourNext": "tour.next",
+  "tourBack": "tour.back",
+  "tourSkip": "tour.skip",
+  "tourDone": "tour.done",
+  "tourStep": "tour.step",
+  "tourRestart": "tour.restart",
+  "settingsTours": "settings.tours.label",
+  "licenceHaveKey": "licence.have_key",
+  "licenceRestore": "licence.restore",
+  "notNow": "action.not_now",
+  "paywallClose": "action.close",
+  "licenseNoneState": "licence.state.none"
 }

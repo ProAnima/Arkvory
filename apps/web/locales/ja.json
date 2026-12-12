@@ -5068,12 +5068,12 @@
     "text": "統計を管理"
   },
   "settingsBrowser": {
-    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
-    "text": "このブラウザーが保存するのはコンソールの言語とテーマだけで、アカウントやリポジトリに関する情報は保存しません。"
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "言語、テーマ、確認済みのツアーのみを保存します。アカウントやリポジトリに関する情報は保存しません。"
   },
   "settingsResetHint": {
-    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
-    "text": "このブラウザーの言語とテーマが既定値に戻ります。リポジトリ、ファイル、アカウントは変わりません。"
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "このブラウザーの言語、テーマ、ツアーが既定値に戻ります。リポジトリ、ファイル、アカウントはそのままです。"
   },
   "aboutCopied": {
     "en": "Details copied.",
@@ -5106,5 +5106,753 @@
   "unsavedDiscard": {
     "en": "Close without saving",
     "text": "保存せずに閉じる"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "このブラウザー"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "このインストールが匿名の統計情報を ProAnima Studio に送信するかどうかです。"
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "「システムと同じ」はブラウザーの言語に従います。"
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "「システムと同じ」はデバイスのライトモードまたはダークモードに従います。"
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "ガイドツアーを表示"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "主要な画面はそれぞれ一度だけツアーを表示します。上部バーの「ツアーを見る」でいつでも開けます。"
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "完了したツアー"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "完了したツアーとスキップしたツアーは自動では開きません。"
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "ツアーが各画面でもう一度開きます。"
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "有料モジュールが確認します。無料のコアはライセンスなしで動作します。"
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "インストール済みのモジュールと、各ライセンスの状態です。"
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "サーバーは6時間ごとに新しいバージョンを確認します。チャンネルとインストールの時期は管理者が選びます。"
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "ツアーを見る"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "次へ"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "戻る"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "スキップ"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "完了"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "ステップ {n}/{total}"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "ツアーをもう一度表示"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "ライブラリ"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "アーティファクト、UPack パッケージ、ファイル履歴、開いたアーティファクトの詳細です。"
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "転送"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "接続が切れても再開できるアップロードと、ダウンロードのキューです。"
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "リソース"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "アクセス、リポジトリ、ミラー、サイト、アップデート、モジュール、バックアップです。権限のある方が対象です。"
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "リポジトリへの接続"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "各画面が扱うリポジトリと、サーバーとの接続状態です。"
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "フィードバック"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "問題やアイデアを ProAnima Studio にお送りください。フォームに表示される内容のみが送信されます。"
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "言語"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "コンソールの言語です。隣はライトまたはダークのテーマで、最初はどちらもシステムに従います。"
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "設定"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "言語、テーマ、ツアー、ライセンス、プライバシー、この製品についてです。Ctrl+, でどの画面からでも開けます。"
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "画面のツアー"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "このボタンは、今いる画面のツアーを表示します。ツアーは設定でオフにできます。"
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "検索"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "ファイル名またはメタデータの値で、それを持つアーティファクトを探せます。"
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "ラベル"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "release など、選んだラベルが付いたアーティファクトだけを表示します。"
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "メタデータの完全一致"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "値全体が一致する必要がある場合に、キーとその値で検索します。"
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "アーティファクト"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "各アーティファクトの名前、サイズ、日付、ラベルです。名前を選ぶと詳細が開きます。"
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "開くとダウンロード"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "アーティファクトへのリンクと、ダウンロード画面のキューを通したダウンロードです。"
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "表示件数"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "これまでに読み込んだアーティファクトの数です。「さらに読み込む」で次の分を読み込みます。"
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "ファイルをアップロード"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "接続中のリポジトリへアップロードするための近道です。"
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "グループ"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "1つのグループの UPack パッケージを表示します。"
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "パッケージ名"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "名前でパッケージを探します。"
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "順序"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "グループ、名前、バージョンで、昇順でも降順でも並べ替えられます。"
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "グループ化"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "一覧をパッケージのグループまたはパッケージ名でまとめます。"
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "パッケージ"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "パッケージの各バージョンと、通過したステージです。"
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "ページ"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "長い一覧はページに分かれます。ボタンでページを移動します。"
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "リセット"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "フィルターを解除し、すべてのパッケージをもう一度表示します。"
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "概要"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "ファイルのサイズ、作成時刻、SHA-256です。そのままコピーできます。"
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "ラベル"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "release や linux などの短い目印で、カタログはこれで絞り込みます。"
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "メタデータ"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "ビルド番号、ブランチ、コミットなど、独自のキーと値です。"
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "保存"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "ラベルとメタデータを保存します。ファイル自体は変更されません。"
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "ダウンロード"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "ファイルをダウンロードのキューに入れるか、そのリンクを作成します。"
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "ステージ"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "リポジトリのステージ間でのビルドのプロモートと、その履歴です。"
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "ファイル履歴"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "このリポジトリ内の同じファイルパスの以前のバージョンです。"
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "ファイル"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "任意のサイズのファイルを選ぶかドロップします。ファイルは分割して送信され、メモリに丸ごと読み込まれることはありません。"
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "リポジトリ"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "ファイルは、接続で選んだリポジトリに送られます。"
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "アップロードを再開"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "アップロードIDと同じファイルがあれば、中断したアップロードを止まった位置から続けられます。"
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "アップロード"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "転送を開始または再開します。ファイルは完全に受信されてから公開されます。"
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "一時停止"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "転送を止めます。「アップロード」で続行します。"
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "新しいアップロード"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "次のファイルのためにフォームをクリアします。"
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "転送の状況"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "進行状況と、タブを閉じた後に再開するために必要なアップロードIDです。"
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "キュー"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "実行中、待機中のダウンロードの数と、キュー内の合計です。"
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "キューの設定"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "同時にダウンロードするファイルの数と、次のダウンロードを開始する頻度です。"
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "キューを復元"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "ページを再読み込みする前に開始したダウンロードを元に戻します。"
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "一時停止"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "すべてのダウンロードを一時停止します。止まった位置から再開されます。"
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "ダウンロード"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "各ファイルの進行状況と、それぞれのボタンです。"
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "クリア"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "完了したダウンロードを一覧から削除します。"
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "始め方"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "ダウンロードは、アーティファクトにあるファイルの横の「ダウンロード」から始まります。"
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "新しいユーザー"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "パスワード付きのアカウントを作成します。ここで管理者にすることもできます。"
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "ユーザー"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "コンソールのすべてのアカウントと、それぞれができることです。"
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "パスワードをリセット"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "古いパスワードを紛失したときに、ユーザーに新しいパスワードを設定します。"
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "新しいグループ"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "アクセス権はグループに付与するため、多くの人への権限を一度で設定できます。"
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "メンバー"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "グループにユーザーを追加したり、削除したりします。"
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "アクセス"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "グループにリポジトリへの読み取りまたは書き込みのアクセスを付与します。"
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "グループ"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "すべてのグループと、そのメンバーおよびリポジトリです。"
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "クラスターの状態"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "サイト、リンク、レプリケーションを一目で確認できます。"
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "警告"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "今対応が必要な事項です。新しいものが上に表示されます。"
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "リンク"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "どのサイトがどのサイトからコピーしているか、各リンクの状態です。"
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "サイト"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "フリートのすべてのインストールと、そのバージョンおよび状態です。"
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "既読にする"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "すでに確認した警告を消去します。"
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "ミラー"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "別のサイトからコピーされるリポジトリは、「ミラー」で設定します。"
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "状態"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "バックアップが予定どおり実行されているかと、最新のバックアップの時刻です。"
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "今すぐバックアップ"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "スケジュール外でバックアップを開始します。たとえばアップグレードの前に使います。"
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "バックアップエージェント"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "コピーを作成するサービスと、最後に確認された時刻です。"
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "バックアップ保管庫"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "コピーの保管場所と、暗号化されているかどうかです。"
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "復元ポイント"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "復元に使えるコピーと、その時刻およびサイズです。"
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "ジョブ"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "実行されたすべてのバックアップとチェックと、その結果です。"
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "スケジュールと保持"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "バックアップを実行する時期と、日次、週次、月次をそれぞれいくつ保持するかです。"
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "インストール済みモジュール"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "各モジュールのバージョン、入手元、実行中かどうかです。"
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "拡張 API"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "モジュールは、このバージョンの拡張 API 向けにビルドされている必要があります。"
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "ライセンス"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "サーバーが検証した各ライセンスの状態です。無料のコアにはライセンスは不要です。"
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "有料モジュールで追加される機能と、入手方法です。"
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "ホスト上で"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "モジュールはサーバー自体にインストールされるため、コンソールのアカウントがそこでコードを実行することはできません。"
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "ガイド"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "手順の説明です。モジュールのインストールとライセンスの有効化を扱います。"
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "言語"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "コンソールの言語です。「システムと同じ」はブラウザーに従います。"
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "テーマ"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "ライト、ダーク、またはデバイスと同じです。"
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "ガイド付きツアー"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "ツアーをオフにするか、すべてをもう一度表示します。"
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "アカウントとライセンス"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "ライセンスの状態と、Arkvory Pro で追加される機能です。"
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "プライバシー"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "このブラウザーが保存する内容と、統計情報を送信するかどうかです。"
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "この製品について"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "バージョン、リンク、フィードバックに添付できる「詳細をコピー」です。"
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Pro でできること"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "無料のコアに加えて、大規模なリポジトリ向けの重複排除と差分転送を提供します。"
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "同じサーバーと同じデータで使える、ProAnima Studio の有料モジュールです。"
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "重複排除: ファイル間で共通する部分は一度だけ保存されます。"
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "差分転送: 互換性のあるクライアントは、足りない分だけを取得します。"
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "ライセンスがなくても、データは引き続き読み取れ、バックアップと復元も動作します。"
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "Pro はまだコンソールでは販売していません。キーとモジュールの入手については、ProAnima Studio にご連絡ください。"
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "ProAnima Studio に連絡"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "キーはコンソールではなく、サーバーのホストで有効化します。ご自身だけが読めるファイルに保存し、次を実行してください"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "キーは、受け取ったアカウントに残ります。同じコマンドでもう一度有効化してください。別のサーバーで復元した後は、そのサーバーを有効化し、古いサーバーを無効化してください。"
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "閉じる"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "キーを持っています"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "購入を復元"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "今はしない"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "ライセンスなし"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

@@ -16,6 +16,8 @@ import { fleetEnglish } from './fleet-messages.js';
 import { fleetChangeEnglish } from './fleet-change-messages.js';
 import { reportEnglish } from './report-messages.js';
 import { settingsEnglish } from './settings-messages.js';
+import { tourEnglish } from './tour-messages.js';
+import { paywallEnglish } from './paywall-messages.js';
 export const en = {
   ...errorEnglish,
   ...managementEnglish,
@@ -35,6 +37,8 @@ export const en = {
   ...capacityEnglish,
   ...reportEnglish,
   ...settingsEnglish,
+  ...tourEnglish,
+  ...paywallEnglish,
   ...consoleEnglish,
   storageTitle: 'Storage & automatic cleanup',
   storageHelp:

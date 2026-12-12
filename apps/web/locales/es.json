@@ -5068,12 +5068,12 @@
     "text": "Gestionar estadísticas"
   },
   "settingsBrowser": {
-    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
-    "text": "Este navegador guarda solo el idioma y el tema de la consola, nada sobre su cuenta ni sobre sus repositorios."
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "Guarda solo el idioma, el tema y los recorridos ya vistos, nada sobre su cuenta o sus repositorios."
   },
   "settingsResetHint": {
-    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
-    "text": "El idioma y el tema de este navegador vuelven a sus valores predeterminados. Los repositorios, archivos y cuentas no cambian."
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "El idioma, el tema y los recorridos de este navegador vuelven a sus valores predeterminados. Los repositorios, los archivos y las cuentas no cambian."
   },
   "aboutCopied": {
     "en": "Details copied.",
@@ -5106,5 +5106,753 @@
   "unsavedDiscard": {
     "en": "Close without saving",
     "text": "Cerrar sin guardar"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "Este navegador"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "Indica si esta instalación envía estadísticas anónimas a ProAnima Studio."
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "«Igual que el sistema» sigue el idioma del navegador."
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "«Igual que el sistema» sigue el modo claro u oscuro del dispositivo."
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "Mostrar recorridos guiados"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "Cada pantalla clave muestra su recorrido una vez; «Hacer el recorrido» en la barra superior lo abre en cualquier momento."
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "Recorridos completados"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "Los recorridos completados u omitidos no se abren por sí solos."
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "Los recorridos se abrirán de nuevo en cada pantalla."
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "Los módulos de pago la comprueban; el núcleo gratuito funciona sin ella."
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "Módulos instalados y estado de cada licencia."
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "El servidor busca versiones nuevas cada 6 horas; los administradores eligen el canal y cuándo instalar."
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "Hacer el recorrido"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "Siguiente"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "Atrás"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "Omitir"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "Listo"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "Paso {n} de {total}"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "Volver a mostrar los recorridos"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "Biblioteca"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "Artefactos, paquetes UPack, historial de archivos y detalles del artefacto abierto."
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "Transferencias"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "Subidas que se reanudan tras un corte de conexión y la cola de sus descargas."
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "Recursos"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "Acceso, repositorios, espejos, sitios, actualizaciones, módulos y copias de seguridad, para quienes tienen los permisos."
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "Conexión al repositorio"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "El repositorio con el que trabajan las pantallas y el estado de la conexión con el servidor."
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "Comentarios"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "Cuente a ProAnima Studio un problema o una idea. Solo se envía lo que muestra el formulario."
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "Idioma"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "El idioma de la consola. Al lado, el tema claro u oscuro; ambos siguen al sistema al principio."
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "Configuración"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "Idioma, tema, recorridos, licencia, privacidad y Acerca de. Ctrl+, los abre desde cualquier pantalla."
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "Recorrido de una pantalla"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "Este botón muestra el recorrido de la pantalla en la que está. Los recorridos se pueden desactivar en la configuración."
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "Buscar"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "Un nombre de archivo o un valor de metadatos encuentra los artefactos que lo contienen."
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "Etiqueta"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "Deja solo los artefactos con la etiqueta elegida, por ejemplo release."
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "Metadatos exactos"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "Búsqueda por clave y valor, cuando el valor debe coincidir por completo."
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "Artefactos"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "Nombre, tamaño, fecha y etiquetas de cada artefacto. Seleccione un nombre para abrir sus detalles."
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "Abrir y descargar"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "Un enlace al artefacto y una descarga a través de su cola en la pantalla «Descargas»."
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "Cuántos se muestran"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "El número de artefactos cargados hasta ahora; «Cargar más» trae los siguientes."
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "Subir un archivo"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "El acceso directo para subir al repositorio de la conexión."
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "Grupo"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "Muestra los paquetes UPack de un grupo."
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "Nombre del paquete"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "Encuentra un paquete por su nombre."
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "Orden"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "Ordena por grupo, nombre o versión, en cualquier dirección."
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "Agrupación"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "Agrupa la lista por grupo de paquetes o por nombre de paquete."
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "Paquetes"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "Cada versión de un paquete y las etapas que ha superado."
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "Páginas"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "Las listas largas se dividen en páginas; los botones permiten pasar de una a otra."
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "Restablecer"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "Borra los filtros y vuelve a mostrar todos los paquetes."
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "Resumen"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "Tamaño, hora de creación y SHA-256 del archivo, listos para copiar."
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "Etiquetas"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "Marcas breves como release o linux, por las que filtra el catálogo."
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "Metadatos"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "Sus propias claves y valores: un número de compilación, una rama, un commit."
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "Guardar"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "Guarda las etiquetas y los metadatos; el archivo en sí nunca cambia."
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "Descargar"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "Pone el archivo en su cola de descargas o crea un enlace a él."
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "Etapas"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "Promoción de una compilación por las etapas del repositorio, con historial."
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "Historial de archivos"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "Versiones anteriores de la misma ruta de archivo en este repositorio."
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "Archivo"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "Elija o suelte un archivo de cualquier tamaño. Se envía por partes y nunca se lee entero en memoria."
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "Repositorio"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "El archivo va al repositorio elegido en la conexión."
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "Reanudar una subida"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "Con su ID de subida y el mismo archivo, una subida interrumpida continúa donde se detuvo."
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "Subida"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "Inicia o reanuda la transferencia. El archivo se publica cuando está completo."
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "Pausar"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "Detiene la transferencia; «Subida» la continúa."
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "Nueva subida"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "Limpia el formulario para el siguiente archivo."
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "Estado de la transferencia"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "Progreso y el ID de subida que necesita para reanudar tras cerrar la pestaña."
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "Cola"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "Cuántas descargas están en curso, en espera y en total en la cola."
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "Ajustes de la cola"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "Cuántos archivos se descargan a la vez y con qué frecuencia empieza el siguiente."
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "Restaurar la cola"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "Recupera las descargas iniciadas antes de recargar la página."
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "Pausar"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "Pausa todas las descargas; se reanudan donde se detuvieron."
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "Descargas"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "Cada archivo con su progreso y sus propios botones."
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "Limpiar"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "Quita de la lista las descargas terminadas."
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "Por dónde empezar"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "Una descarga empieza con «Descargar» junto a un archivo en Artefactos."
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "Nuevo usuario"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "Crea una cuenta con contraseña; aquí también se puede crear un administrador."
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "Usuarios"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "Todas las cuentas de la consola y lo que pueden hacer."
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "Restablecer una contraseña"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "Asigna a un usuario una contraseña nueva cuando la anterior se ha perdido."
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "Nuevo grupo"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "El acceso se concede a los grupos, de modo que los permisos se dan una sola vez a muchas personas."
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "Miembros"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "Añade personas a un grupo y las quita."
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "Acceso"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "Da a un grupo acceso de lectura o escritura a un repositorio."
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "Grupos"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "Cada grupo con sus miembros y repositorios."
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "Estado del clúster"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "Sitios, vínculos y replicación de un vistazo."
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "Advertencias"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "Lo que requiere atención ahora, lo más reciente primero."
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "Vínculos"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "Qué sitio copia de cuál y en qué estado está cada vínculo."
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "Sitios"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "Cada instalación de la flota con su versión y estado."
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "Marcar como leído"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "Quita las advertencias que ya ha visto."
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "Espejos"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "Los repositorios que se copian desde otro sitio se configuran en «Espejos»."
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "Estado"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "Indica si las copias se ejecutan a tiempo y cuándo se hizo la más reciente."
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "Copia ahora"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "Inicia una copia fuera de la programación, por ejemplo antes de una actualización."
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "Agente de copias"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "El servicio que hace las copias y cuándo se vio por última vez."
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "Almacén de copias"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "Dónde se guardan las copias y si están cifradas."
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "Puntos de restauración"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "Copias desde las que puede restaurar, con su hora y tamaño."
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "Tareas"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "Cada copia y comprobación realizada, con su resultado."
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "Programación y retención"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "Cuándo se hacen las copias y cuántas diarias, semanales y mensuales se conservan."
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "Módulos instalados"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "Cada módulo con su versión, su origen y si está en ejecución."
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "API de extensiones"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "Los módulos deben compilarse para esta versión de la API de extensiones."
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "Licencia"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "El estado de cada licencia verificada por el servidor; el núcleo gratuito no necesita ninguna."
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "Lo que añaden los módulos de pago y cómo obtenerlos."
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "En el host"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "Los módulos se instalan en el propio servidor, por lo que una cuenta de la consola no puede ejecutar código allí."
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "Guías"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "Paso a paso: instalar módulos y activar una licencia."
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "Idioma"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "El idioma de la consola; «Igual que el sistema» sigue al navegador."
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "Tema"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "Claro, oscuro o igual que el dispositivo."
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "Recorridos guiados"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "Desactiva los recorridos o los muestra todos de nuevo."
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "Cuenta y licencia"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "El estado de la licencia y lo que añade Arkvory Pro."
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "Privacidad"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "Lo que guarda este navegador y si se envían estadísticas."
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "Acerca de"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "Versión, enlaces y «Copiar los datos» para añadir a un mensaje de comentarios."
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Qué añade Pro"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "Deduplicación y transferencias delta para repositorios grandes, además del núcleo gratuito."
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "Módulos de pago de ProAnima Studio para el mismo servidor y los mismos datos."
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "Deduplicación: las partes que comparten los archivos se almacenan una sola vez."
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "Transferencias delta: un cliente compatible obtiene solo lo que le falta."
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "Sin licencia, sus datos siguen siendo legibles y las copias de seguridad y las restauraciones siguen funcionando."
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "Pro aún no se vende en la consola. Escriba a ProAnima Studio para obtener una clave y los módulos."
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "Escribir a ProAnima Studio"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "Una clave se activa en el host del servidor, no en la consola: guárdela en un archivo que solo usted pueda leer y ejecute"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "La clave permanece en la cuenta donde la recibió. Actívela de nuevo con el mismo comando; tras una restauración en otro servidor, active ese servidor y desactive el anterior."
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "Cerrar"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "Tengo una clave"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "Restaurar la compra"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "Ahora no"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "Sin licencia"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

@@ -1,4 +1,4 @@
-/* ProAnima Brand 2.6.2 — generated from tokens/tokens.json. Do not edit. */
+/* ProAnima Brand 2.13.9 — generated from tokens/tokens.json. Do not edit. */
 /* Dark is the default. Light: [data-theme="light"] or the OS preference when no data-theme is set. */
 /* Per product: put data-product="<id>" on the root; use var(--pa-accent). */
 :root {
@@ -230,6 +230,10 @@
   --pa-accent-dark: #E8BF3A;
   --pa-accent-light: #866B01;
 }
+[data-product="tendstory"] {
+  --pa-accent-dark: #F17BC9;
+  --pa-accent-light: #B34290;
+}
 [data-product="kodeks-gateway"] {
   --pa-accent-dark: #A193FC;
   --pa-accent-light: #6F5FC2;
@@ -274,7 +278,7 @@
   --pa-dur-reveal: 530ms;
   --pa-dur-stagger: 45ms;
 }
-[data-line="daily"], [data-product="sketchover"], [data-product="focusnook"], [data-product="animadrop"], [data-product="animaplay"] {
+[data-line="daily"], [data-product="sketchover"], [data-product="focusnook"], [data-product="animadrop"], [data-product="animaplay"], [data-product="tendstory"] {
   --pa-tempo: 0.85;
   --pa-dur-fast: 100ms;
   --pa-dur-base: 170ms;

@@ -5068,12 +5068,12 @@
     "text": "管理统计信息"
   },
   "settingsBrowser": {
-    "en": "This browser keeps only the language and the theme of the console, nothing about your account or repositories.",
-    "text": "此浏览器只保存控制台的语言和主题，不保存任何关于您的账户或仓库的信息。"
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "仅保存语言、主题和您已看过的导览，不保存任何有关您的账户或仓库的信息。"
   },
   "settingsResetHint": {
-    "en": "The language and the theme of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
-    "text": "此浏览器中的语言和主题将恢复为默认值。仓库、文件和账户保持不变。"
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "此浏览器的语言、主题和导览将恢复为默认值。仓库、文件和账户保持不变。"
   },
   "aboutCopied": {
     "en": "Details copied.",
@@ -5106,5 +5106,753 @@
   "unsavedDiscard": {
     "en": "Close without saving",
     "text": "不保存并关闭"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "此浏览器"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "此安装是否向 ProAnima Studio 发送匿名统计数据。"
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "“跟随系统”会沿用浏览器的语言。"
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "“跟随系统”会沿用设备的浅色或深色模式。"
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "显示引导导览"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "每个关键页面只自动显示一次导览；顶栏中的“开始导览”可随时打开。"
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "已完成的导览"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "已完成和已跳过的导览不会自动打开。"
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "导览将在每个界面重新打开。"
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "付费模块会检查许可证；免费核心无需许可证即可使用。"
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "已安装的模块以及每个许可证的状态。"
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "服务器每 6 小时检查一次新版本；渠道和安装时间由管理员选择。"
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "开始导览"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "下一步"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "上一步"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "跳过"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "完成"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "第 {n} 步，共 {total} 步"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "重新显示导览"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "库"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "制品、UPack 包、文件历史，以及所打开制品的详细信息。"
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "传输"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "连接中断后可继续的上传，以及您的下载队列。"
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "资源"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "访问权限、仓库、镜像、站点、更新、模块和备份，面向拥有相应权限的用户。"
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "仓库连接"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "各界面所使用的仓库，以及与服务器的连接状态。"
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "反馈"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "向 ProAnima Studio 反馈问题或想法。只会发送表单中显示的内容。"
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "语言"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "控制台的语言。旁边是浅色或深色主题；起初两者都跟随系统。"
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "设置"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "语言、主题、导览、许可证、隐私和关于。在任意界面按 Ctrl+, 即可打开。"
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "界面导览"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "此按钮显示您当前所在界面的导览。可在设置中关闭导览。"
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "搜索"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "输入文件名或元数据值，即可找到包含它们的制品。"
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "标签"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "仅保留带有所选标签的制品，例如 release。"
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "精确元数据"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "按键及其值搜索，要求值完全匹配。"
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "制品"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "每个制品的名称、大小、日期和标签。选择名称即可打开其详细信息。"
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "打开和下载"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "指向制品的链接，以及通过“下载”界面中您的队列进行下载。"
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "显示数量"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "目前已加载的制品数量；“加载更多”会载入后续的制品。"
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "上传文件"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "上传到当前连接所用仓库的快捷入口。"
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "组"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "显示某一组的 UPack 包。"
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "包名称"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "按名称查找包。"
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "顺序"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "按组、名称或版本排序，可正序或倒序。"
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "分组"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "按包的组或包名称对列表分组。"
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "包"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "包的每个版本及其已经历的阶段。"
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "页"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "较长的列表会分页；用按钮在页面之间切换。"
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "重置"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "清除筛选条件，重新显示所有包。"
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "摘要"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "文件的大小、创建时间和 SHA-256，可直接复制。"
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "标签"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "release 或 linux 之类的简短标记，目录据此筛选。"
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "元数据"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "您自己的键和值：构建号、分支、提交。"
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "保存"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "保存标签和元数据；文件本身绝不会改变。"
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "下载"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "将文件加入您的下载队列，或为其生成链接。"
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "阶段"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "构建在仓库各阶段间的晋级，并附有历史记录。"
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "文件历史"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "此仓库中同一文件路径的早期版本。"
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "文件"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "选择或拖入任意大小的文件。文件分块发送，不会整个读入内存。"
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "仓库"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "文件会发送到连接中所选的仓库。"
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "继续上传"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "凭上传 ID 和同一个文件，中断的上传可从停止处继续。"
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "上传"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "开始或继续传输。文件在完整接收后发布。"
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "暂停"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "停止传输；点击“上传”可继续。"
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "新建上传"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "清空表单，以便上传下一个文件。"
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "传输状态"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "传输进度，以及关闭标签页后继续上传所需的上传 ID。"
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "队列"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "正在进行、等待中的下载数量，以及队列中的总数。"
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "队列设置"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "同时下载的文件数量，以及启动下一个文件的频率。"
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "恢复队列"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "找回页面重新加载之前已开始的下载。"
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "暂停"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "暂停所有下载；它们会从停止处继续。"
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "下载"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "每个文件及其进度和各自的按钮。"
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "清理"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "从列表中移除已完成的下载。"
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "从哪里开始"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "下载从制品中文件旁边的“下载”开始。"
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "新建用户"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "创建带密码的账户；也可在此设置管理员。"
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "用户"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "控制台的所有账户及其可执行的操作。"
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "重置密码"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "在旧密码丢失时为用户设置新密码。"
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "新建组"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "访问权限授予组，因此只需为多人一次性分配权限。"
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "成员"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "将人员添加到组或从组中移除。"
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "访问权限"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "授予组对仓库的读取或写入权限。"
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "组"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "所有组及其成员和仓库。"
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "集群状态"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "站点、关联和复制情况一目了然。"
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "警告"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "当前需要关注的事项，最新的在前。"
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "关联"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "哪个站点从哪个站点复制，以及每个关联的状态。"
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "站点"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "集群中的所有安装及其版本和状态。"
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "标记为已读"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "清除您已看过的警告。"
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "镜像"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "从其他站点复制的仓库在“镜像”中设置。"
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "状态"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "备份是否按时运行，以及最近一次备份的时间。"
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "立即备份"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "在计划之外启动备份，例如升级之前。"
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "备份代理"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "负责创建副本的服务，以及它最近一次被发现的时间。"
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "备份存储"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "副本的保存位置，以及它们是否已加密。"
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "恢复点"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "可用于恢复的副本，及其时间和大小。"
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "任务"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "已运行的所有备份和检查及其结果。"
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "计划与保留"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "备份的运行时间，以及保留多少份每日、每周和每月备份。"
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "已安装的模块"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "每个模块的版本、来源以及是否正在运行。"
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "扩展 API"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "模块必须针对此版本的扩展 API 构建。"
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "许可证"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "服务器已验证的每个许可证的状态；免费核心无需许可证。"
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "付费模块带来的功能以及获取方式。"
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "在主机上"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "模块安装在服务器本身，因此控制台账户无法在其上运行代码。"
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "指南"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "分步说明：安装模块和激活许可证。"
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "语言"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "控制台的语言；“跟随系统”会沿用浏览器的语言。"
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "主题"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "浅色、深色或与设备一致。"
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "导览"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "关闭导览，或将所有导览再显示一次。"
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "账户与许可证"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "许可证状态，以及 Arkvory Pro 带来的功能。"
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "隐私"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "此浏览器保存的内容，以及是否发送统计数据。"
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "关于"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "版本、链接，以及可加入反馈信息的“复制详细信息”。"
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Pro 提供的功能"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "在免费核心之外，为大型仓库提供去重和增量传输。"
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "适用于同一服务器和同一数据的 ProAnima Studio 付费模块。"
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "去重：文件间共有的部分只存储一次。"
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "增量传输：兼容的客户端只获取其缺少的内容。"
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "没有许可证时，您的数据仍可读取，备份和恢复也照常工作。"
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "控制台中暂不销售 Pro。请联系 ProAnima Studio 获取密钥和模块。"
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "联系 ProAnima Studio"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "密钥在服务器主机上激活，而不是在控制台中：请将其保存到只有您能读取的文件中，然后运行"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "密钥仍保留在您收到它的账户中。请用同一命令再次激活；在另一台服务器上恢复后，请激活该服务器并停用旧服务器。"
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "关闭"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "我有密钥"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "恢复购买"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "暂不"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "无许可证"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

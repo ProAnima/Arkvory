@@ -16,6 +16,8 @@ import { fleetRussian } from './fleet-messages.js';
 import { fleetChangeRussian } from './fleet-change-messages.js';
 import { reportRussian } from './report-messages.js';
 import { settingsRussian } from './settings-messages.js';
+import { tourRussian } from './tour-messages.js';
+import { paywallRussian } from './paywall-messages.js';
 import type { en } from './messages-en.js';
 export const ru: Record<keyof typeof en, string> = {
   ...errorRussian,
@@ -36,6 +38,8 @@ export const ru: Record<keyof typeof en, string> = {
   ...fleetChangeRussian,
   ...reportRussian,
   ...settingsRussian,
+  ...tourRussian,
+  ...paywallRussian,
   ...consoleRussian,
   storageTitle: 'Хранение и автоочистка',
   storageHelp:

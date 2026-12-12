@@ -58,8 +58,8 @@ await build({
   outfile: 'apps/web/public/style.css',
   bundle: true,
 });
-// Third-party texts shipped with the console: the hash library, the flags beside the languages
-// and the faces of the brand.
+// Third-party texts shipped with the console: the hash library, the flags beside the languages,
+// the faces of the brand and its interface icons (Lucide).
 await writeFile(
   'apps/web/public/THIRD-PARTY.txt',
   [
@@ -67,6 +67,8 @@ await writeFile(
     'flag-icons (flags of the language switch, apps/web/flags)',
     await readFile('apps/web/flags/LICENSE', 'utf8'),
     await readFile('apps/web/brand/fonts/OFL.txt', 'utf8'),
+    'Lucide (interface icons of ProAnima Brand, apps/web/brand/pa-icons.js)',
+    await readFile('apps/web/brand/lucide/LICENSE', 'utf8'),
   ].join('\n\n'),
 );
 await mkdir('apps/web/public/flags', { recursive: true });

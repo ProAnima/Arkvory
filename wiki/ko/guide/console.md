@@ -141,6 +141,14 @@ title: 웹 콘솔
 
 [[ui:settings]]는 Ctrl+, 또는 Cmd+,로 열리며, 이 설정들을 다른 ProAnima 제품과 같은 순서로 보여 줍니다: [[ui:settingsGeneral]] (언어), [[ui:settingsAppearance]] (테마), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]], [[ui:settingsAbout]]. 변경 사항은 바로 적용됩니다. 관리자에게는 라이선스, 업데이트, 통계 페이지로 가는 링크도 표시됩니다. [[ui:settingsReset]]은 이 브라우저의 언어와 테마를 기본값으로 되돌립니다. [[ui:settingsAbout]]은 관리자에게 버전을 보여 주고 제품 웹사이트, 릴리스 노트, 타사 라이선스, 법적 정보, 개인정보 보호로 연결합니다. [[ui:aboutCopy]]는 피드백에 필요한 정보를 복사합니다.
 
+## 안내 둘러보기 {#guided-tours}
+
+처음 로그인하면 짧은 둘러보기가 창의 주요 부분(라이브러리, 전송, 리소스, 리포지토리 연결, 피드백, 언어, 설정)을 안내합니다. 주요 화면(아티팩트, 패키지, 아티팩트 세부 정보, 업로드, 다운로드, 사용자 및 액세스, 사이트, 백업, 모듈, 설정)은 처음 열 때 각자의 둘러보기를 보여 줍니다. [[ui:tourSkip]]은 항상 표시됩니다. [[ui:tourSkip]], Esc, [[ui:tourDone]]으로 둘러보기를 끝내면 다시 저절로 열리지 않습니다. 상단 막대의 [[ui:tourStart]]로 언제든지 현재 화면의 둘러보기를 볼 수 있습니다. [[ui:settings]] › [[ui:settingsGeneral]]에서 [[ui:settingsTours]]를 끄거나 [[ui:tourRestart]]를 선택하세요. [[ui:settingsReset]]도 둘러보기를 다시 켭니다. 브라우저는 완료한 둘러보기 목록만 저장합니다.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:modules]] 화면과 [[ui:settings]] › [[ui:settingsAccount]]의 [[ui:proOpen]]은 유료 모듈이 더하는 기능(중복 제거와 델타 전송)을 보여 줍니다. 라이선스가 없어도 데이터는 계속 읽을 수 있습니다. 콘솔은 Pro를 판매하지 않습니다. 같은 창에서 ProAnima Studio에 문의할 수 있고, [[ui:licenceHaveKey]]는 서버에서 키를 활성화하는 명령을 보여 줍니다. [라이선스](../operate/licenses)를 참조하세요.
+
 ## 관련 페이지 {#related-pages}
 
 - [빠른 시작](./quick-start)

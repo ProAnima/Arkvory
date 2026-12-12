@@ -1,7 +1,7 @@
+import { launchBrowser } from './launch.mjs';
 // Sign-in, deep links, phone layout and destructive admin confirmations against the real API.
 import assert from 'node:assert/strict';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { chromium } from 'playwright';
 import { chooseLanguage } from './language.mjs';
 
 /** Internal terms that must not reach people in RU/EN copy (technical help keeps API names). */
@@ -99,13 +99,7 @@ async function phoneLayout(page) {
  * window gives the rail a vertical scrollbar, which used to add a horizontal one as well.
  */
 async function railLayout(url) {
-  const browser = await chromium.launch({
-    headless: true,
-    ignoreDefaultArgs: ['--hide-scrollbars'],
-    ...(process.env.ARKVORY_BROWSER_CHANNEL
-      ? { channel: process.env.ARKVORY_BROWSER_CHANNEL }
-      : {}),
-  });
+  const browser = await launchBrowser({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   try {
     const page = await browser.newPage({ viewport: { width: 800, height: 420 } });
     await page.goto(url);

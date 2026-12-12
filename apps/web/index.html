@@ -64,7 +64,7 @@
           ><span data-i18n="history">File history</span>
         </button>
         <button type="button" data-nav="metadata" aria-controls="metadata-panel">
-          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span
+          <span class="nav-icon" data-icon="details" aria-hidden="true"></span
           ><span data-i18n="metadata">Artifact details</span>
         </button>
         <p class="nav-group-label" data-i18n="navTransfers">Transfers</p>
@@ -190,7 +190,7 @@
           <span data-i18n="help">API &amp; CLI</span>
         </button>
         <button type="button" data-nav="settings" aria-controls="settings-panel">
-          <span class="nav-icon" data-icon="toggle" aria-hidden="true"></span>
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
           <span data-i18n="settings">Settings</span>
         </button>
       </nav>
@@ -219,6 +219,9 @@
           Upload file
         </button>
         <div class="preferences">
+          <button id="tour-start" class="secondary" type="button" data-i18n="tourStart" hidden>
+            Take the tour
+          </button>
           <button
             id="report-open"
             class="secondary"
@@ -1249,14 +1252,34 @@
               No licence is activated. The free core works without one.
             </p>
           </div>
-          <div class="card padded">
+          <div id="pro-card" class="card padded pro-card">
+            <div class="section-heading">
+              <h2>
+                <span translate="no" data-i18n="proName">Arkvory Pro</span>
+                <span class="pa-pro" translate="no" data-i18n="proMark">PRO</span>
+              </h2>
+              <button
+                id="pro-open"
+                type="button"
+                class="secondary"
+                aria-haspopup="dialog"
+                data-i18n="proOpen"
+              >
+                What Pro adds
+              </button>
+            </div>
+            <p class="hint" data-i18n="proCardText">
+              Deduplication and delta transfers for large repositories, on top of the free core.
+            </p>
+          </div>
+          <div id="modules-host" class="card padded">
             <h2 data-i18n="modulesManage">Install, enable or remove</h2>
             <p class="hint" data-i18n="modulesManageText">
               The console only shows modules: they are installed on the server host, so a stolen
               console account cannot run code there. Check the installed packages on the host:
             </p>
             <pre><code data-i18n="modulesListCommand">sudo arkvory module list --root /opt/proanima-arkvory</code></pre>
-            <p class="button-row">
+            <p id="modules-guides" class="button-row">
               <a
                 data-docs="operate/modules"
                 data-i18n="modulesGuide"
@@ -2962,168 +2985,328 @@ GET /api/v1/operations?repository=releases</code></pre>
           <output id="services-status" aria-live="polite"></output>
         </section>
         <section id="settings-panel" data-view="settings" aria-labelledby="page-title" hidden>
-          <section class="card padded settings-section" aria-labelledby="settings-general-title">
-            <h2 id="settings-general-title" data-i18n="settingsGeneral">General</h2>
-            <label class="settings-field"
-              ><span data-i18n="language">Language</span
-              ><select id="settings-language"></select
-            ></label>
-          </section>
-          <section class="card padded settings-section" aria-labelledby="settings-appearance-title">
-            <h2 id="settings-appearance-title" data-i18n="settingsAppearance">Appearance</h2>
-            <label class="settings-field"
-              ><span data-i18n="themeMode">Theme</span
-              ><select id="settings-theme">
-                <option value="system" data-i18n="system">Same as system</option>
-                <option value="light" data-i18n="light">Light</option>
-                <option value="dark" data-i18n="dark">Dark</option>
-              </select></label
+          <div class="settings-page">
+            <section
+              id="settings-general"
+              class="pa-section settings-section"
+              aria-labelledby="settings-general-title"
             >
-          </section>
-          <section
-            id="settings-account"
-            class="card padded settings-section"
-            aria-labelledby="settings-account-title"
-            hidden
-          >
-            <h2 id="settings-account-title" data-i18n="settingsAccount">Account and licence</h2>
-            <p>
-              <button
-                type="button"
-                class="secondary"
-                data-go="modules"
-                data-i18n="settingsManageLicence"
+              <h2 id="settings-general-title" class="pa-section-title" data-i18n="settingsGeneral">
+                General
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <label class="pa-row-text" for="settings-language"
+                    ><b data-i18n="language">Language</b
+                    ><span data-i18n="settingsLanguageHint"
+                      >Same as system follows the language of the browser.</span
+                    ></label
+                  ><select id="settings-language"></select>
+                </div>
+                <div class="pa-row">
+                  <label class="pa-row-text" for="settings-tours"
+                    ><b data-i18n="settingsTours">Show guided tours</b
+                    ><span data-i18n="settingsToursHint"
+                      >Each key screen shows its tour once; Take the tour in the top bar opens it at
+                      any time.</span
+                    ></label
+                  ><input id="settings-tours" type="checkbox" class="pa-toggle" role="switch" />
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsToursSeen">Finished tours</b
+                    ><span data-i18n="settingsToursSeenHint"
+                      >Finished and skipped tours do not open by themselves.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-tours-restart"
+                    type="button"
+                    class="secondary"
+                    data-i18n="tourRestart"
+                  >
+                    Show tours again
+                  </button>
+                </div>
+              </div>
+              <output id="settings-tours-status" class="hint" aria-live="polite"></output>
+            </section>
+            <section
+              id="settings-appearance"
+              class="pa-section settings-section"
+              aria-labelledby="settings-appearance-title"
+            >
+              <h2
+                id="settings-appearance-title"
+                class="pa-section-title"
+                data-i18n="settingsAppearance"
               >
-                Manage modules and licence
-              </button>
-            </p>
-          </section>
-          <section
-            id="settings-updates"
-            class="card padded settings-section"
-            aria-labelledby="settings-updates-title"
-            hidden
-          >
-            <h2 id="settings-updates-title" data-i18n="updates">Updates</h2>
-            <p>
-              <button
-                type="button"
-                class="secondary"
-                data-go="updates"
-                data-i18n="settingsManageUpdates"
+                Appearance
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b id="settings-theme-label" data-i18n="themeMode">Theme</b
+                    ><span data-i18n="settingsThemeHint"
+                      >Same as system follows the light or dark mode of the device.</span
+                    >
+                  </div>
+                  <div
+                    id="settings-theme"
+                    class="pa-seg"
+                    role="group"
+                    aria-labelledby="settings-theme-label"
+                  >
+                    <button type="button" data-theme-choice="system" data-i18n="system">
+                      Same as system</button
+                    ><button type="button" data-theme-choice="light" data-i18n="light">Light</button
+                    ><button type="button" data-theme-choice="dark" data-i18n="dark">Dark</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-account"
+              class="pa-section settings-section"
+              aria-labelledby="settings-account-title"
+              hidden
+            >
+              <h2 id="settings-account-title" class="pa-section-title" data-i18n="settingsAccount">
+                Account and licence
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="licenses">Licence</b
+                    ><span data-i18n="settingsLicenceHint"
+                      >Paid modules check it; the free core works without one.</span
+                    >
+                  </div>
+                  <span id="settings-licence-state" class="badge" hidden></span>
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b
+                      ><span translate="no" data-i18n="proName">Arkvory Pro</span>
+                      <span class="pa-pro" translate="no" data-i18n="proMark">PRO</span></b
+                    ><span data-i18n="proCardText"
+                      >Deduplication and delta transfers for large repositories, on top of the free
+                      core.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-pro"
+                    type="button"
+                    class="secondary"
+                    aria-haspopup="dialog"
+                    data-i18n="proOpen"
+                  >
+                    What Pro adds
+                  </button>
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="modules">Modules &amp; licence</b
+                    ><span data-i18n="settingsModulesHint"
+                      >Installed modules and the state of every licence.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="modules"
+                    data-i18n="settingsManageLicence"
+                  >
+                    Manage modules and licence
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-updates"
+              class="pa-section settings-section"
+              aria-labelledby="settings-updates-title"
+              hidden
+            >
+              <h2 id="settings-updates-title" class="pa-section-title" data-i18n="updates">
+                Updates
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="updateSettings">Update settings</b
+                    ><span data-i18n="settingsUpdatesHint"
+                      >The server checks for new versions every 6 hours; administrators choose the
+                      channel and when to install.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="updates"
+                    data-i18n="settingsManageUpdates"
+                  >
+                    Manage updates
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-privacy"
+              class="pa-section settings-section"
+              aria-labelledby="settings-privacy-title"
+            >
+              <h2 id="settings-privacy-title" class="pa-section-title" data-i18n="privacy">
+                Privacy
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsBrowserTitle">This browser</b
+                    ><span data-i18n="settingsBrowser"
+                      >Keeps only the language, the theme and the tours you have seen, nothing about
+                      your account or repositories.</span
+                    >
+                  </div>
+                </div>
+                <div id="settings-privacy-admin" class="pa-row" hidden>
+                  <div class="pa-row-text">
+                    <b data-i18n="privacyStatistics">Statistics</b
+                    ><span data-i18n="settingsStatisticsHint"
+                      >Whether this installation sends anonymous statistics to ProAnima
+                      Studio.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="privacy"
+                    data-i18n="settingsManagePrivacy"
+                  >
+                    Manage statistics
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-advanced"
+              class="pa-section settings-section"
+              aria-labelledby="settings-advanced-title"
+            >
+              <h2
+                id="settings-advanced-title"
+                class="pa-section-title"
+                data-i18n="settingsAdvanced"
               >
-                Manage updates
-              </button>
-            </p>
-          </section>
-          <section class="card padded settings-section" aria-labelledby="settings-privacy-title">
-            <h2 id="settings-privacy-title" data-i18n="privacy">Privacy</h2>
-            <p class="hint" data-i18n="settingsBrowser">
-              This browser keeps only the language and the theme of the console, nothing about your
-              account or repositories.
-            </p>
-            <p id="settings-privacy-admin" hidden>
-              <button
-                type="button"
-                class="secondary"
-                data-go="privacy"
-                data-i18n="settingsManagePrivacy"
-              >
-                Manage statistics
-              </button>
-            </p>
-          </section>
-          <section class="card padded settings-section" aria-labelledby="settings-advanced-title">
-            <h2 id="settings-advanced-title" data-i18n="settingsAdvanced">Advanced</h2>
-            <p class="hint" data-i18n="settingsResetHint">
-              The language and the theme of this browser go back to their defaults. Repositories,
-              files and accounts stay as they are.
-            </p>
-            <p>
-              <button id="settings-reset" type="button" class="secondary" data-i18n="settingsReset">
-                Reset settings
-              </button>
-            </p>
-          </section>
-          <section
-            class="card padded settings-section about"
-            aria-labelledby="settings-about-title"
-          >
-            <h2 id="settings-about-title" data-i18n="settingsAbout">About</h2>
-            <div class="about-identity">
-              <img src="arkvory.svg" alt="" width="48" height="48" />
-              <p translate="no">
-                <span class="about-name" data-i18n="aboutName">Arkvory</span>
-                <span class="about-by" data-i18n="aboutBy">by ProAnima</span>
-              </p>
-            </div>
-            <p class="about-version">
-              <span id="about-version" hidden></span>
-              <span id="about-channel" class="badge" hidden></span>
-            </p>
-            <p class="hint" data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</p>
-            <ul class="about-links">
-              <li>
-                <a
-                  id="about-site"
-                  data-i18n="aboutSite"
-                  href="https://proanima.net/en/products/arkvory/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Product website</a
-                >
-              </li>
-              <li>
-                <a
-                  data-i18n="aboutWhatsNew"
-                  href="https://github.com/ProAnima/Arkvory/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >What is new</a
-                >
-              </li>
-              <li id="about-feedback-item" hidden>
-                <button id="about-feedback" type="button" class="link" data-i18n="reportOpen">
-                  Feedback
-                </button>
-              </li>
-              <li>
-                <a
-                  data-i18n="aboutLicences"
-                  href="THIRD-PARTY.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Third-party licences</a
-                >
-              </li>
-              <li>
-                <a
-                  data-i18n="aboutLegal"
-                  href="https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Legal information</a
-                >
-              </li>
-              <li>
-                <a
-                  data-i18n="aboutPrivacy"
-                  data-docs="install/updates#statistics"
-                  href="https://proanima.github.io/Arkvory/install/updates#statistics"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Privacy</a
-                >
-              </li>
-            </ul>
-            <p>
-              <button id="about-copy" type="button" class="secondary" data-i18n="aboutCopy">
-                Copy details
-              </button>
-              <output id="about-status" class="hint" aria-live="polite"></output>
-            </p>
-            <pre id="about-details" class="about-details"></pre>
-          </section>
+                Advanced
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsReset">Reset settings</b
+                    ><span data-i18n="settingsResetHint"
+                      >The language, the theme and the tours of this browser go back to their
+                      defaults. Repositories, files and accounts stay as they are.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-reset"
+                    type="button"
+                    class="secondary"
+                    data-i18n="settingsReset"
+                  >
+                    Reset settings
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-about"
+              class="pa-section settings-section about"
+              aria-labelledby="settings-about-title"
+            >
+              <h2 id="settings-about-title" class="pa-section-title" data-i18n="settingsAbout">
+                About
+              </h2>
+              <div class="pa-group about-body">
+                <div class="about-identity">
+                  <img src="arkvory.svg" alt="" width="48" height="48" />
+                  <p translate="no">
+                    <span class="about-name" data-i18n="aboutName">Arkvory</span>
+                    <span class="about-by" data-i18n="aboutBy">by ProAnima</span>
+                  </p>
+                </div>
+                <p class="about-version">
+                  <span id="about-version" hidden></span>
+                  <span id="about-channel" class="badge" hidden></span>
+                </p>
+                <p class="hint" data-i18n="copyright" data-param-year="2026">
+                  © 2026 ProAnima Studio
+                </p>
+                <ul class="about-links">
+                  <li>
+                    <a
+                      id="about-site"
+                      data-i18n="aboutSite"
+                      href="https://proanima.net/en/products/arkvory/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Product website</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutWhatsNew"
+                      href="https://github.com/ProAnima/Arkvory/releases"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >What is new</a
+                    >
+                  </li>
+                  <li id="about-feedback-item" hidden>
+                    <button id="about-feedback" type="button" class="link" data-i18n="reportOpen">
+                      Feedback
+                    </button>
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutLicences"
+                      href="THIRD-PARTY.txt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Third-party licences</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutLegal"
+                      href="https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Legal information</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutPrivacy"
+                      data-docs="install/updates#statistics"
+                      href="https://proanima.github.io/Arkvory/install/updates#statistics"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Privacy</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <button id="about-copy" type="button" class="secondary" data-i18n="aboutCopy">
+                    Copy details
+                  </button>
+                  <output id="about-status" class="hint" aria-live="polite"></output>
+                </p>
+                <pre id="about-details" class="about-details"></pre>
+              </div>
+            </section>
+          </div>
         </section>
         <noscript data-i18n="noScript">Enable JavaScript to use the storage console.</noscript>
       </main>
@@ -3131,6 +3314,101 @@ GET /api/v1/operations?repository=releases</code></pre>
         <span data-i18n="productName">Arkvory</span
         ><span data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</span>
       </footer>
+      <section
+        id="tour"
+        class="tour-card"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="tour-title"
+        aria-describedby="tour-body"
+        hidden
+      >
+        <p id="tour-step" class="tour-step"></p>
+        <h2 id="tour-title" class="tour-title"></h2>
+        <p id="tour-body" class="tour-body"></p>
+        <div class="tour-footer">
+          <div id="tour-dots" class="tour-dots" aria-hidden="true"></div>
+          <button id="tour-skip" type="button" class="ghost" data-i18n="tourSkip">Skip</button
+          ><button id="tour-back" type="button" class="secondary" data-i18n="tourBack" hidden>
+            Back</button
+          ><button id="tour-next" type="button" class="primary" data-i18n="tourNext">Next</button>
+        </div>
+      </section>
+      <dialog
+        id="paywall"
+        class="management-dialog paywall"
+        aria-labelledby="paywall-title"
+        aria-describedby="paywall-lead"
+      >
+        <div class="paywall-head">
+          <img src="/console/arkvory.svg" width="36" height="36" alt="" />
+          <h2 id="paywall-title" translate="no" data-i18n="proName">Arkvory Pro</h2>
+          <button id="paywall-close" type="button" class="ghost" data-i18n="paywallClose">
+            Close
+          </button>
+        </div>
+        <p id="paywall-lead" data-i18n="paywallLead">
+          Paid ProAnima Studio modules for the same server and the same data.
+        </p>
+        <ul class="paywall-benefits">
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallDedup"
+              >Deduplication: parts shared by files are stored once.</span
+            >
+          </li>
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallDelta"
+              >Delta transfers: a compatible client fetches only what it lacks.</span
+            >
+          </li>
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallData"
+              >Without a licence your data stays readable, and backups and restores keep
+              working.</span
+            >
+          </li>
+        </ul>
+        <p class="pa-banner pa-banner--info" data-i18n="paywallNoSeller">
+          Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.
+        </p>
+        <p class="paywall-buy">
+          <button id="paywall-ask" type="button" class="primary" data-i18n="paywallAsk">
+            Write to ProAnima Studio
+          </button>
+        </p>
+        <details id="paywall-key" class="disclosure">
+          <summary data-i18n="licenceHaveKey">I have a key</summary>
+          <p class="hint" data-i18n="paywallKeyText">
+            A key is activated on the server host, not in the console: save it in a file only you
+            can read and run
+          </p>
+          <pre><code data-i18n="paywallKeyCommand">sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory</code></pre>
+          <a
+            data-docs="operate/licenses#activate"
+            data-i18n="licenseGuide"
+            href="https://proanima.github.io/Arkvory/operate/licenses#activate"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Licence guide</a
+          >
+        </details>
+        <details id="paywall-restore" class="disclosure">
+          <summary data-i18n="licenceRestore">Restore purchase</summary>
+          <p class="hint" data-i18n="paywallRestoreText">
+            The key stays in the account where you received it. Activate it again with the same
+            command; after a restore on another server, activate that server and deactivate the old
+            one.
+          </p>
+        </details>
+        <div class="management-actions">
+          <button id="paywall-later" type="button" class="secondary" data-i18n="notNow">
+            Not now
+          </button>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>

@@ -1,5 +1,5 @@
-// Takes the console's files from ProAnima Brand (the single source of colours, fonts and the
-// product mark) and records their brand version and SHA-256 in apps/web/brand/BRAND.json.
+// Takes the console's files from ProAnima Brand (the single source of colours, fonts, interface
+// icons, component styles and the product mark) and records their brand version and SHA-256 in apps/web/brand/BRAND.json.
 // tests/web-brand.test.mjs fails when a taken file was edited here instead of in the brand.
 //
 //   node scripts/brand-sync.mjs [path to proanima-brand, default ../proanima-brand]
@@ -13,6 +13,10 @@ const target = 'apps/web/brand';
 // Brand path → path under apps/web/brand. Nothing else of the brand enters the console.
 const files = [
   ['dist/css/proanima.css', 'proanima.css'],
+  ['dist/css/proanima-components.css', 'proanima-components.css'],
+  ['dist/web/pa-icons.js', 'pa-icons.js'],
+  ['dist/web/pa-icons.d.ts', 'pa-icons.d.ts'],
+  ['vendor/lucide/LICENSE', 'lucide/LICENSE'],
   ['fonts/Inter-opsz-wght.ttf', 'fonts/Inter-opsz-wght.ttf'],
   ['fonts/Sora-wght.ttf', 'fonts/Sora-wght.ttf'],
   ['fonts/JetBrainsMono-wght.ttf', 'fonts/JetBrainsMono-wght.ttf'],
@@ -37,7 +41,7 @@ for (const [from, to] of files) {
   await mkdir(dirname(destination), { recursive: true });
   // Text is stored with LF here (.gitattributes) whatever the brand checkout uses, so the hash
   // is taken over LF bytes; fonts and raster icons are copied as they are.
-  if (/\.(css|svg)$/.test(to))
+  if (/\.(css|svg|js|ts)$|LICENSE$/.test(to))
     await writeFile(
       destination,
       (await readFile(join(source, from), 'utf8')).replace(/\r\n/g, '\n'),

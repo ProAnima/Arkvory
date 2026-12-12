@@ -139,6 +139,14 @@ After you sign in, [[ui:reportOpen]] sends a message to ProAnimaStudio through t
 
 [[ui:settings]] opens with Ctrl+, or Cmd+, and keeps these choices in the same order as other ProAnima products: [[ui:settingsGeneral]] (language), [[ui:settingsAppearance]] (theme), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] and [[ui:settingsAbout]]. A change applies at once. Administrators also see links to the licence, update and statistics pages. [[ui:settingsReset]] returns the language and the theme of this browser to their defaults. [[ui:settingsAbout]] shows the version to administrators and links to the product website, the release notes, third-party licences, legal information and privacy; [[ui:aboutCopy]] copies what a feedback message needs.
 
+## Guided tours {#guided-tours}
+
+After the first sign-in, a short tour walks through the main parts of the window: the library, transfers, resources, the repository connection, feedback, the language and settings. Each key screen (artifacts, packages, artifact details, upload, downloads, users and access, sites, backups, modules and settings) shows its own tour the first time you open it. [[ui:tourSkip]] is always there; [[ui:tourSkip]], Escape and [[ui:tourDone]] end a tour, and it does not open by itself again. [[ui:tourStart]] in the top bar shows the tour of the current screen at any time. In [[ui:settings]] › [[ui:settingsGeneral]], turn off [[ui:settingsTours]] or select [[ui:tourRestart]]; [[ui:settingsReset]] also turns tours back on. The browser keeps only which tours you have finished.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] on [[ui:modules]] and in [[ui:settings]] › [[ui:settingsAccount]] shows what the paid modules add: deduplication and delta transfers, while data stays readable without a licence. The console does not sell Pro: the same window lets you write to ProAnima Studio, and [[ui:licenceHaveKey]] shows the command that activates a key on the server host. See [Licences](../operate/licenses).
+
 ## Related pages {#related-pages}
 
 - [Quick start](./quick-start)

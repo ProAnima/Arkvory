@@ -139,6 +139,14 @@ El control [[ui:theme]] tiene tres opciones: [[ui:system]], [[ui:light]] y [[ui:
 
 [[ui:settings]] se abre con Ctrl+, o Cmd+, y ordena estas opciones igual que los demás productos de ProAnima: [[ui:settingsGeneral]] (idioma), [[ui:settingsAppearance]] (tema), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] y [[ui:settingsAbout]]. Cada cambio se aplica al instante. Los administradores ven además enlaces a las páginas de licencia, actualizaciones y estadísticas. [[ui:settingsReset]] devuelve el idioma y el tema de este navegador a sus valores predeterminados. [[ui:settingsAbout]] muestra la versión a los administradores y enlaza el sitio del producto, las notas de versión, las licencias de terceros, la información legal y la privacidad; [[ui:aboutCopy]] copia lo que necesita un mensaje de comentarios.
 
+## Recorridos guiados {#guided-tours}
+
+Tras el primer inicio de sesión, un recorrido breve muestra las partes principales de la ventana: biblioteca, transferencias, recursos, conexión al repositorio, comentarios, idioma y configuración. Cada pantalla clave (artefactos, paquetes, detalles del artefacto, subida, descargas, usuarios y acceso, sitios, copias de seguridad, módulos y configuración) muestra su propio recorrido la primera vez que la abre. [[ui:tourSkip]] siempre está visible; [[ui:tourSkip]], Escape y [[ui:tourDone]] terminan un recorrido, y no vuelve a abrirse solo. [[ui:tourStart]] en la barra superior muestra en cualquier momento el recorrido de la pantalla actual. En [[ui:settings]] › [[ui:settingsGeneral]], desactive [[ui:settingsTours]] o elija [[ui:tourRestart]]; [[ui:settingsReset]] también vuelve a activar los recorridos. El navegador solo guarda qué recorridos ha terminado.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] en [[ui:modules]] y en [[ui:settings]] › [[ui:settingsAccount]] muestra lo que añaden los módulos de pago: deduplicación y transferencias delta; sin licencia, los datos siguen siendo legibles. La consola no vende Pro: desde la misma ventana puede escribir a ProAnima Studio, y [[ui:licenceHaveKey]] muestra el comando que activa una clave en el servidor. Consulte [Licencias](../operate/licenses).
+
 ## Páginas relacionadas {#related-pages}
 
 - [Inicio rápido](./quick-start)

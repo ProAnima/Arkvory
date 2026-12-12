@@ -141,6 +141,14 @@ A opção [[ui:theme]] tem três valores: [[ui:system]], [[ui:light]] e [[ui:dar
 
 [[ui:settings]] abre com Ctrl+, ou Cmd+, e organiza essas opções na mesma ordem dos outros produtos ProAnima: [[ui:settingsGeneral]] (idioma), [[ui:settingsAppearance]] (tema), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] e [[ui:settingsAbout]]. Cada mudança vale na hora. Os administradores também veem links para as páginas de licença, atualizações e estatísticas. [[ui:settingsReset]] volta o idioma e o tema deste navegador aos valores padrão. [[ui:settingsAbout]] mostra a versão aos administradores e traz links para o site do produto, as notas de versão, as licenças de terceiros, as informações legais e a privacidade; [[ui:aboutCopy]] copia o que uma mensagem de feedback precisa.
 
+## Tours guiados {#guided-tours}
+
+Após o primeiro login, um tour curto percorre as partes principais da janela: biblioteca, transferências, recursos, conexão com o repositório, feedback, idioma e configurações. Cada tela principal (artefatos, pacotes, detalhes do artefato, envio, downloads, usuários e acesso, sites, backups, módulos e configurações) mostra seu próprio tour na primeira vez que você a abre. [[ui:tourSkip]] está sempre visível; [[ui:tourSkip]], Escape e [[ui:tourDone]] encerram um tour, que não abre mais sozinho. [[ui:tourStart]] na barra superior mostra a qualquer momento o tour da tela atual. Em [[ui:settings]] › [[ui:settingsGeneral]], desative [[ui:settingsTours]] ou escolha [[ui:tourRestart]]; [[ui:settingsReset]] também reativa os tours. O navegador guarda apenas quais tours você concluiu.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] em [[ui:modules]] e em [[ui:settings]] › [[ui:settingsAccount]] mostra o que os módulos pagos acrescentam: deduplicação e transferências delta; sem licença, os dados continuam legíveis. O console não vende o Pro: na mesma janela você pode escrever para a ProAnima Studio, e [[ui:licenceHaveKey]] mostra o comando que ativa uma chave no servidor. Veja [Licenças](../operate/licenses).
+
 ## Páginas relacionadas {#related-pages}
 
 - [Início rápido](./quick-start)

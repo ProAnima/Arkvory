@@ -1,7 +1,7 @@
+import { launchBrowser } from './launch.mjs';
 // Download link from the artifact page (ADR 0062) against the real API.
 import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
-import { chromium } from 'playwright';
 import { setup } from '../integration/fixture.mjs';
 import { publish } from '../integration/backup-fixture.mjs';
 import { connectWithKey, jargon } from './session.mjs';
@@ -15,12 +15,7 @@ try {
   const artifact = await publish(f, randomBytes(3000));
   const other = await publish(f, randomBytes(100));
   const origin = await f.listen();
-  browser = await chromium.launch({
-    headless: true,
-    ...(process.env.ARKVORY_BROWSER_CHANNEL
-      ? { channel: process.env.ARKVORY_BROWSER_CHANNEL }
-      : {}),
-  });
+  browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     reducedMotion: 'reduce',

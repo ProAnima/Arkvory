@@ -1,9 +1,9 @@
+import { launchBrowser } from './launch.mjs';
 // Feedback to ProAnima Studio (ADR 0060) against the real API and a recording hub on loopback.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mkdir } from 'node:fs/promises';
-import { chromium } from 'playwright';
 import { setup } from '../integration/fixture.mjs';
 import { connectWithKey, jargon } from './session.mjs';
 
@@ -33,12 +33,7 @@ try {
   );
   const base = await f.listen();
   await mkdir('test-results', { recursive: true });
-  browser = await chromium.launch({
-    headless: true,
-    ...(process.env.ARKVORY_BROWSER_CHANNEL
-      ? { channel: process.env.ARKVORY_BROWSER_CHANNEL }
-      : {}),
-  });
+  browser = await launchBrowser();
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce',
