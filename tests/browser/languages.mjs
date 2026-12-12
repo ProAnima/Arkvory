@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { LANGUAGES } from '../../apps/web/dist/languages.js';
+import { LANGUAGES, preferredLanguage } from '../../apps/web/dist/languages.js';
 import { chooseLanguage } from './language.mjs';
 
 // Each language's own script: a fetched dictionary really replaced the English on the screen.
 const SCRIPT = {
-  zh: /\p{Script=Han}/u,
+  'zh-Hans': /\p{Script=Han}/u,
   ja: /\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Han}/u,
   ko: /\p{Script=Hangul}/u,
   hi: /\p{Script=Devanagari}/u,
@@ -19,6 +19,7 @@ const VIEWS = [
   'metadata',
   'mirrors',
   'help',
+  'settings',
 ];
 
 /**
@@ -28,7 +29,10 @@ const VIEWS = [
  * link opens the same language.
  */
 export async function exerciseLanguages(page, go) {
-  for (const { code } of LANGUAGES.filter(({ code }) => code !== 'en' && code !== 'ru')) {
+  for (const language of LANGUAGES.filter(({ code }) => code !== 'en' && code !== 'ru')) {
+    const { code } = language;
+    // Portuguese and Chinese keep the documentation folders they were published in.
+    const folder = 'docs' in language ? language.docs : code;
     await chooseLanguage(page, code);
     await page.waitForFunction((lang) => document.documentElement.lang === lang, code);
     assert.equal(
@@ -58,7 +62,7 @@ export async function exerciseLanguages(page, go) {
     }
     assert.match(
       (await page.locator('#help-docs').getAttribute('href')) ?? '',
-      new RegExp(`/Arkvory/${code}/$`),
+      new RegExp(`/Arkvory/${folder}/$`),
       `${code}: documentation link`,
     );
     await page.setViewportSize({ width: 390, height: 844 });
@@ -70,8 +74,9 @@ export async function exerciseLanguages(page, go) {
 }
 
 /**
- * The menu itself: the flag and letters of the current language, every item with a flag that
- * loaded, keyboard (arrows, Home, End, a letter, Escape, Enter) and the document's language.
+ * The menu itself: "Same as system" and then the brand's languages in its order, the flag and
+ * letters of the current language, every item with a flag that loaded, keyboard (arrows, Home,
+ * End, a letter, Escape, Enter), the document's language and the way back to the browser's.
  */
 export async function exerciseLanguageMenu(page) {
   const button = page.locator('#language');
@@ -92,7 +97,13 @@ export async function exerciseLanguageMenu(page) {
       document.activeElement?.dataset.lang === 'en',
   );
   await page.screenshot({ path: 'test-results/console-language-menu.png' });
-  assert.equal(await list.locator('[role=menuitemradio]').count(), LANGUAGES.length);
+  assert.equal(await list.locator('[role=menuitemradio]').count(), LANGUAGES.length + 1);
+  assert.deepEqual(
+    await list
+      .locator('[role=menuitemradio]')
+      .evaluateAll((items) => items.map((item) => item.dataset.lang)),
+    ['system', ...LANGUAGES.map(({ code }) => code)],
+  );
   assert.equal(await loaded('#language-list img.flag'), true, 'every flag loads');
   assert.equal(await list.locator('[aria-checked=true]').getAttribute('data-lang'), 'en');
   // The names are each in their own script, whatever the page is in.
@@ -100,11 +111,11 @@ export async function exerciseLanguageMenu(page) {
   const focused = () => page.evaluate(() => document.activeElement?.dataset.lang ?? '');
   assert.equal(await focused(), 'en', 'the open list starts at the current language');
   await page.keyboard.press('ArrowDown');
-  assert.equal(await focused(), 'ru');
+  assert.equal(await focused(), 'de');
   await page.keyboard.press('End');
   assert.equal(await focused(), 'ar');
   await page.keyboard.press('Home');
-  assert.equal(await focused(), 'en');
+  assert.equal(await focused(), 'system');
   await page.keyboard.press('ArrowUp');
   assert.equal(await focused(), 'ar', 'the list wraps');
   // A letter finds a language by its own name, its letters or its English name.
@@ -129,5 +140,11 @@ export async function exerciseLanguageMenu(page) {
   await page.waitForFunction(() => document.documentElement.lang === 'de');
   assert.match((await button.getAttribute('aria-label')) ?? '', /Deutsch/);
   assert.equal(await button.locator('.lang-menu-short').textContent(), 'DE');
+  // "Same as system" takes the browser's language and stays the choice.
+  const system = preferredLanguage(null, await page.evaluate(() => [...navigator.languages]));
+  await button.click();
+  await list.locator('[data-lang=system]').click();
+  await page.waitForFunction((code) => document.documentElement.lang === code, system);
+  assert.equal(await list.locator('[aria-checked=true]').getAttribute('data-lang'), 'system');
   await chooseLanguage(page, 'en');
 }

@@ -34,7 +34,7 @@ Einige Bereiche erscheinen nur für bestimmte Benutzer:
 
 ## Anmelden {#signing-in}
 
-Die Karte [[ui:connection]] befindet sich oben auf der Seite.
+Vor der Anmeldung zeigt die Konsole eine einzelne Anmeldekarte in der Mitte der Seite. Nach der Anmeldung wird sie zur Karte [[ui:connection]] oben auf der Seite eingeklappt.
 
 1. Füllen Sie die Felder [[ui:accountName]] und [[ui:password]] aus.
 2. Wählen Sie [[ui:signIn]]. Eine Sitzung dauert 12 Stunden.
@@ -135,7 +135,17 @@ Nach der Anmeldung sendet [[ui:reportOpen]] eine Nachricht über den Hub an ProA
 
 ## Darstellung und Sprache {#appearance-and-language}
 
-[[ui:theme]] bietet drei Optionen: [[ui:system]], [[ui:light]] und [[ui:dark]]. [[ui:language]] listet jede Sprache der Konsole unter ihrem eigenen Namen auf: English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी und العربية. Die Seite wechselt sofort, ohne Neuladen und ohne dass Ihre Eingaben verloren gehen; auf Arabisch wird sie von rechts nach links gelesen. Beim ersten Besuch richtet sich die Konsole nach den Sprachen des Browsers und greift sonst auf Englisch zurück. [[ui:helpDocs]] unter [[ui:help]] öffnet diese Dokumentation in der Sprache der Konsole. Der Browser speichert nur das Design und die Sprache, nichts über Ihr Konto oder Ihre Repositorys.
+[[ui:theme]] bietet drei Optionen: [[ui:system]], [[ui:light]] und [[ui:dark]]. [[ui:language]] beginnt mit [[ui:languageSystem]], der Voreinstellung: Die Konsole richtet sich nach den Sprachen des Browsers und greift sonst auf Englisch zurück. Danach folgt jede Sprache der Konsole unter ihrem eigenen Namen: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी und العربية. Die Seite wechselt sofort, ohne Neuladen und ohne dass Ihre Eingaben verloren gehen; auf Arabisch wird sie von rechts nach links gelesen. [[ui:helpDocs]] unter [[ui:help]] öffnet diese Dokumentation in der Sprache der Konsole. Der Browser speichert nur das Design und die Sprache, nichts über Ihr Konto oder Ihre Repositorys.
+
+[[ui:settings]] öffnet sich mit Strg+, oder Cmd+, und ordnet diese Einstellungen wie die anderen ProAnima-Produkte: [[ui:settingsGeneral]] (Sprache), [[ui:settingsAppearance]] (Design), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] und [[ui:settingsAbout]]. Eine Änderung gilt sofort. Administratoren sehen dort außerdem Links zu den Seiten für Lizenz, Updates und Statistiken. [[ui:settingsReset]] setzt Sprache und Design dieses Browsers auf die Standardwerte zurück. [[ui:settingsAbout]] zeigt Administratoren die Version und verlinkt die Produktwebsite, die Versionshinweise, die Lizenzen von Drittanbietern, die rechtlichen Hinweise und den Datenschutz; [[ui:aboutCopy]] kopiert, was eine Rückmeldung braucht.
+
+## Geführte Touren {#guided-tours}
+
+Nach der ersten Anmeldung führt eine kurze Tour durch die Hauptbereiche des Fensters: Bibliothek, Übertragungen, Ressourcen, Repository-Verbindung, Feedback, Sprache und Einstellungen. Jeder wichtige Bildschirm (Artefakte, Pakete, Artefaktdetails, Hochladen, Downloads, Benutzer und Zugriff, Standorte, Sicherungen, Module und Einstellungen) zeigt beim ersten Öffnen seine eigene Tour. [[ui:tourSkip]] ist immer sichtbar; [[ui:tourSkip]], Escape und [[ui:tourDone]] beenden eine Tour, und sie öffnet sich nicht mehr von selbst. [[ui:tourStart]] in der oberen Leiste zeigt jederzeit die Tour des aktuellen Bildschirms. Unter [[ui:settings]] › [[ui:settingsGeneral]] schalten Sie [[ui:settingsTours]] aus oder wählen [[ui:tourRestart]]; [[ui:settingsReset]] schaltet die Touren ebenfalls wieder ein. Der Browser speichert nur, welche Touren Sie abgeschlossen haben.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] unter [[ui:modules]] und unter [[ui:settings]] › [[ui:settingsAccount]] zeigt, was die kostenpflichtigen Module hinzufügen: Deduplizierung und Delta-Übertragungen; ohne Lizenz bleiben die Daten lesbar. Die Konsole verkauft Pro nicht: Aus demselben Fenster schreiben Sie an ProAnima Studio, und [[ui:licenceHaveKey]] zeigt den Befehl, der einen Schlüssel auf dem Server aktiviert. Siehe [Lizenzen](../operate/licenses).
 
 ## Verwandte Seiten {#related-pages}
 

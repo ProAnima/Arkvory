@@ -24,8 +24,8 @@
     "text": "इस सर्वर पर फ़ीडबैक बंद है। इसके बजाय info@proanima.net पर लिखें।"
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "सर्वर अभी ProAnimaStudio से संपर्क नहीं कर पा रहा है। बाद में फिर से प्रयास करें या info@proanima.net पर लिखें।"
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "सर्वर अभी ProAnima Studio से संपर्क नहीं कर पा रहा है। बाद में फिर से प्रयास करें या info@proanima.net पर लिखें।"
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -940,8 +940,8 @@
     "text": "पिछली जाँच"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "अभी जाँचें"
+    "en": "Check for updates",
+    "text": "अपडेट जांचें"
   },
   "updateInstall": {
     "en": "Install update",
@@ -964,8 +964,8 @@
     "text": "सेटिंग्स सहेजें"
   },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached.",
-    "text": "चैनल: {channel}। संस्करण ProAnimaStudio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके।"
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "चैनल: {channel}। संस्करण ProAnima Studio हब में स्वीकृत किए जाते हैं; GitHub का उपयोग केवल तब होता है जब हब से संपर्क न हो सके।"
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2124,20 +2124,20 @@
     "text": "फ़ीडबैक"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudio को फ़ीडबैक"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studio को फ़ीडबैक"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "आपका संदेश ProAnimaStudio हब के ज़रिए Arkvory के डेवलपरों तक पहुँचता है। केवल वही भेजा जाता है जो यह फ़ॉर्म दिखाता है।"
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "आपका संदेश ProAnima Studio हब के ज़रिए Arkvory के डेवलपरों तक पहुँचता है। केवल वही भेजा जाता है जो यह फ़ॉर्म दिखाता है।"
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "क्या हुआ, या क्या बेहतर काम करना चाहिए?"
+    "en": "What happened or what could be better",
+    "text": "क्या हुआ या क्या बेहतर हो सकता है"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "जवाब के लिए ईमेल (वैकल्पिक)"
+    "en": "Reply address, optional",
+    "text": "जवाब के लिए पता, वैकल्पिक"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2160,8 +2160,8 @@
     "text": "लॉग"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "इस पेज का लॉग — प्रविष्टियाँ: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "इस पेज का लॉग, प्रविष्टियाँ: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2188,8 +2188,8 @@
     "text": "भेजा जा रहा है…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "धन्यवाद! आपका संदेश भेज दिया गया, संदर्भ संख्या {id}।"
+    "en": "Message sent. Reference: {id}.",
+    "text": "संदेश भेज दिया गया। संदर्भ संख्या: {id}।"
   },
   "reportClose": {
     "en": "Close",
@@ -2220,20 +2220,20 @@
     "text": "सब मिलाकर 15 MB से अधिक है: कुछ चित्र हटाएँ।"
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3080,8 +3080,8 @@
     "text": "डार्क"
   },
   "system": {
-    "en": "System",
-    "text": "सिस्टम"
+    "en": "Same as system",
+    "text": "सिस्टम के अनुसार"
   },
   "connection": {
     "en": "Repository connection",
@@ -4796,20 +4796,20 @@
     "text": "कोई अंतिम तिथि नहीं"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "मान्य"
+    "en": "Active",
+    "text": "सक्रिय"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "ऑफ़लाइन, छूट अवधि के भीतर"
+    "en": "Licence server unreachable",
+    "text": "लाइसेंस सर्वर से संपर्क नहीं"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "अवधि समाप्त, नवीनीकरण की छूट"
+    "en": "Grace period",
+    "text": "अनुग्रह अवधि"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "किसी दूसरे इंस्टॉलेशन का है"
+    "en": "Does not match this installation",
+    "text": "इस इंस्टॉलेशन से मेल नहीं खाता"
   },
   "licenseExpired": {
     "en": "Expired",
@@ -4986,5 +4986,873 @@
   "consentNo": {
     "en": "Do not send",
     "text": "न भेजें"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "सिस्टम के अनुसार"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "थीम"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "सामान्य"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "रूप-रंग"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "खाता और लाइसेंस"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "उन्नत"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "परिचय"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "सेटिंग्स रीसेट करें"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "बीटा"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "संस्करण {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "उत्पाद की वेबसाइट"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "नया क्या है"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "तृतीय-पक्ष लाइसेंस"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "कानूनी जानकारी"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "गोपनीयता"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "विवरण कॉपी करें"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "सेटिंग्स"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "मॉड्यूल और लाइसेंस प्रबंधित करें"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "अपडेट प्रबंधित करें"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "आँकड़े प्रबंधित करें"
+  },
+  "settingsBrowser": {
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "यह केवल भाषा, थीम और देखे जा चुके टूर सहेजता है; आपके खाते या रिपॉज़िटरी के बारे में कुछ नहीं।"
+  },
+  "settingsResetHint": {
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "इस ब्राउज़र की भाषा, थीम और टूर अपने डिफ़ॉल्ट पर लौट जाते हैं। रिपॉज़िटरी, फ़ाइलें और खाते जैसे हैं वैसे ही रहते हैं।"
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "जानकारी कॉपी हो गई।"
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "कॉपी नहीं हो सका। नीचे दी गई जानकारी चुनें और कॉपी करें।"
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "सहेजे बिना बंद करें?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "इस विंडो में आपने जो लिखा है, वह मिट जाएगा।"
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "लिखना जारी रखें"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "सहेजे बिना बंद करें"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "यह ब्राउज़र"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "क्या यह इंस्टॉलेशन ProAnima Studio को गुमनाम आँकड़े भेजता है।"
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "सिस्टम के अनुसार का अर्थ है ब्राउज़र की भाषा का पालन करना।"
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "सिस्टम के अनुसार का अर्थ है डिवाइस के लाइट या डार्क मोड का पालन करना।"
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "गाइडेड टूर दिखाएँ"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "हर मुख्य स्क्रीन अपना टूर एक बार दिखाती है; ऊपरी पट्टी में \"टूर देखें\" से इसे कभी भी खोलें।"
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "पूरे हुए टूर"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "पूरे किए गए या छोड़े गए टूर अपने आप नहीं खुलते।"
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "टूर हर स्क्रीन पर फिर से खुलेंगे।"
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "सशुल्क मॉड्यूल इसकी जाँच करते हैं; मुफ़्त कोर इसके बिना चलता है।"
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "इंस्टॉल किए गए मॉड्यूल और हर लाइसेंस की स्थिति।"
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "सर्वर हर 6 घंटे में नए संस्करणों की जाँच करता है; चैनल और इंस्टॉल का समय प्रशासक चुनते हैं।"
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "टूर देखें"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "आगे"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "पीछे"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "छोड़ें"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "हो गया"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "चरण {n} / {total}"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "टूर फिर से दिखाएँ"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "लाइब्रेरी"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "आर्टिफ़ैक्ट, UPack पैकेज, फ़ाइल इतिहास और आपके खोले गए आर्टिफ़ैक्ट का विवरण।"
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "ट्रांसफ़र"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "कनेक्शन टूटने के बाद भी जारी रहने वाले अपलोड और आपके डाउनलोड की कतार।"
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "संसाधन"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "अधिकार रखने वालों के लिए एक्सेस, रिपॉज़िटरी, मिरर, साइटें, अपडेट, मॉड्यूल और बैकअप।"
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "रिपॉज़िटरी कनेक्शन"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "वह रिपॉज़िटरी जिसके साथ स्क्रीन काम करती हैं और सर्वर से कनेक्शन की स्थिति।"
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "फ़ीडबैक"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "ProAnima Studio को किसी समस्या या विचार के बारे में बताएँ। केवल वही भेजा जाता है जो फ़ॉर्म में दिखता है।"
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "भाषा"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "कंसोल की भाषा। उसके बगल में लाइट या डार्क थीम है; शुरू में दोनों सिस्टम के अनुसार चलती हैं।"
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "सेटिंग्स"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "भाषा, थीम, टूर, लाइसेंस, गोपनीयता और परिचय। Ctrl+, इन्हें किसी भी स्क्रीन से खोलता है।"
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "स्क्रीन का टूर"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "यह बटन आपकी वर्तमान स्क्रीन का टूर दिखाता है। टूर सेटिंग्स में बंद किए जा सकते हैं।"
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "खोजें"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "फ़ाइल का नाम या मेटाडेटा का मान उन आर्टिफ़ैक्ट को ढूँढता है जिनमें वह है।"
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "लेबल"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "केवल चुने गए लेबल वाले आर्टिफ़ैक्ट रखता है, जैसे release।"
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "सटीक मेटाडेटा"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "कुंजी और उसके मान से खोजें, जब पूरा मान मेल खाना चाहिए।"
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "आर्टिफ़ैक्ट"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "हर आर्टिफ़ैक्ट का नाम, आकार, तारीख़ और लेबल। विवरण खोलने के लिए नाम चुनें।"
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "खोलें और डाउनलोड करें"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "आर्टिफ़ैक्ट का लिंक, और डाउनलोड स्क्रीन पर आपकी कतार के ज़रिए डाउनलोड।"
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "कितने दिख रहे हैं"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "अब तक लोड हुए आर्टिफ़ैक्ट की संख्या; और लोड करें अगले आर्टिफ़ैक्ट लाता है।"
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "फ़ाइल अपलोड करें"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "कनेक्शन की रिपॉज़िटरी में अपलोड करने का छोटा रास्ता।"
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "समूह"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "एक समूह के UPack पैकेज दिखाता है।"
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "पैकेज का नाम"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "नाम से पैकेज ढूँढता है।"
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "क्रम"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "समूह, नाम या संस्करण के अनुसार, किसी भी दिशा में क्रमबद्ध करता है।"
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "समूहीकरण"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "सूची को पैकेज समूह या पैकेज के नाम के अनुसार समूहित करता है।"
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "पैकेज"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "पैकेज का हर संस्करण और वे स्टेज जिनसे वह गुज़र चुका है।"
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "पृष्ठ"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "लंबी सूचियाँ पृष्ठों में आती हैं; बटन उनके बीच जाते हैं।"
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "रीसेट करें"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "फ़िल्टर हटाता है और हर पैकेज फिर से दिखाता है।"
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "सारांश"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "फ़ाइल का आकार, बनने का समय और SHA-256, कॉपी करने के लिए तैयार।"
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "लेबल"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "release या linux जैसे छोटे चिह्न, जिनसे कैटलॉग फ़िल्टर करता है।"
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "मेटाडेटा"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "आपकी अपनी कुंजियाँ और मान: बिल्ड नंबर, ब्रांच, कमिट।"
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "सहेजें"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "लेबल और मेटाडेटा सहेजता है; फ़ाइल स्वयं कभी नहीं बदलती।"
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "डाउनलोड करें"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "फ़ाइल को आपकी डाउनलोड कतार में रखता है या उसका लिंक बनाता है।"
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "स्टेज"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "रिपॉज़िटरी के स्टेज के ज़रिए बिल्ड का प्रमोशन, इतिहास सहित।"
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "फ़ाइल इतिहास"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "इस रिपॉज़िटरी में उसी फ़ाइल पथ के पिछले संस्करण।"
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "फ़ाइल"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "किसी भी आकार की फ़ाइल चुनें या छोड़ें। वह हिस्सों में भेजी जाती है, पूरी मेमोरी में कभी नहीं पढ़ी जाती।"
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "रिपॉज़िटरी"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "फ़ाइल कनेक्शन में चुनी गई रिपॉज़िटरी में जाती है।"
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "अपलोड फिर शुरू करें"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "अपलोड ID और वही फ़ाइल देने पर रुका हुआ अपलोड वहीं से आगे बढ़ता है जहाँ रुका था।"
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "अपलोड"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "ट्रांसफ़र शुरू करता है या फिर शुरू करता है। फ़ाइल पूरी होने पर ही प्रकाशित होती है।"
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "रोकें"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "ट्रांसफ़र रोकता है; अपलोड उसे जारी रखता है।"
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "नया अपलोड"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "अगली फ़ाइल के लिए फ़ॉर्म खाली करता है।"
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "ट्रांसफ़र की स्थिति"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "प्रगति और वह अपलोड ID जो टैब बंद करने के बाद फिर शुरू करने के लिए चाहिए।"
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "कतार"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "कितने डाउनलोड चल रहे हैं, प्रतीक्षा में हैं और कुल कतार में हैं।"
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "कतार की सेटिंग्स"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "एक साथ कितनी फ़ाइलें डाउनलोड हों और अगला डाउनलोड कितनी बार शुरू हो।"
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "कतार पुनर्स्थापित करें"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "पेज रीलोड होने से पहले शुरू किए गए डाउनलोड वापस लाता है।"
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "रोकें"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "सभी डाउनलोड रोकता है; वे वहीं से आगे बढ़ते हैं जहाँ रुके थे।"
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "डाउनलोड"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "हर फ़ाइल अपनी प्रगति और अपने बटनों के साथ।"
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "साफ़ करें"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "पूरे हो चुके डाउनलोड सूची से हटाता है।"
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "कहाँ से शुरू करें"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "डाउनलोड आर्टिफ़ैक्ट में फ़ाइल के बगल के डाउनलोड करें से शुरू होता है।"
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "नया उपयोगकर्ता"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "पासवर्ड के साथ खाता बनाता है; यहाँ प्रशासक भी बनाया जा सकता है।"
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "उपयोगकर्ता"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "कंसोल का हर खाता और वह क्या कर सकता है।"
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "पासवर्ड रीसेट करें"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "पुराना पासवर्ड खो जाने पर उपयोगकर्ता को नया पासवर्ड देता है।"
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "नया समूह"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "समूह एक्सेस रखते हैं, इसलिए अधिकार कई लोगों को एक बार में दिए जाते हैं।"
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "सदस्य"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "समूह में लोगों को जोड़ता और हटाता है।"
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "एक्सेस"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "किसी समूह को रिपॉज़िटरी का पढ़ने या लिखने का एक्सेस देता है।"
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "समूह"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "हर समूह अपने सदस्यों और रिपॉज़िटरी के साथ।"
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "क्लस्टर की स्थिति"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "साइटें, संबंध और रेप्लिकेशन एक नज़र में।"
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "चेतावनियाँ"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "जिन पर अभी ध्यान देना है, सबसे नई पहले।"
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "संबंध"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "कौन-सी साइट किससे कॉपी करती है, और हर संबंध की स्थिति।"
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "साइटें"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "फ़्लीट का हर इंस्टॉलेशन अपने संस्करण और स्थिति के साथ।"
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "पढ़ा हुआ चिह्नित करें"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "वे चेतावनियाँ साफ़ करता है जिन्हें आप देख चुके हैं।"
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "मिरर"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "किसी अन्य साइट से कॉपी की जाने वाली रिपॉज़िटरी मिरर में सेट की जाती हैं।"
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "स्थिति"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "क्या बैकअप समय पर चलते हैं और सबसे नया कब बना था।"
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "अभी बैकअप लें"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "शेड्यूल के बाहर बैकअप शुरू करता है, जैसे अपग्रेड से पहले।"
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "बैकअप एजेंट"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "वह सेवा जो प्रतियाँ बनाती है, और वह आख़िरी बार कब दिखी।"
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "बैकअप स्टोरेज"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "प्रतियाँ कहाँ रखी जाती हैं और क्या वे एन्क्रिप्टेड हैं।"
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "पुनर्स्थापना बिंदु"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "वे प्रतियाँ जिनसे आप पुनर्स्थापित कर सकते हैं, उनके समय और आकार के साथ।"
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "कार्य"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "हर बैकअप और जाँच जो चली, उसके परिणाम के साथ।"
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "शेड्यूल और रिटेंशन"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "बैकअप कब चलते हैं और कितने दैनिक, साप्ताहिक और मासिक रखे जाते हैं।"
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "इंस्टॉल किए गए मॉड्यूल"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "हर मॉड्यूल अपने संस्करण, स्रोत और चल रहा है या नहीं के साथ।"
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "एक्सटेंशन API"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "मॉड्यूल एक्सटेंशन API के इसी संस्करण के लिए बनाए गए होने चाहिए।"
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "लाइसेंस"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "सर्वर द्वारा सत्यापित हर लाइसेंस की स्थिति; मुफ़्त कोर को इसकी ज़रूरत नहीं।"
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "सशुल्क मॉड्यूल क्या जोड़ते हैं और उन्हें कैसे पाएँ।"
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "होस्ट पर"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "मॉड्यूल सर्वर पर ही इंस्टॉल होते हैं, इसलिए कंसोल खाता वहाँ कोड नहीं चला सकता।"
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "गाइड"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "चरण-दर-चरण: मॉड्यूल इंस्टॉल करना और लाइसेंस सक्रिय करना।"
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "भाषा"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "कंसोल की भाषा; सिस्टम के अनुसार ब्राउज़र का पालन करता है।"
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "थीम"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "लाइट, डार्क या डिवाइस के अनुसार।"
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "गाइडेड टूर"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "टूर बंद करता है, या उन सभी को एक बार फिर दिखाता है।"
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "खाता और लाइसेंस"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "लाइसेंस की स्थिति और Arkvory Pro क्या जोड़ता है।"
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "गोपनीयता"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "यह ब्राउज़र क्या सहेजता है और क्या आँकड़े भेजे जाते हैं।"
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "परिचय"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "संस्करण, लिंक और फ़ीडबैक संदेश में जोड़ने के लिए विवरण कॉपी करें।"
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Pro क्या जोड़ता है"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "मुफ़्त कोर के ऊपर, बड़ी रिपॉज़िटरी के लिए डीडुप्लिकेशन और डेल्टा ट्रांसफ़र।"
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "उसी सर्वर और उसी डेटा के लिए ProAnima Studio के सशुल्क मॉड्यूल।"
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "डीडुप्लिकेशन: फ़ाइलों के साझा हिस्से एक ही बार संग्रहीत होते हैं।"
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "डेल्टा ट्रांसफ़र: संगत क्लाइंट केवल वही लाता है जो उसके पास नहीं है।"
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "लाइसेंस के बिना भी आपका डेटा पढ़ा जा सकता है, और बैकअप तथा पुनर्स्थापना काम करते रहते हैं।"
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "Pro अभी कंसोल में नहीं बिकता। कुंजी और मॉड्यूल पाने के लिए ProAnima Studio को लिखें।"
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "ProAnima Studio को लिखें"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "कुंजी सर्वर होस्ट पर सक्रिय की जाती है, कंसोल में नहीं: उसे ऐसी फ़ाइल में सहेजें जिसे केवल आप पढ़ सकें और यह चलाएँ"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "कुंजी उसी खाते में रहती है जहाँ आपको वह मिली थी। उसी कमांड से उसे फिर सक्रिय करें; किसी दूसरे सर्वर पर पुनर्स्थापना के बाद उस सर्वर को सक्रिय करें और पुराने को निष्क्रिय करें।"
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "बंद करें"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "मेरे पास कुंजी है"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "खरीदारी पुनर्स्थापित करें"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "अभी नहीं"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "कोई लाइसेंस नहीं"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

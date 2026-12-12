@@ -5,8 +5,7 @@ import { clearMessage, dateMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
 import { showFailure } from './feedback.js';
 import { onViewOpen, showView } from './shell.js';
-
-type Tone = 'success' | 'warning' | 'error' | 'neutral';
+import { licenceBadge, type Tone } from './licence-states.js';
 
 // Later servers may add states; an unknown one is shown as not ok, as the contract says.
 const health: Readonly<Record<string, readonly [MessageKey, Tone]>> = {
@@ -15,15 +14,6 @@ const health: Readonly<Record<string, readonly [MessageKey, Tone]>> = {
   failed: ['moduleFailed', 'error'],
   revoked: ['moduleRevoked', 'error'],
   unavailable: ['moduleUnavailable', 'error'],
-};
-const licenceStates: Readonly<Record<string, readonly [MessageKey, Tone]>> = {
-  valid: ['licenseValid', 'success'],
-  'offline-grace': ['licenseOfflineGrace', 'warning'],
-  grace: ['licenseGrace', 'warning'],
-  mismatch: ['licenseMismatch', 'warning'],
-  expired: ['licenseExpired', 'error'],
-  revoked: ['licenseRevoked', 'error'],
-  invalid: ['licenseInvalid', 'error'],
 };
 
 function moduleState(module: SystemModule): readonly [MessageKey, Tone] {
@@ -81,8 +71,9 @@ function moduleRow(module: SystemModule) {
 
 function licenceRow(licence: SystemLicense) {
   const row = document.createElement('tr');
-  const [key, tone] = licenceStates[licence.state] ?? ['licenseUnknown', 'error'];
-  const state = cell(badge(key, tone, key === 'licenseUnknown' ? { state: licence.state } : {}));
+  const status = document.createElement('span');
+  licenceBadge(status, licence.state);
+  const state = cell(status);
   if (licence.refreshFailing) {
     const note = document.createElement('span');
     note.className = 'hint';

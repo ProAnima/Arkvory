@@ -1,28 +1,32 @@
 <!doctype html>
-<html lang="ru" data-navigation="compact">
+<html lang="en" data-product="arkvory" data-navigation="expanded" data-session="none">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
     <meta name="color-scheme" content="light dark" />
     <meta name="arkvory-api-base-url" content="" />
-    <title data-i18n="productName">ProAnima Arkvory</title>
+    <title data-i18n="productName">Arkvory</title>
     <script src="/console/appearance-init.js"></script>
     <link rel="icon" href="/console/arkvory.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/console/arkvory.ico" />
     <link rel="apple-touch-icon" href="/console/arkvory.png" />
+    <link rel="stylesheet" href="/console/proanima.css" />
     <link rel="stylesheet" href="/console/tokens.css" />
     <link rel="stylesheet" href="/console/style.css" />
     <script type="module" src="/console/console.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
     <aside class="sidebar">
       <a
         class="brand"
         href="/console/"
         data-go="catalog"
         data-i18n-label="productName"
-        aria-label="ProAnima Arkvory"
+        aria-label="Arkvory"
         ><img
           class="brand-mark"
           src="/console/arkvory.svg"
@@ -31,10 +35,8 @@
           alt=""
           aria-hidden="true"
         /><span
-          ><strong
-            ><span data-i18n="productShortName">Arkvory</span
-            ><span class="brand-dot">.</span></strong
-          ><small data-i18n="studioName">PROANIMA STUDIO</small></span
+          ><strong data-i18n="productShortName">Arkvory</strong
+          ><small data-i18n="studioName">by ProAnima</small></span
         ></a
       >
       <button
@@ -44,41 +46,37 @@
         aria-expanded="false"
         aria-controls="workspace-navigation"
       >
-        <span data-i18n="navigationMenu">Разделы</span
+        <span data-i18n="navigationMenu">Sections</span
         ><span data-icon="menu" aria-hidden="true"></span>
       </button>
-      <nav
-        id="workspace-navigation"
-        data-i18n-label="navigation"
-        aria-label="Навигация по хранилищу"
-      >
-        <p class="nav-group-label" data-i18n="navLibrary">Библиотека</p>
+      <nav id="workspace-navigation" data-i18n-label="navigation" aria-label="Workspace navigation">
+        <p class="nav-group-label" data-i18n="navLibrary">Library</p>
         <button type="button" data-nav="catalog" aria-current="page" aria-controls="catalog-panel">
           <span class="nav-icon" data-icon="grid" aria-hidden="true"></span
-          ><span data-i18n="catalog">Артефакты</span>
+          ><span data-i18n="catalog">Artifacts</span>
         </button>
         <button type="button" data-nav="packages" aria-controls="packages-panel">
           <span class="nav-icon" data-icon="layers" aria-hidden="true"></span>
-          <span data-i18n="packages">Пакеты</span>
+          <span data-i18n="packages">Packages</span>
         </button>
         <button type="button" data-nav="history" aria-controls="history-panel">
           <span class="nav-icon" data-icon="history" aria-hidden="true"></span
-          ><span data-i18n="history">История файлов</span>
+          ><span data-i18n="history">File history</span>
         </button>
         <button type="button" data-nav="metadata" aria-controls="metadata-panel">
-          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span
-          ><span data-i18n="metadata">Свойства артефакта</span>
+          <span class="nav-icon" data-icon="details" aria-hidden="true"></span
+          ><span data-i18n="metadata">Artifact details</span>
         </button>
-        <p class="nav-group-label" data-i18n="navTransfers">Передачи</p>
+        <p class="nav-group-label" data-i18n="navTransfers">Transfers</p>
         <button type="button" data-nav="upload" aria-controls="upload-panel">
           <span class="nav-icon" data-icon="upload" aria-hidden="true"></span
-          ><span data-i18n="upload">Загрузка</span>
+          ><span data-i18n="upload">Upload</span>
         </button>
         <button type="button" data-nav="downloads" aria-controls="downloads-panel">
           <span class="nav-icon" data-icon="download" aria-hidden="true"></span
-          ><span data-i18n="downloads">Скачивания</span>
+          ><span data-i18n="downloads">Downloads</span>
         </button>
-        <p class="nav-group-label" data-i18n="navResources">Ресурсы</p>
+        <p class="nav-group-label" data-i18n="navResources">Resources</p>
         <button
           type="button"
           data-nav="administration"
@@ -87,7 +85,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="user" aria-hidden="true"></span>
-          <span data-i18n="administration">Пользователи и доступ</span>
+          <span data-i18n="administration">Users and access</span>
         </button>
         <button
           type="button"
@@ -97,7 +95,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="folder" aria-hidden="true"></span
-          ><span data-i18n="repositories">Репозитории</span>
+          ><span data-i18n="repositories">Repositories</span>
         </button>
         <button
           type="button"
@@ -107,7 +105,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="key" aria-hidden="true"></span
-          ><span data-i18n="services">Сервисный доступ</span>
+          ><span data-i18n="services">Service access</span>
         </button>
         <button
           type="button"
@@ -117,7 +115,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="gauge" aria-hidden="true"></span>
-          <span data-i18n="capacity">Обзор хранилища</span>
+          <span data-i18n="capacity">Storage overview</span>
         </button>
         <button
           type="button"
@@ -127,11 +125,11 @@
           hidden
         >
           <span class="nav-icon" data-icon="mirror" aria-hidden="true"></span>
-          <span data-i18n="mirrors">Зеркала</span>
+          <span data-i18n="mirrors">Mirrors</span>
         </button>
         <button type="button" id="fleet-nav" data-nav="fleet" aria-controls="fleet-panel" hidden>
           <span class="nav-icon" data-icon="sites" aria-hidden="true"></span>
-          <span data-i18n="fleet">Площадки</span>
+          <span data-i18n="fleet">Sites</span>
         </button>
         <button
           type="button"
@@ -141,7 +139,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="server" aria-hidden="true"></span>
-          <span data-i18n="cluster">Кластер</span>
+          <span data-i18n="cluster">Cluster</span>
         </button>
         <button
           type="button"
@@ -151,7 +149,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="refresh" aria-hidden="true"></span>
-          <span data-i18n="updates">Обновления</span>
+          <span data-i18n="updates">Updates</span>
         </button>
         <button
           type="button"
@@ -161,7 +159,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="shield" aria-hidden="true"></span>
-          <span data-i18n="privacy">Конфиденциальность</span>
+          <span data-i18n="privacy">Privacy</span>
         </button>
         <button
           type="button"
@@ -171,7 +169,7 @@
           hidden
         >
           <span class="nav-icon" data-icon="module" aria-hidden="true"></span>
-          <span data-i18n="modules">Модули и лицензия</span>
+          <span data-i18n="modules">Modules &amp; licence</span>
         </button>
         <button
           type="button"
@@ -181,15 +179,19 @@
           hidden
         >
           <span class="nav-icon" data-icon="database" aria-hidden="true"></span>
-          <span data-i18n="backups">Резервные копии</span>
+          <span data-i18n="backups">Backups</span>
         </button>
         <button type="button" data-nav="onboarding" aria-controls="onboarding-panel">
           <span class="nav-icon" data-icon="flag" aria-hidden="true"></span>
-          <span data-i18n="navStart">Начало работы</span>
+          <span data-i18n="navStart">Getting started</span>
         </button>
         <button type="button" data-nav="help" aria-controls="help-panel">
           <span class="nav-icon" data-icon="code" aria-hidden="true"></span>
-          <span data-i18n="help">API и CLI</span>
+          <span data-i18n="help">API &amp; CLI</span>
+        </button>
+        <button type="button" data-nav="settings" aria-controls="settings-panel">
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
+          <span data-i18n="settings">Settings</span>
         </button>
       </nav>
       <div class="sidebar-bottom">
@@ -200,13 +202,13 @@
           aria-controls="workspace-navigation"
           data-i18n="navigationCollapse"
         >
-          Свернуть меню
+          Collapse sidebar
         </button>
       </div>
     </aside>
     <div class="workspace">
       <header class="topbar">
-        <h1 id="page-title" tabindex="-1" data-i18n="catalog">Артефакты</h1>
+        <h1 id="page-title" tabindex="-1" data-i18n="catalog">Artifacts</h1>
         <button
           id="heading-upload"
           class="primary heading-action"
@@ -214,9 +216,12 @@
           data-go="upload"
           data-i18n="uploadFile"
         >
-          Загрузить файл
+          Upload file
         </button>
         <div class="preferences">
+          <button id="tour-start" class="secondary" type="button" data-i18n="tourStart" hidden>
+            Take the tour
+          </button>
           <button
             id="report-open"
             class="secondary"
@@ -225,15 +230,15 @@
             data-i18n="reportOpen"
             hidden
           >
-            Обратная связь
+            Feedback
           </button>
           <label class="theme-control"
-            ><span class="sr-only" data-i18n="theme">Оформление</span
+            ><span class="sr-only" data-i18n="theme">Appearance</span
             ><span id="theme-icon" class="preference-icon" aria-hidden="true"></span
             ><select id="theme">
-              <option value="system" data-i18n="system">Системная</option>
-              <option value="light" data-i18n="light">Светлая</option>
-              <option value="dark" data-i18n="dark">Тёмная</option>
+              <option value="system" data-i18n="system">Same as system</option>
+              <option value="light" data-i18n="light">Light</option>
+              <option value="dark" data-i18n="dark">Dark</option>
             </select></label
           >
           <div class="lang-menu">
@@ -257,25 +262,32 @@
           <summary>
             <span class="connection-heading"
               ><span class="connection-icon" data-icon="link" aria-hidden="true"></span
-              ><span data-i18n="connection">Подключение к репозиторию</span
+              ><span data-i18n="connection">Repository connection</span
               ><span id="connection-repository" class="hint" hidden></span></span
             ><span
               id="connection-state"
               class="badge"
               data-connected="false"
               data-i18n="disconnected"
-              >Нет подключения</span
+              >Not connected</span
             >
           </summary>
 
           <div class="connection-body">
+            <p class="sign-in-lockup">
+              <img class="brand-mark" src="/console/arkvory.svg" width="64" height="64" alt="" />
+              <span
+                ><strong data-i18n="productShortName">Arkvory</strong
+                ><small data-i18n="studioName">by ProAnima</small></span
+              >
+            </p>
             <form id="login" class="sign-in-form">
               <label
-                ><span data-i18n="accountName">Имя пользователя</span
+                ><span data-i18n="accountName">Username</span
                 ><input id="login-name" autocomplete="username" required
               /></label>
               <label
-                ><span data-i18n="password">Пароль</span
+                ><span data-i18n="password">Password</span
                 ><input
                   id="login-password"
                   type="password"
@@ -283,19 +295,19 @@
                   required
               /></label>
               <div class="sign-in-actions">
-                <button class="primary" data-i18n="signIn">Войти</button>
+                <button class="primary" data-i18n="signIn">Sign in</button>
                 <button type="button" id="toggle-register" class="ghost" data-i18n="signUp" hidden>
-                  Регистрация
+                  Sign up
                 </button>
               </div>
             </form>
             <form id="register" class="sign-in-form" hidden>
               <label
-                ><span data-i18n="accountName">Имя пользователя</span
+                ><span data-i18n="accountName">Username</span
                 ><input id="register-name" autocomplete="username" required
               /></label>
               <label
-                ><span data-i18n="password">Пароль</span
+                ><span data-i18n="password">Password</span
                 ><input
                   id="register-password"
                   type="password"
@@ -304,15 +316,15 @@
                   minlength="12"
               /></label>
               <div class="sign-in-actions">
-                <button class="primary" data-i18n="registerAccount">Зарегистрироваться</button>
+                <button class="primary" data-i18n="registerAccount">Create account</button>
                 <button type="button" id="toggle-login" class="ghost" data-i18n="signIn">
-                  Вход
+                  Sign in
                 </button>
               </div>
             </form>
             <fieldset id="connection-fields" class="connection-fields">
               <label class="connection-repository"
-                ><span data-i18n="repository">Репозиторий</span
+                ><span data-i18n="repository">Repository</span
                 ><input
                   id="repository"
                   form="connect"
@@ -323,15 +335,15 @@
                   spellcheck="false" /><datalist id="repository-options"></datalist
               ></label>
               <p class="hint" data-i18n="repositoryHint" data-help="repositoryHelpLabel">
-                После входа выбирается первый доступный вам репозиторий.
+                After sign-in, the first repository available to you is selected.
               </p>
             </fieldset>
             <details id="token-login" class="disclosure key-login">
-              <summary data-i18n="keySignIn">Подключиться ключом сервиса или автоматизации</summary>
+              <summary data-i18n="keySignIn">Connect with a service or automation key</summary>
               <form id="connect">
                 <fieldset id="key-fields" class="connection-fields">
                   <label class="grow"
-                    ><span data-i18n="serviceKey">Ключ сервиса</span
+                    ><span data-i18n="serviceKey">Service key</span
                     ><input
                       id="token"
                       type="password"
@@ -339,25 +351,25 @@
                       required
                       minlength="32"
                       data-i18n-placeholder="keyPlaceholder"
-                      placeholder="Вставьте ключ сервиса или автоматизации" /></label
+                      placeholder="Paste a service or automation key" /></label
                   ><button id="connect-submit" class="secondary" data-i18n="connect">
-                    Подключиться
+                    Connect
                   </button>
                 </fieldset>
                 <p class="hint" data-i18n="keyHint" data-help="keyHelpLabel">
-                  Ключ остаётся в этой вкладке и не сохраняется в хранилище браузера.
+                  The key stays in this tab. It is never saved in browser storage.
                 </p>
               </form>
             </details>
             <div id="session-actions" class="session-actions" hidden>
               <button id="logout" type="button" class="secondary" data-i18n="disconnect">
-                Отключиться
+                Disconnect
               </button>
             </div>
           </div>
           <form id="change-password" class="search-form" hidden>
             <label
-              ><span data-i18n="currentPassword">Текущий пароль</span
+              ><span data-i18n="currentPassword">Current password</span
               ><input
                 id="current-password"
                 type="password"
@@ -366,7 +378,7 @@
                 minlength="12"
             /></label>
             <label
-              ><span data-i18n="newPassword">Новый пароль</span
+              ><span data-i18n="newPassword">New password</span
               ><input
                 id="own-new-password"
                 type="password"
@@ -374,16 +386,17 @@
                 required
                 minlength="12"
             /></label>
-            <button class="secondary" data-i18n="changeOwnPassword">Сменить свой пароль</button>
+            <button class="secondary" data-i18n="changeOwnPassword">Change my password</button>
           </form>
           <details id="personal-tokens" class="disclosure" hidden>
-            <summary data-i18n="personalAccessTokens">Персональные токены доступа</summary>
+            <summary data-i18n="personalAccessTokens">Personal access tokens</summary>
             <p class="hint" data-i18n="tokenSessionOnly" data-help="tokenSessionHelpLabel">
-              Токены создаются и отзываются только из сессии с паролем.
+              Tokens are created and revoked from a password session only; a token cannot create
+              tokens or administer accounts.
             </p>
             <form id="create-token-form" class="search-form">
               <label
-                ><span data-i18n="tokenName">Название токена</span
+                ><span data-i18n="tokenName">Token name</span
                 ><input
                   id="new-token-name"
                   required
@@ -391,27 +404,25 @@
                   maxlength="64"
               /></label>
               <label
-                ><span data-i18n="tokenExpiry">Срок действия</span
+                ><span data-i18n="tokenExpiry">Expires after</span
                 ><select id="new-token-expiry">
-                  <option value="30" data-i18n="tokenDays30">30 дней</option>
-                  <option value="90" data-i18n="tokenDays90" selected>90 дней</option>
-                  <option value="365" data-i18n="tokenDays365">365 дней</option>
+                  <option value="30" data-i18n="tokenDays30">30 days</option>
+                  <option value="90" data-i18n="tokenDays90" selected>90 days</option>
+                  <option value="365" data-i18n="tokenDays365">365 days</option>
                 </select></label
               >
               <label
-                ><span data-i18n="tokenScope">Доступ</span
+                ><span data-i18n="tokenScope">Access</span
                 ><select id="new-token-scope">
-                  <option value="read" data-i18n="tokenScopeRead" selected>Только чтение</option>
-                  <option value="read-write" data-i18n="tokenScopeReadWrite">
-                    Чтение и запись
-                  </option>
+                  <option value="read" data-i18n="tokenScopeRead" selected>Read only</option>
+                  <option value="read-write" data-i18n="tokenScopeReadWrite">Read and write</option>
                 </select></label
               >
-              <button class="secondary" data-i18n="generateToken">Создать токен</button>
+              <button class="secondary" data-i18n="generateToken">Generate token</button>
             </form>
             <div id="new-token-result" class="card padded" hidden>
               <p class="warning" data-i18n="tokenCreatedWarning">
-                Сохраните токен сейчас. Больше он показан не будет.
+                Save this token now. It will not be shown again.
               </p>
               <div class="row">
                 <input id="created-token-value" readonly class="mono" />
@@ -421,7 +432,7 @@
                   class="secondary"
                   data-i18n="copyToken"
                 >
-                  Скопировать токен
+                  Copy token
                 </button>
               </div>
               <output id="copy-token-status" class="hint" aria-live="polite"></output>
@@ -430,20 +441,20 @@
               <table class="table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="tokenName">Название токена</th>
-                    <th scope="col" data-i18n="tokenPrefix">Префикс</th>
-                    <th scope="col" data-i18n="tokenScope">Доступ</th>
-                    <th scope="col" data-i18n="tokenCreated">Создан</th>
-                    <th scope="col" data-i18n="tokenExpires">Истекает</th>
-                    <th scope="col" data-i18n="tokenLastUsed">Использован</th>
-                    <th scope="col" data-i18n="tokenStatus">Состояние</th>
-                    <th scope="col" data-i18n="actions">Действия</th>
+                    <th scope="col" data-i18n="tokenName">Token name</th>
+                    <th scope="col" data-i18n="tokenPrefix">Prefix</th>
+                    <th scope="col" data-i18n="tokenScope">Access</th>
+                    <th scope="col" data-i18n="tokenCreated">Created</th>
+                    <th scope="col" data-i18n="tokenExpires">Expires</th>
+                    <th scope="col" data-i18n="tokenLastUsed">Last used</th>
+                    <th scope="col" data-i18n="tokenStatus">Status</th>
+                    <th scope="col" data-i18n="actions">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="user-token-rows"></tbody>
               </table>
               <p id="user-tokens-empty" data-i18n="noUserTokens" class="empty-hint">
-                Персональных токенов пока нет.
+                No personal access tokens generated yet.
               </p>
             </div>
           </details>
@@ -451,7 +462,7 @@
         <div id="global-feedback" class="status-bar" hidden>
           <span class="dot" aria-hidden="true"></span
           ><output id="status" aria-live="polite" data-i18n="ready"
-            >Подключите репозиторий, чтобы начать.</output
+            >Connect a repository to begin.</output
           ><span id="request-id" class="error-ref"></span>
         </div>
         <aside
@@ -471,14 +482,14 @@
             data-i18n="clusterOpen"
             hidden
           >
-            Открыть страницу кластера
+            Open the cluster page
           </button>
         </aside>
         <aside id="update-banner" class="update-banner" data-tone="info" aria-live="polite" hidden>
           <span class="banner-icon" data-icon="info" aria-hidden="true"></span
           ><strong id="update-notice"></strong>
           <button type="button" class="secondary" data-go="updates" data-i18n="updateOpen">
-            Посмотреть обновление
+            View update
           </button>
         </aside>
         <section id="updates-panel" data-view="updates" aria-labelledby="page-title" hidden>
@@ -491,20 +502,20 @@
                 data-i18n="updateCheck"
                 disabled
               >
-                Проверить сейчас
+                Check for updates
               </button>
             </div>
             <dl class="update-facts">
               <div>
-                <dt data-i18n="updateCurrent">Установленная версия</dt>
+                <dt data-i18n="updateCurrent">Installed version</dt>
                 <dd id="update-current">—</dd>
               </div>
               <div>
-                <dt data-i18n="updateLatest">Последний стабильный релиз</dt>
+                <dt data-i18n="updateLatest">Latest stable release</dt>
                 <dd id="update-latest">—</dd>
               </div>
               <div>
-                <dt data-i18n="updateChecked">Последняя проверка</dt>
+                <dt data-i18n="updateChecked">Last check</dt>
                 <dd id="update-checked">—</dd>
               </div>
             </dl>
@@ -517,28 +528,28 @@
                 data-i18n="updateInstall"
                 disabled
               >
-                Установить обновление
+                Install update
               </button>
             </p>
           </div>
           <div class="card padded">
             <div class="section-heading">
-              <h2 data-i18n="updateSettings">Автообновление</h2>
+              <h2 data-i18n="updateSettings">Automatic updates</h2>
               <p class="hint" data-i18n="updatePolicyHelp" data-help="updatePolicyHelpLabel"></p>
             </div>
             <form id="update-settings" class="update-settings">
               <label class="check"
                 ><input id="update-automatic" type="checkbox" disabled /><span
                   data-i18n="updateAutomatic"
-                  >Автоматически устанавливать совместимые стабильные релизы</span
+                  >Install compatible stable releases automatically</span
                 ></label
               >
               <label
-                ><span data-i18n="updateHour">Час обслуживания (UTC)</span
+                ><span data-i18n="updateHour">Maintenance hour (UTC)</span
                 ><select id="update-hour" disabled></select
               ></label>
               <p id="update-hub" class="hint" hidden></p>
-              <button class="secondary" data-i18n="updateSave" disabled>Сохранить настройки</button>
+              <button class="secondary" data-i18n="updateSave" disabled>Save settings</button>
             </form>
           </div>
         </section>
@@ -547,11 +558,11 @@
             <label class="check"
               ><input id="privacy-statistics" type="checkbox" role="switch" disabled /><span
                 data-i18n="privacyStatistics"
-                >Отправлять статистику использования</span
+                >Send usage statistics</span
               ></label
             >
             <p class="hint" data-i18n="privacyStatisticsHint">
-              Версия, система, запуски и длительность сеансов. Без файлов, имён и адресов.
+              Version, system, launches and session length. No files, names or addresses.
             </p>
             <p class="hint" data-i18n="privacyUpdates"></p>
             <output id="privacy-status" class="hint" aria-live="polite"></output>
@@ -570,18 +581,18 @@
               <table class="mirrors-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="mirrorsRepository">Репозиторий</th>
-                    <th scope="col" data-i18n="mirrorsSource">Источник</th>
-                    <th scope="col" data-i18n="mirrorsState">Состояние</th>
-                    <th scope="col" data-i18n="mirrorsLastSync">Последняя синхронизация</th>
-                    <th scope="col" data-i18n="mirrorsCopied">Скопировано</th>
+                    <th scope="col" data-i18n="mirrorsRepository">Repository</th>
+                    <th scope="col" data-i18n="mirrorsSource">Source</th>
+                    <th scope="col" data-i18n="mirrorsState">State</th>
+                    <th scope="col" data-i18n="mirrorsLastSync">Last synchronized</th>
+                    <th scope="col" data-i18n="mirrorsCopied">Copied</th>
                   </tr>
                 </thead>
                 <tbody id="mirrors-rows"></tbody>
               </table>
             </div>
             <div id="mirrors-empty" class="empty-state compact-empty" hidden>
-              <h3 data-i18n="mirrorsEmptyTitle">На этом сервере нет зеркал</h3>
+              <h3 data-i18n="mirrorsEmptyTitle">No mirrors on this server</h3>
               <p data-i18n="mirrorsEmpty"></p>
             </div>
             <output id="mirrors-status" class="hint" aria-live="polite" hidden></output>
@@ -598,10 +609,10 @@
         </section>
         <section id="fleet-panel" data-view="fleet" aria-labelledby="page-title" hidden>
           <div id="fleet-overview" class="card padded" hidden>
-            <h2 data-i18n="fleetOverview">Состояние кластера</h2>
+            <h2 data-i18n="fleetOverview">State of the cluster</h2>
             <ul id="fleet-alerts" class="fleet-alerts"></ul>
             <p id="fleet-alerts-none" class="hint" data-i18n="fleetAlertsNone" hidden></p>
-            <h3 data-i18n="fleetMap">Связи</h3>
+            <h3 data-i18n="fleetMap">Links</h3>
             <p id="fleet-map-hint" class="hint" data-i18n="fleetMapHint" hidden></p>
             <div class="fleet-map-frame">
               <svg id="fleet-map" class="fleet-map" aria-hidden="true" focusable="false"></svg>
@@ -610,13 +621,11 @@
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetLinkFrom">Источник</th>
-                    <th scope="col" data-i18n="fleetLinkTo">Площадка</th>
-                    <th scope="col" data-i18n="fleetMirrorRepository">Репозиторий</th>
-                    <th scope="col" data-i18n="fleetMirrorSourceRepository">
-                      Репозиторий источника
-                    </th>
-                    <th scope="col" data-i18n="fleetLinkBehind">Отставание</th>
+                    <th scope="col" data-i18n="fleetLinkFrom">Source</th>
+                    <th scope="col" data-i18n="fleetLinkTo">Site</th>
+                    <th scope="col" data-i18n="fleetMirrorRepository">Repository</th>
+                    <th scope="col" data-i18n="fleetMirrorSourceRepository">Source repository</th>
+                    <th scope="col" data-i18n="fleetLinkBehind">Behind</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-link-rows"></tbody>
@@ -628,7 +637,7 @@
             <div class="fleet-head">
               <p class="hint" data-i18n="fleetIntro"></p>
               <button type="button" id="fleet-read-all" class="secondary" data-i18n="fleetReadAll">
-                Опросить все
+                Read all now
               </button>
             </div>
             <div
@@ -642,21 +651,21 @@
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetSite">Площадка</th>
-                    <th scope="col" data-i18n="fleetState">Состояние</th>
-                    <th scope="col" data-i18n="fleetVersion">Версия</th>
-                    <th scope="col" data-i18n="fleetCopies">HA и шлюзы</th>
-                    <th scope="col" data-i18n="fleetMirrors">Зеркала</th>
-                    <th scope="col" data-i18n="fleetQueue">Очередь скачиваний</th>
-                    <th scope="col" data-i18n="fleetSeen">Последний ответ</th>
-                    <th scope="col" data-i18n="fleetActions">Действия</th>
+                    <th scope="col" data-i18n="fleetSite">Site</th>
+                    <th scope="col" data-i18n="fleetState">State</th>
+                    <th scope="col" data-i18n="fleetVersion">Version</th>
+                    <th scope="col" data-i18n="fleetCopies">HA and gateways</th>
+                    <th scope="col" data-i18n="fleetMirrors">Mirrors</th>
+                    <th scope="col" data-i18n="fleetQueue">Download queue</th>
+                    <th scope="col" data-i18n="fleetSeen">Last answer</th>
+                    <th scope="col" data-i18n="fleetActions">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-rows"></tbody>
               </table>
             </div>
             <div id="fleet-empty" class="empty-state compact-empty" hidden>
-              <h3 data-i18n="fleetEmptyTitle">Площадок пока нет</h3>
+              <h3 data-i18n="fleetEmptyTitle">No sites yet</h3>
               <p data-i18n="fleetEmpty"></p>
             </div>
             <output id="fleet-status" class="hint" aria-live="polite" hidden></output>
@@ -670,44 +679,46 @@
                 class="secondary"
                 data-i18n="fleetContentClose"
               >
-                Закрыть
+                Close
               </button>
             </div>
-            <h3 data-i18n="fleetQueueSettings">Очередь скачиваний</h3>
+            <h3 data-i18n="fleetQueueSettings">Download queue</h3>
             <p class="hint" data-i18n="fleetQueueHint"></p>
             <p id="fleet-queue-admission" class="hint" data-i18n="fleetQueuePerRequest" hidden></p>
             <form id="fleet-queue-form" class="fleet-settings" novalidate>
               <div id="fleet-queue-fields" class="fleet-fields"></div>
               <fieldset>
-                <legend data-i18n="fleetWeights">Веса классов</legend>
+                <legend data-i18n="fleetWeights">Weights of classes</legend>
                 <div id="fleet-queue-weights" class="fleet-fields"></div>
               </fieldset>
               <p class="button-row">
-                <button id="fleet-queue-save" data-i18n="fleetQueueSave">Сохранить</button>
+                <button id="fleet-queue-save" data-i18n="fleetQueueSave">
+                  Save queue settings
+                </button>
                 <button
                   type="button"
                   id="fleet-queue-reset"
                   class="secondary"
                   data-i18n="fleetQueueReset"
                 >
-                  Вернуть значения по умолчанию
+                  Back to defaults
                 </button>
               </p>
               <p id="fleet-queue-changed" class="hint fleet-inline"></p>
               <output id="fleet-queue-status" class="hint" aria-live="polite" hidden></output>
             </form>
-            <h3 data-i18n="updates">Обновления</h3>
+            <h3 data-i18n="updates">Updates</h3>
             <dl class="update-facts">
               <div>
-                <dt data-i18n="updateCurrent">Установленная версия</dt>
+                <dt data-i18n="updateCurrent">Installed version</dt>
                 <dd id="fleet-update-current">—</dd>
               </div>
               <div>
-                <dt data-i18n="updateLatest">Последний стабильный релиз</dt>
+                <dt data-i18n="updateLatest">Latest stable release</dt>
                 <dd id="fleet-update-latest">—</dd>
               </div>
               <div>
-                <dt data-i18n="updateChecked">Последняя проверка</dt>
+                <dt data-i18n="updateChecked">Last check</dt>
                 <dd id="fleet-update-checked">—</dd>
               </div>
             </dl>
@@ -715,22 +726,22 @@
               <label class="check"
                 ><input id="fleet-update-automatic" type="checkbox" /><span
                   data-i18n="updateAutomatic"
-                  >Устанавливать автоматически</span
+                  >Install compatible stable releases automatically</span
                 ></label
               >
               <label
-                ><span data-i18n="updateHour">Час обслуживания (UTC)</span
+                ><span data-i18n="updateHour">Maintenance hour (UTC)</span
                 ><select id="fleet-update-hour"></select
               ></label>
               <p class="button-row">
-                <button data-i18n="updateSave">Сохранить</button>
+                <button data-i18n="updateSave">Save settings</button>
                 <button
                   type="button"
                   id="fleet-update-check"
                   class="secondary"
                   data-i18n="updateCheck"
                 >
-                  Проверить сейчас
+                  Check now
                 </button>
                 <button
                   type="button"
@@ -739,12 +750,12 @@
                   data-i18n="updateInstall"
                   hidden
                 >
-                  Установить обновление
+                  Install update
                 </button>
               </p>
               <output id="fleet-update-status" class="hint" aria-live="polite" hidden></output>
             </form>
-            <h3 data-i18n="fleetAgent">Зеркала и кластер</h3>
+            <h3 data-i18n="fleetAgent">Mirrors and cluster</h3>
             <p class="hint" data-i18n="fleetAgentHint"></p>
             <p id="fleet-agent-missing" class="hint" data-i18n="fleetAgentMissing" hidden></p>
             <p id="fleet-agent-updating" class="hint" data-i18n="fleetAgentUpdating" hidden></p>
@@ -753,10 +764,10 @@
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetMirrorRepository">Репозиторий</th>
-                    <th scope="col" data-i18n="fleetMirrorSource">Источник</th>
-                    <th scope="col" data-i18n="fleetMirrorPhase">Состояние</th>
-                    <th scope="col" data-i18n="fleetActions">Действия</th>
+                    <th scope="col" data-i18n="fleetMirrorRepository">Repository</th>
+                    <th scope="col" data-i18n="fleetMirrorSource">Source</th>
+                    <th scope="col" data-i18n="fleetMirrorPhase">State</th>
+                    <th scope="col" data-i18n="fleetActions">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-mirror-rows"></tbody>
@@ -766,97 +777,97 @@
             <form id="fleet-mirror-key-form" class="fleet-settings" novalidate hidden>
               <p id="fleet-mirror-key-title"></p>
               <label
-                ><span data-i18n="fleetMirrorKey">Ключ источника</span
+                ><span data-i18n="fleetMirrorKey">Source key</span
                 ><input id="fleet-mirror-key" type="password" autocomplete="off" required
               /></label>
               <p class="button-row">
-                <button data-i18n="fleetMirrorKeySave">Заменить ключ</button>
+                <button data-i18n="fleetMirrorKeySave">Replace key</button>
                 <button
                   type="button"
                   id="fleet-mirror-key-cancel"
                   class="secondary"
                   data-i18n="updateCancel"
                 >
-                  Отмена
+                  Cancel
                 </button>
               </p>
             </form>
             <details>
-              <summary data-i18n="fleetMirrorAttach">Подключить зеркало или импорт</summary>
+              <summary data-i18n="fleetMirrorAttach">Attach a mirror or an import</summary>
               <form id="fleet-mirror-form" class="fleet-settings" novalidate>
                 <div class="fleet-fields">
                   <label
-                    ><span data-i18n="fleetMirrorRepository">Репозиторий</span
+                    ><span data-i18n="fleetMirrorRepository">Repository</span
                     ><input id="fleet-mirror-repository" required autocomplete="off"
                   /></label>
                   <label
-                    ><span data-i18n="fleetMirrorUpstream">Адрес источника</span
+                    ><span data-i18n="fleetMirrorUpstream">Source address</span
                     ><input id="fleet-mirror-upstream" type="url" required
                   /></label>
                   <label
-                    ><span data-i18n="fleetMirrorSourceRepository">Репозиторий источника</span
+                    ><span data-i18n="fleetMirrorSourceRepository">Source repository</span
                     ><input id="fleet-mirror-source" autocomplete="off"
                   /></label>
                   <label
-                    ><span data-i18n="fleetMirrorStages">Стадии импорта через запятую</span
+                    ><span data-i18n="fleetMirrorStages">Import stages, comma-separated</span
                     ><input id="fleet-mirror-stages" autocomplete="off"
                   /></label>
                   <label
-                    ><span data-i18n="fleetMirrorKey">Ключ источника</span
+                    ><span data-i18n="fleetMirrorKey">Source key</span
                     ><input id="fleet-mirror-new-key" type="password" autocomplete="off" required
                   /></label>
                 </div>
                 <p class="hint" data-i18n="fleetMirrorAttachHint"></p>
                 <p class="button-row">
-                  <button data-i18n="fleetMirrorAttachButton">Подключить</button>
+                  <button data-i18n="fleetMirrorAttachButton">Attach</button>
                 </p>
               </form>
             </details>
             <div id="fleet-cluster" class="fleet-settings" hidden>
-              <h4 data-i18n="fleetCluster">Кластер HA</h4>
+              <h4 data-i18n="fleetCluster">HA cluster</h4>
               <p id="fleet-cluster-state"></p>
               <form id="fleet-switchover-form" class="fleet-fields" novalidate>
                 <label
-                  ><span data-i18n="fleetSwitchoverNode">Перевести на узел</span
+                  ><span data-i18n="fleetSwitchoverNode">Move to node</span
                   ><select id="fleet-switchover-node"></select
                 ></label>
                 <label
-                  ><span data-i18n="fleetSwitchoverConfirm">Имя узла ещё раз</span
+                  ><span data-i18n="fleetSwitchoverConfirm">Node name again</span
                   ><input id="fleet-switchover-confirm" autocomplete="off"
                 /></label>
-                <p class="button-row"><button data-i18n="fleetSwitchover">Переключить</button></p>
+                <p class="button-row"><button data-i18n="fleetSwitchover">Switch over</button></p>
               </form>
               <form id="fleet-single-form" class="fleet-fields" novalidate>
                 <label
-                  ><span data-i18n="fleetSingleUntil">Одна копия до</span
+                  ><span data-i18n="fleetSingleUntil">One copy until</span
                   ><input id="fleet-single-until" type="datetime-local"
                 /></label>
                 <label
-                  ><span data-i18n="fleetSingleReason">Причина</span
+                  ><span data-i18n="fleetSingleReason">Reason</span
                   ><input id="fleet-single-reason" maxlength="200" autocomplete="off"
                 /></label>
                 <p class="button-row">
-                  <button data-i18n="fleetSingleOn">Принимать запись с одной копией</button>
+                  <button data-i18n="fleetSingleOn">Accept writes with one copy</button>
                   <button
                     type="button"
                     id="fleet-single-off"
                     class="secondary"
                     data-i18n="fleetSingleOff"
                   >
-                    Отменить решение
+                    Withdraw the decision
                   </button>
                 </p>
               </form>
             </div>
-            <h4 data-i18n="fleetRequests">Запросы к агенту</h4>
+            <h4 data-i18n="fleetRequests">Requests to the agent</h4>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetRequestKind">Изменение</th>
-                    <th scope="col" data-i18n="fleetState">Состояние</th>
-                    <th scope="col" data-i18n="fleetRequestBy">Кто</th>
-                    <th scope="col" data-i18n="fleetRequestAt">Когда</th>
+                    <th scope="col" data-i18n="fleetRequestKind">Change</th>
+                    <th scope="col" data-i18n="fleetState">State</th>
+                    <th scope="col" data-i18n="fleetRequestBy">Who</th>
+                    <th scope="col" data-i18n="fleetRequestAt">When</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-change-rows"></tbody>
@@ -873,35 +884,35 @@
                 class="secondary"
                 data-i18n="fleetContentClose"
               >
-                Закрыть
+                Close
               </button>
             </div>
             <p class="hint" data-i18n="fleetContentHint"></p>
             <form id="fleet-content-filter" class="search-form compact-filter">
               <label
-                ><span data-i18n="fleetRepository">Репозиторий</span
+                ><span data-i18n="fleetRepository">Repository</span
                 ><select id="fleet-repository"></select
               ></label>
               <label
-                ><span class="sr-only" data-i18n="fleetQuery">Имя или метка</span
+                ><span class="sr-only" data-i18n="fleetQuery">Name, label or path</span
                 ><input
                   id="fleet-query"
                   type="search"
                   data-i18n-placeholder="fleetQuery"
-                  placeholder="Имя или метка"
+                  placeholder="Name, label or path"
               /></label>
-              <button class="secondary" data-i18n="fleetFind">Найти</button>
+              <button class="secondary" data-i18n="fleetFind">Find</button>
             </form>
             <output id="fleet-content-status" class="hint" aria-live="polite" hidden></output>
-            <h3 data-i18n="fleetArtifacts">Артефакты</h3>
+            <h3 data-i18n="fleetArtifacts">Artifacts</h3>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetArtifactName">Имя</th>
-                    <th scope="col" data-i18n="fleetArtifactSize">Размер</th>
-                    <th scope="col" data-i18n="fleetArtifactPublished">Опубликован</th>
-                    <th scope="col" data-i18n="fleetArtifactLabels">Метки и стадии</th>
+                    <th scope="col" data-i18n="fleetArtifactName">Name</th>
+                    <th scope="col" data-i18n="fleetArtifactSize">Size</th>
+                    <th scope="col" data-i18n="fleetArtifactPublished">Published</th>
+                    <th scope="col" data-i18n="fleetArtifactLabels">Labels and stages</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-artifact-rows"></tbody>
@@ -915,16 +926,16 @@
               data-i18n="fleetMore"
               hidden
             >
-              Показать ещё
+              Show more
             </button>
-            <h3 data-i18n="fleetFiles">Файлы</h3>
+            <h3 data-i18n="fleetFiles">Files</h3>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="fleet-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetFilePath">Путь</th>
-                    <th scope="col" data-i18n="fleetFileRevision">Ревизия</th>
-                    <th scope="col" data-i18n="fleetFileArtifact">Артефакт</th>
+                    <th scope="col" data-i18n="fleetFilePath">Path</th>
+                    <th scope="col" data-i18n="fleetFileRevision">Revision</th>
+                    <th scope="col" data-i18n="fleetFileArtifact">Artifact</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-file-rows"></tbody>
@@ -938,13 +949,13 @@
               data-i18n="fleetMore"
               hidden
             >
-              Показать ещё
+              Show more
             </button>
           </div>
           <div class="card padded">
-            <h2 data-i18n="fleetAdd">Подключить площадку</h2>
+            <h2 data-i18n="fleetAdd">Pair a site</h2>
             <form id="fleet-add" class="fleet-add" novalidate>
-              <label for="fleet-url" data-i18n="fleetAddress">Адрес площадки</label>
+              <label for="fleet-url" data-i18n="fleetAddress">Site address</label>
               <input
                 id="fleet-url"
                 type="url"
@@ -957,26 +968,26 @@
               <p id="fleet-url-hint" class="hint" data-i18n="fleetAddressHint"></p>
               <p class="button-row">
                 <button type="button" id="fleet-check" class="secondary" data-i18n="fleetCheck">
-                  Проверить
+                  Check
                 </button>
               </p>
               <div id="fleet-probe" hidden>
                 <dl id="fleet-certificate" class="update-facts fleet-certificate">
                   <div>
-                    <dt data-i18n="fleetFingerprint">Отпечаток сертификата (SHA-256)</dt>
+                    <dt data-i18n="fleetFingerprint">Certificate fingerprint (SHA-256)</dt>
                     <dd><code id="fleet-fingerprint" class="fingerprint"></code></dd>
                   </div>
                   <div>
-                    <dt data-i18n="fleetSubject">Выдан</dt>
+                    <dt data-i18n="fleetSubject">Issued to</dt>
                     <dd id="fleet-subject"></dd>
                   </div>
                   <div>
-                    <dt data-i18n="fleetValidTo">Действует до</dt>
+                    <dt data-i18n="fleetValidTo">Valid until</dt>
                     <dd id="fleet-valid"></dd>
                   </div>
                 </dl>
                 <p id="fleet-compare" class="hint"></p>
-                <label for="fleet-code" data-i18n="fleetCode">Код сопряжения</label>
+                <label for="fleet-code" data-i18n="fleetCode">Pairing code</label>
                 <input
                   id="fleet-code"
                   autocomplete="off"
@@ -986,16 +997,16 @@
                   required
                 />
                 <p class="button-row">
-                  <button type="submit" id="fleet-pair" data-i18n="fleetPair">Подключить</button>
+                  <button type="submit" id="fleet-pair" data-i18n="fleetPair">Pair</button>
                 </p>
               </div>
               <output id="fleet-add-status" class="hint" aria-live="polite" hidden></output>
             </form>
           </div>
           <div class="card padded">
-            <h2 data-i18n="fleetThisSite">Эта площадка</h2>
+            <h2 data-i18n="fleetThisSite">This site</h2>
             <p id="fleet-self" class="fleet-self"></p>
-            <h3 data-i18n="fleetManagedBy">Кто управляет этой площадкой</h3>
+            <h3 data-i18n="fleetManagedBy">Managed from</h3>
             <div
               id="fleet-controllers-table"
               class="table"
@@ -1007,11 +1018,11 @@
               <table>
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="fleetController">Управляющая площадка</th>
-                    <th scope="col" data-i18n="fleetPairedBy">Подключил</th>
-                    <th scope="col" data-i18n="fleetPairedAt">Подключена</th>
-                    <th scope="col" data-i18n="fleetUsedAt">Последний запрос</th>
-                    <th scope="col" data-i18n="fleetActions">Действия</th>
+                    <th scope="col" data-i18n="fleetController">Controller</th>
+                    <th scope="col" data-i18n="fleetPairedBy">Paired by</th>
+                    <th scope="col" data-i18n="fleetPairedAt">Paired</th>
+                    <th scope="col" data-i18n="fleetUsedAt">Last request</th>
+                    <th scope="col" data-i18n="fleetActions">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="fleet-controllers"></tbody>
@@ -1025,7 +1036,7 @@
                 class="secondary"
                 data-i18n="fleetMakeCode"
               >
-                Создать код сопряжения
+                Make a pairing code
               </button>
               <button
                 type="button"
@@ -1033,7 +1044,7 @@
                 class="secondary"
                 data-i18n="fleetThisSettings"
               >
-                Настройки этой площадки
+                Settings of this site
               </button>
             </p>
             <div id="fleet-code-box" class="fleet-code" aria-live="polite" hidden>
@@ -1057,26 +1068,26 @@
           <div class="card padded">
             <dl class="update-facts cluster-facts">
               <div>
-                <dt data-i18n="clusterProfile">Схема</dt>
+                <dt data-i18n="clusterProfile">Layout</dt>
                 <dd id="cluster-profile">—</dd>
               </div>
               <div>
-                <dt data-i18n="clusterActive">Сейчас обслуживает</dt>
+                <dt data-i18n="clusterActive">Serving now</dt>
                 <dd id="cluster-active">—</dd>
               </div>
               <div>
-                <dt data-i18n="clusterCopies">Полных копий</dt>
+                <dt data-i18n="clusterCopies">Complete copies</dt>
                 <dd id="cluster-copies">—</dd>
               </div>
               <div>
-                <dt data-i18n="clusterWrites">Запись</dt>
+                <dt data-i18n="clusterWrites">Writes</dt>
                 <dd id="cluster-writes" class="cluster-writes">—</dd>
               </div>
             </dl>
             <output id="cluster-status" class="hint" aria-live="polite" hidden></output>
           </div>
           <div class="card padded">
-            <h2 data-i18n="clusterNextStep">Что дальше</h2>
+            <h2 data-i18n="clusterNextStep">Next step</h2>
             <p id="cluster-step"></p>
             <pre class="cluster-command"><code id="cluster-command"></code></pre>
             <p class="button-row">
@@ -1099,7 +1110,7 @@
             </p>
           </div>
           <div class="card padded">
-            <h2 data-i18n="clusterNodes">Другие узлы</h2>
+            <h2 data-i18n="clusterNodes">Other nodes</h2>
             <div
               id="cluster-peers-table"
               class="table"
@@ -1110,10 +1121,10 @@
               <table class="cluster-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="clusterNode">Узел</th>
-                    <th scope="col" data-i18n="clusterRole">Роль</th>
-                    <th scope="col" data-i18n="clusterConnection">Связь</th>
-                    <th scope="col" data-i18n="clusterCopy">Копия</th>
+                    <th scope="col" data-i18n="clusterNode">Node</th>
+                    <th scope="col" data-i18n="clusterRole">Role</th>
+                    <th scope="col" data-i18n="clusterConnection">Connection</th>
+                    <th scope="col" data-i18n="clusterCopy">Copy</th>
                   </tr>
                 </thead>
                 <tbody id="cluster-peers"></tbody>
@@ -1126,41 +1137,42 @@
         <section id="capacity-panel" data-view="capacity" aria-labelledby="page-title" hidden>
           <div class="card padded">
             <div class="section-heading">
-              <h2 class="sr-only" data-i18n="capacitySummary">Итоги по репозиториям</h2>
+              <h2 class="sr-only" data-i18n="capacitySummary">Totals across repositories</h2>
               <button
                 id="capacity-refresh"
                 class="secondary"
                 type="button"
                 data-i18n="capacityRefresh"
               >
-                Обновить
+                Refresh
               </button>
             </div>
             <dl class="update-facts">
               <div>
-                <dt data-i18n="capacityRepositories">Репозитории</dt>
+                <dt data-i18n="capacityRepositories">Repositories</dt>
                 <dd id="capacity-count">—</dd>
               </div>
               <div>
-                <dt data-i18n="capacityInUse">Занято</dt>
+                <dt data-i18n="capacityInUse">In use</dt>
                 <dd id="capacity-total">—</dd>
               </div>
               <div>
-                <dt data-i18n="capacityPublished">Опубликовано</dt>
+                <dt data-i18n="capacityPublished">Published</dt>
                 <dd id="capacity-published">—</dd>
               </div>
               <div>
-                <dt data-i18n="capacityRetired">Ждёт очистки</dt>
+                <dt data-i18n="capacityRetired">Awaiting cleanup</dt>
                 <dd id="capacity-retired">—</dd>
               </div>
               <div>
-                <dt data-i18n="capacityAttention">Близко к квоте или сверх неё</dt>
+                <dt data-i18n="capacityAttention">Near or over quota</dt>
                 <dd id="capacity-attention">—</dd>
               </div>
             </dl>
             <output id="capacity-status" class="hint" aria-live="polite" hidden></output>
             <p class="hint" data-i18n="capacityLogical">
-              Размеры логические: столько репозиторий учитывает в своей квоте, а не место на диске.
+              Sizes are logical: what each repository counts against its quota, not the space on
+              disk.
             </p>
           </div>
           <div class="card padded">
@@ -1174,13 +1186,13 @@
               <table class="capacity-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="repository">Репозиторий</th>
-                    <th scope="col" data-i18n="capacityInUse">Занято</th>
-                    <th scope="col" data-i18n="capacityQuota">Квота</th>
-                    <th scope="col" data-i18n="capacityPublished">Опубликовано</th>
-                    <th scope="col" data-i18n="capacityPending">Незавершённые загрузки</th>
-                    <th scope="col" data-i18n="capacityRetired">Ждёт очистки</th>
-                    <th scope="col" data-i18n="capacityState">Состояние</th>
+                    <th scope="col" data-i18n="repository">Repository</th>
+                    <th scope="col" data-i18n="capacityInUse">In use</th>
+                    <th scope="col" data-i18n="capacityQuota">Quota</th>
+                    <th scope="col" data-i18n="capacityPublished">Published</th>
+                    <th scope="col" data-i18n="capacityPending">Unfinished uploads</th>
+                    <th scope="col" data-i18n="capacityRetired">Awaiting cleanup</th>
+                    <th scope="col" data-i18n="capacityState">State</th>
                   </tr>
                 </thead>
                 <tbody id="capacity-rows"></tbody>
@@ -1195,18 +1207,18 @@
           <output id="modules-status" class="hint" aria-live="polite" hidden></output>
           <div class="card padded">
             <div class="section-heading">
-              <h2 data-i18n="modulesInstalled">Установленные модули</h2>
+              <h2 data-i18n="modulesInstalled">Installed modules</h2>
               <span id="modules-api" class="hint"></span>
             </div>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="modules-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="modulesName">Модуль</th>
-                    <th scope="col" data-i18n="modulesVersion">Версия</th>
-                    <th scope="col" data-i18n="modulesKind">Точка расширения</th>
-                    <th scope="col" data-i18n="modulesSource">Источник</th>
-                    <th scope="col" data-i18n="modulesState">Состояние</th>
+                    <th scope="col" data-i18n="modulesName">Module</th>
+                    <th scope="col" data-i18n="modulesVersion">Version</th>
+                    <th scope="col" data-i18n="modulesKind">Extension point</th>
+                    <th scope="col" data-i18n="modulesSource">Source</th>
+                    <th scope="col" data-i18n="modulesState">State</th>
                   </tr>
                 </thead>
                 <tbody id="modules-rows"></tbody>
@@ -1214,7 +1226,7 @@
             </div>
           </div>
           <div class="card padded">
-            <h2 data-i18n="licenses">Лицензия</h2>
+            <h2 data-i18n="licenses">Licence</h2>
             <div
               id="licence-table"
               class="table"
@@ -1226,29 +1238,48 @@
               <table class="modules-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="licenseType">Тип</th>
-                    <th scope="col" data-i18n="licensee">Владелец</th>
-                    <th scope="col" data-i18n="licenseState">Состояние</th>
-                    <th scope="col" data-i18n="licenseUntil">Действует до</th>
-                    <th scope="col" data-i18n="licenseFeatures">Функции</th>
+                    <th scope="col" data-i18n="licenseType">Type</th>
+                    <th scope="col" data-i18n="licensee">Licensee</th>
+                    <th scope="col" data-i18n="licenseState">State</th>
+                    <th scope="col" data-i18n="licenseUntil">Valid until</th>
+                    <th scope="col" data-i18n="licenseFeatures">Features</th>
                   </tr>
                 </thead>
                 <tbody id="licence-rows"></tbody>
               </table>
             </div>
             <p id="licence-none" class="hint" data-i18n="licenseNone" hidden>
-              Лицензия не активирована. Бесплатное ядро работает без неё.
+              No licence is activated. The free core works without one.
             </p>
           </div>
-          <div class="card padded">
-            <h2 data-i18n="modulesManage">Установка, включение и удаление</h2>
+          <div id="pro-card" class="card padded pro-card">
+            <div class="section-heading">
+              <h2>
+                <span translate="no" data-i18n="proName">Arkvory Pro</span>
+                <span class="pa-pro" translate="no" data-i18n="proMark">PRO</span>
+              </h2>
+              <button
+                id="pro-open"
+                type="button"
+                class="secondary"
+                aria-haspopup="dialog"
+                data-i18n="proOpen"
+              >
+                What Pro adds
+              </button>
+            </div>
+            <p class="hint" data-i18n="proCardText">
+              Deduplication and delta transfers for large repositories, on top of the free core.
+            </p>
+          </div>
+          <div id="modules-host" class="card padded">
+            <h2 data-i18n="modulesManage">Install, enable or remove</h2>
             <p class="hint" data-i18n="modulesManageText">
-              Консоль только показывает модули: их устанавливают на хосте сервера, поэтому
-              украденная учётная запись консоли не позволит запустить там код. Проверить
-              установленные пакеты:
+              The console only shows modules: they are installed on the server host, so a stolen
+              console account cannot run code there. Check the installed packages on the host:
             </p>
             <pre><code data-i18n="modulesListCommand">sudo arkvory module list --root /opt/proanima-arkvory</code></pre>
-            <p class="button-row">
+            <p id="modules-guides" class="button-row">
               <a
                 data-docs="operate/modules"
                 data-i18n="modulesGuide"
@@ -1274,7 +1305,7 @@
                 class="backup-state"
                 data-state="unknown"
                 data-i18n="backupStateLoading"
-                >Загружаем состояние…</span
+                >Loading status…</span
               >
               <div class="button-row">
                 <button
@@ -1283,17 +1314,17 @@
                   type="button"
                   data-i18n="backupRefresh"
                 >
-                  Обновить состояние
+                  Refresh status
                 </button>
                 <button id="backup-run" class="primary" type="button" data-i18n="backupRun" hidden>
-                  Создать копию сейчас
+                  Create backup now
                 </button>
               </div>
             </div>
             <dl class="backup-facts">
               <div>
                 <dt>
-                  <span data-i18n="backupNewest">Последняя копия</span>
+                  <span data-i18n="backupNewest">Latest backup</span>
                   <span
                     class="hint"
                     data-i18n="backupNewestHelp"
@@ -1303,7 +1334,7 @@
                 <dd><time id="backup-newest">—</time></dd>
               </div>
               <div>
-                <dt data-i18n="backupNextRun">Следующий запуск</dt>
+                <dt data-i18n="backupNextRun">Next run</dt>
                 <dd>
                   <span id="backup-next">—</span>
                   <span
@@ -1312,18 +1343,18 @@
                     data-tone="error"
                     data-i18n="backupOverdue"
                     hidden
-                    >Просрочен</span
+                    >Overdue</span
                   >
                   <span id="backup-next-utc" class="backup-secondary"></span>
                 </dd>
               </div>
               <div>
-                <dt data-i18n="backupAgent">Агент копирования</dt>
+                <dt data-i18n="backupAgent">Backup agent</dt>
                 <dd>
                   <span id="backup-agent">—</span>
                   <span class="backup-secondary"
                     ><span id="backup-agent-seen-label" data-i18n="backupAgentSeen" hidden
-                      >Последний сигнал</span
+                      >Last signal</span
                     >
                     <time id="backup-agent-seen"></time>
                     <span id="backup-agent-version"></span
@@ -1331,7 +1362,7 @@
                 </dd>
               </div>
               <div>
-                <dt data-i18n="backupVault">Хранилище копий</dt>
+                <dt data-i18n="backupVault">Backup storage</dt>
                 <dd>
                   <span id="backup-vault">—</span>
                   <span class="backup-secondary" id="backup-vault-encryption"></span>
@@ -1341,9 +1372,7 @@
             </dl>
             <div id="backup-running" class="backup-running" hidden>
               <p aria-live="polite">
-                <span id="backup-running-label" data-i18n="backupRunningLabel"
-                  >Сейчас выполняется</span
-                >
+                <span id="backup-running-label" data-i18n="backupRunningLabel">Running now</span>
                 <span id="backup-running-kind"></span> · <span id="backup-running-phase"></span>
               </p>
               <progress
@@ -1358,12 +1387,12 @@
               id="backup-warnings"
               class="backup-warnings"
               data-i18n-label="backupWarningsLabel"
-              aria-label="Предупреждения о копиях"
+              aria-label="Backup warnings"
               hidden
             ></ul>
             <div class="backup-restore">
               <span class="hint" data-i18n="backupRestoreNote"
-                >Восстановление выполняет оператор на сервере — в пустую цель.</span
+                >Restoring is an operator action on the server, into an empty target.</span
               >
               <span
                 class="hint"
@@ -1376,7 +1405,7 @@
           <div class="card padded">
             <div class="section-heading">
               <div class="inline">
-                <h2 data-i18n="backupPoints">Точки восстановления</h2>
+                <h2 data-i18n="backupPoints">Restore points</h2>
                 <span
                   class="hint"
                   data-i18n="backupPointsHelp"
@@ -1390,27 +1419,27 @@
                 data-i18n="backupRetentionApply"
                 hidden
               >
-                Применить хранение
+                Apply retention
               </button>
             </div>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="backup-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="backupSnapshot">Состояние на (T)</th>
-                    <th scope="col" data-i18n="backupCompleted">Завершена</th>
-                    <th scope="col" data-i18n="backupSize">Объём</th>
-                    <th scope="col" data-i18n="backupFiles">Файлы</th>
-                    <th scope="col" data-i18n="backupVerification">Проверка</th>
-                    <th scope="col" data-i18n="backupPinnedColumn">Закрепление</th>
-                    <th scope="col" data-i18n="actions">Действия</th>
+                    <th scope="col" data-i18n="backupSnapshot">State as of (T)</th>
+                    <th scope="col" data-i18n="backupCompleted">Completed</th>
+                    <th scope="col" data-i18n="backupSize">Size</th>
+                    <th scope="col" data-i18n="backupFiles">Files</th>
+                    <th scope="col" data-i18n="backupVerification">Verification</th>
+                    <th scope="col" data-i18n="backupPinnedColumn">Pinned</th>
+                    <th scope="col" data-i18n="actions">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="backup-points"></tbody>
               </table>
             </div>
             <p id="backup-points-empty" class="hint" data-i18n="backupPointsEmpty" hidden>
-              В текущем хранилище копий ещё нет точек восстановления.
+              No restore points in the current backup storage yet.
             </p>
             <div class="table-footer">
               <output id="backup-points-status" aria-live="polite"></output>
@@ -1421,14 +1450,14 @@
                 data-i18n="more"
                 hidden
               >
-                Ещё
+                Load more
               </button>
             </div>
           </div>
           <div class="card padded">
             <div class="section-heading">
               <div class="inline">
-                <h2 data-i18n="backupJobs">Задания</h2>
+                <h2 data-i18n="backupJobs">Jobs</h2>
                 <span
                   class="hint"
                   data-i18n="backupJobsHelp"
@@ -1440,31 +1469,31 @@
               <table class="backup-table">
                 <thead>
                   <tr>
-                    <th scope="col" data-i18n="backupJobKind">Задание</th>
-                    <th scope="col" data-i18n="backupJobState">Состояние</th>
-                    <th scope="col" data-i18n="backupJobPhase">Этап</th>
-                    <th scope="col" data-i18n="backupJobStarted">Начато</th>
-                    <th scope="col" data-i18n="backupJobFinished">Закончено</th>
-                    <th scope="col" data-i18n="backupJobError">Код ошибки</th>
-                    <th scope="col" data-i18n="backupJobProgress">Прогресс</th>
+                    <th scope="col" data-i18n="backupJobKind">Job</th>
+                    <th scope="col" data-i18n="backupJobState">State</th>
+                    <th scope="col" data-i18n="backupJobPhase">Phase</th>
+                    <th scope="col" data-i18n="backupJobStarted">Started</th>
+                    <th scope="col" data-i18n="backupJobFinished">Finished</th>
+                    <th scope="col" data-i18n="backupJobError">Error code</th>
+                    <th scope="col" data-i18n="backupJobProgress">Progress</th>
                   </tr>
                 </thead>
                 <tbody id="backup-jobs"></tbody>
               </table>
             </div>
             <p id="backup-jobs-empty" class="hint" data-i18n="backupJobsEmpty" hidden>
-              Заданий ещё не было.
+              No backup jobs yet.
             </p>
             <div class="table-footer">
               <button id="backup-jobs-more" class="secondary" type="button" data-i18n="more" hidden>
-                Ещё
+                Load more
               </button>
             </div>
           </div>
           <div class="card padded">
             <div class="section-heading">
               <div class="inline">
-                <h2 data-i18n="backupPlan">Расписание и хранение</h2>
+                <h2 data-i18n="backupPlan">Schedule and retention</h2>
                 <span
                   class="hint"
                   data-i18n="backupPlanHelp"
@@ -1475,16 +1504,16 @@
             <form id="backup-plan" class="backup-plan">
               <fieldset id="backup-plan-fields" class="backup-plan-fields" disabled>
                 <label class="backup-enabled"
-                  ><span data-i18n="backupEnabled">Копировать ежедневно по расписанию</span
+                  ><span data-i18n="backupEnabled">Back up daily on schedule</span
                   ><input id="backup-enabled" type="checkbox"
                 /></label>
                 <div class="backup-schedule">
                   <label
-                    ><span data-i18n="backupTime">Местное время</span
+                    ><span data-i18n="backupTime">Local time</span
                     ><input id="backup-time" type="time" step="60" required
                   /></label>
                   <label class="backup-zone"
-                    ><span data-i18n="backupTimezone">Часовой пояс (IANA)</span
+                    ><span data-i18n="backupTimezone">Time zone (IANA)</span
                     ><input
                       id="backup-timezone"
                       list="backup-zones"
@@ -1494,7 +1523,7 @@
                       spellcheck="false"
                       aria-describedby="backup-zone-offset"
                       data-i18n-placeholder="backupTimezonePlaceholder"
-                      placeholder="например, Europe/Moscow" /><datalist id="backup-zones"></datalist
+                      placeholder="e.g. Europe/Moscow" /><datalist id="backup-zones"></datalist
                   ></label>
                   <div class="backup-zone-facts">
                     <output id="backup-zone-offset" class="hint"></output>
@@ -1503,29 +1532,29 @@
                 </div>
                 <fieldset class="backup-retention">
                   <legend data-i18n="backupRetentionLegend">
-                    Хранить новейшую точку за последние
+                    Keep the newest point of the last
                   </legend>
                   <label
-                    ><span data-i18n="backupDaily">Дней</span
+                    ><span data-i18n="backupDaily">Days</span
                     ><input id="backup-daily" type="number" min="0" max="366" step="1" required
                   /></label>
                   <label
-                    ><span data-i18n="backupWeekly">Недель</span
+                    ><span data-i18n="backupWeekly">Weeks</span
                     ><input id="backup-weekly" type="number" min="0" max="260" step="1" required
                   /></label>
                   <label
-                    ><span data-i18n="backupMonthly">Месяцев</span
+                    ><span data-i18n="backupMonthly">Months</span
                     ><input id="backup-monthly" type="number" min="0" max="120" step="1" required
                   /></label>
                 </fieldset>
                 <div class="button-row">
                   <button id="backup-plan-save" class="primary" data-i18n="backupPlanSave">
-                    Сохранить план
+                    Save plan
                   </button>
                 </div>
               </fieldset>
               <p id="backup-read-only" class="hint" data-i18n="backupReadOnly" hidden>
-                Изменение копий требует права управления резервным копированием.
+                Changing backups requires the backup management permission.
               </p>
               <output id="backup-plan-status" aria-live="polite"></output>
             </form>
@@ -1537,7 +1566,7 @@
           aria-labelledby="action-confirm-title"
           aria-describedby="action-confirm-text"
         >
-          <h2 id="action-confirm-title" data-i18n="managementConfirm">Подтверждение действия</h2>
+          <h2 id="action-confirm-title" data-i18n="managementConfirm">Confirm action</h2>
           <p id="action-confirm-text"></p>
           <div id="action-confirm-details" class="confirm-details" hidden></div>
           <div class="management-actions">
@@ -1547,7 +1576,7 @@
               class="secondary"
               data-i18n="confirmCancel"
             >
-              Отмена</button
+              Cancel</button
             ><button id="action-confirm-proceed" type="button" class="primary"></button>
           </div>
         </dialog>
@@ -1558,14 +1587,14 @@
           aria-describedby="report-intro"
         >
           <form id="report-form" novalidate>
-            <h2 id="report-title" data-i18n="reportTitle">Обратная связь с ProAnimaStudio</h2>
+            <h2 id="report-title" data-i18n="reportTitle">Feedback to ProAnima Studio</h2>
             <p id="report-intro" class="hint" data-i18n="reportIntro"></p>
             <label
-              ><span data-i18n="reportMessage">Что случилось или что стоит улучшить?</span
+              ><span data-i18n="reportMessage">What happened, or what should work better?</span
               ><textarea id="report-message" rows="5" maxlength="20000" required></textarea>
             </label>
             <label
-              ><span data-i18n="reportEmail">Адрес для ответа (необязательно)</span
+              ><span data-i18n="reportEmail">Email for a reply (optional)</span
               ><input id="report-email" type="email" autocomplete="email" maxlength="254"
             /></label>
             <div id="report-drop" class="report-drop">
@@ -1576,7 +1605,7 @@
                 class="secondary small"
                 data-i18n="reportAddScreenshot"
               >
-                Выбрать изображения
+                Choose images
               </button>
               <input
                 id="report-files"
@@ -1588,7 +1617,7 @@
               <ul id="report-shots" class="report-shots" aria-describedby="report-shots-hint"></ul>
             </div>
             <fieldset class="report-logs">
-              <legend data-i18n="reportLogs">Журналы</legend>
+              <legend data-i18n="reportLogs">Logs</legend>
               <label class="check"
                 ><input id="report-client-log" type="checkbox" checked /><span
                   id="report-client-label"
@@ -1597,11 +1626,11 @@
               <label id="report-server-field" class="check" hidden
                 ><input id="report-server-log" type="checkbox" checked /><span
                   data-i18n="reportServerLog"
-                  >Журнал сервера и состояние системы</span
+                  >Server log and system summary</span
                 ></label
               >
               <details id="report-preview">
-                <summary data-i18n="reportShow">Показать, что будет приложено</summary>
+                <summary data-i18n="reportShow">Show what is attached</summary>
                 <p id="report-preview-note" class="hint"></p>
                 <pre id="report-preview-text" class="report-preview" tabindex="0"></pre>
               </details>
@@ -1609,9 +1638,9 @@
             <output id="report-status" aria-live="polite"></output>
             <div class="management-actions">
               <button id="report-cancel" type="button" class="secondary" data-i18n="confirmCancel">
-                Отмена</button
+                Cancel</button
               ><button id="report-send" type="submit" class="primary" data-i18n="reportSend">
-                Отправить
+                Send
               </button>
             </div>
           </form>
@@ -1628,7 +1657,7 @@
             data-i18n="consentTitle"
             data-param-product="Arkvory"
           >
-            Помочь улучшить приложение Arkvory?
+            Help improve {product}?
           </h2>
           <p id="statistics-consent-body" data-i18n="consentBody" data-param-product="Arkvory"></p>
           <p class="hint" data-i18n="privacyUpdates"></p>
@@ -1639,14 +1668,14 @@
               class="secondary"
               data-i18n="consentYes"
             >
-              Отправлять статистику</button
+              Send statistics</button
             ><button
               id="statistics-consent-no"
               type="button"
               class="secondary"
               data-i18n="consentNo"
             >
-              Не отправлять
+              Do not send
             </button>
           </div>
         </dialog>
@@ -1655,14 +1684,33 @@
           <p data-i18n="updateConfirmHelp"></p>
           <div class="form-actions">
             <button id="update-cancel" type="button" class="secondary" data-i18n="updateCancel">
-              Отмена</button
+              Cancel</button
             ><button
               id="update-proceed"
               type="button"
               class="primary"
               data-i18n="updateConfirmButton"
             >
-              Установить этот релиз
+              Install this release
+            </button>
+          </div>
+        </dialog>
+        <dialog
+          id="unsaved-confirm"
+          class="management-dialog"
+          role="alertdialog"
+          aria-labelledby="unsaved-title"
+          aria-describedby="unsaved-body"
+        >
+          <h2 id="unsaved-title" data-i18n="unsavedTitle">Close without saving?</h2>
+          <p id="unsaved-body" data-i18n="unsavedBody">
+            What you entered in this window will be lost.
+          </p>
+          <div class="management-actions">
+            <button id="unsaved-discard" type="button" class="secondary" data-i18n="unsavedDiscard">
+              Close without saving</button
+            ><button id="unsaved-keep" type="button" class="primary" data-i18n="unsavedKeep">
+              Keep editing
             </button>
           </div>
         </dialog>
@@ -1673,20 +1721,20 @@
           class="card catalog-card"
         >
           <div id="mirror-state" class="mirror-state" hidden>
-            <span id="mirror-badge" class="badge" data-i18n="mirrorBadge">Зеркало</span>
+            <span id="mirror-badge" class="badge" data-i18n="mirrorBadge">Mirror</span>
             <p id="mirror-details" class="hint" data-help="mirrorHelpLabel">
               <span id="mirror-source" data-i18n="mirrorDetails"></span>
-              <span data-i18n="mirrorSynced">Последняя синхронизация:</span>
+              <span data-i18n="mirrorSynced">Last synchronized:</span>
               <span id="mirror-synced"></span>
             </p>
           </div>
           <div id="mirror-problem" class="mirror-problem-slot" role="status" hidden></div>
           <div id="mirror-conflicts" class="mirror-problem-slot" hidden></div>
           <details id="storage-panel" hidden>
-            <summary data-i18n="storageTitle">Хранение и автоочистка</summary>
+            <summary data-i18n="storageTitle">Storage &amp; automatic cleanup</summary>
             <p class="hint" data-i18n="storageHelp" data-help="storageHelpLabel"></p>
             <details id="cleanup-panel" hidden>
-              <summary data-i18n="cleanupTitle">Физическая очистка</summary>
+              <summary data-i18n="cleanupTitle">Physical cleanup</summary>
               <p class="hint" data-i18n="cleanupHelp" data-help="cleanupHelpLabel"></p>
               <button
                 type="button"
@@ -1761,13 +1809,13 @@
               <output id="cleanup-status" role="status" aria-live="polite"></output>
             </details>
             <button type="button" id="storage-refresh" class="secondary" data-i18n="storageRefresh">
-              Обновить
+              Reload settings &amp; usage
             </button>
             <p id="storage-usage" class="hint" aria-live="polite"></p>
             <p id="storage-capacity"></p>
             <form id="storage-form" hidden>
               <fieldset id="storage-fields" disabled>
-                <legend data-i18n="storagePolicy">Политика хранения</legend>
+                <legend data-i18n="storagePolicy">Retention policy</legend>
                 <div class="form-grid">
                   <label
                     ><span data-i18n="storageGrouping"></span
@@ -1823,7 +1871,7 @@
                   ></span
                 ></label>
               </fieldset>
-              <button id="storage-save" data-i18n="storageSave" disabled>Сохранить</button>
+              <button id="storage-save" data-i18n="storageSave" disabled>Save policy</button>
             </form>
             <button
               type="button"
@@ -1848,19 +1896,19 @@
           </details>
           <form id="search" class="search-form">
             <label class="grow"
-              ><span class="sr-only" data-i18n="searchPlaceholder">Поиск</span
+              ><span class="sr-only" data-i18n="searchPlaceholder">Name or metadata value…</span
               ><input
                 id="query"
                 type="search"
                 data-i18n-placeholder="searchPlaceholder"
-                placeholder="Имя или значение метаданных…" /></label
+                placeholder="Name or metadata value…" /></label
             ><label
-              ><span class="sr-only" data-i18n="labelFilter">Фильтр по метке</span
+              ><span class="sr-only" data-i18n="labelFilter">Filter by label</span
               ><input
                 id="filter-label"
                 data-i18n-placeholder="labelPlaceholder"
-                placeholder="Любая метка" /></label
-            ><button class="secondary" data-i18n="search">Найти</button
+                placeholder="Any label" /></label
+            ><button class="secondary" data-i18n="search">Search</button
             ><button
               id="search-clear"
               type="button"
@@ -1868,23 +1916,23 @@
               data-i18n="clearFilters"
               disabled
             >
-              Сбросить</button
+              Reset</button
             ><span
               id="catalog-count"
               class="catalog-count hint"
               aria-live="polite"
               data-i18n="loaded"
               data-param-count="0"
-              >Загружено: 0</span
+              >{count} loaded</span
             ><span class="hint" data-i18n="catalogHint" data-help="catalogHelpLabel"
-              >Неизменяемые файлы · Редактируемые метаданные</span
+              >Immutable content · Editable metadata</span
             >
           </form>
           <details class="disclosure catalog-filter">
-            <summary data-i18n="metadataFilter">Точные метаданные</summary>
+            <summary data-i18n="metadataFilter">Exact metadata</summary>
             <div class="search-form">
               <label
-                ><span data-i18n="metadataKey">Ключ</span
+                ><span data-i18n="metadataKey">Key</span
                 ><input
                   id="filter-metadata-key"
                   form="search"
@@ -1892,7 +1940,7 @@
                   pattern="[a-zA-Z][a-zA-Z0-9_.-]{0,63}"
               /></label>
               <label class="grow"
-                ><span data-i18n="metadataValue">Значение</span
+                ><span data-i18n="metadataValue">Value</span
                 ><input id="filter-metadata-value" form="search" maxlength="1024"
               /></label>
             </div>
@@ -1902,8 +1950,8 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="name">Имя файла</th>
-                  <th scope="col" data-i18n="actions">Действия</th>
+                  <th scope="col" data-i18n="name">File name</th>
+                  <th scope="col" data-i18n="actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="artifacts"></tbody>
@@ -1917,9 +1965,9 @@
                 />
               </svg>
             </div>
-            <h3 id="empty-title" data-i18n="emptyTitle">Нет подключения</h3>
+            <h3 id="empty-title" data-i18n="emptyTitle">Not connected</h3>
             <p id="empty-description" data-i18n="emptyDescription">
-              Введите токен или войдите по паролю.
+              Sign in with your username and password, or connect with a service key.
             </p>
           </div>
           <div
@@ -1929,7 +1977,7 @@
             role="region"
             data-i18n-label="tableRegion"
           >
-            <button id="more" class="secondary" disabled data-i18n="more">Загрузить ещё</button>
+            <button id="more" class="secondary" disabled data-i18n="more">Load more</button>
           </div>
         </section>
         <section
@@ -1941,48 +1989,40 @@
         >
           <form id="package-filter" class="search-form compact-filter">
             <label
-              ><span class="sr-only" data-i18n="packageGroup">Группа UPack</span
-              ><input
-                id="package-group"
-                data-i18n-placeholder="packageGroup"
-                placeholder="Группа UPack"
+              ><span data-i18n="packageGroup">UPack group</span><input id="package-group"
             /></label>
             <label
-              ><span class="sr-only" data-i18n="packageName">Имя пакета</span
-              ><input
-                id="package-name"
-                data-i18n-placeholder="packageName"
-                placeholder="Имя пакета"
+              ><span data-i18n="packageName">Package name</span><input id="package-name"
             /></label>
             <label
-              ><span data-i18n="sortBy">Сортировать</span
+              ><span data-i18n="sortBy">Sort by</span
               ><select id="package-sort">
-                <option value="group" data-i18n="packageGroup">Группа UPack</option>
-                <option value="name" data-i18n="packageName">Имя пакета</option>
-                <option value="version" data-i18n="version">Версия</option>
+                <option value="group" data-i18n="packageGroup">UPack group</option>
+                <option value="name" data-i18n="packageName">Package name</option>
+                <option value="version" data-i18n="version">Version</option>
               </select></label
             >
             <label
-              ><span data-i18n="direction">Порядок</span
+              ><span data-i18n="direction">Order</span
               ><select id="package-direction">
-                <option value="asc" data-i18n="ascending">По возрастанию</option>
-                <option value="desc" data-i18n="descending">По убыванию</option>
+                <option value="asc" data-i18n="ascending">Ascending</option>
+                <option value="desc" data-i18n="descending">Descending</option>
               </select></label
             >
             <label
-              ><span data-i18n="groupBy">Группировать</span
+              ><span data-i18n="groupBy">Group by</span
               ><select id="package-group-by">
-                <option value="group" data-i18n="packageGroup">Группа UPack</option>
-                <option value="package" data-i18n="packageName">Имя пакета</option>
-                <option value="none" data-i18n="noGrouping">Без группировки</option>
+                <option value="group" data-i18n="packageGroup">UPack group</option>
+                <option value="package" data-i18n="packageName">Package name</option>
+                <option value="none" data-i18n="noGrouping">No grouping</option>
               </select></label
             >
-            <button class="secondary" data-i18n="apply">Применить</button>
+            <button class="secondary" data-i18n="apply">Apply</button>
             <button id="package-clear" class="secondary" type="button" data-i18n="clearFilters">
-              Сбросить
+              Reset
             </button>
             <p class="hint" data-i18n="packageFilterHint" data-help="packageHelpLabel">
-              Группа и имя ищутся точно, без учёта регистра.
+              Group and name are exact matches, ignoring letter case.
             </p>
           </form>
 
@@ -2001,7 +2041,7 @@
                 disabled
                 data-i18n="previousPage"
               >
-                Назад
+                Previous
               </button>
               <button
                 id="package-next-top"
@@ -2010,7 +2050,7 @@
                 disabled
                 data-i18n="nextPage"
               >
-                Далее
+                Next
               </button>
             </div>
           </div>
@@ -2018,11 +2058,11 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="packageGroup">Группа UPack</th>
-                  <th scope="col" data-i18n="packageName">Имя пакета</th>
-                  <th scope="col" data-i18n="version">Версия</th>
-                  <th scope="col" data-i18n="packageStages">Стадии</th>
-                  <th scope="col" data-i18n="actions">Действия</th>
+                  <th scope="col" data-i18n="packageGroup">UPack group</th>
+                  <th scope="col" data-i18n="packageName">Package name</th>
+                  <th scope="col" data-i18n="version">Version</th>
+                  <th scope="col" data-i18n="packageStages">Stages</th>
+                  <th scope="col" data-i18n="actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="package-rows"></tbody>
@@ -2039,7 +2079,7 @@
                 disabled
                 data-i18n="previousPage"
               >
-                Назад
+                Previous
               </button>
               <button
                 id="package-next"
@@ -2048,7 +2088,7 @@
                 disabled
                 data-i18n="nextPage"
               >
-                Далее
+                Next
               </button>
             </div>
           </div>
@@ -2064,10 +2104,10 @@
             <span id="download-summary" aria-live="polite"></span>
           </div>
           <details class="disclosure queue-settings">
-            <summary data-i18n="downloadSettings">Настройки очереди</summary>
+            <summary data-i18n="downloadSettings">Queue settings</summary>
             <form id="download-policy" class="download-policy">
               <label
-                ><span data-i18n="downloadConcurrency">Одновременные скачивания</span
+                ><span data-i18n="downloadConcurrency">Parallel downloads</span
                 ><input
                   id="download-concurrency"
                   type="number"
@@ -2078,7 +2118,7 @@
                   required
               /></label>
               <label
-                ><span data-i18n="downloadInterval">Интервал запуска, мс</span
+                ><span data-i18n="downloadInterval">Start interval, ms</span
                 ><input
                   id="download-interval"
                   type="number"
@@ -2089,7 +2129,7 @@
                   required
               /></label>
               <label
-                ><span data-i18n="downloadWait">Предел ожидания, секунды</span
+                ><span data-i18n="downloadWait">Queue wait limit, seconds</span
                 ><input
                   id="download-wait"
                   type="number"
@@ -2100,12 +2140,12 @@
                   required
               /></label>
               <button type="submit" class="secondary" data-i18n="downloadApply">
-                Применить ограничения
+                Apply limits
               </button>
             </form>
           </details>
           <p id="download-held" class="queue-notice" data-i18n="downloadHeld" hidden>
-            Очередь на паузе. Новые скачивания будут ждать.
+            Queue paused. New downloads will wait.
           </p>
           <div class="download-toolbar">
             <button
@@ -2114,10 +2154,10 @@
               class="secondary"
               data-i18n="downloadRestore"
             >
-              Восстановить очередь
+              Restore queue
             </button>
             <button id="downloads-pause" type="button" class="secondary" data-i18n="downloadsPause">
-              Приостановить все
+              Pause all
             </button>
             <button
               id="downloads-resume"
@@ -2125,7 +2165,7 @@
               class="secondary"
               data-i18n="downloadsResume"
             >
-              Продолжить очередь
+              Resume queue
             </button>
             <button
               id="downloads-clear-waiting"
@@ -2133,7 +2173,7 @@
               class="secondary"
               data-i18n="downloadsClearWaiting"
             >
-              Отменить ожидающие
+              Cancel waiting
             </button>
             <button
               id="downloads-cancel"
@@ -2141,7 +2181,7 @@
               class="secondary"
               data-i18n="downloadsCancel"
             >
-              Отменить все
+              Cancel all
             </button>
             <button
               id="downloads-clear-finished"
@@ -2149,7 +2189,7 @@
               class="secondary"
               data-i18n="downloadsClearFinished"
             >
-              Убрать завершённые
+              Remove finished
             </button>
             <p class="hint" data-i18n="downloadNote" data-help="downloadHelpLabel"></p>
           </div>
@@ -2163,20 +2203,20 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="name">Имя файла</th>
-                  <th scope="col" data-i18n="downloadState">Состояние</th>
-                  <th scope="col" data-i18n="downloadProgress">Прогресс</th>
-                  <th scope="col" data-i18n="actions">Действия</th>
+                  <th scope="col" data-i18n="name">File name</th>
+                  <th scope="col" data-i18n="downloadState">State</th>
+                  <th scope="col" data-i18n="downloadProgress">Progress</th>
+                  <th scope="col" data-i18n="actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="download-rows"></tbody>
             </table>
           </div>
           <div id="download-empty" class="empty-state compact-empty">
-            <h3 data-i18n="downloadEmptyTitle">Пока нет скачиваний</h3>
+            <h3 data-i18n="downloadEmptyTitle">No downloads yet</h3>
             <p data-i18n="downloadEmpty"></p>
             <button type="button" class="secondary" data-go="catalog" data-i18n="backCatalog">
-              Вернуться к артефактам
+              Back to artifacts
             </button>
           </div>
           <output id="download-status" aria-live="polite"></output>
@@ -2317,91 +2357,91 @@ GET /api/v1/operations?repository=releases</code></pre>
         <section id="upload-panel" data-view="upload" aria-labelledby="upload-title" hidden>
           <div class="split-layout">
             <div class="card padded">
-              <h2 id="upload-title" class="sr-only" data-i18n="uploadFile">Загрузить файл</h2>
+              <h2 id="upload-title" class="sr-only" data-i18n="uploadFile">Upload file</h2>
               <form id="upload" class="stack">
                 <label class="file-picker"
                   ><span class="upload-symbol" data-icon="upload" aria-hidden="true"></span
-                  ><strong data-i18n="chooseFile">Файл для загрузки</strong
+                  ><strong data-i18n="chooseFile">File to upload</strong
                   ><input
                     id="file"
                     type="file"
                     required
                     data-i18n-label="file"
-                    aria-label="Выберите файл"
+                    aria-label="Choose a file"
                 /></label>
                 <details class="resume-settings">
-                  <summary data-i18n="resumeTitle">Продолжить загрузку</summary>
+                  <summary data-i18n="resumeTitle">Resume an upload</summary>
                   <p class="hint" data-i18n="resumeHint" data-help="resumeHelpLabel">
-                    Уже есть ID загрузки? Выберите тот же файл и укажите его ID ниже.
+                    Have an upload ID? Select the same file and enter the ID below.
                   </p>
                   <div class="stack">
                     <label
-                      ><span data-i18n="uploadId">ID загрузки</span
+                      ><span data-i18n="uploadId">Upload ID</span
                       ><input
                         id="upload-id"
                         spellcheck="false"
                         data-i18n-placeholder="automatic"
-                        placeholder="Создаётся автоматически" /></label
+                        placeholder="Generated automatically" /></label
                     ><label
-                      ><span data-i18n="idempotency">Ключ защиты от повторов</span
+                      ><span data-i18n="idempotency">Duplicate protection key</span
                       ><input
                         id="idempotency"
                         spellcheck="false"
                         data-i18n-placeholder="automatic"
-                        placeholder="Создаётся автоматически"
+                        placeholder="Generated automatically"
                     /></label>
                   </div>
                   <p class="hint" data-i18n="idempotencyHint" data-help="idempotencyHelpLabel"></p>
                 </details>
                 <div class="button-row">
                   <button id="upload-submit" class="primary" data-i18n="startUpload">
-                    Загрузить / продолжить</button
+                    Upload / resume</button
                   ><button id="cancel" type="button" class="secondary" disabled data-i18n="pause">
-                    Пауза</button
+                    Pause</button
                   ><button id="new-upload" type="button" class="ghost" data-i18n="newUpload">
-                    Новая загрузка
+                    New upload
                   </button>
                 </div>
               </form>
             </div>
             <aside class="card padded transfer-card">
               <div class="section-heading">
-                <h2 data-i18n="transferTitle">Состояние передачи</h2>
+                <h2 data-i18n="transferTitle">Transfer status</h2>
                 <p class="hint" data-i18n="uploadHint" data-help="uploadHelpLabel">
-                  Сохраните ID загрузки, чтобы продолжить после закрытия вкладки.
+                  Keep your upload ID to resume after closing this tab.
                 </p>
               </div>
               <output id="transfer-status" data-i18n="transferIdle" aria-live="polite"
-                >Ожидание файла</output
+                >Waiting for a file</output
               ><progress
                 id="progress"
                 max="1"
                 value="0"
                 data-i18n-label="transferTitle"
-                aria-label="Состояние передачи"
+                aria-label="Transfer status"
               ></progress>
             </aside>
           </div>
         </section>
         <section id="metadata-panel" data-view="metadata" aria-labelledby="metadata-title" hidden>
           <div class="section-heading artifact-heading">
-            <h2 id="metadata-title" class="sr-only" data-i18n="metadata">Свойства артефакта</h2>
+            <h2 id="metadata-title" class="sr-only" data-i18n="metadata">Artifact details</h2>
             <p id="selected-name" class="selected-name" hidden></p>
             <button type="button" class="ghost small" data-go="catalog" data-i18n="backCatalog">
-              Вернуться к артефактам
+              Back to artifacts
             </button>
           </div>
           <div id="editor-empty" class="card empty-state">
-            <h3 data-i18n="selectArtifact">Выберите артефакт</h3>
-            <p data-i18n="selectHint">Откройте файл в каталоге или истории.</p>
+            <h3 data-i18n="selectArtifact">Select an artifact</h3>
+            <p data-i18n="selectHint">Open a file in the catalog or history.</p>
           </div>
           <dl id="artifact-summary" class="artifact-summary" hidden>
             <div>
-              <dt data-i18n="summarySize">Размер</dt>
+              <dt data-i18n="summarySize">Size</dt>
               <dd id="summary-size"></dd>
             </div>
             <div>
-              <dt data-i18n="summaryCreated">Загружен</dt>
+              <dt data-i18n="summaryCreated">Uploaded</dt>
               <dd id="summary-created"></dd>
             </div>
             <div class="summary-hash">
@@ -2409,7 +2449,7 @@ GET /api/v1/operations?repository=releases</code></pre>
               <dd>
                 <code id="summary-sha" class="mono"></code
                 ><button id="summary-copy" type="button" class="ghost small" data-i18n="copyHash">
-                  Копировать
+                  Copy
                 </button>
               </dd>
             </div>
@@ -2417,26 +2457,26 @@ GET /api/v1/operations?repository=releases</code></pre>
           <div id="editor" class="split-layout" hidden>
             <div class="card padded">
               <details class="disclosure">
-                <summary data-i18n="technicalDetails">Идентификатор файла</summary>
+                <summary data-i18n="technicalDetails">File identifier</summary>
                 <label
-                  ><span data-i18n="selected">ID артефакта</span
+                  ><span data-i18n="selected">Artifact ID</span
                   ><input id="selected" readonly class="mono"
                 /></label>
               </details>
               <form id="edit" class="stack">
                 <div class="form-grid">
                   <label
-                    ><span data-i18n="labels">Метки</span
+                    ><span data-i18n="labels">Labels</span
                     ><input
                       id="labels"
                       data-i18n-placeholder="commaHint"
-                      placeholder="Разделяйте запятыми" /></label
+                      placeholder="Separate with commas" /></label
                   ><label
-                    ><span data-i18n="collections">Коллекции</span
+                    ><span data-i18n="collections">Collections</span
                     ><input
                       id="collections"
                       data-i18n-placeholder="commaHint"
-                      placeholder="Разделяйте запятыми"
+                      placeholder="Separate with commas"
                   /></label>
                 </div>
                 <div class="inline">
@@ -2471,10 +2511,9 @@ GET /api/v1/operations?repository=releases</code></pre>
                   </label>
                 </details>
                 <div class="button-row">
-                  <button id="annotation-save" class="primary" data-i18n="save">
-                    Сохранить изменения</button
+                  <button id="annotation-save" class="primary" data-i18n="save">Save changes</button
                   ><button id="download" type="button" class="secondary" data-i18n="download">
-                    Скачать</button
+                    Download</button
                   ><button
                     id="download-link"
                     type="button"
@@ -2482,9 +2521,9 @@ GET /api/v1/operations?repository=releases</code></pre>
                     data-i18n="downloadLink"
                     hidden
                   >
-                    Ссылка на скачивание</button
+                    Download link</button
                   ><button id="register-package" type="button" class="ghost" data-i18n="register">
-                    Зарегистрировать UPack
+                    Register UPack
                   </button>
                 </div>
                 <div id="download-link-result" class="download-link-result" hidden>
@@ -2503,22 +2542,24 @@ GET /api/v1/operations?repository=releases</code></pre>
             </div>
             <aside class="card padded">
               <div class="section-heading">
-                <h2 data-i18n="assetTitle">Ссылка на файл</h2>
+                <h2 data-i18n="assetTitle">File reference</h2>
                 <p class="hint" data-i18n="assetHint" data-help="assetHelpLabel">
-                  Привяжите артефакт к пути. Для нового пути оставьте версию 0.
+                  Assign this artifact to a path. The current link version protects against
+                  simultaneous changes: use 0 for a new path or the current version shown in the
+                  file history.
                 </p>
               </div>
 
               <form id="asset" class="stack">
                 <label
-                  ><span data-i18n="assetPath">Путь файла</span
+                  ><span data-i18n="assetPath">File path</span
                   ><input
                     id="asset-path"
                     data-i18n-placeholder="assetPathExample"
                     placeholder="releases/current.upack"
                     required /></label
                 ><label
-                  ><span data-i18n="currentRevision">Текущая версия ссылки</span
+                  ><span data-i18n="currentRevision">Current link version</span
                   ><input
                     id="asset-revision"
                     type="number"
@@ -2526,7 +2567,7 @@ GET /api/v1/operations?repository=releases</code></pre>
                     max="2147483646"
                     value="0"
                     required /></label
-                ><button class="secondary" data-i18n="assign">Привязать файл</button>
+                ><button class="secondary" data-i18n="assign">Assign file</button>
               </form>
             </aside>
           </div>
@@ -2537,18 +2578,18 @@ GET /api/v1/operations?repository=releases</code></pre>
             aria-labelledby="promotion-title"
           >
             <div class="section-heading">
-              <h2 id="promotion-title" data-i18n="promotionTitle">Продвижение</h2>
+              <h2 id="promotion-title" data-i18n="promotionTitle">Promotion</h2>
               <p class="hint" data-i18n="promotionHint" data-help="promotionHelpLabel"></p>
             </div>
             <div class="promotion-layout">
               <div class="stack">
-                <h3 data-i18n="stagesTitle">Стадии</h3>
+                <h3 data-i18n="stagesTitle">Stages</h3>
                 <ul id="stage-list" class="stage-list" aria-live="polite"></ul>
                 <p id="stage-empty" class="hint" data-i18n="stagesEmpty"></p>
                 <form id="stage-form" class="stack" hidden>
                   <div class="form-grid">
                     <label
-                      ><span data-i18n="stageName">Стадия</span
+                      ><span data-i18n="stageName">Stage</span
                       ><input
                         id="stage-name"
                         required
@@ -2558,13 +2599,13 @@ GET /api/v1/operations?repository=releases</code></pre>
                         data-i18n-placeholder="stageExample"
                         placeholder="release" /></label
                     ><label
-                      ><span data-i18n="stageComment">Комментарий</span
+                      ><span data-i18n="stageComment">Comment (optional)</span
                       ><input id="stage-comment" maxlength="1024"
                     /></label>
                   </div>
-                  <button class="secondary" data-i18n="stageAdd">Добавить стадию</button>
+                  <button class="secondary" data-i18n="stageAdd">Add stage</button>
                 </form>
-                <h3 data-i18n="promotionHistory">История</h3>
+                <h3 data-i18n="promotionHistory">History</h3>
                 <ol id="promotion-history" class="promotion-history"></ol>
                 <button
                   id="promotion-more"
@@ -2575,21 +2616,21 @@ GET /api/v1/operations?repository=releases</code></pre>
                 ></button>
               </div>
               <form id="promote-form" class="stack" hidden>
-                <h3 data-i18n="promoteTitle">Продвинуть в репозиторий</h3>
+                <h3 data-i18n="promoteTitle">Promote to repository</h3>
                 <div class="form-grid">
                   <label
-                    ><span data-i18n="promoteTarget">Целевой репозиторий</span
+                    ><span data-i18n="promoteTarget">Target repository</span
                     ><select id="promote-target" required></select></label
                   ><label
-                    ><span data-i18n="promoteStages">Стадии</span
+                    ><span data-i18n="promoteStages">Stages in the target</span
                     ><input
                       id="promote-stages"
                       data-i18n-placeholder="commaHint"
-                      placeholder="Разделяйте запятыми"
+                      placeholder="Separate with commas"
                   /></label>
                 </div>
                 <label
-                  ><span data-i18n="promoteComment">Комментарий</span
+                  ><span data-i18n="promoteComment">Comment (optional)</span
                   ><input id="promote-comment" maxlength="1024"
                 /></label>
                 <div class="inline">
@@ -2598,13 +2639,13 @@ GET /api/v1/operations?repository=releases</code></pre>
                   ></label>
                   <p class="hint" data-i18n="promoteMoveHint" data-help="promoteMoveHelpLabel"></p>
                 </div>
-                <button class="primary" data-i18n="promoteSubmit">Продвинуть</button>
+                <button class="primary" data-i18n="promoteSubmit">Promote</button>
               </form>
             </div>
             <output id="promotion-status" role="status" aria-live="polite"></output>
           </section>
           <details id="artifact-deletion" class="card padded artifact-deletion" hidden>
-            <summary data-i18n="deletionTitle">Удаление артефакта</summary>
+            <summary data-i18n="deletionTitle">Delete artifact</summary>
             <p class="hint" data-i18n="deletionHelp"></p>
             <button
               id="deletion-inspect"
@@ -2753,27 +2794,26 @@ GET /api/v1/operations?repository=releases</code></pre>
         >
           <form id="history" class="search-form compact-filter">
             <label class="grow"
-              ><span class="sr-only" data-i18n="assetPath">Путь файла</span
+              ><span class="sr-only" data-i18n="assetPath">File path</span
               ><input
                 id="history-path"
                 data-i18n-placeholder="assetPathExample"
                 placeholder="releases/current.upack"
                 required /></label
-            ><button class="primary" data-i18n="historyLoad">Загрузить историю</button>
+            ><button class="primary" data-i18n="historyLoad">Load history</button>
             <p class="hint" data-i18n="historyHint" data-help="historyHelpLabel">
-              Восстановление создаёт новую версию. Откройте любую версию, чтобы скачать исходный
-              файл.
+              Restoring creates a new version. Open any version to download its original file.
             </p>
           </form>
           <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="revision">Версия</th>
-                  <th scope="col" data-i18n="date">Создана</th>
-                  <th scope="col" data-i18n="actor">Автор</th>
-                  <th scope="col" data-i18n="source">Источник</th>
-                  <th scope="col" data-i18n="actions">Действия</th>
+                  <th scope="col" data-i18n="revision">Version</th>
+                  <th scope="col" data-i18n="date">Created</th>
+                  <th scope="col" data-i18n="actor">Author</th>
+                  <th scope="col" data-i18n="source">Restored from</th>
+                  <th scope="col" data-i18n="actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="asset-history"></tbody>
@@ -2781,9 +2821,9 @@ GET /api/v1/operations?repository=releases</code></pre>
           </div>
           <div class="table-footer" tabindex="0" role="region" data-i18n-label="tableRegion">
             <output id="history-status" aria-live="polite" data-i18n="historyEmpty"
-              >Укажите путь файла, чтобы просмотреть историю.</output
+              >Enter a file path to explore its history.</output
             ><button id="history-more" class="secondary" disabled data-i18n="historyMore">
-              Предыдущие версии
+              Older versions
             </button>
           </div>
         </section>
@@ -2795,20 +2835,20 @@ GET /api/v1/operations?repository=releases</code></pre>
           hidden
         >
           <div class="section-heading">
-            <h3 class="subheading" data-i18n="accountsHeading">Учётные записи</h3>
+            <h3 class="subheading" data-i18n="accountsHeading">Accounts</h3>
             <p class="hint" data-i18n="adminHint" data-help="adminHelpLabel">
-              Создавайте учётные записи и выдавайте доступ через группы.
+              Create accounts and grant repository access through groups.
             </p>
           </div>
           <details class="disclosure admin-operation">
             <summary data-i18n="createUser"></summary>
             <form id="create-user" class="search-form">
               <label
-                ><span data-i18n="accountName">Имя пользователя</span
+                ><span data-i18n="accountName">Username</span
                 ><input id="new-user-name" required minlength="3" maxlength="64"
               /></label>
               <label
-                ><span data-i18n="password">Пароль</span
+                ><span data-i18n="password">Password</span
                 ><input
                   id="new-user-password"
                   type="password"
@@ -2817,20 +2857,20 @@ GET /api/v1/operations?repository=releases</code></pre>
                   minlength="12"
               /></label>
               <label
-                ><span data-i18n="administrator">Администратор</span
+                ><span data-i18n="administrator">Administrator</span
                 ><input id="new-user-admin" type="checkbox"
               /></label>
-              <button class="secondary" data-i18n="createUser">Создать пользователя</button>
+              <button class="secondary" data-i18n="createUser">Create user</button>
             </form>
           </details>
           <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="accountName">Имя пользователя</th>
-                  <th scope="col" data-i18n="administrator">Администратор</th>
-                  <th scope="col" data-i18n="accountStatus">Состояние</th>
-                  <th scope="col" data-i18n="actions">Действия</th>
+                  <th scope="col" data-i18n="accountName">Username</th>
+                  <th scope="col" data-i18n="administrator">Administrator</th>
+                  <th scope="col" data-i18n="accountStatus">Status</th>
+                  <th scope="col" data-i18n="actions">Actions</th>
                 </tr>
               </thead>
               <tbody id="user-rows"></tbody>
@@ -2841,11 +2881,11 @@ GET /api/v1/operations?repository=releases</code></pre>
             <summary data-i18n="resetPassword"></summary>
             <form id="reset-password" class="search-form">
               <label
-                ><span data-i18n="accountName">Имя пользователя</span
+                ><span data-i18n="accountName">Username</span
                 ><select id="reset-user" required></select
               ></label>
               <label
-                ><span data-i18n="newPassword">Новый пароль</span
+                ><span data-i18n="newPassword">New password</span
                 ><input
                   id="reset-password-value"
                   type="password"
@@ -2853,34 +2893,34 @@ GET /api/v1/operations?repository=releases</code></pre>
                   required
                   minlength="12"
               /></label>
-              <button class="secondary" data-i18n="resetPassword">Сменить пароль</button>
+              <button class="secondary" data-i18n="resetPassword">Reset password</button>
             </form>
           </details>
-          <h3 class="subheading" data-i18n="groupsHeading">Группы и права</h3>
+          <h3 class="subheading" data-i18n="groupsHeading">Groups and permissions</h3>
           <details class="disclosure admin-operation">
             <summary data-i18n="createGroup"></summary>
             <form id="create-group" class="search-form">
               <label
-                ><span data-i18n="accessGroup">Группа доступа</span
+                ><span data-i18n="accessGroup">Access group</span
                 ><input id="new-group-name" required minlength="2" maxlength="64"
               /></label>
-              <button class="secondary" data-i18n="createGroup">Создать группу</button>
+              <button class="secondary" data-i18n="createGroup">Create group</button>
             </form>
           </details>
           <details class="disclosure admin-operation">
             <summary data-i18n="manageMembers"></summary>
             <form id="group-member" class="search-form">
               <label
-                ><span data-i18n="accessGroup">Группа доступа</span
+                ><span data-i18n="accessGroup">Access group</span
                 ><select id="member-group" required></select
               ></label>
               <label
-                ><span data-i18n="accountName">Имя пользователя</span
+                ><span data-i18n="accountName">Username</span
                 ><select id="member-user" required></select
               ></label>
-              <button class="secondary" data-i18n="addMember">Добавить в группу</button>
+              <button class="secondary" data-i18n="addMember">Add to group</button>
               <button type="button" class="secondary" id="remove-member" data-i18n="removeMember">
-                Убрать из группы
+                Remove from group
               </button>
             </form>
           </details>
@@ -2888,23 +2928,23 @@ GET /api/v1/operations?repository=releases</code></pre>
             <summary data-i18n="manageGrants"></summary>
             <form id="group-grant" class="search-form">
               <label
-                ><span data-i18n="accessGroup">Группа доступа</span
+                ><span data-i18n="accessGroup">Access group</span
                 ><select id="grant-group" required></select
               ></label>
               <label
-                ><span data-i18n="repository">Репозиторий</span
+                ><span data-i18n="repository">Repository</span
                 ><input id="grant-repository" required
               /></label>
               <label
-                ><span data-i18n="access">Доступ</span
+                ><span data-i18n="access">Access</span
                 ><select id="grant-access">
-                  <option value="read" data-i18n="read">Чтение</option>
-                  <option value="write" data-i18n="write">Чтение и запись</option>
+                  <option value="read" data-i18n="read">Read</option>
+                  <option value="write" data-i18n="write">Read and write</option>
                 </select></label
               >
-              <button class="secondary" data-i18n="saveGrant">Сохранить доступ</button>
+              <button class="secondary" data-i18n="saveGrant">Save access</button>
               <button type="button" class="secondary" id="remove-grant" data-i18n="removeGrant">
-                Убрать доступ
+                Remove access
               </button>
             </form>
           </details>
@@ -2912,9 +2952,9 @@ GET /api/v1/operations?repository=releases</code></pre>
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="accessGroup">Группа доступа</th>
-                  <th scope="col" data-i18n="members">Участники</th>
-                  <th scope="col" data-i18n="grants">Права</th>
+                  <th scope="col" data-i18n="accessGroup">Access group</th>
+                  <th scope="col" data-i18n="members">Members</th>
+                  <th scope="col" data-i18n="grants">Grants</th>
                 </tr>
               </thead>
               <tbody id="group-rows"></tbody>
@@ -2944,12 +2984,431 @@ GET /api/v1/operations?repository=releases</code></pre>
           <fieldset id="services-controls" class="management-stack"></fieldset>
           <output id="services-status" aria-live="polite"></output>
         </section>
-        <noscript data-i18n="noScript">Включите JavaScript / Enable JavaScript.</noscript>
+        <section id="settings-panel" data-view="settings" aria-labelledby="page-title" hidden>
+          <div class="settings-page">
+            <section
+              id="settings-general"
+              class="pa-section settings-section"
+              aria-labelledby="settings-general-title"
+            >
+              <h2 id="settings-general-title" class="pa-section-title" data-i18n="settingsGeneral">
+                General
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <label class="pa-row-text" for="settings-language"
+                    ><b data-i18n="language">Language</b
+                    ><span data-i18n="settingsLanguageHint"
+                      >Same as system follows the language of the browser.</span
+                    ></label
+                  ><select id="settings-language"></select>
+                </div>
+                <div class="pa-row">
+                  <label class="pa-row-text" for="settings-tours"
+                    ><b data-i18n="settingsTours">Show guided tours</b
+                    ><span data-i18n="settingsToursHint"
+                      >Each key screen shows its tour once; Take the tour in the top bar opens it at
+                      any time.</span
+                    ></label
+                  ><input id="settings-tours" type="checkbox" class="pa-toggle" role="switch" />
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsToursSeen">Finished tours</b
+                    ><span data-i18n="settingsToursSeenHint"
+                      >Finished and skipped tours do not open by themselves.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-tours-restart"
+                    type="button"
+                    class="secondary"
+                    data-i18n="tourRestart"
+                  >
+                    Show tours again
+                  </button>
+                </div>
+              </div>
+              <output id="settings-tours-status" class="hint" aria-live="polite"></output>
+            </section>
+            <section
+              id="settings-appearance"
+              class="pa-section settings-section"
+              aria-labelledby="settings-appearance-title"
+            >
+              <h2
+                id="settings-appearance-title"
+                class="pa-section-title"
+                data-i18n="settingsAppearance"
+              >
+                Appearance
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b id="settings-theme-label" data-i18n="themeMode">Theme</b
+                    ><span data-i18n="settingsThemeHint"
+                      >Same as system follows the light or dark mode of the device.</span
+                    >
+                  </div>
+                  <div
+                    id="settings-theme"
+                    class="pa-seg"
+                    role="group"
+                    aria-labelledby="settings-theme-label"
+                  >
+                    <button type="button" data-theme-choice="system" data-i18n="system">
+                      Same as system</button
+                    ><button type="button" data-theme-choice="light" data-i18n="light">Light</button
+                    ><button type="button" data-theme-choice="dark" data-i18n="dark">Dark</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-account"
+              class="pa-section settings-section"
+              aria-labelledby="settings-account-title"
+              hidden
+            >
+              <h2 id="settings-account-title" class="pa-section-title" data-i18n="settingsAccount">
+                Account and licence
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="licenses">Licence</b
+                    ><span data-i18n="settingsLicenceHint"
+                      >Paid modules check it; the free core works without one.</span
+                    >
+                  </div>
+                  <span id="settings-licence-state" class="badge" hidden></span>
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b
+                      ><span translate="no" data-i18n="proName">Arkvory Pro</span>
+                      <span class="pa-pro" translate="no" data-i18n="proMark">PRO</span></b
+                    ><span data-i18n="proCardText"
+                      >Deduplication and delta transfers for large repositories, on top of the free
+                      core.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-pro"
+                    type="button"
+                    class="secondary"
+                    aria-haspopup="dialog"
+                    data-i18n="proOpen"
+                  >
+                    What Pro adds
+                  </button>
+                </div>
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="modules">Modules &amp; licence</b
+                    ><span data-i18n="settingsModulesHint"
+                      >Installed modules and the state of every licence.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="modules"
+                    data-i18n="settingsManageLicence"
+                  >
+                    Manage modules and licence
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-updates"
+              class="pa-section settings-section"
+              aria-labelledby="settings-updates-title"
+              hidden
+            >
+              <h2 id="settings-updates-title" class="pa-section-title" data-i18n="updates">
+                Updates
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="updateSettings">Update settings</b
+                    ><span data-i18n="settingsUpdatesHint"
+                      >The server checks for new versions every 6 hours; administrators choose the
+                      channel and when to install.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="updates"
+                    data-i18n="settingsManageUpdates"
+                  >
+                    Manage updates
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-privacy"
+              class="pa-section settings-section"
+              aria-labelledby="settings-privacy-title"
+            >
+              <h2 id="settings-privacy-title" class="pa-section-title" data-i18n="privacy">
+                Privacy
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsBrowserTitle">This browser</b
+                    ><span data-i18n="settingsBrowser"
+                      >Keeps only the language, the theme and the tours you have seen, nothing about
+                      your account or repositories.</span
+                    >
+                  </div>
+                </div>
+                <div id="settings-privacy-admin" class="pa-row" hidden>
+                  <div class="pa-row-text">
+                    <b data-i18n="privacyStatistics">Statistics</b
+                    ><span data-i18n="settingsStatisticsHint"
+                      >Whether this installation sends anonymous statistics to ProAnima
+                      Studio.</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary"
+                    data-go="privacy"
+                    data-i18n="settingsManagePrivacy"
+                  >
+                    Manage statistics
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-advanced"
+              class="pa-section settings-section"
+              aria-labelledby="settings-advanced-title"
+            >
+              <h2
+                id="settings-advanced-title"
+                class="pa-section-title"
+                data-i18n="settingsAdvanced"
+              >
+                Advanced
+              </h2>
+              <div class="pa-group">
+                <div class="pa-row">
+                  <div class="pa-row-text">
+                    <b data-i18n="settingsReset">Reset settings</b
+                    ><span data-i18n="settingsResetHint"
+                      >The language, the theme and the tours of this browser go back to their
+                      defaults. Repositories, files and accounts stay as they are.</span
+                    >
+                  </div>
+                  <button
+                    id="settings-reset"
+                    type="button"
+                    class="secondary"
+                    data-i18n="settingsReset"
+                  >
+                    Reset settings
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              id="settings-about"
+              class="pa-section settings-section about"
+              aria-labelledby="settings-about-title"
+            >
+              <h2 id="settings-about-title" class="pa-section-title" data-i18n="settingsAbout">
+                About
+              </h2>
+              <div class="pa-group about-body">
+                <div class="about-identity">
+                  <img src="arkvory.svg" alt="" width="48" height="48" />
+                  <p translate="no">
+                    <span class="about-name" data-i18n="aboutName">Arkvory</span>
+                    <span class="about-by" data-i18n="aboutBy">by ProAnima</span>
+                  </p>
+                </div>
+                <p class="about-version">
+                  <span id="about-version" hidden></span>
+                  <span id="about-channel" class="badge" hidden></span>
+                </p>
+                <p class="hint" data-i18n="copyright" data-param-year="2026">
+                  © 2026 ProAnima Studio
+                </p>
+                <ul class="about-links">
+                  <li>
+                    <a
+                      id="about-site"
+                      data-i18n="aboutSite"
+                      href="https://proanima.net/en/products/arkvory/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Product website</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutWhatsNew"
+                      href="https://github.com/ProAnima/Arkvory/releases"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >What is new</a
+                    >
+                  </li>
+                  <li id="about-feedback-item" hidden>
+                    <button id="about-feedback" type="button" class="link" data-i18n="reportOpen">
+                      Feedback
+                    </button>
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutLicences"
+                      href="THIRD-PARTY.txt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Third-party licences</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutLegal"
+                      href="https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Legal information</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      data-i18n="aboutPrivacy"
+                      data-docs="install/updates#statistics"
+                      href="https://proanima.github.io/Arkvory/install/updates#statistics"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Privacy</a
+                    >
+                  </li>
+                </ul>
+                <p>
+                  <button id="about-copy" type="button" class="secondary" data-i18n="aboutCopy">
+                    Copy details
+                  </button>
+                  <output id="about-status" class="hint" aria-live="polite"></output>
+                </p>
+                <pre id="about-details" class="about-details"></pre>
+              </div>
+            </section>
+          </div>
+        </section>
+        <noscript data-i18n="noScript">Enable JavaScript to use the storage console.</noscript>
       </main>
       <footer>
-        <span data-i18n="productName">ProAnima Arkvory</span
-        ><span data-i18n="copyright">© Ian Panaev · ProAnimaStudio</span>
+        <span data-i18n="productName">Arkvory</span
+        ><span data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</span>
       </footer>
+      <section
+        id="tour"
+        class="tour-card"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="tour-title"
+        aria-describedby="tour-body"
+        hidden
+      >
+        <p id="tour-step" class="tour-step"></p>
+        <h2 id="tour-title" class="tour-title"></h2>
+        <p id="tour-body" class="tour-body"></p>
+        <div class="tour-footer">
+          <div id="tour-dots" class="tour-dots" aria-hidden="true"></div>
+          <button id="tour-skip" type="button" class="ghost" data-i18n="tourSkip">Skip</button
+          ><button id="tour-back" type="button" class="secondary" data-i18n="tourBack" hidden>
+            Back</button
+          ><button id="tour-next" type="button" class="primary" data-i18n="tourNext">Next</button>
+        </div>
+      </section>
+      <dialog
+        id="paywall"
+        class="management-dialog paywall"
+        aria-labelledby="paywall-title"
+        aria-describedby="paywall-lead"
+      >
+        <div class="paywall-head">
+          <img src="/console/arkvory.svg" width="36" height="36" alt="" />
+          <h2 id="paywall-title" translate="no" data-i18n="proName">Arkvory Pro</h2>
+          <button id="paywall-close" type="button" class="ghost" data-i18n="paywallClose">
+            Close
+          </button>
+        </div>
+        <p id="paywall-lead" data-i18n="paywallLead">
+          Paid ProAnima Studio modules for the same server and the same data.
+        </p>
+        <ul class="paywall-benefits">
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallDedup"
+              >Deduplication: parts shared by files are stored once.</span
+            >
+          </li>
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallDelta"
+              >Delta transfers: a compatible client fetches only what it lacks.</span
+            >
+          </li>
+          <li>
+            <span data-icon="check" aria-hidden="true"></span
+            ><span data-i18n="paywallData"
+              >Without a licence your data stays readable, and backups and restores keep
+              working.</span
+            >
+          </li>
+        </ul>
+        <p class="pa-banner pa-banner--info" data-i18n="paywallNoSeller">
+          Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.
+        </p>
+        <p class="paywall-buy">
+          <button id="paywall-ask" type="button" class="primary" data-i18n="paywallAsk">
+            Write to ProAnima Studio
+          </button>
+        </p>
+        <details id="paywall-key" class="disclosure">
+          <summary data-i18n="licenceHaveKey">I have a key</summary>
+          <p class="hint" data-i18n="paywallKeyText">
+            A key is activated on the server host, not in the console: save it in a file only you
+            can read and run
+          </p>
+          <pre><code data-i18n="paywallKeyCommand">sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory</code></pre>
+          <a
+            data-docs="operate/licenses#activate"
+            data-i18n="licenseGuide"
+            href="https://proanima.github.io/Arkvory/operate/licenses#activate"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Licence guide</a
+          >
+        </details>
+        <details id="paywall-restore" class="disclosure">
+          <summary data-i18n="licenceRestore">Restore purchase</summary>
+          <p class="hint" data-i18n="paywallRestoreText">
+            The key stays in the account where you received it. Activate it again with the same
+            command; after a restore on another server, activate that server and deactivate the old
+            one.
+          </p>
+        </details>
+        <div class="management-actions">
+          <button id="paywall-later" type="button" class="secondary" data-i18n="notNow">
+            Not now
+          </button>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>

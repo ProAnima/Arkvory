@@ -34,7 +34,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ## 登录 {#signing-in}
 
-[[ui:connection]] 卡片位于页面顶部。
+登录之前，控制台只在页面中央显示一张登录卡片。登录之后，它会折叠为页面顶部的 [[ui:connection]] 卡片。
 
 1. 输入您的 [[ui:accountName]] 和 [[ui:password]]。
 2. 选择 [[ui:signIn]]。会话持续 12 小时。
@@ -135,7 +135,17 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ## 外观与语言 {#appearance-and-language}
 
-[[ui:theme]] 有三个选项：[[ui:system]]、[[ui:light]] 和 [[ui:dark]]。[[ui:language]] 以各自的名称列出控制台的所有语言：English、Русский、Español、Français、Deutsch、Português、中文、日本語、한국어、हिन्दी 和 العربية。页面会立即切换，无需重新加载，也不会丢失您已输入的内容；阿拉伯语从右向左显示。首次访问时，控制台会遵循浏览器的首选语言，若无匹配则回退到英语。[[ui:help]] 中的 [[ui:helpDocs]] 会用控制台当前的语言打开本文档。浏览器只保存主题和语言，不保存任何关于您的账户或仓库的信息。
+[[ui:theme]] 有三个选项：[[ui:system]]、[[ui:light]] 和 [[ui:dark]]。[[ui:language]] 的第一项是默认的 [[ui:languageSystem]]：控制台遵循浏览器的首选语言，若无匹配则回退到英语。其后以各自的名称列出控制台的所有语言：Русский、English、Deutsch、Français、Español、Português (Brasil)、简体中文、日本語、한국어、हिन्दी 和 العربية。页面会立即切换，无需重新加载，也不会丢失您已输入的内容；阿拉伯语从右向左显示。[[ui:help]] 中的 [[ui:helpDocs]] 会用控制台当前的语言打开本文档。浏览器只保存主题和语言，不保存任何关于您的账户或仓库的信息。
+
+[[ui:settings]] 可用 Ctrl+, 或 Cmd+, 打开，这些设置的顺序与其他 ProAnima 产品相同：[[ui:settingsGeneral]]（语言）、[[ui:settingsAppearance]]（主题）、[[ui:settingsAccount]]、[[ui:updates]]、[[ui:privacy]]、[[ui:settingsAdvanced]] 和 [[ui:settingsAbout]]。更改立即生效。管理员还会看到许可证、更新和统计信息页面的链接。[[ui:settingsReset]] 会将此浏览器的语言和主题恢复为默认值。[[ui:settingsAbout]] 向管理员显示版本，并链接到产品网站、版本说明、第三方许可证、法律信息和隐私；[[ui:aboutCopy]] 会复制反馈所需的信息。
+
+## 引导导览 {#guided-tours}
+
+首次登录后，一段简短的导览会介绍窗口的主要部分：资料库、传输、资源、仓库连接、反馈、语言和设置。每个关键页面（制品、软件包、制品详情、上传、下载、用户与访问、站点、备份、模块和设置）在首次打开时显示自己的导览。[[ui:tourSkip]] 始终可见；[[ui:tourSkip]]、Esc 和 [[ui:tourDone]] 会结束导览，之后不会再自动打开。顶栏中的 [[ui:tourStart]] 可随时显示当前页面的导览。在 [[ui:settings]] › [[ui:settingsGeneral]] 中可关闭 [[ui:settingsTours]]，或选择 [[ui:tourRestart]]；[[ui:settingsReset]] 也会重新开启导览。浏览器只记录您已完成哪些导览。
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:modules]] 页面和 [[ui:settings]] › [[ui:settingsAccount]] 中的 [[ui:proOpen]] 介绍付费模块增加的功能：去重和增量传输；没有许可证时数据仍可读取。控制台不出售 Pro：可在同一窗口中联系 ProAnima Studio，[[ui:licenceHaveKey]] 会显示在服务器上激活密钥的命令。参见[许可证](../operate/licenses)。
 
 ## 相关页面 {#related-pages}
 

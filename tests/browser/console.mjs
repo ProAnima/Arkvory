@@ -1,4 +1,11 @@
-import { exerciseAdminConfirmations, exerciseSignIn, fillKey, jargon } from './session.mjs';
+import { launchBrowser } from './launch.mjs';
+import {
+  exerciseAdminConfirmations,
+  exerciseSignIn,
+  exerciseSignInPage,
+  fillKey,
+  jargon,
+} from './session.mjs';
 import { exerciseStoragePolicy } from './storage-policy.mjs';
 import { exerciseGuides } from './guides.mjs';
 import { exerciseAppearance } from './appearance.mjs';
@@ -23,12 +30,10 @@ import { exerciseCluster } from './cluster.mjs';
 import { exerciseModules } from './modules.mjs';
 import { exerciseCapacity } from './capacity.mjs';
 import { exerciseLanguageMenu, exerciseLanguages } from './languages.mjs';
-import { chromium } from 'playwright';
+import { exerciseSettings } from './settings.mjs';
+import { exerciseTours } from './tours.mjs';
 import { chooseLanguage } from './language.mjs';
-const browser = await chromium.launch({
-  headless: true,
-  ...(process.env.ARKVORY_BROWSER_CHANNEL ? { channel: process.env.ARKVORY_BROWSER_CHANNEL } : {}),
-});
+const browser = await launchBrowser();
 const cleanup = [];
 try {
   const f = await setup({
@@ -74,7 +79,7 @@ try {
   const origin = await f.listen();
   await page.goto(`${origin}/console/`);
   await chooseLanguage(page, 'en');
-  await exerciseAppearance(page);
+  await exerciseSignInPage(page);
   assert.equal(await page.locator('#login-name').isVisible(), true);
   assert.equal(await page.locator('#token').isVisible(), false);
   assert.equal(await page.locator('#logout').isVisible(), false);
@@ -82,6 +87,9 @@ try {
   await page.locator('#connect-submit').click();
   await page.locator('#artifacts tr').waitFor();
   assert.equal(await page.locator('#connection-card').getAttribute('open'), null);
+  // The workspace is behind the sign-in page: its appearance is exercised once connected.
+  await exerciseAppearance(page);
+  await page.locator('#artifacts tr').waitFor();
   await page.locator('#query').fill('not-present');
   await page.locator('#search button').first().click();
   await page.locator('#catalog-empty').waitFor();
@@ -243,6 +251,7 @@ try {
           'metadata',
           'administration',
           'mirrors',
+          'settings',
         ]) {
           await go(view);
           const overflow = await page.evaluate(
@@ -280,6 +289,7 @@ try {
       }
   await exerciseLanguageMenu(page);
   await exerciseLanguages(page, go);
+  await exerciseSettings(page);
   assert.equal(await page.locator('#labels').inputValue(), 'unsaved-label');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#navigation-toggle').click();
@@ -305,6 +315,7 @@ try {
   // Before density: that pass then also measures the populated Backups screen.
   await exerciseBackups(browser, origin, f);
   await exerciseModules(browser, origin, f);
+  await exerciseTours(browser, origin, f);
   await exerciseCapacity(browser, origin, f);
   await exerciseDesktopDensity(browser, origin, f);
   // It exhausts the sign-in budget of this server's loopback client.

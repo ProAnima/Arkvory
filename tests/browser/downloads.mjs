@@ -1,16 +1,13 @@
+import { launchBrowser } from './launch.mjs';
 import { fillKey } from './session.mjs';
 // Browser gate: dedicated PostgreSQL and pinned Playwright Chromium.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { setup, create, base } from '../integration/fixture.mjs';
-import { chromium } from 'playwright';
 import { chooseLanguage } from './language.mjs';
 const cleanup = [];
-const browser = await chromium.launch({
-  headless: true,
-  ...(process.env.ARKVORY_BROWSER_CHANNEL ? { channel: process.env.ARKVORY_BROWSER_CHANNEL } : {}),
-});
+const browser = await launchBrowser();
 try {
   const f = await setup(
     {

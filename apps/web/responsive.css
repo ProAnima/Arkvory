@@ -11,7 +11,7 @@
   .sidebar {
     position: static;
     width: 100%;
-    padding: 0 var(--page-gutter);
+    padding: var(--pa-safe-top) calc(var(--page-gutter) + var(--pa-safe-x)) 0;
     border-inline-end: 0;
     border-bottom: var(--border-width) solid var(--color-sidebar-border);
     column-gap: var(--space-3);
@@ -39,10 +39,14 @@
   }
   .workspace {
     margin-inline-start: 0;
+    padding-inline-start: var(--pa-safe-x);
     min-height: auto;
   }
+  /* The menu row above already keeps clear of the status bar. */
   .topbar {
     flex-wrap: wrap;
+    padding-top: var(--space-2);
+    min-height: var(--topbar-height);
   }
   .preferences {
     margin-inline-start: auto;

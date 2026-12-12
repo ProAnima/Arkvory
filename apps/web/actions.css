@@ -174,7 +174,7 @@ button[data-icon-only] > .action-label {
 }
 .lang-menu-list button[aria-checked='true'] {
   background: var(--color-nav-active);
-  color: var(--color-nav-text);
+  color: var(--color-text);
 }
 /* At the list's start, not its own: العربية lines up with the names above it. */
 .lang-menu-name {

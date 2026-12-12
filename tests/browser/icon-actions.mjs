@@ -62,9 +62,10 @@ export async function exerciseIconActions(page) {
   assert.equal(await localized.locator('svg').count(), 1);
   assert.equal(await page.locator('#query').inputValue(), 'preserved icon draft');
   await page.locator('#theme').selectOption('light');
-  const sun = await page.locator('#theme-icon path').getAttribute('d');
+  // Lucide icons are several shapes: the whole drawing tells sun from moon.
+  const sun = await page.locator('#theme-icon svg').innerHTML();
   await page.locator('#theme').selectOption('dark');
-  assert.notEqual(await page.locator('#theme-icon path').getAttribute('d'), sun);
+  assert.notEqual(await page.locator('#theme-icon svg').innerHTML(), sun);
   assert.equal(await page.locator('#theme').getAttribute('aria-label'), 'Оформление: Тёмная');
   await page.setViewportSize({ width: 320, height: 844 });
   const clipped = await page

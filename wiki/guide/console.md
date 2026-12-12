@@ -34,7 +34,7 @@ Some sections appear only for some users:
 
 ## Signing in {#signing-in}
 
-The [[ui:connection]] card is at the top of the page.
+Before you sign in, the console shows one sign-in card in the middle of the page. After you sign in, it folds into the [[ui:connection]] card at the top of the page.
 
 1. Enter your [[ui:accountName]] and [[ui:password]].
 2. Select [[ui:signIn]]. A session lasts 12 hours.
@@ -135,7 +135,17 @@ After you sign in, [[ui:reportOpen]] sends a message to ProAnimaStudio through t
 
 ## Appearance and language {#appearance-and-language}
 
-[[ui:theme]] has three options: [[ui:system]], [[ui:light]] and [[ui:dark]]. [[ui:language]] lists every language of the console by its own name: English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी and العربية. The page switches at once, without reloading and without losing what you typed; in Arabic it reads right to left. On the first visit the console follows the browser's languages and falls back to English. [[ui:helpDocs]] in [[ui:help]] opens this documentation in the language of the console. The browser saves only the theme and the language, nothing about your account or repositories.
+[[ui:theme]] has three options: [[ui:system]], [[ui:light]] and [[ui:dark]]. [[ui:language]] starts with [[ui:languageSystem]], the default: the console follows the browser's languages and falls back to English. Then it lists every language of the console by its own name: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी and العربية. The page switches at once, without reloading and without losing what you typed; in Arabic it reads right to left. [[ui:helpDocs]] in [[ui:help]] opens this documentation in the language of the console. The browser saves only the theme and the language, nothing about your account or repositories.
+
+[[ui:settings]] opens with Ctrl+, or Cmd+, and keeps these choices in the same order as other ProAnima products: [[ui:settingsGeneral]] (language), [[ui:settingsAppearance]] (theme), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] and [[ui:settingsAbout]]. A change applies at once. Administrators also see links to the licence, update and statistics pages. [[ui:settingsReset]] returns the language and the theme of this browser to their defaults. [[ui:settingsAbout]] shows the version to administrators and links to the product website, the release notes, third-party licences, legal information and privacy; [[ui:aboutCopy]] copies what a feedback message needs.
+
+## Guided tours {#guided-tours}
+
+After the first sign-in, a short tour walks through the main parts of the window: the library, transfers, resources, the repository connection, feedback, the language and settings. Each key screen (artifacts, packages, artifact details, upload, downloads, users and access, sites, backups, modules and settings) shows its own tour the first time you open it. [[ui:tourSkip]] is always there; [[ui:tourSkip]], Escape and [[ui:tourDone]] end a tour, and it does not open by itself again. [[ui:tourStart]] in the top bar shows the tour of the current screen at any time. In [[ui:settings]] › [[ui:settingsGeneral]], turn off [[ui:settingsTours]] or select [[ui:tourRestart]]; [[ui:settingsReset]] also turns tours back on. The browser keeps only which tours you have finished.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] on [[ui:modules]] and in [[ui:settings]] › [[ui:settingsAccount]] shows what the paid modules add: deduplication and delta transfers, while data stays readable without a licence. The console does not sell Pro: the same window lets you write to ProAnima Studio, and [[ui:licenceHaveKey]] shows the command that activates a key on the server host. See [Licences](../operate/licenses).
 
 ## Related pages {#related-pages}
 

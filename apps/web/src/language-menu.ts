@@ -1,14 +1,21 @@
 import { element } from './dom.js';
-import { currentLanguage, onLanguageChange, setLanguage, t } from './i18n.js';
+import {
+  currentChoice,
+  currentLanguage,
+  onLanguageChange,
+  setLanguage,
+  t,
+  type LanguageChoice,
+} from './i18n.js';
 import { icon } from './icons.js';
-import { LANGUAGES, type Language } from './languages.js';
+import { LANGUAGES, SYSTEM } from './languages.js';
 
-/** The parts of the menu: its button, the popover list and one item per language. */
+/** The parts of the menu: its button, the popover list, "Same as system" and one item per language. */
 interface Menu {
   readonly button: HTMLButtonElement;
   readonly list: HTMLElement;
   readonly current: HTMLElement;
-  readonly items: ReadonlyMap<Language, HTMLButtonElement>;
+  readonly items: ReadonlyMap<LanguageChoice, HTMLButtonElement>;
 }
 
 /** A flag, beside the console's script (wherever the console is served from). */
@@ -43,36 +50,60 @@ function closeList(menu: Menu) {
   menu.button.focus();
 }
 
-/** One item per language: its flag, its own name in its own script and direction, a check. */
-function buildItems(list: HTMLElement, choose: (code: Language) => void) {
-  const items = new Map<Language, HTMLButtonElement>();
+function menuItem(value: LanguageChoice, choose: (value: LanguageChoice) => void) {
+  const item = document.createElement('button');
+  item.type = 'button';
+  item.setAttribute('role', 'menuitemradio');
+  item.tabIndex = -1;
+  item.dataset['lang'] = value;
+  item.onclick = () => {
+    choose(value);
+  };
+  return item;
+}
+
+function checkMark() {
+  const check = document.createElement('span');
+  check.className = 'lang-menu-check';
+  check.setAttribute('aria-hidden', 'true');
+  return check;
+}
+
+/**
+ * "Same as system" (the brand's default of `language`), then one item per language in the
+ * brand's order: its flag, its own name in its own script and direction, a check.
+ */
+function buildItems(list: HTMLElement, choose: (value: LanguageChoice) => void) {
+  const items = new Map<LanguageChoice, HTMLButtonElement>();
+  const system = menuItem(SYSTEM, choose);
+  const mark = document.createElement('span');
+  mark.className = 'lang-menu-system';
+  mark.append(icon('language'));
+  const label = document.createElement('span');
+  label.className = 'lang-menu-name';
+  label.dataset['i18n'] = 'languageSystem';
+  label.textContent = t('languageSystem');
+  system.append(mark, label, checkMark());
+  items.set(SYSTEM, system);
+  list.append(system);
   for (const info of LANGUAGES) {
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.setAttribute('role', 'menuitemradio');
-    item.tabIndex = -1;
-    item.dataset['lang'] = info.code;
+    const item = menuItem(info.code, choose);
     const name = document.createElement('span');
     name.className = 'lang-menu-name';
     name.lang = info.code;
     name.dir = 'dir' in info ? info.dir : 'ltr';
     name.textContent = info.name;
-    const check = document.createElement('span');
-    check.className = 'lang-menu-check';
-    check.setAttribute('aria-hidden', 'true');
-    item.append(flag(info.flag), name, check);
-    item.onclick = () => {
-      choose(info.code);
-    };
+    item.append(flag(info.flag), name, checkMark());
     items.set(info.code, item);
     list.append(item);
   }
   return items;
 }
 
-/** Shows the language the page is in: the button's flag and letters, the checked item. */
+/** Shows the language the page is in (the button's flag and letters) and the checked choice. */
 function render(menu: Menu) {
   const language = currentLanguage();
+  const chosen = currentChoice();
   const info = LANGUAGES.find(({ code }) => code === language) ?? LANGUAGES[0];
   const letters = document.createElement('span');
   letters.className = 'lang-menu-short';
@@ -81,9 +112,9 @@ function render(menu: Menu) {
   menu.button.setAttribute('aria-label', t('languageCurrent', { value: info.name }));
   menu.list.setAttribute('aria-label', t('language'));
   for (const [code, item] of menu.items) {
-    item.setAttribute('aria-checked', String(code === language));
+    item.setAttribute('aria-checked', String(code === chosen));
     const check = item.querySelector('.lang-menu-check');
-    check?.replaceChildren(...(code === language ? [icon('check')] : []));
+    check?.replaceChildren(...(code === chosen ? [icon('check')] : []));
   }
 }
 
@@ -91,12 +122,9 @@ function render(menu: Menu) {
 function startsWith(item: HTMLButtonElement, typed: string) {
   const code = item.dataset['lang'] ?? '';
   const info = LANGUAGES.find((language) => language.code === code);
-  const words = [
-    info?.name ?? '',
-    info?.short ?? '',
-    nameIn(code, currentLanguage()),
-    nameIn(code, 'en'),
-  ];
+  const words = info
+    ? [info.name, info.short, nameIn(code, currentLanguage()), nameIn(code, 'en')]
+    : [item.textContent];
   return words.some((word) => word.toLocaleLowerCase().startsWith(typed));
 }
 

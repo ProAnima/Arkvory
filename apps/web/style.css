@@ -1,3 +1,5 @@
+/* ProAnima Brand components (scripts/brand-sync.mjs): the console's own styles below win. */
+@import url('./brand/proanima-components.css');
 @import url('./promotion.css');
 @import url('./management.css');
 @import url('./guides.css');
@@ -14,3 +16,5 @@
 @import url('./backups.css');
 @import url('./operations.css');
 @import url('./report.css');
+@import url('./sign-in.css');
+@import url('./onboarding.css');

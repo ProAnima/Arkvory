@@ -1,12 +1,13 @@
 // Sign-in, deep links, confirmations and composed data lines. Technical literals and brand
 // names also live here so that markup and controllers never carry untranslated text.
 export const consoleEnglish = {
-  productName: 'ProAnima Arkvory',
+  productName: 'Arkvory',
   productShortName: 'Arkvory',
-  studioName: 'PROANIMA STUDIO',
-  copyright: '© Ian Panaev · ProAnimaStudio',
+  studioName: 'by ProAnima',
+  copyright: '© {year} ProAnima Studio',
   themeCurrent: 'Appearance: {value}',
   languageCurrent: 'Language: {value}',
+  languageSystem: 'Same as system',
   repositoryHint: 'After sign-in, the first repository available to you is selected.',
   keySignIn: 'Connect with a service or automation key',
   signInFailed: 'Wrong username or password.',
@@ -78,12 +79,13 @@ export const consoleEnglish = {
     'Remove access of {group} to {repository}? Group members lose this access immediately.',
 };
 export const consoleRussian: Record<keyof typeof consoleEnglish, string> = {
-  productName: 'ProAnima Arkvory',
+  productName: 'Arkvory',
   productShortName: 'Arkvory',
-  studioName: 'PROANIMA STUDIO',
-  copyright: '© Ian Panaev · ProAnimaStudio',
+  studioName: 'by ProAnima',
+  copyright: '© {year} ProAnima Studio',
   themeCurrent: 'Оформление: {value}',
   languageCurrent: 'Язык: {value}',
+  languageSystem: 'Как в системе',
   repositoryHint: 'После входа выбирается первый доступный вам репозиторий.',
   keySignIn: 'Подключиться ключом сервиса или автоматизации',
   signInFailed: 'Неверное имя пользователя или пароль.',

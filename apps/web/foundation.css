@@ -80,7 +80,6 @@ button {
 button.primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-weight: var(--weight-semibold);
   box-shadow: var(--shadow-accent);
 }
 button.secondary {
@@ -112,8 +111,12 @@ button.small {
   min-height: var(--control-small-height);
   padding-inline: var(--space-2);
 }
+/* A switched-off button keeps its size and drops its colour, as the brand's Button does. */
 button:disabled {
-  opacity: var(--opacity-disabled);
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled);
+  border-color: transparent;
+  box-shadow: none;
   cursor: not-allowed;
 }
 :where(button, a, summary, select, input, textarea):focus-visible {
@@ -162,7 +165,11 @@ h3,
 p {
   margin: 0;
 }
-/* Page title, then a card's title, then a part of a card. */
+/* Page title, then a card's title, then a part of a card; titles in the display face. */
+h1,
+h2 {
+  font-family: var(--font-display);
+}
 h1 {
   font-size: var(--text-display);
   font-weight: var(--weight-semibold);
