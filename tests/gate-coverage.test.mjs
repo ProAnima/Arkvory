@@ -39,6 +39,12 @@ test('every CI and release job runs on an explicitly versioned runner image', as
   }
   for (const mutate of [
     (w) => {
+      w.jobs.native.strategy.matrix.os = ['ubuntu-24.04', 'arkvory-signing-windows-latest'];
+    },
+    (w) => {
+      w.jobs.acceptance.strategy.matrix.os.push('arkvory-signing-windows-2022');
+    },
+    (w) => {
       w.jobs.publish['runs-on'] = 'ubuntu-latest';
     },
     (w) => {

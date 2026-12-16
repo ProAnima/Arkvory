@@ -15,7 +15,7 @@ test('release workflow rejects privilege escalation, unchecked bytes and accepta
       delete w.jobs.native.environment;
     },
     (w) => {
-      w.jobs.native['runs-on'] = '${{ matrix.os }}';
+      w.jobs.native.strategy.matrix.os = ['ubuntu-24.04', 'windows-2022'];
     },
     (w) => {
       delete w.jobs.native.steps.find((s) => s.run === 'npm run gate -- native-install').env

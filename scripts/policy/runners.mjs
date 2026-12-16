@@ -8,12 +8,20 @@ export function inspectRunnerImages(jobs) {
   for (const [name, job] of Object.entries(jobs ?? {})) {
     const runsOn = job['runs-on'];
     const matrix = job.strategy?.matrix;
+    const accepts = (label) =>
+      typeof label === 'string' &&
+      (pinned.test(label) ||
+        (name === 'native' &&
+          job.environment === 'native-release' &&
+          job.needs === 'build' &&
+          runsOn === matrixOs &&
+          label === 'arkvory-signing-windows-2022'));
     const labels = runsOn === matrixOs ? matrix?.os : [runsOn];
     const include = matrix?.include ?? [];
     const valid =
       Array.isArray(labels) &&
       labels.length > 0 &&
-      labels.every((label) => typeof label === 'string' && pinned.test(label)) &&
+      labels.every(accepts) &&
       Array.isArray(include) &&
       include.every(
         (entry) =>

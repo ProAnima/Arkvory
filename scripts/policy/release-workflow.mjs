@@ -3,20 +3,13 @@ import { inspectRunnerImages } from './runners.mjs';
 
 export function inspectReleaseWorkflow(text) {
   const workflow = parse(text);
-  // Only release admission can request the isolated, version-pinned Windows signing image.
-  const jobs = structuredClone(workflow.jobs);
-  if (
-    jobs?.native?.['runs-on'] ===
-    "${{ matrix.os == 'windows-2022' && 'arkvory-signing-windows-2022' || matrix.os }}"
-  )
-    jobs.native['runs-on'] = '${{ matrix.os }}';
   return [
     ...inspectReleaseShape(workflow),
     ...inspectReleaseSteps(workflow.jobs ?? {}),
     ...inspectAdmission(workflow),
     ...inspectReleaseOrder(workflow),
     ...inspectNative(workflow),
-    ...inspectRunnerImages(jobs),
+    ...inspectRunnerImages(workflow.jobs),
   ];
 }
 
@@ -167,13 +160,12 @@ function inspectNative(workflow) {
   if (
     native?.needs !== 'build' ||
     native?.environment !== 'native-release' ||
-    native?.['runs-on'] !==
-      "${{ matrix.os == 'windows-2022' && 'arkvory-signing-windows-2022' || matrix.os }}" ||
+    native?.['runs-on'] !== '${{ matrix.os }}' ||
     native?.env?.ARKVORY_RELEASE_ARTIFACT !== '${{ github.workspace }}/candidate' ||
     native?.env?.ARKVORY_NATIVE_ARTIFACT !== '${{ github.workspace }}/native-candidate' ||
     Object.hasOwn(native ?? {}, 'if') ||
     JSON.stringify(native?.strategy?.matrix?.os) !==
-      JSON.stringify(['ubuntu-24.04', 'windows-2022']) ||
+      JSON.stringify(['ubuntu-24.04', 'arkvory-signing-windows-2022']) ||
     !native?.steps?.some(
       (s) =>
         s.run === 'npm run gate -- native-install' &&

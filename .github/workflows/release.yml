@@ -95,12 +95,12 @@ jobs:
   native:
     needs: build
     environment: native-release
-    runs-on: ${{ matrix.os == 'windows-2022' && 'arkvory-signing-windows-2022' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04, arkvory-signing-windows-2022]
     env:
       ARKVORY_RELEASE_ARTIFACT: ${{ github.workspace }}/candidate
       ARKVORY_NATIVE_ARTIFACT: ${{ github.workspace }}/native-candidate
