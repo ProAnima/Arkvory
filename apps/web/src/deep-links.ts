@@ -54,7 +54,8 @@ export function installDeepLinks(ctx: DeepLinkContext) {
       try {
         await ctx.open(repository, id);
       } catch {
-        fallback('routeArtifactMissing');
+        if (sameRoute(parseRoute(location.hash), { kind: 'artifact', repository, id }))
+          fallback('routeArtifactMissing');
       }
     });
   };

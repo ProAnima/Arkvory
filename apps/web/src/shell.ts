@@ -21,6 +21,12 @@ export type { View } from './routes.js';
 type HistoryMode = 'push' | 'replace' | 'keep';
 const openers = new Map<View, (() => void)[]>();
 let artifactRoute: string | undefined;
+let navigation = 0;
+
+/** A pending action can still populate its panel, but a later navigation owns the screen. */
+export function currentNavigation() {
+  return navigation;
+}
 
 /** Loads data for a screen the person opened (navigation, link or Back), not for redirects. */
 export function onViewOpen(view: View, open: () => void) {
@@ -39,6 +45,7 @@ export function showView(
   view: View,
   options: { readonly route?: string; readonly history?: HistoryMode } = {},
 ) {
+  navigation++;
   element('global-feedback', HTMLDivElement).hidden = true;
   const root = document.documentElement;
   root.dataset['screen'] = view;

@@ -264,8 +264,29 @@ try {
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
   await page.locator('[data-nav=catalog]').click();
-  await page.locator('#artifacts button').first().click();
-  await page.locator('[data-nav=downloads]').click();
+  // Hold a real annotation request until the user has left the catalog. A late response
+  // should prepare the selection for Metadata without pulling focus out of Downloads.
+  const release = Promise.withResolvers();
+  await page.route(
+    '**/annotations',
+    async (route) => {
+      await release.promise;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  try {
+    const loading = page.waitForRequest('**/annotations');
+    await page.locator('#artifacts button').first().click();
+    await loading;
+    await page.locator('[data-nav=downloads]').click();
+    await page.locator('#downloads-pause').focus();
+  } finally {
+    release.resolve();
+  }
+  await page.locator('#editor:not([hidden])').waitFor({ state: 'attached' });
+  assert.equal(await page.evaluate(() => location.hash), '#/downloads');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-pause');
   // Hold an empty queue, enqueue two selected files, then cancel only waiting entries.
   await page.locator('#downloads-pause').click();
   for (let i = 0; i < 2; i++) {
@@ -328,6 +349,7 @@ try {
     await fillKey(other, f.headers.authorization.slice(7));
     await other.locator('#connect-submit').click();
     await other.locator('#artifacts button').first().click();
+    await other.locator('#editor').waitFor();
     await other.locator('[data-nav=downloads]').click();
     await other.locator('#downloads-pause').click();
     await other.locator('[data-nav=metadata]').click();
