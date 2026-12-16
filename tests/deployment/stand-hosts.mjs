@@ -9,11 +9,19 @@ import { join } from 'node:path';
 // file servers (Samba, NFS) stay masked except on the host that plays the NAS.
 const dockerfile = `FROM ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
 ENV DEBIAN_FRONTEND=noninteractive container=docker
-RUN apt-get update \\
- && apt-get install -y --no-install-recommends systemd systemd-sysv dbus postgresql python3 \\
-      ca-certificates libatomic1 iproute2 procps samba cifs-utils nfs-kernel-server nfs-common \\
- && rm -rf /var/lib/apt/lists/* \\
- && systemctl mask postgresql.service smbd.service nmbd.service nfs-server.service
+# A mirror can retire a package between index refresh and download. Refresh once on
+# download failure, keeping signature checks enabled and installation outside the retry.
+RUN set -eu; \\
+    set -- systemd systemd-sysv dbus postgresql python3 ca-certificates libatomic1 \\
+      iproute2 procps samba cifs-utils nfs-kernel-server nfs-common; \\
+    fetch() { \\
+      apt-get -o Acquire::http::No-Cache=true --error-on=any update && \\
+      apt-get install -y --download-only --no-install-recommends "$@"; \\
+    }; \\
+    fetch "$@" || { sleep 5; fetch "$@"; }; \\
+    apt-get install -y --no-download --no-install-recommends "$@"; \\
+    rm -rf /var/lib/apt/lists/*; \\
+    systemctl mask postgresql.service smbd.service nmbd.service nfs-server.service
 STOPSIGNAL SIGRTMIN+3
 CMD ["/sbin/init"]
 `;

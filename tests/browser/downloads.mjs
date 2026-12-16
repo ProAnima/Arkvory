@@ -122,6 +122,9 @@ try {
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
   await page.locator('#artifacts button').first().click();
+  // Keyboard presses can target a hidden element while annotations and permissions load.
+  await page.locator('#editor #download').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#download').isEnabled(), true);
   assert.equal(await page.locator('#editor [data-i18n=saveUnsupported]').isVisible(), false);
   await page.evaluate(() => (window.cancelSave = true));
   await page.locator('#download').press('Enter');
