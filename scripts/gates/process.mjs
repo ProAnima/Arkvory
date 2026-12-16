@@ -12,7 +12,7 @@ function terminate(child) {
     }
   }
 }
-export function runProcess(script, args, { cwd, timeoutMs, signal }) {
+export function runProcess(script, args, { cwd, timeoutMs, signal, env = process.env }) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(new Error('Gate cancelled'));
@@ -20,6 +20,7 @@ export function runProcess(script, args, { cwd, timeoutMs, signal }) {
     }
     const child = spawn(process.execPath, [script, ...args], {
       cwd,
+      env,
       stdio: 'inherit',
       windowsHide: true,
       detached: process.platform !== 'win32',

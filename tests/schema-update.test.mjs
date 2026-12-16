@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BackupRequired, verifiedBackup } from '../apps/deploy/dist/backup-guard.js';
+import { BackupRequired, verifiedBackup, confirmBackup } from '../apps/deploy/dist/backup-guard.js';
 import { applyMigration, recoveryDirection } from '../apps/deploy/dist/migration-update.js';
 import { DeploymentCommandTimeout } from '../apps/deploy/dist/process.js';
 import { recover } from '../apps/deploy/dist/operations.js';
@@ -55,6 +55,16 @@ function api({ current = status(), polls = 2, capture = 'completed', verifyError
         const done = reads > polls;
         return [{ id: jobId, state: done ? capture : 'running', pointId: done ? pointId : null }];
       },
+      pin: async (id) => {
+        calls.push('pin ' + id);
+        return {
+          id,
+          pinned: true,
+          verifiedAt: 'x',
+          verifyError,
+          snapshotAt: '2026-10-03T00:00:00.000Z',
+        };
+      },
       points: async () => [
         { id: pointId, snapshotAt: '2026-10-03T00:00:00.000Z', verifiedAt: 'x', verifyError },
       ],
@@ -69,7 +79,7 @@ function wait() {
     beats,
     intervalMs: 0,
     timeoutMs: 100,
-    now: () => (clock += 10),
+    now: () => (clock += 1),
     beat: async () => {
       beats.push(clock);
     },
@@ -81,7 +91,7 @@ test('a fresh capture is requested and returned only after its verification', as
     w = wait();
   const point = await verifiedBackup(a.port, 'key-1', w);
   assert.deepEqual(point, { pointId, vaultId: 'vault-1', snapshotAt: '2026-10-03T00:00:00.000Z' });
-  assert.deepEqual(a.calls, ['run key-1']);
+  assert.deepEqual(a.calls, ['run key-1', 'pin ' + pointId]);
   assert(w.beats.length >= 3, 'the heartbeat follows every poll');
 });
 
@@ -231,15 +241,15 @@ test('an unconfirmed migration keeps its lock and a refused rollback goes forwar
 });
 
 test('recovery goes back before a migration began and forward from any later phase', () => {
-  for (const phase of ['prepared', 'stopped'])
-    assert.equal(recoveryDirection(previous, next, phase), 'back');
   for (const phase of [
-    'migrating',
-    'migrated',
+    'prepared',
+    'stopped',
     'rolling-back',
-    'maintenance-required',
-    'recovery-required',
+    'restoring-previous',
+    'stop-unconfirmed',
   ])
+    assert.equal(recoveryDirection(previous, next, phase), 'back');
+  for (const phase of ['migrating', 'migrated', 'maintenance-required', 'recovery-required'])
     assert.equal(recoveryDirection(previous, next, phase), 'forward', phase);
   // Same schema: the previous release always serves the database.
   const same = { ...next, schema: previous.schema };
@@ -261,4 +271,104 @@ test('recover refuses a settled journal before it reads or changes anything', as
     JSON.stringify({ phase: 'migrating', previous, next }),
   );
   await assert.rejects(recover(root), (error) => !/Nothing to recover/.test(error.message));
+});
+test('failures after a confirmed stop and before the migration restore the pointer and services', async () => {
+  for (const phase of ['stopped', 'save', 'migrating']) {
+    const p = port();
+    const journal = p.journal;
+    p.journal = async (value) => {
+      if (value.phase === phase) throw Error('disk full');
+      await journal(value);
+    };
+    const save = p.save;
+    p.save = async (value) => {
+      if (phase === 'save' && value.current.version === next.version) throw Error('disk full');
+      await save(value);
+    };
+    await assert.rejects(applyMigration(state, next, p), /previous release restored/);
+    assert.deepEqual(p.events.slice(-4), ['save:1.0.0', 'start:1.0.0', 'health', 'rolled-back']);
+    assert.ok(!p.events.includes('migrate:1.1.0'));
+  }
+});
+
+test('a rollback cannot report success without a durable journal or recover by migrating forward', async () => {
+  const p = port('migrate');
+  const journal = p.journal;
+  p.journal = async (value) => {
+    if (value.phase === 'rolled-back') throw Error('disk full');
+    await journal(value);
+  };
+  await assert.rejects(applyMigration(state, next, p), /journal.*recover/);
+  assert.equal(recoveryDirection(previous, next, p.events.at(-1)), 'back');
+});
+
+test('an uncertain stop never races restart and a closed window never stops the services', async () => {
+  const p = port();
+  p.stop = async () => {
+    throw new DeploymentCommandTimeout(false);
+  };
+  await assert.rejects(applyMigration(state, next, p), DeploymentCommandTimeout);
+  assert.ok(!p.events.some((e) => e.startsWith('start:')));
+  const q = port();
+  q.beforeStop = async () => {
+    throw Error('window closed');
+  };
+  await assert.rejects(applyMigration(state, next, q), /window closed/);
+  assert.deepEqual(q.events, ['stage', 'backup']);
+});
+
+test('capture and verification share one deadline, including late successful replies', async () => {
+  let time = 0;
+  const a = api();
+  a.port.jobs = async () => {
+    time += 355;
+    return [{ id: jobId, state: 'completed', pointId }];
+  };
+  const points = a.port.points;
+  a.port.points = async () => {
+    time += 355;
+    return points();
+  };
+  await assert.rejects(
+    verifiedBackup(a.port, 'key', { intervalMs: 0, timeoutMs: 360, now: () => time }),
+    /Timed out/,
+  );
+});
+test('an unconfirmed pin cannot authorize migration', async () => {
+  const a = api();
+  a.port.pin = async () => ({ id: pointId, pinned: false });
+  await assert.rejects(verifiedBackup(a.port, 'key', wait()), /Pinned recovery point/);
+});
+test('persistent journal failure after rollback intent never authorizes a second migration', async () => {
+  const p = port('migrate'),
+    save = p.journal;
+  let full = false;
+  p.journal = async (value) => {
+    if (full) throw Error('disk full');
+    await save(value);
+    full = value.phase === 'rolling-back';
+  };
+  await assert.rejects(applyMigration(state, next, p), /journal.*recover/);
+  assert.equal(p.events.at(-1), 'health');
+  assert.equal(recoveryDirection(previous, next, 'rolling-back'), 'back');
+});
+test('unpinning, vault replacement or late corruption between approval and stop block migration', async () => {
+  const a = api();
+  const point = await verifiedBackup(a.port, 'key', wait());
+  const held = await a.port.pin(pointId);
+  a.port.points = async () => [held];
+  await confirmBackup(a.port, point);
+  for (const change of [
+    { pinned: false },
+    { verifyError: 'integrity_mismatch' },
+    { verifiedAt: null },
+    { snapshotAt: 'changed' },
+  ]) {
+    a.port.points = async () => [{ ...held, ...change }];
+    await assert.rejects(confirmBackup(a.port, point), BackupRequired);
+  }
+  a.port.points = async () => [held];
+  a.port.status = async () =>
+    status({ vault: { configured: true, available: true, id: 'vault-2' } });
+  await assert.rejects(confirmBackup(a.port, point), BackupRequired);
 });

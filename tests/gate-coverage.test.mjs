@@ -91,3 +91,30 @@ test('test files that no gate can execute are rejected; data and docs are not te
       `Test file type outside every gate: ${orphan}`,
     ]);
 });
+test('integration groups partition every file exactly once across named disposable databases', async () => {
+  const { integrationGroups } = await import('../scripts/gates/integration-groups.mjs');
+  const url = 'postgresql://test@localhost:5454/core?application_name=gate';
+  const files = Array.from({ length: 47 }, (_, i) => 'file-' + i);
+  const groups = integrationGroups(files, url, 'second,third');
+  assert.equal(groups.length, 3);
+  assert.deepEqual(groups.flatMap((g) => g.entries).sort(), [...files].sort());
+  assert.deepEqual(
+    groups.map((g) => new URL(g.url).pathname),
+    ['/core', '/second', '/third'],
+  );
+  for (const group of groups) {
+    assert.equal(new URL(group.url).search, '?application_name=gate');
+    assert.equal(new URL(group.url).port, '5454');
+  }
+  assert.deepEqual(integrationGroups(files, url, undefined), [{ entries: files, url }]);
+  for (const invalid of [
+    'core',
+    'two,two',
+    'a,b,c,d',
+    '../other',
+    'db?options=x',
+    'extra,',
+    'db,db:1',
+  ])
+    assert.throws(() => integrationGroups(files, url, invalid), /database/);
+});

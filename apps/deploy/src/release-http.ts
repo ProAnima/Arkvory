@@ -10,7 +10,10 @@ export class ReleaseHttpError extends Error {
 }
 
 const loopback = new Set(['127.0.0.1', 'localhost', '[::1]']);
-const metadataLimit = 1024 * 1024;
+export const metadataLimit = 1024 ** 2;
+export const runtimeArchiveLimit = 512 * 1024 ** 2;
+// Native packages include dependencies and have a separate release cap (scripts/native-files.mjs).
+export const nativeInstallerLimit = 1024 ** 3;
 
 /**
  * HTTPS requests of the updater with manual redirects. `authorize` decides per hop which
@@ -77,7 +80,14 @@ export class ReleaseHttp {
   }
 
   /** Streams the archive to a new file and keeps it only when its SHA-256 matches. */
-  async download(url: string, destination: string, sha256: string): Promise<void> {
+  async download(
+    url: string,
+    destination: string,
+    sha256: string,
+    limit = runtimeArchiveLimit,
+  ): Promise<void> {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > nativeInstallerLimit)
+      throw new Error('Invalid release download limit');
     const file = await open(destination, 'wx', 0o600);
     try {
       const response = await this.response(url, 'application/octet-stream');
@@ -88,7 +98,7 @@ export class ReleaseHttp {
         const chunk: unknown = raw;
         if (!(chunk instanceof Uint8Array)) throw new Error('Invalid HTTP stream');
         size += chunk.length;
-        if (size > 512 * 1024 ** 2) throw new Error('Release archive exceeds limit');
+        if (size > limit) throw new Error('Release archive exceeds limit');
         hash.update(chunk);
         await file.writeFile(chunk);
       }

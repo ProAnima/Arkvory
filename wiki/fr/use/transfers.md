@@ -11,7 +11,7 @@ Un téléversement nécessite les actions `upload.create`, `upload.read`, `uploa
 
 ## Téléverser un fichier {#upload}
 
-Chaque téléversement suit les mêmes étapes. Le client calcule le SHA-256 du fichier entier et démarre une session de téléversement avec le nom du fichier, la taille et la somme de contrôle. Il envoie le fichier par parties. Quand toutes les parties sont là, le serveur les assemble, vérifie la somme de contrôle et publie le fichier comme artefact immuable.
+Voici les étapes d’un téléversement standard par parties. Le client calcule le SHA-256 du fichier entier et démarre une session de téléversement avec le nom du fichier, la taille et la somme de contrôle. Il envoie le fichier par parties. Quand toutes les parties sont là, le serveur les assemble, vérifie la somme de contrôle et publie le fichier comme artefact immuable.
 
 ### Dans la console {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` envoie les parties que le serveur ne possède pas et termine le téléversement. L’exemple complet, avec le calcul du hash dans Node.js, se trouve dans [SDK TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
+`resume` envoie les parties que le serveur ne possède pas et termine le téléversement. Si une extension confirme que le serveur possède le fichier entier et qu’aucune partie standard n’a été envoyée, le SDK demande directement au serveur de vérifier et de publier le fichier. L’exemple complet, avec le calcul du hash dans Node.js, se trouve dans [SDK TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
 
 ### Avec l’API HTTP {#upload-http}
 
@@ -95,6 +95,8 @@ Une session de téléversement conserve ses parties après un échec. Pour conti
 **Console.** Dans l’onglet ouvert, sélectionnez de nouveau [[ui:startUpload]] après [[ui:pause]]. Après avoir fermé l’onglet, conservez l’ID du téléversement. Développez [[ui:resumeTitle]] : le champ [[ui:uploadId]] affiche l’ID pendant le déroulement du téléversement. Plus tard, choisissez le même fichier, saisissez l’ID à cet endroit et sélectionnez [[ui:startUpload]]. La console compare les parties avec votre fichier. Si le fichier diffère, elle s’arrête et vous le signale. [[ui:newUpload]] efface les deux champs et démarre un nouveau téléversement.
 
 Le champ [[ui:idempotency]] est un second moyen de revenir. La console le remplit d’elle-même. La même clé avec le même fichier renvoie la même session au lieu d’en créer une seconde.
+
+Même si l’ID est déjà publié, la console vérifie le dépôt, le nom, la taille et le SHA-256 du fichier. Après la réussite, elle efface la sélection, l’ID et la clé. Elle les conserve en cas de pause ou de perte de réponse.
 
 **arkvoryctl.** Relancez la même commande avec les mêmes options. Le client a enregistré un point de contrôle `<file>.arkvory-upload.json` à côté du fichier source, ou le fichier indiqué dans `--state`, avant la première requête. Pour publier les mêmes octets comme nouvel artefact, utilisez un nouveau `--state`. En CI, conservez le fichier source et le dossier d’état entre les nouvelles tentatives. Un changement de fichier, de serveur, de dépôt ou d’options produit `checkpoint_mismatch` (code de sortie 6).
 

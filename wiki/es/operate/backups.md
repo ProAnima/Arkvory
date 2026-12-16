@@ -161,14 +161,11 @@ La programación sigue estas reglas:
 
 La retención conserva el punto de restauración más reciente de cada uno de los últimos N días locales, de cada una de las últimas N semanas ISO y de cada uno de los últimos N meses, contados en la zona horaria del plan. Los tres grupos se unen, de modo que 7, 4 y 6 conservan como máximo 17 puntos, y normalmente menos.
 
-La retención conserva siempre:
+La retención elige el último punto verificado de cada día, semana y mes en la zona horaria del plan. Protege los puntos fijados, el último verificado y el último verificado por completo.
 
-- Los puntos fijados.
-- El punto más reciente, de modo que siempre queda al menos un punto.
+Las verificaciones pendientes o fallidas no desplazan a un punto verificado. Los puntos de otras instalaciones quedan intactos. Tras reconstruir el catálogo, pida al agente que verifique los puntos encontrados.
 
-La retención nunca elimina un punto que no superó la verificación y nunca toca los puntos de otra instalación en el mismo almacén.
-
-Después de cada copia, el agente pone la retención en cola como una tarea aparte. También puede seleccionar [[ui:backupRetentionApply]]. Primero, la consola muestra qué puntos se conservan y cuáles se eliminan. Una eliminación no se puede deshacer. Después, el agente elimina el punto y, a continuación, los archivos que ningún punto restante necesita. Si el almacén contiene un punto dañado (un directorio de punto sin `COMMITTED` o con un manifiesto no válido), la eliminación se detiene con `invalid_manifest`. Deje el almacén como está, busque la causa y después elimine a mano el directorio dañado.
+Tras cada copia, el agente pone la retención en cola. Para iniciarla manualmente, elija [[ui:backupRetentionApply]] y compruebe los identificadores. La eliminación es definitiva. El agente completa las eliminaciones ya registradas. Si un manifiesto no es válido o falta `COMMITTED` inesperadamente, `invalid_manifest` bloquea las nuevas eliminaciones. Conserve el almacén intacto mientras investiga.
 
 La retención de las copias no cambia la retención de las compilaciones de sus repositorios. Consulte [Almacenamiento](./storage).
 

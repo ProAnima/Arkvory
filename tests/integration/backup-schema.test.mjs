@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SCHEMA_VERSION,
+  PostgresRestoreDatabase,
+  tablesAt,
   appliedSchemaVersion,
   excludedTables,
   exportedTables,
@@ -92,6 +94,64 @@ test('a bounded migration stops at its version and the rest reaches the fresh sc
   }
   await assert.rejects(migrate(fresh, { upTo: SCHEMA_VERSION + 1 }), /outside the versions/);
   await assert.rejects(migrate(fresh, { upTo: 0 }), /outside the versions/);
+});
+
+test('migration 53 adds nullable guards and preserves schema 52 while preparing an old point', async (t) => {
+  const pool = await emptySchema(t);
+  await migrate(pool, { upTo: 52 });
+  const added = async () =>
+    (
+      await pool.query(`SELECT column_name FROM information_schema.columns
+    WHERE table_schema=current_schema() AND ((table_name='arkvory_backup_requests' AND column_name IN ('retention_hash','decision_vault_id'))
+    OR (table_name='arkvory_mirror_state' AND column_name='source_epoch'))
+    AND is_nullable='YES' ORDER BY column_name`)
+    ).rows.map((r) => r.column_name);
+  assert.deepEqual(await added(), []);
+  await migrate(pool);
+  await migrate(pool);
+  assert.deepEqual(await added(), ['decision_vault_id', 'retention_hash', 'source_epoch']);
+});
+
+test('a schema-52 mirror row upgrades and restores with its cursor but no assumed source epoch', async (t) => {
+  const from = await emptySchema(t);
+  await migrate(from, { upTo: 52 });
+  await from.query(
+    "INSERT INTO arkvory_mirror_state(repository,source,phase,cursor,head) VALUES('releases','test','following',7,7)",
+  );
+  const { line } = (
+    await from.query('SELECT row_to_json(t)::text AS line FROM arkvory_mirror_state t')
+  ).rows[0];
+  assert.ok(!Object.hasOwn(JSON.parse(line), 'source_epoch'));
+  const check = async (pool) =>
+    assert.deepEqual(
+      (await pool.query('SELECT repository,cursor,source_epoch FROM arkvory_mirror_state')).rows,
+      [{ repository: 'releases', cursor: '7', source_epoch: null }],
+    );
+  await migrate(from);
+  await check(from);
+  const to = await emptySchema(t);
+  const target = new PostgresRestoreDatabase(to);
+  await target.prepare(52);
+  const loaded = await target.load(
+    {
+      schemaVersion: 52,
+      pointId: crypto.randomUUID(),
+      storageId: crypto.randomUUID(),
+      restoredAt: new Date().toISOString(),
+      tables: tablesAt(52).map(({ name }) => ({
+        name,
+        rows: name === 'arkvory_mirror_state' ? 1 : 0,
+        lines: async function* () {
+          if (name === 'arkvory_mirror_state') yield line;
+        },
+      })),
+    },
+    new AbortController().signal,
+  );
+  assert.equal(loaded.rows, 1);
+  await target.finish();
+  assert.equal(await appliedSchemaVersion(to), SCHEMA_VERSION);
+  await check(to);
 });
 
 test('migration 25 starts with an open barrier and no pins or capture jobs', async (t) => {

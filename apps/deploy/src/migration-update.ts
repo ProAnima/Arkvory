@@ -12,8 +12,15 @@ export interface MigrationPort extends UpdatePort {
   migrate(release: Release): Promise<void>;
 }
 
-/** Phases of a schema-changing journal before any migration began. */
-const untouchedPhases: readonly string[] = ['prepared', 'stopped'];
+/** Phases whose intent is to keep the previous version. Never restart a migration after
+ * a rollback whose final journal write failed. The old release refuses a newer schema. */
+const untouchedPhases: readonly string[] = [
+  'prepared',
+  'stopped',
+  'restoring-previous',
+  'rolling-back',
+  'stop-unconfirmed',
+];
 
 /**
  * Direction of `recover`. Once `migrating` was journaled the database may hold the newer
@@ -46,11 +53,26 @@ export async function applyMigration(
   const backup = await port.backup();
   const journal = (phase: string) => port.journal({ phase, previous: state.current, next, backup });
   const settle = (phase: string) => journal(phase).catch(() => undefined);
+  await port.beforeStop?.();
   await journal('prepared');
-  await port.stop();
-  await journal('stopped');
-  await port.save({ ...state, current: next });
-  await journal('migrating');
+  try {
+    await port.stop();
+  } catch (error) {
+    await settle('stop-unconfirmed');
+    if (isUnconfirmedTermination(error)) throw error;
+    throw new Error(
+      'Stop not confirmed; inspect running services and journal.json before recover',
+      { cause: error },
+    );
+  }
+  try {
+    await journal('stopped');
+    await port.save({ ...state, current: next });
+    await journal('migrating');
+  } catch (error) {
+    // No migration has been invoked. Even a failed journal must not strand the old services.
+    await rollBack(state, port, journal, error, true);
+  }
   try {
     await port.migrate(next);
   } catch (error) {
@@ -58,7 +80,7 @@ export async function applyMigration(
       await settle('recovery-required');
       throw error;
     }
-    await rollBack(state, port, settle, error);
+    await rollBack(state, port, journal, error, false);
   }
   await journal('migrated');
   try {
@@ -78,24 +100,35 @@ export async function applyMigration(
 async function rollBack(
   state: Installation,
   port: MigrationPort,
-  settle: (phase: string) => Promise<void>,
+  journal: (phase: string) => Promise<void>,
   failure: unknown,
+  untouched: boolean,
 ): Promise<never> {
-  await settle('rolling-back');
+  const settle = (phase: string) => journal(phase).catch(() => undefined);
+  await settle(untouched ? 'restoring-previous' : 'rolling-back');
   try {
-    await port.stop();
+    if (!untouched) await port.stop();
     await port.save(state);
     await port.start(state.current);
     await port.healthy();
   } catch (error) {
-    await settle('maintenance-required');
+    await settle(untouched ? 'restoring-previous' : 'maintenance-required');
     if (isUnconfirmedTermination(error)) throw error;
     throw new Error(
       'Migration failed and the previous release does not start; inspect journal.json, then run recover',
       { cause: error },
     );
   }
-  await settle('rolled-back');
+  try {
+    await journal('rolled-back');
+  } catch (error) {
+    // A healthy old release proved the old schema. Record the safe direction even if
+    // the final acknowledgement alone failed. Never call this a settled rollback.
+    await settle('restoring-previous');
+    throw new Error('Rollback journal incomplete; inspect the running version before recover', {
+      cause: error,
+    });
+  }
   throw new Error('Migration failed; previous release restored on the unchanged schema', {
     cause: failure,
   });

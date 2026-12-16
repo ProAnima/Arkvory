@@ -33,8 +33,18 @@ Docker는 [Docker Compose](./docker)를 참조하세요. 콘솔을 처음 살펴
 
 ## 패키지 설치 {#install-package}
 
+**설치 전 확인**
+
+SHA-256만으로는 게시자를 확인할 수 없습니다. 새 릴리스에서는 내장된 Ed25519 릴리스 키로 `release-inventory.json` 목록의 서명 `release-inventory.json.sig`를 검증합니다. 0.8.0에는 릴리스 전체를 포괄하는 서명된 목록이 없습니다.
+
+`RELEASE_DIR`에는 릴리스 파일 22개만 넣으세요. 별도의 신뢰할 수 있는 작업 디렉터리에서 해당 커밋을 체크아웃한 후 `npm ci`와 `npm run build`를 실행하세요. `X.Y.Z`는 `v`를 제외한 예상 버전으로, `COMMIT`은 40자 전체 커밋 ID로 바꾸세요. 검증에 실패하면 설치를 중단하세요.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)에서 배포판에 맞는 패키지를 같은 릴리스의 `native-linux.json`과 함께 다운로드하세요.
-2. 패키지의 SHA-256을 `native-linux.json`의 값과 비교하세요. 패키지는 게시자 키로 서명되지 않으므로, 이 검사가 다운로드한 파일이 무엇인지 증명하는 유일한 방법입니다.
+2. 패키지의 SHA-256을 `native-linux.json`의 값과 비교하세요.
 3. 패키지를 설치하세요. 파일 이름 앞의 `./`를 유지하세요. 이 표시는 파일이 로컬에 있음을 패키지 관리자에게 알려 줍니다. Debian과 Ubuntu에서는:
 
 ```bash

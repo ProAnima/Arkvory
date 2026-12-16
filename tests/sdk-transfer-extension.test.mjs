@@ -384,6 +384,112 @@ test('the channel stays under the module prefix', async (t) => {
   );
 });
 
+test('resume verifies the local file and session before reusing a receipt or writing parts', async (t) => {
+  const bytes = Buffer.from('abc');
+  for (const status of ['pending', 'available']) {
+    const body = artifact(bytes, status);
+    const { client, requests } = await server(t, bytes, {
+      upload: (_req, res) => res.end(JSON.stringify(body)),
+    });
+    const resume = (blob, options = {}) => client.resume('releases', 'a1', blob, options);
+    await assert.rejects(resume(new Blob(['xyz'])), { code: 'file_changed' });
+    await assert.rejects(resume(new File([bytes], 'other.bin')), { code: 'file_changed' });
+    const file = new Blob([bytes]);
+    await assert.rejects(
+      resume(file, {
+        prepared: { file, descriptor: { ...body.descriptor, metadata: { origin: 'other' } } },
+      }),
+      { code: 'file_changed' },
+    );
+    await assert.rejects(
+      resume(new Blob(['xyz']), {
+        prepared: { file, descriptor: body.descriptor },
+      }),
+      { code: 'file_changed' },
+    );
+    await assert.rejects(client.resume('other', 'a1', new Blob([bytes])), ArkvoryIntegrityError);
+    await assert.rejects(client.resume('releases', 'a2', new Blob([bytes])), ArkvoryIntegrityError);
+    if (status === 'available')
+      assert.equal((await resume(new File([bytes], 'file.bin'))).id, 'a1');
+    assert.ok(requests.every((request) => /^GET .*\/uploads\/a[12]$/.test(request)));
+  }
+});
+
+test('a staged upload completes without multipart PUTs, including at the worker boundary', async (t) => {
+  const { ASYNC_COMPLETION_BYTES } = await import('../packages/sdk/dist/upload-transfer.js');
+  const bytes = Buffer.from('local content');
+  for (const size of [bytes.length, ASYNC_COMPLETION_BYTES - 1, ASYNC_COMPLETION_BYTES]) {
+    const calls = [];
+    const worker = size >= ASYNC_COMPLETION_BYTES;
+    const body = artifact(bytes, 'pending');
+    body.descriptor.size = String(size);
+    const file = new Blob([bytes]);
+    // The test extension has staged all bytes; the SDK must never read a multipart range.
+    Object.defineProperty(file, 'size', { value: size });
+    file.slice = () => assert.fail('Unexpected multipart read');
+    const { client } = await server(t, bytes, {
+      offers: offer(),
+      mode: 'strict',
+      extensions: [testExtension({ upload: async () => true })],
+    });
+    client.status = async () => ({ ...body });
+    client.parts = async () => ({ partBytes: 8388608, items: [] });
+    client.complete = async () => {
+      calls.push('complete');
+      return { ...body, status: 'available' };
+    };
+    client.enqueue = async () => {
+      calls.push('enqueue');
+      return { id: 'job' };
+    };
+    client.job = async () => {
+      body.status = 'available';
+      return { status: 'completed' };
+    };
+    const progress = [];
+    const done = await client.resume('releases', body.id, file, {
+      prepared: { file, descriptor: body.descriptor },
+      onProgress: (sent) => progress.push(sent),
+    });
+    assert.equal(done.status, 'available');
+    assert.deepEqual(calls, worker ? ['enqueue'] : ['complete']);
+    assert.deepEqual(progress, [size]);
+  }
+});
+
+test('an extension cannot suppress missing multipart data when core parts already exist', async (t) => {
+  const partBytes = 8388608;
+  const bytes = Buffer.alloc(partBytes + 1, 41);
+  const body = artifact(bytes, 'pending');
+  for (const accepted of [true, false]) {
+    const { client, requests } = await server(t, bytes, {
+      offers: offer(),
+      extensions: [testExtension({ upload: async () => accepted })],
+      upload: (req, res) => {
+        if (req.url.endsWith('/parts'))
+          return res.end(
+            JSON.stringify({
+              partBytes,
+              items: [{ index: 0, size: partBytes, sha256: sha256(bytes.subarray(0, partBytes)) }],
+            }),
+          );
+        if (req.method === 'PUT') {
+          req.resume();
+          return res.end();
+        }
+        return res.end(
+          JSON.stringify({ ...body, status: req.method === 'POST' ? 'available' : 'pending' }),
+        );
+      },
+    });
+    assert.equal((await client.resume('releases', body.id, new Blob([bytes]))).status, 'available');
+    assert.deepEqual(
+      requests.filter((r) => r.startsWith('PUT ')),
+      ['PUT /api/v1/repositories/releases/uploads/a1/parts/1'],
+    );
+  }
+});
+
 test('an extension upload is accepted only when the published upload is the one asked for', async (t) => {
   const bytes = Buffer.from('upload content');
   const upload = (state) => (req, res, meta) => {

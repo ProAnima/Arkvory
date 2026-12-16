@@ -155,12 +155,22 @@ test('commands are idempotent per key, bounded, and verification needs a known p
   assert.deepEqual([first.status, first.body.state], [202, 'queued']);
   assert.equal((await api(f, 'POST', '/runs', { key: 'k-1' })).body.id, first.body.id);
   // The same key names a different command for another kind.
-  const retention = await api(f, 'POST', '/retention/apply', { key: 'k-1' });
+  const [a, b] = await catalogRows(f, 2);
+  const preview = (await api(f, 'GET', '/retention/preview')).body;
+  assert.equal((await api(f, 'POST', '/retention/apply', { key: 'k-1' })).status, 400);
+  assert.equal(
+    (await api(f, 'POST', '/retention/apply', { key: 'k-1', payload: { previewHash: 'invalid' } }))
+      .status,
+    400,
+  );
+  const retention = await api(f, 'POST', '/retention/apply', {
+    key: 'k-1',
+    payload: { previewHash: preview.previewHash },
+  });
   assert.notEqual(retention.body.id, first.body.id);
   assert.equal(retention.body.kind, 'retention');
   assert.equal((await api(f, 'POST', `/points/${randomUUID()}/verify`, { key: 'v' })).status, 404);
   assert.equal((await api(f, 'POST', '/points/not-an-id/verify', { key: 'v' })).status, 400);
-  const [a, b] = await catalogRows(f, 2);
   const verify = await api(f, 'POST', `/points/${a}/verify`, { key: 'v' });
   assert.deepEqual([verify.status, verify.body.kind], [202, 'verify']);
   const reused = await api(f, 'POST', `/points/${b}/verify`, { key: 'v' });
@@ -201,6 +211,9 @@ test('jobs and points pages are newest first, complete and stable; pins and prev
   for (const query of ['limit=0', 'limit=101', 'after=x', 'other=1'])
     assert.equal((await api(f, 'GET', `/jobs?${query}`)).status, 400, query);
   const ids = await catalogRows(f, 12);
+  await f.catalog.pool.query(
+    "UPDATE arkvory_backup_points SET verified_at=now(),verify_depth='structural'",
+  );
   const first = (await api(f, 'GET', '/points?limit=5')).body;
   assert.deepEqual(
     first.items.map((point) => point.id),
@@ -252,16 +265,26 @@ test('SDK and arkvoryctl drive the same contract with text, JSON and exit codes'
   );
   const run = await client.backup.run('sdk-run');
   assert.deepEqual(await client.backup.run('sdk-run'), run);
-  assert.equal((await client.backup.applyRetention()).kind, 'retention');
+  await assert.rejects(client.backup.applyRetention(), { code: 'invalid_argument' });
+  await assert.rejects(client.backup.applyRetention(await client.backup.retentionPreview()), {
+    code: 'invalid_argument',
+  });
+  const [pointId] = await catalogRows(f, 1);
+  const preview = await client.backup.retentionPreview();
+  assert.match(preview.previewHash, /^[a-f0-9]{64}$/);
+  assert.equal((await client.backup.applyRetention(preview)).kind, 'retention');
   const jobs = await client.backup.jobs({ limit: 1 });
   assert.equal(jobs.items.length, 1);
   assert.ok(jobs.next);
   assert.equal((await client.backup.jobs({ after: jobs.next })).items[0].id, run.id);
-  const [pointId] = await catalogRows(f, 1);
   assert.equal((await client.backup.points()).items[0].id, pointId);
   assert.equal((await client.backup.pin(pointId, true)).pinned, true);
   assert.equal((await client.backup.verify(pointId)).kind, 'verify');
-  assert.deepEqual((await client.backup.retentionPreview()).keep[0].reasons.at(-1), 'newest');
+  assert.deepEqual(
+    (await client.backup.retentionPreview()).keep,
+    [],
+    'pending verification cannot displace a verified point',
+  );
   assert.equal((await client.backup.status()).lastCompleted.id, pointId);
 
   const env = {

@@ -1304,8 +1304,8 @@
     "text": "نقاط الاستعادة"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "تُبقي قواعد الاحتفاظ أحدث نقطة لكل يوم من آخر N أيام محلية وفق المنطقة الزمنية للخطة، وكذلك للأسابيع والأشهر، إضافةً إلى النقاط المثبّتة وأحدث نقطة. تُزال النقاط الأخرى من اليوم نفسه: ثبّت أي نقطة يجب الاحتفاظ بها."
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "يختار الاحتفاظ أحدث نقطة تم التحقق منها لكل يوم وأسبوع وشهر حسب المنطقة الزمنية للخطة. تبقى النقاط المثبّتة وأحدث نقطة تم التحقق منها وأحدث نقطة اجتازت التحقق الكامل محمية."
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1830,6 +1830,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "ما العمل"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "تعذّرت على الخدمة الخلفية قراءة مفتاح المرآة. تحقّق من وجود الملف ومن صلاحية حساب الخدمة لقراءته."
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "الخدمة الخلفية غير متصلة. تحقّق من الخدمة واتصالها بقاعدة البيانات."
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "سجل آخر فحص لتدفّق التغييرات مفقود أو قديم. تحقّق من سجل الخدمة والاتصال بالمصدر."
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "حدّث المصدر أولًا. تحتاج هذه المرآة إلى تدفّق تغييرات يتضمّن معرّف الجيل."
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3760,8 +3776,8 @@
     "text": "تعذّرت قراءة الملف المحدد أو التحقق منه. يُرجى اختياره مرة أخرى."
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "يتطلب الحفظ المتدفق Chrome أو Edge عبر HTTPS. ويمكن للعملاء الآخرين التنزيل عبر SDK."
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "لا يمكن لهذا المتصفح حفظ التنزيلات. افتح وحدة التحكم في Chrome أو Edge عبر HTTPS، أو استخدم arkvoryctl download أو SDK."
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5147,6 +5163,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "تتحقق منه الوحدات المدفوعة، أما النواة المجانية فتعمل من دونه."
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "عدد عمليات التفعيل {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "الميزات المرخصة"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "الوحدات المثبّتة وحالة كل ترخيص."
@@ -5854,5 +5878,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "تغيّرت شروط الاحتفاظ. راجع القائمة مرة أخرى قبل التأكيد."
   }
 }

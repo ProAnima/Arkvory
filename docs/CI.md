@@ -35,7 +35,7 @@ Windows lanes не запускают `deployment-containers`: на GitHub-hoste
 
 ## Release workflow
 
-[`Prepare stable release`](../.github/workflows/release.yml) запускается вручную только с main. `admission` (`node scripts/release-admission.mjs`, токен только `actions: read`) требует успешный запуск check.yml для `GITHUB_SHA` на push или merge queue в main с `Arkvory merge gate` и обоими сценариями 5 GiB. Гейты release-профиля здесь не повторяются: их стенды (KVM, модули ядра, одноразовые Windows-службы) готовит только check.yml, поэтому прежний `npm run gate -- release` в одном job пройти не мог. `build` (ubuntu-24.04) после допуска выполняет `npm run build` и собирает один candidate; `acceptance` на четырёх ОС проверяет этот candidate через `deployment deployment-services`, а на Linux дополнительно `deployment-containers`; `native` (ubuntu-24.04, windows-2022) — `native-install`; `publish` повторно проверяет допуск и хеши и создаёт draft. Подробности: [ENGINEERING_GATES](ENGINEERING_GATES.md#проверки-поставки-и-служб).
+[`Prepare stable release`](../.github/workflows/release.yml) запускается вручную только с main. `admission` (`node scripts/release-admission.mjs`, токен только `actions: read`) требует успешный запуск check.yml для `GITHUB_SHA` на push или merge queue в main с `Arkvory merge gate` и обоими сценариями 5 GiB. Гейты release-профиля здесь не повторяются: их стенды (KVM, модули ядра, одноразовые Windows-службы) готовит только check.yml, поэтому прежний `npm run gate -- release` в одном job пройти не мог. `build` (ubuntu-24.04) после допуска выполняет `npm run build` и собирает один candidate; `acceptance` на четырёх ОС проверяет этот candidate через `deployment deployment-services`, а на Linux дополнительно `deployment-containers`; `native` запускает `native-install` в окружении `native-release` на ubuntu-24.04 и одноразовой машине Windows Server 2022 с меткой `arkvory-signing-windows-2022`; `publish` повторно проверяет допуск и хеши и создаёт draft. Подробности: [ENGINEERING_GATES](ENGINEERING_GATES.md#проверки-поставки-и-служб).
 
 ## Локальный конвейер
 
@@ -67,7 +67,7 @@ npm run release:local -- 1.2.3  # черновик релиза на GitHub
 4. Упаковывает один candidate в `artifacts/<версия>`.
 5. Принимает его на Windows и в systemd-контейнере.
 6. Сверяет хеши.
-7. Создаёт `gh release create --draft --target <sha>` с проверенными файлами, `arkvory-local-ci-evidence.json` и заметками о пробелах.
+7. Создаёт `gh release create --draft --target <sha>` с 22 проверенными файлами. Протокол `arkvory-local-ci-evidence.json` остаётся локально в каталоге `artifacts/<версия>-evidence` вне комплекта. В заметки попадает сводка.
 
 Опубликовать черновик на GitHub нужно вручную. До публикации автообновление его не видит.
 
@@ -89,3 +89,9 @@ npm run release:local -- 1.2.3  # черновик релиза на GitHub
 Каждая job публикует итог в logs и job summary даже после ошибки. Архивы test-results загружаются только при repository variable `ARKVORY_UPLOAD_ARTIFACTS=true`; это дополнительный канал, который требует свободной квоты GitHub. Подробности и локальные эквиваленты: [ENGINEERING_GATES](ENGINEERING_GATES.md).
 
 Окружение — Node.js 24 LTS, npm 11. [Измерения локального стенда](CORE_VALIDATION.md), [запуск](CORE_RUNBOOK.md). Сценарии HA ([ADR 0072](adr/0072-single-site-ha.md)) подтверждают jobs `ha-*` на гостевых ВМ KVM с `fence_virsh`; агент fencing конкретной площадки (IPMI, Redfish, PDU, гипервизор) ими не проверяется и доказывается на месте `arkvory cluster-fence-test`.
+
+### Подпись установщиков Windows
+
+Для выпуска настройте защищённое окружение `native-release` только для main с подтверждением ответственного за выпуск. Одноразовая Windows-машина `arkvory-signing-windows-2022` выделяется исключительно для задания native этого workflow на main, без доступа из PR или других workflow. Назначьте ограничение на уровне группы runner. Не регистрируйте станцию разработчика в качестве runner. Ключ подписи кода должен быть недоступен для экспорта. Ключ подписи манифеста остаётся на отдельной рабочей станции.
+
+Задайте в окружении публичный отпечаток `ARKVORY_WINDOWS_CERT_SHA256` и согласованный сервер отметок времени `ARKVORY_WINDOWS_TIMESTAMP_URL`. Эти параметры нужны также для рабочего `release:local`. Проверка подписи требует действительную отметку времени. Обычная сборка и репетиция ключи не используют. Приёмка рабочего комплекта явно включает `ARKVORY_SIGN_NATIVE=1` только для конкретных входного и выходного каталогов. Отсутствие сертификата или отметки времени останавливает выпуск до публикации черновика.

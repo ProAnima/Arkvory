@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readUpdateSnapshot, readUpdateRequest } from '@proanima/arkvory-contracts';
@@ -44,6 +45,9 @@ const hubView = (hub: HubSettings): HubView => ({
   statistics: hub.statistics.enabled,
   statisticsAsked: hub.statistics.asked,
   channel: hub.channel,
+  source: createHash('sha256')
+    .update(JSON.stringify([hub.url, hub.project]))
+    .digest('hex'),
 });
 /** The API owns only the inbox. Accepted commands and installation files remain privileged. */
 export async function pollUpdates(root: string): Promise<void> {
@@ -70,16 +74,16 @@ export async function pollUpdates(root: string): Promise<void> {
         last = { ...snapshot };
         await atomicJson(path, snapshot);
       },
-      // The hub's answer for this installation; GitHub only when the hub cannot be reached.
+      // Use only the configured feed. GitHub is authoritative only with the hub disabled.
       resolve: async () =>
-        (await selectRelease(root, null, state.current, AbortSignal.timeout(60000))).selected
+        (await selectRelease(root, null, state.current, AbortSignal.timeout(60000), true)).selected
           ?.release ?? state.current,
       configure: async (automatic) => {
         await save(root, { ...state, automatic });
       },
       statistics: async (enabled) => hubView(await recordStatistics(root, enabled)),
-      apply: async (version, digest) => {
-        await update(root, new Map([['version', version]]), digest, beat);
+      apply: async (version, digest, schema, window) => {
+        await update(root, new Map(), digest, beat, { version, schema, window });
         return parseInstallation(await jsonFile(join(root, 'installation.json')));
       },
     },

@@ -19,6 +19,18 @@ title: Windows
 
 ## التثبيت باستخدام برنامج التثبيت الرسومي {#install-with-the-graphical-installer}
 
+**التحقّق قبل التثبيت**
+
+لا تكفي قيمة SHA-256 وحدها لتأكيد هوية الناشر. في الإصدارات الجديدة يتحقّق مفتاح الإصدار Ed25519 المضمّن من توقيع `release-inventory.json.sig` لقائمة الملفات `release-inventory.json`. لا يتضمّن الإصدار 0.8.0 قائمة موقّعة بكامل ملفات الإصدار.
+
+ضع ملفات الإصدار الـ 22 فقط في `RELEASE_DIR`. في نسخة منفصلة وموثوقة من الشفرة عند الإيداع المقصود، شغّل `npm ci` ثم `npm run build`. استبدل `X.Y.Z` بالإصدار المتوقّع من دون `v` و`COMMIT` بمعرّف الإيداع الكامل المكوّن من 40 محرفًا. أوقف التثبيت إذا فشل التحقّق.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+قارن قيمة SHA-256 لملف EXE بالقيمة في `native-win32.json` من الإصدار نفسه. تتطلب برامج تثبيت Windows الجديدة توقيع Authenticode. تحقّق في خصائص ملف EXE من صلاحية التوقيع ومطابقة اسم الناشر المتوقّع. لا تحمل ملفات EXE في الإصدار 0.8.0 توقيع Authenticode.
+
 1. نزّل `Arkvory-Setup-x64.exe` من [GitHub Releases](https://github.com/ProAnima/Arkvory/releases).
 2. شغّل الملف وأكّد مطالبة التحكم في حساب المستخدم (User Account Control).
 3. اختر الإنجليزية أو الروسية ووافق على الترخيص.

@@ -90,6 +90,7 @@ export function exitCodeFor(code: BackupFailureCode): number {
       return 2;
     case 'attempts_exhausted':
     case 'point_not_found':
+    case 'revision_mismatch':
     case 'schema_mismatch':
     case 'storage_mismatch':
     case 'target_not_empty':

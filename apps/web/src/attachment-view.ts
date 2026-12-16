@@ -3,6 +3,7 @@ import type {
   BuildAttachmentResponse,
 } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
+import { supportsDownloads } from './download-picker.js';
 import { dateMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
 
@@ -68,6 +69,7 @@ function rowButton(key: MessageKey, className: string, describedBy: string, oncl
   const button = document.createElement('button');
   button.type = 'button';
   button.className = className;
+  if (key === 'download') button.disabled = !supportsDownloads();
   message(button, key);
   button.setAttribute('aria-describedby', describedBy);
   button.onclick = onclick;

@@ -200,8 +200,8 @@ const healthy = {
   'crm_node -l': '1 node-a member\n2 node-b member\n',
   'stonith_admin --list node-a': 'fence-node-a\n1 fence device found\n',
   'stonith_admin --list node-b': 'fence-node-b\n1 fence device found\n',
-  'drbdsetup show arkvory':
-    'resource arkvory {\n  options {\n    quorum majority;\n  }\n  net {\n    fencing resource-and-stonith;\n  }\n}\n',
+  'drbdsetup show --show-defaults arkvory':
+    'resource arkvory {\n  options {\n    quorum majority;\n  }\n  net {\n    protocol C;\n    fencing resource-and-stonith;\n  }\n}\n',
   'drbdsetup status --json arkvory': drbdStatus('UpToDate'),
   'crm_resource --resource arkvory --locate': 'resource arkvory is running on: node-a\n',
 };
@@ -233,6 +233,7 @@ test('cluster-check passes a cluster that fences every node, has quorum and both
       'fence node-b',
       'drbd quorum',
       'drbd fencing',
+      'drbd protocol',
       'complete copies',
       'active node',
     ],
@@ -250,7 +251,7 @@ test('cluster-check fails disabled fencing, an unfenceable node, lost quorum and
     'crm_attribute stonith-enabled': 'false\n',
     'crm_attribute no-quorum-policy': 'ignore\n',
     'stonith_admin --list node-b': '0 fence devices found\n',
-    'drbdsetup show arkvory': 'resource arkvory {\n}\n',
+    'drbdsetup show --show-defaults arkvory': 'resource arkvory {\n}\n',
     'drbdsetup status --json arkvory': drbdStatus('Inconsistent'),
     'crm_resource --resource arkvory --locate': '',
   };
@@ -268,6 +269,7 @@ test('cluster-check fails disabled fencing, an unfenceable node, lost quorum and
     'fence nodeb',
     'drbd quorum',
     'drbd fencing',
+    'drbd protocol',
     'complete copies',
     'active node',
   ]);
@@ -277,7 +279,20 @@ test('cluster-check fails disabled fencing, an unfenceable node, lost quorum and
     ['crm_attribute no-quorum-policy']: _p,
     ...unset
   } = healthy;
-  assert.ok((await clusterChecks(toolOf(unset), 'arkvory')).every((result) => result.ok));
+  const unavailable = await clusterChecks(toolOf(unset), 'arkvory');
+  assert.deepEqual(
+    unavailable.filter((r) => !r.ok).map((r) => r.name),
+    ['stonith-enabled', 'no-quorum-policy'],
+  );
+  const defaults = await clusterChecks(async (exe, args) => {
+    if (exe === 'crm_attribute') {
+      assert.ok(args.includes('--default=__unset__'));
+      return '__unset__\n';
+    }
+    return toolOf(healthy)(exe, args);
+  }, 'arkvory');
+  assert.ok(defaults.every((result) => result.ok));
+  assert.match(defaults.find((r) => r.name === 'stonith-enabled').detail, /default/);
 });
 
 test('cluster tool output: node names and where the group runs', () => {
@@ -464,4 +479,48 @@ test('the fence-peer handler outlasts every fence Pacemaker can still complete',
   assert.ok(FENCE_PEER_TIMEOUT_S >= detection + Math.max(...delays) + action);
   // The agent gives a promotion 90 s by default; the handler runs within it.
   assert.ok(FENCE_PEER_TIMEOUT_S < 90);
+});
+test('cluster-check requires protocol C on every running connection, including defaults', async () => {
+  const show = 'drbdsetup show --show-defaults arkvory';
+  const status = 'drbdsetup status --json arkvory';
+  const devices = JSON.parse(healthy[status]);
+  devices[0].connections.push({ ...devices[0].connections[0], name: 'node-c', 'peer-node-id': 2 });
+  for (const [protocols, expected] of [
+    [['C', 'C'], true],
+    [['C', 'A'], false],
+    [['B', 'C'], false],
+    [['C'], false],
+    [[], false],
+  ]) {
+    const lines = protocols
+      .map((p) => 'connection { net { protocol ' + p + '; fencing resource-and-stonith; } }')
+      .join('\n');
+    const results = await clusterChecks(
+      toolOf({ ...healthy, [status]: JSON.stringify(devices), [show]: lines }),
+      'arkvory',
+    );
+    assert.equal(results.find((r) => r.name === 'drbd protocol').ok, expected);
+  }
+});
+
+test('cluster-check reads actual network settings per peer, ignoring comments and other keys', async () => {
+  const show = 'drbdsetup show --show-defaults arkvory';
+  const lines =
+    'resource r { options { quorum off; } # quorum majority;\n net { fencing dont-care; # fencing resource-and-stonith;\n min-protocol C; } }';
+  const results = await clusterChecks(toolOf({ ...healthy, [show]: lines }), 'arkvory');
+  for (const name of ['drbd quorum', 'drbd protocol', 'drbd fencing'])
+    assert.equal(results.find((check) => check.name === name).ok, false);
+  const two = JSON.parse(healthy['drbdsetup status --json arkvory']);
+  two[0].connections.push({ ...two[0].connections[0], name: 'node-c', 'peer-node-id': 2 });
+  const mixed = await clusterChecks(
+    toolOf({
+      ...healthy,
+      'drbdsetup status --json arkvory': JSON.stringify(two),
+      [show]:
+        'connection { net { protocol C; protocol C; fencing resource-and-stonith; } } connection { net { fencing dont-care; } }',
+    }),
+    'arkvory',
+  );
+  for (const name of ['drbd protocol', 'drbd fencing'])
+    assert.equal(mixed.find((check) => check.name === name).ok, false);
 });

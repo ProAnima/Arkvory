@@ -31,7 +31,7 @@ La versión anterior permanece en `releases/`. Todos los datos, claves y configu
 
 Inicie sesión en la consola como administrador y abra [[ui:updates]]. La página muestra [[ui:updateCurrent]], [[ui:updateLatest]] y [[ui:updateChecked]]. Seleccione [[ui:updateCheck]] para preguntar al hub ahora. Después de iniciar sesión, un banner con [[ui:updateOpen]] le avisa cuando existe una versión más reciente.
 
-Si una comprobación falla, por ejemplo sin acceso a la red, la página conserva la última versión que encontró y la marca como posiblemente obsoleta. La comprobación se vuelve a intentar después de 6 horas, o cuando selecciona [[ui:updateCheck]].
+Si la comprobación falla o cambia el canal o el origen, el actualizador descarta la oferta anterior. Normalmente comprueba cada 6 horas. Seleccione [[ui:updateCheck]] para volver a intentarlo ahora.
 
 En el servidor, `arkvory status --root <root>` muestra la versión instalada, la configuración de actualización automática y la fijación.
 
@@ -67,12 +67,12 @@ Active las actualizaciones automáticas de una de estas tres formas:
 
 Desactívelas con la consola o `arkvory configure --root <root> --disable-updates`.
 
-| Regla           | Valor                                                                                                                         |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Ventana         | La hora UTC elegida. De forma predeterminada, de 03:00 a 03:59 UTC. Solo la consola establece la hora                         |
-| Intentos        | Como máximo uno por día UTC, tanto si tiene éxito como si falla. Una ventana perdida no se recupera más tarde en el mismo día |
-| Se omite cuando | La versión está fijada, la última comprobación falló o no se conoce ninguna versión más reciente                              |
-| Versión         | La versión más reciente que el hub aprobó en la última comprobación                                                           |
+| Regla           | Valor                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ventana         | La hora UTC elegida. De forma predeterminada, de 03:00 a 03:59 UTC. Solo la consola establece la hora                                                                    |
+| Intentos        | Como máximo uno por día UTC, tanto si tiene éxito como si falla. Una ventana perdida no se recupera más tarde en el mismo día                                            |
+| Se omite cuando | La versión está fijada, la última comprobación falló o no se conoce ninguna versión más reciente                                                                         |
+| Versión         | El origen debe confirmar la misma versión en la ventana elegida y de nuevo antes de detener los servicios. Si ya pasó la hora UTC elegida, los servicios siguen activos. |
 
 Programe sus copias de seguridad fuera de la ventana de actualización. Una actualización detiene el agente de copias de seguridad, y una copia en curso se interrumpe y se pone de nuevo en cola.
 
@@ -82,12 +82,14 @@ Una actualización que no cambia el esquema de la base de datos no realiza ningu
 
 Una versión que cambia el esquema de la base de datos se instala solo detrás de una copia de seguridad nueva y verificada. El actualizador hace esto mientras los servicios siguen ejecutándose:
 
-1. Pide al agente de copias de seguridad una copia nueva y espera hasta que la copia se realiza y se comprueba. Espera hasta 6 horas. La consola muestra que la versión se está instalando durante este tiempo.
-2. Solo entonces detiene los servicios, migra la base de datos e inicia la nueva versión.
+1. El actualizador solicita una nueva copia de seguridad, espera a que se compruebe su estructura y fija el punto de restauración. Los tres pasos comparten un plazo de 6 horas.
+2. El actualizador vuelve a comprobar el almacén y confirma que sigue fijado el mismo punto verificado. Después detiene los servicios, migra la base de datos e inicia la nueva versión.
 
 La copia de seguridad necesita tres cosas: un almacén de copias conectado que esté disponible, un agente de copias de seguridad en línea y al menos una copia que se haya completado antes. La primera copia completa de terabytes es trabajo planificado, nunca un efecto secundario de una actualización. Si falta una de las tres, la actualización se **rechaza antes de que cambie nada**. Los servicios siguen ejecutándose, la consola muestra que la instalación se rechazó, y una actualización automática lo vuelve a intentar al día siguiente. Conecte el almacén y ejecute la primera copia: consulte [Copias de seguridad](../operate/backups).
 
-Los cambios que llegan después de la instantánea y antes de que se detengan los servicios no están en esa copia de seguridad. La copia de seguridad solo importa si la nueva versión falla después de su migración: consulte [Revertir y recuperar](#rollback).
+El punto excluye las escrituras aceptadas después de la instantánea. Si debe conservar todas las escrituras confirmadas (RPO 0), coordine una pausa antes de iniciar la actualización. Suspenda las escrituras nuevas, espere a que terminen las pendientes y reanude la escritura tras comprobar la instalación. El actualizador no la suspende automáticamente.
+
+El punto queda fijado incluso si se interrumpe la actualización. Desfíjelo manualmente solo tras comprobar la instalación y un punto de sustitución. Consulte [Revertir y recuperar](#rollback).
 
 ### Actualizar con una copia de seguridad propia {#manual-upgrade}
 
@@ -116,11 +118,11 @@ Una caída o una pérdida de energía durante una actualización deja dos cosas:
 Si no había ninguna actualización en curso (el registro está completo o no existe) y el proceso que tomó el bloqueo ya no se ejecuta, por ejemplo una comprobación de actualizaciones detenida o, en un [clúster](../operate/cluster), un bloqueo tomado en el servidor aislado, el siguiente comando quita el bloqueo por sí mismo y registra una advertencia.
 
 1. Detenga el temporizador de actualización, para que no se inicie ninguna ejecución nueva. En Linux: `sudo systemctl stop arkvory-update.timer`. En Windows: `Disable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`. En una instalación de Compose sin el temporizador, detenga su tarea programada.
-2. Asegúrese de que no se ejecute ningún proceso de actualización. Guarde `journal.json` y los registros.
+2. Asegúrese de que no se ejecute ningún proceso de actualización. Guarde `journal.json` y los registros. Si no se confirmó la detención (`stop-unconfirmed`), revise los servicios activos antes de la recuperación.
 3. Solo entonces elimine `operation.lock`.
 4. Ejecute `arkvory recover --root <root>`. Avanza en la dirección que permite el diario:
-   - para una actualización sin cambio de esquema, o antes de que comenzara la migración, vuelve a la versión anterior,
-   - después de que comenzara la migración, avanza: repite la migración, que es segura de repetir, e inicia la nueva versión.
+   - Si el esquema no cambia, la migración aún no ha comenzado o el diario indica que hay una reversión en curso, el comando restaura la versión anterior.
+   - Si cambia el esquema y la migración está en curso o ha terminado, el comando repite la migración e inicia la nueva versión.
 5. Compruebe que los servicios están listos y que una descarga de prueba funciona. Inicie el temporizador de nuevo: `sudo systemctl start arkvory-update.timer`, o `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 Si la solicitud de la consola que inició la actualización todavía está almacenada, `arkvory updates-reset --root <root>` la elimina. Ejecútelo solo después de haber comprobado el estado. No elimina el bloqueo.
@@ -182,7 +184,7 @@ Todas ellas son opciones de `arkvory configure --root <root>` y surten efecto si
 
 ### Cuando el hub no es accesible {#hub-unreachable}
 
-Si el hub no responde (fallo de red, tiempo de espera agotado o error del servidor), el actualizador lee en su lugar la última versión estable en GitHub y registra una advertencia. Realiza las mismas comprobaciones de firma y SHA-256. Un rechazo del hub (estado 4xx), un archivo que falta o una firma incorrecta son un error, y no hay alternativa.
+En las actualizaciones automáticas y desde la consola, el origen configurado debe confirmar la misma versión, esquema y SHA-256 antes de la preparación y de nuevo antes de detener los servicios. Si el hub no responde o retira la aprobación, la actualización se detiene sin recurrir a GitHub. Al ejecutar `arkvory update` manualmente en el servidor se puede usar la última versión estable de GitHub si falla la red, se agota el tiempo o el hub devuelve un error del servidor. Una denegación o una firma no válida bloquea la actualización.
 
 Si las versiones en GitHub necesitan autenticación, cree el archivo `github-token.txt` en la raíz de la instalación con un token que pueda leer el contenido del repositorio. Solo los administradores pueden leer el archivo. El actualizador lo usa, los servicios no, y nunca se pasa como opción de comando. Con `--hub-off`, el actualizador siempre usa GitHub.
 
@@ -197,14 +199,14 @@ Un servidor sin acceso a internet no puede comprobar si hay versiones. La págin
 3. Ejecute la actualización con la ruta absoluta del directorio:
 
    ```bash
-   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release
+   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release --require-signature
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release --require-signature
    ```
 
-El actualizador comprueba el SHA-256 del archivo con el manifiesto. Comprueba la firma solo cuando `arkvory-release.json.sig` está junto al manifiesto. Un directorio local es elección suya, así que la actualización no requiere la firma. Sin ella, la comparación del kit con `release-checksums.json` del paso 1 es su única prueba de origen. Se aplican las mismas reglas para un cambio de esquema: primero necesita una copia de seguridad verificada.
+Con `--require-signature`, el comando del servidor rechaza un `--artifact` local si falta `arkvory-release.json.sig`. Sin esa opción la firma es opcional. Se comprueba toda firma incluida y se coteja el SHA-256 del archivo con el manifiesto. Un cambio de esquema sigue requiriendo una copia de seguridad verificada.
 
 Un paquete nativo o `Arkvory-Setup-x64.exe` lleva su versión y no necesita acceso a internet. Una actualización de Compose compila la imagen en el host. Solo necesita Docker Hub cuando la imagen base `node:24.22.3-bookworm-slim` todavía no está en el host.
 

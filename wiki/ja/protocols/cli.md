@@ -8,14 +8,26 @@ title: コマンドライン（arkvoryctl）
 
 ## インストール {#install}
 
-| システム                                             | パッケージ                  | インストール方法                                                                                                                                   |
-| ---------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11、Windows Server 2019以降（x64）        | `Arkvory-CLI-Setup-x64.exe` | 実行します。管理者権限なしで現在のユーザー向けにインストールされ、`arkvoryctl`がユーザーの`PATH`に追加されます。新しいターミナルを開いてください。 |
-| Debian、Ubuntu（x64）                                | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                         |
-| Fedora、RHEL互換（x64）                              | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                        |
-| Node.js 24がある任意のシステム（たとえばCIランナー） | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                     |
+| システム                                             | パッケージ                  | SHA-256                  | インストール方法                                                                                                                                   |
+| ---------------------------------------------------- | --------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11、Windows Server 2019以降（x64）        | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | 実行します。管理者権限なしで現在のユーザー向けにインストールされ、`arkvoryctl`がユーザーの`PATH`に追加されます。新しいターミナルを開いてください。 |
+| Debian、Ubuntu（x64）                                | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                         |
+| Fedora、RHEL互換（x64）                              | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                        |
+| Node.js 24がある任意のシステム（たとえばCIランナー） | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                                                                     |
 
-ネイティブパッケージには、専用のNode.jsが含まれています。単一ファイルの`arkvoryctl.mjs`には、npmの依存関係がありません。ファイルは`ProAnima/Arkvory`の信頼できるリリースから取得し、SHA-256を`release-checksums.json`と照合してください。ARM64パッケージはまだありません。更新するには、新しい安定版リリースをインストールします。アンインストールしても、プロファイル、キーファイル、チェックポイントは残ります。
+ネイティブパッケージには、専用のNode.jsが含まれています。単一ファイルの`arkvoryctl.mjs`には、npmの依存関係がありません。`ProAnima/Arkvory` の信頼できるリリースからファイルを入手し、同じ行に示された一覧で各ファイルの SHA-256 を確認してください。ARM64パッケージはまだありません。更新するには、新しい安定版リリースをインストールします。アンインストールしても、プロファイル、キーファイル、チェックポイントは残ります。
+
+**インストール前の検証**
+
+SHA-256 だけでは発行元を確認できません。新しいリリースでは、組み込みの Ed25519 リリース鍵で一覧 `release-inventory.json` の署名 `release-inventory.json.sig` を検証します。0.8.0 にはリリース全体の署名付き一覧がありません。
+
+`RELEASE_DIR` にはリリースの 22 ファイルだけを置きます。信頼できる別の作業ディレクトリで対象のコミットをチェックアウトし、`npm ci` と `npm run build` を実行します。`X.Y.Z` は先頭の `v` を除いた期待するバージョンに、`COMMIT` は 40 文字の完全なコミット ID に置き換えます。検証に失敗した場合はインストールを中止してください。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+新しい Windows インストーラーには Authenticode 署名が必要です。EXE のプロパティで署名が有効で発行元が想定どおりであることを確認してください。0.8.0 の EXE には Authenticode 署名がありません。
 
 ## サーバーに接続する {#connect-to-a-server}
 

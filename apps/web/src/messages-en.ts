@@ -381,7 +381,7 @@ export const en = {
   selectError: 'Open an artifact first.',
   hashError: 'Could not read or verify the selected file. Please select it again.',
   saveUnsupported:
-    'Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.',
+    'This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.',
   mismatch: 'This file differs from the upload. Select the original file or start a new upload.',
   errorGeneric: 'The operation could not be completed. Try again.',
   errorUnauthorized: 'This key is not valid or was revoked. Enter a valid key.',

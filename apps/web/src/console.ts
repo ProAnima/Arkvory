@@ -101,7 +101,7 @@ async function connectSigned(administrator: boolean) {
   ]);
 }
 const report = installReportDialog(client);
-installSettings(client);
+const settings = installSettings(client);
 installPaywall();
 installTours();
 const downloadLink = installDownloadLink(client, () => selected);
@@ -225,6 +225,7 @@ function clearCatalog() {
   modules.clear();
   capacity.clear();
   report.clear();
+  settings.clear();
   management.clear();
   backups.clear();
   element('change-password', HTMLFormElement).hidden = true;

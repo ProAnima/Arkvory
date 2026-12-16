@@ -7,7 +7,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help')) {
     console.log(
-      'Arkvory Remote Setup · Ian Panaev / ProAnimaStudio\nLaunch without arguments to open the secure remote installation wizard.\n--artifact <directory> uses a reviewed local native release instead of GitHub.',
+      'Arkvory Remote Setup · Ian Panaev / ProAnimaStudio\nLaunch without arguments to open the secure remote installation wizard.\n--artifact <directory> requires the server installer, release-inventory.json and release-inventory.json.sig from the same signed release.',
     );
     return;
   }

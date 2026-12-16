@@ -28,6 +28,7 @@ export interface BackupControlPort {
   /** First page, newest first: a fresh request is on it. */
   jobs(): Promise<readonly BackupJobResponse[]>;
   points(): Promise<readonly BackupPointResponse[]>;
+  pin(id: string): Promise<BackupPointResponse>;
 }
 export interface BackupGuardWait {
   readonly intervalMs: number;
@@ -69,18 +70,28 @@ async function ready(port: BackupControlPort): Promise<string> {
 }
 
 /** Polls `step` until it yields a value; BackupRequired from `step` is final, other errors retry. */
-async function until<T>(wait: BackupGuardWait, what: string, step: () => Promise<T | null>) {
-  const deadline = wait.now() + wait.timeoutMs;
+async function until<T>(
+  wait: BackupGuardWait,
+  deadline: number,
+  what: string,
+  step: () => Promise<T | null>,
+) {
+  const available = () => {
+    const remaining = deadline - wait.now();
+    if (remaining <= 0) throw new BackupRequired(`Timed out waiting for the ${what}`);
+    return remaining;
+  };
   for (let first = true; ; first = false) {
-    if (!first) await delay(wait.intervalMs);
+    if (!first) await delay(Math.min(wait.intervalMs, available()));
     await wait.beat?.();
+    available();
     try {
       const value = await step();
+      available();
       if (value !== null) return value;
     } catch (error) {
       if (error instanceof BackupRequired || isUnconfirmedTermination(error)) throw error;
     }
-    if (wait.now() >= deadline) throw new BackupRequired(`Timed out waiting for the ${what}`);
   }
 }
 
@@ -94,22 +105,52 @@ export async function verifiedBackup(
   idempotencyKey: string,
   wait: BackupGuardWait,
 ): Promise<VerifiedBackup> {
+  const deadline = wait.now() + wait.timeoutMs;
   const vaultId = await ready(port);
   const receipt = await port.run(idempotencyKey).catch((error: unknown) => {
     if (isUnconfirmedTermination(error)) throw error;
     throw new BackupRequired('The backup request was refused', { cause: error });
   });
-  const pointId = await until(wait, 'backup capture', async () => {
+  const pointId = await until(wait, deadline, 'backup capture', async () => {
     const job = (await port.jobs()).find((entry) => entry.id === receipt.id);
     if (job?.state === 'failed')
       throw new BackupRequired(`The backup capture failed (${job.errorCode ?? 'unknown'})`);
     return job?.state === 'completed' ? job.pointId : null;
   });
-  const point = await until(wait, 'backup verification', async () => {
+  const point = await until(wait, deadline, 'backup verification', async () => {
     const found = (await port.points()).find((entry) => entry.id === pointId);
     if (found?.verifyError)
       throw new BackupRequired(`The fresh backup failed verification (${found.verifyError})`);
     return found?.verifiedAt ? found : null;
   });
+  // Keep the recovery boundary pinned through failure and recovery. Only an operator may
+  // release it once the upgraded installation and its replacement point are validated.
+  if ((await ready(port)) !== vaultId) throw new BackupRequired('The backup vault changed');
+  const held = await port.pin(pointId).catch((error: unknown) => {
+    if (isUnconfirmedTermination(error)) throw error;
+    throw new BackupRequired('Could not pin the recovery point', { cause: error });
+  });
+  if (
+    held.id !== pointId ||
+    !held.pinned ||
+    !held.verifiedAt ||
+    held.verifyError ||
+    held.snapshotAt !== point.snapshotAt
+  )
+    throw new BackupRequired('Pinned recovery point changed or failed verification');
+  if (wait.now() >= deadline) throw new BackupRequired('Timed out waiting for the backup pin');
   return { pointId, vaultId, snapshotAt: point.snapshotAt };
+}
+
+/** Recheck after a potentially slow release authorization, as close as possible to stop. */
+export async function confirmBackup(port: BackupControlPort, point: VerifiedBackup) {
+  const current = (await port.points()).find((entry) => entry.id === point.pointId);
+  if (
+    !current?.pinned ||
+    !current.verifiedAt ||
+    current.verifyError ||
+    current.snapshotAt !== point.snapshotAt ||
+    (await ready(port)) !== point.vaultId
+  )
+    throw new BackupRequired('The verified recovery point is no longer protected');
 }

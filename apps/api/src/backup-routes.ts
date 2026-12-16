@@ -127,6 +127,14 @@ export function registerBackupRoutes(
     control.retentionPreview(actor(r, 'backup.read').caller),
   );
   app.post(`${root}/retention/apply`, async (r, reply) =>
-    reply.code(202).send(await control.applyRetention(actor(r, 'backup.manage').caller, key(r))),
+    reply
+      .code(202)
+      .send(
+        await control.applyRetention(
+          actor(r, 'backup.manage').caller,
+          key(r),
+          fields(r.body, ['previewHash'], { required: ['previewHash'] })['previewHash'],
+        ),
+      ),
   );
 }

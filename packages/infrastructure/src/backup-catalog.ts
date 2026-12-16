@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
-import { requireId } from '@proanima/arkvory-domain';
+import { BackupFailure, requireId } from '@proanima/arkvory-domain';
 import type { VerifyDepth } from '@proanima/arkvory-domain';
 import type {
   AgentCatalog,
@@ -222,17 +223,46 @@ export class PostgresBackupCatalog implements BackupPointCatalog, AgentCatalog {
     });
   }
 
-  async forget(lease: AgentLease, vaultId: string, pointId: string): Promise<boolean> {
+  retentionHash(vaultId: string, revision: number, ids: readonly string[]): string {
+    return createHash('sha256')
+      .update(JSON.stringify([vaultId, revision, ids]))
+      .digest('hex');
+  }
+
+  async forget(
+    lease: AgentLease,
+    vaultId: string,
+    revision: number,
+    ids: readonly string[],
+    requestId?: string,
+  ): Promise<void> {
     return inTransaction(this.pool, async (client) => {
       await requireAgentLease(client, lease);
-      const result = await client.query<{ pinned: boolean; forgotten: boolean }>(
-        `UPDATE arkvory_backup_points SET forgotten_at=COALESCE(forgotten_at, clock_timestamp())
-         WHERE id=$1 AND vault_id=$2 AND NOT pinned
-         RETURNING pinned, forgotten_at IS NOT NULL AS forgotten`,
-        [requireId(pointId), requireId(vaultId)],
+      // The short transaction is the decision point. A concurrent policy edit or pin wins
+      // before it, or sees committed marks afterwards. Vault I/O starts only after commit.
+      const plan = await client.query(
+        'SELECT 1 FROM arkvory_backup_plan WHERE singleton AND revision=$1 FOR SHARE',
+        [revision],
       );
+      if (!plan.rowCount) throw new BackupFailure('revision_mismatch', 'Backup plan changed');
+      const result = await client.query(
+        `UPDATE arkvory_backup_points SET forgotten_at=clock_timestamp()
+          WHERE vault_id=$1 AND id=ANY($2::uuid[]) AND NOT pinned AND forgotten_at IS NULL
+          AND verified_at IS NOT NULL AND verify_error IS NULL`,
+        [requireId(vaultId), ids.map((id) => requireId(id))],
+      );
+      if (result.rowCount !== ids.length)
+        throw new BackupFailure('revision_mismatch', 'Backup points changed');
+      if (requestId !== undefined) {
+        const job = await client.query(
+          `UPDATE arkvory_backup_requests SET decision_vault_id=$1, phase='committing'
+          WHERE id=$2 AND kind='retention' AND state='running' AND agent_generation=$3
+          AND decision_vault_id IS NULL AND retention_hash IS NOT NULL`,
+          [vaultId, requireId(requestId), lease.generation],
+        );
+        if (job.rowCount !== 1) throw leaseLost();
+      }
       if (!lease.active) throw leaseLost();
-      return result.rows[0]?.forgotten === true;
     });
   }
 }

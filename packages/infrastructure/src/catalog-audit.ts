@@ -41,28 +41,36 @@ export async function readCatalogChanges(
   after: string,
   limit: number,
 ): Promise<CatalogFeedPage> {
-  const rows = await pool.query<{
-    sequence: string;
-    action: string;
-    artifact_id: string;
+  // One snapshot for page, head and epoch, even at the end of an empty feed. The epoch is
+  // created on the restore target, never copied from the old timeline (ADR 0080, 0094).
+  const { rows } = await pool.query<{
+    epoch: string;
+    head: string;
+    sequence: string | null;
+    action: string | null;
+    artifact_id: string | null;
     detail: string | null;
   }>(
-    'SELECT sequence::text,action,artifact_id,detail FROM arkvory_audit WHERE repository=$1 AND sequence>$2::bigint ORDER BY arkvory_audit.sequence LIMIT $3',
+    `SELECT s.epoch, (SELECT COALESCE(max(sequence),0)::text FROM arkvory_audit WHERE repository=$1) AS head,
+       a.sequence::text,a.action,a.artifact_id,a.detail
+     FROM arkvory_event_state s
+     LEFT JOIN (
+       SELECT sequence,action,artifact_id,detail FROM arkvory_audit
+       WHERE repository=$1 AND sequence>$2::bigint ORDER BY sequence LIMIT $3
+     ) a ON true
+     ORDER BY a.sequence`,
     [repository, after, limit],
   );
-  // After the items, never beside them: the head is then at least the last item returned.
-  const head = await pool.query<{ head: string | null }>(
-    'SELECT max(sequence)::text AS head FROM arkvory_audit WHERE repository=$1',
-    [repository],
-  );
+  const state = rows[0];
+  if (!state) throw new Error('Missing change feed epoch');
   return {
-    items: rows.rows.map((row) => ({
-      sequence: row.sequence,
-      action: row.action,
-      artifactId: row.artifact_id,
-      detail: row.detail,
-    })),
-    head: head.rows[0]?.head ?? '0',
+    epoch: state.epoch,
+    head: state.head,
+    items: rows.flatMap(({ sequence, action, artifact_id, detail }) => {
+      if (sequence === null) return [];
+      if (action === null || artifact_id === null) throw new Error('Incomplete change feed row');
+      return [{ sequence, action, artifactId: artifact_id, detail }];
+    }),
   };
 }
 

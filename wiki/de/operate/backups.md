@@ -161,14 +161,11 @@ Für den Zeitplan gelten diese Regeln:
 
 Die Aufbewahrung behält den neuesten Wiederherstellungspunkt jedes der letzten N lokalen Tage, jeder der letzten N ISO-Wochen und jedes der letzten N Monate, gezählt in der Zeitzone des Plans. Die drei Gruppen werden vereinigt, sodass 7, 4 und 6 höchstens 17 Punkte behalten, meist weniger.
 
-Die Aufbewahrung behält immer:
+Die Aufbewahrung wählt den neuesten geprüften Punkt je Tag, Woche und Monat in der Zeitzone des Plans. Angeheftete Punkte, der neueste geprüfte und der neueste vollständig geprüfte Punkt bleiben erhalten.
 
-- Angeheftete Punkte.
-- Den neuesten Punkt, sodass mindestens ein Punkt immer erhalten bleibt.
+Ausstehende oder fehlgeschlagene Prüfungen verdrängen keinen geprüften Punkt. Punkte anderer Installationen bleiben unberührt. Lassen Sie den Agenten nach einem Neuaufbau des Katalogs die gefundenen Punkte prüfen.
 
-Die Aufbewahrung löscht nie einen Punkt, der die Prüfung nicht bestanden hat, und berührt nie Punkte einer anderen Installation im selben Backup-Speicher.
-
-Nach jedem Backup stellt der Agent die Aufbewahrung als separaten Auftrag in die Warteschlange. Sie können auch [[ui:backupRetentionApply]] wählen. Die Konsole zeigt zuerst, welche Punkte bleiben und welche entfernt werden. Ein Entfernen kann nicht rückgängig gemacht werden. Der Agent löscht dann den Punkt und danach die Dateien, die kein verbleibender Punkt mehr braucht. Wenn der Backup-Speicher einen beschädigten Punkt enthält (ein Punktverzeichnis ohne `COMMITTED` oder mit einem ungültigen Manifest), stoppt das Entfernen mit `invalid_manifest`. Lassen Sie den Backup-Speicher unverändert, finden Sie die Ursache und entfernen Sie dann das beschädigte Verzeichnis von Hand.
+Nach jedem Backup reiht der Agent einen Aufbewahrungsjob ein. Wählen Sie für einen manuellen Lauf [[ui:backupRetentionApply]] und prüfen Sie die IDs. Löschungen sind endgültig. Der Agent schließt bereits vorgemerkte Löschungen ab. Bei ungültigem Manifest oder unerwartet fehlendem `COMMITTED` blockiert `invalid_manifest` neue Löschungen. Lassen Sie den Speicher bis zur Klärung unverändert.
 
 Die Backup-Aufbewahrung ändert nicht die Aufbewahrung von Builds in Ihren Repositorys. Siehe [Speicher](./storage).
 

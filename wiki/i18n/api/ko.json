@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "백업 보존 규칙이 유지하는 대상 미리 보기",
-      "description": "보존 정책이 유지할 지점과 지금 삭제할 지점을 보여 주며, 유지할 지점마다 이유(`daily`, `weekly`, `monthly`, `pinned`, `newest`)가 있습니다. 검증에 실패한 지점은 고려되지 않습니다. 미리 보기는 참고용이며, `requestBackupRetention`은 실행 시 보관소를 기준으로 다시 결정합니다."
+      "description": "검증된 지점만 대상입니다. 전체 검증을 통과한 최신 지점은 보호됩니다(`deep`). `previewHash`는 저장소, 계획 리비전 및 삭제 목록을 연결합니다. 값이 null이면 수동 적용할 수 없습니다."
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "백업 보존 작업 요청",
-      "description": "보존 작업을 큐에 넣습니다. 에이전트가 정책 밖의 지점을 잊고, 남은 어떤 지점도 사용하지 않는 콘텐츠를 제거하므로, 보관소에 공간이 돌아오는 것은 작업이 완료된 뒤입니다. 작업과 함께 202로 응답하며, `Idempotency-Key`는 필수이고 반복하면 같은 작업을 반환합니다. 먼저 `previewBackupRetention`을 확인합니다."
+      "description": "`previewBackupRetention`의 `previewHash`를 JSON 본문에 넣고 `Idempotency-Key` 헤더와 함께 보냅니다. HTTP 202는 작업이 대기열에 추가되었음을 의미합니다. 제출 전 변경 시 HTTP 409가 반환되고, 제출 후 변경 시 `revision_mismatch`로 작업이 실패할 수 있습니다. 목록을 다시 검토하세요."
     },
     "getSystemUpdates": {
       "en": {
@@ -1247,6 +1247,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "복원 후 변경됩니다. 동일한 세대에서만 커서로 작업을 재개하세요.",
     "Byte size, decimal string": "바이트 크기, 10진 문자열",
     "Bytes this point added to the vault.": "이 지점이 백업 보관소에 추가한 바이트입니다.",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "현재 레이블: 교체된 경우 어노테이션, 그렇지 않으면 업로드 디스크립터",

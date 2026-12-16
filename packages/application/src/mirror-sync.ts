@@ -113,8 +113,8 @@ export const feedAnchor = (entry: CatalogFeedEntry) =>
  * The feed after the cursor, read from the entry at the cursor itself (ADR 0058, 2026-10-12). A
  * source restored from a backup, or replaced by another installation, hands out sequence numbers
  * the mirror has passed; a check of the head alone misses that once new entries passed the
- * cursor. The entry at the cursor tells whether this is still the history the mirror follows:
- * null when it is not, and the caller seeds again.
+ * cursor. A matching entry alone cannot prove continuity. Require the generation too (ADR 0094),
+ * including for empty feeds and checkpoints made by older releases.
  */
 export async function changesAfter(
   upstream: MirrorSource,
@@ -127,26 +127,56 @@ export async function changesAfter(
 } | null> {
   if (state.cursor === '0') {
     const page = await upstream.changes('0', cancellation);
+    if (page.epoch !== state.sourceEpoch) return null;
     return { page, items: page.items, anchor: null };
   }
   const page = await upstream.changes((BigInt(state.cursor) - 1n).toString(), cancellation);
   const [first, ...items] = page.items;
-  if (first?.sequence !== state.cursor) return null;
+  if (page.epoch !== state.sourceEpoch || first?.sequence !== state.cursor) return null;
   const anchor = feedAnchor(first);
   if (state.anchor !== null && state.anchor !== anchor) return null;
   return { page, items, anchor };
+}
+
+/**
+ * An event or a conflict retry can take hours. Only publish a successful poll after checking
+ * the epoch and head again. An idle poll already has that observation and needs no extra trip.
+ * The last event checkpoint has a null head until this commit, including across a crash.
+ */
+export async function finishMirrorPage(
+  d: MirrorSyncDependencies,
+  state: MirrorState,
+  page: MirrorFeedPage,
+  applied: boolean,
+  cancellation: Cancellation,
+): Promise<MirrorState> {
+  const end = applied ? await d.upstream.changes(state.cursor, cancellation) : page;
+  if (end.epoch !== state.sourceEpoch || BigInt(end.head) < BigInt(state.cursor))
+    return reseed(d, state);
+  const now = d.now();
+  const next = {
+    ...state,
+    head: end.head,
+    checkedAt: now,
+    ...(end.head === state.cursor
+      ? { syncedAt: now, errorCode: null, errorAt: null, seedHead: null }
+      : {}),
+  };
+  await d.states.save(next);
+  return next;
 }
 
 /** `feedAnchor` of the entry with this sequence, or null when the feed has no such entry. */
 async function anchorAt(
   upstream: MirrorSource,
   sequence: string,
+  epoch: string | null,
   cancellation: Cancellation,
 ): Promise<string | null> {
   if (sequence === '0') return null;
   const page = await upstream.changes((BigInt(sequence) - 1n).toString(), cancellation);
   const first = page.items[0];
-  return first?.sequence === sequence ? feedAnchor(first) : null;
+  return page.epoch === epoch && first?.sequence === sequence ? feedAnchor(first) : null;
 }
 
 /**
@@ -254,12 +284,19 @@ export class MirrorSync {
     const { upstream } = this.d;
     if (state.seedHead === null) {
       // The head first: changes after it are replayed, so none during the seed is lost.
-      const { head } = await upstream.changes('0', cancellation);
+      const { head, epoch } = await upstream.changes('0', cancellation);
+      const anchor = await anchorAt(upstream, head, epoch, cancellation);
+      if (head !== '0' && anchor === null) {
+        this.state = await reseed(this.d, state);
+        return 'progress';
+      }
       await this.save({
+        sourceEpoch: epoch,
+        checkedAt: this.d.now(),
         seedHead: head,
         // Until the replay starts the cursor is 0 and has no entry of its own: the field names
         // the entry at the seed head, so a source restored during the seed is recognised.
-        anchor: await anchorAt(upstream, head, cancellation),
+        anchor,
         seedStep: 'artifacts',
         seedAfter: null,
         head,
@@ -267,6 +304,12 @@ export class MirrorSync {
       });
       return 'progress';
     }
+    // A restore can invalidate the saved listing cursor, even when the head did not change.
+    if ((await upstream.changes(state.seedHead, cancellation)).epoch !== state.sourceEpoch) {
+      this.state = await reseed(this.d, state);
+      return 'progress';
+    }
+    await this.save({ checkedAt: this.d.now() });
     if (state.seedStep === 'artifacts') {
       const page = await upstream.artifacts(state.seedAfter, cancellation);
       for (const artifact of page.items)
@@ -295,6 +338,7 @@ export class MirrorSync {
       else
         await this.save({
           phase: 'following',
+          head: null,
           cursor: '0',
           seedStep: null,
           seedAfter: null,
@@ -321,7 +365,8 @@ export class MirrorSync {
       state.seedHead !== null &&
       state.cursor === '0' &&
       state.anchor !== null &&
-      (await anchorAt(this.d.upstream, state.seedHead, cancellation)) !== state.anchor
+      (await anchorAt(this.d.upstream, state.seedHead, state.sourceEpoch, cancellation)) !==
+        state.anchor
     ) {
       this.state = await reseed(this.d, state);
       return 'progress';
@@ -342,27 +387,25 @@ export class MirrorSync {
     for (const change of items) {
       const replay = state.seedHead !== null && BigInt(change.sequence) <= BigInt(state.seedHead);
       if (!replay || isRegistryChange(change.action)) await this.guarded(change, cancellation);
-      const at = { cursor: change.sequence, anchor: feedAnchor(change) };
+      const at = {
+        cursor: change.sequence,
+        anchor: feedAnchor(change),
+        ...(change.sequence === page.head ? { head: null } : {}),
+      };
       await this.save(
         replay && change.sequence === state.seedHead ? { ...at, seedHead: null } : at,
       );
     }
     if (page.next !== null) return 'progress';
-    // The replay reached the end of the feed: the cursor is at least the seed head, also when
-    // no entry below it is left to read.
-    const { cursor, seedHead } = await this.current();
-    const reached = seedHead !== null && BigInt(cursor) < BigInt(seedHead) ? seedHead : cursor;
-    await this.save({
-      cursor: reached,
-      // An entry not read yet: it is named when the next page starts from it.
-      ...(reached === cursor ? {} : { anchor: null }),
-      syncedAt: this.d.now(),
-      errorCode: null,
-      errorAt: null,
-      seedHead: null,
-    });
-    await retryConflicts(this.d, (entry) => this.apply(entry, cancellation));
-    return items.length > 0 ? 'progress' : 'idle';
+    const retried = await retryConflicts(this.d, (entry) => this.apply(entry, cancellation));
+    this.state = await finishMirrorPage(
+      this.d,
+      await this.current(),
+      page,
+      items.length > 0 || retried,
+      cancellation,
+    );
+    return items.length > 0 || this.state.head !== this.state.cursor ? 'progress' : 'idle';
   }
 
   /**
@@ -434,6 +477,7 @@ export function initialMirrorState(repository: string, source: string): MirrorSt
   return {
     repository,
     source,
+    sourceEpoch: null,
     phase: 'seeding',
     seedStep: null,
     seedAfter: null,

@@ -11,7 +11,7 @@ Una subida necesita las acciones `upload.create`, `upload.read`, `upload.write` 
 
 ## Subir un archivo {#upload}
 
-Cada subida sigue los mismos pasos. El cliente calcula el SHA-256 del archivo completo e inicia una sesión de subida con el nombre del archivo, el tamaño y la suma de comprobación. Envía el archivo en partes. Cuando ya están todas las partes, el servidor las ensambla, comprueba la suma de comprobación y publica el archivo como un artefacto inmutable.
+Una subida estándar por partes funciona así. El cliente calcula el SHA-256 del archivo completo e inicia una sesión de subida con el nombre del archivo, el tamaño y la suma de comprobación. Envía el archivo en partes. Cuando ya están todas las partes, el servidor las ensambla, comprueba la suma de comprobación y publica el archivo como un artefacto inmutable.
 
 ### En la consola {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` envía las partes que el servidor no tiene y completa la subida. El ejemplo completo, con el cálculo del hash en Node.js, está en el [SDK de TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
+`resume` envía las partes que el servidor no tiene y completa la subida. Si una extensión confirma que el servidor tiene el archivo completo y no hay partes normales, el SDK solicita directamente la verificación y la publicación en el servidor. El ejemplo completo, con el cálculo del hash en Node.js, está en el [SDK de TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
 
 ### Con la API HTTP {#upload-http}
 
@@ -95,6 +95,8 @@ Una sesión de subida conserva sus partes tras un fallo. Para continuar, proporc
 **Consola.** Dentro de la pestaña abierta, seleccione [[ui:startUpload]] de nuevo tras [[ui:pause]]. Después de cerrar la pestaña, conserve el ID de la subida. Expanda [[ui:resumeTitle]]: el campo [[ui:uploadId]] muestra el ID mientras se ejecuta la subida. Más tarde, elija el mismo archivo, introduzca allí el ID y seleccione [[ui:startUpload]]. La consola compara las partes con su archivo. Si el archivo difiere, se detiene y se lo indica. [[ui:newUpload]] borra ambos campos e inicia una subida nueva.
 
 El campo [[ui:idempotency]] es una segunda forma de volver. La consola lo rellena por sí sola. La misma clave con el mismo archivo devuelve la misma sesión en lugar de una segunda.
+
+Incluso si el ID ya está publicado, la consola comprueba el repositorio, el nombre, el tamaño y el SHA-256 del archivo. Tras el éxito borra la selección, el ID y la clave. Los conserva si hay una pausa o se pierde la respuesta.
 
 **arkvoryctl.** Ejecute el mismo comando con las mismas opciones. El cliente guardó un punto de control `<file>.arkvory-upload.json` junto al archivo de origen, o el archivo indicado en `--state`, antes de la primera solicitud. Para publicar los mismos bytes como un artefacto nuevo, use un `--state` nuevo. En CI, conserve el archivo de origen y la carpeta de estado entre los reintentos. Un cambio del archivo, del servidor, del repositorio o de las opciones da `checkpoint_mismatch` (código de salida 6).
 

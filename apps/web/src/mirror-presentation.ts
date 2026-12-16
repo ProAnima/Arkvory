@@ -30,6 +30,10 @@ export interface MirrorReason {
 }
 
 const reasons: Readonly<Record<string, MessageKey>> = {
+  mirror_key_unreadable: 'mirrorReasonKeyUnreadable',
+  mirror_worker_offline: 'mirrorReasonOffline',
+  mirror_stale: 'mirrorReasonStale',
+  mirror_epoch_required: 'mirrorReasonEpoch',
   unauthorized: 'mirrorReasonUnauthorized',
   forbidden: 'mirrorReasonForbidden',
   not_found: 'mirrorReasonNotFound',
@@ -51,7 +55,7 @@ const reasons: Readonly<Record<string, MessageKey>> = {
 /** Commands keep their placeholders in angle brackets: the root and files are the operator's. */
 function commandFor(code: string, repository: string): string | null {
   const base = `arkvory configure --root <root> --mirror ${repository} --mirror-token-file <key file>`;
-  if (code === 'unauthorized') return base;
+  if (code === 'unauthorized' || code === 'mirror_key_unreadable') return base;
   if (code === 'mirror_certificate') return `${base} --mirror-ca-file <ca.pem>`;
   return null;
 }

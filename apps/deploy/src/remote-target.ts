@@ -122,6 +122,8 @@ $held=[IO.File]::Open($verified,'Open','Read','Read')
 try {
 $digest=-join ([Security.Cryptography.SHA256]::Create().ComputeHash($held) | ForEach-Object { $_.ToString('x2') })
 if ($digest -eq ${ps(hash)}) {
+$auth=Get-AuthenticodeSignature -LiteralPath $verified
+if ($auth.Status -ne 'Valid') { throw 'Windows installer publisher verification failed' }
 $p=Start-Process -FilePath $verified -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -WindowStyle Hidden -Wait -PassThru
 $code=$p.ExitCode
 }

@@ -3,6 +3,7 @@ import { retryConflicts, setAside } from './mirror-conflicts.js';
 import {
   changesAfter,
   feedAnchor,
+  finishMirrorPage,
   recordFailure,
   reseed,
   seedProgress,
@@ -63,15 +64,28 @@ export class StageImport {
   /** `seedAfter` is "<stage index>|<page cursor>": one listing per configured stage. */
   private async seed(state: MirrorState, cancellation: Cancellation): Promise<MirrorStep> {
     if (state.seedHead === null) {
-      const { head } = await this.d.upstream.changes('0', cancellation);
-      await this.save({ seedHead: head, seedStep: 'artifacts', seedAfter: '0|', head });
+      const { head, epoch } = await this.d.upstream.changes('0', cancellation);
+      await this.save({
+        seedHead: head,
+        seedStep: 'artifacts',
+        seedAfter: '0|',
+        head,
+        sourceEpoch: epoch,
+        checkedAt: this.d.now(),
+      });
       return 'progress';
     }
+    if ((await this.d.upstream.changes(state.seedHead, cancellation)).epoch !== state.sourceEpoch) {
+      this.state = await reseed(this.d, state);
+      return 'progress';
+    }
+    await this.save({ checkedAt: this.d.now() });
     const [index = '0', after = ''] = (state.seedAfter ?? '0|').split('|');
     const stage = this.d.stages[Number(index)];
     if (stage === undefined) {
       await this.save({
         phase: 'following',
+        head: null,
         cursor: state.seedHead,
         anchor: null,
         seedStep: null,
@@ -101,14 +115,24 @@ export class StageImport {
       const stage = change.action === 'stage.add' ? change.detail : null;
       if (stage !== null && this.d.stages.includes(stage))
         await this.guarded(change.artifactId, stage, cancellation);
-      await this.save({ cursor: change.sequence, anchor: feedAnchor(change) });
+      await this.save({
+        cursor: change.sequence,
+        anchor: feedAnchor(change),
+        ...(change.sequence === page.head ? { head: null } : {}),
+      });
     }
     if (page.next !== null) return 'progress';
-    await this.save({ syncedAt: this.d.now(), errorCode: null, errorAt: null });
-    await retryConflicts(this.d, (entry) =>
+    const retried = await retryConflicts(this.d, (entry) =>
       this.take(entry.artifactId, entry.detail, cancellation),
     );
-    return items.length > 0 ? 'progress' : 'idle';
+    this.state = await finishMirrorPage(
+      this.d,
+      await this.current(),
+      page,
+      items.length > 0 || retried,
+      cancellation,
+    );
+    return items.length > 0 || this.state.head !== this.state.cursor ? 'progress' : 'idle';
   }
 
   /**

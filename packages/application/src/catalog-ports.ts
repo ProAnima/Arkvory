@@ -47,6 +47,8 @@ export interface CatalogFeedEntry {
   detail: string | null;
 }
 export interface CatalogFeedPage {
+  /** Installation epoch of this page. Restoring a logical backup creates a new one. */
+  epoch: string;
   items: readonly CatalogFeedEntry[];
   /** Newest committed sequence of the repository, "0" for an empty journal. */
   head: string;

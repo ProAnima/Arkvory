@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "预览备份保留规则会保留什么",
-      "description": "显示保留策略会保留哪些恢复点，每个附带原因（`daily`、`weekly`、`monthly`、`pinned`、`newest`），以及现在会删除哪些。验证失败的恢复点不在考虑之列。该预览仅供参考：`requestBackupRetention` 运行时会根据备份存储重新决定。"
+      "description": "仅计算已验证的恢复点。最新的完整验证恢复点受保护（`deep`）。`previewHash` 绑定备份存储、计划修订版和删除列表。值为 null 时无法手动执行。"
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "请求备份保留",
-      "description": "排队一个保留作业：代理移除策略之外的恢复点，然后删除不再被任何剩余恢复点使用的内容，因此只有作业完成后，空间才会回到备份存储。返回 202 和该作业；必须提供 `Idempotency-Key`，重复使用它会返回同一个作业。请先查看 `previewBackupRetention`。"
+      "description": "在 JSON 请求体中发送 `previewBackupRetention` 返回的 `previewHash`，并附上 `Idempotency-Key` 请求头。HTTP 202 表示任务已入队。提交前发生变更会返回 HTTP 409，提交后发生变更可能导致任务以 `revision_mismatch` 失败。请重新核对列表。"
     },
     "getSystemUpdates": {
       "en": {
@@ -1247,6 +1247,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "恢复后会发生变化。仅在同一世代内从已保存的游标继续。",
     "Byte size, decimal string": "字节大小，十进制字符串",
     "Bytes this point added to the vault.": "此恢复点加入备份存储的字节数。",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "当前标签：已被替换时取自注解，否则取自上传描述符",

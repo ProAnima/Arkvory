@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { PostgresMirrorState } from '@proanima/arkvory-infrastructure';
+import { createServer } from '../../apps/api/dist/index.js';
+import {
+  newVault,
+  record,
+  runBackup,
+  scratch,
+  sourceEnv,
+  temporaryDatabase,
+} from './backup-fixture.mjs';
 import { call, content, never, pair, publish, upack } from './mirror-fixture.mjs';
 
 /*
@@ -38,6 +47,77 @@ async function publishTo(f, repository, bytes, name) {
 }
 
 const failsWith = (code) => (error) => error?.code === code;
+
+test('a live worker with an old or missing feed check cannot claim a fresh mirror', async (t) => {
+  const p = await pair(t);
+  await p.settle();
+  await p.catalog.pool.query(
+    "UPDATE arkvory_mirror_state SET checked_at=now()-interval '61 minutes'",
+  );
+  const stale = (await call(p.mirror, 'GET', '/mirror')).json();
+  assert.equal(stale.caughtUp, false);
+  assert.equal(stale.errorCode, 'mirror_stale');
+  const metrics = await p.mirror.app.inject({ url: '/health/metrics', headers: p.mirror.headers });
+  assert.match(metrics.body, /^arkvory_mirror_failing\{repository="releases",mode="mirror"\} 1$/m);
+  await p.catalog.pool.query('UPDATE arkvory_mirror_state SET checked_at=NULL');
+  assert.equal((await call(p.mirror, 'GET', '/mirror')).json().errorCode, 'mirror_stale');
+  await p.settle();
+  assert.equal((await call(p.mirror, 'GET', '/mirror')).json().caughtUp, true);
+});
+
+test('a restored HTTP source reusing the exact anchor and head still brings earlier changes', async (t) => {
+  const p = await pair(t);
+  const { source, mirror } = p;
+  const a = await publish(source, Buffer.from('common'), 'a.bin');
+  const annotate = (f, label) =>
+    call(f, 'PUT', `/artifacts/${a}/annotations`, {
+      expectedRevision: 0,
+      value: { labels: [label], metadata: {}, collections: [] },
+    });
+  const { path: vault } = await newVault(t);
+  const captured = await runBackup(
+    ['capture', '--vault', vault, '--idempotency-key', 'mirror-restore'],
+    sourceEnv(source),
+  );
+  assert.equal(captured.code, 0, captured.stdout + captured.stderr);
+  const point = record(captured, 'backup.capture.completed').pointId;
+  await publish(source, Buffer.from('first timeline'), 'old.bin');
+  await annotate(source, 'old');
+  await p.settle();
+  const before = (await call(source, 'GET', '/changes')).json();
+  const { port } = source.app.server.address();
+  await source.app.close();
+
+  const database = await temporaryDatabase(t);
+  const dataDirectory = await scratch(t, 'mirror-restore', 'storage');
+  const restored = await runBackup(
+    ['restore', '--vault', vault, '--point', point, '--storage', dataDirectory, '--yes'],
+    { ARKVORY_RESTORE_DATABASE_URL: database.url },
+  );
+  assert.equal(restored.code, 0, restored.stdout + restored.stderr);
+  const app = await createServer({ ...source.config, databaseUrl: database.url, dataDirectory });
+  database.release(() => app.close());
+  await app.listen({ host: '127.0.0.1', port });
+  const next = { app, headers: source.headers };
+  const bytes = Buffer.from('second timeline');
+  const b = await publish(next, bytes, 'new.bin');
+  await annotate(next, 'new');
+  const after = (await call(next, 'GET', '/changes')).json();
+  assert.equal(after.head, before.head);
+  assert.deepEqual(after.items.at(-1), before.items.at(-1));
+  assert.notDeepEqual(after.items.at(-2), before.items.at(-2));
+  await p.settle();
+  assert.deepEqual(await content(mirror, `/artifacts/${b}/content`), bytes);
+  assert.deepEqual((await call(mirror, 'GET', `/artifacts/${a}/annotations`)).json().labels, [
+    'new',
+  ]);
+  assert.notEqual(after.epoch, before.epoch);
+  assert.equal(
+    (await new PostgresMirrorState(p.catalog.pool).load('releases')).sourceEpoch,
+    after.epoch,
+  );
+  assert.equal((await call(mirror, 'GET', '/mirror')).json().caughtUp, true);
+});
 
 test('a version promoted into the mirrored repository resolves as a package on the mirror', async (t) => {
   const p = await pair(t);

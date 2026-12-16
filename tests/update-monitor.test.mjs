@@ -289,3 +289,107 @@ test('the hub settings reach the snapshot and an administrator answers the stati
   assert.equal(host.channel, 'beta');
   assert.equal(host.statistics, true);
 });
+test('changing the channel, source or pin invalidates the previously approved release', async () => {
+  const active = { ...state, automatic: true };
+  const hub = { statistics: false, statisticsAsked: null, channel: 'beta', source: '1'.repeat(64) };
+  for (const change of [{ channel: 'stable' }, { source: '2'.repeat(64) }, { pin: '1.0.0' }]) {
+    const f = fixture(active);
+    const offered = await monitorUpdates(
+      active,
+      f.snapshot,
+      null,
+      '2026-09-26T02:50:00.000Z',
+      f.port,
+      hub,
+    );
+    f.port.resolve = async () => release;
+    const changed = await monitorUpdates({ ...active, ...change }, offered, null, now, f.port, {
+      ...hub,
+      ...change,
+    });
+    assert.notEqual(changed.latest?.version, next.version);
+    assert.ok(!f.events.some(Array.isArray));
+  }
+});
+
+test('manual and timed installation revalidate withdrawn or changed bytes, and fail closed offline', async () => {
+  for (const manual of [true, false]) {
+    for (const replacement of [
+      release,
+      { ...next, schema: 16 },
+      { ...next, archiveSha256: 'd'.repeat(64) },
+      null,
+    ]) {
+      const active = { ...state, automatic: true },
+        f = fixture(active);
+      const offer = await monitorUpdates(
+        active,
+        f.snapshot,
+        null,
+        '2026-09-26T02:50:00.000Z',
+        f.port,
+      );
+      f.port.resolve = async () => {
+        if (!replacement) throw Error('offline');
+        return replacement;
+      };
+      const request = manual
+        ? {
+            id: randomUUID(),
+            expectedRevision: offer.revision,
+            kind: 'apply',
+            version: next.version,
+            sha256: next.archiveSha256,
+          }
+        : null;
+      const result = await monitorUpdates(active, offer, request, now, f.port);
+      assert.ok(!f.events.some(Array.isArray));
+      assert.equal(result.currentVersion, state.current.version);
+      if (!replacement) assert.equal(result.error, 'check_failed');
+    }
+  }
+});
+
+test('privacy and schedule changes never reauthorize a stale candidate after a failed check', async () => {
+  const active = { ...state, automatic: true },
+    f = fixture(active);
+  const offer = await monitorUpdates(active, f.snapshot, null, '2026-09-26T02:50:00.000Z', f.port);
+  f.port.resolve = async () => {
+    throw Error('offline');
+  };
+  f.port.statistics = async () => ({ statistics: false, statisticsAsked: now, channel: 'stable' });
+  const failed = await monitorUpdates(
+    active,
+    offer,
+    { id: randomUUID(), expectedRevision: offer.revision, kind: 'check' },
+    now,
+    f.port,
+  );
+  for (const cmd of [
+    { kind: 'statistics', enabled: false },
+    { kind: 'configure', automatic: true, hourUTC: 3 },
+  ]) {
+    const configured = await monitorUpdates(
+      active,
+      failed,
+      { ...cmd, id: randomUUID(), expectedRevision: failed.revision },
+      now,
+      f.port,
+    );
+    assert.equal(configured.error, 'check_failed');
+    assert.equal(configured.latest, null);
+    await monitorUpdates(active, configured, null, now, f.port);
+    assert.ok(!f.events.some((e) => Array.isArray(e) && e[0] === 'apply'));
+  }
+});
+test('approval binds the schema and the UTC window as well as the version and archive', async () => {
+  const active = { ...state, automatic: true };
+  const f = fixture(active);
+  const args = [];
+  f.port.apply = async (...fields) => {
+    args.push(fields);
+    return { ...active, current: next };
+  };
+  await monitorUpdates(active, f.snapshot, null, now, f.port);
+  assert.deepEqual(args, [[next.version, next.archiveSha256, next.schema, '2026-09-26T03']]);
+});

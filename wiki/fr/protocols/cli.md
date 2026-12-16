@@ -8,14 +8,26 @@ title: Ligne de commande (arkvoryctl)
 
 ## Installation {#install}
 
-| Système                                                    | Paquet                      | Comment l’installer                                                                                                                                                 |
-| ---------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11, Windows Server 2019+ (x64)                  | `Arkvory-CLI-Setup-x64.exe` | Exécutez-le. Il s’installe pour l’utilisateur courant, sans droits d’administrateur, et ajoute `arkvoryctl` au `PATH` de l’utilisateur. Ouvrez un nouveau terminal. |
-| Debian, Ubuntu (x64)                                       | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                                          |
-| Fedora, distributions compatibles RHEL (x64)               | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                         |
-| Tout système avec Node.js 24 (par exemple un runner de CI) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                                      |
+| Système                                                    | Paquet                      | SHA-256                  | Comment l’installer                                                                                                                                                 |
+| ---------------------------------------------------------- | --------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11, Windows Server 2019+ (x64)                  | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | Exécutez-le. Il s’installe pour l’utilisateur courant, sans droits d’administrateur, et ajoute `arkvoryctl` au `PATH` de l’utilisateur. Ouvrez un nouveau terminal. |
+| Debian, Ubuntu (x64)                                       | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                                          |
+| Fedora, distributions compatibles RHEL (x64)               | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                         |
+| Tout système avec Node.js 24 (par exemple un runner de CI) | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                                                                                      |
 
-Les paquets natifs incluent leur propre Node.js. Le fichier unique `arkvoryctl.mjs` n’a aucune dépendance npm. Prenez les fichiers dans une version fiable de `ProAnima/Arkvory` et comparez leur SHA-256 avec `release-checksums.json`. Les paquets ARM64 ne sont pas encore disponibles. Pour mettre à jour, installez une version stable plus récente. La désinstallation conserve vos profils, vos fichiers de clés et vos points de contrôle.
+Les paquets natifs incluent leur propre Node.js. Le fichier unique `arkvoryctl.mjs` n’a aucune dépendance npm. Téléchargez les fichiers d’une version fiable de `ProAnima/Arkvory` et comparez chaque SHA-256 avec l’inventaire indiqué sur la même ligne. Les paquets ARM64 ne sont pas encore disponibles. Pour mettre à jour, installez une version stable plus récente. La désinstallation conserve vos profils, vos fichiers de clés et vos points de contrôle.
+
+**Vérification avant l’installation**
+
+Le SHA-256 seul ne confirme pas l’identité de l’éditeur. Pour les nouvelles versions, la clé Ed25519 intégrée vérifie la signature `release-inventory.json.sig` de l’inventaire `release-inventory.json`. La version 0.8.0 ne fournit pas d’inventaire signé de l’ensemble des fichiers.
+
+Placez exactement les 22 fichiers de la version dans `RELEASE_DIR`. Dans une copie distincte et fiable du code au commit correspondant, exécutez `npm ci` puis `npm run build`. Remplacez `X.Y.Z` par la version attendue sans `v` et `COMMIT` par l’identifiant complet du commit sur 40 caractères. En cas d’échec, interrompez l’installation.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+Les nouveaux programmes d’installation Windows exigent Authenticode. Dans les propriétés du fichier EXE, vérifiez la validité de la signature et l’identité de l’éditeur attendu. Les EXE de la version 0.8.0 n’ont pas de signature Authenticode.
 
 ## Se connecter à un serveur {#connect-to-a-server}
 

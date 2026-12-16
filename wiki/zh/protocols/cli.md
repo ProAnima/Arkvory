@@ -8,14 +8,26 @@ title: 命令行（arkvoryctl）
 
 ## 安装 {#install}
 
-| 系统                                         | 软件包                      | 安装方式                                                                                          |
-| -------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------- |
-| Windows 10/11、Windows Server 2019+（x64）   | `Arkvory-CLI-Setup-x64.exe` | 运行它。它为当前用户安装，无需管理员权限，并把 `arkvoryctl` 添加到用户的 `PATH`。请打开新的终端。 |
-| Debian、Ubuntu（x64）                        | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                        |
-| Fedora、兼容 RHEL 的发行版（x64）            | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                       |
-| 任何装有 Node.js 24 的系统（例如 CI runner） | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                    |
+| 系统                                         | 软件包                      | SHA-256                  | 安装方式                                                                                          |
+| -------------------------------------------- | --------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| Windows 10/11、Windows Server 2019+（x64）   | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | 运行它。它为当前用户安装，无需管理员权限，并把 `arkvoryctl` 添加到用户的 `PATH`。请打开新的终端。 |
+| Debian、Ubuntu（x64）                        | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                        |
+| Fedora、兼容 RHEL 的发行版（x64）            | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                       |
+| 任何装有 Node.js 24 的系统（例如 CI runner） | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                    |
 
-原生软件包自带 Node.js。单文件 `arkvoryctl.mjs` 没有 npm 依赖。请从 `ProAnima/Arkvory` 的可信发行版获取这些文件，并把它们的 SHA-256 与 `release-checksums.json` 比对。暂无 ARM64 软件包。要更新，请安装较新的稳定版。卸载时会保留您的配置文件、密钥文件和检查点。
+原生软件包自带 Node.js。单文件 `arkvoryctl.mjs` 没有 npm 依赖。请从 `ProAnima/Arkvory` 的可信发行版获取文件，对照表格中同一行的清单核对各文件的 SHA-256。暂无 ARM64 软件包。要更新，请安装较新的稳定版。卸载时会保留您的配置文件、密钥文件和检查点。
+
+**安装前验证**
+
+仅凭 SHA-256 无法确认发布者身份。新版本使用内置的 Ed25519 发布密钥验证清单 `release-inventory.json` 的签名 `release-inventory.json.sig`。0.8.0 版没有整个发行包的签名清单。
+
+在 `RELEASE_DIR` 中仅放入该版本的 22 个发布文件。在单独的可信源码目录中检出相应的提交，运行 `npm ci` 和 `npm run build`。将 `X.Y.Z` 替换为不含 `v` 的预期版本号，将 `COMMIT` 替换为完整的 40 位提交 ID。验证失败时请停止安装。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+新版 Windows 安装程序必须具有 Authenticode 签名。请在 EXE 属性中检查签名是否有效，发布者是否符合预期。0.8.0 版的 EXE 没有 Authenticode 签名。
 
 ## 连接到服务器 {#connect-to-a-server}
 

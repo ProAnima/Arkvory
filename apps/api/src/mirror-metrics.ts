@@ -73,7 +73,7 @@ export class MirrorMetrics {
     );
     gauge(
       'arkvory_mirror_failing',
-      'Mirror synchronization: 1 while the last attempt failed, 0 otherwise.',
+      'Mirror synchronization: 1 on failure, a stale feed check or an offline worker, 0 otherwise.',
       // A restored source being read again is no failure: the alert would page for a long seed.
       (entry) =>
         entry.state

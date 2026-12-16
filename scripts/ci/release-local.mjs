@@ -1,9 +1,10 @@
+import { publisher } from '../windows-publisher.mjs';
 import { fileURLToPath } from 'node:url';
 import { access, copyFile, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { nativeFiles, verifyNativeFiles } from '../native-files.mjs';
 import { releaseFiles, verifyReleaseFiles } from '../release-files.mjs';
-import { signDirectory, signingKeyFile } from '../release-signing.mjs';
+import { signVerifiedDraft, signingKeyFile } from '../release-signing.mjs';
 import { githubSource } from '../release-admission.mjs';
 import { ciAdmission, ghRequest } from './ci-admission.mjs';
 import { admitRelease } from './evidence.mjs';
@@ -65,7 +66,7 @@ async function githubCi(commit, strict) {
   });
 }
 
-async function acceptCandidate(output, signal) {
+async function acceptCandidate(output, signal, dryRun) {
   const windowsNative = `${output}-native-win32`;
   const linuxNative = `${output}-native-linux`;
   const { evidence } = await runLocalCi(root, {
@@ -76,7 +77,11 @@ async function acceptCandidate(output, signal) {
     laneOptions: {
       windows: {
         gates: ['deployment', 'deployment-containers', 'native-package'],
-        env: { ARKVORY_RELEASE_ARTIFACT: output, ARKVORY_NATIVE_ARTIFACT: windowsNative },
+        env: {
+          ARKVORY_RELEASE_ARTIFACT: output,
+          ARKVORY_NATIVE_ARTIFACT: windowsNative,
+          ARKVORY_SIGN_NATIVE: dryRun ? '0' : '1',
+        },
       },
       'linux-system': {
         gates: ['deployment', 'deployment-services', 'native-install'],
@@ -106,15 +111,9 @@ async function assemble(output, version, commit, native) {
 }
 
 /** A rehearsal without the key on this machine still runs; a real release cannot. */
-async function sign(output, dryRun) {
-  try {
-    await access(signingKeyFile());
-  } catch {
-    if (!dryRun) throw new Error(`No release signing key: ${signingKeyFile()}`);
-    process.stdout.write('Warning (rehearsal): no signing key; the release is not signed\n');
-    return [];
-  }
-  return signDirectory(output);
+async function sign(output, dryRun, version, commit) {
+  if (dryRun) return [];
+  return signVerifiedDraft(output, version, commit);
 }
 
 async function main(options) {
@@ -129,6 +128,10 @@ async function main(options) {
   const { commit, tag, warnings } = await releasePreconditions(root, options.version, output, {
     strict: !options.dryRun,
   });
+  if (!options.dryRun) {
+    await access(signingKeyFile());
+    publisher('preflight');
+  }
   const ci = await githubCi(commit, !options.dryRun);
   for (const warning of [...warnings, ...ci.problems])
     process.stdout.write(`Warning (rehearsal): ${warning}\n`);
@@ -137,10 +140,10 @@ async function main(options) {
   if (!options.dryRun && !evidence.releasable)
     throw new Error('Release is not admissible: local gates and GitHub CI must both pass');
   await npm(root, ['run', 'release:package', '--', options.version, output], { signal });
-  const acceptance = await acceptCandidate(output, signal);
+  const acceptance = await acceptCandidate(output, signal, options.dryRun);
   const files = await assemble(output, options.version, commit, acceptance.native);
   // Installations accept only releases signed with a built-in key (ADR 0060).
-  const signed = await sign(output, options.dryRun);
+  const signed = await sign(output, options.dryRun, options.version, commit);
   const notes = resolve(root, 'artifacts', `${name}-release-notes.md`);
   const proof = resolve(root, 'artifacts', `${name}-evidence`);
   await mkdir(proof, { recursive: true });
@@ -149,16 +152,19 @@ async function main(options) {
     evidenceFile,
     JSON.stringify({ release: evidence, acceptance: acceptance.evidence }, null, 2) + '\n',
   );
-  await writeFile(notes, releaseNotes(options.version, evidence, acceptance.evidence));
+  await writeFile(
+    notes,
+    releaseNotes(options.version, evidence, acceptance.evidence, !options.dryRun),
+  );
   const details = { tag, commit, version: options.version, notesFile: notes };
   if (options.dryRun) {
     process.stdout.write(`\nDry run: tested assets in ${output}\nNotes: ${notes}\n`);
     process.stdout.write(
-      `Would run: ${draftCommand(details)} (+${files.length + signed.length + 1} assets)\n`,
+      `Would run: ${draftCommand(details)} (+${files.length + signed.length} assets)\n`,
     );
     return;
   }
-  const url = createDraft(root, { ...details, files: [...files, ...signed, evidenceFile] });
+  const url = createDraft(root, { ...details, files: [...files, ...signed] });
   process.stdout.write(`\nDraft release prepared: ${url}\nReview it on GitHub, then publish.\n`);
 }
 

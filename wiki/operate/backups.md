@@ -161,14 +161,11 @@ The schedule follows these rules:
 
 Retention keeps the newest restore point of each of the last N local days, of each of the last N ISO weeks and of each of the last N months, counted in the time zone of the plan. The three groups are united, so 7, 4 and 6 keep at most 17 points, and usually fewer.
 
-Retention always keeps:
+Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.
 
-- Pinned points.
-- The newest point, so at least one point always remains.
+Pending or failed checks never displace a verified point. Points of other installations stay untouched. Ask the agent to verify points discovered after a catalog rebuild.
 
-Retention never deletes a point that failed verification, and never touches points of another installation in the same vault.
-
-After each backup, the agent queues retention as a separate job. You can also select [[ui:backupRetentionApply]]. The console first shows which points stay and which are removed. A removal cannot be undone. The agent then deletes the point and, afterwards, the files that no remaining point needs. If the vault contains a damaged point (a point directory without `COMMITTED` or with an invalid manifest), removal stops with `invalid_manifest`. Leave the vault as it is, find the cause, then remove the damaged directory by hand.
+After each backup the agent queues retention. For a manual run, choose [[ui:backupRetentionApply]] and review the IDs. Removal is permanent. The agent finishes deletions already recorded and stops new deletions with `invalid_manifest` if a manifest is invalid or `COMMITTED` is unexpectedly missing. Preserve the vault while investigating.
 
 Backup retention does not change the retention of builds in your repositories. See [Storage](./storage).
 

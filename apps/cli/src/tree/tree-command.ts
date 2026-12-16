@@ -12,6 +12,7 @@ import { upload } from '../upload.js';
 import { archiveSource, serverEntries, tocSource } from './tree-source.js';
 import type { TreeSource } from './tree-source.js';
 import { emptyTarget, extractTree, repairTree, shown, compareTree, syncTree } from './tree-sync.js';
+import { recoverTree } from './tree-swap.js';
 import { treeFiles, writeTreeArchive } from './zip-write.js';
 
 export interface TreeConnection {
@@ -153,26 +154,32 @@ export async function treeCommand(
   validateCommand(args, 4);
   const id = word(args, 2);
   const root = await target(word(args, 3));
-  if (operation === 'verify') {
-    return withSource(connected, id, root, signal, progress, true, async (source) => {
-      const result = shown((await compareTree(source, root, signal)).report);
-      return rendered({ artifact: id, path: root, ...result }, !result.ok);
-    });
-  }
-  if (operation === 'repair')
-    return withSource(connected, id, root, signal, progress, true, async (source) => ({
-      artifact: id,
-      path: root,
-      ...(await repairTree(source, root, signal)),
-    }));
-  if (operation !== 'pull') throw new CliError('unknown_command');
-  // An empty target always takes the whole archive (variant A); a full one is synchronized.
-  const empty = await emptyTarget(root);
-  return withSource(connected, id, root, signal, progress, !empty, async (source) => ({
-    artifact: id,
-    path: root,
-    ...(source.mode === 'toc'
-      ? await syncTree(source, root, signal)
-      : await extractTree(source, root, signal)),
-  }));
+  if (!['verify', 'repair', 'pull'].includes(operation)) throw new CliError('unknown_command');
+  return exclusive(
+    join(dirname(root), `.${basename(root)}.arkvory-pull`),
+    async () => {
+      if (operation !== 'verify') await recoverTree(root);
+      const empty = await emptyTarget(root);
+      if (operation === 'verify') {
+        return withSource(connected, id, root, signal, progress, true, async (source) => {
+          const result = shown((await compareTree(source, root, signal)).report);
+          return rendered({ artifact: id, path: root, ...result }, !result.ok);
+        });
+      }
+      if (operation === 'repair')
+        return withSource(connected, id, root, signal, progress, true, async (source) => ({
+          artifact: id,
+          path: root,
+          ...(await repairTree(source, root, signal)),
+        }));
+      return withSource(connected, id, root, signal, progress, !empty, async (source) => ({
+        artifact: id,
+        path: root,
+        ...(source.mode === 'toc'
+          ? await syncTree(source, root, signal)
+          : await extractTree(source, root, signal)),
+      }));
+    },
+    true,
+  );
 }

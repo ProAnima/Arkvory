@@ -30,6 +30,8 @@ export interface UpdateSnapshot {
    */
   statisticsAsked?: string | null;
   /** The hub's update channel of this installation; absent from older updaters. */
+  /** Opaque identity of the configured update feed, without its address or credentials. */
+  source?: string;
   channel?: 'stable' | 'beta';
 }
 export type UpdateRequest = { id: string; expectedRevision: number } & (
@@ -132,6 +134,7 @@ export function readUpdateSnapshot(value: unknown): UpdateSnapshot {
     lastAttemptDay: day,
     lastRequestId: r['lastRequestId'] === null ? null : id(r['lastRequestId']),
     ...('statistics' in r ? { statistics: bool(r['statistics']) } : {}),
+    ...('source' in r ? { source: digest(r['source']) } : {}),
     ...('channel' in r ? { channel: channelOf(r['channel']) } : {}),
     ...('statisticsAsked' in r
       ? { statisticsAsked: r['statisticsAsked'] === null ? null : date(r['statisticsAsked']) }

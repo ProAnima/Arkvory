@@ -1,3 +1,4 @@
+import { publisher, shouldSignNative } from './windows-publisher.mjs';
 import { mkdir, mkdtemp, cp, copyFile, readFile, readdir, writeFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -37,6 +38,8 @@ else if (process.platform === 'linux' && process.arch === 'x64') {
   );
   files.push(...(await linuxClient(source, stage, output, release)));
 } else throw Error('Native packaging supports Windows/Linux x64');
+// Sign before computing hashes. A development build can run without the publisher key.
+if (process.platform === 'win32' && shouldSignNative(source, output)) publisher('sign', output);
 const hashes = {};
 for (const name of files) hashes[name] = await sha256(join(output, name));
 await writeFile(

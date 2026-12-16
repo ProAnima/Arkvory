@@ -28,7 +28,13 @@ import type {
 import { hasCode, syncDirectory } from './fs-durability.js';
 import { canonicalPath } from './vault-paths.js';
 import { missing, publishPoint, readDocument, readPoint } from './vault-point-reader.js';
-import { forgetPoint, pruneVault, sharedContentBytes, vaultListing } from './vault-maintenance.js';
+import {
+  checkInventories,
+  forgetPoint,
+  pruneVault,
+  sharedContentBytes,
+  vaultListing,
+} from './vault-maintenance.js';
 import { VaultCipher, encryptedSize } from './vault-crypto.js';
 import type { FileCipher, VaultFileKind } from './vault-crypto.js';
 import { createKeys, listSlots, unlockWith } from './vault-keys.js';
@@ -383,6 +389,13 @@ export class FileVault implements CaptureVault, MaintainedVault {
 
   sharedBytes(point: BackupManifest, previous: BackupManifest, cancellation: Cancellation) {
     return sharedContentBytes(this, point, previous, cancellation);
+  }
+
+  checkInventories(
+    manifests: readonly BackupManifest[],
+    cancellation: Cancellation,
+  ): Promise<void> {
+    return checkInventories(this, manifests, cancellation);
   }
 
   forget(pointId: string): Promise<void> {

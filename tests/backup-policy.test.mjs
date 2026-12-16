@@ -38,6 +38,9 @@ const point = (index, extra = {}) => ({
   id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
   snapshotAt: T0 - index * DAY,
   pinned: false,
+  verifiedAt: T0,
+  verifyError: null,
+  deepVerifiedAt: null,
   ...extra,
 });
 const ids = (list) => list.map((entry) => Number(entry.id.slice(-12)));
@@ -95,6 +98,29 @@ test('pinned and newest points survive any policy; at least one point always rem
     keep: [],
     delete: [],
   });
+});
+
+test('pending and failed points never displace verified backups or the newest deeply checked one', () => {
+  const plan = planRetention(
+    [
+      point(0, { verifiedAt: null }),
+      point(1, { verifyError: 'integrity_mismatch', deepVerifiedAt: T0 }),
+      point(2),
+      point(3, { deepVerifiedAt: T0 - DAY }),
+      point(4, { deepVerifiedAt: T0 }),
+      point(5, { verifiedAt: null }),
+    ],
+    { daily: 0, weekly: 0, monthly: 0 },
+    'UTC',
+  );
+  assert.deepEqual(
+    plan.keep.map((p) => [p.id, p.reasons]),
+    [
+      [point(2).id, ['newest']],
+      [point(3).id, ['deep']],
+    ],
+  );
+  assert.deepEqual(ids(plan.delete), [4]);
 });
 
 test('plan updates report every invalid member with a JSON Pointer and no values', () => {

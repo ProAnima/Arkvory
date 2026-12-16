@@ -11,7 +11,7 @@ description: 크기와 관계없는 파일을 보내고 가져오며, 중단된 
 
 ## 파일 업로드 {#upload}
 
-모든 업로드는 같은 단계를 거칩니다. 클라이언트가 파일 전체의 SHA-256을 계산하고 파일 이름, 크기, 체크섬과 함께 업로드 세션을 시작합니다. 파일을 파트로 나누어 전송합니다. 모든 파트가 도착하면 서버가 이를 조립하고, 체크섬을 확인한 다음 파일을 변경 불가능한 아티팩트로 게시합니다.
+일반적인 분할 업로드는 다음과 같이 진행됩니다. 클라이언트가 파일 전체의 SHA-256을 계산하고 파일 이름, 크기, 체크섬과 함께 업로드 세션을 시작합니다. 파일을 파트로 나누어 전송합니다. 모든 파트가 도착하면 서버가 이를 조립하고, 체크섬을 확인한 다음 파일을 변경 불가능한 아티팩트로 게시합니다.
 
 ### 콘솔에서 {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume`은 서버에 없는 파트를 보내고 업로드를 완료합니다. Node.js에서 해싱하는 전체 예제는 [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js)에 있습니다.
+`resume`은 서버에 없는 파트를 보내고 업로드를 완료합니다. 확장 기능이 전체 파일의 수신을 확인하고 일반 파트가 없으면 SDK가 서버에 바로 검증과 게시를 요청합니다. Node.js에서 해싱하는 전체 예제는 [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js)에 있습니다.
 
 ### HTTP API 사용 {#upload-http}
 
@@ -95,6 +95,8 @@ curl -X POST "$ARKVORY/api/v1/repositories/releases/uploads/$ID/complete" \
 **콘솔.** 열려 있는 탭에서는 [[ui:pause]] 후 [[ui:startUpload]]를 다시 선택합니다. 탭을 닫은 뒤에는 업로드 ID를 보관하세요. [[ui:resumeTitle]]을 펼치세요: [[ui:uploadId]] 필드는 업로드가 실행되는 동안 ID를 표시합니다. 나중에 같은 파일을 선택하고 그곳에 ID를 입력한 다음 [[ui:startUpload]]를 선택하세요. 콘솔이 파트를 파일과 비교합니다. 파일이 다르면 중지하고 알려 줍니다. [[ui:newUpload]]는 두 필드를 지우고 새 업로드를 시작합니다.
 
 [[ui:idempotency]] 필드는 두 번째 복귀 수단입니다. 콘솔이 스스로 채웁니다. 같은 파일에 같은 키를 사용하면 두 번째 세션이 아니라 같은 세션을 반환합니다.
+
+이미 게시된 ID라도 콘솔은 저장소, 파일 이름, 크기 및 SHA-256을 확인합니다. 성공하면 선택한 파일, ID와 키를 지웁니다. 일시 중지하거나 응답을 받지 못하면 재시도를 위해 유지합니다.
 
 **arkvoryctl.** 같은 옵션으로 같은 명령을 실행하세요. 클라이언트는 첫 요청 전에 원본 파일 옆에, 또는 `--state`로 지정한 파일에 체크포인트 `<file>.arkvory-upload.json`을 저장했습니다. 같은 바이트를 새 아티팩트로 게시하려면 새 `--state`를 사용하세요. CI에서는 재시도하는 동안 원본 파일과 상태 폴더를 유지하세요. 파일, 서버, 리포지토리 또는 옵션이 바뀌면 `checkpoint_mismatch`(종료 코드 6)가 발생합니다.
 

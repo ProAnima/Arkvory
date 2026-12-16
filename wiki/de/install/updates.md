@@ -31,7 +31,7 @@ Die alte Version bleibt in `releases/`. Alle Daten, Schlüssel und die Konfigura
 
 Melden Sie sich als Administrator in der Konsole an und öffnen Sie [[ui:updates]]. Die Seite zeigt [[ui:updateCurrent]], [[ui:updateLatest]] und [[ui:updateChecked]]. Wählen Sie [[ui:updateCheck]], um jetzt den Hub zu fragen. Nachdem Sie sich angemeldet haben, zeigt Ihnen ein Banner mit [[ui:updateOpen]], wann ein neueres Release existiert.
 
-Wenn eine Prüfung fehlschlägt, zum Beispiel ohne Netzwerkzugang, behält die Seite das zuletzt gefundene Release und markiert es als möglicherweise veraltet. Die Prüfung wird nach 6 Stunden erneut versucht, oder wenn Sie [[ui:updateCheck]] wählen.
+Nach einer fehlgeschlagenen Prüfung oder einem Wechsel von Kanal oder Quelle verwirft der Updater das bisherige Angebot. Normalerweise prüft er alle 6 Stunden. Für eine sofortige Prüfung wählen Sie [[ui:updateCheck]].
 
 Auf dem Server zeigt `arkvory status --root <root>` die installierte Version, die Einstellung für automatische Updates und das Anheften.
 
@@ -67,12 +67,12 @@ Schalten Sie automatische Updates auf einem von drei Wegen ein:
 
 Schalten Sie sie über die Konsole oder `arkvory configure --root <root> --disable-updates` aus.
 
-| Regel             | Wert                                                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Fenster           | Die gewählte UTC-Stunde. Standard ist 03:00 bis 03:59 UTC. Nur die Konsole legt die Stunde fest                         |
-| Versuche          | Höchstens einer pro UTC-Tag, ob er gelingt oder fehlschlägt. Ein verpasstes Fenster wird nicht später am Tag nachgeholt |
-| Übersprungen wenn | Die Version ist angeheftet, die letzte Prüfung ist fehlgeschlagen, oder es ist kein neueres Release bekannt             |
-| Release           | Das neueste Release, das der Hub bei der letzten Prüfung freigegeben hat                                                |
+| Regel             | Wert                                                                                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fenster           | Die gewählte UTC-Stunde. Standard ist 03:00 bis 03:59 UTC. Nur die Konsole legt die Stunde fest                                                                  |
+| Versuche          | Höchstens einer pro UTC-Tag, ob er gelingt oder fehlschlägt. Ein verpasstes Fenster wird nicht später am Tag nachgeholt                                          |
+| Übersprungen wenn | Die Version ist angeheftet, die letzte Prüfung ist fehlgeschlagen, oder es ist kein neueres Release bekannt                                                      |
+| Release           | Die Quelle muss dasselbe Release im Zeitfenster und nochmals vor dem Dienststopp bestätigen. Ist die gewählte UTC-Stunde dann vorbei, laufen die Dienste weiter. |
 
 Planen Sie Ihre Backups außerhalb des Update-Fensters. Ein Update stoppt den Backup-Agent, und ein laufendes Backup wird unterbrochen und erneut in die Warteschlange gestellt.
 
@@ -82,12 +82,14 @@ Ein Update, das das Datenbankschema nicht ändert, erstellt kein Backup. Verlass
 
 Ein Release, das das Datenbankschema ändert, wird nur hinter einem frischen, verifizierten Backup installiert. Der Updater tut dies, während die Dienste noch laufen:
 
-1. Er bittet den Backup-Agent um ein neues Backup und wartet, bis das Backup erstellt und geprüft ist. Er wartet bis zu 6 Stunden. Die Konsole zeigt während dieser Zeit, dass das Release installiert wird.
-2. Erst dann stoppt er die Dienste, migriert die Datenbank und startet die neue Version.
+1. Der Updater fordert ein neues Backup an, wartet auf die Strukturprüfung und heftet den Wiederherstellungspunkt an. Für alle drei Schritte zusammen gilt eine Frist von 6 Stunden.
+2. Der Updater prüft erneut den Backup-Speicher und ob derselbe geprüfte Punkt noch angeheftet ist. Erst dann stoppt er die Dienste, migriert die Datenbank und startet die neue Version.
 
 Das Backup braucht drei Dinge: einen verbundenen, verfügbaren Backup-Speicher, einen Backup-Agent, der online ist, und mindestens ein Backup, das früher abgeschlossen wurde. Das erste vollständige Backup von mehreren Terabyte ist geplante Arbeit, nie ein Nebeneffekt eines Updates. Wenn eines der drei fehlt, wird das Update **abgelehnt, bevor sich etwas ändert**. Die Dienste laufen weiter, die Konsole zeigt, dass die Installation abgelehnt wurde, und ein automatisches Update versucht es am nächsten Tag erneut. Verbinden Sie den Backup-Speicher und führen Sie das erste Backup aus: siehe [Backups](../operate/backups).
 
-Änderungen, die nach dem Snapshot und vor dem Stoppen der Dienste eintreffen, sind nicht in diesem Backup. Das Backup ist nur wichtig, wenn die neue Version nach ihrer Migration fehlschlägt: siehe [Zurücksetzen und wiederherstellen](#rollback).
+Nach dem Snapshot angenommene Schreibvorgänge fehlen im Wiederherstellungspunkt. Wenn keine bestätigten Daten verloren gehen dürfen (RPO 0), vereinbaren Sie vor dem Update eine Schreibpause. Unterbinden Sie neue Schreibvorgänge und warten Sie, bis laufende abgeschlossen sind. Geben Sie Schreibzugriffe erst nach Prüfung der Installation wieder frei. Der Updater sperrt sie nicht automatisch.
+
+Der Punkt bleibt auch bei einem Abbruch angeheftet. Lösen Sie ihn erst dann manuell, wenn Sie die Installation und einen Ersatzpunkt geprüft haben. Siehe [Zurücksetzen und wiederherstellen](#rollback).
 
 ### Aktualisierung mit einem eigenen Backup {#manual-upgrade}
 
@@ -116,11 +118,11 @@ Ein Absturz oder ein Stromausfall während eines Updates hinterlässt zwei Dinge
 Lief kein Update (das Journal ist abgeschlossen oder fehlt) und läuft der Prozess, der die Sperre hielt, nicht mehr, zum Beispiel eine gestoppte Update-Prüfung oder in einem [Cluster](../operate/cluster) eine Sperre des abgeschotteten Servers, entfernt der nächste Befehl die Sperre selbst und protokolliert eine Warnung.
 
 1. Stoppen Sie den Update-Timer, damit kein neuer Lauf startet. Unter Linux: `sudo systemctl stop arkvory-update.timer`. Unter Windows: `Disable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`. Stoppen Sie bei einer Compose-Installation ohne den Timer Ihre geplante Aufgabe.
-2. Stellen Sie sicher, dass kein Updater-Prozess läuft. Sichern Sie `journal.json` und die Protokolle.
+2. Stellen Sie sicher, dass kein Updater-Prozess läuft. Sichern Sie `journal.json` und die Protokolle. Wurde der Stopp nicht bestätigt (`stop-unconfirmed`), prüfen Sie vor der Wiederherstellung die laufenden Dienste.
 3. Löschen Sie erst dann `operation.lock`.
 4. Führen Sie `arkvory recover --root <root>` aus. Es bewegt sich in die Richtung, die das Journal erlaubt:
-   - Bei einem Update ohne Schemaänderung oder bevor die Migration begonnen hat, kehrt es zur vorherigen Version zurück,
-   - Nachdem die Migration begonnen hat, geht es vorwärts: Es wiederholt die Migration, die gefahrlos wiederholt werden kann, und startet die neue Version.
+   - Bei unverändertem Schema, vor Beginn der Migration oder bei einem laut Journal laufenden Rollback stellt der Befehl die vorherige Version wieder her.
+   - Bei einer laufenden oder abgeschlossenen Schemamigration wiederholt der Befehl die Migration und startet die neue Version.
 5. Prüfen Sie, dass die Dienste bereit sind und ein Testdownload funktioniert. Starten Sie den Timer erneut: `sudo systemctl start arkvory-update.timer`, oder `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 Wenn die Konsolenanfrage, die das Update gestartet hat, noch gespeichert ist, entfernt `arkvory updates-reset --root <root>` sie. Führen Sie es erst aus, nachdem Sie den Zustand geprüft haben. Die Sperre entfernt es nicht.
@@ -182,7 +184,7 @@ Sie alle sind Optionen von `arkvory configure --root <root>` und wirken ohne Neu
 
 ### Wenn der Hub nicht erreichbar ist {#hub-unreachable}
 
-Wenn der Hub nicht antwortet (Netzwerkfehler, Timeout oder ein Serverfehler), liest der Updater stattdessen das neueste stabile Release auf GitHub und protokolliert eine Warnung. Er führt dieselben Signatur- und SHA-256-Prüfungen durch. Eine Ablehnung vom Hub (Status 4xx), eine fehlende Datei oder eine schlechte Signatur ist ein Fehler, und es gibt keinen Rückfall.
+Bei automatischen Updates und Installationen über die Konsole muss die konfigurierte Quelle dieselbe Version, dasselbe Schema und denselben SHA-256 vor der Vorbereitung und erneut vor dem Dienststopp bestätigen. Ist der Hub nicht erreichbar oder zieht er die Freigabe zurück, endet das Update ohne Wechsel zu GitHub. Ein manuell auf dem Server ausgeführtes `arkvory update` kann bei Netzfehlern, Zeitüberschreitungen oder Serverfehlern des Hubs das neueste stabile GitHub-Release verwenden. Eine Ablehnung oder ungültige Signatur verhindert das Update.
 
 Wenn die Releases auf GitHub eine Authentifizierung brauchen, erstellen Sie die Datei `github-token.txt` im Installationsverzeichnis mit einem Token, das den Inhalt des Repositorys lesen kann. Nur Administratoren dürfen die Datei lesen. Der Updater verwendet sie, die Dienste nicht, und sie wird nie als Befehlsoption übergeben. Mit `--hub-off` verwendet der Updater immer GitHub.
 
@@ -197,14 +199,14 @@ Ein Server ohne Internetzugang kann nicht auf Releases prüfen. Die Seite [[ui:u
 3. Führen Sie das Update mit dem absoluten Pfad des Verzeichnisses aus:
 
    ```bash
-   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release
+   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release --require-signature
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release --require-signature
    ```
 
-Der Updater prüft den SHA-256 des Archivs gegen das Manifest. Die Signatur prüft er nur, wenn `arkvory-release.json.sig` neben dem Manifest liegt. Ein lokales Verzeichnis ist Ihre eigene Wahl, daher verlangt das Update die Signatur nicht. Ohne sie ist der Vergleich des Kits mit `release-checksums.json` in Schritt 1 Ihr einziger Herkunftsnachweis. Dieselben Regeln für eine Schemaänderung gelten: Sie brauchen zuerst ein verifiziertes Backup.
+Mit `--require-signature` lehnt der Befehl auf dem Server ein lokales `--artifact` ohne `arkvory-release.json.sig` ab. Ohne diese Option ist die Signatur freiwillig. Der Updater prüft jede mitgelieferte Signatur und vergleicht den SHA-256 des Archivs mit dem Manifest. Ein Schemawechsel erfordert weiterhin ein geprüftes Backup.
 
 Ein natives Paket oder `Arkvory-Setup-x64.exe` enthält sein Release und braucht keinen Internetzugang. Ein Compose-Update baut das Image auf dem Host. Es braucht Docker Hub nur, wenn das Basis-Image `node:24.22.3-bookworm-slim` noch nicht auf dem Host liegt.
 

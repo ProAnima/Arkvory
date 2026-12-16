@@ -116,12 +116,13 @@ function memoryPorts(plan) {
     async forgotten() {
       return new Set([...points.values()].filter((row) => row.forgotten).map((row) => row.id));
     },
-    async forget(_lease, _vaultId, id) {
-      const row = points.get(id);
-      if (!row || row.pinned) return false;
-      catalog.order.push(`mark:${id}`);
-      row.forgotten = true;
-      return true;
+    async forget(_lease, _vaultId, revision, ids) {
+      if (revision !== plan.revision || ids.some((id) => points.get(id)?.pinned !== false))
+        throw new BackupFailure('revision_mismatch', 'Decision changed');
+      for (const id of ids) {
+        catalog.order.push(`mark:${id}`);
+        points.get(id).forgotten = true;
+      }
     },
   };
   const lock = {
@@ -302,6 +303,8 @@ test('retention keeps pins, the newest and damaged points, forgets the rest, the
   const foreign = await point(f.vault, f.identity, [entries[0]], time(0, 6), randomUUID());
   await f.agent.reconcile(lease, never);
   assert.equal(f.ports.catalog.points.size, 5, 'points of another source are not cataloged');
+  for (const manifest of manifests)
+    await f.ports.catalog.verified(lease, manifest.pointId, { depth: 'structural', error: null });
   f.ports.catalog.points.get(manifests[1].pointId).pinned = true;
   f.ports.catalog.points.get(manifests[2].pointId).verifyError = 'blob_mismatch';
   const retention = new ApplyBackupRetention({
@@ -335,6 +338,8 @@ test('a crash between the catalog mark and the vault is completed by the next ap
   const first = await point(f.vault, f.identity, [old], time(0, 1));
   await point(f.vault, f.identity, [await blob(f.vault, 8)], time(0, 2));
   await f.agent.reconcile(lease, never);
+  for (const id of f.ports.catalog.points.keys())
+    await f.ports.catalog.verified(lease, id, { depth: 'structural', error: null });
   let crash = true;
   const vault = new Proxy(f.vault, {
     get(target, name) {

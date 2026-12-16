@@ -40,6 +40,7 @@ const feedOf = (owner, feed, head) => {
 function source(initial = {}) {
   const s = {
     log: [],
+    epoch: 'first',
     artifacts: new Map(
       (initial.artifacts ?? []).map((id) => [id, { id, descriptor: descriptor() }]),
     ),
@@ -60,7 +61,7 @@ function source(initial = {}) {
       const items = feedOf(s, s.feed, s.head).filter(
         (item) => BigInt(item.sequence) > BigInt(after),
       );
-      return { items, head: s.head, next: null };
+      return { items, head: s.head, next: null, epoch: s.epoch };
     },
     artifacts: async (after) => page([...s.artifacts.values()], after),
     packages: async (after) => page(s.packages, after),
@@ -284,6 +285,42 @@ function restore(s, head, feed = []) {
   s.feed = feed;
   s.head = head;
 }
+
+test('a different epoch or a legacy checkpoint restarts the listing even with an identical anchor', async () => {
+  for (const legacy of [false, true]) {
+    const st = states();
+    const t = target();
+    const s = source({ head: '3', artifacts: ['a'] });
+    await settle(mirror(s, t, st));
+    if (legacy) st.rows.set('releases', { ...st.rows.get('releases'), sourceEpoch: null });
+    s.epoch = 'second';
+    s.artifacts.set('b', { id: 'b', descriptor: descriptor() });
+    const sync = mirror(s, t, st);
+    assert.equal(await sync.step(never), 'progress');
+    assert.equal(st.rows.get('releases').phase, 'seeding');
+    await settle(sync);
+    assert.equal(t.present.has('b'), true);
+    assert.equal(st.rows.get('releases').sourceEpoch, 'second');
+  }
+});
+
+test('an epoch change during application of the final event cannot mark the old page synced', async () => {
+  const s = source({ artifacts: ['a'], head: '1' });
+  const st = states();
+  const t = target();
+  const sync = mirror(s, t, st);
+  await settle(sync);
+  s.head = '2';
+  s.feed = [{ sequence: '2', action: 'annotations.replace', artifactId: 'a', detail: null }];
+  t.port.annotate = async () => {
+    s.epoch = 'second';
+    s.artifacts.set('b', { id: 'b', descriptor: descriptor() });
+  };
+  await sync.step(never);
+  assert.equal(st.rows.get('releases').errorCode, 'mirror_source_behind');
+  await settle(sync);
+  assert.ok(t.present.has('b'));
+});
 
 test('a restored source whose new entries passed the cursor is recognised by the entry at the cursor', async () => {
   const st = states();

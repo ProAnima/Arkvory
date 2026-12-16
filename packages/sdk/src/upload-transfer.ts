@@ -6,7 +6,13 @@ import { repositoryPath } from './http-transport.js';
 import type { transferPolicy } from './transfer.js';
 import type { UploadsApi } from './uploads-api.js';
 import { TransferExtensions } from './transfer-extensions.js';
-import { extensionUpload, publishedAsRequested } from './upload-extension.js';
+import {
+  extensionUpload,
+  publishedAsRequested,
+  sameUpload,
+  verifyUploadSource,
+} from './upload-extension.js';
+import type { PreparedUpload } from './upload-extension.js';
 
 const MIN_PART_BYTES = 8 * 1024 ** 2;
 const MAX_PART_BYTES = 1024 ** 3;
@@ -24,20 +30,26 @@ export class UploadTransfer {
     repository: string,
     id: string,
     file: Blob,
-    options: TransferOptions & { onProgress?: (bytes: number) => void } = {},
+    options: TransferOptions & {
+      onProgress?: (bytes: number) => void;
+      /** Local descriptor freshly hashed for this exact Blob. Never pass a server receipt. */
+      prepared?: PreparedUpload;
+    } = {},
   ) {
     const attempts = new TransferAttempts(this.policy, options);
     const upload = await attempts.run((signal) => this.uploads.status(repository, id, signal));
-    if (Number(upload.descriptor.size) !== file.size)
-      throw new ArkvoryClientError('size_mismatch', 'File size differs from upload');
-    if (upload.status === 'available') return upload;
-    if (upload.status !== 'pending')
+    if (upload.status !== 'pending' && upload.status !== 'available')
       throw new ArkvoryClientError('upload_cancelled', 'Upload is cancelled');
-    if (file.size === 0)
-      return attempts.run(async (signal) => {
+    await verifyUploadSource(upload, repository, id, file, options.prepared, options.signal);
+    if (upload.status === 'available') return upload;
+    if (file.size === 0) {
+      const empty = await attempts.run(async (signal) => {
         // PUT /content is not replayed after publication; reconcile a lost response first.
         const current = await this.uploads.status(repository, id, signal);
         if (current.status === 'available') return current;
+        sameUpload(current, upload);
+        if (current.status !== 'pending')
+          throw new ArkvoryClientError('upload_cancelled', 'Upload is cancelled');
         return readUpload(
           await this.http.json(
             await this.http.request(
@@ -53,27 +65,36 @@ export class UploadTransfer {
           ),
         );
       });
-    // A transfer extension may deliver the content first (ADR 0079, 5.2); the core way below
-    // then sends only what is missing and completes, and the server verifies the bytes.
-    if (
-      await extensionUpload(this.extensions, {
-        repository,
-        uploadId: id,
-        upload,
-        file,
-        signal: options.signal,
-      })
-    ) {
+      return publishedAsRequested(empty, upload);
+    }
+    const delivered = await extensionUpload(this.extensions, {
+      repository,
+      uploadId: id,
+      upload,
+      file,
+      signal: options.signal,
+    });
+    if (delivered) {
       const current = await attempts.run((signal) => this.uploads.status(repository, id, signal));
       if (current.status === 'available') return publishedAsRequested(current, upload);
+      sameUpload(current, upload);
       if (current.status !== 'pending')
         throw new ArkvoryClientError('upload_cancelled', 'Upload is cancelled');
     }
-    await this.sendParts(repository, id, file, attempts, options);
+    const existing = await attempts.run((signal) => this.uploads.parts(repository, id, signal));
+    // A confirmed recipe with no multipart records already owns the whole object. Any
+    // existing multipart records select the core's assembly path, which requires all parts.
+    const delivery = !delivered ? 'core' : existing.items.length ? 'partial' : 'staged';
+    if (delivery !== 'staged')
+      await this.sendParts(repository, id, file, attempts, options, existing);
     // Assembly may be substantially slower than one bounded part transfer.
-    if (file.size < ASYNC_COMPLETION_BYTES)
-      return attempts.run((signal) => this.uploads.complete(repository, id, signal), 1_800_000);
-    return completeWithWorker(this.uploads, attempts, repository, id, options.signal);
+    const result =
+      file.size < ASYNC_COMPLETION_BYTES
+        ? await attempts.run((signal) => this.uploads.complete(repository, id, signal), 1_800_000)
+        : await completeWithWorker(this.uploads, attempts, repository, id, options.signal);
+    const published = publishedAsRequested(result, upload);
+    if (delivery === 'staged') options.onProgress?.(file.size);
+    return published;
   }
 
   /** Sends every part the server lacks; parts it holds must match the file. */
@@ -83,8 +104,8 @@ export class UploadTransfer {
     file: Blob,
     attempts: TransferAttempts,
     options: TransferOptions & { onProgress?: (bytes: number) => void },
+    existing: Awaited<ReturnType<UploadsApi['parts']>>,
   ) {
-    const existing = await attempts.run((signal) => this.uploads.parts(repository, id, signal));
     const { partBytes } = existing;
     if (
       !Number.isSafeInteger(partBytes) ||

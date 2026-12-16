@@ -161,14 +161,11 @@ O agendamento segue estas regras:
 
 A retenção mantém o ponto de restauração mais recente de cada um dos últimos N dias locais, de cada uma das últimas N semanas ISO e de cada um dos últimos N meses, contados no fuso horário do plano. Os três grupos são unidos, então 7, 4 e 6 mantêm no máximo 17 pontos, e em geral menos.
 
-A retenção sempre mantém:
+A retenção seleciona o ponto verificado mais recente de cada dia, semana e mês no fuso horário do plano. Protege os pontos fixados, o último ponto verificado e o último verificado por completo.
 
-- Os pontos fixados.
-- O ponto mais recente, para que sempre reste pelo menos um ponto.
+Verificações pendentes ou com falha não substituem um ponto verificado. Os pontos de outras instalações permanecem intactos. Após reconstruir o catálogo, peça ao agente para verificar os pontos encontrados.
 
-A retenção nunca exclui um ponto que falhou na verificação e nunca toca nos pontos de outra instalação no mesmo vault.
-
-Depois de cada backup, o agente enfileira a retenção como uma tarefa separada. Você também pode selecionar [[ui:backupRetentionApply]]. O console primeiro mostra quais pontos permanecem e quais são removidos. Uma remoção não pode ser desfeita. Em seguida, o agente exclui o ponto e, depois, os arquivos de que nenhum ponto restante precisa. Se o vault contiver um ponto danificado (um diretório de ponto sem `COMMITTED` ou com um manifesto inválido), a remoção para com `invalid_manifest`. Deixe o vault como está, descubra a causa e só então remova o diretório danificado manualmente.
+Após cada backup, o agente coloca a retenção na fila. Para iniciar manualmente, escolha [[ui:backupRetentionApply]] e confira os IDs. A exclusão é permanente. O agente conclui as exclusões já registradas. Um manifesto inválido ou a ausência inesperada de `COMMITTED` bloqueia novas exclusões com `invalid_manifest`. Mantenha o armazenamento intacto durante a investigação.
 
 A retenção de backups não altera a retenção de builds nos seus repositórios. Consulte [Armazenamento](./storage).
 

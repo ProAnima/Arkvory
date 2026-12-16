@@ -1304,8 +1304,8 @@
     "text": "पुनर्स्थापना बिंदु"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "प्रतिधारण, योजना के समय क्षेत्र के पिछले N स्थानीय दिनों में से हर दिन का नवीनतम बिंदु रखता है, इसी तरह हफ़्तों और महीनों का भी, और साथ में पिन किए गए बिंदु और सबसे नया बिंदु भी। उसी दिन के बाकी बिंदु हटा दिए जाते हैं: जिस बिंदु को रखना ज़रूरी है, उसे पिन करें।"
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "प्रतिधारण योजना के समय क्षेत्र के अनुसार हर दिन, सप्ताह और महीने का नवीनतम सत्यापित बिंदु चुनता है। पिन किए गए बिंदु, नवीनतम सत्यापित बिंदु और पूर्ण सत्यापन में सफल नवीनतम बिंदु सुरक्षित रहते हैं।"
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1830,6 +1830,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "क्या करें"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "बैकग्राउंड सेवा मिरर की कुंजी नहीं पढ़ पा रही है। जाँचें कि फ़ाइल मौजूद है और सेवा खाते को उसे पढ़ने की अनुमति है।"
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "बैकग्राउंड सेवा ऑफ़लाइन है। सेवा और उसके डेटाबेस कनेक्शन की जाँच करें।"
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "बदलावों की फ़ीड की पिछली जाँच का रिकॉर्ड उपलब्ध नहीं है या पुराना है। सेवा का लॉग और स्रोत से कनेक्शन जाँचें।"
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "पहले स्रोत अपडेट करें। इस मिरर के लिए पीढ़ी पहचानकर्ता वाली बदलावों की फ़ीड ज़रूरी है।"
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3760,8 +3776,8 @@
     "text": "चुनी गई फ़ाइल पढ़ी या सत्यापित नहीं की जा सकी। कृपया उसे फिर से चुनें।"
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "स्ट्रीमिंग के साथ सहेजने के लिए HTTPS पर Chrome या Edge आवश्यक है। दूसरे क्लाइंट SDK के ज़रिए डाउनलोड कर सकते हैं।"
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "इस ब्राउज़र में डाउनलोड की गई फ़ाइल सहेजी नहीं जा सकती। Chrome या Edge में HTTPS के ज़रिए कंसोल खोलें या arkvoryctl download या SDK का इस्तेमाल करें।"
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5147,6 +5163,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "सशुल्क मॉड्यूल इसकी जाँच करते हैं; मुफ़्त कोर इसके बिना चलता है।"
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "सक्रियणों की संख्या {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "लाइसेंस में शामिल सुविधाएँ"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "इंस्टॉल किए गए मॉड्यूल और हर लाइसेंस की स्थिति।"
@@ -5854,5 +5878,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "प्रतिधारण की शर्तें बदल गई हैं। पुष्टि करने से पहले सूची फिर से जाँचें।"
   }
 }

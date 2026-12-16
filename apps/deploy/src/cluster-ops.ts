@@ -19,14 +19,34 @@ export interface CheckResult {
 
 const failed = (error: unknown) => (error instanceof Error ? error.message : 'failed');
 
-/** `crm_attribute` exits non-zero for an unset property; Pacemaker then uses its default. */
-async function property(tool: Tool, name: string, fallback: string): Promise<string> {
+/** Only crm_attribute can distinguish an absent property from a failed CIB query. */
+async function property(
+  tool: Tool,
+  name: string,
+  fallback: string,
+  valid: readonly string[],
+): Promise<CheckResult> {
   try {
-    return (
-      await tool('crm_attribute', ['--type', 'crm_config', '--name', name, '--query', '--quiet'])
+    const raw = (
+      await tool('crm_attribute', [
+        '--type',
+        'crm_config',
+        '--name',
+        name,
+        '--query',
+        '--quiet',
+        '--default=__unset__',
+      ])
     ).trim();
+    const unset = raw === '__unset__';
+    const value = unset ? fallback : raw;
+    return {
+      name,
+      ok: valid.includes(value),
+      detail: unset ? `default: ${value}` : value || 'empty value',
+    };
   } catch {
-    return fallback;
+    return { name, ok: false, detail: 'property could not be read' };
   }
 }
 
@@ -44,11 +64,9 @@ export function locatedOn(output: string): string[] {
 }
 
 async function fencingChecks(tool: Tool): Promise<CheckResult[]> {
-  const stonith = await property(tool, 'stonith-enabled', 'true');
-  const policy = await property(tool, 'no-quorum-policy', 'stop');
   const results: CheckResult[] = [
-    { name: 'stonith-enabled', ok: stonith === 'true', detail: stonith },
-    { name: 'no-quorum-policy', ok: policy === 'stop' || policy === 'freeze', detail: policy },
+    await property(tool, 'stonith-enabled', 'true', ['true']),
+    await property(tool, 'no-quorum-policy', 'stop', ['stop', 'freeze']),
   ];
   for (const node of clusterNodes(await tool('crm_node', ['-l']))) {
     const devices = await tool('stonith_admin', ['--list', node]).catch(() => '');
@@ -66,18 +84,38 @@ async function fencingChecks(tool: Tool): Promise<CheckResult[]> {
 }
 
 async function replicationChecks(tool: Tool, resource: string): Promise<CheckResult[]> {
-  const shown = await tool('drbdsetup', ['show', resource]);
+  const shown = await tool('drbdsetup', ['show', '--show-defaults', resource]);
   const volume = volumeState(
     JSON.parse(await tool('drbdsetup', ['status', '--json', resource])),
     resource,
   );
+  // With --show-defaults every connection (including a diskless one) must identify
+  // its negotiated configuration. Missing/extra or mixed declarations fail closed.
+  const config = shown.replace(/"(?:\\.|[^"\\])*"|#[^\n]*/g, '');
+  const networks = Array.from(config.matchAll(/(?:^|[\s{])net\s*\{([^{}]*)\}/g), (m) => m[1] ?? '');
+  const peers = volume.peers?.length ?? 0;
+  const perPeer = (key: 'protocol' | 'fencing', expected: string) => {
+    const values = networks.map((net) => {
+      const options = net
+        .split(';')
+        .map((option) => option.trim().split(/\s+/))
+        .filter((parts) => parts[0] === key);
+      return options.length === 1 && options[0]?.length === 2 ? options[0][1] : 'unreadable';
+    });
+    return {
+      name: 'drbd ' + key,
+      ok: peers > 0 && values.length === peers && values.every((value) => value === expected),
+      detail: `${values.join(', ') || 'unreadable'} (${String(peers)} connections)`,
+    };
+  };
   return [
-    { name: 'drbd quorum', ok: /quorum\s+majority;/.test(shown), detail: 'quorum majority' },
     {
-      name: 'drbd fencing',
-      ok: /fencing\s+resource-and-stonith;/.test(shown),
-      detail: 'fencing resource-and-stonith',
+      name: 'drbd quorum',
+      ok: /(?:^|[\s{;])quorum\s+majority\s*;/.test(config),
+      detail: 'requires quorum majority',
     },
+    perPeer('fencing', 'resource-and-stonith'),
+    perPeer('protocol', 'C'),
     {
       name: 'complete copies',
       ok: volume.copies >= 2,

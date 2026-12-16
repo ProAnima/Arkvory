@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSync } from 'node:crypto';
+import { createHash, generateKeyPairSync } from 'node:crypto';
 import ssh2 from 'ssh2';
 import { createServer } from 'node:http';
 import { connect } from 'node:net';
 import { once } from 'node:events';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { RemoteSsh, discoverHost } from '../apps/deploy/dist/remote-ssh.js';
@@ -20,7 +20,12 @@ import {
 import { createRemoteWizard } from '../apps/deploy/dist/remote-server.js';
 import { openTunnel } from '../apps/deploy/dist/remote-tunnel.js';
 import { RemoteWorkflow } from '../apps/deploy/dist/remote-workflow.js';
+import { wizardView } from '../apps/deploy/dist/remote-view.js';
+import { localInstaller } from '../apps/deploy/dist/remote-artifact.js';
+import { testKey } from './release-test-key.mjs';
+import { signRelease } from '../apps/deploy/dist/release-signature.js';
 import { GitHubReleases } from '../apps/deploy/dist/github.js';
+import { ReleaseHttp } from '../apps/deploy/dist/release-http.js';
 
 const form = () =>
   new URLSearchParams({
@@ -167,6 +172,103 @@ test('closing during installation preparation is terminal and clears credentials
   await assert.rejects(workflow.install(remoteOwner(form())), { code: 'state' });
 });
 
+test('missing local signed inventory stops before SSH staging and tells the operator what to fetch', async (t) => {
+  const f = await sshServer(t);
+  const directory = await mkdtemp(join(tmpdir(), 'arkvory-legacy-release-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await writeFile(join(directory, 'native-linux.json'), '{}');
+  const workflow = new RemoteWorkflow(f.input, directory);
+  t.after(() => workflow.close());
+  await workflow.discover();
+  await workflow.inspect();
+  assert.equal(workflow.state.phase, 'review');
+  const commands = f.requests.length;
+  await workflow.install(remoteOwner(form()));
+  assert.equal(workflow.state.phase, 'failed');
+  assert.equal(workflow.state.error, 'artifact');
+  assert.equal(f.requests.length, commands);
+  assert.deepEqual(f.uploaded, []);
+  for (const language of ['ru', 'en']) {
+    const page = wizardView(language, 'token', workflow.state);
+    assert.ok(page.includes('release-inventory.json.sig'));
+    assert.ok(!page.includes(directory));
+  }
+});
+
+test('a published release without signed inventory stops with a GitHub-specific message', async (t) => {
+  const input = remoteInput(form());
+  input.githubToken = 'fixture-token';
+  const workflow = new RemoteWorkflow(input);
+  t.after(() => workflow.close());
+  workflow.state.phase = 'review';
+  workflow.state.target = { platform: 'linux', packaging: 'deb', installed: false };
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({
+      draft: false,
+      prerelease: false,
+      tag_name: 'v0.8.0',
+      assets: [{ name: 'native-linux.json' }],
+    }),
+  );
+  await workflow.install(remoteOwner(form()));
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(workflow.state.phase, 'failed');
+  assert.equal(workflow.state.error, 'release');
+  assert.equal(input.githubToken, '');
+  for (const language of ['ru', 'en']) {
+    const page = wizardView(language, 'token', workflow.state);
+    assert.ok(page.includes('GitHub'));
+    assert.ok(page.includes('release-inventory.json.sig'));
+    assert.ok(!page.includes('fixture-token'));
+  }
+});
+
+test('local installer checks bounded signed metadata and stages only the verified copy', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'arkvory-signed-release-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const target = { platform: 'linux', packaging: 'deb', installed: false };
+  const name = 'Arkvory-amd64.deb';
+  const path = join(root, name);
+  const content = Buffer.from('local native installer');
+  const hash = createHash('sha256').update(content).digest('hex');
+  const key = testKey();
+  const inventory = JSON.stringify({
+    format: 1,
+    version: '1.2.3',
+    commit: 'a'.repeat(40),
+    files: { [name]: hash },
+  });
+  const limit = 1024 ** 2;
+  const manifest = join(root, 'release-inventory.json');
+  const signature = manifest + '.sig';
+  async function sign(size) {
+    const bytes = Buffer.from(inventory.padEnd(size));
+    await writeFile(manifest, bytes);
+    await writeFile(signature, signRelease(bytes, key.pem, key.id, 'timestamp:1'));
+  }
+  async function check(keys = key.trusted) {
+    const stage = await mkdtemp(join(root, 'stage-'));
+    return localInstaller(root, stage, target, new AbortController().signal, keys);
+  }
+  await writeFile(path, content);
+  await sign(limit + 1);
+  await assert.rejects(check(), { code: 'artifact' });
+  await sign(limit);
+  await assert.rejects(check(testKey().trusted), { code: 'artifact' });
+  await writeFile(signature, Buffer.alloc(limit + 1));
+  await assert.rejects(check(), { code: 'artifact' });
+  await sign(limit);
+  await writeFile(manifest, inventory);
+  await assert.rejects(check(), { code: 'artifact' });
+  await sign(limit);
+  const selected = await check();
+  assert.equal(selected.version, '1.2.3');
+  assert.equal(selected.hash, hash);
+  await writeFile(path, 'replacement');
+  assert.deepEqual(await readFile(selected.path), content);
+  await assert.rejects(check(), { code: 'checksum' });
+});
+
 test('native release selection rejects prereleases, tag drift, duplicate assets and malformed hashes', async (t) => {
   const api = 'https://api.github.com/repos/ProAnima/Arkvory/releases';
   const release = {
@@ -174,19 +276,27 @@ test('native release selection rejects prereleases, tag drift, duplicate assets 
     prerelease: false,
     tag_name: 'v1.2.3',
     assets: [
-      { name: 'native-linux.json', url: `${api}/assets/1` },
+      { name: 'release-inventory.json', url: `${api}/assets/1` },
+      { name: 'release-inventory.json.sig', url: `${api}/assets/3` },
       { name: 'Arkvory-amd64.deb', url: `${api}/assets/2` },
     ],
   };
   const manifest = {
+    format: 1,
     version: '1.2.3',
     commit: 'a'.repeat(40),
     files: { 'Arkvory-amd64.deb': 'b'.repeat(64) },
   };
+  const key = testKey();
+  const sign = () =>
+    signRelease(Buffer.from(JSON.stringify(manifest)), key.pem, key.id, 'timestamp:1');
+  let signature = sign();
   t.mock.method(globalThis, 'fetch', async (url) =>
-    Response.json(String(url).endsWith('/latest') ? release : manifest),
+    String(url).endsWith('/3')
+      ? new Response(signature)
+      : Response.json(String(url).endsWith('/latest') ? release : manifest),
   );
-  const github = new GitHubReleases('');
+  const github = new GitHubReleases('', undefined, key.trusted);
   assert.equal((await github.native('linux', 'Arkvory-amd64.deb')).version, '1.2.3');
   release.prerelease = true;
   await assert.rejects(github.native('linux', 'Arkvory-amd64.deb'), /stable/i);
@@ -194,11 +304,60 @@ test('native release selection rejects prereleases, tag drift, duplicate assets 
   release.tag_name = 'v1.2.4';
   await assert.rejects(github.native('linux', 'Arkvory-amd64.deb'), /identity/);
   release.tag_name = 'v1.2.3';
+  manifest.files['Arkvory-amd64.deb'] = 'f'.repeat(64);
+  await assert.rejects(github.native('linux', 'Arkvory-amd64.deb'), /not valid/);
   manifest.files['Arkvory-amd64.deb'] = 'broken';
+  signature = sign();
   await assert.rejects(github.native('linux', 'Arkvory-amd64.deb'), /identity/);
   manifest.files['Arkvory-amd64.deb'] = 'b'.repeat(64);
-  release.assets.push(release.assets[1]);
+  signature = sign();
+  release.assets.push(release.assets[2]);
   await assert.rejects(github.native('linux', 'Arkvory-amd64.deb'), /asset/);
+});
+
+test('only native installers use the 1 GiB download allowance', async (t) => {
+  const download = t.mock.method(ReleaseHttp.prototype, 'download', async () => {});
+  const github = new GitHubReleases('');
+  const args = ['https://api.github.com/asset', 'destination', 'a'.repeat(64)];
+  await github.download(...args);
+  await github.download(...args, 'native');
+  assert.deepEqual(
+    download.mock.calls.map((call) => call.arguments[3]),
+    [512 * 1024 ** 2, 1024 ** 3],
+  );
+});
+
+test('download enforces the limit across chunks and removes an oversized partial file', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'arkvory-download-limit-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const destination = join(directory, 'asset');
+  const bytes = Buffer.from('small test payload');
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.enqueue(bytes.subarray(0, -1));
+            controller.enqueue(bytes.subarray(-1));
+            controller.close();
+          },
+        }),
+      ),
+  );
+  const http = new ReleaseHttp(() => ({}));
+  const url = 'https://api.github.com/asset';
+  for (const limit of [NaN, 0, 1.5, 1024 ** 3 + 1])
+    await assert.rejects(
+      http.download(url, destination, hash, limit),
+      /Invalid release download limit/,
+    );
+  await assert.rejects(http.download(url, destination, hash, bytes.length - 1), /exceeds limit/);
+  await assert.rejects(readFile(destination), { code: 'ENOENT' });
+  await http.download(url, destination, hash, bytes.length);
+  assert.deepEqual(await readFile(destination), bytes);
 });
 
 test('closing release download aborts its stream and removes partial bytes', async (t) => {
@@ -306,6 +465,8 @@ test('remote inputs and command boundaries reject unsafe controls and preserve l
     `$held=[IO.File]::Open($verified,'Open','Read','Read')`,
     'ComputeHash($held)',
     `if ($digest -eq '${hash}')`,
+    'Get-AuthenticodeSignature -LiteralPath $verified',
+    "if ($auth.Status -ne 'Valid')",
     'Start-Process -FilePath $verified',
     '} finally { $held.Dispose() }',
     'Remove-Item -LiteralPath $verified',

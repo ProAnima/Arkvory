@@ -1,5 +1,6 @@
 import { ArkvoryClient, ArkvoryHttpError } from '@proanima/arkvory-sdk';
 import { parseDescriptor } from '@proanima/arkvory-domain';
+import { MirrorFailure } from '@proanima/arkvory-application';
 import type {
   Cancellation,
   MirrorAnnotation,
@@ -52,7 +53,16 @@ export class SdkMirrorSource implements MirrorSource {
 
   async changes(after: string, cancellation: Cancellation): Promise<MirrorFeedPage> {
     cancellation.throwIfAborted();
-    return this.client.catalogChanges(this.repository, { after, signal: this.signal() });
+    const page = await this.client.catalogChanges(this.repository, {
+      after,
+      signal: this.signal(),
+    });
+    if (page.epoch === undefined)
+      throw new MirrorFailure(
+        'mirror_epoch_required',
+        'Update the source to a release with a change feed epoch',
+      );
+    return { ...page, epoch: page.epoch };
   }
 
   async artifacts(after: string | null): Promise<MirrorPage<MirrorArtifact>> {

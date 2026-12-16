@@ -32,11 +32,19 @@ const feedOf = (owner, feed, head) => {
 
 /** A source whose artifacts carry stages; only reads that an import needs are offered. */
 function source() {
-  const s = { stages: new Map(), artifacts: new Set(), feed: [], head: '5', reads: [] };
+  const s = {
+    stages: new Map(),
+    artifacts: new Set(),
+    feed: [],
+    head: '5',
+    reads: [],
+    epoch: 'first',
+  };
   const staged = (stage) =>
     [...s.stages].filter(([, list]) => list.includes(stage)).map(([id]) => id);
   s.port = {
     changes: async (after) => ({
+      epoch: s.epoch,
       items: feedOf(s, s.feed, s.head).filter((item) => BigInt(item.sequence) > BigInt(after)),
       head: s.head,
       next: null,
@@ -114,6 +122,18 @@ async function settle(sync) {
   for (let step = 0; step < 50; step++) if ((await sync.step(never)) === 'idle') return;
   throw new Error('no idle step');
 }
+
+test('the stage import repeats the stage listing when a restored feed reuses the anchor', async () => {
+  const s = source();
+  const t = target();
+  const st = states();
+  await settle(importer(s, t, st));
+  s.add('late', 'release');
+  s.epoch = 'second';
+  await settle(importer(s, t, st));
+  assert.equal(t.local.get('late'), 'present');
+  assert.equal(st.rows.get('prod').sourceEpoch, 'second');
+});
 
 test('the seed takes over the versions of each configured stage and nothing else', async () => {
   const s = source();

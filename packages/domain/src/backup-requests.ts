@@ -74,6 +74,7 @@ export function requestRetry(code: BackupFailureCode, attempts: number): 'requeu
     case 'invalid_argument':
     case 'invalid_manifest':
     case 'point_not_found':
+    case 'revision_mismatch':
     case 'schema_mismatch':
     case 'storage_full':
     case 'storage_mismatch':

@@ -4,7 +4,7 @@ import { DownloadJournal } from './download-journal.js';
 import type { DownloadReceipt } from './download-journal.js';
 import { DownloadView } from './download-view.js';
 import type { DownloadFile } from './download-view.js';
-import { chooseDestination } from './download-picker.js';
+import { chooseDestination, supportsDownloads } from './download-picker.js';
 import { element } from './dom.js';
 import { feedback, UiError, showFailure } from './feedback.js';
 import { showView } from './shell.js';
@@ -22,6 +22,11 @@ class Downloads {
     private readonly baseUrl: string,
     private readonly token: HTMLInputElement,
   ) {
+    const supported = supportsDownloads();
+    for (const hint of document.querySelectorAll<HTMLElement>('[data-download-unavailable]'))
+      hint.hidden = supported;
+    element('download', HTMLButtonElement).disabled = !supported;
+    element('downloads-restore', HTMLButtonElement).disabled = !supported;
     this.view = new DownloadView(
       this.queue,
       this.files,

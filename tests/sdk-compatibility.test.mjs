@@ -154,3 +154,60 @@ test('transfer workflows retain public override hooks after composition', async 
     ['status', 'parts', 'complete', 'artifact'].map((name) => [name, 'releases', upload.id]),
   );
 });
+test('administrative reads and writes stay under the installation prefix before authorization', async (t) => {
+  const received = [];
+  const origin = await serve(t, (req, res) => {
+    received.push([req.method, req.url, req.headers.authorization]);
+    res.writeHead(403, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ code: 'forbidden', requestId: 'prefixed' }));
+  });
+  for (const suffix of ['/a/b/', '/a/b', '']) {
+    const client = new ArkvoryClient(origin + suffix, () => 'test-key');
+    await assert.rejects(client.replication.state(), ArkvoryHttpError);
+    assert.deepEqual(received.pop(), [
+      'GET',
+      (suffix ? '/a/b' : '') + '/health/ready',
+      'Bearer test-key',
+    ]);
+    for (const [method, path, call] of [
+      ['GET', 'mirrors', () => client.mirrors()],
+      ['GET', 'fleet/sites', () => client.fleet.sites()],
+      ['GET', 'system/topology', () => client.fleet.topology()],
+      ['GET', 'system/updates', () => client.updates.status()],
+      ['GET', 'system/modules', () => client.system.modules()],
+      ['GET', 'system/license', () => client.system.license()],
+      ['GET', 'system/downloads/settings', () => client.downloadSettings.get()],
+      [
+        'PUT',
+        'system/downloads/settings',
+        () => client.downloadSettings.change({ expectedRevision: 0, overrides: {} }),
+      ],
+      ['POST', 'system/fleet/pairings', () => client.fleet.pairing()],
+      ['DELETE', 'fleet/sites/node', () => client.fleet.remove('node')],
+    ]) {
+      await assert.rejects(call(), ArkvoryHttpError);
+      assert.deepEqual(received.pop(), [
+        method,
+        (suffix ? '/a/b' : '') + '/api/v1/' + path,
+        'Bearer test-key',
+      ]);
+    }
+  }
+  const { HttpTransport } = await import('../packages/sdk/dist/http-transport.js');
+  let calls = 0;
+  const transport = new HttpTransport(origin + '/a/b', () => {
+    calls++;
+    return 'never';
+  });
+  for (const path of [
+    '//example.invalid',
+    '/../admin',
+    'https://example.invalid',
+    'api/v1/%2e%2e/test',
+    'api/v1/../../outside',
+    'api\\..\\outside',
+  ]) {
+    await assert.rejects(transport.request(path), { code: 'invalid_argument' });
+  }
+  assert.equal(calls, 0);
+});

@@ -1,5 +1,6 @@
 import './confine.js';
 import { resolve, join } from 'node:path';
+import { source } from './staging.js';
 import { jsonFile } from './files.js';
 import { exclusive } from './operation-lock.js';
 import { parseInstallation } from './model.js';
@@ -34,6 +35,7 @@ import {
 function argumentsOf(args: string[]): Map<string, string> {
   const options = new Map<string, string>();
   const flags = [
+    'require-signature',
     'automatic',
     'scheduled',
     'pin',
@@ -165,9 +167,14 @@ async function applyInstaller(root: string, options: Map<string, string>): Promi
     throw new Error('Native installer cannot change deployment mode');
   const artifact = options.get('artifact');
   if (!artifact) throw new Error('Installer requires local release artifact');
-  const candidate = await jsonFile(join(artifact, 'arkvory-release.json'));
-  const { parseRelease } = await import('./model.js');
-  const next = parseRelease(candidate);
+  const { release: next } = await source(
+    root,
+    null,
+    artifact,
+    state.current,
+    false,
+    options.has('require-signature'),
+  );
   if (next.version === state.current.version) {
     if (
       next.archiveSha256 !== state.current.archiveSha256 ||

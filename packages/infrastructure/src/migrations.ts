@@ -11,6 +11,18 @@ import { migrateModuleState } from './module-state-schema.js';
 import { migrateBackendBytes } from './storage-logical-bytes.js';
 import { migrateResourceCatalog } from './resource-catalog-schema.js';
 
+/** ADR 0093/0094: a restored schema 52 must still load the old shape before this step. */
+async function migrateRecoveryGuards(client: PoolClient): Promise<void> {
+  if ((await client.query('SELECT 1 FROM arkvory_migrations WHERE version=53')).rowCount) return;
+  await client.query(`
+    ALTER TABLE arkvory_backup_requests
+      ADD COLUMN IF NOT EXISTS retention_hash varchar(64),
+      ADD COLUMN IF NOT EXISTS decision_vault_id uuid;
+    ALTER TABLE arkvory_mirror_state ADD COLUMN IF NOT EXISTS source_epoch uuid;
+    INSERT INTO arkvory_migrations(version) VALUES(53);
+  `);
+}
+
 const packagePageIndexes = [
   {
     name: 'arkvory_package_page_group_asc',
@@ -230,6 +242,7 @@ export async function migrate(pool: Pool, options: MigrateOptions = {}): Promise
     if (upTo >= 50) await migrateModuleState(client);
     if (upTo >= 51) await migrateBackendBytes(client);
     if (upTo >= 52) await migrateResourceCatalog(client);
+    if (upTo >= 53) await migrateRecoveryGuards(client);
     await client.query('COMMIT');
   } catch (error) {
     try {

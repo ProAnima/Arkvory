@@ -8,14 +8,26 @@ title: Kommandozeile (arkvoryctl)
 
 ## Installation {#install}
 
-| System                                                   | Paket                       | So installieren Sie es                                                                                                                                                               |
-| -------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Windows 10/11, Windows Server 2019+ (x64)                | `Arkvory-CLI-Setup-x64.exe` | Führen Sie die Datei aus. Sie installiert für den aktuellen Benutzer, ohne Administratorrechte, und fügt `arkvoryctl` zum `PATH` des Benutzers hinzu. Öffnen Sie ein neues Terminal. |
-| Debian, Ubuntu (x64)                                     | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                                                           |
-| Fedora, RHEL-kompatibel (x64)                            | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                                          |
-| Jedes System mit Node.js 24 (zum Beispiel ein CI-Runner) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                                                       |
+| System                                                   | Paket                       | SHA-256                  | So installieren Sie es                                                                                                                                                               |
+| -------------------------------------------------------- | --------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Windows 10/11, Windows Server 2019+ (x64)                | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | Führen Sie die Datei aus. Sie installiert für den aktuellen Benutzer, ohne Administratorrechte, und fügt `arkvoryctl` zum `PATH` des Benutzers hinzu. Öffnen Sie ein neues Terminal. |
+| Debian, Ubuntu (x64)                                     | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                                                                           |
+| Fedora, RHEL-kompatibel (x64)                            | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                                          |
+| Jedes System mit Node.js 24 (zum Beispiel ein CI-Runner) | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                                                                                                       |
 
-Die nativen Pakete enthalten ihr eigenes Node.js. Die Einzeldatei `arkvoryctl.mjs` hat keine npm-Abhängigkeiten. Nehmen Sie die Dateien aus einem vertrauenswürdigen Release von `ProAnima/Arkvory` und vergleichen Sie ihren SHA-256-Wert mit `release-checksums.json`. ARM64-Pakete gibt es noch nicht. Zum Aktualisieren installieren Sie ein neueres stabiles Release. Beim Deinstallieren bleiben Ihre Profile, Schlüsseldateien und Checkpoints erhalten.
+Die nativen Pakete enthalten ihr eigenes Node.js. Die Einzeldatei `arkvoryctl.mjs` hat keine npm-Abhängigkeiten. Beziehen Sie die Dateien aus einem vertrauenswürdigen Release von `ProAnima/Arkvory` und vergleichen Sie den SHA-256-Wert mit dem Verzeichnis der jeweiligen Zeile. ARM64-Pakete gibt es noch nicht. Zum Aktualisieren installieren Sie ein neueres stabiles Release. Beim Deinstallieren bleiben Ihre Profile, Schlüsseldateien und Checkpoints erhalten.
+
+**Vor der Installation prüfen**
+
+Der SHA-256-Wert allein bestätigt den Herausgeber nicht. Bei neuen Releases prüft der integrierte Ed25519-Schlüssel die Signatur `release-inventory.json.sig` des Verzeichnisses `release-inventory.json`. Für Version 0.8.0 gibt es kein signiertes Gesamtverzeichnis.
+
+Legen Sie genau die 22 Release-Dateien in `RELEASE_DIR` ab. Führen Sie in einem separaten, vertrauenswürdigen Checkout des passenden Commits `npm ci` und `npm run build` aus. Ersetzen Sie `X.Y.Z` durch die erwartete Version ohne `v` und `COMMIT` durch die vollständige 40-stellige Commit-ID. Brechen Sie bei einem Prüffehler ab.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+Neue Windows-Installer benötigen Authenticode. Prüfen Sie in den EXE-Eigenschaften die Gültigkeit der Signatur und den erwarteten Herausgeber. Die EXE-Dateien von 0.8.0 haben keine Authenticode-Signatur.
 
 ## Mit einem Server verbinden {#connect-to-a-server}
 

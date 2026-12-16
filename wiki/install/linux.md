@@ -33,8 +33,18 @@ The package never changes an existing PostgreSQL cluster or service. Arkvory sta
 
 ## Install the package {#install-package}
 
+**Verify before installing**
+
+SHA-256 alone cannot identify the publisher. For new releases the built-in Ed25519 release key verifies `release-inventory.json.sig` against `release-inventory.json`. Version 0.8.0 has no signed inventory for the full release.
+
+Put exactly the 22 release files in `RELEASE_DIR`. In a separate trusted checkout of the matching commit, run `npm ci` and `npm run build`. Replace `X.Y.Z` with the expected version without `v` and `COMMIT` with the full 40-character commit ID. Stop if verification fails.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. Download the package for your distribution from [GitHub Releases](https://github.com/ProAnima/Arkvory/releases), together with `native-linux.json` of the same release.
-2. Compare the SHA-256 of the package with the value in `native-linux.json`. The packages are not signed with a publisher key, so this check is the only proof of what you downloaded.
+2. Compare the SHA-256 of the package with the value in `native-linux.json`.
 3. Install the package. Keep the `./` in front of the file name: it tells the package manager that the file is local. On Debian and Ubuntu:
 
 ```bash

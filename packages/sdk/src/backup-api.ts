@@ -64,8 +64,19 @@ export class BackupApi {
     );
   }
 
-  applyRetention(key?: string, signal?: AbortSignal): Promise<BackupReceiptResponse> {
-    return this.command('api/v1/backup/retention/apply', 'retention', key, signal);
+  /** Pass the preview the operator confirmed. Never refresh it silently after a conflict. */
+  async applyRetention(
+    preview: BackupRetentionPreviewResponse,
+    key?: string,
+    signal?: AbortSignal,
+  ): Promise<BackupReceiptResponse> {
+    return this.command(
+      'api/v1/backup/retention/apply',
+      'retention',
+      key,
+      signal,
+      requirePreviewHash(preview),
+    );
   }
 
   async jobs(
@@ -108,6 +119,7 @@ export class BackupApi {
     kind: BackupJobKind,
     key: string | undefined,
     signal: AbortSignal | undefined,
+    previewHash?: string,
   ): Promise<BackupReceiptResponse> {
     const idempotencyKey = key ?? globalThis.crypto.randomUUID();
     if (!/^[A-Za-z0-9_.:-]{1,128}$/.test(idempotencyKey))
@@ -116,7 +128,14 @@ export class BackupApi {
       await this.http.json(
         await this.http.request(
           path,
-          { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey } },
+          {
+            method: 'POST',
+            headers: {
+              'Idempotency-Key': idempotencyKey,
+              ...(previewHash ? { 'Content-Type': 'application/json' } : {}),
+            },
+            ...(previewHash ? { body: JSON.stringify({ previewHash }) } : {}),
+          },
           signal,
         ),
         signal,
@@ -126,6 +145,19 @@ export class BackupApi {
       throw new ArkvoryClientError('invalid_response', 'Backup receipt kind mismatch');
     return receipt;
   }
+}
+
+/** Older JavaScript callers used to pass just a key or no argument at all. */
+function requirePreviewHash(value: unknown): string {
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'previewHash' in value &&
+    typeof value.previewHash === 'string' &&
+    /^[a-f0-9]{64}$/.test(value.previewHash)
+  )
+    return value.previewHash;
+  throw new ArkvoryClientError('invalid_argument', 'A current retention preview is required');
 }
 
 function pageQuery(query: BackupPageQuery): string {

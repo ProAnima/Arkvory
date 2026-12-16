@@ -62,6 +62,7 @@ export class HttpTransport implements HttpPort {
     )
       throw new ArkvoryClientError('invalid_argument', 'Invalid client name');
     this.base = new URL(baseUrl);
+    if (!this.base.pathname.endsWith('/')) this.base.pathname += '/';
     if (
       this.base.username ||
       this.base.password ||
@@ -77,8 +78,20 @@ export class HttpTransport implements HttpPort {
   }
   /** The absolute URL of an API path under this client's base URL (which may carry a prefix). */
   href(path: string): string {
-    return new URL(path, this.base.href.endsWith('/') ? this.base : new URL(this.base.href + '/'))
-      .href;
+    // Treat exactly one leading slash as API-relative. Reject URL authorities, schemes,
+    // dot segments (including encoded ones) and backslashes before obtaining a credential.
+    const relative = path.replace(/^\//, '');
+    const route = relative.split('?', 1)[0] ?? '';
+    if (
+      (!relative.startsWith('api/') && relative !== 'health/ready') ||
+      /[\\#\p{Cc}]/u.test(path) ||
+      route.split('/').some((part) => /^(?:\.|%2e){1,2}$/i.test(part))
+    )
+      throw new ArkvoryClientError('invalid_argument', 'Invalid API path');
+    const url = new URL(relative, this.base);
+    if (url.origin !== this.base.origin || !url.pathname.startsWith(this.base.pathname))
+      throw new ArkvoryClientError('invalid_argument', 'Invalid API path');
+    return url.href;
   }
   async request(path: string, init: RequestInit = {}, signal?: AbortSignal) {
     const deadline =
@@ -90,11 +103,11 @@ export class HttpTransport implements HttpPort {
       (value): value is AbortSignal => value !== undefined,
     );
     signal = signals.length ? AbortSignal.any(signals) : undefined;
+    const url = new URL(this.href(path));
     const headers = new Headers(init.headers);
     headers.set('Authorization', `Bearer ${this.token()}`);
     if (this.options.clientName !== undefined)
       headers.set('Arkvory-Client', this.options.clientName);
-    const url = new URL(this.href(path));
     const started = Date.now();
     const observe = (response?: Response) => {
       this.observe(init.method ?? 'GET', url, started, response);

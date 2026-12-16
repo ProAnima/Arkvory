@@ -29,6 +29,7 @@ export interface MirrorPage<T> {
   readonly next: string | null;
 }
 export interface MirrorFeedPage extends MirrorPage<CatalogFeedEntry> {
+  readonly epoch: string;
   readonly head: string;
 }
 
@@ -127,6 +128,8 @@ export type MirrorSeedStep = 'artifacts' | 'packages' | 'assets';
 /** Sequences and byte counts are decimal strings; times are ISO 8601 UTC. */
 export interface MirrorState {
   readonly repository: string;
+  /** Null before the first seed and on legacy checkpoints that must be reseeded. */
+  readonly sourceEpoch: string | null;
   /** `upstream|sourceRepository` the cursor belongs to. */
   readonly source: string;
   readonly phase: MirrorPhase;
@@ -180,6 +183,8 @@ export class MirrorFailure extends Error {
     readonly code:
       | 'mirror_mismatch'
       | 'mirror_source_changed'
+      | 'mirror_epoch_required'
+      | 'mirror_key_unreadable'
       | 'mirror_upload_cancelled'
       | 'mirror_delete_blocked'
       | 'mirror_detached'

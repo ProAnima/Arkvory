@@ -132,15 +132,15 @@ Connected to a mirrored repository, the console also shows a badge above the cat
 
 [getRepositoryMirror](../api/reference/mirrors#getRepositoryMirror) returns the status of a repository. It needs the right to read the repository. For an ordinary repository the answer is 404.
 
-| Field                            | Meaning                                                                                                                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `mode`                           | `mirror` or `import`                                                                                                       |
-| `phase`                          | `pending` (the worker has not started), `seeding` (first fill) or `following`                                              |
-| `caughtUp`                       | `true` when the saved position equals the newest position of the source. `null` before the first fill ends                 |
-| `checkedAt`, `syncedAt`          | When the worker last read the feed, and when it was last caught up                                                         |
-| `copiedArtifacts`, `copiedBytes` | Totals copied so far (`copiedBytes` is a decimal string)                                                                   |
-| `conflicts`                      | Entries of the source set aside: `count`, `oldestAt` and up to 10 entries in `sample`. See [Entries set aside](#conflicts) |
-| `errorCode`, `errorAt`           | The last failure of a step, or `null`                                                                                      |
+| Field                            | Meaning                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `mode`                           | `mirror` or `import`                                                                                                           |
+| `phase`                          | `pending` (the worker has not started), `seeding` (first fill) or `following`                                                  |
+| `caughtUp`                       | `true` after a successful check of the source position and epoch. `null` during the first fill or while awaiting confirmation. |
+| `checkedAt`, `syncedAt`          | When the worker last read the feed, and when it was last caught up                                                             |
+| `copiedArtifacts`, `copiedBytes` | Totals copied so far (`copiedBytes` is a decimal string)                                                                       |
+| `conflicts`                      | Entries of the source set aside: `count`, `oldestAt` and up to 10 entries in `sample`. See [Entries set aside](#conflicts)     |
+| `errorCode`, `errorAt`           | The last failure of a step, or `null`                                                                                          |
 
 ### Error codes {#error-codes}
 
@@ -148,7 +148,11 @@ Connected to a mirrored repository, the console also shows a badge above the cat
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mirror_mismatch`         | The same artifact ID has different content on the source. The mirror keeps its file. Investigate the artifact; do not delete either copy before you know the cause                                                                                                                          |
 | `mirror_source_changed`   | The repository already holds a copy of another source. Detach it, or mirror the new source into a new repository                                                                                                                                                                            |
-| `mirror_source_behind`    | The source was restored or reinstalled: the change at the position of the mirror is not the one it applied there. The mirror reads the source again, and the code clears when it has caught up. Files that the restored source lacks stay on the mirror                                     |
+| `mirror_source_behind`    | After restore the source has a new `epoch`, even if the last entry is identical. The mirror reads the catalog again and keeps files missing from the source. It also repeats the first fill on upgrade from a cursor without an epoch.                                                      |
+| `mirror_key_unreadable`   | The worker cannot read the mirror key. Check that the file exists and the service account can read it.                                                                                                                                                                                      |
+| `mirror_worker_offline`   | The worker is offline. Check its service and database connection.                                                                                                                                                                                                                           |
+| `mirror_stale`            | The last feed check is missing or out of date. Check the worker log and the source connection.                                                                                                                                                                                              |
+| `mirror_epoch_required`   | Update the source first. This mirror needs a change feed with an epoch.                                                                                                                                                                                                                     |
 | `mirror_delete_blocked`   | The source deleted a file that the mirror cannot delete, because something here still uses it, such as a reference or a file path history                                                                                                                                                   |
 | `mirror_detached`         | The repository was detached and has changes of its own. It is never synchronized again. Mirror the source into a new repository                                                                                                                                                             |
 | `mirror_package_conflict` | A version of the source has a package version that this repository holds with other bytes. The entry is set aside and the synchronization goes on: see [Entries set aside](#conflicts). Earlier releases stopped here                                                                       |
@@ -183,7 +187,7 @@ The API of the mirror installation exposes four metrics for each mirrored reposi
 
 - `arkvory_mirror_last_sync_timestamp_seconds`: the last time the mirror was caught up.
 - `arkvory_mirror_last_check_timestamp_seconds`: the last time it read the feed.
-- `arkvory_mirror_failing`: 1 while the last attempt failed; not while the mirror reads a restored source again (`mirror_source_behind`).
+- `arkvory_mirror_failing` — 1 on a failed step, an offline worker or a feed check overdue by one hour. Repeating the first fill alone (`mirror_source_behind`) does not signal failure.
 - `arkvory_mirror_conflicts`: the number of [entries set aside](#conflicts).
 
 The ready-made Prometheus rules are `ArkvoryMirrorStale` (not caught up for more than an hour, for 15 minutes), `ArkvoryMirrorFailing` (the failure lasts 15 minutes) and `ArkvoryMirrorConflicts` (entries set aside for 30 minutes). See [Monitoring](./monitoring). A mirror that the worker has not reached yet has no sync time, so the stale rule does not fire before its first synchronization.

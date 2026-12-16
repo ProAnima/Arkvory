@@ -11,7 +11,7 @@ Ein Upload braucht die Aktionen `upload.create`, `upload.read`, `upload.write` u
 
 ## Eine Datei hochladen {#upload}
 
-Jeder Upload macht dieselben Schritte. Der Client berechnet den SHA-256 der ganzen Datei und startet eine Upload-Sitzung mit dem Dateinamen, der Größe und der Prüfsumme. Er sendet die Datei in Teilen. Sind alle Teile da, setzt der Server sie zusammen, prüft die Prüfsumme und veröffentlicht die Datei als unveränderliches Artefakt.
+Ein normaler mehrteiliger Upload läuft wie folgt ab. Der Client berechnet den SHA-256 der ganzen Datei und startet eine Upload-Sitzung mit dem Dateinamen, der Größe und der Prüfsumme. Er sendet die Datei in Teilen. Sind alle Teile da, setzt der Server sie zusammen, prüft die Prüfsumme und veröffentlicht die Datei als unveränderliches Artefakt.
 
 ### In der Konsole {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` sendet die Teile, die der Server nicht hat, und schließt den Upload ab. Das vollständige Beispiel mit Hashing in Node.js steht im [TypeScript-SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js).
+`resume` sendet die Teile, die der Server nicht hat, und schließt den Upload ab. Bestätigt eine Erweiterung, dass der Server die gesamte Datei hat, und liegen keine regulären Teile vor, fordert das SDK direkt die Prüfung und Veröffentlichung durch den Server an. Das vollständige Beispiel mit Hashing in Node.js steht im [TypeScript-SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js).
 
 ### Mit der HTTP-API {#upload-http}
 
@@ -95,6 +95,8 @@ Eine Upload-Sitzung behält ihre Teile nach einem Fehler. Geben Sie dem Client z
 **Konsole.** Wählen Sie im geöffneten Tab nach [[ui:pause]] erneut [[ui:startUpload]]. Behalten Sie nach dem Schließen des Tabs die Upload-ID. Erweitern Sie [[ui:resumeTitle]]: Das Feld [[ui:uploadId]] zeigt die ID, während der Upload läuft. Wählen Sie später dieselbe Datei, geben Sie die ID dort ein und wählen Sie [[ui:startUpload]]. Die Konsole vergleicht die Teile mit Ihrer Datei. Weicht die Datei ab, stoppt sie und sagt es Ihnen. [[ui:newUpload]] leert beide Felder und startet einen neuen Upload.
 
 Das Feld [[ui:idempotency]] ist ein zweiter Weg zurück. Die Konsole füllt es selbst. Derselbe Schlüssel mit derselben Datei gibt dieselbe Sitzung statt einer zweiten zurück.
+
+Auch bei einer bereits veröffentlichten ID prüft die Konsole das Repository, den Dateinamen, die Größe und den SHA-256-Wert. Nach Erfolg leert sie Dateiauswahl, ID und Schlüssel. Bei einer Pause oder einer verlorenen Antwort bleiben sie erhalten.
 
 **arkvoryctl.** Führen Sie denselben Befehl mit denselben Optionen aus. Der Client hat vor der ersten Anfrage einen Checkpoint `<file>.arkvory-upload.json` neben der Quelldatei oder die mit `--state` angegebene Datei gespeichert. Um dieselben Bytes als neues Artefakt zu veröffentlichen, verwenden Sie ein neues `--state`. Behalten Sie in CI die Quelldatei und den Zustandsordner zwischen den Wiederholungen. Eine Änderung der Datei, des Servers, des Repositorys oder der Optionen ergibt `checkpoint_mismatch` (Exit-Code 6).
 

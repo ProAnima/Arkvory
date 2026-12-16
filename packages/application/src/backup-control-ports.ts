@@ -110,6 +110,7 @@ export interface BackupRequestInput {
   readonly idempotencyKey: string;
   readonly requestedBy: string;
   readonly requestId: string | null;
+  readonly retentionHash: string | null;
 }
 export interface BackupRequestReceipt {
   readonly id: string;
@@ -122,6 +123,8 @@ export interface BackupRequestQueue {
    * current state; the same key for another point is conflict/idempotency_mismatch.
    */
   enqueue(request: BackupRequestInput): Promise<BackupRequestReceipt>;
+  /** Retries must find an already accepted job even if its preview is no longer current. */
+  receipt(request: BackupRequestInput): Promise<BackupRequestReceipt | null>;
 }
 
 export interface BackupPage<T> {
@@ -137,7 +140,11 @@ export interface BackupJobLog {
   /** Newest first: agent requests and captures started outside the agent. */
   jobs(query: BackupPageQuery): Promise<BackupPage<BackupJobRecord>>;
 }
-export interface BackupPointCatalog {
+export interface RetentionFingerprint {
+  /** Stable SHA-256 over vault, plan revision and the exact ordered removal list. */
+  retentionHash(vaultId: string, revision: number, ids: readonly string[]): string;
+}
+export interface BackupPointCatalog extends RetentionFingerprint {
   /** Live (not forgotten) points of one vault, newest snapshot first. */
   points(vaultId: string, query: BackupPageQuery): Promise<BackupPage<BackupPointRecord>>;
   /** Null when the point is unknown or forgotten. */

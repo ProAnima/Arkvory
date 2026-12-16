@@ -12,7 +12,8 @@ import { initialize } from './initialize.js';
 import { applyUpdate } from './update.js';
 import type { UpdatePort } from './update.js';
 import { applyMigration, recoveryDirection } from './migration-update.js';
-import { guardWait, verifiedBackup } from './backup-guard.js';
+import type { VerifiedBackup } from './backup-guard.js';
+import { guardWait, verifiedBackup, confirmBackup } from './backup-guard.js';
 import { localBackupControl } from './backup-probe.js';
 import { protectInstallation } from './preflight.js';
 import { prepareUpdateControl } from './update-setup.js';
@@ -40,7 +41,14 @@ export async function install(root: string, options: Map<string, string>): Promi
   } catch (error) {
     if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
   }
-  const selected = await source(root, options.get('version') ?? null, options.get('artifact'));
+  const selected = await source(
+    root,
+    options.get('version') ?? null,
+    options.get('artifact'),
+    null,
+    false,
+    options.has('require-signature'),
+  );
   const state = parseInstallation({
     format: 1,
     mode,
@@ -135,6 +143,7 @@ export async function update(
   options: Map<string, string>,
   expectedDigest?: string,
   beat?: () => Promise<void>,
+  approval?: { version: string; schema: number; window: string | undefined },
 ): Promise<void> {
   const state = parseInstallation(await jsonFile(join(root, 'installation.json')));
   const scheduled = options.has('scheduled');
@@ -148,18 +157,52 @@ export async function update(
     options.get('version') ?? state.pin,
     options.get('artifact'),
     state.current,
+    approval !== undefined || scheduled,
+    options.has('require-signature'),
   );
+  if (
+    approval &&
+    (selected.release.version !== approval.version || selected.release.schema !== approval.schema)
+  )
+    throw new Error('Release approval withdrawn');
   if (expectedDigest !== undefined && selected.release.archiveSha256 !== expectedDigest)
     throw new Error('Selected release bytes changed; check releases again');
   const services = new Services(root, state);
-  const port = updatePort(root, selected, services);
+  const port: UpdatePort = {
+    ...updatePort(root, selected, services),
+    beforeStop: async () => {
+      if (!approval && !scheduled) return;
+      const confirmed = await source(root, null, undefined, state.current, true);
+      if (
+        confirmed.release.version !== selected.release.version ||
+        confirmed.release.schema !== selected.release.schema ||
+        confirmed.release.archiveSha256 !== selected.release.archiveSha256
+      )
+        throw new Error('Release approval changed during preparation');
+      if (approval?.window && new Date().toISOString().slice(0, 13) !== approval.window)
+        throw new Error('Automatic update window closed during preparation');
+    },
+  };
   if (updateDecision(state, selected.release, scheduled) === 'migrate') {
+    const control = localBackupControl(root, state);
+    let point: VerifiedBackup | undefined;
     await applyMigration(state, selected.release, {
       ...port,
+      beforeStop: async () => {
+        if (!point) throw new Error('Missing recovery point');
+        await port.beforeStop?.();
+        await confirmBackup(control, point);
+        if (approval?.window && new Date().toISOString().slice(0, 13) !== approval.window)
+          throw new Error('Automatic update window closed during backup confirmation');
+      },
       backup: async () => {
         report('info', 'Database schema changes: capturing and verifying a backup first');
         const wait = beat ? { ...guardWait, beat } : guardWait;
-        const point = await verifiedBackup(localBackupControl(root, state), randomUUID(), wait);
+        point = await verifiedBackup(control, randomUUID(), wait);
+        report(
+          'info',
+          `Pinned recovery point ${point.pointId}. Keep it until the updated installation and a replacement backup have been verified.`,
+        );
         return `backup point ${point.pointId} of vault ${point.vaultId} (${point.snapshotAt})`;
       },
       migrate: (release) => services.migrate(release),
@@ -232,6 +275,8 @@ export async function upgrade(root: string, options: Map<string, string>): Promi
     options.get('version') ?? state.pin,
     options.get('artifact'),
     state.current,
+    false,
+    options.has('require-signature'),
   );
   if (
     !newer(selected.release.version, state.current.version) ||

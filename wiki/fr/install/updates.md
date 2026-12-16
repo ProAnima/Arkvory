@@ -31,7 +31,7 @@ L’ancienne version reste dans `releases/`. Toutes les données, les clés et l
 
 Connectez-vous à la console en tant qu’administrateur et ouvrez [[ui:updates]]. La page affiche [[ui:updateCurrent]], [[ui:updateLatest]] et [[ui:updateChecked]]. Sélectionnez [[ui:updateCheck]] pour interroger le hub maintenant. Après votre connexion, une bannière avec [[ui:updateOpen]] vous signale l’existence d’une version plus récente.
 
-Si une vérification échoue, par exemple sans accès réseau, la page conserve la dernière version trouvée et la marque comme éventuellement obsolète. La vérification est retentée après 6 heures, ou lorsque vous sélectionnez [[ui:updateCheck]].
+Si la vérification échoue ou si le canal ou la source change, l’offre précédente est effacée. La vérification a normalement lieu toutes les 6 heures. Sélectionnez [[ui:updateCheck]] pour réessayer tout de suite.
 
 Sur le serveur, `arkvory status --root <root>` affiche la version installée, le réglage des mises à jour automatiques et l’épinglage.
 
@@ -67,12 +67,12 @@ Activez les mises à jour automatiques de l’une des trois façons suivantes :
 
 Désactivez-les avec la console ou `arkvory configure --root <root> --disable-updates`.
 
-| Règle      | Valeur                                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Fenêtre    | L’heure UTC choisie. Par défaut, de 03:00 à 03:59 UTC. Seule la console définit l’heure                                  |
-| Tentatives | Au plus une par jour UTC, qu’elle réussisse ou échoue. Une fenêtre manquée n’est pas rattrapée plus tard dans la journée |
-| Ignorée si | La version est épinglée, la dernière vérification a échoué, ou aucune version plus récente n’est connue                  |
-| Version    | La version la plus récente que le hub a approuvée lors de la dernière vérification                                       |
+| Règle      | Valeur                                                                                                                                                                            |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fenêtre    | L’heure UTC choisie. Par défaut, de 03:00 à 03:59 UTC. Seule la console définit l’heure                                                                                           |
+| Tentatives | Au plus une par jour UTC, qu’elle réussisse ou échoue. Une fenêtre manquée n’est pas rattrapée plus tard dans la journée                                                          |
+| Ignorée si | La version est épinglée, la dernière vérification a échoué, ou aucune version plus récente n’est connue                                                                           |
+| Version    | La source doit confirmer la même version dans le créneau choisi puis juste avant l’arrêt des services. Si l’heure UTC choisie est passée, les services continuent de fonctionner. |
 
 Planifiez vos sauvegardes en dehors de la fenêtre de mise à jour. Une mise à jour arrête l’agent de sauvegarde, et une sauvegarde en cours est interrompue et remise en file d’attente.
 
@@ -82,12 +82,14 @@ Une mise à jour qui ne modifie pas le schéma de la base de données n’effect
 
 Une version qui modifie le schéma de la base de données ne s’installe qu’après une sauvegarde récente et vérifiée. Le programme de mise à jour effectue cette opération pendant que les services fonctionnent encore :
 
-1. Il demande une nouvelle sauvegarde à l’agent de sauvegarde et attend que la sauvegarde soit effectuée et contrôlée. Il attend jusqu’à 6 heures. La console indique que la version s’installe pendant ce temps.
-2. Ce n’est qu’alors qu’il arrête les services, migre la base de données et démarre la nouvelle version.
+1. Le programme de mise à jour demande une nouvelle sauvegarde, attend la vérification de sa structure et épingle le point de restauration obtenu. Ces trois étapes disposent de 6 heures au total.
+2. Le programme revérifie le coffre et confirme que le même point vérifié reste épinglé. Il arrête ensuite les services, migre la base de données et démarre la nouvelle version.
 
 La sauvegarde nécessite trois éléments : un stockage des sauvegardes connecté et disponible, un agent de sauvegarde en ligne, et au moins une sauvegarde déjà terminée auparavant. La première sauvegarde complète de plusieurs téraoctets est un travail planifié, jamais un effet secondaire d’une mise à jour. Si l’un des trois manque, la mise à jour est **refusée avant toute modification**. Les services continuent de fonctionner, la console indique que l’installation a été refusée, et une mise à jour automatique réessaie le jour suivant. Connectez le stockage des sauvegardes et lancez la première sauvegarde : voir [Sauvegardes](../operate/backups).
 
-Les modifications qui arrivent après l’instantané et avant l’arrêt des services ne figurent pas dans cette sauvegarde. La sauvegarde n’a d’importance que si la nouvelle version échoue après sa migration : voir [Revenir en arrière et récupérer](#rollback).
+Le point ne contient pas les écritures acceptées après l’instantané. Si vous devez conserver toutes les écritures confirmées (RPO 0), organisez une pause avant la mise à jour. Suspendez les nouvelles écritures, laissez finir les opérations en cours et ne reprenez les écritures qu’après avoir vérifié l’installation. Le programme ne les suspend pas automatiquement.
+
+Le point reste épinglé même si la mise à jour est interrompue. Détachez-le manuellement après avoir vérifié l’installation et un point de remplacement. Voir [Revenir en arrière et récupérer](#rollback).
 
 ### Mettre à niveau avec votre propre sauvegarde {#manual-upgrade}
 
@@ -116,11 +118,11 @@ Un plantage ou une coupure de courant pendant une mise à jour laisse deux élé
 Si aucune mise à jour n’était en cours (le journal est terminé ou absent) et que le processus qui détenait le verrou ne s’exécute plus, par exemple une vérification des mises à jour arrêtée ou, dans un [cluster](../operate/cluster), un verrou pris sur le serveur isolé, la commande suivante retire le verrou d’elle-même et consigne un avertissement.
 
 1. Arrêtez le minuteur de mise à jour, afin qu’aucune nouvelle exécution ne démarre. Sous Linux : `sudo systemctl stop arkvory-update.timer`. Sous Windows : `Disable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`. Dans une installation Compose sans minuteur, arrêtez votre tâche planifiée.
-2. Assurez-vous qu’aucun processus de mise à jour ne s’exécute. Sauvegardez `journal.json` et les journaux.
+2. Assurez-vous qu’aucun processus de mise à jour ne s’exécute. Sauvegardez `journal.json` et les journaux. Si l’arrêt reste à confirmer (`stop-unconfirmed`), vérifiez les services actifs avant la récupération.
 3. Ne supprimez `operation.lock` qu’ensuite.
 4. Exécutez `arkvory recover --root <root>`. Il avance dans la direction que permet le journal :
-   - pour une mise à jour sans modification du schéma, ou avant le début de la migration, il revient à la version précédente,
-   - après le début de la migration, il avance : il répète la migration, qui peut être répétée sans danger, et démarre la nouvelle version.
+   - À schéma identique, avant la migration ou si le journal signale un retour en arrière en cours, la commande rétablit la version précédente.
+   - Si le schéma change et que la migration est en cours ou terminée, la commande relance la migration et démarre la nouvelle version.
 5. Vérifiez que les services sont prêts et qu’un téléchargement de test fonctionne. Redémarrez le minuteur : `sudo systemctl start arkvory-update.timer`, ou `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 Si la demande de la console qui a lancé la mise à jour est encore enregistrée, `arkvory updates-reset --root <root>` la supprime. Ne l’exécutez qu’après avoir vérifié l’état. Il ne supprime pas le verrou.
@@ -182,7 +184,7 @@ Ce sont toutes des options de `arkvory configure --root <root>` et elles prennen
 
 ### Quand le hub est injoignable {#hub-unreachable}
 
-Si le hub ne répond pas (panne réseau, délai dépassé ou erreur du serveur), le programme de mise à jour lit à la place la dernière version stable sur GitHub et journalise un avertissement. Il effectue les mêmes contrôles de signature et de SHA-256. Un refus du hub (statut 4xx), un fichier manquant ou une mauvaise signature est une erreur, et il n’y a pas de repli.
+Pour les mises à jour automatiques et celles lancées depuis la console, la source configurée doit confirmer les mêmes version, schéma et SHA-256 avant la préparation puis avant l’arrêt des services. Si le hub est indisponible ou retire son accord, la mise à jour s’arrête sans passer par GitHub. Lancée manuellement sur le serveur, la commande `arkvory update` peut utiliser la dernière version stable de GitHub en cas de panne réseau, de délai dépassé ou d’erreur du serveur du hub. Un refus ou une signature incorrecte bloque la mise à jour.
 
 Si les versions sur GitHub nécessitent une authentification, créez le fichier `github-token.txt` dans la racine d’installation avec un jeton capable de lire le contenu du dépôt. Seuls les administrateurs peuvent lire le fichier. Le programme de mise à jour l’utilise, les services non, et il n’est jamais transmis comme option de commande. Avec `--hub-off`, le programme de mise à jour utilise toujours GitHub.
 
@@ -197,14 +199,14 @@ Un serveur sans accès à internet ne peut pas vérifier les versions. La page [
 3. Lancez la mise à jour avec le chemin absolu du répertoire :
 
    ```bash
-   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release
+   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release --require-signature
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release --require-signature
    ```
 
-Le programme de mise à jour vérifie le SHA-256 de l’archive par rapport au manifeste. Il ne vérifie la signature que lorsque `arkvory-release.json.sig` se trouve à côté du manifeste. Un répertoire local relève de votre choix : la mise à jour n’exige donc pas la signature. Sans elle, la comparaison du kit avec `release-checksums.json` à l’étape 1 est votre seule preuve d’origine. Les mêmes règles s’appliquent en cas de modification du schéma : vous avez d’abord besoin d’une sauvegarde vérifiée.
+Avec `--require-signature`, la commande sur le serveur refuse un `--artifact` local sans `arkvory-release.json.sig`. Sans cette option, la signature est facultative. Le programme vérifie toute signature fournie et compare le SHA-256 de l’archive au manifeste. Un changement de schéma exige toujours une sauvegarde vérifiée.
 
 Un paquet natif ou `Arkvory-Setup-x64.exe` embarque sa version et ne nécessite aucun accès à internet. Une mise à jour Compose construit l’image sur l’hôte. Il n’a besoin de Docker Hub que lorsque l’image de base `node:24.22.3-bookworm-slim` n’est pas encore présente sur l’hôte.
 

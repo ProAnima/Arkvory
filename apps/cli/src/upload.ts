@@ -101,11 +101,17 @@ export async function upload(input: UploadInput) {
         )
       : await input.client.create(input.repository, key, descriptor, input.signal);
     const checked = readUpload(session);
-    if (checked.descriptor.sha256 !== sha256 || checked.descriptor.size !== descriptor.size)
+    if (
+      checked.repository !== input.repository ||
+      (id && checked.id !== id) ||
+      checked.descriptor.sha256 !== sha256 ||
+      checked.descriptor.size !== descriptor.size
+    )
       throw new CliError('checkpoint_mismatch', 6);
     await saveJson(state, { ...checkpoint, id: session.id });
     const result = await input.client.resume(input.repository, session.id, blob, {
       signal: input.signal,
+      prepared: { file: blob, descriptor },
       onProgress: (bytes) => {
         input.progress(bytes, blob.size);
       },
@@ -114,6 +120,8 @@ export async function upload(input: UploadInput) {
     // contract's code for a size or SHA-256 mismatch, not the download's `integrity_failed`.
     if (
       result.status !== 'available' ||
+      result.id !== session.id ||
+      result.repository !== input.repository ||
       result.descriptor.sha256 !== sha256 ||
       result.descriptor.size !== descriptor.size
     )

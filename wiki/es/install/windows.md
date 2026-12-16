@@ -19,6 +19,18 @@ Hay tres formas de ejecutar Arkvory en Windows:
 
 ## Instalar con el instalador gráfico {#install-with-the-graphical-installer}
 
+**Verificación previa a la instalación**
+
+El SHA-256 por sí solo no confirma la identidad del editor. En las nuevas versiones, la clave Ed25519 integrada verifica la firma `release-inventory.json.sig` del inventario `release-inventory.json`. La versión 0.8.0 no incluye un inventario firmado del conjunto completo.
+
+Coloque exactamente los 22 archivos de la versión en `RELEASE_DIR`. En una copia de confianza independiente del código del commit correspondiente, ejecute `npm ci` y `npm run build`. Sustituya `X.Y.Z` por la versión esperada sin `v` y `COMMIT` por el identificador completo del commit de 40 caracteres. Si falla la verificación, detenga la instalación.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+Compare el SHA-256 del EXE con `native-win32.json` de la misma versión. Los nuevos instaladores de Windows requieren Authenticode. En las propiedades del EXE, compruebe que la firma es válida y que el editor es el esperado. Los EXE de 0.8.0 no tienen firma Authenticode.
+
 1. Descargue `Arkvory-Setup-x64.exe` de [GitHub Releases](https://github.com/ProAnima/Arkvory/releases).
 2. Ejecute el archivo y confirme la solicitud del Control de cuentas de usuario.
 3. Seleccione inglés o ruso y acepte la licencia.

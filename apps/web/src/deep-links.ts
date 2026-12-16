@@ -17,6 +17,7 @@ const restricted: Partial<Record<View, string>> = {
   modules: 'modules-nav',
   capacity: 'capacity-nav',
   backups: 'backups-nav',
+  fleet: 'fleet-nav',
 };
 
 export interface DeepLinkContext {

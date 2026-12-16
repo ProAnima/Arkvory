@@ -12,6 +12,24 @@ test('release workflow rejects privilege escalation, unchecked bytes and accepta
   assert.deepEqual(inspectReleaseWorkflow(original), []);
   for (const mutate of [
     (w) => {
+      delete w.jobs.native.environment;
+    },
+    (w) => {
+      w.jobs.native['runs-on'] = '${{ matrix.os }}';
+    },
+    (w) => {
+      delete w.jobs.native.steps.find((s) => s.run === 'npm run gate -- native-install').env
+        .ARKVORY_SIGN_NATIVE;
+    },
+    (w) => {
+      delete w.jobs.native.steps.find((s) => s.run === 'npm run gate -- native-install').env
+        .ARKVORY_WINDOWS_CERT_SHA256;
+    },
+    (w) => {
+      delete w.jobs.native.steps.find((s) => s.run === 'npm run gate -- native-install').env
+        .ARKVORY_WINDOWS_TIMESTAMP_URL;
+    },
+    (w) => {
       w.jobs.native.steps.find((s) => s.run === 'npm run gate -- native-install').if = false;
     },
     (w) => {

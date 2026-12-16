@@ -31,7 +31,7 @@ A versão antiga permanece em `releases/`. Todos os dados, chaves e configuraç�
 
 Entre no console como administrador e abra [[ui:updates]]. A página mostra [[ui:updateCurrent]], [[ui:updateLatest]] e [[ui:updateChecked]]. Selecione [[ui:updateCheck]] para perguntar ao hub agora. Depois que você entrar, um banner com [[ui:updateOpen]] informa quando existe um release mais recente.
 
-Se uma verificação falhar, por exemplo sem acesso à rede, a página mantém o último release que encontrou e o marca como possivelmente desatualizado. A verificação é tentada novamente após 6 horas, ou quando você seleciona [[ui:updateCheck]].
+Se a verificação falhar ou o canal ou a origem mudar, o atualizador descarta a oferta anterior. Normalmente a verificação ocorre a cada 6 horas. Selecione [[ui:updateCheck]] para tentar de novo agora.
 
 No servidor, `arkvory status --root <root>` mostra a versão instalada, a configuração de atualização automática e a fixação de versão.
 
@@ -67,12 +67,12 @@ Ative as atualizações automáticas de uma de três maneiras:
 
 Desative-as com o console ou `arkvory configure --root <root> --disable-updates`.
 
-| Regra           | Valor                                                                                                                |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Janela          | A hora UTC escolhida. O padrão é 03:00 a 03:59 UTC. Somente o console define a hora                                  |
-| Tentativas      | No máximo uma por dia UTC, seja ela bem-sucedida ou não. Uma janela perdida não é recuperada mais tarde no mesmo dia |
-| Ignorada quando | A versão está fixada, a última verificação falhou, ou nenhum release mais recente é conhecido                        |
-| Release         | O release mais recente que o hub aprovou na última verificação                                                       |
+| Regra           | Valor                                                                                                                                                                |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Janela          | A hora UTC escolhida. O padrão é 03:00 a 03:59 UTC. Somente o console define a hora                                                                                  |
+| Tentativas      | No máximo uma por dia UTC, seja ela bem-sucedida ou não. Uma janela perdida não é recuperada mais tarde no mesmo dia                                                 |
+| Ignorada quando | A versão está fixada, a última verificação falhou, ou nenhum release mais recente é conhecido                                                                        |
+| Release         | A origem precisa confirmar a mesma versão na janela escolhida e de novo antes de parar os serviços. Se a hora UTC escolhida já passou, os serviços continuam ativos. |
 
 Agende seus backups fora da janela de atualização. Uma atualização para o agente de backup, e um backup em execução é interrompido e enfileirado novamente.
 
@@ -82,12 +82,14 @@ Uma atualização que não altera o esquema do banco de dados não faz backup. C
 
 Um release que altera o esquema do banco de dados só é instalado atrás de um backup novo e verificado. O atualizador faz isso enquanto os serviços ainda estão em execução:
 
-1. Ele pede ao agente de backup um novo backup e espera até que o backup seja feito e verificado. Ele espera até 6 horas. O console mostra que o release está sendo instalado durante esse período.
-2. Só então ele para os serviços, migra o banco de dados e inicia a nova versão.
+1. O atualizador solicita um novo backup, aguarda a verificação da estrutura e fixa o ponto de restauração. O prazo total para as três etapas é de 6 horas.
+2. O atualizador verifica de novo o armazenamento de backups e confirma que o mesmo ponto verificado continua fixado. Em seguida, para os serviços, migra o banco de dados e inicia a nova versão.
 
 O backup precisa de três coisas: um armazenamento de backups conectado que esteja disponível, um agente de backup que esteja online e pelo menos um backup que tenha sido concluído anteriormente. O primeiro backup completo de terabytes é trabalho planejado, nunca um efeito colateral de uma atualização. Se uma das três estiver faltando, a atualização é **recusada antes que qualquer coisa mude**. Os serviços continuam em execução, o console mostra que a instalação foi recusada, e uma atualização automática tenta novamente no dia seguinte. Conecte o armazenamento de backups e execute o primeiro backup: consulte [Backups](../operate/backups).
 
-Alterações que chegam após o snapshot e antes de os serviços pararem não estão nesse backup. O backup importa somente se a nova versão falhar após sua migração: consulte [Reverter e recuperar](#rollback).
+O ponto não inclui gravações aceitas após o snapshot. Para preservar todas as gravações confirmadas (RPO 0), combine uma pausa antes de iniciar a atualização. Suspenda as novas gravações, aguarde o fim das que estão em andamento e só retome as gravações após verificar a instalação. O atualizador não faz essa pausa automaticamente.
+
+O ponto continua fixado mesmo que a atualização seja interrompida. Desafixe-o manualmente só depois de verificar a instalação e um ponto substituto. Consulte [Reverter e recuperar](#rollback).
 
 ### Atualizar com um backup próprio {#manual-upgrade}
 
@@ -116,11 +118,11 @@ Uma falha ou uma perda de energia durante uma atualização deixa duas coisas: o
 Se nenhuma atualização estava em andamento (o registro está completo ou ausente) e o processo que tomou o bloqueio não está mais em execução, por exemplo uma verificação de atualizações interrompida ou, em um [cluster](../operate/cluster), um bloqueio tomado no servidor isolado, o próximo comando remove o bloqueio sozinho e registra um aviso.
 
 1. Pare o timer de atualização, para que nenhuma nova execução comece. No Linux: `sudo systemctl stop arkvory-update.timer`. No Windows: `Disable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`. Em uma instalação Compose sem o timer, pare sua tarefa agendada.
-2. Certifique-se de que nenhum processo do atualizador esteja em execução. Salve `journal.json` e os logs.
+2. Certifique-se de que nenhum processo do atualizador esteja em execução. Salve `journal.json` e os logs. Se a parada não foi confirmada (`stop-unconfirmed`), confira os serviços ativos antes da recuperação.
 3. Só então exclua `operation.lock`.
 4. Execute `arkvory recover --root <root>`. Ele avança na direção que o journal permite:
-   - para uma atualização sem alteração de esquema, ou antes de a migração começar, ele retorna à versão anterior,
-   - depois de a migração começar, ele segue em frente: repete a migração, que é segura de repetir, e inicia a nova versão.
+   - Se o esquema não mudar, se a migração ainda não tiver começado ou se o diário indicar uma reversão em andamento, o comando restaura a versão anterior.
+   - Se o esquema mudar e a migração estiver em andamento ou concluída, o comando repete a migração e inicia a nova versão.
 5. Verifique se os serviços estão prontos e se um download de teste funciona. Inicie o timer novamente: `sudo systemctl start arkvory-update.timer`, ou `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 Se a solicitação do console que iniciou a atualização ainda estiver armazenada, `arkvory updates-reset --root <root>` a remove. Execute-o somente depois de ter verificado o estado. Ele não remove o bloqueio.
@@ -182,7 +184,7 @@ Todas elas são opções de `arkvory configure --root <root>` e entram em vigor 
 
 ### Quando o hub está inacessível {#hub-unreachable}
 
-Se o hub não responder (falha de rede, tempo limite ou um erro de servidor), o atualizador lê o release estável mais recente no GitHub e registra um aviso. Ele faz as mesmas verificações de assinatura e SHA-256. Uma recusa do hub (status 4xx), um arquivo ausente ou uma assinatura inválida é um erro, e não há fallback.
+Nas atualizações automáticas e pelo console, a origem configurada precisa confirmar a mesma versão, esquema e SHA-256 antes da preparação e novamente antes de parar os serviços. Se o hub estiver indisponível ou retirar a aprovação, a atualização é interrompida sem recorrer ao GitHub. Ao executar `arkvory update` manualmente no servidor, é possível usar a última versão estável do GitHub em caso de falha de rede, tempo esgotado ou erro do servidor do hub. Uma recusa ou assinatura inválida bloqueia a atualização.
 
 Se os releases no GitHub exigirem autenticação, crie o arquivo `github-token.txt` na raiz da instalação com um token que possa ler o conteúdo do repositório. Somente administradores podem ler o arquivo. O atualizador o usa, os serviços não o usam, e ele nunca é passado como opção de comando. Com `--hub-off`, o atualizador sempre usa o GitHub.
 
@@ -197,14 +199,14 @@ Um servidor sem acesso à internet não pode verificar releases. A página [[ui:
 3. Execute a atualização com o caminho absoluto do diretório:
 
    ```bash
-   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release
+   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release --require-signature
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release --require-signature
    ```
 
-O atualizador verifica o SHA-256 do arquivo em relação ao manifesto. Ele verifica a assinatura somente quando `arkvory-release.json.sig` está ao lado do manifesto. Um diretório local é escolha sua, então a atualização não exige a assinatura. Sem ela, a comparação do kit com `release-checksums.json` na etapa 1 é sua única prova de origem. As mesmas regras para uma alteração de esquema se aplicam: você precisa de um backup verificado primeiro.
+Com `--require-signature`, o comando no servidor rejeita um `--artifact` local se faltar `arkvory-release.json.sig`. Sem essa opção, a assinatura é opcional. O atualizador sempre verifica a assinatura fornecida e compara o SHA-256 do arquivo com o manifesto. A mudança de esquema ainda exige um backup verificado.
 
 Um pacote nativo ou `Arkvory-Setup-x64.exe` carrega seu release e não precisa de acesso à internet. Uma atualização do Compose compila a imagem no host. Ela precisa do Docker Hub somente quando a imagem base `node:24.22.3-bookworm-slim` ainda não está no host.
 

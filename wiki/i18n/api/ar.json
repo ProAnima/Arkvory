@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "معاينة ما ستحتفظ به سياسة احتفاظ النسخ الاحتياطية",
-      "description": "يعرض النقاط التي ستحتفظ بها سياسة الاحتفاظ، لكل منها أسبابها (`daily` و`weekly` و`monthly` و`pinned` و`newest`)، والنقاط التي ستحذفها الآن. لا تُؤخذ في الاعتبار النقاط التي فشل التحقق منها. المعاينة استشارية: فيقرر `requestBackupRetention` من جديد استنادًا إلى المخزن وقت تشغيله."
+      "description": "لا تُحتسب إلا النقاط التي اجتازت التحقق. تبقى أحدث نقطة اجتازت التحقق الكامل محمية (`deep`). يربط `previewHash` المخزن ومراجعة الخطة وقائمة الحذف. تمنع القيمة null التطبيق اليدوي."
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "طلب تطبيق الاحتفاظ بالنسخ الاحتياطية",
-      "description": "يضع في الطابور مهمة احتفاظ: ينسى الوكيل النقاط الواقعة خارج السياسة ثم يزيل المحتوى الذي لا تستخدمه أي نقطة متبقية، لذا لا تعود المساحة إلى المخزن إلا بعد اكتمال المهمة. يردّ بـ 202 مع المهمة؛ والمفتاح `Idempotency-Key` مطلوب وتكراره يعيد المهمة نفسها. اطّلع على `previewBackupRetention` أولًا."
+      "description": "أرسل `previewHash` من `previewBackupRetention` في متن JSON مع الترويسة `Idempotency-Key`. يعني HTTP 202 إضافة المهمة إلى قائمة الانتظار. يُرجع التغيير قبل الإرسال HTTP 409. قد يؤدي تغيير لاحق إلى فشل المهمة بالرمز `revision_mismatch`. راجع القائمة مرة أخرى."
     },
     "getSystemUpdates": {
       "en": {
@@ -1247,6 +1247,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "يتغيّر بعد الاستعادة. لا تستأنف من المؤشر إلا ضمن الجيل نفسه.",
     "Byte size, decimal string": "الحجم بالبايت، سلسلة نصية عشرية",
     "Bytes this point added to the vault.": "البايتات التي أضافتها هذه النقطة إلى المخزن.",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "التسميات الحالية: من التعليقات التوضيحية إذا استُبدلت، وإلا فمن واصف الرفع",

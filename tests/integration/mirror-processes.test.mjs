@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, rename, writeFile } from 'node:fs/promises';
 import { createServer as createTcpServer, connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -181,11 +181,43 @@ test('two installations over TLS: the production worker mirrors, survives an out
   // A restarted worker continues from its cursor: nothing is seeded or copied twice.
   const before = await status(mirror);
   await running.stop();
+  await until(
+    async () => (await status(mirror)).errorCode === 'mirror_worker_offline',
+    'the stopped worker',
+    running,
+    8000,
+  );
+  assert.equal((await status(mirror)).caughtUp, false);
+  // The key file is lost during restart. Neither the old cursor nor the healthy gauge can
+  // stand for a successful poll, and the error must not reveal the path or its contents.
+  const saved = join(mirror.directory, 'rotated.token');
+  await rename(files.token, saved);
   const third = randomBytes(32 * 1024);
   const thirdId = await publish(source, third, 'third.bin');
   running = worker(t, mirror, files);
+  await until(
+    async () => (await status(mirror)).errorCode === 'mirror_key_unreadable',
+    'the unreadable key',
+    running,
+    12000,
+  );
+  const failed = await status(mirror);
+  assert.equal(failed.caughtUp, false);
+  assert.equal(failed.syncedAt, before.syncedAt);
+  assert.equal(failed.checkedAt, before.checkedAt);
+  assert.equal(await served(mirror, thirdId), null);
+  const metrics = await mirror.app.inject({ url: '/health/metrics', headers: mirror.headers });
+  assert.match(metrics.body, /^arkvory_mirror_failing\{repository="releases",mode="mirror"\} 1$/m);
+  assert.ok(!running.output.includes(rotated) && !running.output.includes(files.token));
+  await rename(saved, files.token);
   await until(async () => (await served(mirror, thirdId))?.equals(third), 'the restart', running);
+  await until(
+    async () => (await status(mirror)).caughtUp === true,
+    'a successful poll after key recovery',
+    running,
+  );
   const after = await status(mirror);
+  assert.equal(after.errorCode, null);
   assert.equal(after.phase, 'following');
   assert.equal(after.copiedArtifacts, before.copiedArtifacts + 1);
   assert.equal(digestOf(await served(mirror, firstId)), digestOf(first));

@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "バックアップの保持ルールで残るもののプレビュー",
-      "description": "保持ポリシーでどのポイントが残るか（それぞれの理由`daily`、`weekly`、`monthly`、`pinned`、`newest`付き）と、現時点でどのポイントが削除されるかを示します。検証に失敗したポイントは考慮されません。プレビューは参考情報です。`requestBackupRetention`は実行時に保管庫から改めて判断します。"
+      "description": "対象は検証済みポイントのみです。最新の完全検証済みポイントは保護されます（`deep`）。`previewHash` は保管庫、プランのリビジョン、削除リストを結び付けます。値が null なら手動適用はできません。"
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "バックアップの保持ルール適用の要求",
-      "description": "保持ジョブをキューへ登録します。エージェントはポリシー外のポイントを破棄し、残ったどのポイントも使っていないコンテンツを削除するため、保管庫に空き容量が戻るのはジョブが完了してからです。ジョブとともに202を返します。`Idempotency-Key`は必須で、繰り返すと同じジョブが返ります。事前に`previewBackupRetention`を確認してください。"
+      "description": "`previewBackupRetention` の `previewHash` を JSON 本文に入れ、`Idempotency-Key` ヘッダーを付けて送信します。HTTP 202 はキューへの登録を示します。送信前に変更があれば HTTP 409 が返り、送信後の変更ではジョブが `revision_mismatch` で失敗することがあります。リストを再確認してください。"
     },
     "getSystemUpdates": {
       "en": {
@@ -1247,6 +1247,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "復元後に変更されます。同じ世代でのみカーソルから再開してください。",
     "Byte size, decimal string": "バイトサイズ（10進数の文字列）",
     "Bytes this point added to the vault.": "このポイントが保管庫に追加したバイト数。",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "現在のラベル。置換されている場合はアノテーション、そうでなければアップロード時のディスクリプター",

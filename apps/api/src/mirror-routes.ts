@@ -17,7 +17,12 @@ export function mirrorResponse(entry: MirrorStatusEntry): RepositoryMirrorRespon
     cursor: state?.cursor ?? '0',
     head: state?.head ?? null,
     caughtUp:
-      state?.phase === 'following' && state.head !== null ? state.cursor === state.head : null,
+      state?.phase === 'following' && state.head !== null
+        ? state.errorCode === null &&
+          state.sourceEpoch !== null &&
+          state.syncedAt !== null &&
+          state.cursor === state.head
+        : null,
     checkedAt: state?.checkedAt ?? null,
     syncedAt: state?.syncedAt ?? null,
     errorCode: state?.errorCode ?? null,

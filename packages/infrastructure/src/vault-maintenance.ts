@@ -180,24 +180,28 @@ export async function forgetPoint(vault: MaintenanceVault, pointId: string): Pro
   await syncDirectory(join(vault.root, 'points'));
 }
 
-/**
- * Prune under the exclusive vault lock: inventories of all remaining points are verified
- * (digest and order) before anything is deleted; then attempt leftovers go, and every blob no
- * remaining point lists, shard by shard against one sorted merge of the inventories.
- */
-export async function pruneVault(
+/** Shared preflight for forgetting points and pruning shared content. */
+export async function checkInventories(
   vault: MaintenanceVault,
   remaining: readonly BackupManifest[],
   cancellation: Cancellation,
-): Promise<{ readonly blobs: number; readonly bytes: bigint }> {
+): Promise<void> {
   await vault.identity();
-  // A damaged inventory would hide content its point needs: check all before deleting any.
   for (const manifest of remaining) {
     let count = 0;
     for await (const entry of entries(vault, manifest, cancellation)) if (entry.size >= 0) count++;
     if (count !== manifest.inventory.count)
       throw new BackupFailure('invalid_manifest', 'Inventory differs from its manifest');
   }
+}
+
+/** Only after verifying every retained inventory, remove leftovers and unreferenced blobs. */
+export async function pruneVault(
+  vault: MaintenanceVault,
+  remaining: readonly BackupManifest[],
+  cancellation: Cancellation,
+): Promise<{ readonly blobs: number; readonly bytes: bigint }> {
+  await checkInventories(vault, remaining, cancellation);
   const staging = join(vault.root, 'points', '.staging');
   for (const name of await readdir(staging))
     await rm(join(staging, name), { recursive: true, force: true, maxRetries: 3 });

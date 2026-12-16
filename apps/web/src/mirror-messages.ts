@@ -14,6 +14,12 @@ export const mirrorEnglish = {
   mirrorProblem: 'Synchronization stopped. Downloads keep working.',
   mirrorFixLink: 'What to do',
   // What stopped the synchronization, and the next step.
+  mirrorReasonKeyUnreadable:
+    'The worker cannot read the mirror key. Check that the file exists and the service account can read it.',
+  mirrorReasonOffline: 'The worker is offline. Check its service and database connection.',
+  mirrorReasonStale:
+    'The last feed check is missing or out of date. Check the worker log and the source connection.',
+  mirrorReasonEpoch: 'Update the source first. This mirror needs a change feed with an epoch.',
   mirrorReasonUnauthorized:
     'The source no longer accepts this server’s key. An administrator gives the mirror a new key:',
   mirrorReasonForbidden:
@@ -82,6 +88,14 @@ export const mirrorRussian: Record<keyof typeof mirrorEnglish, string> = {
     'Версии со стадией {stages} из «{source}» на {upstream} копируются сюда автоматически. Дальнейшие изменения и удаления там их не затрагивают.',
   mirrorProblem: 'Синхронизация остановлена. Скачивание продолжает работать.',
   mirrorFixLink: 'Что делать',
+  mirrorReasonKeyUnreadable:
+    'Фоновая служба не может прочитать ключ зеркала. Проверьте наличие файла и права учётной записи службы.',
+  mirrorReasonOffline:
+    'Фоновая служба не работает. Проверьте её состояние и соединение с базой данных.',
+  mirrorReasonStale:
+    'Данные последнего опроса отсутствуют или устарели. Проверьте журнал фоновой службы и связь с источником.',
+  mirrorReasonEpoch:
+    'Сначала обновите источник. Зеркалу нужна лента изменений с идентификатором поколения.',
   mirrorReasonUnauthorized:
     'Источник больше не принимает ключ этого сервера. Администратор выдаёт зеркалу новый ключ:',
   mirrorReasonForbidden:

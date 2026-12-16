@@ -1304,8 +1304,8 @@
     "text": "Points de restauration"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "La rétention conserve le point le plus récent de chacun des N derniers jours locaux du fuseau horaire du plan, et de même pour les semaines et les mois, ainsi que les points épinglés et le point le plus récent. Les autres points d’une même journée sont supprimés : épinglez un point que vous devez conserver."
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "La rétention choisit le dernier point vérifié par jour, semaine et mois selon le fuseau du plan. Elle protège les points épinglés, le dernier point vérifié et le dernier point entièrement vérifié."
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1830,6 +1830,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "Que faire"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "Le service en arrière-plan ne peut pas lire la clé du miroir. Vérifiez que le fichier existe et que le compte de service peut le lire."
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "Le service en arrière-plan est hors ligne. Vérifiez son état et sa connexion à la base de données."
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "Le dernier contrôle du flux de modifications est absent ou trop ancien. Vérifiez le journal du service et la connexion à la source."
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "Mettez d’abord à jour la source. Ce miroir nécessite un flux de modifications avec un identifiant de génération."
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3760,8 +3776,8 @@
     "text": "Impossible de lire ou de vérifier le fichier sélectionné. Sélectionnez-le à nouveau."
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "L’enregistrement en continu nécessite Chrome ou Edge via HTTPS. Les autres clients peuvent télécharger via le SDK."
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "Ce navigateur ne peut pas enregistrer les téléchargements. Ouvrez la console dans Chrome ou Edge via HTTPS, ou utilisez arkvoryctl download ou le SDK."
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5147,6 +5163,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "Les modules payants la vérifient ; le noyau gratuit fonctionne sans elle."
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "Activations {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "Fonctionnalités sous licence"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "Modules installés et état de chaque licence."
@@ -5854,5 +5878,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "La rétention a changé. Vérifiez à nouveau la liste avant de confirmer."
   }
 }

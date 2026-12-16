@@ -1,4 +1,5 @@
 import { open, rename, unlink, mkdir, lstat } from 'node:fs/promises';
+import { hostname } from 'node:os';
 import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { CliError } from './errors.js';
@@ -65,8 +66,40 @@ export async function saveJson(path: string, value: unknown) {
     });
   }
 }
-/** Fail closed after an unclean process death. Never steal another client's transfer lock. */
-export async function exclusive<T>(path: string, action: () => Promise<T>): Promise<T> {
+/** Ordinary transfer locks always fail closed. Only journaled tree pulls can reclaim a
+ * same-host lock, and only while a separate claim prevents concurrent reclamation. */
+export async function exclusive<T>(
+  path: string,
+  action: () => Promise<T>,
+  treePull = false,
+): Promise<T> {
+  if (treePull && (await exists(path + '.lock'))) {
+    await exclusive(path + '.claim', async () => {
+      if (!(await exists(path + '.lock'))) return;
+      const owner = await readJson(path + '.lock').catch(() => null);
+      if (
+        !owner ||
+        typeof owner !== 'object' ||
+        !('host' in owner) ||
+        owner.host !== hostname() ||
+        !('pid' in owner) ||
+        typeof owner.pid !== 'number' ||
+        !Number.isSafeInteger(owner.pid) ||
+        owner.pid < 1 ||
+        owner.pid > 2147483647
+      )
+        throw new CliError('state_locked', 6);
+      try {
+        process.kill(owner.pid, 0);
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ESRCH') {
+          await unlink(path + '.lock');
+          return;
+        }
+      }
+      throw new CliError('state_locked', 6);
+    });
+  }
   let file;
   try {
     file = await open(path + '.lock', 'wx', 0o600);
@@ -76,7 +109,9 @@ export async function exclusive<T>(path: string, action: () => Promise<T>): Prom
     throw error;
   }
   try {
-    await file.writeFile(JSON.stringify({ pid: process.pid }));
+    await file.writeFile(
+      JSON.stringify({ pid: process.pid, ...(treePull ? { host: hostname() } : {}) }),
+    );
     return await action();
   } finally {
     await file.close();

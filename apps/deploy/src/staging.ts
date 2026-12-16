@@ -65,10 +65,14 @@ export async function selectRelease(
   pin: string | null,
   current: Release | null,
   signal?: AbortSignal,
+  requireConfiguredSource = false,
 ): Promise<{ selected: ReleaseAssets | null; from: ReleaseSource }> {
   const client = await hubClient(root);
+  const hub = client ? new HubReleases(client, signal) : null;
+  if (hub && requireConfiguredSource)
+    return { selected: await hub.resolve(pin, current), from: hub };
   return chooseRelease(
-    client ? new HubReleases(client, signal) : null,
+    hub,
     () => GitHubReleases.fromTokenFile(join(root, 'github-token.txt'), signal),
     pin,
     current,
@@ -79,6 +83,8 @@ export async function source(
   pin: string | null,
   local: string | undefined,
   current: Release | null = null,
+  requireConfiguredSource = false,
+  requireLocalSignature = false,
 ): Promise<Source> {
   if (local) {
     const manifest = await readFile(join(local, 'arkvory-release.json'));
@@ -89,13 +95,21 @@ export async function source(
         throw error;
       },
     );
+    if (signature === null && requireLocalSignature)
+      throw new Error('Local release signature required');
     if (signature !== null) verifyReleaseSignature(manifest, signature, releaseKeys);
     const release = parseRelease(JSON.parse(manifest.toString('utf8')));
     if (pin !== null && pin !== release.version)
       throw new Error('Artifact version does not match pin');
     return { release, archive: () => Promise.resolve(join(local, 'arkvory-runtime.zip')) };
   }
-  const { selected, from } = await selectRelease(root, pin, current);
+  const { selected, from } = await selectRelease(
+    root,
+    pin,
+    current,
+    undefined,
+    requireConfiguredSource,
+  );
   if (!selected) {
     if (!current) throw new Error('No release is offered for installation');
     return { release: current, archive: () => Promise.reject(new Error('Nothing to download')) };

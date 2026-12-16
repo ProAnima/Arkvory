@@ -19,6 +19,18 @@ title: Windows
 
 ## 使用图形安装程序安装 {#install-with-the-graphical-installer}
 
+**安装前验证**
+
+仅凭 SHA-256 无法确认发布者身份。新版本使用内置的 Ed25519 发布密钥验证清单 `release-inventory.json` 的签名 `release-inventory.json.sig`。0.8.0 版没有整个发行包的签名清单。
+
+在 `RELEASE_DIR` 中仅放入该版本的 22 个发布文件。在单独的可信源码目录中检出相应的提交，运行 `npm ci` 和 `npm run build`。将 `X.Y.Z` 替换为不含 `v` 的预期版本号，将 `COMMIT` 替换为完整的 40 位提交 ID。验证失败时请停止安装。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+请对照同一版本的 `native-win32.json` 核对 EXE 的 SHA-256。 新版 Windows 安装程序必须具有 Authenticode 签名。请在 EXE 属性中检查签名是否有效，发布者是否符合预期。0.8.0 版的 EXE 没有 Authenticode 签名。
+
 安装程序的界面只有英语和俄语，下面用英文原文标出界面上的按钮和选项，并在括号中给出中文说明。
 
 1. 从 [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) 下载 `Arkvory-Setup-x64.exe`。

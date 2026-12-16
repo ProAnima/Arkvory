@@ -10,7 +10,21 @@ test('portable SDK uploads parts, edits annotations and streams HTTP ranges', as
   const client = new ArkvoryClient(address, () => f.headers.authorization.slice(7));
   const bytes = Buffer.from('sdk test data');
   const upload = await client.create('releases', randomUUID(), descriptor(bytes));
+  const changed = Buffer.from(bytes);
+  changed[0] ^= 1;
+  await assert.rejects(client.resume('releases', upload.id, new Blob([changed])), {
+    code: 'file_changed',
+  });
+  assert.deepEqual((await client.parts('releases', upload.id)).items, []);
   assert.equal((await client.resume('releases', upload.id, new Blob([bytes]))).status, 'available');
+  await assert.rejects(client.resume('releases', upload.id, new Blob([changed])), {
+    code: 'file_changed',
+  });
+  await assert.rejects(
+    client.resume('other', upload.id, new Blob([bytes])),
+    (error) => error.status === 403 || error.status === 404,
+  );
+  assert.equal((await client.resume('releases', upload.id, new Blob([bytes]))).id, upload.id);
   assert.equal((await client.annotations('releases', upload.id)).revision, 0);
   assert.equal(
     (

@@ -132,15 +132,15 @@ Connectée à un dépôt mis en miroir, la console affiche aussi un badge au-des
 
 [getRepositoryMirror](../api/reference/mirrors#getRepositoryMirror) renvoie l’état d’un dépôt. Il nécessite le droit de lire le dépôt. Pour un dépôt ordinaire, la réponse est 404.
 
-| Champ                            | Signification                                                                                                                          |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`                           | `mirror` ou `import`                                                                                                                   |
-| `phase`                          | `pending` (le worker n’a pas commencé), `seeding` (remplissage initial) ou `following`                                                 |
-| `caughtUp`                       | `true` lorsque la position enregistrée égale la position la plus récente de la source. `null` avant la fin du remplissage initial      |
-| `checkedAt`, `syncedAt`          | Quand le worker a lu le flux pour la dernière fois, et quand il a été à jour pour la dernière fois                                     |
-| `copiedArtifacts`, `copiedBytes` | Totaux copiés jusqu’ici (`copiedBytes` est une chaîne décimale)                                                                        |
-| `conflicts`                      | Entrées de la source mises de côté : `count`, `oldestAt` et jusqu’à 10 entrées dans `sample`. Voir [Entrées mises de côté](#conflicts) |
-| `errorCode`, `errorAt`           | Le dernier échec d’une étape, ou `null`                                                                                                |
+| Champ                            | Signification                                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`                           | `mirror` ou `import`                                                                                                                            |
+| `phase`                          | `pending` (le worker n’a pas commencé), `seeding` (remplissage initial) ou `following`                                                          |
+| `caughtUp`                       | `true` après vérification de la position et de la génération de la source. `null` pendant le remplissage initial ou en attente de confirmation. |
+| `checkedAt`, `syncedAt`          | Quand le worker a lu le flux pour la dernière fois, et quand il a été à jour pour la dernière fois                                              |
+| `copiedArtifacts`, `copiedBytes` | Totaux copiés jusqu’ici (`copiedBytes` est une chaîne décimale)                                                                                 |
+| `conflicts`                      | Entrées de la source mises de côté : `count`, `oldestAt` et jusqu’à 10 entrées dans `sample`. Voir [Entrées mises de côté](#conflicts)          |
+| `errorCode`, `errorAt`           | Le dernier échec d’une étape, ou `null`                                                                                                         |
 
 ### Codes d’erreur {#error-codes}
 
@@ -148,7 +148,11 @@ Connectée à un dépôt mis en miroir, la console affiche aussi un badge au-des
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mirror_mismatch`         | Le même ID d’artefact a un contenu différent sur la source. Le miroir conserve son fichier. Enquêtez sur l’artefact ; ne supprimez aucune des deux copies avant d’en connaître la cause                                                                                                                              |
 | `mirror_source_changed`   | Le dépôt contient déjà une copie d’une autre source. Détachez-le, ou mettez en miroir la nouvelle source dans un nouveau dépôt                                                                                                                                                                                       |
-| `mirror_source_behind`    | La source a été restaurée ou réinstallée : le changement à la position du miroir n’est pas celui qu’il y a appliqué. Le miroir relit la source, et le code disparaît lorsqu’il est à jour. Les fichiers absents de la source restaurée restent sur le miroir                                                         |
+| `mirror_source_behind`    | Après restauration, la source a une nouvelle valeur `epoch`, même si la dernière entrée est identique. Le miroir relit le catalogue et conserve les fichiers absents de la source. Le remplissage initial est également répété lors du passage à une nouvelle version si le curseur ne contient pas de génération.   |
+| `mirror_key_unreadable`   | Le service en arrière-plan ne peut pas lire la clé du miroir. Vérifiez que le fichier existe et que le compte de service peut le lire.                                                                                                                                                                               |
+| `mirror_worker_offline`   | Le service en arrière-plan est hors ligne. Vérifiez son état et sa connexion à la base de données.                                                                                                                                                                                                                   |
+| `mirror_stale`            | Le dernier contrôle du flux de modifications est absent ou trop ancien. Vérifiez le journal du service et la connexion à la source.                                                                                                                                                                                  |
+| `mirror_epoch_required`   | Mettez d’abord à jour la source. Ce miroir nécessite un flux de modifications avec un identifiant de génération.                                                                                                                                                                                                     |
 | `mirror_delete_blocked`   | La source a supprimé un fichier que le miroir ne peut pas supprimer, car quelque chose ici l’utilise encore, comme une référence ou un historique de chemin de fichier                                                                                                                                               |
 | `mirror_detached`         | Le dépôt a été détaché et a ses propres changements. Il n’est plus jamais synchronisé. Mettez la source en miroir dans un nouveau dépôt                                                                                                                                                                              |
 | `mirror_package_conflict` | Une version de la source a une version de paquet que ce dépôt détient avec d’autres octets. L’entrée est mise de côté et la synchronisation continue : voir [Entrées mises de côté](#conflicts). Les versions précédentes du produit s’arrêtaient ici                                                                |
@@ -183,7 +187,7 @@ L’API de l’installation miroir expose quatre métriques pour chaque dépôt 
 
 - `arkvory_mirror_last_sync_timestamp_seconds` : la dernière fois que le miroir a été à jour.
 - `arkvory_mirror_last_check_timestamp_seconds` : la dernière fois qu’il a lu le flux.
-- `arkvory_mirror_failing` : 1 tant que la dernière tentative a échoué ; pas pendant que le miroir relit une source restaurée (`mirror_source_behind`).
+- `arkvory_mirror_failing` — 1 en cas d’échec, de service hors ligne ou d’absence de contrôle du flux depuis une heure. Un nouveau remplissage (`mirror_source_behind`) seul ne signale pas un échec.
 - `arkvory_mirror_conflicts` : le nombre d’[entrées mises de côté](#conflicts).
 
 Les règles Prometheus prêtes à l’emploi sont `ArkvoryMirrorStale` (pas à jour depuis plus d’une heure, pendant 15 minutes) et `ArkvoryMirrorFailing` (l’échec dure 15 minutes). Voir [Supervision](./monitoring). Un miroir que le worker n’a pas encore atteint n’a pas d’heure de synchronisation, donc la règle stale ne se déclenche pas avant sa première synchronisation. `ArkvoryMirrorConflicts` avertit quand des entrées restent mises de côté pendant 30 minutes.

@@ -223,7 +223,15 @@ test('retention apply forgets points outside the policy and prunes only unrefere
     await eventually(() => agent.has('backup.catalog.reconciled'), 'catalog rebuild');
     const pinned = await api(f, 'PUT', `/points/${p2.pointId}/pin`, { payload: { pinned: true } });
     assert.equal(pinned.body.pinned, true);
-    const preview = (await api(f, 'GET', '/retention/preview')).body;
+    for (const id of [p1.pointId, p2.pointId, p3.pointId]) {
+      assert.equal(
+        (await api(f, 'POST', '/points/' + id + '/verify', { key: 'check-' + id })).status,
+        202,
+      );
+    }
+    await eventually(() => settled(f, 3), 'points verified before retention');
+    const { previewHash, ...preview } = (await api(f, 'GET', '/retention/preview')).body;
+    assert.match(previewHash, /^[a-f0-9]{64}$/);
     assert.deepEqual(preview, {
       keep: [
         { id: p3.pointId, reasons: ['newest'] },
@@ -231,7 +239,10 @@ test('retention apply forgets points outside the policy and prunes only unrefere
       ],
       delete: [{ id: p1.pointId }],
     });
-    const applied = await api(f, 'POST', '/retention/apply', { key: 'apply-1' });
+    const applied = await api(f, 'POST', '/retention/apply', {
+      key: 'apply-1',
+      payload: { previewHash },
+    });
     assert.equal(applied.status, 202);
     await eventually(() => settled(f), 'retention');
     const job = (await api(f, 'GET', '/jobs')).body.items.find((j) => j.id === applied.body.id);
@@ -250,7 +261,10 @@ test('retention apply forgets points outside the policy and prunes only unrefere
       [true, true],
     );
     // Even a policy of zero never deletes the last completed point.
-    const again = await api(f, 'POST', '/retention/apply', { key: 'apply-2' });
+    const again = await api(f, 'POST', '/retention/apply', {
+      key: 'apply-2',
+      payload: { previewHash: (await api(f, 'GET', '/retention/preview')).body.previewHash },
+    });
     await eventually(() => settled(f), 'second retention');
     assert.equal((await api(f, 'GET', `/jobs`)).body.items[0].id, again.body.id);
     assert.deepEqual(
@@ -282,6 +296,12 @@ test('a retention apply that crashes mid-forget is completed by the next one', a
   const lease = await leases.acquire(async () => facts);
   try {
     const files = await FileVault.open(vault);
+    const catalog = new PostgresBackupCatalog(pool);
+    for (const id of [old.pointId, kept.pointId]) {
+      const [check] = await new VerifyPoint(files).run({ pointId: id, deep: true }, never);
+      assert.equal(check.ok, true);
+      await catalog.verified(lease, id, { depth: 'deep', error: null });
+    }
     let crash = true;
     // The process dies after COMMITTED is gone, before the directory is removed.
     const crashing = new Proxy(files, {
@@ -389,7 +409,10 @@ test('a point that was out of sight and came back is restored, never deleted by 
     agent = startAgent(f, vault);
     await eventually(() => agent.has('backup.catalog.reconciled'), 'rebuild with the point');
     assert.deepEqual(await listed(), [p2.pointId, p1.pointId]);
-    const applied = await api(f, 'POST', '/retention/apply', { key: 'after-return' });
+    const applied = await api(f, 'POST', '/retention/apply', {
+      key: 'after-return',
+      payload: { previewHash: (await api(f, 'GET', '/retention/preview')).body.previewHash },
+    });
     assert.equal(applied.status, 202);
     await eventually(() => settled(f), 'retention');
     assert.notEqual(await (await FileVault.open(vault)).point(p1.pointId), null);

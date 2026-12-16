@@ -12,6 +12,7 @@ import type {
 interface StateRow {
   repository: string;
   source: string;
+  source_epoch: string | null;
   phase: MirrorPhase;
   seed_step: MirrorSeedStep | null;
   seed_after: string | null;
@@ -30,13 +31,14 @@ interface StateRow {
 
 const columns = `repository, source, phase, seed_step, seed_after, seed_head::text, cursor::text,
   head::text, checked_at, synced_at, error_code, error_at, copied_artifacts::text, copied_bytes::text,
-  anchor, detached_at`;
+  anchor, detached_at, source_epoch`;
 const iso = (value: Date | null) => (value ? value.toISOString() : null);
 
 function decode(row: StateRow): MirrorState {
   return {
     repository: row.repository,
     source: row.source,
+    sourceEpoch: row.source_epoch,
     phase: row.phase,
     seedStep: row.seed_step,
     seedAfter: row.seed_after,
@@ -54,9 +56,19 @@ function decode(row: StateRow): MirrorState {
   };
 }
 
-/** Synchronization state of mirrored repositories (schemas 28 and 37, ADR 0058). */
+/** Synchronization state of mirrored repositories (schemas 28, 37 and 53, ADR 0058 and 0094). */
 export class PostgresMirrorState implements MirrorStateStore {
   constructor(private readonly pool: Pool) {}
+
+  /** The worker's ownership lock from storage-claim.ts, scoped to this database only. */
+  async workerActive(): Promise<boolean> {
+    const active = await this.pool.query(
+      `SELECT 1 FROM pg_locks WHERE locktype='advisory' AND classid=18471 AND objid=6
+       AND objsubid=2 AND granted AND mode='ExclusiveLock'
+       AND database=(SELECT oid FROM pg_database WHERE datname=current_database()) LIMIT 1`,
+    );
+    return active.rowCount === 1;
+  }
 
   async load(repository: string): Promise<MirrorState | null> {
     const result = await this.pool.query<StateRow>(
@@ -72,15 +84,15 @@ export class PostgresMirrorState implements MirrorStateStore {
     await this.pool.query(
       `INSERT INTO arkvory_mirror_state(repository, source, phase, seed_step, seed_after, seed_head,
          cursor, head, checked_at, synced_at, error_code, error_at, copied_artifacts, copied_bytes,
-         anchor, detached_at, updated_at)
+         anchor, detached_at, source_epoch, updated_at)
        VALUES($1,$2,$3,$4,$5,$6::bigint,$7::bigint,$8::bigint,$9,$10,$11,$12,$13::bigint,$14::bigint,
-         $15,$16,now())
+         $15,$16,$17,now())
        ON CONFLICT (repository) DO UPDATE SET source=excluded.source, phase=excluded.phase,
          seed_step=excluded.seed_step, seed_after=excluded.seed_after, seed_head=excluded.seed_head,
          cursor=excluded.cursor, head=excluded.head, checked_at=excluded.checked_at,
          synced_at=excluded.synced_at, error_code=excluded.error_code, error_at=excluded.error_at,
          copied_artifacts=excluded.copied_artifacts, copied_bytes=excluded.copied_bytes,
-         anchor=excluded.anchor, detached_at=excluded.detached_at, updated_at=now()`,
+         anchor=excluded.anchor, detached_at=excluded.detached_at, source_epoch=excluded.source_epoch, updated_at=now()`,
       [
         state.repository,
         state.source,
@@ -98,6 +110,7 @@ export class PostgresMirrorState implements MirrorStateStore {
         state.copiedBytes,
         state.anchor,
         state.detachedAt,
+        state.sourceEpoch,
       ],
     );
   }

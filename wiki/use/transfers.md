@@ -11,7 +11,7 @@ An upload needs the actions `upload.create`, `upload.read`, `upload.write` and `
 
 ## Upload a file {#upload}
 
-Every upload does the same steps. The client computes the SHA-256 of the whole file and starts an upload session with the file name, the size and the checksum. It sends the file in parts. When all parts are there, the server assembles them, checks the checksum and publishes the file as an immutable artifact.
+The standard multipart upload works as follows. The client computes the SHA-256 of the whole file and starts an upload session with the file name, the size and the checksum. It sends the file in parts. When all parts are there, the server assembles them, checks the checksum and publishes the file as an immutable artifact.
 
 ### In the console {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` sends the parts the server does not have and completes the upload. The whole example, with hashing in Node.js, is in [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js).
+`resume` sends the parts the server does not have and completes the upload. If an extension confirms that the server holds the whole file and no multipart transfer has started, the SDK goes straight to server verification and publication. The whole example, with hashing in Node.js, is in [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js).
 
 ### With the HTTP API {#upload-http}
 
@@ -95,6 +95,8 @@ An upload session keeps its parts after a failure. To continue, give the client 
 **Console.** Within the open tab, select [[ui:startUpload]] again after [[ui:pause]]. After closing the tab, keep the upload ID. Expand [[ui:resumeTitle]]: the field [[ui:uploadId]] shows the ID while the upload runs. Later, choose the same file, enter the ID there and select [[ui:startUpload]]. The console compares the parts with your file. If the file differs, it stops and tells you. [[ui:newUpload]] clears both fields and starts a new upload.
 
 The field [[ui:idempotency]] is a second way back. The console fills it by itself. The same key with the same file returns the same session instead of a second one.
+
+Even for a published ID, the console checks the repository, file name, size and SHA-256. After success it clears the file, ID and key. A pause or a lost response keeps them for retry.
 
 **arkvoryctl.** Run the same command with the same options. The client saved a checkpoint `<file>.arkvory-upload.json` next to the source file, or the file you gave in `--state`, before the first request. To publish the same bytes as a new artifact, use a new `--state`. In CI keep the source file and the state folder between retries. A change of the file, the server, the repository or the options gives `checkpoint_mismatch` (exit code 6).
 

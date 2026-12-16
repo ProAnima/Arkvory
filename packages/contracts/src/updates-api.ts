@@ -72,6 +72,7 @@ const snapshot = optional(
   }),
   {
     statistics: { type: 'boolean' },
+    source: hash,
     channel: { type: 'string', enum: ['stable', 'beta'] },
     statisticsAsked: { ...time, nullable: true },
   },

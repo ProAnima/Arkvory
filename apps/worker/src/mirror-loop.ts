@@ -1,6 +1,13 @@
-import { readFile } from 'node:fs/promises';
+import { open } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { MirrorSync, StageImport, mirrorErrorCode } from '@proanima/arkvory-application';
+import {
+  MirrorFailure,
+  MirrorSync,
+  StageImport,
+  initialMirrorState,
+  mirrorErrorCode,
+  recordFailure,
+} from '@proanima/arkvory-application';
 import type {
   BlobStore,
   MirrorConflictStore,
@@ -83,9 +90,29 @@ async function pause(ms: number, stop: AbortSignal): Promise<void> {
   await delay(ms, undefined, { signal: stop }).catch(() => undefined);
 }
 
+/** Same bounds as the setup command. Neither the path nor the key leaves this boundary. */
+async function readKey(path: string): Promise<string> {
+  try {
+    const file = await open(path, 'r');
+    try {
+      const info = await file.stat();
+      if (info.isFile() && info.size > 0 && info.size <= 4096) {
+        const { buffer, bytesRead } = await file.read(Buffer.alloc(4097), 0, 4097, 0);
+        const key = buffer.toString('utf8', 0, bytesRead).trim();
+        if (bytesRead === info.size && /^[\x21-\x7e]{16,4000}$/.test(key)) return key;
+      }
+    } finally {
+      await file.close();
+    }
+  } catch {
+    // Filesystem errors include secret locations. Only a fixed code crosses into diagnostics.
+  }
+  throw new MirrorFailure('mirror_key_unreadable', 'Cannot read the mirror key');
+}
+
 /**
  * Runs the synchronization of one mirrored repository until shutdown or lost storage ownership.
- * The key file is read before the first step and again after every failure, so a rotated key
+ * The key file is read before each step, so a rotated key
  * is picked up without a restart; its content never reaches a log line.
  */
 async function follow(
@@ -128,12 +155,26 @@ async function follow(
     },
   };
   // A function, not the property: the flag changes outside this loop.
-  const stopped = () => stop.aborted;
+  const stopped = () => stop.aborted || !catalog.active;
   diagnostics.write({ level: 'info', ...fields, code: 'mirror.started' });
   let failures = 0;
   while (!stop.aborted && catalog.active) {
     try {
-      if (failures > 0 || token === '') token = (await readFile(mirror.tokenFile, 'utf8')).trim();
+      try {
+        token = await readKey(mirror.tokenFile);
+      } catch (error) {
+        // Setup fails before sync.step can record a failure. Preserve the actual checkpoint,
+        // including a detached or different source. Record the very first failure too.
+        if (!stopped()) {
+          const current = await dependencies.states.load(mirror.repository);
+          await recordFailure(
+            dependencies,
+            current ?? initialMirrorState(mirror.repository, dependencies.source),
+            error,
+          );
+        }
+        throw error;
+      }
       const step = await sync.step(cancellation);
       if (failures > 0)
         diagnostics.write({

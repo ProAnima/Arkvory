@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "Pré-visualizar o que a retenção de backups mantém",
-      "description": "Mostra quais pontos a política de retenção manteria, cada um com os motivos (`daily`, `weekly`, `monthly`, `pinned`, `newest`), e quais ela excluiria agora. Pontos que falharam na verificação não são considerados. A pré-visualização é apenas informativa: `requestBackupRetention` decide novamente a partir do vault quando for executado."
+      "description": "Só entram pontos verificados. O ponto mais recente com verificação completa é protegido (`deep`). `previewHash` vincula o armazenamento, a revisão do plano e a lista de exclusão. O valor null impede a aplicação manual."
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "Solicitar a retenção de backups",
-      "description": "Enfileira um job de retenção: o agente descarta os pontos fora da política e depois remove o conteúdo que nenhum ponto restante usa, de modo que o espaço só volta ao vault quando o job é concluído. Retorna 202 com o job; `Idempotency-Key` é obrigatória e repeti-la retorna o mesmo job. Consulte antes `previewBackupRetention`."
+      "description": "Envie `previewHash` de `previewBackupRetention` no corpo JSON com o cabeçalho `Idempotency-Key`. HTTP 202 coloca a tarefa na fila. Uma alteração antes do envio retorna HTTP 409. Alterações posteriores podem causar falha com `revision_mismatch`. Confira a lista novamente."
     },
     "getSystemUpdates": {
       "en": {
@@ -1247,6 +1247,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "Muda após uma restauração. Retome o cursor somente na mesma geração.",
     "Byte size, decimal string": "Tamanho em bytes, string decimal",
     "Bytes this point added to the vault.": "Bytes que este ponto adicionou ao vault.",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "Rótulos atuais: os da anotação, quando substituídos; caso contrário, os do descritor do upload",

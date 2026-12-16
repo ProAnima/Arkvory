@@ -94,7 +94,8 @@ jobs:
         run: node scripts/ci-report.mjs
   native:
     needs: build
-    runs-on: ${{ matrix.os }}
+    environment: native-release
+    runs-on: ${{ matrix.os == 'windows-2022' && 'arkvory-signing-windows-2022' || matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -126,6 +127,10 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get -o DPkg::Lock::Timeout=600 install -y rpm postgresql
       - run: npm run gate -- native-install
+        env:
+          ARKVORY_SIGN_NATIVE: ${{ runner.os == 'Windows' && '1' || '0' }}
+          ARKVORY_WINDOWS_CERT_SHA256: ${{ vars.ARKVORY_WINDOWS_CERT_SHA256 }}
+          ARKVORY_WINDOWS_TIMESTAMP_URL: ${{ vars.ARKVORY_WINDOWS_TIMESTAMP_URL }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: native-${{ matrix.os }}

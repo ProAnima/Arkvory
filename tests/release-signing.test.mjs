@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { publisher, shouldSignNative } from '../scripts/windows-publisher.mjs';
 import assert from 'node:assert/strict';
 import { access, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -7,6 +8,7 @@ import { join } from 'node:path';
 import { signRelease, verifyReleaseSignature } from '../apps/deploy/dist/release-signature.js';
 import { releaseKeys } from '../apps/deploy/dist/release-keys.js';
 import { signDirectory, signVerifiedDraft } from '../scripts/release-signing.mjs';
+import { nativeFiles } from '../scripts/native-files.mjs';
 import { releaseFiles } from '../scripts/release-files.mjs';
 import { removeTestDirectory } from './helpers.mjs';
 import { testKey } from './release-test-key.mjs';
@@ -96,6 +98,21 @@ test('a draft is signed only when its manifest matches the version, the commit a
       join(directory, 'release-checksums.json'),
       JSON.stringify({ format: 1, version: '1.2.3', commit, files: inventory }),
     );
+    for (const platform of ['linux', 'win32']) {
+      const names = nativeFiles.filter(
+        (n) => !n.endsWith('.json') && n.endsWith('.exe') === (platform === 'win32'),
+      );
+      const checks = {};
+      for (const name of names) {
+        const bytes = Buffer.alloc(1024, name);
+        await writeFile(join(directory, name), bytes);
+        checks[name] = sha(bytes);
+      }
+      await writeFile(
+        join(directory, `native-${platform}.json`),
+        JSON.stringify({ version: '1.2.3', commit, files: checks }),
+      );
+    }
     return directory;
   };
   // The key file lives outside the draft: the draft must hold exactly the release assets.
@@ -115,6 +132,23 @@ test('a draft is signed only when its manifest matches the version, the commit a
     await readFile(join(good, 'arkvory-release.json.sig'), 'utf8'),
     key.trusted,
   );
+  const { verifyInventory } = await import('../scripts/release-inventory.mjs');
+  await verifyInventory(good, '1.2.3', commit, key.trusted);
+  await assert.rejects(verifyInventory(good, '1.2.4', commit, key.trusted), /identity/);
+  await assert.rejects(verifyInventory(good, '1.2.3', commit, testKey().trusted), /unknown key/);
+  for (const name of [
+    'arkvoryctl.mjs',
+    'arkvory-remote.mjs',
+    ...nativeFiles,
+    'latest.json',
+    'release-inventory.json',
+  ]) {
+    const path = join(good, name);
+    const original = await readFile(path);
+    await writeFile(path, Buffer.concat([original, Buffer.from('x')]));
+    await assert.rejects(verifyInventory(good, '1.2.3', commit, key.trusted));
+    await writeFile(path, original);
+  }
   // A manifest replaced in the draft: another archive, another version, another commit.
   for (const change of [
     (manifest) => ({ ...manifest, archiveSha256: 'f'.repeat(64) }),
@@ -140,4 +174,56 @@ test('a draft is signed only when its manifest matches the version, the commit a
   await writeFile(join(tampered, 'arkvory-runtime.zip'), 'other bytes');
   await assert.rejects(sign(tampered), /Checksum mismatch: arkvory-runtime\.zip/);
   await unsigned(tampered);
+});
+test('strict local artifact mode fails closed when the detached signature is missing', async (t) => {
+  const { source } = await import('../apps/deploy/dist/staging.js');
+  const dir = await mkdtemp(join(tmpdir(), 'arkvory-local-policy-'));
+  t.after(() => removeTestDirectory(dir));
+  const manifest = {
+    format: 1,
+    version: '1.2.3',
+    commit: 'a'.repeat(40),
+    schema: 52,
+    archiveSha256: '2'.repeat(64),
+    setupSha256: '3'.repeat(64),
+  };
+  await writeFile(join(dir, 'arkvory-release.json'), JSON.stringify(manifest));
+  await assert.rejects(source(dir, null, dir, null, false, true), /signature required/i);
+  assert.equal((await source(dir, null, dir)).release.version, '1.2.3');
+  await writeFile(join(dir, 'arkvory-release.json.sig'), 'broken');
+  for (const strict of [true, false])
+    await assert.rejects(source(dir, null, dir, null, false, strict), /Invalid release signature/);
+});
+
+test('Windows publisher check rejects an unsigned installer before sealing a draft', async (t) => {
+  if (process.platform !== 'win32') {
+    assert.throws(() => publisher('verify', 'unused'), /Windows release workstation/);
+    return;
+  }
+  const dir = await mkdtemp(join(tmpdir(), 'arkvory-publisher-'));
+  t.after(() => removeTestDirectory(dir));
+  await writeFile(join(dir, 'Arkvory-Setup-x64.exe'), Buffer.alloc(1024));
+  const previous = process.env.ARKVORY_WINDOWS_CERT_SHA256;
+  process.env.ARKVORY_WINDOWS_CERT_SHA256 = '0'.repeat(64);
+  try {
+    assert.throws(
+      () => publisher('verify', dir),
+      /Invalid publisher signature on Arkvory-Setup-x64.exe/,
+    );
+  } finally {
+    if (previous === undefined) delete process.env.ARKVORY_WINDOWS_CERT_SHA256;
+    else process.env.ARKVORY_WINDOWS_CERT_SHA256 = previous;
+  }
+});
+
+test('only an explicit release candidate may use the Windows publisher key', () => {
+  const env = { ARKVORY_WINDOWS_CERT_SHA256: '0'.repeat(64) };
+  assert.equal(shouldSignNative('fixture', 'output', env), false);
+  env.ARKVORY_SIGN_NATIVE = '1';
+  assert.throws(() => shouldSignNative('fixture', 'output', env), /explicitly selected/);
+  env.ARKVORY_RELEASE_ARTIFACT = 'candidate';
+  env.ARKVORY_NATIVE_ARTIFACT = 'output';
+  assert.equal(shouldSignNative('candidate', 'output', env), true);
+  assert.throws(() => shouldSignNative('fixture', 'output', env), /explicitly selected/);
+  assert.throws(() => shouldSignNative('candidate', 'other', env), /explicitly selected/);
 });
