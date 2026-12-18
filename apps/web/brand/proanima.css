@@ -1,4 +1,4 @@
-/* ProAnima Brand 2.13.9 — generated from tokens/tokens.json. Do not edit. */
+/* ProAnima Brand 2.13.22 — generated from tokens/tokens.json. Do not edit. */
 /* Dark is the default. Light: [data-theme="light"] or the OS preference when no data-theme is set. */
 /* Per product: put data-product="<id>" on the root; use var(--pa-accent). */
 :root {
@@ -202,7 +202,7 @@
   --pa-accent-dark: #7DDB8F;
   --pa-accent-light: #167F38;
 }
-[data-product="urbemachina"] {
+[data-product="streetloom"] {
   --pa-accent-dark: #E77C5F;
   --pa-accent-light: #B44E32;
 }
@@ -287,7 +287,7 @@
   --pa-dur-reveal: 410ms;
   --pa-dur-stagger: 35ms;
 }
-[data-line="worlds"], [data-product="cartalith"], [data-product="urbemachina"], [data-product="plotale"] {
+[data-line="worlds"], [data-product="cartalith"], [data-product="streetloom"], [data-product="plotale"] {
   --pa-tempo: 1.3;
   --pa-dur-fast: 160ms;
   --pa-dur-base: 260ms;
