@@ -48,6 +48,8 @@ export function hubUrl(value: string): string {
  * Format 2 keeps the shared keys of the brand standard (`statistics.enabled`,
  * `statistics.asked`, `install_id`). Format 1 had one `statistics` switch that was on by default;
  * it is read as an answer only when it was off (`migrateStatistics`), so `now` dates that refusal.
+ * The worker's licence client reads the address and project of the same file on its own
+ * (`readLicenceHubSettings` in infrastructure, ADR 0078): a new format must be accepted there too.
  */
 export function parseHubSettings(value: unknown, now: string): HubSettings {
   const data = record(value);
