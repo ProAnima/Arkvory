@@ -33,14 +33,18 @@ async function license(f, ...args) {
 
 async function prepared(t) {
   const f = await licenceSetup(t);
+  // The file as the deployment writes it since ADR 0092; tests/licence-hub-settings.test.mjs
+  // covers format 1 and the deployment's own writer.
   await writeFile(
     join(f.root, 'hub.json'),
     JSON.stringify({
-      format: 1,
+      format: 2,
       url: f.hub.url,
       project: 'arkvory',
       channel: 'stable',
-      statistics: false,
+      'statistics.enabled': false,
+      'statistics.asked': '2026-12-10T09:00:00.000Z',
+      install_id: null,
     }),
   );
   await writeFile(join(f.root, 'install-id'), `${INSTALLATION}\n`);
