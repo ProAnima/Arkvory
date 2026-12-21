@@ -109,10 +109,10 @@ Un service qui s’arrête sans votre demande redémarre après 10 secondes. Un 
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. Lisez la clé de récupération. Seul `root` peut la lire.
+2. Obtenez un code d’installation à usage unique. La commande lit la clé de récupération, que seul `root` peut lire, et affiche le code avec une adresse de la console qui le contient déjà. Le code est valable 24 heures, une seule fois, et seulement tant qu’il n’existe aucun compte.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Ouvrez `http://127.0.0.1:8080/console/#onboarding`. Sur un serveur distant, redirigez d’abord le port puis ouvrez l’adresse sur votre propre ordinateur :
@@ -121,8 +121,7 @@ Un service qui s’arrête sans votre demande redémarre après 10 secondes. Un 
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. Dans la console, ouvrez [[ui:navStart]] et dépliez [[ui:welcomeOwner]]. Collez la clé dans [[ui:welcomeRecovery]], saisissez le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. Le nom contient de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou trait de soulignement.
-5. Connectez-vous avec le nouveau nom et le mot de passe.
+4. Dans la console, ouvrez [[ui:navStart]] et dépliez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. Le nom contient de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou trait de soulignement. La console vous connecte en tant que propriétaire.
 
 Le propriétaire est le premier administrateur. La clé de récupération reste sur le serveur : ne supprimez pas le fichier et ne le copiez pas vers des clients ou des systèmes de CI. Les outils d’installation la lisent. Pour le travail quotidien, créez des comptes et des clés de service. Voir [Comptes et accès](../use/accounts) et [Sécurité](../operate/security).
 

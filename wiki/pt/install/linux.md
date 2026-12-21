@@ -109,10 +109,10 @@ Um serviço que para sem a sua solicitação inicia novamente após 10 segundos.
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. Leia a chave de recuperação. Somente `root` pode lê-la.
+2. Obtenha um código de instalação de uso único. O comando lê a chave de recuperação, que somente `root` pode ler, e exibe o código com um endereço do console que já o contém. O código vale por 24 horas, uma única vez e apenas enquanto não há contas.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Abra `http://127.0.0.1:8080/console/#onboarding`. Em um servidor remoto, encaminhe a porta primeiro e abra o endereço no seu próprio computador:
@@ -121,8 +121,7 @@ Um serviço que para sem a sua solicitação inicia novamente após 10 segundos.
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Cole a chave em [[ui:welcomeRecovery]], informe o nome do proprietário e uma senha de pelo menos 12 caracteres, e selecione [[ui:welcomeCreate]]. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado.
-5. Entre com o novo nome e a senha.
+4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Informe o código em [[ui:welcomeSetupCode]], o nome do proprietário e uma senha de pelo menos 12 caracteres, e selecione [[ui:welcomeCreate]]. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. O console faz o login como proprietário.
 
 O proprietário é o primeiro administrador. A chave de recuperação fica no servidor: não exclua o arquivo e não o copie para clientes ou sistemas de CI. As ferramentas de instalação a leem. Para o trabalho diário, crie contas e chaves de serviço. Consulte [Contas e acesso](../use/accounts) e [Segurança](../operate/security).
 

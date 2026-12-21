@@ -109,10 +109,10 @@ Un servicio que se detiene sin su solicitud se inicia de nuevo tras 10 segundos.
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. Lea la clave de recuperación. Solo `root` puede leerla.
+2. Obtenga un código de instalación de un solo uso. El comando lee la clave de recuperación, que solo `root` puede leer, y muestra el código con una dirección de la consola que ya lo incluye. El código vale durante 24 horas, una sola vez y solo mientras no existan cuentas.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Abra `http://127.0.0.1:8080/console/#onboarding`. En un servidor remoto, reenvíe primero el puerto y abra la dirección en su propio equipo:
@@ -121,8 +121,7 @@ Un servicio que se detiene sin su solicitud se inicia de nuevo tras 10 segundos.
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. En la consola, abra [[ui:navStart]] y expanda [[ui:welcomeOwner]]. Pegue la clave en [[ui:welcomeRecovery]], introduzca el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. El nombre tiene de 3 a 64 caracteres: letras latinas, dígitos, punto, guion o guion bajo.
-5. Inicie sesión con el nuevo nombre y la contraseña.
+4. En la consola, abra [[ui:navStart]] y expanda [[ui:welcomeOwner]]. Introduzca el código en [[ui:welcomeSetupCode]], el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. El nombre tiene de 3 a 64 caracteres: letras latinas, dígitos, punto, guion o guion bajo. La consola inicia su sesión como propietario.
 
 El propietario es el primer administrador. La clave de recuperación permanece en el servidor: no elimine el archivo y no lo copie a clientes ni a sistemas de CI. Las herramientas de instalación lo leen. Para el trabajo diario, cree cuentas y claves de servicio. Consulte [Cuentas y acceso](../use/accounts) y [Seguridad](../operate/security).
 

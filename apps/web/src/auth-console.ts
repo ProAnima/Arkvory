@@ -8,6 +8,7 @@ import { offerRepositoryOptions } from './repository-options.js';
 import { readableRepositories } from './readable-repositories.js';
 import { showView } from './shell.js';
 import { applyRegistrationOption, registrationEnabled } from './user-token-model.js';
+import { bindOwnerSetup, takeSetupCode } from './owner-setup-form.js';
 
 export interface AuthConsoleContext {
   client: ArkvoryClient;
@@ -87,6 +88,8 @@ function showSignIn() {
 export function installAuthConsole(ctx: AuthConsoleContext) {
   const handleAuthSession = createAuthSessionHandler(ctx);
   bindPasswordForms(ctx, handleAuthSession);
+  // Before routing starts: the code leaves the address before any route reads it.
+  bindOwnerSetup(ctx.client, ctx.nextGeneration, handleAuthSession, takeSetupCode());
   bindSessionLifecycle(ctx);
   const controls = {
     toggle: element('toggle-register', HTMLButtonElement),

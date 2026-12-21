@@ -32,4 +32,4 @@ PY
   "$root/runtime/node" "$payload/arkvory-setup.mjs" install --root "$root" --mode systemd --artifact "$payload" --database-bin "$pg_bin"
 fi
 echo 'Arkvory: http://127.0.0.1:8080/console/#onboarding'
-echo 'Recovery credential (administrator only): /opt/proanima-arkvory/config/bootstrap-token.txt'
+echo 'First owner: sudo arkvory owner-code --root /opt/proanima-arkvory (one-time code and console address)'

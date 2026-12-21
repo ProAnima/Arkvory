@@ -5,6 +5,7 @@ import {
   GlobalSearch,
   CompletionQueue,
   IdentityService,
+  OwnerSetupService,
   ServiceAccess,
   RepositoryStorage,
   ArtifactRetention,
@@ -23,6 +24,7 @@ import {
 import type { MirrorConfiguration } from '@proanima/arkvory-application';
 import {
   PostgresIdentity,
+  PostgresOwnerSetup,
   PostgresSecurityAudit,
   PostgresServices,
   PostgresStoragePolicy,
@@ -122,6 +124,7 @@ export function createApiServices(
   const serviceAccounts = new PostgresServices(catalog.pool);
   const storagePolicies = new PostgresStoragePolicy(catalog.pool);
   const securityAudit = new PostgresSecurityAudit(catalog.pool);
+  const identityStore = new PostgresIdentity(catalog.pool);
   const browse = new ArtifactCatalog(
     service,
     new PostgresBrowse(catalog.pool),
@@ -174,10 +177,15 @@ export function createApiServices(
     search: new GlobalSearch(new PostgresGlobalSearch(catalog.pool)),
     securityAudit,
     authThrottle: new AuthThrottle(() => Date.now()),
-    identity: new IdentityService(new PostgresIdentity(catalog.pool), {
+    identity: new IdentityService(identityStore, {
       allowRegistration,
       now: () => new Date(),
       audit: securityAudit,
+    }),
+    // ADR 0098: a code lives a day; the installer opens the console with it at once.
+    ownerSetup: new OwnerSetupService(new PostgresOwnerSetup(catalog.pool), identityStore, {
+      now: () => new Date(),
+      lifetimeMs: 24 * 60 * 60 * 1000,
     }),
     access: new ServiceAccess(serviceAccounts),
     storage: new RepositoryStorage(storagePolicies),

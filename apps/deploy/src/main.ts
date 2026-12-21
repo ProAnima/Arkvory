@@ -6,7 +6,7 @@ import { parseInstallation } from './model.js';
 import { install, update, recover, upgrade, finishInstall, checkJournal } from './operations.js';
 import { Services } from './services.js';
 import { deploymentHelp } from './help.js';
-import { createOwner } from './owner.js';
+import { createOwner, issueOwnerCode } from './owner.js';
 import { pollChanges, resetChanges } from './site-changes.js';
 import { isUnconfirmedTermination } from './process.js';
 import { pollUpdates, resetUpdateRequest } from './update-control.js';
@@ -229,6 +229,13 @@ async function locked(operation: string, root: string, options: Map<string, stri
     case 'configure':
       await configure(root, options);
       break;
+    case 'owner-code': {
+      const issued = await issueOwnerCode(root);
+      console.log(
+        `Setup code / Код установки: ${issued.code}\nValid 24 hours, once / Действует 24 часа, один раз\nConsole / Консоль: ${issued.url}`,
+      );
+      break;
+    }
     default:
       throw new Error(`Unknown command ${operation}`);
   }
@@ -244,6 +251,7 @@ const COMMANDS = new Set([
   'recover',
   'upgrade',
   'configure',
+  'owner-code',
   'updates-poll',
   'updates-reset',
   'changes-reset',

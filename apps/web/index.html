@@ -2232,17 +2232,20 @@
                 class="primary"
                 data-i18n="welcomeSignIn"
               ></button>
-              <details>
+              <details id="welcome-owner">
                 <summary data-i18n="welcomeOwner"></summary>
                 <form id="welcome-owner-form" class="guide-form">
                   <label
-                    ><span data-i18n="welcomeRecovery"></span
+                    ><span data-i18n="welcomeSetupCode"></span
                     ><input
-                      id="welcome-key"
-                      type="password"
+                      id="welcome-code"
                       required
-                      minlength="32"
-                      autocomplete="off"
+                      minlength="20"
+                      maxlength="32"
+                      pattern="[0-9A-Za-z\- ]{20,32}"
+                      autocomplete="one-time-code"
+                      autocapitalize="characters"
+                      spellcheck="false"
                   /></label>
                   <label
                     ><span data-i18n="welcomeName"></span

@@ -122,14 +122,14 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    "${compose[@]}" ps
    ```
 
-2. Прочитайте ключ восстановления:
+2. Получите одноразовый код установки. Он действует 24 часа, один раз и только пока нет ни одной учётной записи. Команда читает ключ восстановления на сервере и выводит код вместе с адресом консоли, в котором он уже указан.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Откройте `http://127.0.0.1:8080/console/#onboarding` на сервере. С вашего компьютера пробросьте порт: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. В консоли откройте [[ui:navStart]] и разверните [[ui:welcomeOwner]]. Вставьте ключ в поле [[ui:welcomeRecovery]], введите имя владельца и пароль не короче 12 символов и нажмите [[ui:welcomeCreate]].
+4. В консоли откройте [[ui:navStart]] и разверните [[ui:welcomeOwner]]. Введите код в поле [[ui:welcomeSetupCode]], имя владельца и пароль не короче 12 символов и нажмите [[ui:welcomeCreate]]. Консоль выполнит вход от имени владельца.
 
 Храните ключ восстановления на сервере. См. [Безопасность](../operate/security).
 

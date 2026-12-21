@@ -122,14 +122,14 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    "${compose[@]}" ps
    ```
 
-2. 回復キーを読み取ります。
+2. 1回限りのセットアップコードを取得します。コードの有効期間は24時間で、使えるのは1回だけ、しかもアカウントが1つもない間だけです。コマンドはサーバー上の回復キーを読み取り、コードと、そのコードを含むコンソールのアドレスを表示します。
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. サーバー上で`http://127.0.0.1:8080/console/#onboarding`を開きます。自分のコンピューターから使う場合は、ポートを転送します：`ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`。
-4. コンソールで[[ui:navStart]]を開き、[[ui:welcomeOwner]]を展開します。[[ui:welcomeRecovery]]にキーを貼り付け、所有者名と12文字以上のパスワードを入力して、[[ui:welcomeCreate]]を選びます。
+4. コンソールで[[ui:navStart]]を開き、[[ui:welcomeOwner]]を展開します。[[ui:welcomeSetupCode]]にコードを入力し、所有者名と12文字以上のパスワードを入力して、[[ui:welcomeCreate]]を選びます。コンソールが所有者としてサインインします。
 
 回復キーはサーバーに残してください。[セキュリティ](../operate/security)を参照してください。
 

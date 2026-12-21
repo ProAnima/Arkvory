@@ -1,18 +1,16 @@
 export const guideEnglish = {
-  welcomePartial:
-    'The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.',
   onboarding: 'Welcome to Arkvory',
   help: 'API & CLI',
   welcomeAccess: '01 · Sign in',
   welcomeAccessBody:
-    'On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.',
+    'Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.',
   welcomeSignIn: 'Open sign in',
   welcomeOwner: 'Create the first owner',
-  welcomeRecovery: 'Recovery key',
+  welcomeSetupCode: 'Setup code',
   welcomeName: 'Owner name · 3–64 Latin letters, digits, dot, dash or underscore',
   welcomePassword: 'Password · at least 12 characters',
   welcomeCreate: 'Create owner',
-  welcomeCreated: 'Owner created. Sign in with your new password. Keep the recovery key offline.',
+  welcomeCreated: 'Owner created, and you are signed in. Keep the recovery key offline.',
   welcomePublish: '02 · Publish a file',
   welcomePublishBody:
     'Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.',
@@ -45,20 +43,18 @@ export const guideEnglish = {
     'Read capabilities → discover repositories → create upload with an idempotency key → resume parts → complete → poll readiness → download using Range and ETag. Never blindly retry a non-idempotent write.',
 };
 export const guideRussian: Record<keyof typeof guideEnglish, string> = {
-  welcomePartial:
-    'Владелец создан. Войдите и завершите выдачу прав в группах доступа; повторно создавать владельца не нужно.',
   onboarding: 'Добро пожаловать в Arkvory',
   help: 'API и CLI',
   welcomeAccess: '01 · Войдите',
   welcomeAccessBody:
-    'В Windows используйте владельца, созданного в установщике. После серверной установки создайте владельца с помощью закрытого ключа восстановления на сервере.',
+    'Установщик открывает эту страницу с одноразовым кодом: задайте ниже имя и пароль владельца. На сервере без окна выполните arkvory owner-code от имени администратора и введите код, который он покажет.',
   welcomeSignIn: 'Открыть вход',
   welcomeOwner: 'Создать первого владельца',
-  welcomeRecovery: 'Ключ восстановления',
+  welcomeSetupCode: 'Код установки',
   welcomeName: 'Имя · 3–64 латинских символа, цифры, точка, дефис или подчёркивание',
   welcomePassword: 'Пароль · не менее 12 символов',
   welcomeCreate: 'Создать владельца',
-  welcomeCreated: 'Владелец создан. Войдите с новым паролем. Храните ключ восстановления вне сети.',
+  welcomeCreated: 'Владелец создан, вы вошли. Храните ключ восстановления вне сети.',
   welcomePublish: '02 · Опубликуйте файл',
   welcomePublishBody:
     'Начните с небольшого файла в releases. Добавьте метки и метаданные; сборки UPack также поддерживают манифесты и вложения.',

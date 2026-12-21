@@ -75,22 +75,23 @@ Then open `http://127.0.0.1:8080/console/` on your computer. To give other machi
 
 Skip this step if you installed with `Arkvory-Setup-x64.exe`: Setup has already created the owner.
 
-For a Windows PowerShell script installation, Linux or Docker, create the first account with the **recovery key**. The installer writes it to `config/bootstrap-token.txt` in the installation root. Only an administrator can read the file.
+For a Windows PowerShell script installation, Linux or Docker, create the first account with a one-time **setup code**. Get it on the server as an administrator:
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]].
-2. Paste the key into [[ui:welcomeRecovery]].
-3. Enter the owner name and a password of at least 12 characters, then select [[ui:welcomeCreate]].
-4. Sign in with the new name and password in the [[ui:connection]] card.
+The command prints the code and a console address that carries it. The code works for 24 hours, once, and only while the installation has no accounts.
 
-Keep the recovery key secret and do not delete the file. Installation and update tools use it. See [Security](../operate/security).
+1. Open the printed address, or open [[ui:navStart]] in the console and expand [[ui:welcomeOwner]].
+2. Enter the code in [[ui:welcomeSetupCode]] if the field is empty.
+3. Enter the owner name and a password of at least 12 characters, then select [[ui:welcomeCreate]]. The console signs you in as the owner.
+
+The command reads the **recovery key** in `config/bootstrap-token.txt` of the installation root. Keep that file secret and do not delete it: installation and update tools use it, and you never enter it in the browser. See [Security](../operate/security).
 
 The owner is an administrator and can write to the repository `releases`. To create another repository, open [[ui:administration]], expand [[ui:manageGrants]], give the group `arkvory-owners` [[ui:write]] access to a new name, such as `builds`, and select [[ui:saveGrant]]. A repository name uses lowercase Latin letters, digits, `-` and `_`, and has at most 64 characters.
 

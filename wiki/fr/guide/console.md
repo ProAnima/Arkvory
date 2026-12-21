@@ -50,12 +50,11 @@ Après une connexion par mot de passe, vous pouvez utiliser [[ui:changeOwnPasswo
 
 Une nouvelle installation n’a aucun compte. Le programme d’installation graphique Windows `Arkvory-Setup-x64.exe` crée le propriétaire. Avec le script Windows PowerShell, Linux ou Docker, créez le propriétaire dans la console :
 
-1. Ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]].
-2. Collez la clé de récupération qui se trouve dans `config/bootstrap-token.txt`, dans le répertoire d’installation.
-3. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]].
-4. Connectez-vous avec le nouveau nom et le mot de passe.
+1. Sur le serveur, exécutez `arkvory owner-code` en tant qu’administrateur. La commande affiche un code d’installation à usage unique et une adresse de la console qui le contient déjà.
+2. Ouvrez l’adresse, ou ouvrez [[ui:navStart]], développez [[ui:welcomeOwner]] et saisissez le code dans [[ui:welcomeSetupCode]].
+3. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte.
 
-Le formulaire ne fonctionne que tant qu’il n’existe aucun compte. Le propriétaire est un administrateur. Il obtient aussi l’accès en écriture au dépôt `releases` par l’intermédiaire du groupe `arkvory-owners`.
+Un code est valable 24 heures et une seule fois ; un nouveau code remplace le précédent. Le formulaire ne fonctionne que tant qu’il n’existe aucun compte. Vous ne saisissez jamais la clé de récupération dans le navigateur. Le propriétaire est un administrateur. Il obtient aussi l’accès en écriture au dépôt `releases` par l’intermédiaire du groupe `arkvory-owners`.
 
 ## Bibliothèque {#library}
 

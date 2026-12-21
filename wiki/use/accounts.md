@@ -24,7 +24,7 @@ Three things are easy to miss:
 
 ## The owner and the recovery key {#owner}
 
-The first account is the owner. It is an administrator. The Windows setup wizard creates it. On Linux and Docker you create it in the console with the recovery key, as [The web console](../guide/console#the-first-owner) describes.
+The first account is the owner. It is an administrator. The Windows setup wizard creates it. On Linux and Docker you create it in the console with a one-time setup code from `arkvory owner-code`, as [The web console](../guide/console#the-first-owner) describes.
 
 The owner is a member of the group `arkvory-owners`, which has write access to the repository `releases`. For any other repository, give a group access yourself. See [Groups and repository access](#groups).
 

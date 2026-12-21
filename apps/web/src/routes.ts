@@ -22,7 +22,10 @@ export const views = [
 ] as const;
 export type View = (typeof views)[number];
 
-/** Console location kept in the URL fragment. It never contains credentials or form data. */
+/**
+ * Console location kept in the URL fragment. It never contains credentials or form data; the
+ * one exception, a first-owner code at `#/setup/` (ADR 0098), is removed before routing starts.
+ */
 export type Route =
   | { kind: 'empty' }
   | { kind: 'unknown' }
