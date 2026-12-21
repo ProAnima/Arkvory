@@ -72,17 +72,13 @@ const temporary = await mkdtemp(join(tmpdir(), 'arkvory-owner-gate-'));
 const password = randomBytes(24).toString('hex');
 const ownerFile = join(temporary, 'owner.json');
 await writeFile(ownerFile, JSON.stringify({ name: 'native-owner', password }), { mode: 0o600 });
+const setupLog = join(tmpdir(), 'arkvory-setup.log');
 const started = Date.now();
 try {
   if (windows) {
     run('icacls.exe', [ownerFile, '/inheritance:r', '/grant:r', '*S-1-5-18:F', '*S-1-5-32-544:F']);
-    run(join(output, 'Arkvory-Setup-x64.exe'), [
-      '/VERYSILENT',
-      '/SUPPRESSMSGBOXES',
-      '/NORESTART',
-      `/OWNERFILE=${ownerFile}`,
-      `/LOG=${join(temporary, 'setup.log')}`,
-    ]);
+    // ADR 0099: ProAnima Setup takes the owner file only in a silent install (--owner-file).
+    run(join(output, 'Arkvory-Setup-x64.exe'), ['--silent', '--owner-file', ownerFile]);
   } else run('sudo', ['apt-get', ...APT, 'install', '-y', join(output, 'Arkvory-amd64.deb')]);
   const token = await read(join(root, 'config/bootstrap-token.txt'));
   const response = await fetch('http://127.0.0.1:8080/health/ready', {
@@ -171,8 +167,7 @@ try {
   const before = await read(join(root, 'config/runtime.json'));
   const ownerBefore = await read(join(root, 'database/owner-password'));
   // Re-running the same installer is repair, not credential/data replacement.
-  if (windows)
-    run(join(output, 'Arkvory-Setup-x64.exe'), ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART']);
+  if (windows) run(join(output, 'Arkvory-Setup-x64.exe'), ['--silent']);
   else
     run('sudo', [
       'apt-get',
@@ -196,12 +191,7 @@ try {
     await writeFile(lock, 'native acceptance conflict', { flag: 'wx' });
     try {
       assert.throws(
-        () =>
-          run(join(output, 'Arkvory-Setup-x64.exe'), [
-            '/VERYSILENT',
-            '/SUPPRESSMSGBOXES',
-            '/NORESTART',
-          ]),
+        () => run(join(output, 'Arkvory-Setup-x64.exe'), ['--silent']),
         (error) => error.status === 1,
       );
     } finally {
@@ -222,7 +212,8 @@ try {
 } catch (error) {
   if (windows) {
     try {
-      console.error((await readFile(join(temporary, 'setup.log'), 'utf8')).slice(-12000));
+      // The manifest's log: every step's command line and output, never the owner code.
+      console.error((await readFile(setupLog, 'utf8')).slice(-12000));
     } catch (failure) {
       if (failure.code !== 'ENOENT') console.error('Cannot read setup diagnostic');
     }
@@ -266,11 +257,11 @@ try {
   if (windows) {
     const uninstaller = join(
       process.env.ProgramW6432 ?? process.env.ProgramFiles,
-      'ProAnima/Arkvory/unins000.exe',
+      'Arkvory/uninstall.exe',
     );
     try {
       await access(uninstaller);
-      run(uninstaller, ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART']);
+      run(uninstaller, ['--uninstall', '--silent']);
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }

@@ -21,6 +21,8 @@ choose_dir = false
 languages = ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"]
 icon = "../../branding/icons/arkvory.ico"
 tile = "../../branding/icons/arkvory.png"
+# Every step's command line and output; the owner code is never printed (owner-code.ps1).
+log = '{temp}\arkvory-setup.log'
 
 [theme]
 mode = "system"

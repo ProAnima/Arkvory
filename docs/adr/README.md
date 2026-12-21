@@ -103,3 +103,4 @@ ADR нужен для изменения границ, публичных кон
 - [0090 — Чтение файлов модуля во время восстановления учёта](0090-module-data-recovery.md)
 - [0092 — Согласие администратора на статистику](0092-statistics-consent.md)
 - [0098 — Первый владелец по одноразовому коду установки](0098-first-owner-setup-code.md)
+- [0099 — Установщики Windows на ProAnima Setup](0099-proanima-setup-windows-installers.md)

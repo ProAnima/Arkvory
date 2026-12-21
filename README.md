@@ -44,18 +44,18 @@ Obtain Pro packages and a licence from ProAnimaStudio. See [modules, Pro feature
 
 ## Install
 
-| Platform                                  | Package                                                                                | Guide                                                         |
-| ----------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Windows 10/11, Windows Server 2019+ (x64) | `Arkvory-Setup-x64.exe` — a wizard with Node.js and PostgreSQL included; works offline | [Windows](https://proanima.github.io/Arkvory/install/windows) |
-| Debian, Ubuntu, Fedora, RHEL-compatible   | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` with systemd services                        | [Linux](https://proanima.github.io/Arkvory/install/linux)     |
-| Any host with Docker                      | Docker Compose: API, worker, backup agent and PostgreSQL                               | [Docker](https://proanima.github.io/Arkvory/install/docker)   |
+| Platform                                  | Package                                                                                    | Guide                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Windows 10/11, Windows Server 2019+ (x64) | `Arkvory-Setup-x64.exe` — an installer with Node.js and PostgreSQL included; works offline | [Windows](https://proanima.github.io/Arkvory/install/windows) |
+| Debian, Ubuntu, Fedora, RHEL-compatible   | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` with systemd services                            | [Linux](https://proanima.github.io/Arkvory/install/linux)     |
+| Any host with Docker                      | Docker Compose: API, worker, backup agent and PostgreSQL                                   | [Docker](https://proanima.github.io/Arkvory/install/docker)   |
 
 Download only from [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) and compare the SHA-256 checksums. The server listens on `127.0.0.1:8080` until you set up [HTTPS](https://proanima.github.io/Arkvory/install/https). The console is at `/console/`.
 
 ## First steps
 
 1. Install the server and open `http://127.0.0.1:8080/console/`.
-2. Create the owner account (the Windows wizard does it for you).
+2. Create the owner account with the one-time setup code (on Windows the installer opens the console with the code filled in).
 3. Create a personal access token or a service account key.
 4. Upload a file and download it:
 

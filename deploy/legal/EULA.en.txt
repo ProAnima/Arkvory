@@ -1,4 +1,4 @@
-﻿ProAnima Arkvory License 1.0
+ProAnima Arkvory License 1.0
 
 ProAnima Arkvory is free of charge, and its source code is open for reading. This is not an open-source license: it permits use and changes for your own needs, but not the distribution of copies or forks.
 

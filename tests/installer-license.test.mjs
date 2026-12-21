@@ -2,35 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const installers = ['deploy/native/windows.iss', 'deploy/client/windows.iss'];
+const installers = ['deploy/native/setup.toml', 'deploy/client/setup.toml'];
 const agreements = { en: 'deploy/legal/EULA.en.txt', ru: 'deploy/legal/EULA.ru.txt' };
 
-test('both Windows installers show the agreement in the language of the wizard', async () => {
+test('both Windows installers show the agreement in the language of the window', async () => {
   for (const path of installers) {
-    const script = await readFile(path, 'utf8');
-    assert.doesNotMatch(script, /^LicenseFile=/m, `${path}: one license for every language`);
-    for (const [language, file] of Object.entries(agreements)) {
-      const name = file.split('/').at(-1);
-      assert.match(
-        script,
-        new RegExp(
-          `^Name: "${language}";.*LicenseFile: "\\.\\.\\\\legal\\\\${name.replaceAll('.', '\\.')}"`,
-          'm',
-        ),
-        `${path}: ${language}`,
-      );
-    }
+    const manifest = await readFile(path, 'utf8');
+    // ProAnima Setup (ADR 0099) opens the terms in the window's language, English otherwise.
+    const files = /^\[licence\.files\]\r?\n((?:[a-z-]+ = "[^"]+"\r?\n)+)/m.exec(manifest);
+    assert.ok(files, `${path}: [licence.files]`);
+    assert.deepEqual(
+      Object.fromEntries(
+        files[1]
+          .trim()
+          .split(/\r?\n/)
+          .map((line) => line.split(' = ').map((part) => part.replaceAll('"', ''))),
+      ),
+      Object.fromEntries(
+        Object.entries(agreements).map(([language, file]) => [
+          language,
+          `../legal/${file.split('/').at(-1)}`,
+        ]),
+      ),
+      path,
+    );
   }
 });
 
-test('agreements are UTF-8 with BOM and CRLF and name the rights holder', async () => {
+test('agreements are UTF-8 without BOM, CRLF, and name the rights holder', async () => {
   for (const [language, path] of Object.entries(agreements)) {
     const bytes = await readFile(path);
-    assert.deepEqual(
-      [...bytes.subarray(0, 3)],
-      [0xef, 0xbb, 0xbf],
-      `${path}: Inno Setup needs the BOM`,
-    );
+    // ProAnima Setup shows the text as it is: a BOM would be a character of the first line.
+    assert.notDeepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf], `${path}: no BOM`);
     const text = bytes.toString('utf8');
     assert.doesNotMatch(text.replace(/\r\n/g, ''), /\n/, `${path}: CRLF only`);
     for (const required of ['Ian Panaev', 'Ян Панаев', 'ProAnimaStudio', 'info@proanima.net'])

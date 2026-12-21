@@ -19,18 +19,12 @@ export async function exerciseClient(output, version) {
     ),
     ARKVORY_CLI_HOME: join(directory, 'profile'),
     ARKVORY_CLIENT_SHIM: join(installation, 'arkvoryctl.cmd'),
-    ARKVORY_CLIENT_UNINSTALL: join(installation, 'unins000.exe'),
   };
   const run = (file, args) =>
     execFileSync(file, args, { env, encoding: 'utf8', windowsHide: true, timeout: 180000 });
   const install = () =>
     windows
-      ? run(join(output, 'Arkvory-CLI-Setup-x64.exe'), [
-          '/VERYSILENT',
-          '/SUPPRESSMSGBOXES',
-          '/NORESTART',
-          `/DIR=${installation}`,
-        ])
+      ? run(join(output, 'Arkvory-CLI-Setup-x64.exe'), ['--silent', '--dir', installation])
       : run('sudo', [
           'apt-get',
           ...APT,
@@ -79,14 +73,9 @@ export async function exerciseClient(output, version) {
       path.split(';').filter((p) => p.trim().toLowerCase() === installation.toLowerCase()).length,
       1,
     );
-    // Inno 6.7.4 terminates its first phase before usPostUninstall runs in the clone.
-    // Wait for the process tree, then assert real removal; a parent exit code is insufficient.
-    run('powershell.exe', [
-      '-NoProfile',
-      '-NonInteractive',
-      '-Command',
-      "$operation = Start-Process -FilePath $env:ARKVORY_CLIENT_UNINSTALL -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -WindowStyle Hidden -Wait -PassThru; exit $operation.ExitCode",
-    ]);
+    // ProAnima Setup removes the files before it exits (ADR 0099); only its own uninstall.exe
+    // may wait for the next restart. The removal itself is asserted below, not the exit code.
+    run(join(installation, 'uninstall.exe'), ['--uninstall', '--silent']);
     const after = run('powershell.exe', [
       '-NoProfile',
       '-NonInteractive',

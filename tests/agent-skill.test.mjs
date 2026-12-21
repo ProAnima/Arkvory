@@ -165,13 +165,17 @@ test('the packaged skill installs, keeps changed files and removes only unchange
 });
 
 test('the Windows client installer ships the skill directory', async () => {
-  const script = await readFile('deploy/client/windows.iss', 'utf8');
-  assert.match(script, /^Source: "\{#Payload\}\\\*";.*Flags: [^;]*recursesubdirs/m);
-  // An upgrade must not leave a file behind that a newer skill no longer has.
+  // ProAnima Setup packs the whole payload (scripts/package-client.mjs), agent-skills/ included.
   assert.match(
-    script,
-    /^\[InstallDelete\]\r?\nType: filesandordirs; Name: "\{app\}\\agent-skills"$/m,
+    await readFile('scripts/package-client.mjs', 'utf8'),
+    /buildInstaller\(\s*'client',\s*'deploy\/client\/setup\.toml',\s*release\.version,\s*payload,/,
   );
+  // An upgrade must not leave a file behind that a newer skill no longer has: the files of a
+  // copy are swapped in after its [[stop]] steps, so the old folder goes first.
+  const manifest = await readFile('deploy/client/setup.toml', 'utf8');
+  const stop = /^\[\[stop\]\]\r?\n(?:(?!^\[).*\r?\n)+/m.exec(manifest)?.[0] ?? '';
+  assert.match(stop, /rmSync/);
+  assert.match(stop, /\{dir\}\\agent-skills/);
 });
 
 test('skill install stays in the target: manifest names and linked directories lead nowhere else', async (t) => {

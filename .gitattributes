@@ -4,7 +4,7 @@
 *.upack binary
 *.zip binary
 *.mp4 binary
-# Inno Setup shows license texts in a Windows memo: keep CRLF and the UTF-8 BOM.
+# License texts shown by the Windows installers (ProAnima Setup): CRLF, UTF-8 without BOM.
 deploy/legal/*.txt text eol=crlf
 *.ttf binary
 *.ico binary
