@@ -2864,8 +2864,8 @@
     "text": "المجموعات والأذونات"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "جدول النتائج — مرّر أفقيًا لرؤية المزيد من الأعمدة"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "جدول النتائج، مرّر أفقيًا لرؤية المزيد من الأعمدة"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

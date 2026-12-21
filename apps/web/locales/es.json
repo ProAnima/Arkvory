@@ -2864,7 +2864,7 @@
     "text": "Grupos y permisos"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
+    "en": "Results table, scroll horizontally for more columns",
     "text": "Tabla de resultados: desplácese horizontalmente para ver más columnas"
   },
   "searchEmpty": {
@@ -5053,7 +5053,7 @@
   },
   "settings": {
     "en": "Settings",
-    "text": "Configuración"
+    "text": "Ajustes"
   },
   "settingsManageLicence": {
     "en": "Manage modules and licence",

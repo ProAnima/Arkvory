@@ -2864,8 +2864,8 @@
     "text": "그룹 및 권한"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "결과 표 — 다른 열을 보려면 가로로 스크롤하세요"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "결과 표. 다른 열을 보려면 가로로 스크롤하세요"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

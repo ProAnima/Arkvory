@@ -1,6 +1,6 @@
 ---
 title: セキュリティ
-description: Arkvoryサーバーの保護、秘密情報の保存先、サインインを守る制限、ログと監査、およびProAnimaStudioハブへの送信内容を説明します。
+description: Arkvoryサーバーの保護、秘密情報の保存先、サインインを守る制限、ログと監査、およびProAnima Studioハブへの送信内容を説明します。
 ---
 
 # セキュリティ
@@ -155,9 +155,9 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - Windowsでは、デフォルトルートの上位にある`%ProgramData%\ProAnima`を変更できるのは管理者だけです。`%ProgramData%`自体には、すべてのユーザーがフォルダーを作成できます。セットアップは、Arkvoryのインストール時やサービス修復時にアクセス権を変更します。別の場所のルートは、その親のアクセス権を維持します。親フォルダーを管理者だけが変更できる場所を選んでください。
 - 拒否したライブラリは、`Cannot find module '…': module resolution is confined to the release directory`とファイルパスを表示して終了します。Arkvoryはそのファイルを必要としていません。誰が配置したか調べてください。
 
-## ProAnimaStudioハブへの送信内容 {#hub}
+## ProAnima Studioハブへの送信内容 {#hub}
 
-更新はProAnimaStudioのハブ（`https://hub.proanima.net`）で承認されます。次の場合にサーバーが接続します。
+更新はProAnima Studioのハブ（`https://hub.proanima.net`）で承認されます。次の場合にサーバーが接続します。
 
 | データ            | タイミング                                       | 内容                                                                                                                                                                                                       |
 | ----------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

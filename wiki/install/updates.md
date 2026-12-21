@@ -5,7 +5,7 @@ description: How Arkvory finds, verifies and installs new releases, with manual 
 
 # Updates
 
-ProAnimaStudio announces each stable release of Arkvory through a hub. Your server asks the hub which version it may install, downloads the release, checks its signature and installs it. Nothing is installed unless you start it, or you turn on automatic updates. Automatic updates are off by default.
+ProAnima Studio announces each stable release of Arkvory through a hub. Your server asks the hub which version it may install, downloads the release, checks its signature and installs it. Nothing is installed unless you start it, or you turn on automatic updates. Automatic updates are off by default.
 
 An update is not a rolling update. The services stop for a short time, and running transfers are interrupted. Clients that can resume continue their transfers. Update in a maintenance window.
 
@@ -13,7 +13,7 @@ An update is not a rolling update. The services stop for a short time, and runni
 
 - **Releases.** Only published, stable releases with a version `x.y.z` are installed. Prereleases, branches, arbitrary addresses and older versions are refused.
 - **The hub decides.** Every 6 hours the server asks the hub for the version that is approved for it. The hub holds a new version back or releases it step by step. The files themselves come from GitHub through short-lived links that the hub issues. The server needs no GitHub token for this.
-- **Signature.** Each release manifest is signed by ProAnimaStudio. The server checks the signature with a public key that is built into the installed program, and then the SHA-256 of the archive. A release that is unsigned or altered is not installed, whether it comes from the hub or from GitHub. The hub is not trusted for integrity.
+- **Signature.** Each release manifest is signed by ProAnima Studio. The server checks the signature with a public key that is built into the installed program, and then the SHA-256 of the archive. A release that is unsigned or altered is not installed, whether it comes from the hub or from GitHub. The hub is not trusted for integrity.
 - **The host updater.** A timer on the server (`arkvory-update.timer` on Linux, the task `ProAnimaArkvoryUpdate` on Windows) runs the updater every minute. It picks up requests from the console, checks for releases when 6 hours have passed since the last check, and starts the automatic update in its hour. Checks run even when automatic installation is off.
 
 ### What an update does {#what-an-update-does}
@@ -172,11 +172,11 @@ Version 0.7 and earlier had statistics on by default. Such installations are ask
 
 ### Options {#hub-options}
 
-| Setting     | Default                            | Change it                                                                                                           |
-| ----------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Statistics  | off until an administrator answers | Console: [[ui:privacyStatistics]] on [[ui:privacy]]. Command: `--statistics off` or `--statistics on`               |
-| Channel     | `stable`                           | `--update-channel beta` to receive versions that ProAnimaStudio offers earlier, `--update-channel stable` to return |
-| Hub address | `https://hub.proanima.net`         | `--hub-url https://hub.example` for a hub of your own, `--hub-off` to use GitHub only. The address must use HTTPS   |
+| Setting     | Default                            | Change it                                                                                                            |
+| ----------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Statistics  | off until an administrator answers | Console: [[ui:privacyStatistics]] on [[ui:privacy]]. Command: `--statistics off` or `--statistics on`                |
+| Channel     | `stable`                           | `--update-channel beta` to receive versions that ProAnima Studio offers earlier, `--update-channel stable` to return |
+| Hub address | `https://hub.proanima.net`         | `--hub-url https://hub.example` for a hub of your own, `--hub-off` to use GitHub only. The address must use HTTPS    |
 
 All of them are `arkvory configure --root <root>` options and take effect without a restart. The settings are stored in `config/hub.json`. A change of the hub address also changes where the console sends feedback, after the next restart of the services.
 

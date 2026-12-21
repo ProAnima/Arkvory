@@ -131,7 +131,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ## 反馈 {#feedback}
 
-登录后，[[ui:reportOpen]] 会通过中心（hub）向 ProAnimaStudio 发送消息。可以添加最多 6 张图片和一个用于回复的电子邮件地址。管理员可以附上服务器日志。选择 [[ui:reportShow]] 可以确切看到发送了哪些内容。
+登录后，[[ui:reportOpen]] 会通过中心（hub）向 ProAnima Studio 发送消息。可以添加最多 6 张图片和一个用于回复的电子邮件地址。管理员可以附上服务器日志。选择 [[ui:reportShow]] 可以确切看到发送了哪些内容。
 
 ## 外观与语言 {#appearance-and-language}
 

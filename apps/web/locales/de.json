@@ -2864,8 +2864,8 @@
     "text": "Gruppen und Berechtigungen"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "Ergebnistabelle – horizontal scrollen für weitere Spalten"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "Ergebnistabelle, horizontal scrollen für weitere Spalten"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

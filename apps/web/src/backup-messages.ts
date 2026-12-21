@@ -167,7 +167,7 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupNewest: 'Последняя копия',
   backupNewestNone: 'Копий ещё нет',
   backupNewestHelp:
-    'Возраст отсчитывается от момента снимка T: копия содержит данные на момент T, а не на момент завершения. Точное местное время — при наведении на возраст.',
+    'Возраст отсчитывается от момента снимка T: копия содержит данные на момент T, а не на момент завершения. Точное местное время видно при наведении на возраст.',
   backupNewestHelpLabel: 'О возрасте копии',
   backupNextRun: 'Следующий запуск',
   backupNextDisabled: 'Расписание выключено',
@@ -204,7 +204,7 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupWarningVerifyFailed: 'Точка восстановления не прошла проверку',
   backupWarningNeverDeepVerified: 'Полной проверки не было больше 8 дней',
   backupActionVaultNotConfigured:
-    'Задайте ARKVORY_BACKUP_VAULT — каталог, подготовленный командой vault init, — в окружении службы arkvory-backup и перезапустите её. Когда установщики начнут это поддерживать — arkvory configure --backup-vault.',
+    'Задайте в окружении службы arkvory-backup переменную ARKVORY_BACKUP_VAULT с каталогом, подготовленным командой vault init, и перезапустите службу. Когда установщики начнут это поддерживать, хватит команды arkvory configure --backup-vault.',
   backupActionAgentOffline:
     'Запустите службу arkvory-backup (npm run backup -- agent) и проверьте её журнал. Без агента копии не создаются.',
   backupActionScheduleDisabled: 'Включите план ниже, если копии нужны каждый день.',
@@ -212,7 +212,7 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupActionBackupStale:
     'Новейшая точка старше 26 часов. Проверьте коды ошибок заданий ниже и журнал агента.',
   backupActionLastRunFailed:
-    'Код ошибки — в таблице заданий; в журнале агента — запись backup.request.failed.',
+    'Код ошибки есть в таблице заданий, а в журнале агента есть запись backup.request.failed.',
   backupActionVaultUnavailable:
     'Том хранилища копий не смонтирован, в нём нет vault.json или в него нельзя записать. Проверьте диск или NAS на сервере.',
   backupActionVaultLowSpace:
@@ -221,7 +221,7 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
     'Не меняйте хранилище копий. Найдите ниже точку с ошибкой проверки и разберите причину по её коду.',
   backupActionNeverDeepVerified:
     'Запустите «Проверить полностью» для новейшей точки и убедитесь, что агент работает.',
-  backupRestoreNote: 'Восстановление выполняет оператор на сервере — в пустую цель.',
+  backupRestoreNote: 'Восстановление выполняет оператор на сервере, в пустую цель.',
   backupRestoreHelp:
     'На сервере: npm run backup -- restore --vault <vault> --point <id> --storage <пустой каталог> с ARKVORY_RESTORE_DATABASE_URL пустой БД. Сначала без --yes (проверка, ничего не пишет), затем с --yes; запустите отдельный экземпляр на восстановленных данных и проверьте его до переключения production. Подробнее: документация, «Резервные копии».',
   backupRestoreHelpLabel: 'Как восстановить',

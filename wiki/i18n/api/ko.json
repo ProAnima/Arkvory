@@ -970,11 +970,11 @@
     },
     "sendFeedback": {
       "en": {
-        "summary": "Send feedback to ProAnimaStudio",
-        "description": "Forwards a message through this server to the ProAnimaStudio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
+        "summary": "Send feedback to ProAnima Studio",
+        "description": "Forwards a message through this server to the ProAnima Studio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
       },
-      "summary": "ProAnimaStudio에 피드백 보내기",
-      "description": "이 서버를 거쳐 ProAnimaStudio 허브로 메시지를 전달하고, 허브의 `id`와 함께 202로 응답합니다. `message`(최대 20,000자), `lang`(`ru` 또는 `en`), `serverLog`(true이면 이 서버의 로그와 시스템 요약을 첨부하며 관리자만 가능)를 보내고, 선택적으로 답장을 받을 `email`, `screen`, base64로 인코딩한 `screenshots`(PNG, JPEG, WebP, GIF, 각 8 MiB, 최대 6개), 콘솔의 `clientLog`를 보냅니다. 전체 크기는 15 MiB로 제한됩니다. 서버는 재시도하지 않으므로 두 번째 호출은 두 번째 메시지가 됩니다. 운영자가 껐으면 503 `feedback_disabled`, 허브가 응답하지 않으면 503 `hub_unreachable`, 이 서버가 너무 많이 보냈으면 429 `feedback_attempts`입니다."
+      "summary": "ProAnima Studio에 피드백 보내기",
+      "description": "이 서버를 거쳐 ProAnima Studio 허브로 메시지를 전달하고, 허브의 `id`와 함께 202로 응답합니다. `message`(최대 20,000자), `lang`(`ru` 또는 `en`), `serverLog`(true이면 이 서버의 로그와 시스템 요약을 첨부하며 관리자만 가능)를 보내고, 선택적으로 답장을 받을 `email`, `screen`, base64로 인코딩한 `screenshots`(PNG, JPEG, WebP, GIF, 각 8 MiB, 최대 6개), 콘솔의 `clientLog`를 보냅니다. 전체 크기는 15 MiB로 제한됩니다. 서버는 재시도하지 않으므로 두 번째 호출은 두 번째 메시지가 됩니다. 운영자가 껐으면 503 `feedback_disabled`, 허브가 응답하지 않으면 503 `hub_unreachable`, 이 서버가 너무 많이 보냈으면 429 `feedback_attempts`입니다."
     },
     "getFeedbackAttachments": {
       "en": {

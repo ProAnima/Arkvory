@@ -1,6 +1,6 @@
 ---
 title: Security
-description: How to harden an Arkvory server, where its secrets live, which limits protect sign-in, what is logged and audited, and what is sent to the ProAnimaStudio hub.
+description: How to harden an Arkvory server, where its secrets live, which limits protect sign-in, what is logged and audited, and what is sent to the ProAnima Studio hub.
 ---
 
 # Security
@@ -155,9 +155,9 @@ Every Arkvory process loads JavaScript only from its own release directory and f
 - On Windows only administrators may change `%ProgramData%\ProAnima` above the default root. Every user may create folders in `%ProgramData%` itself. Setup changes the permissions when it installs Arkvory or repairs the services. A root in another place keeps the permissions of its parents: choose one whose parent folders only administrators can change.
 - A refused library ends with `Cannot find module '…': module resolution is confined to the release directory` and the path of the file. Arkvory does not need that file. Find out who put it there.
 
-## What is sent to the ProAnimaStudio hub {#hub}
+## What is sent to the ProAnima Studio hub {#hub}
 
-Updates are approved in the hub of ProAnimaStudio (`https://hub.proanima.net`). The server contacts it in these cases:
+Updates are approved in the hub of ProAnima Studio (`https://hub.proanima.net`). The server contacts it in these cases:
 
 | Data            | When                                           | Content                                                                                                                                                                                                                                              |
 | --------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

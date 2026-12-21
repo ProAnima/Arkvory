@@ -133,7 +133,7 @@ A seção [[ui:navStart]] mostra os primeiros passos para um servidor novo. A se
 
 ## Feedback {#feedback}
 
-Depois de entrar, o botão [[ui:reportOpen]] envia uma mensagem para a ProAnimaStudio por meio do hub. Você pode adicionar até 6 imagens e um endereço de e-mail para receber a resposta. Os administradores podem anexar o log do servidor. Selecione [[ui:reportShow]] para ver exatamente o que será enviado.
+Depois de entrar, o botão [[ui:reportOpen]] envia uma mensagem para a ProAnima Studio por meio do hub. Você pode adicionar até 6 imagens e um endereço de e-mail para receber a resposta. Os administradores podem anexar o log do servidor. Selecione [[ui:reportShow]] para ver exatamente o que será enviado.
 
 ## Aparência e idioma {#appearance-and-language}
 

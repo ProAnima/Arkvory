@@ -5,7 +5,7 @@ description: 'Comment Arkvory recherche, vérifie et installe les nouvelles vers
 
 # Mises à jour
 
-ProAnimaStudio annonce chaque version stable d’Arkvory via un hub. Votre serveur demande au hub quelle version il peut installer, télécharge la version, vérifie sa signature et l’installe. Rien n’est installé tant que vous ne le lancez pas, ou que vous n’activez pas les mises à jour automatiques. Les mises à jour automatiques sont désactivées par défaut.
+ProAnima Studio annonce chaque version stable d’Arkvory via un hub. Votre serveur demande au hub quelle version il peut installer, télécharge la version, vérifie sa signature et l’installe. Rien n’est installé tant que vous ne le lancez pas, ou que vous n’activez pas les mises à jour automatiques. Les mises à jour automatiques sont désactivées par défaut.
 
 Une mise à jour n’est pas une mise à jour progressive. Les services s’arrêtent un court instant, et les transferts en cours sont interrompus. Les clients capables de reprendre poursuivent leurs transferts. Effectuez la mise à jour dans une fenêtre de maintenance.
 
@@ -13,7 +13,7 @@ Une mise à jour n’est pas une mise à jour progressive. Les services s’arr�
 
 - **Versions.** Seules les versions publiées et stables au format `x.y.z` sont installées. Les préversions, les branches, les adresses arbitraires et les versions plus anciennes sont refusées.
 - **Le hub décide.** Toutes les 6 heures, le serveur demande au hub la version approuvée pour lui. Le hub retient une nouvelle version ou la diffuse progressivement. Les fichiers eux-mêmes proviennent de GitHub via des liens à durée de vie limitée que le hub émet. Le serveur n’a besoin d’aucun jeton GitHub pour cela.
-- **Signature.** Le manifeste de chaque version est signé par ProAnimaStudio. Le serveur vérifie la signature avec une clé publique intégrée au programme installé, puis le SHA-256 de l’archive. Une version non signée ou altérée n’est pas installée, qu’elle vienne du hub ou de GitHub. Le hub n’est pas considéré comme fiable pour l’intégrité.
+- **Signature.** Le manifeste de chaque version est signé par ProAnima Studio. Le serveur vérifie la signature avec une clé publique intégrée au programme installé, puis le SHA-256 de l’archive. Une version non signée ou altérée n’est pas installée, qu’elle vienne du hub ou de GitHub. Le hub n’est pas considéré comme fiable pour l’intégrité.
 - **Le programme de mise à jour de l’hôte.** Un minuteur sur le serveur (`arkvory-update.timer` sous Linux, la tâche `ProAnimaArkvoryUpdate` sous Windows) exécute le programme de mise à jour chaque minute. Il prend en charge les demandes de la console, vérifie les versions lorsque 6 heures se sont écoulées depuis la dernière vérification, et lance la mise à jour automatique pendant son heure. Les vérifications s’exécutent même lorsque l’installation automatique est désactivée.
 
 ### Ce que fait une mise à jour {#what-an-update-does}
@@ -175,7 +175,7 @@ Dans la version 0.7 et les versions antérieures, les statistiques étaient acti
 | Réglage        | Valeur par défaut                                  | Comment le modifier                                                                                                                    |
 | -------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Statistiques   | désactivées jusqu’à la réponse d’un administrateur | Console : [[ui:privacyStatistics]] dans [[ui:privacy]]. Commande : `--statistics off` ou `--statistics on`                             |
-| Canal          | `stable`                                           | `--update-channel beta` pour recevoir des versions que ProAnimaStudio propose plus tôt, `--update-channel stable` pour revenir         |
+| Canal          | `stable`                                           | `--update-channel beta` pour recevoir des versions que ProAnima Studio propose plus tôt, `--update-channel stable` pour revenir        |
 | Adresse du hub | `https://hub.proanima.net`                         | `--hub-url https://hub.example` pour un hub qui vous est propre, `--hub-off` pour n’utiliser que GitHub. L’adresse doit utiliser HTTPS |
 
 Ce sont toutes des options de `arkvory configure --root <root>` et elles prennent effet sans redémarrage. Les réglages sont stockés dans `config/hub.json`. Un changement de l’adresse du hub change aussi l’endroit où la console envoie les commentaires, après le prochain redémarrage des services.

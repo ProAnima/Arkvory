@@ -42,7 +42,7 @@ Jede gespeicherte Datei ist ein unveränderliches **Artefakt** mit einer SHA-256
 - **Spiegel.** Eine zweite Installation kann eine schreibgeschützte Kopie eines Repositorys führen und sie ausliefern, wenn der Hauptserver nicht verfügbar ist.
 - **Lese-Gateways.** Zusätzliche Download-Prozesse auf demselben gemeinsamen Speicher teilen sich ein Download-Budget.
 - **Selbstheilung.** Die Dienste starten nach einem Absturz oder Stillstand neu. Lange Übertragungen können nach dem Neustart fortgesetzt werden.
-- **Updates.** Der Server sucht nach signierten stabilen Releases, die ProAnimaStudio in seinem Hub freigibt. Sie lassen sich manuell oder automatisch in einer Wartungsstunde installieren; ein Zurücksetzen auf die vorherige Version ist möglich.
+- **Updates.** Der Server sucht nach signierten stabilen Releases, die ProAnima Studio in seinem Hub freigibt. Sie lassen sich manuell oder automatisch in einer Wartungsstunde installieren; ein Zurücksetzen auf die vorherige Version ist möglich.
 - **Webkonsole.** Helles und dunkles Design, in elf Sprachen: Englisch, Russisch, Spanisch, Französisch, Deutsch, Portugiesisch, Chinesisch, Japanisch, Koreanisch, Hindi und Arabisch (von rechts nach links). Diese Dokumentation gibt es in denselben Sprachen. Siehe [Die Webkonsole](./console).
 
 ## So läuft es {#how-it-runs}

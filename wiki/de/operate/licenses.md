@@ -5,13 +5,13 @@ description: Aktivieren Sie die Lizenz eines kostenpflichtigen Moduls online ode
 
 # Lizenzen
 
-Der kostenlose Arkvory-Kern funktioniert ohne Lizenz für kostenpflichtige Module. Eine Lizenz aktiviert kostenpflichtige ProAnimaStudio-Funktionen einschließlich [Arkvory Pro](modules#pro). Ihr Ablauf macht bestehende Pro-Daten nicht unlesbar; bei nicht verfügbaren kostenpflichtigen Funktionen nutzen neue Uploads Kernspeicher und gewöhnliche Übertragungen. Bis Sie eine Lizenz aktivieren, sendet Arkvory keine Lizenzdaten.
+Der kostenlose Arkvory-Kern funktioniert ohne Lizenz für kostenpflichtige Module. Eine Lizenz aktiviert kostenpflichtige ProAnima-Studio-Funktionen einschließlich [Arkvory Pro](modules#pro). Ihr Ablauf macht bestehende Pro-Daten nicht unlesbar; bei nicht verfügbaren kostenpflichtigen Funktionen nutzen neue Uploads Kernspeicher und gewöhnliche Übertragungen. Bis Sie eine Lizenz aktivieren, sendet Arkvory keine Lizenzdaten.
 
 Die Befehle dieser Seite laufen auf dem Host der Installation, unter Linux als root, unter Windows als Administrator. Docker-Compose-Installationen laden keine Module und lehnen diese Befehle deshalb ab.
 
 ## Online aktivieren {#activate}
 
-1. Speichern Sie den Lizenzschlüssel von der ProAnimaStudio-Website in einer Datei, die nur Sie lesen können, zum Beispiel `/root/arkvory.key`.
+1. Speichern Sie den Lizenzschlüssel von der ProAnima-Studio-Website in einer Datei, die nur Sie lesen können, zum Beispiel `/root/arkvory.key`.
 2. Aktivieren Sie:
 
    ```bash
@@ -20,7 +20,7 @@ Die Befehle dieser Seite laufen auf dem Host der Installation, unter Linux als r
 
 3. Löschen Sie die lokale Schlüsseldatei nach der Aktivierung. Bewahren Sie den Zugriff auf den Schlüssel in Ihrem Konto: Zur Wiederherstellung kann er erneut nötig sein.
 
-Arkvory sendet die Anfrage an den Hub der Installation (die Adresse in `config/hub.json`, dieselbe wie für Updates) über HTTPS mit Zertifikatsprüfung. Die Antwort wird nur angenommen, wenn der Lizenzschlüssel von ProAnimaStudio sie signiert hat, für diese Installation und für diese Anfrage. Ein Schlüssel mit Tippfehler wird abgelehnt, bevor etwas gesendet wird. Dieselbe Installation mit demselben Schlüssel erneut zu aktivieren belegt keinen neuen Platz der Lizenz.
+Arkvory sendet die Anfrage an den Hub der Installation (die Adresse in `config/hub.json`, dieselbe wie für Updates) über HTTPS mit Zertifikatsprüfung. Die Antwort wird nur angenommen, wenn der Lizenzschlüssel von ProAnima Studio sie signiert hat, für diese Installation und für diese Anfrage. Ein Schlüssel mit Tippfehler wird abgelehnt, bevor etwas gesendet wird. Dieselbe Installation mit demselben Schlüssel erneut zu aktivieren belegt keinen neuen Platz der Lizenz.
 
 ### Was gesendet wird {#sent}
 
@@ -43,7 +43,7 @@ Der Name des Lizenznehmers, Namen von Personen, Adressen, Angaben zur Maschine, 
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-Für Skripte fügen Sie `--json` hinzu. Ein globaler Administrator sieht dasselbe in `GET /api/v1/system/license` ([Referenz](../api/reference/system#getSystemLicense)). Arkvory prüft jedes gespeicherte Dokument jedes Mal neu; ein Dokument, das ProAnimaStudio nicht signiert hat, ist `invalid` und schaltet nichts frei.
+Für Skripte fügen Sie `--json` hinzu. Ein globaler Administrator sieht dasselbe in `GET /api/v1/system/license` ([Referenz](../api/reference/system#getSystemLicense)). Arkvory prüft jedes gespeicherte Dokument jedes Mal neu; ein Dokument, das ProAnima Studio nicht signiert hat, ist `invalid` und schaltet nichts frei.
 
 | Zustand         | Bedeutung                                                                                                     | Kostenpflichtige Schreibvorgänge |
 | --------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -99,7 +99,7 @@ Für Hosts ohne Zugang zum Hub:
 
    Die Datei enthält den SHA-256 des Schlüssels, nie den Schlüssel. Arkvory nutzt dafür kein Netz.
 
-2. Laden Sie die Datei in Ihrem ProAnimaStudio-Konto hoch und laden Sie die Antwort herunter.
+2. Laden Sie die Datei in Ihrem ProAnima-Studio-Konto hoch und laden Sie die Antwort herunter.
 3. Installieren Sie die Antwort:
 
    ```bash
@@ -110,12 +110,12 @@ Die Antwort muss zu einer Anfrage dieser Installation gehören. Eine Offline-Akt
 
 ## Fehler {#errors}
 
-| Code                                                | Bedeutung                                                                                                                    |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `licence_key_invalid`                               | Der Hub kennt den Schlüssel nicht                                                                                            |
-| `activation_limit_reached`                          | Alle Plätze der Lizenz sind belegt; deaktivieren Sie eine andere Installation                                                |
-| `answer_invalid`                                    | Die Antwort ist nicht von ProAnimaStudio signiert oder gilt einer anderen Installation oder Anfrage; nichts wird gespeichert |
-| `installation_mismatch`, `nonce_unknown`            | Die Offline-Antwort gehört zu einer anderen Installation oder zu keiner wartenden Anfrage                                    |
-| `seq_replayed`                                      | Ein älteres Dokument als das gespeicherte; abgelehnt                                                                         |
-| `revocation_rollback`                               | Eine ältere Widerrufsliste als die gespeicherte                                                                              |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | Der Hub war nicht erreichbar; der Worker versucht es erneut                                                                  |
+| Code                                                | Bedeutung                                                                                                                     |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `licence_key_invalid`                               | Der Hub kennt den Schlüssel nicht                                                                                             |
+| `activation_limit_reached`                          | Alle Plätze der Lizenz sind belegt; deaktivieren Sie eine andere Installation                                                 |
+| `answer_invalid`                                    | Die Antwort ist nicht von ProAnima Studio signiert oder gilt einer anderen Installation oder Anfrage; nichts wird gespeichert |
+| `installation_mismatch`, `nonce_unknown`            | Die Offline-Antwort gehört zu einer anderen Installation oder zu keiner wartenden Anfrage                                     |
+| `seq_replayed`                                      | Ein älteres Dokument als das gespeicherte; abgelehnt                                                                          |
+| `revocation_rollback`                               | Eine ältere Widerrufsliste als die gespeicherte                                                                               |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | Der Hub war nicht erreichbar; der Worker versucht es erneut                                                                   |

@@ -174,11 +174,11 @@ See [High availability cluster](../operate/cluster).
 
 ## Updates and the hub {#updates-and-the-hub}
 
-| Variable                     | Read by | Default                    | Meaning                                                                                                                                                                                                                       |
-| ---------------------------- | ------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ARKVORY_HUB_URL`            | API     | `https://hub.proanima.net` | Address of the ProAnimaStudio hub, used by console feedback only (the update hub is stored in `config/hub.json` and is changed with `arkvory configure`). An empty value turns feedback off. HTTPS only, or HTTP on loopback. |
-| `ARKVORY_HUB_PROJECT`        | API     | `arkvory`                  | Project name at the hub.                                                                                                                                                                                                      |
-| `ARKVORY_UPDATE_CONTROL_DIR` | API     | not set                    | Directory that the API shares with the host updater. Installers set it. Without it, the console cannot request updates.                                                                                                       |
+| Variable                     | Read by | Default                    | Meaning                                                                                                                                                                                                                        |
+| ---------------------------- | ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ARKVORY_HUB_URL`            | API     | `https://hub.proanima.net` | Address of the ProAnima Studio hub, used by console feedback only (the update hub is stored in `config/hub.json` and is changed with `arkvory configure`). An empty value turns feedback off. HTTPS only, or HTTP on loopback. |
+| `ARKVORY_HUB_PROJECT`        | API     | `arkvory`                  | Project name at the hub.                                                                                                                                                                                                       |
+| `ARKVORY_UPDATE_CONTROL_DIR` | API     | not set                    | Directory that the API shares with the host updater. Installers set it. Without it, the console cannot request updates.                                                                                                        |
 
 See [Updates](../install/updates).
 

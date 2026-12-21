@@ -53,10 +53,10 @@
   "recoveryKey": "recovery key (bootstrap key) — the installation's secret for creating the owner and recovering access",
   "onboarding": "onboarding — the first steps after installation in the console",
   "update": "update — a newer stable release of Arkvory, and installing it",
-  "stableRelease": "stable release — a release that ProAnimaStudio has approved",
+  "stableRelease": "stable release — a release that ProAnima Studio has approved",
   "maintenanceHour": "maintenance hour — the hour (UTC) in which automatic updates may install",
   "rollback": "roll back — to return to the previous version after an update",
-  "hub": "hub — the ProAnimaStudio service that announces updates and receives feedback",
+  "hub": "hub — the ProAnima Studio service that announces updates and receives feedback",
   "console": "console — Arkvory's web interface",
   "catalog": "catalog — the list of artifacts in a repository",
   "downloadLink": "download link — a time-limited link to one artifact for someone without a key",
@@ -71,5 +71,5 @@
   "worker": "worker — the service that finishes large uploads and synchronizes mirrors",
   "selfHealing": "self-healing — the services restarting by themselves after a crash or a hang",
   "installationRoot": "installation root — the folder with the data, configuration and logs",
-  "feedback": "feedback — a report with screenshots and logs sent to ProAnimaStudio"
+  "feedback": "feedback — a report with screenshots and logs sent to ProAnima Studio"
 }

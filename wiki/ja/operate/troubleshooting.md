@@ -299,7 +299,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 3. 管理者の場合、[[ui:reportServerLog]]を有効にします。APIの最新ログ行（約1.5 MiB）と、アドレスや秘密情報を含まないシステム概要を添付します。
 4. [[ui:reportShow]]で送信内容を正確に確認してから、[[ui:reportSend]]を選択します。
 
-サーバーはレポートをProAnimaStudioハブに送信します。ハブに接続できない、またはフィードバックが無効な場合、コンソールは送信先のアドレス`info@proanima.net`を表示します。送信内容は[セキュリティ](./security#hub)を参照してください。
+サーバーはレポートをProAnima Studioハブに送信します。ハブに接続できない、またはフィードバックが無効な場合、コンソールは送信先のアドレス`info@proanima.net`を表示します。送信内容は[セキュリティ](./security#hub)を参照してください。
 
 ## 関連ページ {#related-pages}
 

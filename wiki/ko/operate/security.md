@@ -1,6 +1,6 @@
 ---
 title: '보안'
-description: 'Arkvory 서버를 강화하는 방법, 시크릿이 있는 위치, 로그인을 보호하는 제한, 기록되고 감사되는 내용, 그리고 ProAnimaStudio 허브로 전송되는 내용입니다.'
+description: 'Arkvory 서버를 강화하는 방법, 시크릿이 있는 위치, 로그인을 보호하는 제한, 기록되고 감사되는 내용, 그리고 ProAnima Studio 허브로 전송되는 내용입니다.'
 ---
 
 # 보안
@@ -155,9 +155,9 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - Windows에서는 기본 루트 위의 `%ProgramData%\ProAnima`를 관리자만 변경할 수 있습니다. `%ProgramData%` 자체에는 모든 사용자가 폴더를 만들 수 있습니다. 설치 프로그램은 Arkvory를 설치하거나 서비스를 복구할 때 권한을 변경합니다. 다른 위치의 루트는 상위 폴더의 권한을 그대로 유지합니다. 상위 폴더를 관리자만 변경할 수 있는 위치를 선택하세요.
 - 거부된 라이브러리는 `Cannot find module '…': module resolution is confined to the release directory`와 파일 경로로 끝납니다. Arkvory에는 그 파일이 필요하지 않습니다. 누가 그 파일을 두었는지 확인하세요.
 
-## ProAnimaStudio 허브로 전송되는 내용 {#hub}
+## ProAnima Studio 허브로 전송되는 내용 {#hub}
 
-업데이트는 ProAnimaStudio의 허브(`https://hub.proanima.net`)에서 승인됩니다. 서버는 다음 경우에 허브에 접속합니다:
+업데이트는 ProAnima Studio의 허브(`https://hub.proanima.net`)에서 승인됩니다. 서버는 다음 경우에 허브에 접속합니다:
 
 | 데이터           | 전송 시점                             | 내용                                                                                                                                                                                                                 |
 | ---------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

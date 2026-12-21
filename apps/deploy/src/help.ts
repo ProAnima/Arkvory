@@ -90,7 +90,7 @@ configure      --cluster ha-2|ha-3 [--cluster-resource r]: on the primary of a r
                acknowledge writes only with two complete copies (ADR 0072) / Режим HA-кластера
 configure      --enable-updates | --disable-updates | --pin --version X.Y.Z | --unpin
                --hub-url <https://origin> | --hub-off, --update-channel stable|beta,
-               --statistics on|off: updates approved in the ProAnimaStudio hub (GitHub when it
+               --statistics on|off: updates approved in the ProAnima Studio hub (GitHub when it
                cannot be reached), anonymous statistics (off until answered; asked in a
                terminal) / Хаб обновлений, канал, статистика (выключена до ответа)
                --tls-cert <pem> --tls-key <pem> [--listen-host <addr>] | --tls-off

@@ -131,7 +131,7 @@ Der Bereich [[ui:updates]] zeigt [[ui:updateCurrent]] und [[ui:updateLatest]]. W
 
 ## Feedback {#feedback}
 
-Nach der Anmeldung sendet [[ui:reportOpen]] eine Nachricht über den Hub an ProAnimaStudio. Sie können bis zu 6 Bilder und eine E-Mail-Adresse für die Antwort hinzufügen. Administratoren können das Serverprotokoll anhängen. Wählen Sie [[ui:reportShow]], um genau zu sehen, was gesendet wird.
+Nach der Anmeldung sendet [[ui:reportOpen]] eine Nachricht über den Hub an ProAnima Studio. Sie können bis zu 6 Bilder und eine E-Mail-Adresse für die Antwort hinzufügen. Administratoren können das Serverprotokoll anhängen. Wählen Sie [[ui:reportShow]], um genau zu sehen, was gesendet wird.
 
 ## Darstellung und Sprache {#appearance-and-language}
 

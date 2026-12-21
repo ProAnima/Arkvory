@@ -970,11 +970,11 @@
     },
     "sendFeedback": {
       "en": {
-        "summary": "Send feedback to ProAnimaStudio",
-        "description": "Forwards a message through this server to the ProAnimaStudio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
+        "summary": "Send feedback to ProAnima Studio",
+        "description": "Forwards a message through this server to the ProAnima Studio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
       },
-      "summary": "向 ProAnimaStudio 发送反馈",
-      "description": "通过本服务器把消息转发给 ProAnimaStudio 中心（hub），并返回 202 和中心给出的 `id`。需发送 `message`（最长 20 000 个字符）、`lang`（`ru` 或 `en`）、`serverLog`（为 true 时附上本服务器的日志和系统摘要，仅限管理员），以及可选的用于回复的 `email`、`screen`、最多 6 张 base64 编码的 `screenshots`（PNG、JPEG、WebP 或 GIF，每张 8 MiB）和控制台的 `clientLog`；总大小限制为 15 MiB。不会重试，因此第二次调用就是第二条消息。运维人员关闭该功能时返回 503 `feedback_disabled`，中心无响应时返回 503 `hub_unreachable`，本服务器发送过多时返回 429 `feedback_attempts`。"
+      "summary": "向 ProAnima Studio 发送反馈",
+      "description": "通过本服务器把消息转发给 ProAnima Studio 中心（hub），并返回 202 和中心给出的 `id`。需发送 `message`（最长 20 000 个字符）、`lang`（`ru` 或 `en`）、`serverLog`（为 true 时附上本服务器的日志和系统摘要，仅限管理员），以及可选的用于回复的 `email`、`screen`、最多 6 张 base64 编码的 `screenshots`（PNG、JPEG、WebP 或 GIF，每张 8 MiB）和控制台的 `clientLog`；总大小限制为 15 MiB。不会重试，因此第二次调用就是第二条消息。运维人员关闭该功能时返回 503 `feedback_disabled`，中心无响应时返回 503 `hub_unreachable`，本服务器发送过多时返回 429 `feedback_attempts`。"
     },
     "getFeedbackAttachments": {
       "en": {

@@ -970,11 +970,11 @@
     },
     "sendFeedback": {
       "en": {
-        "summary": "Send feedback to ProAnimaStudio",
-        "description": "Forwards a message through this server to the ProAnimaStudio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
+        "summary": "Send feedback to ProAnima Studio",
+        "description": "Forwards a message through this server to the ProAnima Studio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
       },
-      "summary": "Отправить обратную связь в ProAnimaStudio",
-      "description": "Пересылает сообщение через этот сервер хабу ProAnimaStudio и отвечает 202 с `id` от хаба. Передайте `message` (до 20 000 символов), `lang` (`ru` или `en`), `serverLog` (true прикладывает журнал этого сервера и системную сводку, только для администраторов) и при желании `email` для ответа, `screen`, до 6 снимков экрана `screenshots` в base64 (PNG, JPEG, WebP или GIF, по 8 МиБ каждый) и `clientLog` консоли; общий размер ограничен 15 МиБ. Автоматических повторов нет, поэтому второй вызов — это второе сообщение. 503 `feedback_disabled`, если оператор отключил отправку, 503 `hub_unreachable`, если хаб не отвечает, 429 `feedback_attempts`, если с этого сервера отправлено слишком много."
+      "summary": "Отправить обратную связь в ProAnima Studio",
+      "description": "Пересылает сообщение через этот сервер хабу ProAnima Studio и отвечает 202 с `id` от хаба. Передайте `message` (до 20 000 символов), `lang` (`ru` или `en`), `serverLog` (true прикладывает журнал этого сервера и системную сводку, только для администраторов) и при желании `email` для ответа, `screen`, до 6 снимков экрана `screenshots` в base64 (PNG, JPEG, WebP или GIF, по 8 МиБ каждый) и `clientLog` консоли; общий размер ограничен 15 МиБ. Автоматических повторов нет, поэтому второй вызов — это второе сообщение. 503 `feedback_disabled`, если оператор отключил отправку, 503 `hub_unreachable`, если хаб не отвечает, 429 `feedback_attempts`, если с этого сервера отправлено слишком много."
     },
     "getFeedbackAttachments": {
       "en": {

@@ -133,7 +133,7 @@ Pour émettre une clé, ouvrez [[ui:serviceKeys]] et sélectionnez [[ui:keyIssue
 
 ## Commentaires {#feedback}
 
-Une fois connecté, [[ui:reportOpen]] envoie un message à ProAnimaStudio par l’intermédiaire du hub. Vous pouvez ajouter jusqu’à 6 images et une adresse e-mail pour recevoir une réponse. Les administrateurs peuvent joindre le journal du serveur. Sélectionnez [[ui:reportShow]] pour voir exactement ce qui est envoyé.
+Une fois connecté, [[ui:reportOpen]] envoie un message à ProAnima Studio par l’intermédiaire du hub. Vous pouvez ajouter jusqu’à 6 images et une adresse e-mail pour recevoir une réponse. Les administrateurs peuvent joindre le journal du serveur. Sélectionnez [[ui:reportShow]] pour voir exactement ce qui est envoyé.
 
 ## Apparence et langue {#appearance-and-language}
 

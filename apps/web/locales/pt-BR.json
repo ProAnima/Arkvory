@@ -2864,8 +2864,8 @@
     "text": "Grupos e permissões"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "Tabela de resultados — role na horizontal para ver mais colunas"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "Tabela de resultados, role na horizontal para ver mais colunas"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

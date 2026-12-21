@@ -125,7 +125,7 @@ Trasladar el servicio a otro servidor después de que falle el servidor activo. 
 
 ### Comentarios {#feedback}
 
-Un informe con capturas de pantalla y registros que un usuario con sesión iniciada envía a ProAnimaStudio desde la consola. La consola muestra lo que se adjunta antes de enviar nada. Consulte [La consola web](../guide/console#feedback).
+Un informe con capturas de pantalla y registros que un usuario con sesión iniciada envía a ProAnima Studio desde la consola. La consola muestra lo que se adjunta antes de enviar nada. Consulte [La consola web](../guide/console#feedback).
 
 ### Archivo por ruta {#file-by-path}
 
@@ -153,7 +153,7 @@ Las revisiones anteriores de un archivo por ruta, o de un conjunto de adjuntos. 
 
 ### Hub {#hub}
 
-El servicio de ProAnimaStudio en `https://hub.proanima.net` que anuncia las versiones estables y recibe comentarios. Consulte [Actualizaciones](../install/updates).
+El servicio de ProAnima Studio en `https://hub.proanima.net` que anuncia las versiones estables y recibe comentarios. Consulte [Actualizaciones](../install/updates).
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ La función hash que Arkvory usa para artefactos, partes y versiones. Se escribe
 
 ### Versión estable {#stable-release}
 
-Una versión que ProAnimaStudio ha aprobado para instalaciones en el canal estable. Consulte [Actualizaciones](../install/updates).
+Una versión que ProAnima Studio ha aprobado para instalaciones en el canal estable. Consulte [Actualizaciones](../install/updates).
 
 ### Etapa {#stage}
 

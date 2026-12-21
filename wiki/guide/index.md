@@ -42,7 +42,7 @@ Each stored file is an immutable **artifact** with a SHA-256 checksum. New conte
 - **Mirrors.** A second installation can keep a read-only copy of a repository and serve it when the main server is not available.
 - **Read gateways.** Extra download processes on the same shared storage share one download budget.
 - **Self-healing.** The services restart after a crash or a hang. Long transfers can continue after the restart.
-- **Updates.** The server checks for signed stable releases that ProAnimaStudio approves in its hub. It installs them by hand or automatically in a maintenance hour, and can return to the previous version.
+- **Updates.** The server checks for signed stable releases that ProAnima Studio approves in its hub. It installs them by hand or automatically in a maintenance hour, and can return to the previous version.
 - **Web console.** Light and dark themes, in eleven languages: English, Russian, Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Hindi and Arabic (right to left). This documentation is in the same languages. See [The web console](./console).
 
 ## How it runs {#how-it-runs}
