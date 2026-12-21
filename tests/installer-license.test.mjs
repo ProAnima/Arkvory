@@ -33,7 +33,12 @@ test('agreements are UTF-8 with BOM and CRLF and name the rights holder', async 
     );
     const text = bytes.toString('utf8');
     assert.doesNotMatch(text.replace(/\r\n/g, ''), /\n/, `${path}: CRLF only`);
-    for (const required of ['© 2026 ProAnima Studio', 'Ian Panaev', 'Ян Панаев', 'info@proanima.net'])
+    for (const required of [
+      '© 2026 ProAnima Studio',
+      'Ian Panaev',
+      'Ян Панаев',
+      'info@proanima.net',
+    ])
       assert.ok(text.includes(required), `${path} (${language}) names ${required}`);
   }
 });
