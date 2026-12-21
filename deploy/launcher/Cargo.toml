@@ -1,0 +1,26 @@
+# The Windows launcher of Arkvory (ADR 0099): `arkvory.exe` opens the console, with the first
+# owner's setup code when Setup left one for this person; `arkvory-remote.exe` starts Remote
+# Setup of the command-line client. One program, built twice by scripts/package-native.mjs with
+# ARKVORY_LAUNCHER=console or remote. No dependencies at run time.
+[package]
+name = "arkvory-launcher"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Opens the Arkvory console or Remote Setup on Windows"
+license-file = "../../LICENSE.md"
+
+[[bin]]
+name = "arkvory-launcher"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
