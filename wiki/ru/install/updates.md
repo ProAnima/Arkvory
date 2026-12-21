@@ -201,7 +201,7 @@ Arkvory спрашивает один раз, там, где администр�
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 Программа обновления сверяет SHA-256 архива с манифестом. Подпись она проверяет, только если `arkvory-release.json.sig` лежит рядом с манифестом. Локальный каталог — ваш собственный выбор, поэтому обновление не требует подписи. Без неё единственное доказательство происхождения — сравнение комплекта с `release-checksums.json` на шаге 1. Действуют те же правила для изменения схемы: сначала нужна проверенная резервная копия.

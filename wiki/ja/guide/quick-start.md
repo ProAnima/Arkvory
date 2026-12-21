@@ -19,7 +19,7 @@ Windows 10 バージョン1809以降、またはWindows Server 2019以降（x64�
 3. 所有者のページで、名前（英字（ラテン文字）、数字、`.`、`-`、`_`を使った3〜64文字）と、12文字以上のパスワードを入力します。これが最初の管理者アカウントです。
 4. ウィザードを完了します。コンソールを自動で開くこともできます。
 
-セットアップは、プログラムを`C:\Program Files\ProAnima\Arkvory`に、データを`C:\ProgramData\ProAnima\Arkvory`にインストールします。また、`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker`、`Arkvorybackup`の4つのWindowsサービスを作成します。これらは、サインインしているユーザーがいなくても実行されます。詳しくは[Windows](../install/windows)を参照してください。
+セットアップは、プログラムを`C:\Program Files\Arkvory`に、データを`C:\ProgramData\ProAnima\Arkvory`にインストールします。また、`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker`、`Arkvorybackup`の4つのWindowsサービスを作成します。これらは、サインインしているユーザーがいなくても実行されます。詳しくは[Windows](../install/windows)を参照してください。
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 コマンドは、コードと、そのコードを含むコンソールのアドレスを表示します。コードの有効期間は24時間で、使えるのは1回だけ、しかもインストールにアカウントが1つもない間だけです。

@@ -19,7 +19,7 @@ title: Быстрый старт
 3. На странице владельца введите имя (3–64 символа: латинские буквы, цифры, `.`, `-` или `_`) и пароль не короче 12 символов. Это первая учётная запись администратора.
 4. Завершите работу мастера. Он может сам открыть консоль.
 
-Программа установки помещает файлы программы в `C:\Program Files\ProAnima\Arkvory`, а данные — в `C:\ProgramData\ProAnima\Arkvory`. Она создаёт четыре службы Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` и `Arkvorybackup`. Они работают без вошедшего пользователя. См. [Windows](../install/windows).
+Программа установки помещает файлы программы в `C:\Program Files\Arkvory`, а данные — в `C:\ProgramData\ProAnima\Arkvory`. Она создаёт четыре службы Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` и `Arkvorybackup`. Они работают без вошедшего пользователя. См. [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 Команда выводит код и адрес консоли, в котором он уже указан. Код действует 24 часа, один раз и только пока в установке нет ни одной учётной записи.

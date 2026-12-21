@@ -41,7 +41,7 @@ description: 'إجابات موجزة ودقيقة عن الأسئلة الشا�
 
 ### كيف أعرف الإصدار المثبّت؟ {#version}
 
-في وحدة التحكم، افتح [[ui:updates]]: يعرضه [[ui:updateCurrent]]. على الخادم، شغّل `arkvory status --root <installation root>` واقرأ `current`؛ وعلى Windows مع برنامج التثبيت الرسومي، شغّل `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` في PowerShell بصلاحيات مرتفعة. يستطيع المسؤول أيضاً استدعاء `GET /api/v1/system/updates`، الذي يعيد `currentVersion`. يعرض الأمر `arkvoryctl --version` إصدار العميل، وليس الخادم.
+في وحدة التحكم، افتح [[ui:updates]]: يعرضه [[ui:updateCurrent]]. على الخادم، شغّل `arkvory status --root <installation root>` واقرأ `current`؛ وعلى Windows مع برنامج التثبيت الرسومي، شغّل `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` في PowerShell بصلاحيات مرتفعة. يستطيع المسؤول أيضاً استدعاء `GET /api/v1/system/updates`، الذي يعيد `currentVersion`. يعرض الأمر `arkvoryctl --version` إصدار العميل، وليس الخادم.
 
 ### كيف أفعّل التحديثات التلقائية؟ {#automatic-updates}
 

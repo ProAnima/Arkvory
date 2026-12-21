@@ -201,7 +201,7 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 업데이터는 아카이브의 SHA-256을 매니페스트와 비교하여 확인합니다. 서명은 `arkvory-release.json.sig`가 매니페스트 옆에 있을 때만 확인합니다. 로컬 디렉터리는 직접 선택한 것이므로 업데이트에 서명이 필요하지 않습니다. 서명이 없으면 1단계에서 키트를 `release-checksums.json`과 비교한 것이 출처를 증명하는 유일한 방법입니다. 스키마 변경에 대한 규칙도 같습니다. 먼저 검증된 백업이 필요합니다.

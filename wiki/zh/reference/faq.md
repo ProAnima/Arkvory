@@ -41,7 +41,7 @@ PostgreSQL，每个安装实例一个数据库。Windows 安装程序包含 Post
 
 ### 我如何查看安装的是哪个版本？ {#version}
 
-在控制台中，打开 [[ui:updates]]：[[ui:updateCurrent]] 会显示它。在服务器上，运行 `arkvory status --root <installation root>` 并读取 `current`；在带图形安装程序的 Windows 上，在提升权限的 PowerShell 中运行 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`。管理员还可以调用 `GET /api/v1/system/updates`，它返回 `currentVersion`。`arkvoryctl --version` 命令显示客户端的版本，而不是服务器的版本。
+在控制台中，打开 [[ui:updates]]：[[ui:updateCurrent]] 会显示它。在服务器上，运行 `arkvory status --root <installation root>` 并读取 `current`；在带图形安装程序的 Windows 上，在提升权限的 PowerShell 中运行 `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`。管理员还可以调用 `GET /api/v1/system/updates`，它返回 `currentVersion`。`arkvoryctl --version` 命令显示客户端的版本，而不是服务器的版本。
 
 ### 我如何开启自动更新？ {#automatic-updates}
 

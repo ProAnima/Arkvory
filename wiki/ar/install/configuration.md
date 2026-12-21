@@ -39,7 +39,7 @@ description: مواقع إعدادات Arkvory، وأوامر دورة الحي�
 | التثبيت                         | كيفية تشغيل أمر                                                                                                                                               |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | حزمة Linux                      | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                         |
-| Windows، برنامج التثبيت الرسومي | في PowerShell بحقوق مرتفعة: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                              |
+| Windows، برنامج التثبيت الرسومي | في PowerShell بحقوق مرتفعة: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                       |
 | التثبيت بنص برمجي، Compose      | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. على Windows استخدم `runtime\node-v24.22.3-win-x64\node.exe` |
 
 يسرد `arkvory help` الأوامر من دون حقوق خاصة. تستخدم أمثلة هذا الموقع الصيغة المختصرة `arkvory <command>`.

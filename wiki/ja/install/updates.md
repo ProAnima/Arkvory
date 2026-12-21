@@ -201,7 +201,7 @@ GitHub上のリリースに認証が必要な場合は、リポジトリの内�
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 更新ツールは、アーカイブのSHA-256をマニフェストと照合します。署名を確認するのは、マニフェストと同じ場所に`arkvory-release.json.sig`がある場合だけです。ローカルディレクトリの選択は自身が行うため、更新に署名は必須ではありません。署名がない場合、手順1でのキットと`release-checksums.json`の比較が、出所を確認する唯一の手段です。スキーマ変更のルールは同じです。先に検証済みのバックアップが必要です。

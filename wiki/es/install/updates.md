@@ -201,7 +201,7 @@ Un servidor sin acceso a internet no puede comprobar si hay versiones. La págin
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 El actualizador comprueba el SHA-256 del archivo con el manifiesto. Comprueba la firma solo cuando `arkvory-release.json.sig` está junto al manifiesto. Un directorio local es elección suya, así que la actualización no requiere la firma. Sin ella, la comparación del kit con `release-checksums.json` del paso 1 es su única prueba de origen. Se aplican las mismas reglas para un cambio de esquema: primero necesita una copia de seguridad verificada.

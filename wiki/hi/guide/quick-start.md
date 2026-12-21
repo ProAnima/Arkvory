@@ -19,7 +19,7 @@ title: त्वरित शुरुआत
 3. स्वामी वाले पेज पर एक नाम (3–64 लैटिन अक्षर, अंक, `.`, `-` या `_`) और कम से कम 12 वर्णों का पासवर्ड दर्ज करें। यही पहला व्यवस्थापक खाता है।
 4. विज़ार्ड पूरा करें। वह आपके लिए कंसोल खोल सकता है।
 
-सेटअप प्रोग्राम को `C:\Program Files\ProAnima\Arkvory` में और डेटा को `C:\ProgramData\ProAnima\Arkvory` में इंस्टॉल करता है। यह चार Windows सेवाएँ बनाता है: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` और `Arkvorybackup`। ये किसी साइन-इन किए हुए उपयोगकर्ता के बिना चलती हैं। [Windows](../install/windows) देखें।
+सेटअप प्रोग्राम को `C:\Program Files\Arkvory` में और डेटा को `C:\ProgramData\ProAnima\Arkvory` में इंस्टॉल करता है। यह चार Windows सेवाएँ बनाता है: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` और `Arkvorybackup`। ये किसी साइन-इन किए हुए उपयोगकर्ता के बिना चलती हैं। [Windows](../install/windows) देखें।
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 कमांड कोड और कंसोल का एक पता दिखाती है जिसमें कोड पहले से शामिल है। कोड 24 घंटे तक, केवल एक बार और केवल तब तक काम करता है जब तक इंस्टॉलेशन में कोई खाता नहीं है।

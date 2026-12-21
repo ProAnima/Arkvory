@@ -201,7 +201,7 @@ A server without internet access cannot check for releases. The page [[ui:update
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 The updater checks the SHA-256 of the archive against the manifest. It checks the signature only when `arkvory-release.json.sig` is next to the manifest. A local directory is your own choice, so the update does not require the signature. Without it, the comparison of the kit with `release-checksums.json` in step 1 is your only proof of origin. The same rules for a schema change apply: you need a verified backup first.

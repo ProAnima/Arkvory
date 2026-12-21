@@ -107,7 +107,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --backup-vault /mnt/backup/a
 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' configure --root $root --backup-vault D:\Backup\Arkvory --vault-key-file C:\Private\arkvory-agent.key
+& 'C:\Program Files\Arkvory\arkvory.ps1' configure --root $root --backup-vault D:\Backup\Arkvory --vault-key-file C:\Private\arkvory-agent.key
 ```
 
 Для установки скриптом в Windows запустите `manage.mjs`, как описано в разделе [Windows](../install/windows#manage-the-services).

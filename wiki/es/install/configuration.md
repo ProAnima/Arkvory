@@ -39,7 +39,7 @@ Para los comandos que administran una instalación existente, indique `--root` c
 | Instalación                     | Cómo ejecutar un comando                                                                                                                                  |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Paquete de Linux                | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                     |
-| Windows, instalador gráfico     | En un PowerShell con privilegios elevados: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`           |
+| Windows, instalador gráfico     | En un PowerShell con privilegios elevados: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                    |
 | Instalación por script, Compose | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. En Windows use `runtime\node-v24.22.3-win-x64\node.exe` |
 
 `arkvory help` lista los comandos sin necesidad de derechos especiales. Los ejemplos de este sitio usan la forma corta `arkvory <command>`.

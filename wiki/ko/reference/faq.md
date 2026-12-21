@@ -41,7 +41,7 @@ PostgreSQL이며, 설치마다 데이터베이스 하나를 사용합니다. Win
 
 ### 설치된 버전을 어떻게 확인하나요? {#version}
 
-콘솔에서 [[ui:updates]]를 열면 [[ui:updateCurrent]]에 표시됩니다. 서버에서는 `arkvory status --root <installation root>`를 실행하고 `current`를 읽으세요. 그래픽 설치 프로그램을 사용한 Windows에서는 관리자 권한 PowerShell에서 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`를 실행하세요. 관리자는 `GET /api/v1/system/updates`를 호출할 수도 있으며, 이는 `currentVersion`을 반환합니다. `arkvoryctl --version` 명령은 서버가 아니라 클라이언트의 버전을 표시합니다.
+콘솔에서 [[ui:updates]]를 열면 [[ui:updateCurrent]]에 표시됩니다. 서버에서는 `arkvory status --root <installation root>`를 실행하고 `current`를 읽으세요. 그래픽 설치 프로그램을 사용한 Windows에서는 관리자 권한 PowerShell에서 `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`를 실행하세요. 관리자는 `GET /api/v1/system/updates`를 호출할 수도 있으며, 이는 `currentVersion`을 반환합니다. `arkvoryctl --version` 명령은 서버가 아니라 클라이언트의 버전을 표시합니다.
 
 ### 자동 업데이트를 어떻게 켜나요? {#automatic-updates}
 

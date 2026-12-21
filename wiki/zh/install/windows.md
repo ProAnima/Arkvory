@@ -19,16 +19,17 @@ title: Windows
 
 ## 使用图形安装程序安装 {#install-with-the-graphical-installer}
 
-安装程序的界面只有英语和俄语，下面用英文原文标出界面上的按钮和选项，并在括号中给出中文说明。
-
 1. 从 [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) 下载 `Arkvory-Setup-x64.exe`。
-2. 运行该文件并确认用户账户控制（UAC）提示。
-3. 选择英语（English）或俄语，并接受许可协议。
-4. 输入所有者账户。名称为 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。密码为 12 到 128 个字符。
-5. 等待安装程序准备数据库、服务和所有者账户。
-6. 在最后一页，保持选中 **Open Arkvory and finish onboarding**（打开 Arkvory 并完成入门），然后点击 **Finish**（完成）。控制台会在 `http://127.0.0.1:8080/console/#onboarding` 打开。
+2. 运行该文件。安装程序以 Windows 的语言打开。在第一页上可以更改语言和主题，除此之外不会询问任何内容。该页上的链接会打开许可条款，进行安装即表示接受这些条款。
+3. 点击 **安装**，并确认用户账户控制（UAC）提示。
+4. 等待安装程序准备数据库和服务。最后一步会为所有者账户签发一次性安装代码。
+5. 点击 **启动 Arkvory**。控制台会打开所有者表单，安装代码已自动填好。输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。名称为 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。密码为 12 到 128 个字符。
 
-安装程序还会创建两个开始菜单快捷方式：**Arkvory**（控制台）和 **API and CLI**（控制台的帮助页面）。
+只有运行安装程序的 Windows 账户可以读取安装代码。代码在 24 小时内有效，只能使用一次，并且仅在尚无任何账户时可用。在此之前，开始菜单中的 **Arkvory** 也会打开带有该代码的所有者表单。24 小时后，请用 `owner-code` 命令签发新代码（参见[使用 PowerShell 安装](#install-with-powershell-and-an-existing-postgresql)）。
+
+安装程序还会创建两个开始菜单快捷方式：**Arkvory**（控制台）和 **Arkvory API and CLI**（控制台的帮助页面）。
+
+由早期版本的安装程序完成的安装会被原地更新。它保留原来的文件夹 `C:\Program Files\ProAnima\Arkvory`、服务、数据和设置，并获得新的卸载程序。
 
 如果安装程序提示 Microsoft 运行库需要重启，请重启 Windows 并再次运行安装程序。已有的 Arkvory 数据会保留。
 
@@ -43,16 +44,18 @@ title: Windows
 ```
 
 ```powershell
-.\Arkvory-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"
+.\Arkvory-Setup-x64.exe --silent --owner-file C:\secure\owner.json
 ```
 
-安装程序在创建账户后会删除所有者文件。切勿把密码作为命令参数传递。如果不使用 `/OWNERFILE`，请稍后在控制台中用恢复密钥创建所有者。如果配置未完成，安装程序会以非零退出码退出。更新运行期间不要运行安装程序。
+安装程序在创建账户后会删除所有者文件。切勿把密码作为命令参数传递。如果不使用 `--owner-file`，请稍后用 `owner-code` 命令生成的安装代码创建所有者。如果配置未完成，安装程序会以非零退出码退出，原因记录在其日志中。更新运行期间不要运行安装程序。
+
+为早期版本编写的脚本可以继续使用 `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`。开关 `/OWNERFILE=` 已不再有效：请使用 `--owner-file`。
 
 ## 图形安装程序创建的内容 {#what-the-graphical-installer-creates}
 
 | 项目             | 位置或值                                                                                                                            |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 程序文件         | `C:\Program Files\ProAnima\Arkvory`                                                                                                 |
+| 程序文件         | `C:\Program Files\Arkvory`（从早期版本更新的安装保留 `C:\Program Files\ProAnima\Arkvory`）                                          |
 | 数据、配置和日志 | `C:\ProgramData\ProAnima\Arkvory`（安装根目录）                                                                                     |
 | 数据库           | PostgreSQL 18.7，位于根目录的 `database\` 中，监听 `127.0.0.1` 上 45329-45348 中第一个空闲端口，已从 Windows 启动时保留的端口中排除 |
 | 控制台           | `http://127.0.0.1:8080/console/`                                                                                                    |
@@ -111,7 +114,7 @@ title: Windows
 
 `-Root`、`-Config` 和 `-Artifact` 请使用绝对路径，例如 `-Artifact $PWD.Path`。
 
-脚本不会创建所有者账户。在以管理员身份运行的 PowerShell 中执行 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`。它会输出一次性安装代码以及包含该代码的控制台地址。在服务器上打开该地址，输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。代码在 24 小时内有效，只能使用一次，并且仅在尚无任何账户时可用。
+脚本不会创建所有者账户。在以管理员身份运行的 PowerShell 中执行 `& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`。它会输出一次性安装代码以及包含该代码的控制台地址。在服务器上打开该地址，输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。代码在 24 小时内有效，只能使用一次，并且仅在尚无任何账户时可用。
 
 ## 管理服务 {#manage-the-services}
 
@@ -126,7 +129,7 @@ sc.exe qfailure Arkvoryapi
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
 # 图形安装程序
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root $root
+& 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # 脚本安装
 & "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
@@ -151,11 +154,11 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 | `database\`        | 数据库服务的日志（`arkvory-database*.log`）                             |
 | `bootstrap.log`    | 图形安装程序配置步骤的输出                                              |
 
-安装程序还会把自己的日志写入运行它的用户的临时文件夹。API 和 worker 每行写入一条 JSON 记录。参见[监控](../operate/monitoring)。
+安装程序把自己的日志写入运行它的用户的 `%TEMP%\arkvory-setup.log`。安装代码永远不会写入该日志。API 和 worker 每行写入一条 JSON 记录。参见[监控](../operate/monitoring)。
 
 ## 卸载 {#uninstall}
 
-打开 **设置 > 应用**（Settings > Apps），选择 **ProAnima Arkvory**，然后点击 **卸载**（Uninstall）。卸载程序会：
+打开 **设置 > 应用**（Settings > Apps），选择 **Arkvory**，然后点击 **卸载**（Uninstall）。卸载程序会：
 
 1. 删除 `ProAnimaArkvoryUpdate` 任务。
 2. 停止并删除 `Arkvorybackup`、`Arkvoryworker`、`Arkvoryapi` 和 `Arkvorydatabase`。
@@ -163,6 +166,8 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 4. 删除程序文件。
 
 它有意**保留** `C:\ProgramData\ProAnima\Arkvory`：数据库、所有文件、配置和恢复密钥。它绝不会触碰备份存储。如果以后运行相同或更新版本的安装程序，它会继续使用保留的数据。要删除数据，请先做好备份，然后自行删除该文件夹。
+
+要在不显示窗口的情况下卸载，请在提升权限的 PowerShell 中运行 `& 'C:\Program Files\Arkvory\uninstall.exe' --uninstall --silent`。
 
 脚本安装没有卸载程序。要删除它的服务，请在提升权限的 PowerShell 中运行：
 
@@ -194,7 +199,7 @@ Docker Desktop 是属于单个用户的应用程序。只有在该用户登录�
 要在不删除数据的情况下完成被中断的安装：
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 更多提示见[故障排查](../operate/troubleshooting)。

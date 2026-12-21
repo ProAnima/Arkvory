@@ -39,7 +39,7 @@ Bei einer nativen Linux-Installation gehören `runtime.json` und `keys.json` `ro
 | Installation                  | So führen Sie einen Befehl aus                                                                                                                                         |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux-Paket                   | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                                  |
-| Windows, grafischer Installer | In einer PowerShell mit erhöhten Rechten: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                         |
+| Windows, grafischer Installer | In einer PowerShell mit erhöhten Rechten: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                  |
 | Skriptinstallation, Compose   | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Unter Windows verwenden Sie `runtime\node-v24.22.3-win-x64\node.exe` |
 
 `arkvory help` listet die Befehle ohne besondere Rechte auf. Die Beispiele auf dieser Seite verwenden die Kurzform `arkvory <command>`.

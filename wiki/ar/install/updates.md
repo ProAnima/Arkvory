@@ -201,7 +201,7 @@ sudo arkvory configure --root <root> --unpin
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 يتحقق المحدّث من SHA-256 للأرشيف مقارنةً بالبيان. ولا يتحقق من التوقيع إلا عند وجود `arkvory-release.json.sig` بجوار البيان. اختيار دليل محلي قرارك، لذلك لا يشترط التحديث التوقيع. من دونه، تكون مقارنة حزمة التشغيل بـ`release-checksums.json` في الخطوة 1 دليلك الوحيد على المصدر. تنطبق قواعد تغيير المخطط نفسها: تحتاج إلى نسخة احتياطية تم التحقق منها أولًا.

@@ -19,7 +19,7 @@ title: البدء السريع
 3. في صفحة المالك، أدخل اسمًا (من 3 إلى 64 حرفًا لاتينيًا أو رقمًا أو `.` أو `-` أو `_`) وكلمة مرور لا تقل عن 12 حرفًا. هذا هو أول حساب مسؤول.
 4. أنهِ المعالج. ويمكنه أن يفتح وحدة التحكم لك.
 
-يثبّت برنامج التثبيت البرنامج في `C:\Program Files\ProAnima\Arkvory` والبيانات في `C:\ProgramData\ProAnima\Arkvory`. وينشئ أربع خدمات Windows: `Arkvorydatabase` و`Arkvoryapi` و`Arkvoryworker` و`Arkvorybackup`. تعمل هذه الخدمات دون مستخدم مسجّل الدخول. راجع [Windows](../install/windows).
+يثبّت برنامج التثبيت البرنامج في `C:\Program Files\Arkvory` والبيانات في `C:\ProgramData\ProAnima\Arkvory`. وينشئ أربع خدمات Windows: `Arkvorydatabase` و`Arkvoryapi` و`Arkvoryworker` و`Arkvorybackup`. تعمل هذه الخدمات دون مستخدم مسجّل الدخول. راجع [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 يطبع الأمر الرمز وعنوانًا لوحدة التحكم يتضمنه. يعمل الرمز لمدة 24 ساعة، ومرة واحدة، وفقط ما دام التثبيت بلا حسابات.

@@ -20,13 +20,16 @@ There are three ways to run Arkvory on Windows:
 ## Install with the graphical installer {#install-with-the-graphical-installer}
 
 1. Download `Arkvory-Setup-x64.exe` from [GitHub Releases](https://github.com/ProAnima/Arkvory/releases).
-2. Run the file and confirm the User Account Control prompt.
-3. Select English or Russian and accept the license.
-4. Enter the owner account. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The password has 12 to 128 characters.
-5. Wait while Setup prepares the database, the services and the owner account.
-6. On the last page, keep **Open Arkvory and finish onboarding** selected and click **Finish**. The console opens at `http://127.0.0.1:8080/console/#onboarding`.
+2. Run the file. Setup opens in the language of Windows. On its first page you can change the language and the theme; it asks nothing else. The link on this page opens the license terms, which you accept by installing.
+3. Click **Install** and confirm the User Account Control prompt.
+4. Wait while Setup prepares the database and the services. Its last step issues a one-time setup code for the owner account.
+5. Click **Launch Arkvory**. The console opens at the owner form with the setup code filled in. Enter the owner name and password and select **[[ui:welcomeCreate]]**. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The password has 12 to 128 characters.
 
-Setup also creates two Start menu shortcuts: **Arkvory** (the console) and **API and CLI** (the help page of the console).
+Only the Windows account that ran Setup can read the setup code. The code works for 24 hours, once, and only while there are no accounts. Until then, **Arkvory** in the Start menu also opens the owner form with the code. After 24 hours, issue a new code with the `owner-code` command (see [Install with PowerShell](#install-with-powershell-and-an-existing-postgresql)).
+
+Setup also creates two Start menu shortcuts: **Arkvory** (the console) and **Arkvory API and CLI** (the help page of the console).
+
+An installation made by the Setup of an earlier release is updated in place. It keeps its folder `C:\Program Files\ProAnima\Arkvory`, its services, data and settings, and gets the new uninstaller.
 
 If Setup reports that the Microsoft runtime requires a restart, restart Windows and run Setup again. Existing Arkvory data is kept.
 
@@ -41,16 +44,18 @@ For automated deployment, put the owner account into a JSON file. Protect the fi
 ```
 
 ```powershell
-.\Arkvory-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"
+.\Arkvory-Setup-x64.exe --silent --owner-file C:\secure\owner.json
 ```
 
-The installer deletes the owner file after it creates the account. Never pass a password as a command argument. Without `/OWNERFILE`, create the owner later in the console with the recovery key. Setup exits with a non-zero code when the configuration did not finish. Do not run Setup while an update is running.
+The installer deletes the owner file after it creates the account. Never pass a password as a command argument. Without `--owner-file`, create the owner later with a setup code from the `owner-code` command. Setup exits with a non-zero code when the configuration did not finish; the reason is in its log. Do not run Setup while an update is running.
+
+Scripts written for earlier releases can keep `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. The switch `/OWNERFILE=` no longer works: use `--owner-file`.
 
 ## What the graphical installer creates {#what-the-graphical-installer-creates}
 
 | Item                         | Location or value                                                                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Program files                | `C:\Program Files\ProAnima\Arkvory`                                                                                                                |
+| Program files                | `C:\Program Files\Arkvory` (an update of an earlier release keeps `C:\Program Files\ProAnima\Arkvory`)                                             |
 | Data, configuration and logs | `C:\ProgramData\ProAnima\Arkvory` (the installation root)                                                                                          |
 | Database                     | PostgreSQL 18.7 in `database\` of the root, on `127.0.0.1` at the first free port of 45329-45348, excluded from the ports Windows reserves at boot |
 | Console                      | `http://127.0.0.1:8080/console/`                                                                                                                   |
@@ -109,7 +114,7 @@ If PowerShell blocks scripts, run `powershell -ExecutionPolicy Bypass -File .\in
 
 Give `-Root`, `-Config` and `-Artifact` as absolute paths, for example `-Artifact $PWD.Path`.
 
-The script does not create an owner account. In an administrator PowerShell, run `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. It prints a one-time setup code and a console address that carries it. Open the address on the server, enter the owner name and password and select **[[ui:welcomeCreate]]**. The code works for 24 hours, once, and only while there are no accounts.
+The script does not create an owner account. In an administrator PowerShell, run `& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. It prints a one-time setup code and a console address that carries it. Open the address on the server, enter the owner name and password and select **[[ui:welcomeCreate]]**. The code works for 24 hours, once, and only while there are no accounts.
 
 ## Manage the services {#manage-the-services}
 
@@ -124,7 +129,7 @@ The management command needs an elevated PowerShell and always the `--root` opti
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Graphical installer
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root $root
+& 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Script installation
 & "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
@@ -149,11 +154,11 @@ Running the graphical installer again restores the startup type and the recovery
 | `database\`          | Logs of the database service (`arkvory-database*.log`)                                   |
 | `bootstrap.log`      | Output of the configuration step of the graphical installer                              |
 
-Setup also writes its own log to the temporary folder of the user who ran it. API and worker write one JSON record per line. See [Monitoring](../operate/monitoring).
+Setup writes its own log to `%TEMP%\arkvory-setup.log` of the user who ran it. The setup code is never written to it. API and worker write one JSON record per line. See [Monitoring](../operate/monitoring).
 
 ## Uninstall {#uninstall}
 
-Open **Settings > Apps**, select **ProAnima Arkvory** and click **Uninstall**. The uninstaller:
+Open **Settings > Apps**, select **Arkvory** and click **Uninstall**. The uninstaller:
 
 1. Removes the `ProAnimaArkvoryUpdate` task.
 2. Stops and removes `Arkvorybackup`, `Arkvoryworker`, `Arkvoryapi` and `Arkvorydatabase`.
@@ -161,6 +166,8 @@ Open **Settings > Apps**, select **ProAnima Arkvory** and click **Uninstall**. T
 4. Removes the program files.
 
 It intentionally **keeps** `C:\ProgramData\ProAnima\Arkvory`: the database, all files, the configuration and the recovery key. It never touches the backup vault. If you run Setup of the same or a newer version later, it continues with the kept data. To remove the data, make a backup first and then delete the folder yourself.
+
+To uninstall without a window, run `& 'C:\Program Files\Arkvory\uninstall.exe' --uninstall --silent` in an elevated PowerShell.
 
 A script installation has no uninstaller. To remove its services, run in an elevated PowerShell:
 
@@ -192,7 +199,7 @@ Docker Desktop is an application of one user. Its containers run only after this
 To finish an interrupted installation without deleting data:
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 More hints are in [Troubleshooting](../operate/troubleshooting).

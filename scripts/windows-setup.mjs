@@ -49,7 +49,11 @@ export async function setupSource() {
   const brand = await brandCheckout();
   const has = () => {
     try {
-      git(['-C', brand, 'cat-file', '-e', `${pin.commit}^{commit}`], { stdio: 'ignore' });
+      // Not through git(): with stdio ignored there is no output to trim.
+      execFileSync('git', ['-C', brand, 'cat-file', '-e', `${pin.commit}^{commit}`], {
+        stdio: 'ignore',
+        windowsHide: true,
+      });
       return true;
     } catch {
       return false;

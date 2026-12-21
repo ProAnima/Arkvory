@@ -201,7 +201,7 @@ Arkvory एक बार पूछता है, वहीं जहाँ क�
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 अपडेटर मैनिफ़ेस्ट के विरुद्ध संग्रह का SHA-256 जाँचता है। यह हस्ताक्षर तभी जाँचता है जब `arkvory-release.json.sig` मैनिफ़ेस्ट के पास हो। स्थानीय डायरेक्टरी आपकी अपनी पसंद है, इसलिए अपडेट को हस्ताक्षर की आवश्यकता नहीं होती। उसके बिना, चरण 1 में किट की `release-checksums.json` से तुलना आपके मूल का एकमात्र प्रमाण है। स्कीमा बदलाव के लिए वही नियम लागू होते हैं: आपको पहले सत्यापित बैकअप चाहिए।

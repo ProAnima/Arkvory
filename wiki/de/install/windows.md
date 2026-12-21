@@ -20,13 +20,16 @@ Es gibt drei Wege, Arkvory unter Windows zu betreiben:
 ## Mit dem grafischen Installer installieren {#install-with-the-graphical-installer}
 
 1. Laden Sie `Arkvory-Setup-x64.exe` von [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) herunter.
-2. Führen Sie die Datei aus und bestätigen Sie die Abfrage der Benutzerkontensteuerung.
-3. Wählen Sie Englisch oder Russisch und akzeptieren Sie die Lizenz.
-4. Geben Sie das Besitzerkonto ein. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Das Passwort hat 12 bis 128 Zeichen.
-5. Warten Sie, während das Setup die Datenbank, die Dienste und das Besitzerkonto vorbereitet.
-6. Lassen Sie auf der letzten Seite **Open Arkvory and finish onboarding** ausgewählt und klicken Sie auf **Finish**. Die Konsole öffnet sich unter `http://127.0.0.1:8080/console/#onboarding`.
+2. Führen Sie die Datei aus. Das Setup öffnet sich in der Sprache von Windows. Auf seiner ersten Seite können Sie die Sprache und das Design ändern; weitere Fragen stellt es nicht. Der Link auf dieser Seite öffnet die Lizenzbedingungen, die Sie mit der Installation akzeptieren.
+3. Klicken Sie auf **Installieren** und bestätigen Sie die Abfrage der Benutzerkontensteuerung.
+4. Warten Sie, während das Setup die Datenbank und die Dienste vorbereitet. Im letzten Schritt stellt es einen einmaligen Einrichtungscode für das Besitzerkonto aus.
+5. Klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem der Einrichtungscode bereits eingetragen ist. Geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Das Passwort hat 12 bis 128 Zeichen.
 
-Das Setup erstellt außerdem zwei Verknüpfungen im Startmenü: **Arkvory** (die Konsole) und **API and CLI** (die Hilfeseite der Konsole).
+Nur das Windows-Konto, das das Setup ausgeführt hat, kann den Einrichtungscode lesen. Der Code gilt 24 Stunden, nur einmal und nur, solange es keine Konten gibt. Bis dahin öffnet auch **Arkvory** im Startmenü das Formular für den Besitzer mit dem Code. Nach 24 Stunden stellen Sie mit dem Befehl `owner-code` einen neuen Code aus (siehe [Mit PowerShell installieren](#install-with-powershell-and-an-existing-postgresql)).
+
+Das Setup erstellt außerdem zwei Verknüpfungen im Startmenü: **Arkvory** (die Konsole) und **Arkvory API and CLI** (die Hilfeseite der Konsole).
+
+Eine Installation, die das Setup eines früheren Releases angelegt hat, wird an Ort und Stelle aktualisiert. Sie behält ihren Ordner `C:\Program Files\ProAnima\Arkvory`, ihre Dienste, Daten und Einstellungen und erhält das neue Deinstallationsprogramm.
 
 Meldet das Setup, dass die Microsoft-Laufzeit einen Neustart erfordert, starten Sie Windows neu und führen Sie das Setup erneut aus. Vorhandene Arkvory-Daten bleiben erhalten.
 
@@ -41,16 +44,18 @@ Für eine automatisierte Bereitstellung legen Sie das Besitzerkonto in einer JSO
 ```
 
 ```powershell
-.\Arkvory-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"
+.\Arkvory-Setup-x64.exe --silent --owner-file C:\secure\owner.json
 ```
 
-Der Installer löscht die Besitzerdatei, nachdem er das Konto erstellt hat. Übergeben Sie ein Passwort nie als Befehlsargument. Ohne `/OWNERFILE` erstellen Sie den Besitzer später in der Konsole mit dem Wiederherstellungsschlüssel. Das Setup beendet sich mit einem Exit-Code ungleich null, wenn die Konfiguration nicht abgeschlossen wurde. Führen Sie das Setup nicht aus, während ein Update läuft.
+Der Installer löscht die Besitzerdatei, nachdem er das Konto erstellt hat. Übergeben Sie ein Passwort nie als Befehlsargument. Ohne `--owner-file` erstellen Sie den Besitzer später mit einem Einrichtungscode aus dem Befehl `owner-code`. Das Setup beendet sich mit einem Exit-Code ungleich null, wenn die Konfiguration nicht abgeschlossen wurde; den Grund nennt sein Protokoll. Führen Sie das Setup nicht aus, während ein Update läuft.
+
+Skripte für frühere Releases können `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` beibehalten. Der Schalter `/OWNERFILE=` funktioniert nicht mehr: Verwenden Sie `--owner-file`.
 
 ## Was der grafische Installer erstellt {#what-the-graphical-installer-creates}
 
 | Element                             | Ort oder Wert                                                                                                                                                                             |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Programmdateien                     | `C:\Program Files\ProAnima\Arkvory`                                                                                                                                                       |
+| Programmdateien                     | `C:\Program Files\Arkvory` (ein Update eines früheren Releases behält `C:\Program Files\ProAnima\Arkvory`)                                                                                |
 | Daten, Konfiguration und Protokolle | `C:\ProgramData\ProAnima\Arkvory` (das Installationsverzeichnis)                                                                                                                          |
 | Datenbank                           | PostgreSQL 18.7 in `database\` des Installationsverzeichnisses, auf `127.0.0.1` am ersten freien Port aus 45329-45348, ausgenommen von den Ports, die Windows beim Systemstart reserviert |
 | Konsole                             | `http://127.0.0.1:8080/console/`                                                                                                                                                          |
@@ -109,7 +114,7 @@ Blockiert PowerShell Skripte, führen Sie `powershell -ExecutionPolicy Bypass -F
 
 Geben Sie `-Root`, `-Config` und `-Artifact` als absolute Pfade an, zum Beispiel `-Artifact $PWD.Path`.
 
-Das Skript erstellt kein Besitzerkonto. Führen Sie in einer PowerShell als Administrator `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory` aus. Der Befehl gibt einen einmaligen Einrichtungscode und eine Konsolenadresse aus, die ihn bereits enthält. Öffnen Sie die Adresse auf dem Server, geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Code gilt 24 Stunden, nur einmal und nur, solange es keine Konten gibt.
+Das Skript erstellt kein Besitzerkonto. Führen Sie in einer PowerShell als Administrator `& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory` aus. Der Befehl gibt einen einmaligen Einrichtungscode und eine Konsolenadresse aus, die ihn bereits enthält. Öffnen Sie die Adresse auf dem Server, geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Code gilt 24 Stunden, nur einmal und nur, solange es keine Konten gibt.
 
 ## Dienste verwalten {#manage-the-services}
 
@@ -124,7 +129,7 @@ Der Verwaltungsbefehl benötigt eine PowerShell mit erhöhten Rechten und immer 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Grafischer Installer
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root $root
+& 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Installation per Skript
 & "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
@@ -149,11 +154,11 @@ Wenn Sie den grafischen Installer erneut ausführen, werden der Starttyp und die
 | `database\`                     | Protokolle des Datenbankdienstes (`arkvory-database*.log`)                                              |
 | `bootstrap.log`                 | Ausgabe des Konfigurationsschritts des grafischen Installers                                            |
 
-Das Setup schreibt außerdem ein eigenes Protokoll in den temporären Ordner des Benutzers, der es ausgeführt hat. API und Worker schreiben pro Zeile einen JSON-Datensatz. Siehe [Monitoring](../operate/monitoring).
+Das Setup schreibt sein eigenes Protokoll nach `%TEMP%\arkvory-setup.log` des Benutzers, der es ausgeführt hat. Der Einrichtungscode wird nie hineingeschrieben. API und Worker schreiben pro Zeile einen JSON-Datensatz. Siehe [Monitoring](../operate/monitoring).
 
 ## Deinstallation {#uninstall}
 
-Öffnen Sie **Einstellungen > Apps**, wählen Sie **ProAnima Arkvory** und klicken Sie auf **Deinstallieren**. Das Deinstallationsprogramm:
+Öffnen Sie **Einstellungen > Apps**, wählen Sie **Arkvory** und klicken Sie auf **Deinstallieren**. Das Deinstallationsprogramm:
 
 1. Entfernt die Aufgabe `ProAnimaArkvoryUpdate`.
 2. Beendet und entfernt `Arkvorybackup`, `Arkvoryworker`, `Arkvoryapi` und `Arkvorydatabase`.
@@ -161,6 +166,8 @@ Das Setup schreibt außerdem ein eigenes Protokoll in den temporären Ordner des
 4. Entfernt die Programmdateien.
 
 Es **behält** `C:\ProgramData\ProAnima\Arkvory` absichtlich bei: die Datenbank, alle Dateien, die Konfiguration und den Wiederherstellungsschlüssel. Den Backup-Speicher berührt es nie. Führen Sie später das Setup derselben oder einer neueren Version aus, arbeitet es mit den behaltenen Daten weiter. Um die Daten zu entfernen, erstellen Sie zuerst ein Backup und löschen Sie den Ordner dann selbst.
+
+Um ohne Fenster zu deinstallieren, führen Sie in einer PowerShell mit erhöhten Rechten `& 'C:\Program Files\Arkvory\uninstall.exe' --uninstall --silent` aus.
 
 Eine Skriptinstallation hat kein Deinstallationsprogramm. Um ihre Dienste zu entfernen, führen Sie in einer PowerShell mit erhöhten Rechten aus:
 
@@ -192,7 +199,7 @@ Docker Desktop ist die Anwendung eines einzelnen Benutzers. Seine Container lauf
 So schließen Sie eine unterbrochene Installation ab, ohne Daten zu löschen:
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 Weitere Hinweise stehen unter [Fehlerbehebung](../operate/troubleshooting).

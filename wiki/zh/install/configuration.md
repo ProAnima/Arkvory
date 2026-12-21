@@ -39,7 +39,7 @@ Arkvory 有两类设置：
 | 安装方式              | 如何运行命令                                                                                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Linux 软件包          | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                        |
-| Windows，图形安装程序 | 在提升权限的 PowerShell 中：`& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                             |
+| Windows，图形安装程序 | 在提升权限的 PowerShell 中：`& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                      |
 | 脚本安装，Compose     | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。在 Windows 上使用 `runtime\node-v24.22.3-win-x64\node.exe` |
 
 `arkvory help` 无需特殊权限即可列出命令。本站示例使用简写形式 `arkvory <command>`。

@@ -41,7 +41,7 @@ Non. Les comptes, les groupes et les mots de passe appartiennent à Arkvory. L�
 
 ### Comment voir quelle version est installée ? {#version}
 
-Dans la console, ouvrez [[ui:updates]] : [[ui:updateCurrent]] l’affiche. Sur le serveur, exécutez `arkvory status --root <installation root>` et lisez `current` ; sous Windows avec le programme d’installation graphique, exécutez `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` dans un PowerShell élevé. Un administrateur peut aussi appeler `GET /api/v1/system/updates`, qui renvoie `currentVersion`. La commande `arkvoryctl --version` affiche la version du client, pas celle du serveur.
+Dans la console, ouvrez [[ui:updates]] : [[ui:updateCurrent]] l’affiche. Sur le serveur, exécutez `arkvory status --root <installation root>` et lisez `current` ; sous Windows avec le programme d’installation graphique, exécutez `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` dans un PowerShell élevé. Un administrateur peut aussi appeler `GET /api/v1/system/updates`, qui renvoie `currentVersion`. La commande `arkvoryctl --version` affiche la version du client, pas celle du serveur.
 
 ### Comment activer les mises à jour automatiques ? {#automatic-updates}
 

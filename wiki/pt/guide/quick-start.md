@@ -19,7 +19,7 @@ Você precisa do Windows 10 versão 1809 ou posterior, ou do Windows Server 2019
 3. Na página do proprietário, informe um nome (3–64 letras latinas, dígitos, `.`, `-` ou `_`) e uma senha de pelo menos 12 caracteres. Essa é a primeira conta de administrador.
 4. Conclua o assistente. Ele pode abrir o console para você.
 
-O instalador coloca o programa em `C:\Program Files\ProAnima\Arkvory` e os dados em `C:\ProgramData\ProAnima\Arkvory`. Ele cria quatro serviços do Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` e `Arkvorybackup`. Eles são executados sem nenhum usuário conectado. Consulte [Windows](../install/windows).
+O instalador coloca o programa em `C:\Program Files\Arkvory` e os dados em `C:\ProgramData\ProAnima\Arkvory`. Ele cria quatro serviços do Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` e `Arkvorybackup`. Eles são executados sem nenhum usuário conectado. Consulte [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 O comando exibe o código e um endereço do console que já o contém. O código vale por 24 horas, uma única vez e apenas enquanto a instalação não tem contas.

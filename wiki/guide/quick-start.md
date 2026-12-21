@@ -19,7 +19,7 @@ You need Windows 10 version 1809 or later, or Windows Server 2019 or later, on x
 3. On the owner page, enter a name (3–64 Latin letters, digits, `.`, `-` or `_`) and a password of at least 12 characters. This is the first administrator account.
 4. Finish the wizard. It can open the console for you.
 
-Setup installs the program into `C:\Program Files\ProAnima\Arkvory` and the data into `C:\ProgramData\ProAnima\Arkvory`. It creates four Windows services: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` and `Arkvorybackup`. They run without a signed-in user. See [Windows](../install/windows).
+Setup installs the program into `C:\Program Files\Arkvory` and the data into `C:\ProgramData\ProAnima\Arkvory`. It creates four Windows services: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` and `Arkvorybackup`. They run without a signed-in user. See [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 The command prints the code and a console address that carries it. The code works for 24 hours, once, and only while the installation has no accounts.

@@ -201,7 +201,7 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 更新程序根据清单检查归档的 SHA-256。只有当 `arkvory-release.json.sig` 位于清单旁边时，它才检查签名。本地目录是您自己的选择，因此更新不要求签名。没有签名时，第 1 步中将套件与 `release-checksums.json` 比较是您对来源的唯一证明。架构更改的规则同样适用：您需要先有一份经过验证的备份。

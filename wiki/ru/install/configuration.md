@@ -39,7 +39,7 @@ description: Где хранится конфигурация Arkvory, каки�
 | Установка                       | Как выполнить команду                                                                                                                                                  |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Пакет для Linux                 | `sudo arkvory <команда> --root /opt/proanima-arkvory`                                                                                                                  |
-| Windows, графический установщик | В PowerShell с повышенными правами: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <команда> --root C:\ProgramData\ProAnima\Arkvory`                               |
+| Windows, графический установщик | В PowerShell с повышенными правами: `& 'C:\Program Files\Arkvory\arkvory.ps1' <команда> --root C:\ProgramData\ProAnima\Arkvory`                                        |
 | Установка скриптом, Compose     | `sudo <корень>/runtime/node-v24.22.3-linux-x64/bin/node <корень>/manage.mjs <команда> --root <корень>`. В Windows используйте `runtime\node-v24.22.3-win-x64\node.exe` |
 
 `arkvory help` перечисляет команды без особых прав. В примерах на этом сайте используется краткая форма `arkvory <команда>`.

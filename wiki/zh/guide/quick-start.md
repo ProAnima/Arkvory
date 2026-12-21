@@ -19,7 +19,7 @@ title: 快速入门
 3. 在所有者页面，输入名称（3–64 个拉丁字母、数字、`.`、`-` 或 `_`）和至少 12 个字符的密码。这是第一个管理员账户。
 4. 完成向导。向导可以为您打开控制台。
 
-安装程序把程序文件安装到 `C:\Program Files\ProAnima\Arkvory`，把数据放在 `C:\ProgramData\ProAnima\Arkvory`。它会创建四个 Windows 服务：`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker` 和 `Arkvorybackup`。这些服务无需用户登录即可运行。参见 [Windows](../install/windows)。
+安装程序把程序文件安装到 `C:\Program Files\Arkvory`，把数据放在 `C:\ProgramData\ProAnima\Arkvory`。它会创建四个 Windows 服务：`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker` 和 `Arkvorybackup`。这些服务无需用户登录即可运行。参见 [Windows](../install/windows)。
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 该命令会输出代码以及包含该代码的控制台地址。代码在 24 小时内有效，只能使用一次，并且仅在安装中尚无任何账户时可用。

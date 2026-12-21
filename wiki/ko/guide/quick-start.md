@@ -19,7 +19,7 @@ x64 기반 Windows 10 버전 1809 이상 또는 Windows Server 2019 이상과 �
 3. 소유자 페이지에서 이름(라틴 문자, 숫자, `.`, `-`, `_`로 3~64자)과 12자 이상의 비밀번호를 입력하세요. 이 계정이 첫 번째 관리자 계정입니다.
 4. 마법사를 완료하세요. 마법사가 콘솔을 대신 열어 줄 수 있습니다.
 
-Setup은 프로그램을 `C:\Program Files\ProAnima\Arkvory`에, 데이터를 `C:\ProgramData\ProAnima\Arkvory`에 설치합니다. 그리고 `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker`, `Arkvorybackup`의 네 가지 Windows 서비스를 만듭니다. 이 서비스는 로그인한 사용자 없이 실행됩니다. [Windows](../install/windows)를 참조하세요.
+Setup은 프로그램을 `C:\Program Files\Arkvory`에, 데이터를 `C:\ProgramData\ProAnima\Arkvory`에 설치합니다. 그리고 `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker`, `Arkvorybackup`의 네 가지 Windows 서비스를 만듭니다. 이 서비스는 로그인한 사용자 없이 실행됩니다. [Windows](../install/windows)를 참조하세요.
 
 ### Linux {#linux}
 
@@ -82,7 +82,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 명령은 코드와 이 코드가 들어 있는 콘솔 주소를 출력합니다. 코드는 24시간 동안 한 번만 사용할 수 있으며, 설치에 계정이 하나도 없는 동안에만 작동합니다.
