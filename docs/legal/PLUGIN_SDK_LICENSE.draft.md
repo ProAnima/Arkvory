@@ -4,7 +4,7 @@
 
 This license lets you build plugins for ProAnima Arkvory and distribute them, including commercially. It covers only the SDK Materials. It grants no rights to the rest of ProAnima Arkvory, which stays under the ProAnima Arkvory License. This is not an open-source license.
 
-Licensor: Ian Panaev (Ян Панаев), author and copyright holder of ProAnima Arkvory and owner of the ProAnimaStudio brand. Contact: info@proanima.net.
+Licensor: Ian Panaev (Ян Панаев), Individual Entrepreneur (Republic of Armenia), who publishes ProAnima Arkvory under the trade name ProAnima Studio and is its author and copyright holder. Contact: info@proanima.net.
 
 ## Definitions
 
@@ -35,17 +35,17 @@ You may implement the Plugin Protocol Specification in your own code, in any pro
 
 - Distribute the SDK Materials on their own, other than as part of a Plugin, for example as a standalone library or package in a public registry.
 - Distribute the Core or any part of it other than the SDK Materials. Rights to the Core come only from the ProAnima Arkvory License.
-- Present a Plugin or changed SDK Materials as made, published, reviewed or endorsed by the licensor or ProAnimaStudio, or use identifiers reserved for the licensor's own modules (such as the publisher name `proanimastudio` or module identifiers outside the `op-` namespace for Plugins).
+- Present a Plugin or changed SDK Materials as made, published, reviewed or endorsed by the licensor or ProAnima Studio, or use identifiers reserved for the licensor's own modules (such as the publisher name `proanimastudio` or module identifiers outside the `op-` namespace for Plugins).
 - Make a Plugin whose purpose is to circumvent the license checks or technical protection of the licensor's paid modules.
 - Remove or change copyright notices or this license in the SDK Materials you distribute.
 
 ## 4. Notices
 
-When you distribute SDK Materials as part of a Plugin, include this license text and the copyright notices of the SDK Materials. State in the Plugin's documentation that the Plugin is not made or endorsed by ProAnimaStudio.
+When you distribute SDK Materials as part of a Plugin, include this license text and the copyright notices of the SDK Materials. State in the Plugin's documentation that the Plugin is not made or endorsed by ProAnima Studio.
 
 ## 5. Names and brands
 
-This license grants no rights to the names and marks ProAnima, ProAnimaStudio and ProAnima Arkvory, except to state truthfully that a Plugin is "for ProAnima Arkvory" or "compatible with ProAnima Arkvory". You may not use the logos of the licensor.
+This license grants no rights to the names and marks ProAnima, ProAnima Studio (also written ProAnimaStudio) and ProAnima Arkvory, except to state truthfully that a Plugin is "for ProAnima Arkvory" or "compatible with ProAnima Arkvory". You may not use the logos of the licensor.
 
 ## 6. Your Plugins
 
@@ -79,7 +79,7 @@ For the SDK Materials only, this license applies in addition to the ProAnima Ark
 
 This license will exist in Russian and English. Both texts will have the same meaning; if they differ, the Russian text prevails.
 
-Copyright © 2026 Ian Panaev (Ян Панаев), ProAnimaStudio. Rights not granted by this license are reserved.
+© 2026 ProAnima Studio. ProAnima Studio is a trade name of Ian Panaev, Individual Entrepreneur (Republic of Armenia). Rights not granted by this license are reserved.
 
 ---
 

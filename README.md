@@ -10,7 +10,7 @@
 
 [Documentation](https://proanima.github.io/Arkvory/) · [Download](https://github.com/ProAnima/Arkvory/releases/latest) · [HTTP API](https://proanima.github.io/Arkvory/api/) · [License](LICENSE.md)
 
-A **ProAnimaStudio** product. **Ian Panaev** is the author, copyright holder and owner of the Arkvory and ProAnimaStudio brands. [Brand assets](branding/README.md) · [Product identity](docs/PRODUCT_IDENTITY.md)
+A **ProAnima Studio** product. ProAnima Studio is a trade name of Ian Panaev, Individual Entrepreneur (Republic of Armenia). [Brand assets](branding/README.md) · [Product identity](docs/PRODUCT_IDENTITY.md)
 
 ## What it is
 
@@ -36,11 +36,11 @@ It is a standalone product with its own HTTP API, command-line client and TypeSc
 
 ## Modules and Arkvory Pro
 
-Arkvory supports signed ProAnimaStudio modules for additional storage, transfer protocols and HTTP routes. Modules are installed on the host and loaded at service startup; Docker Compose does not load them. Third-party plugins cannot yet be installed or run; the host can only maintain their trusted author keys.
+Arkvory supports signed ProAnima Studio modules for additional storage, transfer protocols and HTTP routes. Modules are installed on the host and loaded at service startup; Docker Compose does not load them. Third-party plugins cannot yet be installed or run; the host can only maintain their trusted author keys.
 
 **Arkvory Pro** is an optional paid module bundle for deduplication and delta transfers with compatible clients. Pro modules check the extension API of the core, not its version: Pro 0.1.1, the current release, needs extension API 0.13, which Arkvory 0.6.3 to 0.7.0 provide, on Windows/Linux x64. It reuses shared chunks in storage and transfers missing content or patches instead of always sending complete files. Savings depend on the data and client. Existing Pro data remains readable without an active licence; new uploads fall back to core storage and ordinary transfers when paid features are unavailable. The core remains free of charge under its existing licence.
 
-Obtain Pro packages and a licence from ProAnimaStudio. See [modules, Pro features and operating limits](https://proanima.github.io/Arkvory/operate/modules#pro) and [licence activation](https://proanima.github.io/Arkvory/operate/licenses) before deployment.
+Obtain Pro packages and a licence from ProAnima Studio. See [modules, Pro features and operating limits](https://proanima.github.io/Arkvory/operate/modules#pro) and [licence activation](https://proanima.github.io/Arkvory/operate/licenses) before deployment.
 
 ## Install
 
@@ -105,8 +105,8 @@ Running from source is for development; servers are installed from the release p
 
 ## License and ownership
 
-**© 2026 Ian Panaev (Ян Панаев), ProAnimaStudio.**
+**© 2026 ProAnima Studio.** ProAnima Studio is a trade name of Ian Panaev, Individual Entrepreneur (Republic of Armenia).
 
-ProAnima Arkvory is free of charge for everyone, companies included, and its source code is open for reading. It is not open source: you may use it and change it within your organization, but you may not distribute copies or forks, sell it or offer it as a service. When you publicly describe a system built on Arkvory, name the source: "ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". Copies come only from official sources.
+ProAnima Arkvory is free of charge for everyone, companies included, and its source code is open for reading. It is not open source: you may use it and change it within your organization, but you may not distribute copies or forks, sell it or offer it as a service. When you publicly describe a system built on Arkvory, name the source: "ProAnima Arkvory by ProAnima Studio, <https://github.com/ProAnima/Arkvory>". Copies come only from official sources.
 
 Terms: [license](LICENSE.md) ([на русском](LICENSE.ru.md); the Russian text prevails), notice: [NOTICE.md](NOTICE.md), model: [LICENSING](docs/LICENSING.md). Third-party components retain their own licenses.

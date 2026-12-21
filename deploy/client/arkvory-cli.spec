@@ -14,7 +14,7 @@ AutoReqProv: no
 
 %description
 Remote file transfers and repository management with a bundled Node.js runtime.
-Copyright Ian Panaev, ProAnimaStudio. Free of charge under the ProAnima Arkvory License 1.0 (LICENSE.md).
+© 2026 ProAnima Studio. Free of charge under the ProAnima Arkvory License 1.0 (LICENSE.md).
 
 %install
 mkdir -p %{buildroot}/usr
