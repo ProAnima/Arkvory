@@ -198,6 +198,27 @@ const local = {
   env: environment,
 };
 /**
+ * A stand-in for the installer: an executable that writes its own path and its arguments, one
+ * per line, into ARKVORY_PROBE_OUTPUT, installs nothing and succeeds. A copy of node.exe cannot
+ * stand in: it refuses `--silent` as an unknown option of its own (exit code 9) before any
+ * preloaded module runs. Windows PowerShell compiles it, so no toolchain is needed.
+ */
+export function compileInstallerProbe(path) {
+  const source = `using System; using System.Diagnostics; using System.IO;
+public static class InstallerProbe {
+  public static int Main(string[] args) {
+    string[] lines = new string[args.Length + 1];
+    lines[0] = Process.GetCurrentProcess().MainModule.FileName;
+    args.CopyTo(lines, 1);
+    File.WriteAllLines(Environment.GetEnvironmentVariable("ARKVORY_PROBE_OUTPUT"), lines);
+    return 0;
+  }
+}`;
+  powershellValue(
+    `$ErrorActionPreference='Stop'; Add-Type -TypeDefinition ${quoted(source)} -OutputAssembly ${quoted(path)} -OutputType ConsoleApplication`,
+  );
+}
+/**
  * The Remote Setup stage exists only as a protected directory of Administrators; the installer
  * runs from its verified copy there, and nothing remains afterwards.
  */
@@ -209,27 +230,26 @@ export async function remoteStage(base) {
     assert.deepEqual(security(stage), protectedDirectory([]));
     await assert.rejects(makeRemoteStage(local, target, id), 'An existing stage stops');
     const installer = `${stage}/Arkvory-Setup-x64.exe`;
-    await copyFile(process.execPath, installer);
+    const work = await mkdtemp(join(base, 'arkvory-stage-gate-'));
+    const built = join(work, 'installer-probe.exe');
+    compileInstallerProbe(built);
+    await copyFile(built, installer);
     const hash = (await sha256(installer)).toLowerCase();
     const verified = `${stage}/verified-Arkvory-Setup-x64.exe`;
     await assert.rejects(local.exec(installCommand(target, installer, 'f'.repeat(64))), {
       status: 3,
     });
     assert.equal(existsSync(verified), false, 'A refused copy is removed');
-    const output = join(await mkdtemp(join(base, 'arkvory-stage-gate-')), 'observed.json');
-    const probe = resolve('tests/deployment/execution-probe.mjs');
-    local.env = {
-      ...environment,
-      ARKVORY_PROBE_OUTPUT: output,
-      NODE_OPTIONS: `--import=${new URL(`file:///${probe.replaceAll('\\', '/')}`).href}`,
-    };
+    const output = join(work, 'observed.txt');
+    local.env = { ...environment, ARKVORY_PROBE_OUTPUT: output };
     try {
       await local.exec(installCommand(target, installer, hash));
     } finally {
       local.env = environment;
     }
-    const observed = JSON.parse(await readFile(output, 'utf8'));
-    assert.equal(observed.execPath.toLowerCase(), resolve(verified).toLowerCase());
+    const [execPath, ...args] = (await readFile(output, 'utf8')).trimEnd().split(/\r?\n/);
+    assert.equal(execPath.toLowerCase(), resolve(verified).toLowerCase());
+    assert.deepEqual(args, ['--silent'], 'ProAnima Setup is asked for a silent install');
     assert.equal(existsSync(verified), false, 'The verified copy is removed after it ran');
   } finally {
     await removeRemoteStage(local, target, stage);
