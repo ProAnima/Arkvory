@@ -77,10 +77,17 @@ export async function exerciseSettings(page) {
   assert.match(about, /by ProAnima/);
   assert.match(about, /© \d{4} ProAnima Studio/);
   assert.doesNotMatch(await page.locator('body').innerText(), /Ian Panaev/);
-  assert.match(
-    (await page.locator('#about-site').getAttribute('href')) ?? '',
-    /^https:\/\/proanima\.net\/en\/products\/arkvory\/$/,
-    'German has no page on the site: English',
+  assert.equal(
+    await page.locator('#about-site').getAttribute('href'),
+    'https://arkvory.proanima.net/de/',
+  );
+  assert.equal(
+    await page.locator('#about-legal').getAttribute('href'),
+    'https://proanima.net/de/terms/',
+  );
+  assert.equal(
+    await page.locator('#about-privacy').getAttribute('href'),
+    'https://proanima.net/de/privacy/',
   );
   await page.locator('#settings-reset').click();
   assert.equal(await page.locator('#settings-language').inputValue(), 'system');

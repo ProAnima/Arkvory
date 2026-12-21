@@ -11,7 +11,7 @@ import {
 } from './i18n.js';
 import { LANGUAGES, SYSTEM, isLanguage } from './languages.js';
 import { onViewOpen, openView } from './shell.js';
-import { aboutDetails, productSiteUrl } from './about.js';
+import { aboutDetails, legalUrl, privacyUrl, productSiteUrl } from './about.js';
 import { forgetTours, setToursEnabled, toursEnabled } from './tour-controller.js';
 import { licenceBadge } from './licence-states.js';
 
@@ -117,8 +117,10 @@ function installAbout(client: ArkvoryClient) {
       currentLanguage(),
       navigator.userAgent,
     );
-    // The studio's site in the language of the console (brand rule about-links).
+    // The studio's sites in the language of the console (brand rule about-links).
     element('about-site', HTMLAnchorElement).href = productSiteUrl(currentLanguage());
+    element('about-legal', HTMLAnchorElement).href = legalUrl(currentLanguage());
+    element('about-privacy', HTMLAnchorElement).href = privacyUrl(currentLanguage());
   };
   element('about-feedback', HTMLButtonElement).onclick = () => {
     element('report-open', HTMLButtonElement).click();
