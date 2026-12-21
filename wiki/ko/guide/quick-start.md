@@ -75,22 +75,23 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 `Arkvory-Setup-x64.exe`로 설치했다면 이 단계를 건너뛰세요. Setup이 이미 소유자를 만들었습니다.
 
-Windows의 PowerShell, Linux, Docker 등 다른 설치 방법에서는 **복구 키**로 첫 번째 계정을 만듭니다. 설치 프로그램이 이 키를 설치 루트의 `config/bootstrap-token.txt`에 기록합니다. 이 파일은 관리자만 읽을 수 있습니다.
+Windows의 PowerShell, Linux, Docker 등 다른 설치 방법에서는 일회용 **설치 코드**로 첫 번째 계정을 만듭니다. 서버에서 관리자 권한으로 코드를 받으세요.
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. 콘솔에서 [[ui:navStart]] 섹션을 열고 [[ui:welcomeOwner]] 항목을 펼치세요.
-2. [[ui:welcomeRecovery]] 필드에 키를 붙여 넣으세요.
-3. 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]] 버튼을 선택하세요.
-4. [[ui:connection]] 카드에서 새 이름과 비밀번호로 로그인하세요.
+명령은 코드와 이 코드가 들어 있는 콘솔 주소를 출력합니다. 코드는 24시간 동안 한 번만 사용할 수 있으며, 설치에 계정이 하나도 없는 동안에만 작동합니다.
 
-복구 키는 비밀로 유지하고 파일을 삭제하지 마세요. 설치 및 업데이트 도구가 이 키를 사용합니다. [보안](../operate/security)을 참조하세요.
+1. 출력된 주소를 열거나, 콘솔에서 [[ui:navStart]] 섹션을 열고 [[ui:welcomeOwner]] 항목을 펼치세요.
+2. [[ui:welcomeSetupCode]] 필드가 비어 있으면 코드를 입력하세요.
+3. 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]] 버튼을 선택하세요. 콘솔에서 소유자로 자동 로그인됩니다.
+
+이 명령은 설치 루트의 `config/bootstrap-token.txt`에 있는 **복구 키**를 읽습니다. 이 파일은 비밀로 유지하고 삭제하지 마세요. 설치 및 업데이트 도구가 이 파일을 사용하며, 복구 키를 브라우저에 입력하는 일은 없습니다. [보안](../operate/security)을 참조하세요.
 
 소유자는 관리자이며 `releases` 리포지토리에 쓸 수 있습니다. 다른 리포지토리를 만들려면 [[ui:administration]] 섹션을 열고 [[ui:manageGrants]] 항목을 펼친 다음, `arkvory-owners` 그룹에 `builds` 같은 새 이름에 대한 [[ui:write]] 액세스를 부여하고 [[ui:saveGrant]] 버튼을 선택하세요. 리포지토리 이름에는 소문자 라틴 문자, 숫자, `-`, `_`를 사용할 수 있으며 최대 64자입니다.
 

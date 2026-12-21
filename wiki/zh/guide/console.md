@@ -48,14 +48,13 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 第一个所有者 {#the-first-owner}
 
-全新安装没有任何账户。Windows 图形安装程序 `Arkvory-Setup-x64.exe` 会创建所有者。使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，请使用恢复密钥在控制台中创建所有者：
+全新安装没有任何账户。Windows 图形安装程序 `Arkvory-Setup-x64.exe` 会创建所有者。使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，请在控制台中创建所有者：
 
-1. 打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。
-2. 粘贴安装目录中 `config/bootstrap-token.txt` 里的恢复密钥。
-3. 输入名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。
-4. 用新的名称和密码登录。
+1. 在服务器上以管理员身份运行 `arkvory owner-code`。它会输出一次性安装代码以及包含该代码的控制台地址。
+2. 打开该地址，或者打开 [[ui:navStart]]，展开 [[ui:welcomeOwner]]，并在 [[ui:welcomeSetupCode]] 中输入代码。
+3. 输入名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会为您登录。
 
-该表单仅在尚无任何账户时有效。所有者是管理员，并通过 `arkvory-owners` 组获得对 `releases` 仓库的写入权限。
+代码在 24 小时内有效，只能使用一次；新代码会取代之前的代码。该表单仅在尚无任何账户时有效。您永远不需要在浏览器中输入恢复密钥。所有者是管理员，并通过 `arkvory-owners` 组获得对 `releases` 仓库的写入权限。
 
 ## 库 {#library}
 

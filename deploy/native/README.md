@@ -9,7 +9,7 @@
 - `Arkvory-x86_64.rpm` — пакет RPM с аналогичными зависимостями. Поддержка конкретного RPM-дистрибутива требует его установки на стенде.
 - `native-win32.json` / `native-linux.json` — version/commit и SHA-256 нативных артефактов.
 
-На Windows достаточно открыть EXE, подтвердить UAC и задать имя/пароль. После установки браузер откроет знакомство с Arkvory. На Linux откройте DEB/RPM в менеджере приложений либо выполните `sudo apt install ./Arkvory-amd64.deb` / `sudo dnf install ./Arkvory-x86_64.rpm`. Затем откройте Arkvory из меню приложений. На headless сервере подключите защищённый доступ к консоли. Recovery key: `/opt/proanima-arkvory/config/bootstrap-token.txt`, читать только администратору.
+На Windows достаточно открыть EXE, подтвердить UAC и задать имя/пароль. После установки браузер откроет знакомство с Arkvory. На Linux откройте DEB/RPM в менеджере приложений либо выполните `sudo apt install ./Arkvory-amd64.deb` / `sudo dnf install ./Arkvory-x86_64.rpm`. Затем откройте Arkvory из меню приложений. На headless сервере подключите защищённый доступ к консоли. Первого владельца создают по одноразовому коду: `sudo arkvory owner-code --root /opt/proanima-arkvory` печатает код и адрес консоли с ним (ADR 0098). Ключ восстановления `/opt/proanima-arkvory/config/bootstrap-token.txt` читает только администратор, в браузер его не вводят.
 
 Для автоматизации Windows: `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"`. JSON содержит `name` и `password`; файл заранее защищают ACL для SYSTEM/Administrators. Пароль не передают в командной строке. Без OWNERFILE тихая установка оставляет создание владельца через защищённый recovery key. Не запускайте инсталлятор одновременно с обновлением.
 

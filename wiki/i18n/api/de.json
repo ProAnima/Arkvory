@@ -1167,6 +1167,22 @@
       },
       "summary": "Die Ereignistypen auflisten",
       "description": "Liefert jeden Ereignistyp, den dieser Server schreibt: Name, `schemaVersion`, Bereich, das Recht, das ein Leser braucht, die Partition, die seine Reihenfolge hält, und das JSON Schema von `data`. Der CloudEvents-`type` ist `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "Einen Einrichtungscode für den ersten Besitzer ausstellen",
+      "description": "Antwortet 201 mit `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 Zufallsbits) und `expiresAt`, 24 Stunden in der Zukunft. Nur der Wiederherstellungsschlüssel der Installation darf sie aufrufen, und nur, solange es keine Konten gibt; danach 409 `owner_exists`. Ein neuer Code ersetzt jeden früheren. Der Server speichert nur einen SHA-256-Digest; der Code wird einmal angezeigt. `arkvory owner-code` ruft diese Operation auf dem Server auf."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "Den ersten Besitzer mit einem Einrichtungscode erstellen",
+      "description": "Nimmt `code`, `name` (3–64 Buchstaben, Ziffern oder `_.-`) und `password` (12–128 Zeichen) entgegen, erstellt einen Administrator, der über die Zugriffsgruppe `arkvory-owners` in `releases` schreibt, und antwortet 201 mit einer 12-Stunden-Sitzung wie bei `login`. Der Code wird in Großbuchstaben ohne Trennzeichen verglichen und gilt einmal. Ein unbekannter, verbrauchter oder abgelaufener Code ergibt 401 `setup_code_invalid`; sobald ein Konto existiert, 409 `owner_exists`. Versuche werden pro Client-Adresse und insgesamt gedrosselt (429 `setup_attempts` mit Retry-After). Braucht keine Anmeldedaten."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "Der Ereigniscursor ist älter als das älteste Ereignis, das der Server aufbewahrt; lesen Sie den aktuellen Stand und fahren Sie ab `oldest` fort.",
       "events_epoch_changed": "Der Server wurde aus einem Backup wiederhergestellt, seine Ereignisse haben eine neue Epoche begonnen; lesen Sie den aktuellen Stand und fahren Sie in der neuen Epoche fort.",
       "module_failed": "Ein Modul, ohne das dieser Knoten nicht arbeitet, ist ausgefallen; der Knoten ist daher nicht bereit. `getSystemModules` nennt es.",
-      "module_plan_mismatch": "Dieser Knoten plant andere Module, als der Schreibprozess gespeichert hat; starten Sie ihn mit der `ARKVORY_MODULES_FILE` der Installation neu."
+      "module_plan_mismatch": "Dieser Knoten plant andere Module, als der Schreibprozess gespeichert hat; starten Sie ihn mit der `ARKVORY_MODULES_FILE` der Installation neu.",
+      "owner_exists": "Es gibt bereits ein Konto; die Einrichtung des ersten Besitzers ist abgeschlossen.",
+      "setup_code_invalid": "Der Einrichtungscode ist unbekannt, verbraucht oder abgelaufen.",
+      "setup_attempts": "Zu viele Versuche mit dem Einrichtungscode; warten Sie."
     }
   },
   "fields": {

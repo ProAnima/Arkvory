@@ -109,10 +109,10 @@ sudo dnf install ./Arkvory-x86_64.rpm
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. 读取恢复密钥。只有 `root` 可以读取它。
+2. 获取一次性安装代码。该命令读取只有 `root` 可以读取的恢复密钥，并输出代码以及包含该代码的控制台地址。代码在 24 小时内有效，只能使用一次，并且仅在尚无任何账户时可用。
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. 打开 `http://127.0.0.1:8080/console/#onboarding`。在远程服务器上，请先转发端口，然后在您自己的计算机上打开该地址：
@@ -121,8 +121,7 @@ sudo dnf install ./Arkvory-x86_64.rpm
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。将密钥粘贴到 [[ui:welcomeRecovery]]，输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。名称有 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。
-5. 使用新名称和密码登录。
+4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。在 [[ui:welcomeSetupCode]] 中输入代码，输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。名称有 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。控制台会以所有者身份为您登录。
 
 所有者是第一位管理员。恢复密钥保留在服务器上：不要删除该文件，也不要将其复制到客户端或 CI 系统。安装工具会读取它。对于日常工作，请创建账户和服务密钥。参见[账户与访问](../use/accounts)和[安全](../operate/security)。
 

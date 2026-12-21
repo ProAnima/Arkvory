@@ -75,22 +75,23 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 Überspringen Sie diesen Schritt, wenn Sie mit `Arkvory-Setup-x64.exe` installiert haben: Das Setup hat den Besitzer bereits erstellt.
 
-Bei anderen Installationsmethoden, einschließlich PowerShell unter Windows, Linux und Docker, wird das erste Konto mit dem **Wiederherstellungsschlüssel** erstellt. Der Installer schreibt ihn nach `config/bootstrap-token.txt` im Installationsverzeichnis. Nur ein Administrator kann die Datei lesen.
+Bei anderen Installationsmethoden, einschließlich PowerShell unter Windows, Linux und Docker, wird das erste Konto mit einem einmaligen **Einrichtungscode** erstellt. Holen Sie ihn als Administrator auf dem Server:
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. Öffnen Sie in der Konsole [[ui:navStart]] und erweitern Sie [[ui:welcomeOwner]].
-2. Fügen Sie den Schlüssel in das Feld [[ui:welcomeRecovery]] ein.
-3. Geben Sie den Namen des Besitzers und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]].
-4. Melden Sie sich mit dem neuen Namen und Passwort in der Karte [[ui:connection]] an.
+Der Befehl gibt den Code und eine Konsolenadresse aus, die ihn bereits enthält. Der Code gilt 24 Stunden, nur einmal und nur, solange die Installation keine Konten hat.
 
-Halten Sie den Wiederherstellungsschlüssel geheim und löschen Sie die Datei nicht. Installations- und Update-Tools verwenden sie. Siehe [Sicherheit](../operate/security).
+1. Öffnen Sie die ausgegebene Adresse, oder öffnen Sie in der Konsole [[ui:navStart]] und erweitern Sie [[ui:welcomeOwner]].
+2. Geben Sie den Code in das Feld [[ui:welcomeSetupCode]] ein, falls es leer ist.
+3. Geben Sie den Namen des Besitzers und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Die Konsole meldet Sie als Besitzer an.
+
+Der Befehl liest den **Wiederherstellungsschlüssel** in `config/bootstrap-token.txt` im Installationsverzeichnis. Halten Sie diese Datei geheim und löschen Sie sie nicht: Installations- und Update-Tools verwenden sie, und Sie geben den Schlüssel nie im Browser ein. Siehe [Sicherheit](../operate/security).
 
 Der Besitzer ist ein Administrator und kann in das Repository `releases` schreiben. Um ein weiteres Repository zu erstellen, öffnen Sie [[ui:administration]], erweitern Sie [[ui:manageGrants]], geben Sie der Gruppe `arkvory-owners` den Zugriff [[ui:write]] auf einen neuen Namen, etwa `builds`, und wählen Sie [[ui:saveGrant]]. Ein Repository-Name besteht aus lateinischen Kleinbuchstaben, Ziffern, `-` und `_` und hat höchstens 64 Zeichen.
 

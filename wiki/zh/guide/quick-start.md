@@ -75,22 +75,23 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 如果您通过 `Arkvory-Setup-x64.exe` 安装，请跳过此步骤：安装程序已经创建了所有者。
 
-使用其他安装方式（包括 Windows 上的 PowerShell、Linux 和 Docker）时，第一个账户使用**恢复密钥**创建。安装程序会把它写入安装根目录下的 `config/bootstrap-token.txt`。只有管理员可以读取该文件。
+使用其他安装方式（包括 Windows 上的 PowerShell、Linux 和 Docker）时，第一个账户使用一次性**安装代码**创建。请以管理员身份在服务器上获取它：
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。
-2. 把密钥粘贴到 [[ui:welcomeRecovery]] 字段中。
-3. 输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。
-4. 在 [[ui:connection]] 卡片中，用新的名称和密码登录。
+该命令会输出代码以及包含该代码的控制台地址。代码在 24 小时内有效，只能使用一次，并且仅在安装中尚无任何账户时可用。
 
-请对恢复密钥保密，并且不要删除该文件。安装和更新工具会用到它。参见[安全](../operate/security)。
+1. 打开输出的地址，或者在控制台中打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。
+2. 如果 [[ui:welcomeSetupCode]] 字段为空，请输入代码。
+3. 输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会以所有者身份为您登录。
+
+该命令读取安装根目录下 `config/bootstrap-token.txt` 中的**恢复密钥**。请对该文件保密，并且不要删除它：安装和更新工具会用到它，而且您永远不需要在浏览器中输入它。参见[安全](../operate/security)。
 
 所有者是管理员，可以写入仓库 `releases`。若要创建其他仓库，请打开 [[ui:administration]]，展开 [[ui:manageGrants]]，为 `arkvory-owners` 组授予对一个新名称（例如 `builds`）的 [[ui:write]] 访问权限，然后选择 [[ui:saveGrant]]。仓库名称使用小写拉丁字母、数字、`-` 和 `_`，最多 64 个字符。
 

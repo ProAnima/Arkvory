@@ -71,6 +71,18 @@
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "محاولات تسجيل كثيرة جدًا من هذه الشبكة. انتظر ثم حاول مرة أخرى."
   },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "محاولات كثيرة جدًا لرمز الإعداد. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "رمز الإعداد هذا غير معروف أو مستخدم أو منتهي الصلاحية. للحصول على رمز جديد، شغّل arkvory owner-code على الخادم بصلاحيات المسؤول."
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "المالك موجود بالفعل. سجّل الدخول باسم المالك وكلمة مروره."
+  },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
     "text": "محاولات خاطئة كثيرة جدًا لإدخال كلمة المرور الحالية. انتظر ثم حاول مرة أخرى."
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "قراءة سجل تدقيق الخدمات"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "حساب المالك موجود بالفعل. سجّل الدخول وأكمل منح أذونات المستودعات في «مجموعات الوصول»؛ ولا تكرّر إنشاء الحساب."
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "مرحبًا بك في Arkvory"
@@ -652,8 +660,8 @@
     "text": "01 · سجّل الدخول"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "على Windows، استخدم حساب المالك الذي أنشأته في برنامج الإعداد. أما في التثبيت دون واجهة، فأنشئ مالكًا باستخدام مفتاح الاسترداد الخاص الموجود على الخادم."
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "يفتح برنامج الإعداد هذه الصفحة مع رمز لمرة واحدة: اختر أدناه اسم المالك وكلمة المرور. على خادم بلا نافذة، شغّل arkvory owner-code بصلاحيات المسؤول وأدخل الرمز الذي يعرضه."
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "إنشاء المالك الأول"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "مفتاح الاسترداد"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "رمز الإعداد"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "إنشاء المالك"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "تم إنشاء المالك. سجّل الدخول بكلمة مرورك الجديدة. واحتفظ بمفتاح الاسترداد بعيدًا عن الشبكة."
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "تم إنشاء المالك وتسجيل دخولك. واحتفظ بمفتاح الاسترداد بعيدًا عن الشبكة."
   },
   "welcomePublish": {
     "en": "02 · Publish a file",

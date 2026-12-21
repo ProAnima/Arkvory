@@ -122,14 +122,14 @@ El instalador entonces no registra ningún temporizador de actualización. La co
    "${compose[@]}" ps
    ```
 
-2. Lea la clave de recuperación:
+2. Obtenga un código de instalación de un solo uso. Vale durante 24 horas, una sola vez y solo mientras no existan cuentas. El comando lee la clave de recuperación en el servidor y muestra el código con una dirección de la consola que ya lo incluye.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Abra `http://127.0.0.1:8080/console/#onboarding` en el servidor. Desde su propio equipo, reenvíe el puerto: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. En la consola, abra [[ui:navStart]] y despliegue [[ui:welcomeOwner]]. Pegue la clave en [[ui:welcomeRecovery]], introduzca el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]].
+4. En la consola, abra [[ui:navStart]] y despliegue [[ui:welcomeOwner]]. Introduzca el código en [[ui:welcomeSetupCode]], el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión como propietario.
 
 Conserve la clave de recuperación en el servidor. Consulte [Seguridad](../operate/security).
 

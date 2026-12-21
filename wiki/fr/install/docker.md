@@ -122,14 +122,14 @@ L’installateur n’enregistre alors aucun minuteur de mise à jour. La console
    "${compose[@]}" ps
    ```
 
-2. Lisez la clé de récupération :
+2. Obtenez un code d’installation à usage unique. Il est valable 24 heures, une seule fois, et seulement tant qu’il n’existe aucun compte. La commande lit la clé de récupération sur le serveur et affiche le code avec une adresse de la console qui le contient déjà.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Ouvrez `http://127.0.0.1:8080/console/#onboarding` sur le serveur. Depuis votre propre ordinateur, redirigez le port : `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. Dans la console, ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]]. Collez la clé dans [[ui:welcomeRecovery]], saisissez le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]].
+4. Dans la console, ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
 
 Conservez la clé de récupération sur le serveur. Voir [Sécurité](../operate/security).
 

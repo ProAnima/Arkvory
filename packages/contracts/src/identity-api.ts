@@ -102,6 +102,51 @@ export const identityPaths = {
       },
     },
   },
+  '/api/v1/setup/owner-code': {
+    post: {
+      summary:
+        'Issue a one-time code for the first owner; the recovery key only, before any account',
+      description:
+        'The code works for 24 hours and replaces any code issued before it. 409 owner_exists once an account exists. The code is shown once and kept only as a digest.',
+      responses: {
+        201: response({
+          type: 'object',
+          required: ['code', 'expiresAt'],
+          properties: {
+            code: { type: 'string', pattern: '^[0-9A-Z]{5}(-[0-9A-Z]{5}){3}$' },
+            expiresAt: { type: 'string', format: 'date-time' },
+          },
+        }),
+        default: error,
+      },
+    },
+  },
+  '/api/v1/setup/owner': {
+    post: {
+      security: [],
+      summary: 'Create the first owner with a one-time code and start a 12-hour session',
+      description:
+        'The code is compared in upper case without separators. The owner is an administrator with write access to releases through the access group arkvory-owners. 401 setup_code_invalid for an unknown, used or expired code, 409 owner_exists once an account exists, 429 setup_attempts with Retry-After.',
+      requestBody: body({
+        type: 'object',
+        additionalProperties: false,
+        required: ['code', 'name', 'password'],
+        properties: {
+          code: str,
+          name: str,
+          password: { type: 'string', format: 'password' },
+        },
+      }),
+      responses: {
+        201: response({
+          type: 'object',
+          required: ['token', 'expiresAt', 'account'],
+          properties: { token: str, expiresAt: { type: 'string', format: 'date-time' }, account },
+        }),
+        default: error,
+      },
+    },
+  },
   '/api/v1/auth/options': {
     get: {
       security: [],

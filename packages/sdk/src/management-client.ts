@@ -6,6 +6,8 @@ type ManagementTransport = Pick<
   IdentityApi,
   | 'login'
   | 'register'
+  | 'issueOwnerSetupCode'
+  | 'claimOwner'
   | 'logout'
   | 'me'
   | 'permissions'
@@ -57,6 +59,8 @@ export function managementClients(client: ManagementTransport) {
     identity: Object.freeze({
       login: client.login.bind(client),
       register: client.register.bind(client),
+      ownerSetupCode: client.issueOwnerSetupCode.bind(client),
+      claimOwner: client.claimOwner.bind(client),
       logout: client.logout.bind(client),
       me: client.me.bind(client),
       permissions: client.permissions.bind(client),

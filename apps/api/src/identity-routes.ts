@@ -1,13 +1,14 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { ThrottledError, requireId } from '@proanima/arkvory-domain';
 import type { Principal } from '@proanima/arkvory-domain';
-import type { IdentityService } from '@proanima/arkvory-application';
+import type { IdentityService, OwnerSetupService } from '@proanima/arkvory-application';
 import type { AdmissionQueue } from '@proanima/arkvory-infrastructure';
 import { clientKey } from './auth-throttle.js';
 import type { AuthThrottle } from './auth-throttle.js';
 import { fields } from './body-fields.js';
 import { registerAccountRoutes } from './account-routes.js';
 import type { PasswordWork } from './account-routes.js';
+import { registerOwnerSetupRoutes } from './owner-setup-routes.js';
 
 export interface IdentityRouteDependencies {
   service: IdentityService;
@@ -18,6 +19,8 @@ export interface IdentityRouteDependencies {
   /** Authenticated password work keeps its own slot while anonymous logins flood. */
   accountGate: AdmissionQueue;
   throttle: AuthThrottle;
+  /** The first owner by a one-time code (ADR 0098). */
+  ownerSetup: OwnerSetupService;
 }
 
 export function registerIdentityRoutes(app: FastifyInstance, routes: IdentityRouteDependencies) {
@@ -32,6 +35,12 @@ export function registerIdentityRoutes(app: FastifyInstance, routes: IdentityRou
       }
     };
   registerPublicRoutes(app, routes, work(routes.anonymousGate));
+  registerOwnerSetupRoutes(app, {
+    service: routes.ownerSetup,
+    principal: routes.principal,
+    throttle: routes.throttle,
+    passwordWork: work(routes.anonymousGate),
+  });
   registerSelfRoutes(app, routes, work(routes.accountGate));
   registerAccountRoutes(app, routes.service, routes.principal, work(routes.accountGate));
 }

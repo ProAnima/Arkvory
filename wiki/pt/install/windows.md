@@ -109,7 +109,7 @@ Se o PowerShell bloquear scripts, execute `powershell -ExecutionPolicy Bypass -F
 
 Informe `-Root`, `-Config` e `-Artifact` como caminhos absolutos, por exemplo `-Artifact $PWD.Path`.
 
-O script não cria uma conta de proprietário. Abra `http://127.0.0.1:8080/console/` no servidor, selecione **[[ui:welcomeOwner]]** e informe a chave de recuperação de `config\bootstrap-token.txt`.
+O script não cria uma conta de proprietário. Em um PowerShell de administrador, execute `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. Ele exibe um código de instalação de uso único e um endereço do console que já o contém. Abra o endereço no servidor, informe o nome e a senha do proprietário e selecione **[[ui:welcomeCreate]]**. O código vale por 24 horas, uma única vez e apenas enquanto não há contas.
 
 ## Gerenciar os serviços {#manage-the-services}
 

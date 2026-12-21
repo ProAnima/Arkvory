@@ -109,7 +109,7 @@ title: Windows
 
 مرّر `-Root` و`-Config` و`-Artifact` كمسارات مطلقة، مثل `-Artifact $PWD.Path`.
 
-لا ينشئ النص البرمجي حساب مالك. افتح `http://127.0.0.1:8080/console/` على الخادم، واختر **[[ui:welcomeOwner]]**، وأدخل مفتاح الاسترداد من `config\bootstrap-token.txt`.
+لا ينشئ النص البرمجي حساب مالك. في PowerShell بصلاحيات المسؤول، شغّل `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. يطبع الأمر رمز إعداد لمرة واحدة وعنوانًا لوحدة التحكم يتضمنه. افتح العنوان على الخادم، وأدخل اسم المالك وكلمة المرور، واختر **[[ui:welcomeCreate]]**. يعمل الرمز لمدة 24 ساعة، ومرة واحدة، وفقط ما دامت لا توجد حسابات.
 
 ## إدارة الخدمات {#manage-the-services}
 
