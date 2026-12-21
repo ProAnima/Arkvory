@@ -58,7 +58,13 @@ export function licenceHubUrl(value: string): string {
   return url.href.replace(/\/+$/, '');
 }
 
-/** `config/hub.json` of the installation; defaults when the file does not exist. */
+/**
+ * `config/hub.json` of the installation; defaults when the file does not exist. The deployment
+ * writes it (`parseHubSettings` in apps/deploy, which this package may not import): format 2
+ * since ADR 0092 added the statistics answer, format 1 until the deployment first rewrites an
+ * older file. Both keep the address and the project under the same keys; licensing reads only
+ * those two and leaves the update channel and the statistics answer to the deployment.
+ */
 export async function readLicenceHubSettings(
   path: string | undefined,
 ): Promise<LicenceHubSettings> {
@@ -75,8 +81,8 @@ export async function readLicenceHubSettings(
   if (typeof value !== 'object' || value === null || Array.isArray(value))
     throw new Error('Invalid hub settings');
   const settings: Record<string, unknown> = Object.fromEntries(Object.entries(value));
-  const { url, project } = settings;
-  if (settings['format'] !== 1) throw new Error('Invalid hub settings');
+  const { url, project, format } = settings;
+  if (format !== 1 && format !== 2) throw new Error('Invalid hub settings');
   if (typeof project !== 'string' || !/^[a-z0-9][a-z0-9-]{0,62}$/.test(project))
     throw new Error('Invalid hub project');
   if (url !== null && typeof url !== 'string') throw new Error('Invalid hub address');
