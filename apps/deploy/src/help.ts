@@ -84,6 +84,7 @@ recover        Finish an interrupted update: back before a migration, forward af
                / Завершить прерванное обновление
 owner-code     One-time code for the first owner, valid 24 hours and only before any account
                exists; prints the console address that carries it / Одноразовый код владельца
+               --json: {"issued", "code", "url"} or {"issued": false, "reason"} for Setup
 ${clusterHelp}${moduleHelp}${storageHelp}${licenseHelp}volume-init    --directory <absolute dir> [--expect-mount | --no-expect-mount]
                Mark an empty directory as a new storage volume (file storage-id); the services
                never do it. --expect-mount (default on Linux): the directory must be a mount

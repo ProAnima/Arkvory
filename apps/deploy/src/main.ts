@@ -50,6 +50,7 @@ function argumentsOf(args: string[]): Map<string, string> {
     'yes',
     'expect-mount',
     'no-expect-mount',
+    'json',
   ];
   const values = [
     'root',
@@ -231,6 +232,17 @@ async function locked(operation: string, root: string, options: Map<string, stri
       break;
     case 'owner-code': {
       const issued = await issueOwnerCode(root);
+      // --json is for Setup's step (deploy/native/owner-code.ps1, ADR 0099): it reads the code
+      // from stdout into memory and tells an installation with an owner from a failure.
+      if (options.has('json')) {
+        console.log(
+          JSON.stringify(
+            issued ? { issued: true, ...issued } : { issued: false, reason: 'owner_exists' },
+          ),
+        );
+        break;
+      }
+      if (!issued) throw new Error('An account already exists; sign in or use account recovery');
       console.log(
         `Setup code / Код установки: ${issued.code}\nValid 24 hours, once / Действует 24 часа, один раз\nConsole / Консоль: ${issued.url}`,
       );

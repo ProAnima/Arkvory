@@ -7,6 +7,7 @@ import { verifyReleaseFiles, sha256 } from './release-files.mjs';
 import { linuxPackages } from './package-native-linux.mjs';
 import { tarExecutable } from './tar.mjs';
 import { windowsClient, linuxClient } from './package-client.mjs';
+import { buildInstaller, buildLauncher } from './windows-setup.mjs';
 
 const source = resolve(process.argv[2] ?? ''),
   output = resolve(process.argv[3] ?? 'artifacts/native');
@@ -129,50 +130,24 @@ async function windowsPackage() {
     await cp(join(stage, 'pg/pgsql', name), join(postgres, name), { recursive: true });
   await copyFile(await dependency('winsw', cache), join(runtime, 'WinSW-x64.exe'));
   await copyFile(await dependency('visualCpp', cache), join(payload, 'vc_redist.x64.exe'));
-  for (const name of ['prepare.ps1', 'remove.ps1', 'arkvory.ps1', 'apply.ps1'])
+  for (const name of ['prepare.ps1', 'remove.ps1', 'arkvory.ps1', 'apply.ps1', 'owner-code.ps1'])
     await copyFile(join('deploy/native', name), join(payload, name));
   // prepare.ps1 protects the root with the same script as register-windows.ps1.
   await copyFile('deploy/protect-windows.ps1', join(payload, 'protect-windows.ps1'));
-  await copyFile('branding/icons/arkvory.ico', join(payload, 'arkvory.ico'));
-  await copyFile('branding/icons/arkvory-cli.ico', join(payload, 'arkvory-cli.ico'));
   await copyFile('deploy/native/THIRD-PARTY.md', join(payload, 'THIRD-PARTY.md'));
   await copyFile('deploy/native/WINSW-LICENSE.txt', join(runtime, 'WINSW-LICENSE.txt'));
-  powershell('& $env:ARKVORY_BRAND -Output $env:ARKVORY_PAYLOAD', {
-    ARKVORY_BRAND: resolve('deploy/native/brand.ps1'),
-    ARKVORY_PAYLOAD: payload,
-  });
-  let compiler = process.env.ARKVORY_ISCC;
-  if (!compiler) {
-    const installer = await dependency('compiler', cache);
-    const directory = join(stage, 'inno');
-    execFileSync(
-      installer,
-      ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', `/DIR=${directory}`],
-      { stdio: 'inherit', windowsHide: true },
-    );
-    compiler = join(directory, 'ISCC.exe');
-  }
-  execFileSync(
-    compiler,
-    [
-      '/Qp',
-      `/DPayload=${payload}`,
-      `/DArkvoryVersion=${release.version}`,
-      `/DOutput=${output}`,
-      resolve('deploy/native/windows.iss'),
-    ],
-    { stdio: 'inherit', windowsHide: true },
+  // ADR 0099: the console launcher the Start menu and "Launch" open, and ProAnima Setup with
+  // deploy/native/setup.toml around the payload.
+  await buildLauncher('console', release.version, join(payload, 'arkvory.exe'));
+  await buildInstaller(
+    'server',
+    'deploy/native/setup.toml',
+    release.version,
+    payload,
+    join(output, 'Arkvory-Setup-x64.exe'),
   );
   return [
     'Arkvory-Setup-x64.exe',
-    ...(await windowsClient(
-      source,
-      stage,
-      output,
-      release,
-      compiler,
-      runtime,
-      join(payload, 'wizard.png'),
-    )),
+    ...(await windowsClient(source, stage, output, release, runtime)),
   ];
 }

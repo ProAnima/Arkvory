@@ -9,9 +9,9 @@ if ($fresh) { $protect.Create = @('runtime') }
 & (Join-Path $PSScriptRoot 'protect-windows.ps1') @protect
 # Existing installations keep their runtime and database major. Updates use the journalled updater.
 if ($fresh) {
-  # Setup writes the owner credentials to bootstrap.owner next. A file of that name from before
-  # is removed rather than reused, so no handle opened on it earlier can read them; only
-  # Administrators can create it again in the protected root. File.Delete ignores a missing file.
+  # The Inno Setup installer of earlier releases wrote the owner's credentials to bootstrap.owner
+  # (ADR 0033); ProAnima Setup never does (ADR 0099). A file of that name from before is removed
+  # rather than left with a password in it. File.Delete ignores a missing file.
   [IO.File]::Delete((Join-Path $Root 'bootstrap.owner'))
   $shipped = Join-Path $Payload 'runtime'
   $runtime = Join-Path $Root 'runtime'
@@ -24,6 +24,10 @@ if ($fresh) {
     if (-not $expected.Contains($entry.FullName.Substring($runtime.Length))) { throw "Setup stopped: $($entry.FullName) is not part of the shipped runtime. Remove $runtime and run Setup again." }
   }
 }
+# The Start menu folder the Inno Setup installer made; [cleanup] in setup.toml removed its two
+# shortcuts. Only an empty folder goes.
+$group = Join-Path ([Environment]::GetFolderPath('CommonPrograms')) 'ProAnima Arkvory'
+if ((Test-Path -LiteralPath $group) -and -not (Get-ChildItem -LiteralPath $group -Force)) { Remove-Item -LiteralPath $group }
 $vc = Start-Process -FilePath (Join-Path $Payload 'vc_redist.x64.exe') -ArgumentList '/install','/quiet','/norestart' -WindowStyle Hidden -Wait -PassThru
 if ($vc.ExitCode -notin @(0,1638,3010)) { throw 'Microsoft runtime installation failed' }
 if ($vc.ExitCode -eq 3010) { exit 3010 }

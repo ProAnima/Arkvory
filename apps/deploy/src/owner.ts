@@ -43,14 +43,15 @@ export async function createOwner(root: string, path: string): Promise<void> {
  * A one-time code for the first owner (ADR 0098), issued with the recovery key over the local
  * API. The code and the console address that carries it in the fragment go to stdout only: the
  * administrator who ran the command passes them on. The recovery key never leaves this host.
+ * Null once an account exists.
  */
-export async function issueOwnerCode(root: string): Promise<{ code: string; url: string }> {
+export async function issueOwnerCode(root: string): Promise<{ code: string; url: string } | null> {
   const runtime = runtimeEnvironment(await jsonFile(join(root, 'config/runtime.json')));
   const target = localTarget(runtime);
   const token = await readFile(join(root, 'config/bootstrap-token.txt'), 'utf8');
   const response = await api(target, token.trim())('setup/owner-code', 'POST', {});
-  if (response.status === 409)
-    throw new Error('An account already exists; sign in or use account recovery');
+  // An account exists (409 owner_exists): there is no first owner left to set up.
+  if (response.status === 409) return null;
   if (response.status !== 201)
     throw new Error(`Setup code was not issued (${String(response.status)})`);
   const body = record(response.json());

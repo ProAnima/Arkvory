@@ -1,6 +1,7 @@
 import { mkdir, copyFile, writeFile, readFile, chmod, cp } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { buildInstaller, buildLauncher } from './windows-setup.mjs';
 import { mcpLicenseText } from './client-licenses.mjs';
 
 /** The agent skill (ADR 0081), where `arkvoryctl skill install` looks for it: beside the CLI. */
@@ -23,27 +24,21 @@ async function clientFiles(source, destination, node, license) {
   await copyFile('docs/REMOTE_DEPLOYMENT.md', join(destination, 'REMOTE_DEPLOYMENT.md'));
   await copyAgentSkill(destination);
 }
-export async function windowsClient(source, stage, output, release, compiler, runtime, artwork) {
+/** ADR 0099: ProAnima Setup with deploy/client/setup.toml, for the current user. */
+export async function windowsClient(source, stage, output, release, runtime) {
   const payload = join(stage, 'client');
   await clientFiles(source, payload, join(runtime, 'node.exe'), join(runtime, 'NODE-LICENSE.txt'));
   await writeFile(
     join(payload, 'arkvoryctl.cmd'),
     (await readFile('deploy/client/arkvoryctl.cmd', 'utf8')).replace(/\r?\n/g, '\r\n'),
   );
-  await copyFile('branding/icons/arkvory-cli.ico', join(payload, 'arkvory-cli.ico'));
-  await copyFile('branding/icons/arkvory-remote.ico', join(payload, 'arkvory-remote.ico'));
-  await copyFile(artwork, join(payload, 'wizard.png'));
-  await copyFile('deploy/client/remote-setup.ps1', join(payload, 'remote-setup.ps1'));
-  execFileSync(
-    compiler,
-    [
-      '/Qp',
-      `/DPayload=${payload}`,
-      `/DArkvoryVersion=${release.version}`,
-      `/DOutput=${output}`,
-      resolve('deploy/client/windows.iss'),
-    ],
-    { stdio: 'inherit', windowsHide: true },
+  await buildLauncher('remote', release.version, join(payload, 'arkvory-remote.exe'));
+  await buildInstaller(
+    'client',
+    'deploy/client/setup.toml',
+    release.version,
+    payload,
+    join(output, 'Arkvory-CLI-Setup-x64.exe'),
   );
   return ['Arkvory-CLI-Setup-x64.exe'];
 }

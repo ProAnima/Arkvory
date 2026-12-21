@@ -27,3 +27,6 @@ wiki/api/reference/
 wiki/api/errors.md
 wiki/*/api/reference/
 wiki/*/api/errors.md
+
+# ProAnima Setup checked out by CI (.github/actions/proanima-setup, ADR 0099)
+/proanima-brand/
