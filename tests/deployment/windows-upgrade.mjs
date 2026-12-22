@@ -11,9 +11,9 @@ import { downloads } from './older-node.mjs';
 import { upgradeCandidate } from './upgrade-candidate.mjs';
 
 /*
- * Windows, from the last release with the Inno Setup installers (ADR 0099): its server and CLI
- * are installed from the published files, get content, and the candidate's ProAnima Setup is run
- * over them as an operator would. Pinned, not "latest": people update from 0.8.0 to any later
+ * The windows-upgrade gate, from the last release with the Inno Setup installers (ADR 0099): its
+ * server and CLI are installed from the published files, get content, and the candidate's
+ * ProAnima Setup is run over them as an operator would. Linux: upgrade-stand.mjs. Pinned, not "latest": people update from 0.8.0 to any later
  * release, and later releases no longer have an Inno Setup copy to take over.
  */
 const previous = {
@@ -50,6 +50,10 @@ const run = (file, args, options = {}) =>
 /** The exit code of an installer; its own log says why. */
 const setup = (file, args) =>
   spawnSync(file, args, { env, stdio: 'inherit', windowsHide: true, timeout: 900_000 }).status;
+const started = Date.now();
+/** Installers and services say little: a cancelled run shows here how far it got. */
+const step = (text) =>
+  console.log(`[${String(Math.round((Date.now() - started) / 1000)).padStart(4)}s] ${text}`);
 const ps = (script) =>
   run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script]).trim();
 const missing = (path) => assert.rejects(access(path), /ENOENT/, `${path} must be gone`);
@@ -80,19 +84,6 @@ async function folderGone(path) {
   assert.fail(`The uninstall left ${path}:\n${left}`);
 }
 
-export async function exerciseWindowsUpgrade() {
-  requireDisposableHost('Upgrade from the Inno Setup installers');
-  const started = Date.now();
-  const work = await mkdtemp(join(tmpdir(), 'arkvory-windows-upgrade-'));
-  const release = await upgradeCandidate(previous.version, work);
-  await upgradeClient(release, work);
-  await upgradeServer(release, work);
-  await rm(work, { recursive: true, force: true, maxRetries: 3 });
-  console.log(
-    `Windows upgrade ${previous.version} to ${release.version}: refusal without a vault, migration behind a verified backup, Node.js, content, owner and clean uninstall passed in ${Math.round((Date.now() - started) / 1000)} seconds`,
-  );
-}
-
 async function upgradeClient(release, work) {
   const entry = '{7E91994D-B6CA-4DBA-9756-C074A1A83441}_is1';
   const folder = join(process.env.LOCALAPPDATA, 'Programs\\ProAnima\\Arkvory CLI');
@@ -113,11 +104,13 @@ async function upgradeClient(release, work) {
       .filter((part) => part.trim().toLowerCase() === folder.toLowerCase()).length;
 
   const installer = await pinnedDownload('previousClient', previous.client, downloads);
+  step(`CLI: installing ${previous.version}`);
   assert.equal(setup(installer, innoSilent), 0);
   assert.equal(JSON.parse(cli('--version')).version, previous.version);
   assert.equal(installedApp('HKCU', entry).DisplayVersion, previous.version);
   cli('profile add upgraded --server https://arkvory.example');
 
+  step(`CLI: updating to ${release.version}`);
   assert.equal(setup(join(release.directory, 'Arkvory-CLI-Setup-x64.exe'), ['--silent']), 0);
   assert.equal(JSON.parse(cli('--version')).version, release.version);
   assert.equal(JSON.parse(cli('profile list --json')).active, 'upgraded');
@@ -129,6 +122,7 @@ async function upgradeClient(release, work) {
   for (const name of ['unins000.exe', 'unins000.dat', ...left.client])
     await missing(join(folder, name));
 
+  step('CLI: uninstalling');
   setup(join(folder, 'uninstall.exe'), ['--uninstall', '--silent']);
   await folderGone(folder);
   assert.equal(inPath(), 0);
@@ -203,15 +197,15 @@ async function upgradeServer(release, work) {
   );
   const server = installedServer(root);
   const candidate = join(release.directory, 'Arkvory-Setup-x64.exe');
-  // The acceptance before this one uninstalled its server, which keeps the data root.
   assert.deepEqual(server.services(), [], 'no Arkvory services before this check');
-  await rm(root, { recursive: true, force: true, maxRetries: 3 });
+  await missing(root);
   const owner = { name: 'upgrade-owner', password: randomBytes(24).toString('hex') };
   const ownerFile = join(work, 'owner.json');
   await writeFile(ownerFile, JSON.stringify(owner));
   run('icacls.exe', [ownerFile, '/inheritance:r', '/grant:r', '*S-1-5-18:F', '*S-1-5-32-544:F']);
   try {
     const installer = await pinnedDownload('previousServer', previous.server, downloads);
+    step(`server: installing ${previous.version}`);
     assert.equal(setup(installer, [...innoSilent, `/OWNERFILE=${ownerFile}`]), 0);
     server.idle();
     server.probe('ready');
@@ -228,6 +222,7 @@ async function upgradeServer(release, work) {
     };
     const before = await identity(root);
 
+    step(`server: updating to ${release.version} without a backup vault`);
     // The schema changes after 0.8.0: without a vault the installer refuses before any change.
     assert.equal(setup(candidate, ['--silent']), 1);
     assert.match(await server.log(), /No backup vault is configured/);
@@ -237,12 +232,15 @@ async function upgradeServer(release, work) {
     contentKept();
     assert.equal(await server.login(owner.name, owner.password), 200);
 
+    step('server: connecting a vault and taking the first backup');
     await mkdir(vault);
     const options = ['--backup-vault', vault, '--init-vault', '--vault-no-encryption'];
     server.manage('configure', ...options);
     server.probe('backup-capture');
     server.idle();
+    step(`server: updating to ${release.version}`);
     assert.equal(setup(candidate, ['--silent']), 0);
+    step('server: checking the updated installation');
     server.idle();
     assert.match(await server.log(), /with a database migration/);
     assert.equal(await server.version(), release.version);
@@ -269,6 +267,7 @@ async function upgradeServer(release, work) {
     for (const name of ['unins000.exe', 'unins000.dat', ...left.server])
       await missing(join(programs, name));
 
+    step('server: uninstalling');
     assert.equal(setup(join(programs, 'uninstall.exe'), ['--uninstall', '--silent']), 0);
     await folderGone(programs);
     assert.deepEqual(server.services(), []);
@@ -304,3 +303,14 @@ async function diagnose(root, server) {
         .replace(/\b[a-f0-9]{40,}\b/gi, '[secret]'),
     );
 }
+
+if (process.platform !== 'win32') throw new Error('The Inno Setup installers were for Windows');
+requireDisposableHost('Upgrade from the Inno Setup installers');
+const work = await mkdtemp(join(tmpdir(), 'arkvory-windows-upgrade-'));
+const release = await upgradeCandidate(previous.version, work);
+await upgradeClient(release, work);
+await upgradeServer(release, work);
+await rm(work, { recursive: true, force: true, maxRetries: 3 });
+step(
+  `Windows upgrade ${previous.version} to ${release.version}: refusal without a vault, migration behind a verified backup, Node.js, content, owner and clean uninstall passed`,
+);

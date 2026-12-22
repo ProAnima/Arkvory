@@ -94,7 +94,7 @@ node <release>/arkvory-setup.mjs upgrade --root <root> --artifact <release> --ba
 
 Предыдущий релиз берётся из `ARKVORY_PREVIOUS_RELEASE` (каталог его файлов) или с GitHub.
 
-На Windows тот же путь проходит гейт `native-install` (`tests/deployment/windows-upgrade.mjs`): с 0.8.0, последнего выпуска на Inno Setup, на новый установщик ([ADR 0099](adr/0099-proanima-setup-windows-installers.md)).
+На Windows тот же путь проходит гейт `windows-upgrade` (`tests/deployment/windows-upgrade.mjs`): с 0.8.0, последнего выпуска на Inno Setup, на новый установщик ([ADR 0099](adr/0099-proanima-setup-windows-installers.md)).
 
 ## Установка и подключение
 

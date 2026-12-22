@@ -13,9 +13,9 @@ export const newer = (version, than) => {
 };
 
 /**
- * The candidate's native packages when it is newer than the previous release (a release run). A
- * verify run packages 0.0.1, which the updater refuses as a downgrade: the same code is packaged
- * again as the next minor version, as the native-package gate does.
+ * The candidate's native packages when it is newer than the previous release: a release run, or
+ * ARKVORY_CANDIDATE_VERSION of the native-package gate. Otherwise that gate packaged 0.0.1, which
+ * the updater refuses as a downgrade: the same code is packaged again as the next minor version.
  */
 export async function upgradeCandidate(previousVersion, work) {
   const listing = JSON.parse(
