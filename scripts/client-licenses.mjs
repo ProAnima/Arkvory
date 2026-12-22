@@ -13,6 +13,7 @@ export const mcpLicenses = [
     'node_modules/@modelcontextprotocol/server/LICENSE',
   ],
   ['@modelcontextprotocol/core', 'Apache-2.0', 'node_modules/@modelcontextprotocol/core/LICENSE'],
+  ['@opentelemetry/api', 'Apache-2.0', 'node_modules/@opentelemetry/api/LICENSE'],
   ['zod', 'MIT', 'node_modules/zod/LICENSE'],
   ['ajv (inside @modelcontextprotocol/server)', 'MIT', 'node_modules/ajv/LICENSE'],
   ['ajv-formats (inside @modelcontextprotocol/server)', 'MIT', 'node_modules/ajv-formats/LICENSE'],
