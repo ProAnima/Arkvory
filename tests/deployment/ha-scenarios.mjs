@@ -537,7 +537,14 @@ export const updateAndSwitchover = {
     for (const node of cluster.data) await node.shell.copy(next.path, '/stand/next.deb');
     // Standby nodes only take the package files: the release lives on the volume.
     for (const node of await standbys(cluster)) await dpkg(node, '-i /stand/next.deb');
+    // The volume holds the Node.js of an earlier installer: the package replaces it in a second
+    // stop of its own (ADR 0101), so Pacemaker hands the group over twice in a row.
+    const node = `${ROOT}/runtime/node`;
+    await primary.shell.copy(next.olderNode, `${node}.gate`);
+    await primary.shell.exec(`chmod 0755 ${node}.gate && mv -f ${node}.gate ${node}`);
     await updateUnderMonitor(primary);
+    const shipped = await primary.shell.exec('/usr/lib/proanima-arkvory/node --version');
+    assert.equal(await primary.shell.exec(`${node} --version`), shipped);
     const installation = JSON.parse(await primary.shell.exec(`cat ${ROOT}/installation.json`));
     assert.equal(installation.current.version, next.version);
     const managed = await primary.shell.tryExec(
@@ -549,6 +556,7 @@ export const updateAndSwitchover = {
     await primary.shell.exec(`arkvory cluster-switchover --root ${ROOT} --to ${target.name}`);
     assert.equal((await active(cluster)).name, target.name);
     assert.equal(await bootId(primary), boot, 'a planned switchover restarts no server');
+    assert.equal(await target.shell.exec(`${node} --version`), shipped);
     await writes(api, 201);
     await settle(api, kept);
   },

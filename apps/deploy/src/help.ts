@@ -79,6 +79,11 @@ changes-reset   Take site changes again after an interrupted one was checked
                / Снова принимать изменения площадки после проверки прерванного
 update         Update; a schema change first captures and verifies a backup in the vault
                / Обновить; при смене схемы сначала проверенная копия
+runtime-update [--archive <absolute file>]
+               Install the Node.js version of this release: downloads it from nodejs.org, or
+               takes the archive you brought, checks its SHA-256, restarts the services and
+               rolls back on failure. DEB, RPM and Windows Setup do this themselves
+               / Обновить Node.js до версии релиза с проверкой и откатом
 upgrade        Schema change without the built-in vault; --backup-record required / Вручную
 recover        Finish an interrupted update: back before a migration, forward after it
                / Завершить прерванное обновление

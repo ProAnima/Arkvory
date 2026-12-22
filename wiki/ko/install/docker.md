@@ -181,6 +181,8 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 
 업데이트는 릴리스를 다운로드하고 확인하고, 새 이미지를 빌드한 다음, `backup`, `worker`, `api`를 중지하고 새 이미지로 시작합니다. `database` 컨테이너는 계속 실행됩니다. 볼륨은 그대로 유지됩니다. 데이터베이스 스키마를 변경하는 릴리스는 검증된 백업 후에만 설치됩니다. [업데이트](./updates)를 참조하세요.
 
+컨테이너는 이미지와 함께 새 Node.js를 받습니다. 호스트의 업데이터는 `manage.mjs runtime-update`를 실행할 때까지 자체 Node.js를 유지합니다. [설치의 Node.js](./updates#node-runtime)를 참조하세요.
+
 호스트 업데이터는 1분에 한 번 실행됩니다. systemd 호스트에 `root`로 설치하면 설치 프로그램이 이를 `arkvory-update.timer`로 등록합니다. `root`가 아니면 설치 프로그램이 경고를 출력합니다. 설치를 소유하고 컨테이너 엔진에 접근할 수 있는 사용자로 이 명령을 1분마다 예약하세요. 예를 들어 cron을 사용합니다:
 
 ```text

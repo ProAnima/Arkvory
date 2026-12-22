@@ -181,6 +181,8 @@ When writes stop, a banner on every screen says so; administrators can open the 
 
 Install a new package on every data server. On standby servers the package only replaces the program files, because the release lives on the volume. On the active server the package applies the release: Arkvory tells Pacemaker to leave the group alone, stops the services, migrates, starts them, waits until they are ready and hands the group back. Automatic updates work the same way on the active server. If both the update and its rollback fail, the group stays unmanaged and Pacemaker does not fail over: fix the cause, then run `pcs resource refresh arkvory && crm_resource --wait` and `pcs resource manage arkvory`.
 
+If the package has a newer Node.js, Arkvory replaces it right after the release in the same way, and hands the group over a second time. See [Node.js of an installation](../install/updates#node-runtime).
+
 Do not start or stop the Arkvory services with `systemctl` on a cluster server. Pacemaker would take it as a failure. Use `pcs resource disable arkvory` and `pcs resource enable arkvory` for a planned stop of the whole service.
 
 Clusters built with a plan from before 0.6.4: in `/etc/drbd.d/arkvory.res` on every server, the witness included, change `--timeout 20` in the `fence-peer` line to `--timeout 60`. With 20 s, losing the standby server whose fence Pacemaker delays could leave the storage of the active server suspended until `drbdadm resume-io arkvory`. DRBD reads the handler from the file on every call, so no restart is needed.

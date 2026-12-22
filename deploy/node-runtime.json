@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "comment": "The Node.js this release ships and arkvory runtime-update installs (ADR 0101): archives of https://nodejs.org/dist/v<version>/ with the SHA-256 of its signed SHASUMS256.txt. The same version and hashes are pinned in deploy/install.sh, deploy/install.ps1 and scripts/native-dependencies.mjs; tests/runtime-update.test.mjs keeps them equal.",
+  "version": "24.24.0",
+  "sha256": {
+    "linux-x64": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+    "linux-arm64": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31",
+    "win-x64": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
+  }
+}

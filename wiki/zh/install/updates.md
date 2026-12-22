@@ -123,6 +123,7 @@ Arkvory 没有降级命令。该命令会拒绝较旧的版本。之前的版本
 4. 运行 `arkvory recover --root <root>`。它会按日志允许的方向推进：
    - 如果架构未变、迁移尚未开始，或日志显示正在回滚，命令会恢复旧版本。
    - 如果架构发生变化，且迁移正在进行或已完成，命令会再次执行迁移并启动新版本。
+   - 对于 [Node.js 更新](#node-runtime)，命令会恢复之前的 Node.js。
 5. 检查服务已就绪并且测试下载可用。再次启动计时器：`sudo systemctl start arkvory-update.timer`，或 `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`。
 
 如果启动该更新的控制台请求仍被存储，`arkvory updates-reset --root <root>` 会删除它。请在检查状态之后才运行它。它不会删除该锁。
@@ -214,11 +215,11 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
 
 ### Windows {#platform-windows}
 
-在已安装的版本之上运行较新的 `Arkvory-Setup-x64.exe`。安装程序会找到数据并保留账户。它以与从控制台更新相同的方式更新程序、服务和数据库发行版。较旧版本的安装程序会被拒绝，相同版本的安装程序会修复服务。更新运行时不要启动安装程序。您也可以从控制台或使用命令更新。
+在已安装的版本之上运行较新的 `Arkvory-Setup-x64.exe`。安装程序会找到数据并保留账户。它以与从控制台更新相同的方式更新程序、服务和数据库发行版。较旧版本的安装程序会被拒绝，相同版本的安装程序会修复服务。更新运行时不要启动安装程序。您也可以从控制台或使用命令更新。较新的安装程序也会带来自己的 [Node.js](#node-runtime)。
 
 ### Linux 软件包 {#platform-linux}
 
-从发行版页面下载较新的软件包，并像首次安装那样安装它：`sudo apt install ./Arkvory-amd64.deb` 或 `sudo dnf install ./Arkvory-x86_64.rpm`。没有 apt 或 dnf 仓库，因此 `apt upgrade` 和 `dnf upgrade` 找不到新版本。软件包的配置步骤会运行与命令相同的更新，发行版就在软件包内。正在运行的服务会继续提供服务，直到切换。
+从发行版页面下载较新的软件包，并像首次安装那样安装它：`sudo apt install ./Arkvory-amd64.deb` 或 `sudo dnf install ./Arkvory-x86_64.rpm`。没有 apt 或 dnf 仓库，因此 `apt upgrade` 和 `dnf upgrade` 找不到新版本。软件包的配置步骤会运行与命令相同的更新，发行版就在软件包内。正在运行的服务会继续提供服务，直到切换。较新的软件包也会带来自己的 [Node.js](#node-runtime)。
 
 如果更新被拒绝，例如因为架构更改需要一份不存在的备份，旧版本会继续运行，配置步骤会失败。修复原因，然后在 Debian 和 Ubuntu 上使用 `sudo dpkg --configure -a` 重复该步骤，或在 RPM 系统上再次安装同一软件包。
 
@@ -226,17 +227,65 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
 
 ### 脚本安装 {#platform-script}
 
-脚本安装没有 `arkvory` 命令。请从控制台更新，或使用安装自带的 Node.js 运行 `manage.mjs update`。参见[配置](./configuration#lifecycle-commands)。
+脚本安装没有 `arkvory` 命令。请从控制台更新，或使用安装自带的 Node.js 运行 `manage.mjs update`。参见[配置](./configuration#lifecycle-commands)。更新不会替换安装的 Node.js：请在更新后运行 [`runtime-update`](#node-runtime)。
 
 ### Docker Compose {#platform-compose}
 
 从控制台或使用 `manage.mjs update` 更新。更新程序会构建新版本的容器镜像，替换 `backup`、`worker` 和 `api` 容器并保留卷。不使用 `root` 的 Compose 安装需要计划执行 `updates-poll`。参见 [Docker Compose](./docker#updates-compose)。
 
+## 安装所用的 Node.js {#node-runtime}
+
+Arkvory 使用安装目录中自带的 Node.js 副本运行。只有替换这个副本，Node.js 的安全修复才会到达您的服务器。替换方式取决于安装类型：
+
+| 安装                                         | 如何获得新的 Node.js                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Linux 软件包                                 | 较新的软件包在安装发行版之后会自行替换它                                                          |
+| Windows，图形安装程序                        | 较新的安装程序会做同样的事                                                                        |
+| 以上任一种，从控制台或使用 `update` 更新之后 | 运行 `runtime-update`，或再次安装当前运行版本的软件包或安装程序                                   |
+| 脚本安装                                     | 更新后运行 `runtime-update`                                                                       |
+| Docker Compose                               | 容器随新镜像获得它。主机上的更新程序有自己的 Node.js：请为它运行 `runtime-update`。容器会继续运行 |
+| [集群](../operate/cluster)                   | 与 Linux 软件包相同，在活动服务器上进行。该副本位于卷上，因此备用服务器无需其他操作               |
+
+只要已安装的 Node.js 比发行版自带的旧，`arkvory status --root <root>` 和更新日志就会发出警告。
+
+### 运行命令 {#runtime-update}
+
+该命令会短暂停止服务。请在维护时段内运行：
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory
+```
+
+```powershell
+& 'C:\Program Files\Arkvory\arkvory.ps1' runtime-update --root C:\ProgramData\ProAnima\Arkvory
+```
+
+它从 `nodejs.org` 下载已安装发行版所指定的版本，并检查 SHA-256。安装完成后，Arkvory 只有在这时才会访问 `nodejs.org`。在脚本安装和 Compose 中，请以 `manage.mjs runtime-update` 的形式运行：参见[配置](./configuration#lifecycle-commands)。
+
+在没有互联网访问的服务器上，下载会失败，命令会显示该文件的地址。请在另一台计算机上下载该文件，复制到服务器，并传入其绝对路径。SHA-256 不同的文件会被拒绝：
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory --archive /media/node-v24.24.0-linux-x64.tar.xz
+```
+
+### 它做什么以及失败时会怎样 {#runtime-steps}
+
+1. 在服务继续运行的同时，它检查新文件并在这台服务器上启动一次。如果这一步失败，则没有任何更改。
+2. 它停止备份代理、worker 和 API，替换文件，启动服务，并等待它们就绪。
+3. 如果服务未能就绪，它会放回之前的 Node.js，用它启动服务，并报告 `Node.js update failed; previous Node.js restored`。
+
+软件包和安装程序也是这样做的，因此当 Node.js 较新时，服务会在发行版更新之后再停止一次。如果这一步失败，新发行版会保留并在之前的 Node.js 上运行，软件包或安装程序会报告错误。请排除原因，然后再次安装同一个软件包或安装程序：发行版保持不变，这一步会再次运行。
+
+- 文件保持在原来的位置，因此服务和计划的命令无需更改。也正因如此，脚本安装的目录 `runtime/node-v…` 名称中仍保留首次安装时的版本。`node --version` 会显示实际版本。
+- 软件包或安装程序的数据库服务，以及集群中的 `arkvory-replica`，会在下次启动时使用新的 Node.js，例如服务器重启时。
+- 绝不会安装较旧的版本，也会拒绝切换到另一个主版本。
+- 如果服务使用 `runtime` 目录之外的 Node.js 运行，命令会拒绝执行，软件包或安装程序则会保持原样并发出警告。请自行更新它。
+
 ## 更新之后 {#after}
 
 - 检查 `arkvory status --root <root>` 并登录控制台。
 - 从 `releases/` 中删除您不再需要的版本。请保留当前版本和 `journal.json` 中指定的上一个版本。旧版本、下载文件和暂存内容绝不会被更新程序删除。
-- 更新不会升级脚本安装的 Node.js、PostgreSQL 程序、操作系统或容器引擎。请单独更新它们。PostgreSQL 主版本的更改是它自己的迁移：请先备份。
+- 更新不会升级 PostgreSQL 程序、操作系统或容器引擎。请单独更新它们。更新是否带来新的 Node.js 取决于安装类型：参见[安装所用的 Node.js](#node-runtime)。PostgreSQL 主版本的更改是它自己的迁移：请先备份。
 
 ## 故障排查 {#troubleshooting}
 
@@ -249,6 +298,8 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
 | 更新失败                                                                 | 在再次尝试之前，阅读 `journal.json`、更新程序日志和服务日志                                                                                                                                                 |
 | 需要手动恢复                                                             | 按照[恢复被中断的更新](#recover-update)操作                                                                                                                                                                 |
 | 请求等待期间设置发生了变化                                               | 刷新页面并再次发送请求                                                                                                                                                                                      |
+| `Node.js … is older than …`                                              | 在维护时段内运行 `runtime-update`。参见[安装所用的 Node.js](#node-runtime)                                                                                                                                  |
+| `Node.js update failed; previous Node.js restored`                       | 服务正在之前的 Node.js 上运行。请阅读服务日志，然后重试。参见[安装所用的 Node.js](#node-runtime)                                                                                                            |
 | `Installation is locked`                                                 | 另一个操作正在运行，或有一个已崩溃。参见[恢复被中断的更新](#recover-update)                                                                                                                                 |
 | `Interrupted deployment; use recover after inspecting journal.json`      | 先前的更新未完成。请先恢复                                                                                                                                                                                  |
 | `Downgrades are forbidden`                                               | 该版本不比已安装的版本新                                                                                                                                                                                    |

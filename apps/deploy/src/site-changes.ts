@@ -22,7 +22,7 @@ import { decideSingleCopy } from './replica-service.js';
 import { Services } from './services.js';
 import { report } from './output.js';
 import { isUnconfirmedTermination } from './process.js';
-import { checkJournal } from './operations.js';
+import { checkJournal } from './journal.js';
 import { claim, readClaimed } from './mailbox-claim.js';
 import {
   keepUnreadable,

@@ -12,7 +12,9 @@ import { hubSettings, recordStatistics } from './hub-settings.js';
 import type { HubSettings } from './hub-settings.js';
 import type { HubView } from './update-monitor.js';
 import { monitorUpdates } from './update-monitor.js';
-import { update, save, checkJournal } from './operations.js';
+import { checkJournal } from './journal.js';
+import { update, save } from './operations.js';
+import { reportOldRuntime } from './runtime-update.js';
 
 /** Far above any request the API writes; the size of what is read stays bounded. */
 const REQUEST_LIMIT = 16384;
@@ -84,6 +86,7 @@ export async function pollUpdates(root: string): Promise<void> {
       statistics: async (enabled) => hubView(await recordStatistics(root, enabled)),
       apply: async (version, digest, schema, window) => {
         await update(root, new Map(), digest, beat, { version, schema, window });
+        await reportOldRuntime(root);
         return parseInstallation(await jsonFile(join(root, 'installation.json')));
       },
     },

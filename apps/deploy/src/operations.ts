@@ -2,6 +2,7 @@ import { copyFile, access, chmod } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { atomicJson, atomicText, jsonFile } from './files.js';
+import { checkJournal, settledPhases } from './journal.js';
 import { parseInstallation, parseRelease, record, newer, updateDecision } from './model.js';
 import type { Installation, Release } from './model.js';
 import { hubClient, source, stage } from './staging.js';
@@ -21,6 +22,7 @@ import { report } from './output.js';
 import { warnEngineAutostart } from './engine-autostart.js';
 import { checkReleaseRevocationKeys } from './module-rotation.js';
 import { recoverModuleSet } from './module-store.js';
+import { recoverRuntime } from './runtime-update.js';
 
 export async function save(root: string, state: Installation): Promise<void> {
   // Compose image follows the same journalled switch; data volumes never depend on a release directory.
@@ -100,19 +102,6 @@ export async function finishInstall(root: string): Promise<void> {
   await services.healthy();
   await services.confirmBackup(state.current);
   await services.schedule(state.current);
-}
-/** Journal phases after which no deployment is in flight. */
-const settledPhases: readonly string[] = ['committed', 'rolled-back', 'recovered'];
-export async function checkJournal(root: string): Promise<void> {
-  let journal: Record<string, unknown>;
-  try {
-    journal = record(await jsonFile(join(root, 'journal.json')));
-  } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return;
-    throw error;
-  }
-  if (!settledPhases.includes(String(journal['phase'])))
-    throw new Error('Interrupted deployment; use recover after inspecting journal.json');
 }
 function updatePort(root: string, selected: Source, services: Services): UpdatePort {
   return {
@@ -242,6 +231,8 @@ export async function recover(root: string): Promise<void> {
   // A module set change (same release) touched no service: its previous set returns.
   if (journal['modules'] !== undefined && previous.version === next.version)
     return recoverModuleSet(root, journal);
+  // A Node.js update keeps the release as well: the previous executable returns (ADR 0101).
+  if (journal['runtime'] !== undefined) return recoverRuntime(root, state, journal);
   const services = new Services(root, state);
   await services.stop();
   if (recoveryDirection(previous, next, String(journal['phase'])) === 'forward') {

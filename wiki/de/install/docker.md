@@ -181,6 +181,8 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 
 Das Update lädt das Release herunter und prüft es, baut das neue Image, stoppt dann `backup`, `worker` und `api` und startet sie mit dem neuen Image. Der Container `database` läuft weiter. Die Volumes bleiben unverändert. Ein Release, das das Datenbankschema ändert, wird nur nach einem verifizierten Backup installiert. Siehe [Updates](./updates).
 
+Die Container bekommen ein neues Node.js mit dem Image. Der Updater auf dem Host behält sein eigenes, bis Sie `manage.mjs runtime-update` ausführen. Siehe [Node.js einer Installation](./updates#node-runtime).
+
 Der Host-Updater läuft einmal pro Minute. Als `root` auf einem systemd-Host installiert, registriert der Installer ihn als `arkvory-update.timer`. Ohne `root` gibt der Installer eine Warnung aus. Planen Sie diesen Befehl jede Minute als der Benutzer, dem die Installation gehört und der Zugriff auf die Container-Engine hat, zum Beispiel mit cron:
 
 ```text

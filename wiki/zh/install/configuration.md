@@ -42,6 +42,8 @@ Arkvory 有两类设置：
 | Windows，图形安装程序 | 在提升权限的 PowerShell 中：`& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                      |
 | 脚本安装，Compose     | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。在 Windows 上使用 `runtime\node-v24.24.0-win-x64\node.exe` |
 
+在脚本安装中，目录 `runtime/node-v…` 以首次安装时的版本命名，并在 [Node.js 更新](./updates#node-runtime)后保留该名称。
+
 `arkvory help` 无需特殊权限即可列出命令。本站示例使用简写形式 `arkvory <command>`。
 
 | 命令                                             | 用途                                                                                    |
@@ -50,6 +52,7 @@ Arkvory 有两类设置：
 | `configure`                                      | 更改策略。参见 [configure 命令](#configure-command)                                     |
 | `update`                                         | 立即安装较新的稳定版。参见[更新](./updates)                                             |
 | `upgrade`                                        | 使用您自己的备份记录安装会更改数据库架构的发行版。参见[更新](./updates#manual-upgrade)  |
+| `runtime-update`                                 | 将安装的 Node.js 替换为发行版所带的版本。参见[更新](./updates#node-runtime)             |
 | `recover`                                        | 完成被中断的更新。参见[更新](./updates#recover-update)                                  |
 | `finish-install`                                 | 继续被中断的首次安装                                                                    |
 | `updates-connect`                                | 连接控制台和更新计时器，并注册旧安装缺少的服务                                          |

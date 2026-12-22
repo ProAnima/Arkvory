@@ -69,12 +69,12 @@ Arkvory ne définit pas de minimum fixe de processeur ni de mémoire. Prévoyez 
 
 Le programme d’installation graphique fonctionne sans accès à internet. Les autres options téléchargent des fichiers en HTTPS :
 
-| Hôte                                                                    | Utilisé par                                                                                                   |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `nodejs.org`                                                            | `install.sh` et `install.ps1` téléchargent Node.js 24.24.0 et vérifient son SHA-256                           |
-| `api.github.com`, `github.com` et les hôtes de téléchargement de GitHub | Les programmes d’installation par script, et les mises à jour lorsque le hub de mises à jour est inaccessible |
-| `hub.proanima.net`                                                      | Vérification et téléchargement des mises à jour. Voir [Mises à jour](./updates)                               |
-| Docker Hub                                                              | Compose construit son image à partir de `node:24.24.0-bookworm-slim` et exécute `postgres:18.7`               |
+| Hôte                                                                    | Utilisé par                                                                                                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `nodejs.org`                                                            | `install.sh` et `install.ps1` téléchargent Node.js 24.24.0 et vérifient son SHA-256 ; `runtime-update` fait de même plus tard |
+| `api.github.com`, `github.com` et les hôtes de téléchargement de GitHub | Les programmes d’installation par script, et les mises à jour lorsque le hub de mises à jour est inaccessible                 |
+| `hub.proanima.net`                                                      | Vérification et téléchargement des mises à jour. Voir [Mises à jour](./updates)                                               |
+| Docker Hub                                                              | Compose construit son image à partir de `node:24.24.0-bookworm-slim` et exécute `postgres:18.7`                               |
 
 Sans accès à internet, installez et mettez à jour depuis une copie locale d’une version. Voir [Mises à jour](./updates).
 

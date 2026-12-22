@@ -3,7 +3,8 @@
 # the same gates as any other change and is merged only by the owner.
 #
 # Not here: Node.js, PostgreSQL, WinSW and the other runtimes inside the native installers.
-# Their URLs and digests are pinned in scripts/native-dependencies.mjs and change by hand.
+# Their URLs and digests are pinned in scripts/native-dependencies.mjs and change by hand; a new
+# Node.js also goes to deploy/node-runtime.json, which existing installations update from.
 version: 2
 updates:
   # npm workspaces share one lock file at the root. Minor and patch updates come as one

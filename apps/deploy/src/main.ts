@@ -4,7 +4,14 @@ import { source } from './staging.js';
 import { jsonFile } from './files.js';
 import { exclusive } from './operation-lock.js';
 import { parseInstallation } from './model.js';
-import { install, update, recover, upgrade, finishInstall, checkJournal } from './operations.js';
+import { checkJournal } from './journal.js';
+import { install, update, recover, upgrade, finishInstall } from './operations.js';
+import {
+  applyPackagedRuntime,
+  discardReplacedRuntime,
+  reportOldRuntime,
+  updateRuntime,
+} from './runtime-update.js';
 import { Services } from './services.js';
 import { deploymentHelp } from './help.js';
 import { createOwner, issueOwnerCode } from './owner.js';
@@ -60,6 +67,7 @@ function argumentsOf(args: string[]): Map<string, string> {
     'engine',
     'version',
     'artifact',
+    'archive',
     'config',
     'backup-record',
     'database-bin',
@@ -184,6 +192,9 @@ async function applyInstaller(root: string, options: Map<string, string>): Promi
       throw new Error('Installed version cannot be replaced with different bytes');
     await finishInstall(root);
   } else await update(root, options);
+  // After the release and on its own: a failure here leaves the new release on the previous
+  // Node.js, and running the same installer again does not install the release twice (ADR 0101).
+  await applyPackagedRuntime(root, artifact);
 }
 
 /** The operations that change an installation; each runs under its operation lock. */
@@ -200,6 +211,7 @@ async function locked(operation: string, root: string, options: Map<string, stri
       // A command that may still run keeps the lock: its failure is the one that counts.
       const kept = failures.find((failure) => isUnconfirmedTermination(failure));
       if (failures.length) throw kept ?? failures[0];
+      await discardReplacedRuntime(root).catch(() => undefined);
       break;
     }
     case 'changes-reset':
@@ -227,12 +239,17 @@ async function locked(operation: string, root: string, options: Map<string, stri
       break;
     case 'update':
       await update(root, options);
+      await reportOldRuntime(root);
+      break;
+    case 'runtime-update':
+      await updateRuntime(root, options.get('archive'));
       break;
     case 'recover':
       await recover(root);
       break;
     case 'upgrade':
       await upgrade(root, options);
+      await reportOldRuntime(root);
       break;
     case 'configure':
       await configure(root, options);
@@ -267,6 +284,7 @@ const COMMANDS = new Set([
   'apply-installer',
   'status',
   'update',
+  'runtime-update',
   'recover',
   'upgrade',
   'configure',
@@ -370,6 +388,7 @@ async function main(): Promise<void> {
     const state = parseInstallation(await jsonFile(join(root, 'installation.json')));
     console.log(state);
     await warnEngineAutostart(state);
+    await reportOldRuntime(root);
     return;
   }
   if (await nodeOperation(operation, root, options)) return;

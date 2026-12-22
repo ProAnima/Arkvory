@@ -42,6 +42,8 @@ description: Где хранится конфигурация Arkvory, каки�
 | Windows, графический установщик | В PowerShell с повышенными правами: `& 'C:\Program Files\Arkvory\arkvory.ps1' <команда> --root C:\ProgramData\ProAnima\Arkvory`                                        |
 | Установка скриптом, Compose     | `sudo <корень>/runtime/node-v24.24.0-linux-x64/bin/node <корень>/manage.mjs <команда> --root <корень>`. В Windows используйте `runtime\node-v24.24.0-win-x64\node.exe` |
 
+В установке скриптом каталог `runtime/node-v…` назван по версии первой установки и сохраняет это имя после [замены Node.js](./updates#node-runtime).
+
 `arkvory help` перечисляет команды без особых прав. В примерах на этом сайте используется краткая форма `arkvory <команда>`.
 
 | Команда                                          | Назначение                                                                                                                                       |
@@ -50,6 +52,7 @@ description: Где хранится конфигурация Arkvory, каки�
 | `configure`                                      | Меняет политику. См. [Команда configure](#configure-command)                                                                                     |
 | `update`                                         | Устанавливает более новый стабильный релиз сейчас. См. [Обновления](./updates)                                                                   |
 | `upgrade`                                        | Устанавливает релиз, который меняет схему базы данных, с вашей собственной записью о резервной копии. См. [Обновления](./updates#manual-upgrade) |
+| `runtime-update`                                 | Заменяет Node.js установки на версию релиза. См. [Обновления](./updates#node-runtime)                                                            |
 | `recover`                                        | Завершает прерванное обновление. См. [Обновления](./updates#recover-update)                                                                      |
 | `finish-install`                                 | Продолжает прерванную первую установку                                                                                                           |
 | `updates-connect`                                | Подключает консоль и таймер обновления и регистрирует службы, которых нет в старой установке                                                     |

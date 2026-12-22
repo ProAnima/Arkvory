@@ -20,7 +20,7 @@ import {
   removeModule,
 } from './module-install.js';
 import { moduleLayout, readModuleSet } from './module-store.js';
-import { checkJournal } from './operations.js';
+import { checkJournal } from './journal.js';
 import type { InstalledModule } from './module-store.js';
 import { checkRevocations } from './module-rotation.js';
 import { trustAdd, trustList, trustRemove } from './module-trust.js';

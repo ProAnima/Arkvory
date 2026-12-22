@@ -10,6 +10,7 @@ import { exerciseClient } from './client-install.mjs';
 import { exerciseRemoteAccess } from './remote-access.mjs';
 import { exerciseUpdateControl } from './update-control.mjs';
 import { exerciseNativeHang, exerciseNativeRecovery } from './native-recovery.mjs';
+import { exerciseNativeRuntime } from './native-runtime.mjs';
 import { requireDisposableHost } from './disposable-host.mjs';
 import { committedPoint, exerciseInstalledBackup, removeGateVault } from './native-backup.mjs';
 import { vaultReported, waitForAgent } from './backup-acceptance.mjs';
@@ -167,24 +168,31 @@ try {
   const before = await read(join(root, 'config/runtime.json'));
   const ownerBefore = await read(join(root, 'database/owner-password'));
   // Re-running the same installer is repair, not credential/data replacement.
-  if (windows) run(join(output, 'Arkvory-Setup-x64.exe'), ['--silent']);
-  else
-    run('sudo', [
-      'apt-get',
-      ...APT,
-      'install',
-      '--reinstall',
-      '-y',
-      join(output, 'Arkvory-amd64.deb'),
-    ]);
+  const reinstall = () => {
+    if (windows) run(join(output, 'Arkvory-Setup-x64.exe'), ['--silent']);
+    else
+      run('sudo', [
+        'apt-get',
+        ...APT,
+        'install',
+        '--reinstall',
+        '-y',
+        join(output, 'Arkvory-amd64.deb'),
+      ]);
+  };
+  reinstall();
   assert.equal(await read(join(root, 'config/runtime.json')), before);
   assert.equal(await read(join(root, 'database/owner-password')), ownerBefore);
   // Repair keeps the configured vault and the agent comes back with it.
-  await waitForAgent(
-    token.trim(),
-    (status) => vaultReported(status) && status.vault.id === backupPoint.vaultId,
-    'The backup agent must report its vault after repair',
-  );
+  const agentReports = (when) =>
+    waitForAgent(
+      token.trim(),
+      (status) => vaultReported(status) && status.vault.id === backupPoint.vaultId,
+      `The backup agent must report its vault after ${when}`,
+    );
+  await agentReports('repair');
+  await exerciseNativeRuntime({ root, token, read, reinstall, temporary });
+  await agentReports('a Node.js update');
   if (windows) {
     // Simulate a concurrent updater: the EXE must return failure without stopping healthy services.
     const lock = join(root, 'operation.lock');

@@ -42,6 +42,8 @@ description: مواقع إعدادات Arkvory، وأوامر دورة الحي�
 | Windows، برنامج التثبيت الرسومي | في PowerShell بحقوق مرتفعة: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                       |
 | التثبيت بنص برمجي، Compose      | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. على Windows استخدم `runtime\node-v24.24.0-win-x64\node.exe` |
 
+في التثبيت بنص برمجي يحمل الدليل `runtime/node-v…` اسم إصدار التثبيت الأول، ويحتفظ به بعد [تحديث Node.js](./updates#node-runtime).
+
 يسرد `arkvory help` الأوامر من دون حقوق خاصة. تستخدم أمثلة هذا الموقع الصيغة المختصرة `arkvory <command>`.
 
 | الأمر                                            | الاستخدام                                                                                                                    |
@@ -50,6 +52,7 @@ description: مواقع إعدادات Arkvory، وأوامر دورة الحي�
 | `configure`                                      | يغيّر سياسة. راجع [أمر configure](#configure-command)                                                                         |
 | `update`                                         | يثبّت إصدارًا مستقرًا أحدث الآن. راجع [التحديثات](./updates)                                                                    |
 | `upgrade`                                        | يثبّت إصدارًا يغيّر مخطط قاعدة البيانات مع سجل نسخة احتياطية أعددته بنفسك. راجع [التحديثات](./updates#manual-upgrade)           |
+| `runtime-update`                                 | يستبدل Node.js الخاص بالتثبيت بنسخة الإصدار. راجع [التحديثات](./updates#node-runtime)                                        |
 | `recover`                                        | يُكمل تحديثًا انقطع. راجع [التحديثات](./updates#recover-update)                                                                |
 | `finish-install`                                 | يتابع تثبيتًا أول انقطع                                                                                                       |
 | `updates-connect`                                | يربط وحدة التحكم بمؤقّت التحديث، ويسجّل الخدمات التي يفتقر إليها تثبيت قديم                                                    |

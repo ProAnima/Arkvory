@@ -181,6 +181,8 @@ root로 다음 명령을 실행하십시오. `cluster-status`, `cluster-single-c
 
 모든 데이터 서버에 새 패키지를 설치하십시오. 대기 서버에서는 릴리스가 볼륨에 있으므로 패키지가 프로그램 파일만 교체합니다. 활성 서버에서는 패키지가 릴리스를 적용합니다. Arkvory가 Pacemaker에 그룹을 건드리지 말라고 알리고, 서비스를 중지하고, 마이그레이션하고, 서비스를 시작하고, 준비될 때까지 기다린 다음 그룹을 돌려줍니다. 활성 서버에서는 자동 업데이트도 같은 방식으로 동작합니다. 업데이트와 그 롤백이 모두 실패하면 그룹은 관리되지 않는 상태로 남고 Pacemaker는 장애 조치를 하지 않습니다. 원인을 해결한 다음 `pcs resource refresh arkvory && crm_resource --wait`와 `pcs resource manage arkvory`를 실행하십시오.
 
+패키지에 더 새로운 Node.js가 있으면 Arkvory가 릴리스 직후 같은 방식으로 교체하고 그룹을 한 번 더 돌려줍니다. [설치의 Node.js](../install/updates#node-runtime)를 참조하십시오.
+
 클러스터 서버에서 `systemctl`로 Arkvory 서비스를 시작하거나 중지하지 마십시오. Pacemaker가 이를 장애로 간주합니다. 전체 서비스를 계획적으로 중지하려면 `pcs resource disable arkvory`와 `pcs resource enable arkvory`를 사용하십시오.
 
 0.6.4 이전 계획으로 구성한 클러스터: 감시 노드를 포함한 모든 서버의 `/etc/drbd.d/arkvory.res`에서 `fence-peer` 줄의 `--timeout 20`을 `--timeout 60`으로 바꾸십시오. 20초에서는 Pacemaker가 펜싱을 지연하는 대기 서버를 잃으면 활성 서버의 스토리지가 `drbdadm resume-io arkvory`를 실행할 때까지 중단된 상태로 남을 수 있었습니다. DRBD는 호출할 때마다 파일에서 핸들러를 읽으므로 재시작할 필요가 없습니다.

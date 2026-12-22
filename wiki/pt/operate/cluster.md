@@ -181,6 +181,8 @@ Quando as gravações param, um aviso em todas as telas informa isso; os adminis
 
 Instale um novo pacote em cada servidor de dados. Nos servidores em espera, o pacote apenas substitui os arquivos do programa, porque a versão fica no volume. No servidor ativo, o pacote aplica a versão: o Arkvory diz ao Pacemaker para deixar o grupo em paz, para os serviços, migra, inicia-os, espera até ficarem prontos e devolve o grupo. As atualizações automáticas funcionam do mesmo modo no servidor ativo. Se tanto a atualização quanto o seu rollback falharem, o grupo fica sem gerenciamento e o Pacemaker não faz failover: corrija a causa e então execute `pcs resource refresh arkvory && crm_resource --wait` e `pcs resource manage arkvory`.
 
+Se o pacote tiver um Node.js mais recente, o Arkvory o substitui do mesmo modo logo após o release e devolve o grupo uma segunda vez. Consulte [Node.js de uma instalação](../install/updates#node-runtime).
+
 Não inicie nem pare os serviços do Arkvory com `systemctl` em um servidor do cluster. O Pacemaker entenderia isso como uma falha. Use `pcs resource disable arkvory` e `pcs resource enable arkvory` para uma parada planejada de todo o serviço.
 
 Clusters criados com um plano anterior à 0.6.4: em `/etc/drbd.d/arkvory.res` em cada servidor, incluindo a testemunha, troque `--timeout 20` por `--timeout 60` na linha `fence-peer`. Com 20 s, a perda do servidor em espera cujo fencing o Pacemaker atrasa podia deixar o armazenamento do servidor ativo suspenso até `drbdadm resume-io arkvory`. O DRBD lê o handler do arquivo a cada chamada, então não é preciso reiniciar.

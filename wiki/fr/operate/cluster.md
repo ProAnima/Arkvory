@@ -181,6 +181,8 @@ Lorsque les écritures s’arrêtent, une bannière l’indique sur chaque écra
 
 Installez un nouveau paquet sur chaque serveur de données. Sur les serveurs de secours, le paquet ne remplace que les fichiers du programme, car la version se trouve sur le volume. Sur le serveur actif, le paquet applique la version : Arkvory dit à Pacemaker de laisser le groupe tranquille, arrête les services, migre, les démarre, attend qu’ils soient prêts et rend le groupe. Les mises à jour automatiques fonctionnent de la même façon sur le serveur actif. Si la mise à jour et son retour arrière échouent tous deux, le groupe reste non géré et Pacemaker ne bascule pas : corrigez la cause, puis exécutez `pcs resource refresh arkvory && crm_resource --wait` et `pcs resource manage arkvory`.
 
+Si le paquet contient un Node.js plus récent, Arkvory le remplace de la même façon juste après la version et rend le groupe une deuxième fois. Voir [Node.js d’une installation](../install/updates#node-runtime).
+
 Ne démarrez pas et n’arrêtez pas les services Arkvory avec `systemctl` sur un serveur du cluster. Pacemaker y verrait une panne. Utilisez `pcs resource disable arkvory` et `pcs resource enable arkvory` pour un arrêt planifié de tout le service.
 
 Clusters créés avec un plan antérieur à 0.6.4 : dans `/etc/drbd.d/arkvory.res` sur chaque serveur, témoin compris, remplacez `--timeout 20` par `--timeout 60` dans la ligne `fence-peer`. Avec 20 s, la perte du serveur de secours dont Pacemaker retarde le fencing pouvait laisser le stockage du serveur actif suspendu jusqu’à `drbdadm resume-io arkvory`. DRBD relit le gestionnaire dans le fichier à chaque appel : aucun redémarrage n’est nécessaire.

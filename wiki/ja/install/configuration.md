@@ -42,6 +42,8 @@ Arkvoryには2種類の設定があります。
 | Windows、グラフィカルインストーラー | 昇格したPowerShellで実行：`& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                           |
 | スクリプトインストール、Compose     | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。Windowsでは`runtime\node-v24.24.0-win-x64\node.exe`を使います |
 
+スクリプトインストールのディレクトリ`runtime/node-v…`には最初にインストールしたバージョンの名前が付き、[Node.jsの更新](./updates#node-runtime)後もその名前のままです。
+
 `arkvory help`は特別な権限なしでコマンドを一覧表示します。このサイトの例では、短い形式`arkvory <command>`を使います。
 
 | コマンド                                         | 用途                                                                                                                                                   |
@@ -50,6 +52,7 @@ Arkvoryには2種類の設定があります。
 | `configure`                                      | ポリシーを変更します。[configureコマンド](#configure-command)を参照してください                                                                        |
 | `update`                                         | 新しい安定版リリースを今すぐインストールします。[更新](./updates)を参照してください                                                                    |
 | `upgrade`                                        | 自分で用意したバックアップ記録を使って、データベーススキーマを変更するリリースをインストールします。[更新](./updates#manual-upgrade)を参照してください |
+| `runtime-update`                                 | インストールのNode.jsをリリースのバージョンに置き換えます。[更新](./updates#node-runtime)を参照してください                                            |
 | `recover`                                        | 中断した更新を完了します。[更新](./updates#recover-update)を参照してください                                                                           |
 | `finish-install`                                 | 中断した初回インストールを続行します                                                                                                                   |
 | `updates-connect`                                | コンソールと更新タイマーを接続し、古いインストールにないサービスを登録します                                                                           |

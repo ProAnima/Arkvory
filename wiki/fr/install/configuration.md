@@ -42,6 +42,8 @@ Pour les commandes qui gèrent une installation existante, indiquez sa racine av
 | Windows, programme d’installation graphique | Dans un PowerShell élevé : `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                            |
 | Installation par script, Compose            | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Sous Windows, utilisez `runtime\node-v24.24.0-win-x64\node.exe` |
 
+Dans une installation par script, le répertoire `runtime/node-v…` porte le nom de la version de la première installation et le garde après une [mise à jour de Node.js](./updates#node-runtime).
+
 `arkvory help` liste les commandes sans droits particuliers. Les exemples de ce site utilisent la forme courte `arkvory <command>`.
 
 | Commande                                         | Utilisation                                                                                                                                                              |
@@ -50,6 +52,7 @@ Pour les commandes qui gèrent une installation existante, indiquez sa racine av
 | `configure`                                      | Modifie une politique. Voir [La commande configure](#configure-command)                                                                                                  |
 | `update`                                         | Installe immédiatement une version stable plus récente. Voir [Mises à jour](./updates)                                                                                   |
 | `upgrade`                                        | Installe une version qui modifie le schéma de la base de données avec un enregistrement de sauvegarde qui vous est propre. Voir [Mises à jour](./updates#manual-upgrade) |
+| `runtime-update`                                 | Remplace le Node.js de l’installation par celui de la version. Voir [Mises à jour](./updates#node-runtime)                                                               |
 | `recover`                                        | Termine une mise à jour interrompue. Voir [Mises à jour](./updates#recover-update)                                                                                       |
 | `finish-install`                                 | Poursuit une première installation interrompue                                                                                                                           |
 | `updates-connect`                                | Connecte la console et le minuteur de mise à jour, et enregistre les services qui manquent à une ancienne installation                                                   |

@@ -42,6 +42,8 @@ Para los comandos que administran una instalación existente, indique `--root` c
 | Windows, instalador gráfico     | En un PowerShell con privilegios elevados: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                    |
 | Instalación por script, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. En Windows use `runtime\node-v24.24.0-win-x64\node.exe` |
 
+En una instalación con script, el directorio `runtime/node-v…` lleva el nombre de la versión de la primera instalación y lo conserva tras una [actualización de Node.js](./updates#node-runtime).
+
 `arkvory help` lista los comandos sin necesidad de derechos especiales. Los ejemplos de este sitio usan la forma corta `arkvory <command>`.
 
 | Comando                                          | Uso                                                                                                                                                              |
@@ -50,6 +52,7 @@ Para los comandos que administran una instalación existente, indique `--root` c
 | `configure`                                      | Cambia una política. Consulte [El comando configure](#configure-command)                                                                                         |
 | `update`                                         | Instala ahora una versión estable más reciente. Consulte [Actualizaciones](./updates)                                                                            |
 | `upgrade`                                        | Instala una versión que cambia el esquema de la base de datos con un registro de copia de seguridad propio. Consulte [Actualizaciones](./updates#manual-upgrade) |
+| `runtime-update`                                 | Reemplaza el Node.js de la instalación por la versión que incluye Arkvory. Consulte [Actualizaciones](./updates#node-runtime)                                    |
 | `recover`                                        | Termina una actualización interrumpida. Consulte [Actualizaciones](./updates#recover-update)                                                                     |
 | `finish-install`                                 | Continúa una primera instalación interrumpida                                                                                                                    |
 | `updates-connect`                                | Conecta la consola y el temporizador de actualizaciones, y registra los servicios que le faltan a una instalación antigua                                        |
