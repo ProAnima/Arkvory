@@ -64,7 +64,7 @@
     "minisearch": "7.2.0",
     "playwright": "1.65.1",
     "prettier": "3.10.1",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.72.2",
     "vitepress": "2.0.0-alpha.21",
     "yaml": "2.9.1",
