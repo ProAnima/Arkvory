@@ -10,6 +10,8 @@ import {
   verifyReleaseSignature,
 } from '../apps/deploy/dist/release-signature.js';
 import { releaseKeys } from '../apps/deploy/dist/release-keys.js';
+import { nativeFiles, verifyNativeFiles } from './native-files.mjs';
+import { signInventory, verifyInventory } from './release-inventory.mjs';
 import { releaseFiles, verifyReleaseFiles } from './release-files.mjs';
 
 /**
@@ -22,7 +24,7 @@ export const signingKeyFile = () =>
   join(homedir(), '.proanima', 'arkvory-release-signing.key');
 export const signedFiles = ['arkvory-release.json.sig', 'latest.json'];
 const platforms = ['linux-x86_64', 'windows-x86_64'];
-const usage = `Usage: node scripts/release-signing.mjs keygen | sign <artifact-dir> | sign-draft <x.y.z>`;
+const usage = `Usage: node scripts/release-signing.mjs keygen | sign <artifact-dir> | sign-draft <x.y.z> | verify <directory> <x.y.z> <commit>`;
 
 async function signingKey() {
   const key = JSON.parse(await readFile(signingKeyFile(), 'utf8'));
@@ -86,8 +88,11 @@ async function keygen() {
  * be signed as it is and accepted by every installation.
  */
 export async function signVerifiedDraft(directory, version, commit, keyFile, trusted) {
-  await verifyReleaseFiles(directory, version, commit);
-  return signDirectory(directory, keyFile, trusted);
+  await verifyReleaseFiles(directory, version, commit, nativeFiles);
+  await verifyNativeFiles(directory, version, commit);
+  const runtime = await signDirectory(directory, keyFile, trusted);
+  const key = keyFile ? JSON.parse(await readFile(keyFile, 'utf8')) : await signingKey();
+  return [...runtime, ...(await signInventory(directory, version, commit, key, trusted))];
 }
 
 /**
@@ -139,7 +144,10 @@ async function signDraft(version) {
     const gh = (args) => execFileSync('gh', args, { stdio: 'inherit' });
     const repository = ['--repo', 'ProAnima/Arkvory'];
     const commit = taggedCommit(version);
-    const patterns = [...releaseFiles, 'release-checksums.json'].flatMap((name) => ['-p', name]);
+    const patterns = [...releaseFiles, 'release-checksums.json', ...nativeFiles].flatMap((name) => [
+      '-p',
+      name,
+    ]);
     gh(['release', 'download', `v${version}`, ...repository, ...patterns, '-D', directory]);
     const files = await signVerifiedDraft(directory, version, commit);
     gh(['release', 'upload', `v${version}`, ...repository, '--clobber', ...files]);
@@ -149,9 +157,11 @@ async function signDraft(version) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const [command, argument] = process.argv.slice(2);
+  const [command, argument, version, commit] = process.argv.slice(2);
   if (command === 'keygen') await keygen();
   else if (command === 'sign' && argument) await signDirectory(argument);
+  else if (command === 'verify' && argument && version && commit)
+    await verifyInventory(argument, version, commit);
   else if (command === 'sign-draft') await signDraft(argument);
   else throw Error(usage);
 }

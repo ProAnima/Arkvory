@@ -9,12 +9,13 @@ import {
   open,
   readFile,
   readdir,
+  realpath,
   rename,
   stat,
   symlink,
   writeFile,
 } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { tmpdir, hostname } from 'node:os';
 import { join } from 'node:path';
 import { crc32 } from 'node:zlib';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
@@ -503,4 +504,137 @@ test('verify from the whole archive checks each entry against its CRC-32 too', a
   await assert.rejects(run(connected, 'pull', 'a1', join(target, 'new')), {
     code: 'checksum_mismatch',
   });
+});
+
+test('pull preserves case-only changes of names and directories on the target volume', async (t) => {
+  const { root, archive, bytes } = await pack(t);
+  const { connected, ranges } = await serve(t, bytes, { table: await tableOf(archive) });
+  const expected = await listing(root);
+  await rename(join(root, 'README.md'), join(root, 'readme.md'));
+  await rename(join(root, 'bin'), join(root, 'BIN'));
+  await rename(join(root, 'BIN/run.sh'), join(root, 'BIN/RUN.SH'));
+  const insensitive = await stat(join(root, 'README.md')).then(
+    () => true,
+    () => false,
+  );
+  await run(connected, 'pull', 'a1', root);
+  assert.deepEqual(await listing(root), expected);
+  if (insensitive) assert.deepEqual(ranges, []);
+  assert.equal((await run(connected, 'verify', 'a1', root)).json.ok, true);
+});
+
+test('failed archive promotion puts the old tree back even when the new tree vanished', async (t) => {
+  const { promoteTree } = await import('../apps/cli/dist/tree/tree-swap.js');
+  const work = await temporary(t);
+  const root = join(work, 'active');
+  await mkdir(root);
+  await writeFile(join(root, 'old'), 'recoverable');
+  await assert.rejects(promoteTree(join(work, 'vanished'), root), { code: 'ENOENT' });
+  assert.equal(await readFile(join(root, 'old'), 'utf8'), 'recoverable');
+  assert.deepEqual(await readdir(work), ['active']);
+});
+
+test('a pull after process death recovers the swap slot on either side of promotion', async (t) => {
+  const { recoverTree } = await import('../apps/cli/dist/tree/tree-swap.js');
+  const work = await temporary(t);
+  const root = join(work, 'active');
+  const slot = join(work, '.active.arkvory-swap');
+  for (const promoted of [false, true]) {
+    const old = join(slot, 'previous');
+    await mkdir(old, { recursive: true });
+    await writeFile(join(slot, 'owner.json'), JSON.stringify({ format: 'arkvory-tree-v1', root }));
+    await writeFile(join(old, 'file'), 'old');
+    if (promoted) await writeFile(join(root, 'file'), 'new');
+    await recoverTree(root);
+    await recoverTree(root);
+    assert.equal(await readFile(join(root, 'file'), 'utf8'), promoted ? 'new' : 'old');
+    await assert.rejects(stat(slot), { code: 'ENOENT' });
+  }
+});
+test('tree pull under a live lock refuses, after local process death restores before network I/O', async (t) => {
+  const work = await realpath(await temporary(t));
+  const root = join(work, 'active'),
+    old = join(work, '.active.arkvory-swap', 'previous');
+  await mkdir(old, { recursive: true });
+  await writeFile(
+    join(work, '.active.arkvory-swap', 'owner.json'),
+    JSON.stringify({ format: 'arkvory-tree-v1', root }),
+  );
+  await writeFile(join(old, 'saved'), 'old bytes');
+  const lock = join(work, '.active.arkvory-pull.lock');
+  const offline = {
+    repository: 'r',
+    client: {
+      artifactTree: async () => {
+        throw Error('offline');
+      },
+    },
+  };
+  for (const value of [
+    { pid: process.pid, host: hostname() },
+    { pid: 2147483647, host: 'remote-host' },
+    {},
+  ]) {
+    await writeFile(lock, JSON.stringify(value));
+    await assert.rejects(run(offline, 'pull', 'a1', root), { code: 'state_locked' });
+    assert.equal(await readFile(join(old, 'saved'), 'utf8'), 'old bytes');
+  }
+  await writeFile(lock, JSON.stringify({ pid: 2147483647, host: hostname() }));
+  await assert.rejects(run(offline, 'pull', 'a1', root), /offline/);
+  assert.equal(await readFile(join(root, 'saved'), 'utf8'), 'old bytes');
+  await assert.rejects(stat(lock), { code: 'ENOENT' });
+});
+test('verify, repair and pull refuse a linked root without changing its destination', async (t) => {
+  const { root, work, bytes, archive } = await pack(t);
+  const { connected } = await serve(t, bytes, { table: await tableOf(archive) });
+  const alias = join(work, 'alias');
+  await symlink(root, alias, process.platform === 'win32' ? 'junction' : 'dir');
+  await writeFile(join(root, 'README.md'), 'outside');
+  for (const operation of ['verify', 'repair', 'pull'])
+    await assert.rejects(run(connected, operation, 'a1', alias), { code: 'path_conflict' });
+  assert.equal(await readFile(join(root, 'README.md'), 'utf8'), 'outside');
+});
+
+test('repair and pull protect legitimate published files that look like temporary files', async (t) => {
+  const work = await temporary(t);
+  const source = join(work, 'source'),
+    dest = join(work, 'dest');
+  await mkdir(source);
+  await mkdir(dest);
+  const name = '.Game.arkvory-11111111-1111-4111-8111-111111111111.tmp';
+  const contents = Buffer.from('published');
+  const archive = join(work, 'tree.zip');
+  const bytes = rawZip([{ name, data: contents }]);
+  await writeFile(archive, bytes);
+  const { connected } = await serve(t, bytes, { table: await tableOf(archive) });
+  for (const operation of ['repair', 'pull']) {
+    await writeFile(join(dest, name.toLowerCase()), contents);
+    await run(connected, operation, 'a1', dest);
+    assert.deepEqual(await readFile(join(dest, name)), contents);
+    assert.equal((await run(connected, 'verify', 'a1', dest)).json.ok, true);
+  }
+});
+
+test('a similarly named directory is never used as a swap journal', async (t) => {
+  const { recoverTree } = await import('../apps/cli/dist/tree/tree-swap.js');
+  const work = await temporary(t);
+  const root = join(work, 'active');
+  const slot = join(work, '.active.arkvory-swap');
+  const old = join(slot, 'previous');
+  await mkdir(old, { recursive: true });
+  await writeFile(join(old, 'notes'), 'unrelated');
+  for (const owner of [null, { format: 'arkvory-tree-v1', root: join(work, 'other') }]) {
+    if (owner) await writeFile(join(slot, 'owner.json'), JSON.stringify(owner));
+    await assert.rejects(recoverTree(root), { code: 'path_conflict' });
+    assert.equal(await readFile(join(old, 'notes'), 'utf8'), 'unrelated');
+    await assert.rejects(stat(root), { code: 'ENOENT' });
+  }
+});
+
+test('repair can rebuild a missing target including its top-level files', async (t) => {
+  const { work, bytes, archive } = await pack(t);
+  const { connected } = await serve(t, bytes, { table: await tableOf(archive) });
+  const dest = join(work, 'missing');
+  await run(connected, 'repair', 'a1', dest);
+  assert.equal((await run(connected, 'verify', 'a1', dest)).json.ok, true);
 });

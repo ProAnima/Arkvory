@@ -8,7 +8,7 @@ import { element } from './dom.js';
 import { installAssetHistory } from './asset-history.js';
 import { initializeLanguage, message } from './i18n.js';
 import { feedback, quietFeedback, UiError } from './feedback.js';
-import { initializeShell, setArtifactRoute, showView } from './shell.js';
+import { currentNavigation, initializeShell, setArtifactRoute, showView } from './shell.js';
 import { installConnectionState } from './connection-state.js';
 import { installDeepLinks } from './deep-links.js';
 import { formatRoute } from './routes.js';
@@ -101,7 +101,7 @@ async function connectSigned(administrator: boolean) {
   ]);
 }
 const report = installReportDialog(client);
-installSettings(client);
+const settings = installSettings(client);
 installPaywall();
 installTours();
 const downloadLink = installDownloadLink(client, () => selected);
@@ -144,9 +144,12 @@ const promotion = installPromotionPanel(client, run, () => {
   showView('catalog');
   run(() => list());
 });
-async function openArtifact(repo: string, id: string, name: string) {
+async function openArtifact(repo: string, id: string, knownName?: string) {
   clearSelection();
   const generation = ++selectionGeneration;
+  const navigation = currentNavigation();
+  const name = knownName ?? (await client.artifact(repo, id)).descriptor.name;
+  if (generation !== selectionGeneration || repo !== repository.value) return;
   const [a, page] = await Promise.all([
     client.annotations(repo, id),
     client.operations({ repository: repo, limit: 100 }),
@@ -177,10 +180,13 @@ async function openArtifact(repo: string, id: string, name: string) {
   element('editor-empty', HTMLDivElement).hidden = true;
   const route = formatRoute({ kind: 'artifact', repository: repo, id });
   setArtifactRoute(route);
-  showView('metadata', { route });
-  quietFeedback(output, 'revisionStatus', { revision: a.revision });
+  if (navigation === currentNavigation()) {
+    showView('metadata', { route });
+    quietFeedback(output, 'revisionStatus', { revision: a.revision });
+  }
   promotion.open(repo, id, operations);
   await summary.open(repo, id);
+  if (generation !== selectionGeneration) return;
   await attachments.open(repo, id, operations);
   if (generation === selectionGeneration) deletion.open(repo, id, operations.has('deleteArtifact'));
 }
@@ -225,6 +231,7 @@ function clearCatalog() {
   modules.clear();
   capacity.clear();
   report.clear();
+  settings.clear();
   management.clear();
   backups.clear();
   element('change-password', HTMLFormElement).hidden = true;
@@ -241,11 +248,9 @@ token.addEventListener('input', () => {
   clearCatalog();
 });
 const resetHistory = installAssetHistory(client, repository, token, openArtifact, run);
-const clearPackages = installPackageView(client, repository, token, run, async (id) => {
-  const repo = repository.value;
-  const artifact = await client.artifact(repo, id);
-  await openArtifact(repo, id, artifact.descriptor.name);
-});
+const clearPackages = installPackageView(client, repository, token, run, (id) =>
+  openArtifact(repository.value, id),
+);
 const administration = installAdministration(client, run);
 const userTokens = installUserTokens(client, run);
 async function list(after?: string) {
@@ -316,10 +321,7 @@ const deepLinks = installDeepLinks({
   run,
   connected: () => state.credential() !== 'none',
   isOpen: (repo, id) => selected?.repository === repo && selected.id === id,
-  open: async (repo, id) => {
-    const artifact = await client.artifact(repo, id);
-    await openArtifact(repo, id, artifact.descriptor.name);
-  },
+  open: openArtifact,
   reconnect: (repo) => {
     repository.value = repo;
     repository.dispatchEvent(new Event('input', { bubbles: true }));

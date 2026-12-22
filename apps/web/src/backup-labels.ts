@@ -87,5 +87,6 @@ export const reasonKeys: Readonly<Record<BackupRetentionReasonName, MessageKey>>
   weekly: 'backupReasonWeekly',
   monthly: 'backupReasonMonthly',
   pinned: 'backupReasonPinned',
+  deep: 'backupVerifyDeep',
   newest: 'backupReasonNewest',
 };

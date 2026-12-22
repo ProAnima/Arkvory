@@ -40,6 +40,10 @@ arkvoryctl tree pull 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 ./Game
 
 The parent folder must exist. A file inside the target is replaced in one step: it is written to a temporary file next to it, checked, and renamed. A program that reads the file sees either the old or the new version.
 
+Use a real directory as the target of `pull`, `verify` or `repair`. A symbolic link or junction at the root is rejected. When synchronizing or repairing, the CLI checks whether different spellings such as `Game` and `game` refer to the same entry on this volume. It corrects the spelling and rechecks the files. An unresolved alias stops the operation with `path_conflict`.
+
+If the process exits between the two directory renames, rerun `tree pull` or `tree repair` on the same host. For `./Game` the command first restores the missing directory from `.Game.arkvory-swap/previous`. Leave this directory in place. If the lock belongs to a running process, another host or an unknown owner, the command returns `state_locked`. Check the owner before retrying.
+
 ## Check a directory {#verify}
 
 ```bash

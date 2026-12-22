@@ -220,7 +220,11 @@ export class BackupAgent {
         return request.pointId;
       case 'retention': {
         if (!this.retention) throw this.missingVault();
-        const outcome = await this.retention.run(lease, cancellation);
+        const outcome = await this.retention.run(
+          lease,
+          cancellation,
+          request.retention ? { id: request.id, ...request.retention } : undefined,
+        );
         const bytes = BigInt(outcome.bytes);
         await this.deps.queue.progress(lease, request.id, {
           phase: 'done',

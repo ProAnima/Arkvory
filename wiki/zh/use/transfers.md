@@ -11,7 +11,7 @@ description: '发送和获取任意大小的文件，在中断后继续，检查
 
 ## 上传文件 {#upload}
 
-每次上传都执行相同的步骤。客户端计算整个文件的 SHA-256，并使用文件名、大小和校验和启动一个上传会话。它分片发送文件。当所有分片都到达后，服务器将它们组装起来，检查校验和，并将文件发布为不可变制品。
+常规分片上传的步骤如下。客户端计算整个文件的 SHA-256，并使用文件名、大小和校验和启动一个上传会话。它分片发送文件。当所有分片都到达后，服务器将它们组装起来，检查校验和，并将文件发布为不可变制品。
 
 ### 在控制台中 {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` 发送服务器没有的分片并完成上传。完整示例（包括在 Node.js 中进行哈希计算）见 [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js)。
+`resume` 发送服务器没有的分片并完成上传。如果扩展确认服务器已收到完整文件，且没有常规分片，SDK 会直接请求服务器校验并发布文件。完整示例（包括在 Node.js 中进行哈希计算）见 [TypeScript SDK](../protocols/sdk#upload-a-large-file-with-resume-node-js)。
 
 ### 使用 HTTP API {#upload-http}
 
@@ -95,6 +95,8 @@ curl -X POST "$ARKVORY/api/v1/repositories/releases/uploads/$ID/complete" \
 **控制台。** 在打开的标签页中，[[ui:pause]] 之后再次选择 [[ui:startUpload]]。关闭标签页后，请记下上传 ID。展开 [[ui:resumeTitle]]：上传运行时字段 [[ui:uploadId]] 会显示 ID。之后，选择相同的文件，在那里输入 ID 并选择 [[ui:startUpload]]。控制台会将分片与您的文件进行比较。如果文件不同，它会停止并告知您。[[ui:newUpload]] 会清除两个字段并开始新的上传。
 
 字段 [[ui:idempotency]] 是第二种恢复方式。控制台会自动填充它。相同的键与相同的文件会返回相同的会话，而不是第二个会话。
+
+即使该 ID 已发布，控制台也会核对仓库、文件名、大小和 SHA-256。成功后会清空文件选择、ID 和密钥。暂停或响应丢失时会保留这些信息以便重试。
 
 **arkvoryctl。** 使用相同的选项运行相同的命令。客户端在第一个请求之前，在源文件旁保存了检查点 `<file>.arkvory-upload.json`，或您在 `--state` 中指定的文件。要将相同的字节发布为新制品，请使用新的 `--state`。在 CI 中，请在重试之间保留源文件和状态文件夹。文件、服务器、仓库或选项发生变化会产生 `checkpoint_mismatch`（退出码 6）。
 

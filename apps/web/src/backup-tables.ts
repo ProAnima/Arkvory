@@ -237,25 +237,36 @@ function previewList(
   const title = node('h3');
   message(title, heading, { count: entries.length });
   const list = node('ul');
-  for (const entry of entries.slice(0, previewLimit)) {
-    const item = node('li');
-    const label = node('span');
-    const point = known.get(entry.id);
-    if (point) dateMessage(label, point.snapshotAt);
-    else message(label, 'backupPointShort', { id: entry.id.slice(0, 8) });
-    item.append(label, ...entry.reasons.map((reason) => node('span', reasonKeys[reason], 'badge')));
-    list.append(item);
-  }
-  if (entries.length > previewLimit) {
-    const more = node('li', undefined, 'hint');
-    more.textContent = '…';
-    list.append(more);
-  }
-  section.append(title, list);
+  const more = node('button', 'more', 'secondary');
+  more.type = 'button';
+  let offset = 0;
+  const appendPage = () => {
+    for (const entry of entries.slice(offset, offset + previewLimit)) {
+      const item = node('li');
+      const label = node('span');
+      const point = known.get(entry.id);
+      if (point) {
+        dateMessage(label, point.snapshotAt);
+        item.append(label);
+      }
+      const identifier = code(entry.id);
+      if (!point) message(identifier, 'backupPointShort', { id: entry.id });
+      item.append(
+        identifier,
+        ...entry.reasons.map((reason) => node('span', reasonKeys[reason], 'badge')),
+      );
+      list.append(item);
+    }
+    offset += previewLimit;
+    more.hidden = offset >= entries.length;
+  };
+  appendPage();
+  more.addEventListener('click', appendPage);
+  section.append(title, list, more);
   return section;
 }
 
-/** What apply would keep (with reasons) and remove now; advisory, apply decides again. */
+/** What apply would keep (with reasons) and remove now, bound to this exact removal list. */
 export function retentionDetails(
   preview: BackupRetentionPreviewResponse,
   points: readonly BackupPointResponse[],

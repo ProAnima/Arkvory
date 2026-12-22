@@ -72,6 +72,7 @@ function source(ids = []) {
   const head = () => s.feed.at(-1)?.sequence ?? '0';
   s.port = {
     changes: async (after) => ({
+      epoch: 'first',
       items: s.feed.filter((item) => BigInt(item.sequence) > BigInt(after)),
       head: head(),
       next: null,

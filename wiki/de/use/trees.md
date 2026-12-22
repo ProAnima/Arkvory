@@ -40,6 +40,10 @@ arkvoryctl tree pull 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 ./Game
 
 Der übergeordnete Ordner muss existieren. Eine Datei im Ziel wird in einem Schritt ersetzt: Sie wird in eine temporäre Datei daneben geschrieben, geprüft und umbenannt. Ein Programm, das die Datei liest, sieht entweder die alte oder die neue Version.
 
+Verwenden Sie für `pull`, `verify` und `repair` einen echten Zielordner. Symbolische Links oder Junctions als Wurzel sind unzulässig. Beim Synchronisieren und Reparieren prüft die CLI, ob Schreibweisen wie `Game` und `game` auf diesem Volume denselben Eintrag bezeichnen. Sie korrigiert die Schreibweise und prüft die Dateien erneut. Bei einem ungeklärten Alias bricht sie mit `path_conflict` ab.
+
+Endet der Prozess zwischen den beiden Umbenennungen, führen Sie `tree pull` oder `tree repair` auf demselben Rechner erneut aus. Für `./Game` stellt der Befehl zuerst den fehlenden Ordner aus `.Game.arkvory-swap/previous` wieder her. Lassen Sie diesen Ordner bestehen. Gehört die Sperre einem laufenden Prozess oder einem anderen Rechner oder ist der Besitzer unbekannt, erscheint `state_locked`. Prüfen Sie vor dem nächsten Versuch, wer die Sperre hält.
+
 ## Ein Verzeichnis prüfen {#verify}
 
 ```bash

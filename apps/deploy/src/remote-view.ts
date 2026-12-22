@@ -49,7 +49,9 @@ const copy = {
     error: 'Проверьте введённые данные и доступность сервера.',
     errors: {
       release:
-        'Не удалось получить стабильный релиз. Проверьте публикацию EXE/DEB/RPM и доступ GitHub token к репозиторию.',
+        'Не удалось получить или проверить стабильный выпуск. Проверьте доступ к GitHub, наличие установщика, release-inventory.json и release-inventory.json.sig.',
+      artifact:
+        'Не удалось проверить локальный комплект. Поместите установщик, release-inventory.json и release-inventory.json.sig одного выпуска в указанный каталог. Проверьте права чтения и свободное место для временной копии.',
       ssh: 'Не удалось подключиться по SSH. Проверьте адрес, порт, учётные данные и отпечаток ключа.',
       command:
         'Команда на сервере завершилась ошибкой. Проверьте права администратора, журналы установщика и состояние служб.',
@@ -127,7 +129,9 @@ const copy = {
     error: 'Check the input and server connectivity.',
     errors: {
       release:
-        'Could not fetch a stable release. Check published EXE/DEB/RPM assets and GitHub token repository access.',
+        'Could not download or verify a stable release. Check GitHub access and the published installer, release-inventory.json and release-inventory.json.sig.',
+      artifact:
+        'Could not verify the local files. Put the installer, release-inventory.json and release-inventory.json.sig from the same release in the selected directory. Check read access and free space for a temporary copy.',
       ssh: 'SSH connection failed. Check the address, port, credentials and server key fingerprint.',
       command:
         'A server command failed. Check administrative permissions, installer logs and service status.',

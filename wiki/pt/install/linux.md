@@ -33,8 +33,18 @@ O pacote nunca altera um cluster ou serviço PostgreSQL existente. O Arkvory ini
 
 ## Instalar o pacote {#install-package}
 
+**Verifique antes da instalação**
+
+O SHA-256 por si só não confirma o editor. Nas novas versões, a chave Ed25519 integrada verifica a assinatura `release-inventory.json.sig` do inventário `release-inventory.json`. A versão 0.8.0 não tem inventário assinado do conjunto completo.
+
+Coloque exatamente os 22 arquivos da versão em `RELEASE_DIR`. Em uma cópia separada e confiável do código do commit correspondente, execute `npm ci` e `npm run build`. Substitua `X.Y.Z` pela versão esperada sem `v` e `COMMIT` pelo identificador completo de 40 caracteres do commit. Se a verificação falhar, interrompa a instalação.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. Baixe o pacote para sua distribuição em [GitHub Releases](https://github.com/ProAnima/Arkvory/releases), junto com `native-linux.json` do mesmo release.
-2. Compare o SHA-256 do pacote com o valor em `native-linux.json`. Os pacotes não são assinados com uma chave de publicador, então essa verificação é a única prova do que você baixou.
+2. Compare o SHA-256 do pacote com o valor em `native-linux.json`.
 3. Instale o pacote. Mantenha o `./` na frente do nome do arquivo: ele informa ao gerenciador de pacotes que o arquivo é local. No Debian e Ubuntu:
 
 ```bash

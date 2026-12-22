@@ -19,6 +19,16 @@ Es gibt drei Wege, Arkvory unter Windows zu betreiben:
 
 ## Mit dem grafischen Installer installieren {#install-with-the-graphical-installer}
 
+**Vor der Installation prüfen**
+
+Der SHA-256-Wert allein bestätigt den Herausgeber nicht. Bei neuen Releases prüft der integrierte Ed25519-Schlüssel die Signatur `release-inventory.json.sig` des Verzeichnisses `release-inventory.json`. Für Version 0.8.0 gibt es kein signiertes Gesamtverzeichnis.
+
+Legen Sie genau die 22 Release-Dateien in `RELEASE_DIR` ab. Führen Sie in einem separaten, vertrauenswürdigen Checkout des passenden Commits `npm ci` und `npm run build` aus. Ersetzen Sie `X.Y.Z` durch die erwartete Version ohne `v` und `COMMIT` durch die vollständige 40-stellige Commit-ID. Brechen Sie bei einem Prüffehler ab.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. Laden Sie `Arkvory-Setup-x64.exe` von [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) herunter.
 2. Führen Sie die Datei aus. Das Setup öffnet sich in der Sprache von Windows. Auf seiner ersten Seite können Sie die Sprache und das Design ändern; weitere Fragen stellt es nicht. Der Link auf dieser Seite öffnet die Lizenzbedingungen, die Sie mit der Installation akzeptieren.
 3. Klicken Sie auf **Installieren** und bestätigen Sie die Abfrage der Benutzerkontensteuerung.

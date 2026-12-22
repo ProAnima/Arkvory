@@ -13,7 +13,7 @@ import { LANGUAGES, SYSTEM, isLanguage } from './languages.js';
 import { onViewOpen, openView } from './shell.js';
 import { aboutDetails, legalUrl, privacyUrl, productSiteUrl } from './about.js';
 import { forgetTours, setToursEnabled, toursEnabled } from './tour-controller.js';
-import { licenceBadge } from './licence-states.js';
+import { licenceSummary } from './licence-states.js';
 
 interface Installed {
   readonly version: string;
@@ -88,19 +88,30 @@ function installTourSettings() {
 }
 
 /** The licence state of Account and licence, in the brand's words, for administrators. */
-function showLicence(client: ArkvoryClient) {
-  const badge = element('settings-licence-state', HTMLElement);
-  badge.hidden = true;
-  if (element('settings-account', HTMLElement).hidden) return;
-  client.system.license().then(
-    ({ licenses }) => {
-      licenceBadge(badge, licenses[0]?.state);
-      badge.hidden = false;
-    },
-    () => {
-      badge.hidden = true;
-    },
-  );
+function installLicence(client: ArkvoryClient) {
+  const summary = element('settings-licence-state', HTMLElement);
+  let generation = 0;
+  const clear = () => {
+    generation++;
+    summary.hidden = true;
+    summary.replaceChildren();
+  };
+  const show = () => {
+    clear();
+    const current = generation;
+    if (element('settings-account', HTMLElement).hidden) return;
+    client.system.license().then(
+      (licences) => {
+        if (generation !== current || element('modules-nav', HTMLButtonElement).hidden) return;
+        licenceSummary(summary, licences);
+        summary.hidden = false;
+      },
+      () => {
+        // The link to the detailed page remains available for a retry.
+      },
+    );
+  };
+  return { clear, show };
 }
 
 /** About: version and channel for administrators, the product site in the console language. */
@@ -178,6 +189,7 @@ export function installSettings(client: ArkvoryClient) {
   installTheme();
   const syncTours = installTourSettings();
   const openAbout = installAbout(client);
+  const licence = installLicence(client);
   const sync = () => {
     language.value = currentChoice();
   };
@@ -199,7 +211,7 @@ export function installSettings(client: ArkvoryClient) {
     sync();
     syncTours();
     openAbout();
-    showLicence(client);
+    licence.show();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === ',' && (event.ctrlKey || event.metaKey) && !event.altKey) {
@@ -208,4 +220,10 @@ export function installSettings(client: ArkvoryClient) {
     }
   });
   sync();
+  return {
+    clear() {
+      licence.clear();
+      syncSections();
+    },
+  };
 }

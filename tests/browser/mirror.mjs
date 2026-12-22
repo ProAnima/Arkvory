@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { LocalBlobStore, PostgresCatalog } from '@proanima/arkvory-infrastructure';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
 
@@ -16,13 +17,17 @@ export async function exerciseMirror(browser, f) {
   const origin = await f.listen();
   const state = (sql) => f.catalog.pool.query(sql);
   await state(`INSERT INTO arkvory_mirror_state(repository, source, phase, cursor, head,
-      checked_at, synced_at) VALUES('releases', 'https://source.example|builds', 'following',
-      7, 7, now(), now())`);
+      checked_at, synced_at, source_epoch) VALUES('releases', 'https://source.example|builds', 'following',
+      7, 7, now(), now(), gen_random_uuid())`);
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     reducedMotion: 'reduce',
   });
+  // The status checks the worker's own database lock as well as its last saved position.
+  const worker = new PostgresCatalog(f.config.databaseUrl, f.config.capacityBytes, 2);
+  let closed = false;
   try {
+    await worker.claimStorage(await new LocalBlobStore(f.directory, 0).identity(), 'worker');
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -173,11 +178,17 @@ export async function exerciseMirror(browser, f) {
     assert.equal(await page.locator('#heading-upload').isVisible(), true);
     await page.locator('#mirror-state .help-trigger').hover();
     assert.match(await details.textContent(), /marked release in “builds”/);
+    await worker.close();
+    closed = true;
+    await page.clock.fastForward(20_000);
+    await page.locator('#mirror-state[data-state=failing]').waitFor();
+    assert.match(await problem.innerText(), /offline/);
     assert.deepEqual(errors, []);
     console.log(
       'PASS mirror: badge per sync state, source in the tooltip, reason and fix in view, entries set aside, Mirrors page refreshing by itself, 320px, RU/EN; import badge keeps uploads',
     );
   } finally {
+    if (!closed) await worker.close();
     await context.close();
   }
 }

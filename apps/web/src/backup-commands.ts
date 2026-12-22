@@ -89,7 +89,13 @@ export function applyRetention(session: BackupSession, ui: BackupUi) {
         details,
       );
       if (!confirmed || !session.active()) return;
-      await session.client.backup.applyRetention();
+      try {
+        await session.client.backup.applyRetention(preview);
+      } catch (error) {
+        if (!conflict(error)) throw error;
+        if (session.active()) showFailure(ui.pointsOutput, error, 'backupRetentionChanged');
+        return;
+      }
       if (!session.active()) return;
       feedback(ui.pointsOutput, 'backupRetentionQueued', {}, 'success');
       await session.refresh(false);

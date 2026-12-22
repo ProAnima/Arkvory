@@ -1312,8 +1312,8 @@
     "text": "復元ポイント"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "保持ルールでは、プランのタイムゾーンにおける直近N日間の各日の最新ポイントを残し、週と月についても同様に残します。さらに、固定されたポイントと最新のポイントも残ります。同じ日のほかのポイントは削除されるため、残す必要があるポイントは固定してください。"
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "保持処理はプランのタイムゾーンで日、週、月ごとに最新の検証済みポイントを選びます。固定したポイント、最新の検証済みポイントと最新の完全検証済みポイントは保護されます。"
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1838,6 +1838,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "対処方法"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "バックグラウンドサービスがミラーの鍵を読み取れません。ファイルが存在し、サービスアカウントに読み取り権限があるか確認してください。"
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "バックグラウンドサービスがオフラインです。サービスの状態とデータベース接続を確認してください。"
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "変更フィードの最終確認記録がないか、古くなっています。サービスログとソースへの接続を確認してください。"
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "先にソースを更新してください。このミラーには世代識別子付きの変更フィードが必要です。"
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3768,8 +3784,8 @@
     "text": "選択したファイルを読み取れないか、検証できませんでした。もう一度選択してください。"
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "ストリーミング保存には、HTTPS経由で接続したChromeまたはEdgeが必要です。ほかのクライアントでは、SDKを使ってダウンロードできます。"
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "このブラウザーではダウンロードしたファイルを保存できません。Chrome または Edge で HTTPS 経由でコンソールを開くか、arkvoryctl download または SDK を使用してください。"
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5155,6 +5171,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "有料モジュールが確認します。無料のコアはライセンスなしで動作します。"
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "アクティベーション数 {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "ライセンスで利用できる機能"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "インストール済みのモジュールと、各ライセンスの状態です。"
@@ -5862,5 +5886,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "保持条件が変更されました。確定する前にリストを再確認してください。"
   }
 }

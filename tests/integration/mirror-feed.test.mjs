@@ -24,7 +24,9 @@ const changes = async (f, query = '', headers = f.readerHeaders) => {
 
 test('the change feed lists publications, annotations, paths and stages in commit order', async (t) => {
   const f = await setup(t);
-  assert.deepEqual(await changes(f), { items: [], head: '0', next: null });
+  const { epoch, ...empty } = await changes(f);
+  assert.match(epoch, /^[0-9a-f-]{36}$/);
+  assert.deepEqual(empty, { items: [], head: '0', next: null });
   const first = await publish(f, 'first');
   const second = await publish(f, 'second');
   const change = (method, url, payload) =>
@@ -76,9 +78,11 @@ test('the change feed lists publications, annotations, paths and stages in commi
 
   // Pages follow `next`; the same cursor always gives the same continuation.
   const firstPage = await changes(f, '?limit=4');
+  assert.equal(firstPage.epoch, epoch);
   assert.equal(firstPage.items.length, 4);
   assert.equal(firstPage.next, firstPage.items.at(-1).sequence);
   const rest = await changes(f, `?after=${firstPage.next}&limit=4`);
+  assert.equal(rest.epoch, epoch);
   assert.deepEqual(
     [...firstPage.items, ...rest.items].map((item) => item.sequence),
     page.items.map((item) => item.sequence),

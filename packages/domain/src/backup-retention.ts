@@ -14,7 +14,7 @@ export const backupRetentionLimits: BackupRetentionPolicy = {
   monthly: 120,
 };
 
-export const retentionReasons = ['daily', 'weekly', 'monthly', 'pinned', 'newest'] as const;
+export const retentionReasons = ['daily', 'weekly', 'monthly', 'pinned', 'deep', 'newest'] as const;
 export type RetentionReason = (typeof retentionReasons)[number];
 
 export interface RetentionCandidate {
@@ -22,6 +22,9 @@ export interface RetentionCandidate {
   /** Snapshot time T, milliseconds: age and buckets are measured from T, not from the copy. */
   readonly snapshotAt: number;
   readonly pinned: boolean;
+  readonly verifiedAt: number | null;
+  readonly verifyError: string | null;
+  readonly deepVerifiedAt: number | null;
 }
 export interface RetentionPlan {
   /** Newest first; every kept point names why it stays. */
@@ -43,9 +46,8 @@ function newestFirst(a: RetentionCandidate, b: RetentionCandidate): number {
 /**
  * Each group keeps the newest point of each of its newest N distinct buckets in the plan time
  * zone; the groups are united, so 7/4/6 keeps at most 17 points and usually fewer. Pinned points
- * and the newest point are always kept, so at least one completed point survives whenever one
- * exists. Callers pass only healthy points of this source: a point that failed verification is
- * neither deleted nor allowed to displace a healthy one.
+ * and the newest verified point of each depth survive even a zero policy. A pending or failed
+ * point never enters either side of the decision, including the calendar buckets.
  */
 export function planRetention(
   points: readonly RetentionCandidate[],
@@ -53,12 +55,16 @@ export function planRetention(
   timezone: string,
 ): RetentionPlan {
   const clock = new ZoneClock(timezone);
-  const ordered = [...points].sort(newestFirst);
+  const ordered = points
+    .filter((point) => point.verifiedAt !== null && point.verifyError === null)
+    .sort(newestFirst);
   const reasons = new Map<string, Set<RetentionReason>>(
     ordered.map((point) => [point.id, new Set()]),
   );
   const newest = ordered[0];
   if (newest) reasons.get(newest.id)?.add('newest');
+  const deep = ordered.find((point) => point.deepVerifiedAt !== null);
+  if (deep && deep !== newest) reasons.get(deep.id)?.add('deep');
   for (const point of ordered) if (point.pinned) reasons.get(point.id)?.add('pinned');
   const buckets = new Map(
     ordered.map((point) => [point.id, calendarBuckets(clock, point.snapshotAt)]),

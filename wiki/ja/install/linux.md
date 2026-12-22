@@ -33,8 +33,18 @@ Dockerについては[Docker Compose](./docker)を参照してください。コ
 
 ## パッケージをインストールする {#install-package}
 
+**インストール前の検証**
+
+SHA-256 だけでは発行元を確認できません。新しいリリースでは、組み込みの Ed25519 リリース鍵で一覧 `release-inventory.json` の署名 `release-inventory.json.sig` を検証します。0.8.0 にはリリース全体の署名付き一覧がありません。
+
+`RELEASE_DIR` にはリリースの 22 ファイルだけを置きます。信頼できる別の作業ディレクトリで対象のコミットをチェックアウトし、`npm ci` と `npm run build` を実行します。`X.Y.Z` は先頭の `v` を除いた期待するバージョンに、`COMMIT` は 40 文字の完全なコミット ID に置き換えます。検証に失敗した場合はインストールを中止してください。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)から、ディストリビューションに合ったパッケージと、同じリリースの`native-linux.json`をダウンロードします。
-2. パッケージのSHA-256を`native-linux.json`の値と比較します。パッケージには発行元のキーによる署名がないため、この確認がダウンロードした内容を確かめる唯一の手段です。
+2. パッケージのSHA-256を`native-linux.json`の値と比較します。
 3. パッケージをインストールします。ファイル名の前の`./`は残してください。ローカルファイルであることをパッケージマネージャーに伝えます。DebianとUbuntuでは次を実行します。
 
 ```bash

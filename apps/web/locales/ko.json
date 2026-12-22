@@ -1312,8 +1312,8 @@
     "text": "복원 지점"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "보존 규칙은 계획 시간대 기준으로 최근 N일 동안 날짜마다 최신 지점을 하나씩 유지하며, 주와 월도 같은 방식으로 유지합니다. 고정된 지점과 가장 최신 지점도 유지됩니다. 같은 날의 다른 지점은 제거되므로 반드시 남겨야 하는 지점은 고정하세요."
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "보존 정책은 계획의 시간대를 기준으로 일별, 주별, 월별로 검증된 최신 지점을 선택합니다. 고정된 지점, 검증된 최신 지점과 전체 검증을 통과한 최신 지점은 보호됩니다."
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1838,6 +1838,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "해결 방법"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "백그라운드 서비스에서 미러 키를 읽을 수 없습니다. 파일이 있고 서비스 계정에 읽기 권한이 있는지 확인하세요."
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "백그라운드 서비스가 오프라인입니다. 서비스 상태와 데이터베이스 연결을 확인하세요."
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "변경 피드의 마지막 확인 기록이 없거나 오래되었습니다. 서비스 로그와 원본 연결을 확인하세요."
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "먼저 원본을 업데이트하세요. 이 미러에는 세대 식별자가 있는 변경 피드가 필요합니다."
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3768,8 +3784,8 @@
     "text": "선택한 파일을 읽거나 검증하지 못했습니다. 파일을 다시 선택하세요."
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "스트리밍 저장은 HTTPS로 접속한 Chrome 또는 Edge에서만 지원됩니다. 다른 클라이언트에서는 SDK로 다운로드할 수 있습니다."
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "이 브라우저에서는 다운로드한 파일을 저장할 수 없습니다. Chrome 또는 Edge에서 HTTPS로 콘솔을 열거나 arkvoryctl download 또는 SDK를 사용하세요."
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5155,6 +5171,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "유료 모듈이 이를 확인하며, 무료 코어는 라이선스 없이 작동합니다."
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "활성화 수 {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "라이선스에 포함된 기능"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "설치된 모듈과 모든 라이선스의 상태입니다."
@@ -5862,5 +5886,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "보존 조건이 변경되었습니다. 확인하기 전에 목록을 다시 검토하세요."
   }
 }

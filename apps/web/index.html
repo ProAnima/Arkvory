@@ -1946,6 +1946,7 @@
             </div>
             <p class="hint" data-i18n="metadataFilterHint" data-help="metadataFilterHelpLabel"></p>
           </details>
+          <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
           <div class="table catalog-table" tabindex="0" role="region" data-i18n-label="tableRegion">
             <table>
               <thead>
@@ -2103,6 +2104,7 @@
           <div class="section-heading">
             <span id="download-summary" aria-live="polite"></span>
           </div>
+          <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
           <details class="disclosure queue-settings">
             <summary data-i18n="downloadSettings">Queue settings</summary>
             <form id="download-policy" class="download-policy">
@@ -2513,6 +2515,7 @@ GET /api/v1/operations?repository=releases</code></pre>
                     ><textarea id="metadata" rows="7" spellcheck="false"></textarea>
                   </label>
                 </details>
+                <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
                 <div class="button-row">
                   <button id="annotation-save" class="primary" data-i18n="save">Save changes</button
                   ><button id="download" type="button" class="secondary" data-i18n="download">
@@ -3084,8 +3087,8 @@ GET /api/v1/operations?repository=releases</code></pre>
                     ><span data-i18n="settingsLicenceHint"
                       >Paid modules check it; the free core works without one.</span
                     >
+                    <div id="settings-licence-state" aria-live="polite" hidden></div>
                   </div>
-                  <span id="settings-licence-state" class="badge" hidden></span>
                 </div>
                 <div class="pa-row">
                   <div class="pa-row-text">

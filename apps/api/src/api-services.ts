@@ -139,6 +139,7 @@ export function createApiServices(
     options.mirrors ?? [],
     new PostgresMirrorState(catalog.pool),
     new PostgresMirrorConflicts(catalog.pool),
+    now,
   );
   return {
     jobs,

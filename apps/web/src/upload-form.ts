@@ -23,48 +23,60 @@ interface UploadFormDeps {
  */
 export function installUploadForm(deps: UploadFormDeps) {
   let stop: AbortController | undefined;
-  const uploadId = element('upload-id', HTMLInputElement),
+  const form = element('upload', HTMLFormElement),
+    uploadId = element('upload-id', HTMLInputElement),
+    key = element('idempotency', HTMLInputElement),
+    picker = element('file', HTMLInputElement),
     progress = element('progress', HTMLProgressElement),
     transferStatus = element('transfer-status', HTMLOutputElement);
   const uploadBusy = installUploadControls(() => stop !== undefined || deps.busyElsewhere());
   element('cancel', HTMLButtonElement).onclick = () => stop?.abort();
-  element('upload', HTMLFormElement).onsubmit = (event) => {
+  picker.addEventListener('change', () => {
+    progress.value = 0;
+    feedback(transferStatus, 'transferIdle');
+  });
+  form.onsubmit = (event) => {
     event.preventDefault();
     deps.run(async () => {
       if (stop) throw new UiError('uploadRunning');
-      const file = element('file', HTMLInputElement).files?.[0];
+      const file = picker.files?.[0];
       if (!file) throw new UiError('chooseFileError');
-      if (await exceedsServerLimit(deps.client, file.size)) throw new UiError('fileTooLarge');
       const repo = deps.repository.value;
       stop = new AbortController();
       uploadBusy(true);
       progress.max = Math.max(1, file.size);
       progress.value = 0;
       try {
+        if (await exceedsServerLimit(deps.client, file.size)) throw new UiError('fileTooLarge');
+        const sha256 = await hashFile(file, stop.signal, (bytes) => {
+          progress.value = bytes;
+          feedback(transferStatus, 'hashing');
+        });
+        const descriptor = {
+          name: file.name,
+          size: String(file.size),
+          sha256,
+          labels: [],
+          metadata: {},
+        };
         if (!uploadId.value) {
-          const sha256 = await hashFile(file, stop.signal, (bytes) => {
-            progress.value = bytes;
-            feedback(transferStatus, 'hashing');
-          });
-          const key = element('idempotency', HTMLInputElement);
           if (!key.value) key.value = crypto.randomUUID();
-          const upload = await deps.client.create(
-            repo,
-            key.value,
-            { name: file.name, size: String(file.size), sha256, labels: [], metadata: {} },
-            stop.signal,
-          );
+          const upload = await deps.client.create(repo, key.value, descriptor, stop.signal);
           uploadId.value = upload.id;
         }
         const result = await deps.client.resume(repo, uploadId.value, file, {
           signal: stop.signal,
+          prepared: { file, descriptor },
           onProgress: (bytes) => {
             progress.value = bytes;
             feedback(transferStatus, 'uploading', {
-              percent: Math.round((bytes / file.size) * 100),
+              percent: Math.round((bytes / Math.max(1, file.size)) * 100),
             });
           },
         });
+        // Only a confirmed publication consumes the file, ID and key. A pause or lost
+        // response must retain them for a retry of the same operation.
+        form.reset();
         progress.value = progress.max;
         feedback(transferStatus, 'published', { id: result.id }, 'success');
         try {
@@ -89,7 +101,7 @@ export function installUploadForm(deps: UploadFormDeps) {
   element('new-upload', HTMLButtonElement).onclick = () => {
     if (!stop) {
       uploadId.value = '';
-      element('idempotency', HTMLInputElement).value = '';
+      key.value = '';
       progress.value = 0;
       feedback(transferStatus, 'transferIdle');
     }

@@ -8,14 +8,26 @@ title: 명령줄(arkvoryctl)
 
 ## 설치 {#install}
 
-| 시스템                                       | 패키지                      | 설치 방법                                                                                                              |
-| -------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11, Windows Server 2019 이상(x64) | `Arkvory-CLI-Setup-x64.exe` | 실행하세요. 관리자 권한 없이 현재 사용자용으로 설치하며 `arkvoryctl`을 사용자 `PATH`에 추가합니다. 새 터미널을 여세요. |
-| Debian, Ubuntu(x64)                          | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                             |
-| Fedora, RHEL 호환(x64)                       | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                            |
-| Node.js 24가 있는 모든 시스템(예: CI 러너)   | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                         |
+| 시스템                                       | 패키지                      | SHA-256                  | 설치 방법                                                                                                              |
+| -------------------------------------------- | --------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11, Windows Server 2019 이상(x64) | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | 실행하세요. 관리자 권한 없이 현재 사용자용으로 설치하며 `arkvoryctl`을 사용자 `PATH`에 추가합니다. 새 터미널을 여세요. |
+| Debian, Ubuntu(x64)                          | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                             |
+| Fedora, RHEL 호환(x64)                       | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                            |
+| Node.js 24가 있는 모든 시스템(예: CI 러너)   | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                                         |
 
-네이티브 패키지에는 자체 Node.js가 포함되어 있습니다. 단일 파일 `arkvoryctl.mjs`에는 npm 의존성이 없습니다. 신뢰할 수 있는 `ProAnima/Arkvory` 릴리스에서 파일을 받고, 패키지의 SHA-256은 `native-win32.json` 또는 `native-linux.json`과, `arkvoryctl.mjs`의 SHA-256은 `release-checksums.json`과 비교하세요. 패키지는 게시자 인증서로 서명되어 있지 않으며, Windows에서는 SmartScreen이 경고할 수 있습니다. ARM64 패키지는 아직 제공되지 않습니다. 업데이트하려면 더 새로운 안정 릴리스를 설치하세요. 제거해도 프로필, 키 파일, 체크포인트는 유지됩니다.
+네이티브 패키지에는 자체 Node.js가 포함되어 있습니다. 단일 파일 `arkvoryctl.mjs`에는 npm 의존성이 없습니다. 신뢰할 수 있는 `ProAnima/Arkvory` 릴리스에서 파일을 다운로드하고 각 SHA-256을 해당 행의 목록과 비교하세요. ARM64 패키지는 아직 제공되지 않습니다. 업데이트하려면 더 새로운 안정 릴리스를 설치하세요. 제거해도 프로필, 키 파일, 체크포인트는 유지됩니다.
+
+**설치 전 확인**
+
+SHA-256만으로는 게시자를 확인할 수 없습니다. 새 릴리스에서는 내장된 Ed25519 릴리스 키로 `release-inventory.json` 목록의 서명 `release-inventory.json.sig`를 검증합니다. 0.8.0에는 릴리스 전체를 포괄하는 서명된 목록이 없습니다.
+
+`RELEASE_DIR`에는 릴리스 파일 22개만 넣으세요. 별도의 신뢰할 수 있는 작업 디렉터리에서 해당 커밋을 체크아웃한 후 `npm ci`와 `npm run build`를 실행하세요. `X.Y.Z`는 `v`를 제외한 예상 버전으로, `COMMIT`은 40자 전체 커밋 ID로 바꾸세요. 검증에 실패하면 설치를 중단하세요.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+패키지는 게시자 인증서로 서명되어 있지 않으며, Windows에서는 SmartScreen이 경고할 수 있습니다.
 
 ## 서버에 연결 {#connect-to-a-server}
 

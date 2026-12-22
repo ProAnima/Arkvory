@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { planGates, gateEntries, filesUnder } from './policy/inventory.mjs';
+import { integrationGroups } from './gates/integration-groups.mjs';
 import { runProcess } from './gates/process.mjs';
 import { lockGates } from './gates/lock.mjs';
 
@@ -22,25 +23,33 @@ function commandsFor(name, task, files) {
   if (task.commands) return task.commands;
   const entries = gateEntries(task, files);
   if (!entries.length) throw new Error(`No tests discovered in ${name}`);
-  if (task.kind === 'node-test')
-    return [
-      {
-        script: null,
-        args: [
-          '--test',
-          `--test-concurrency=${task.concurrency ?? 1}`,
-          '--test-timeout=180000',
-          '--test-reporter=spec',
-          '--test-reporter=junit',
-          '--test-reporter-destination=stdout',
-          `--test-reporter-destination=test-results/gates/${name}.xml`,
-          ...(name === 'unit'
-            ? ['--experimental-test-coverage', '--test-coverage-include=packages/*/dist/**/*.js']
-            : []),
-          ...entries,
-        ],
-      },
-    ];
+  if (task.kind === 'node-test') {
+    const groups =
+      name === 'integration'
+        ? integrationGroups(
+            entries,
+            process.env.ARKVORY_TEST_DATABASE_URL,
+            process.env.ARKVORY_TEST_EXTRA_DATABASES,
+          )
+        : [{ entries }];
+    return groups.map((group, index) => ({
+      script: null,
+      databaseUrl: group.url,
+      args: [
+        '--test',
+        `--test-concurrency=${task.concurrency ?? 1}`,
+        '--test-timeout=180000',
+        '--test-reporter=spec',
+        '--test-reporter=junit',
+        '--test-reporter-destination=stdout',
+        `--test-reporter-destination=test-results/gates/${name}${groups.length > 1 ? `-${index + 1}` : ''}.xml`,
+        ...(name === 'unit'
+          ? ['--experimental-test-coverage', '--test-coverage-include=packages/*/dist/**/*.js']
+          : []),
+        ...group.entries,
+      ],
+    }));
+  }
   if (task.kind === 'scenario') return entries.map((script) => ({ script, args: task.args ?? [] }));
   throw new Error(`Invalid gate kind: ${name}`);
 }
@@ -65,7 +74,8 @@ async function prerequisite(task) {
 async function execute(name, task, files, signal) {
   const deadline = Date.now() + task.timeoutSeconds * 1000;
   await prerequisite(task);
-  for (const command of commandsFor(name, task, files)) {
+  const commands = commandsFor(name, task, files);
+  async function run(command) {
     const npm = process.env.npm_execpath;
     if (command.script === '$npm' && (!npm || !isAbsolute(npm)))
       throw new Error(
@@ -80,8 +90,17 @@ async function execute(name, task, files, signal) {
     const args = command.script === null ? command.args.slice(1) : command.args;
     const remaining = deadline - Date.now();
     if (remaining <= 0) throw new Error(`Gate timeout: ${name}`);
-    await runProcess(script, args, { cwd: root, timeoutMs: remaining, signal });
+    const env = command.databaseUrl
+      ? { ...process.env, ARKVORY_TEST_DATABASE_URL: command.databaseUrl }
+      : process.env;
+    await runProcess(script, args, { cwd: root, timeoutMs: remaining, signal, env });
   }
+  if (name === 'integration' && commands.length > 1) {
+    // Retain the gate lock until all writers have stopped. Each group shares the original deadline.
+    const results = await Promise.allSettled(commands.map(run));
+    const failed = results.find((result) => result.status === 'rejected');
+    if (failed) throw failed.reason;
+  } else for (const command of commands) await run(command);
 }
 async function main(selection) {
   let release;

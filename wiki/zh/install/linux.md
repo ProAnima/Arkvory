@@ -33,8 +33,18 @@ description: '使用 .deb 或 .rpm 软件包在 Linux 上安装 Arkvory、启动
 
 ## 安装软件包 {#install-package}
 
+**安装前验证**
+
+仅凭 SHA-256 无法确认发布者身份。新版本使用内置的 Ed25519 发布密钥验证清单 `release-inventory.json` 的签名 `release-inventory.json.sig`。0.8.0 版没有整个发行包的签名清单。
+
+在 `RELEASE_DIR` 中仅放入该版本的 22 个发布文件。在单独的可信源码目录中检出相应的提交，运行 `npm ci` 和 `npm run build`。将 `X.Y.Z` 替换为不含 `v` 的预期版本号，将 `COMMIT` 替换为完整的 40 位提交 ID。验证失败时请停止安装。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. 从 [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) 下载适用于您的发行版的软件包，以及同一发行版的 `native-linux.json`。
-2. 将软件包的 SHA-256 与 `native-linux.json` 中的值比较。软件包未使用发布者密钥签名，因此此检查是您所下载内容的唯一证明。
+2. 将软件包的 SHA-256 与 `native-linux.json` 中的值比较。
 3. 安装软件包。请保留文件名前面的 `./`：它告诉软件包管理器该文件是本地文件。在 Debian 和 Ubuntu 上：
 
 ```bash

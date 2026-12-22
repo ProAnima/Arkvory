@@ -1,5 +1,6 @@
 import { chown, mkdir, readFile, stat, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import { readCatalogChangePage } from '@proanima/arkvory-contracts';
 import {
   CONTAINER_USER,
   atomicText,
@@ -118,7 +119,8 @@ export const fetchProbe: UpstreamProbe = async (upstream, source, secret) => {
       : null;
   if (typeof features !== 'object' || features === null || !('mirrorFeed' in features))
     throw new Error('The source is a release without the mirror change feed; update it first');
-  await call(`/api/v1/repositories/${source}/changes?limit=1`);
+  const page = readCatalogChangePage(await call(`/api/v1/repositories/${source}/changes?limit=1`));
+  if (!page.epoch) throw new Error('The source has no change feed epoch. Update the source first.');
 };
 
 interface Layout {
@@ -342,7 +344,7 @@ export async function configureMirror(
   probe: UpstreamProbe = fetchProbe,
   /** The uid of the Compose containers; tests that do not run as root pass their own. */
   containerUser = CONTAINER_USER,
-): Promise<'attached' | 'detached'> {
+): Promise<{ kind: 'attached'; stages: readonly string[] | undefined } | { kind: 'detached' }> {
   const paths = layout(root, state);
   const before: Snapshot = {
     runtime: await readFile(paths.runtime, 'utf8'),
@@ -398,7 +400,13 @@ export async function configureMirror(
     await services.stop();
     await services.start(state.current);
     await services.healthy();
-    return change.detach ? 'detached' : 'attached';
+    // Rotation may omit stages. Only the installed entry says which access mode is active.
+    return change.detach
+      ? { kind: 'detached' }
+      : {
+          kind: 'attached',
+          stages: next.find((entry) => entry.repository === change.repository)?.stages,
+        };
   } catch (error) {
     await restore(paths, tokens, join(root, mirrorsOverrideFile), before);
     await services.stop();

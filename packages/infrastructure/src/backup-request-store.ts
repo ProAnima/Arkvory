@@ -106,8 +106,8 @@ export class PostgresBackupRequests implements BackupRequestQueue, BackupJobLog,
   async enqueue(request: BackupRequestInput): Promise<BackupRequestReceipt> {
     const inserted = await this.pool.query<{ id: string }>(
       `INSERT INTO arkvory_backup_requests(id, kind, point_id, depth, idempotency_key,
-         requested_by, request_id, state)
-       SELECT $1, $2, $3, $4, $5, $6, $7, 'queued'
+         requested_by, request_id, retention_hash, state)
+       SELECT $1, $2, $3, $4, $5, $6, $7, $9, 'queued'
        WHERE (SELECT count(*) FROM arkvory_backup_requests WHERE state IN ('queued','running'))<$8
        ON CONFLICT (requested_by, kind, idempotency_key) DO NOTHING RETURNING id::text`,
       [
@@ -119,24 +119,35 @@ export class PostgresBackupRequests implements BackupRequestQueue, BackupJobLog,
         request.requestedBy.slice(0, 160),
         request.requestId?.slice(0, 128) ?? null,
         MAX_OPEN_BACKUP_REQUESTS,
+        request.retentionHash,
       ],
     );
     if (inserted.rows[0]) return { id: request.id, kind: request.kind, state: 'queued' };
+    const found = await this.receipt(request);
+    if (found) return found;
+    throw new ArkvoryError('capacity_exceeded', 'Too many backup requests are waiting', {
+      reason: 'queue_full',
+    });
+  }
+
+  async receipt(request: BackupRequestInput): Promise<BackupRequestReceipt | null> {
     const existing = await this.pool.query<{
       id: string;
+      retention_hash: string | null;
       point_id: string | null;
       state: BackupRequestState;
       capture_state: BackupJobState | null;
     }>(
-      `SELECT r.id::text, r.point_id::text, r.state, j.state AS capture_state
+      `SELECT r.id::text, r.point_id::text, r.state, r.retention_hash, j.state AS capture_state
        FROM arkvory_backup_requests r LEFT JOIN arkvory_backup_jobs j ON j.id=r.job_id
        WHERE r.requested_by=$1 AND r.kind=$2 AND r.idempotency_key=$3`,
       [request.requestedBy.slice(0, 160), request.kind, request.idempotencyKey],
     );
     const row = existing.rows[0];
-    if (!row)
-      throw new ArkvoryError('capacity_exceeded', 'Too many backup requests are waiting', {
-        reason: 'queue_full',
+    if (!row) return null;
+    if (request.kind === 'retention' && request.retentionHash !== row.retention_hash)
+      throw new ArkvoryError('conflict', 'Idempotency key was used for another preview', {
+        reason: 'idempotency_mismatch',
       });
     // A capture records its resulting point; only a verification names its target up front.
     if (request.kind === 'verify' && row.point_id !== request.pointId)
@@ -171,13 +182,16 @@ export class PostgresBackupRequests implements BackupRequestQueue, BackupJobLog,
         point_id: string | null;
         depth: VerifyDepth | null;
         attempts: number;
+        requested_by: string;
+        retention_hash: string | null;
+        decision_vault_id: string | null;
       }>(
         `UPDATE arkvory_backup_requests SET state='running', attempts=attempts+1,
           agent_generation=$1, started_at=COALESCE(started_at, clock_timestamp())
          WHERE id=(SELECT id FROM arkvory_backup_requests
            WHERE state='queued' OR (state='running' AND agent_generation<$1)
            ORDER BY created_at, id LIMIT 1 FOR UPDATE SKIP LOCKED)
-         RETURNING id::text, kind, point_id::text, depth, attempts`,
+         RETURNING id::text, kind, point_id::text, depth, attempts, requested_by, retention_hash, decision_vault_id::text`,
         [lease.generation],
       );
       const row = claimed.rows[0];
@@ -188,6 +202,9 @@ export class PostgresBackupRequests implements BackupRequestQueue, BackupJobLog,
         pointId: row.point_id,
         depth: row.depth,
         attempts: row.attempts,
+        ...(row.kind === 'retention' && row.requested_by !== AGENT_REQUESTER
+          ? { retention: { hash: row.retention_hash, decisionVaultId: row.decision_vault_id } }
+          : {}),
       };
     });
   }

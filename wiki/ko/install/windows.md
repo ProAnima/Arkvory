@@ -19,6 +19,16 @@ Windows에서 Arkvory를 실행하는 방법은 세 가지입니다.
 
 ## 그래픽 설치 프로그램으로 설치 {#install-with-the-graphical-installer}
 
+**설치 전 확인**
+
+SHA-256만으로는 게시자를 확인할 수 없습니다. 새 릴리스에서는 내장된 Ed25519 릴리스 키로 `release-inventory.json` 목록의 서명 `release-inventory.json.sig`를 검증합니다. 0.8.0에는 릴리스 전체를 포괄하는 서명된 목록이 없습니다.
+
+`RELEASE_DIR`에는 릴리스 파일 22개만 넣으세요. 별도의 신뢰할 수 있는 작업 디렉터리에서 해당 커밋을 체크아웃한 후 `npm ci`와 `npm run build`를 실행하세요. `X.Y.Z`는 `v`를 제외한 예상 버전으로, `COMMIT`은 40자 전체 커밋 ID로 바꾸세요. 검증에 실패하면 설치를 중단하세요.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)에서 `Arkvory-Setup-x64.exe`를 다운로드하세요.
 2. 파일을 실행하세요. Setup은 Windows 언어로 열립니다. 첫 페이지에서 언어와 테마를 바꿀 수 있으며, 그 밖에는 아무것도 묻지 않습니다. 이 페이지의 링크를 누르면 라이선스 조건이 열리며, 설치하면 이 조건에 동의하는 것입니다.
 3. **설치**를 클릭하고 사용자 계정 컨트롤(UAC) 메시지를 승인하세요.

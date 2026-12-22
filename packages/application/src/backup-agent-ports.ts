@@ -9,7 +9,11 @@ import type {
 import type { Cancellation } from './ports.js';
 import type { ReadableVault } from './backup-ports.js';
 import type { CaptureResult } from './backup-capture.js';
-import type { BackupPointRecord, StoredBackupPlan } from './backup-control-ports.js';
+import type {
+  BackupPointRecord,
+  RetentionFingerprint,
+  StoredBackupPlan,
+} from './backup-control-ports.js';
 
 /*
  * Ports of the supervised backup agent (ADR 0056). Every write takes the agent lease: the
@@ -31,6 +35,8 @@ export interface ClaimedRequest {
   readonly depth: VerifyDepth | null;
   /** Claims so far, this one included. */
   readonly attempts: number;
+  /** Absent on internal follow-ups. A manual request without a hash is never admissible. */
+  readonly retention?: { readonly hash: string | null; readonly decisionVaultId: string | null };
 }
 export interface RequestProgress {
   readonly phase: string;
@@ -86,7 +92,7 @@ export interface CatalogEntry {
   readonly manifest: BackupManifest;
   readonly newBytes: string;
 }
-export interface AgentCatalog {
+export interface AgentCatalog extends RetentionFingerprint {
   /**
    * Makes the catalog follow the vault: inserts `added`, marks `damaged` rows as failed
    * verification, and marks live rows of the vault outside `present` and `damaged` forgotten.
@@ -112,8 +118,15 @@ export interface AgentCatalog {
   known(vaultId: string): Promise<ReadonlySet<string>>;
   /** Rows marked forgotten: their deletion may be unfinished after a crash. */
   forgotten(vaultId: string): Promise<ReadonlySet<string>>;
-  /** Marks a point forgotten unless it is pinned; true when it is (now) forgotten. */
-  forget(lease: AgentLease, vaultId: string, pointId: string): Promise<boolean>;
+  /** Atomically fences the plan, pins and lease. With the marks, commit the manual request's
+   * vault id so a retry can finish it but never compute a second removal set. */
+  forget(
+    lease: AgentLease,
+    vaultId: string,
+    revision: number,
+    ids: readonly string[],
+    requestId?: string,
+  ): Promise<void>;
 }
 
 export interface VaultListing {
@@ -139,6 +152,8 @@ export interface MaintainedVault extends ReadableVault {
     previous: BackupManifest,
     cancellation: Cancellation,
   ): Promise<bigint>;
+  /** Checks the inventories before any new decision is committed. */
+  checkInventories(manifests: readonly BackupManifest[], cancellation: Cancellation): Promise<void>;
   /** COMMITTED first (the point disappears), then the directory; repeatable. */
   forget(pointId: string): Promise<void>;
   /**

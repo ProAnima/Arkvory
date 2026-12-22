@@ -19,6 +19,16 @@ WindowsでArkvoryを実行する方法は3つあります。
 
 ## グラフィカルインストーラーでインストールする {#install-with-the-graphical-installer}
 
+**インストール前の検証**
+
+SHA-256 だけでは発行元を確認できません。新しいリリースでは、組み込みの Ed25519 リリース鍵で一覧 `release-inventory.json` の署名 `release-inventory.json.sig` を検証します。0.8.0 にはリリース全体の署名付き一覧がありません。
+
+`RELEASE_DIR` にはリリースの 22 ファイルだけを置きます。信頼できる別の作業ディレクトリで対象のコミットをチェックアウトし、`npm ci` と `npm run build` を実行します。`X.Y.Z` は先頭の `v` を除いた期待するバージョンに、`COMMIT` は 40 文字の完全なコミット ID に置き換えます。検証に失敗した場合はインストールを中止してください。
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)から`Arkvory-Setup-x64.exe`をダウンロードします。
 2. ファイルを実行します。セットアップはWindowsの言語で開きます。最初のページでは言語とテーマを変更できます。それ以外は何も尋ねられません。このページのリンクからライセンス条項を開けます。インストールすると、この条項に同意したことになります。
 3. **インストール**をクリックし、ユーザー アカウント制御のメッセージを承認します。

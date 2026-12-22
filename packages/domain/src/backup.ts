@@ -38,6 +38,7 @@ export const backupFailureCodes = [
   'invalid_manifest',
   'lease_lost',
   'point_not_found',
+  'revision_mismatch',
   'schema_mismatch',
   'snapshot_lost',
   'storage_full',

@@ -45,6 +45,18 @@ test('every stop has words and a next step; a key or an authority comes with its
   assert.equal(mirrorReason(status({})), null);
   const refused = mirrorReason(status({ errorCode: 'unauthorized' }));
   assert.equal(refused.key, 'mirrorReasonUnauthorized');
+  for (const [errorCode, key] of [
+    ['mirror_key_unreadable', 'mirrorReasonKeyUnreadable'],
+    ['mirror_worker_offline', 'mirrorReasonOffline'],
+    ['mirror_stale', 'mirrorReasonStale'],
+    ['mirror_epoch_required', 'mirrorReasonEpoch'],
+  ]) {
+    const reason = mirrorReason(status({ errorCode }));
+    assert.equal(reason.key, key);
+    assert.ok(en[key] && ru[key]);
+    assert.equal(reason.command !== null, errorCode === 'mirror_key_unreadable');
+    assert.equal(mirrorState(status({ errorCode })), 'failing');
+  }
   assert.equal(
     refused.command,
     'arkvory configure --root <root> --mirror releases --mirror-token-file <key file>',

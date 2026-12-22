@@ -80,6 +80,7 @@ export class FleetPage {
     this.content = new FleetContent(client);
     this.pairing = new FleetPairingCard(client, () => this.refresh(this.generation));
     onViewOpen('fleet', () => {
+      if (this.nav.hidden) return;
       void this.refresh(this.generation);
       void this.pairing.open();
       this.settings.resume();

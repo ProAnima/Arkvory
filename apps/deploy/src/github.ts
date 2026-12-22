@@ -1,7 +1,8 @@
+import { nativeInventory } from './native-inventory.js';
 import { readFile } from 'node:fs/promises';
 import { record, parseRelease, version } from './model.js';
 import type { Release } from './model.js';
-import { ReleaseHttp } from './release-http.js';
+import { nativeInstallerLimit, ReleaseHttp, runtimeArchiveLimit } from './release-http.js';
 import { releaseKeys } from './release-keys.js';
 import { verifyReleaseSignature } from './release-signature.js';
 import type { ReleaseKey } from './release-signature.js';
@@ -73,8 +74,18 @@ export class GitHubReleases implements ReleaseSource {
       throw new Error('Release tag mismatch');
     return { release, archiveUrl: asset('arkvory-runtime.zip') };
   }
-  download(url: string, destination: string, sha256: string): Promise<void> {
-    return this.http.download(url, destination, sha256);
+  download(
+    url: string,
+    destination: string,
+    sha256: string,
+    kind: 'runtime' | 'native' = 'runtime',
+  ): Promise<void> {
+    return this.http.download(
+      url,
+      destination,
+      sha256,
+      kind === 'native' ? nativeInstallerLimit : runtimeArchiveLimit,
+    );
   }
   async native(platform: 'linux' | 'windows', name: string) {
     if (!['Arkvory-amd64.deb', 'Arkvory-x86_64.rpm', 'Arkvory-Setup-x64.exe'].includes(name))
@@ -94,20 +105,15 @@ export class GitHubReleases implements ReleaseSource {
         throw new Error('Missing release asset');
       return url;
     };
-    const manifest = record(
-      await this.json(asset(`native-${platform === 'windows' ? 'win32' : 'linux'}.json`), true),
+    if ((platform === 'windows') !== name.endsWith('.exe'))
+      throw new Error('Invalid native installer');
+    const { version: selected, hash } = nativeInventory(
+      await this.raw(asset('release-inventory.json')),
+      (await this.raw(asset('release-inventory.json.sig'))).toString('utf8'),
+      this.keys,
+      name,
     );
-    const files = record(manifest['files']),
-      hash = files[name];
-    const selected = version(String(manifest['version']));
-    if (
-      data['tag_name'] !== `v${selected}` ||
-      typeof hash !== 'string' ||
-      !/^[a-f0-9]{64}$/.test(hash) ||
-      typeof manifest['commit'] !== 'string' ||
-      !/^[a-f0-9]{40}$/.test(manifest['commit'])
-    )
-      throw new Error('Native release identity mismatch');
+    if (data['tag_name'] !== `v${selected}`) throw new Error('Native release identity mismatch');
     return { version: selected, hash, url: asset(name) };
   }
 }

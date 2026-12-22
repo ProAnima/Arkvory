@@ -136,7 +136,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 | -------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `mode`                           | `mirror` 或 `import`                                                                               |
 | `phase`                          | `pending`（worker 尚未开始）、`seeding`（首次填充）或 `following`                                  |
-| `caughtUp`                       | 保存的位置等于源的最新位置时为 `true`。首次填充结束之前为 `null`                                   |
+| `caughtUp`                       | 成功核对源的位置和世代后为 `true`。首次填充期间或等待确认时为 `null`。                             |
 | `checkedAt`、`syncedAt`          | worker 上次读取更改源的时间，以及上次追平的时间                                                    |
 | `copiedArtifacts`、`copiedBytes` | 到目前为止复制的总量（`copiedBytes` 是十进制字符串）                                               |
 | `conflicts`                      | 被搁置的源条目：`count`、`oldestAt` 以及 `sample` 中最多 10 个条目。参见[被搁置的条目](#conflicts) |
@@ -148,7 +148,11 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mirror_mismatch`         | 同一个制品 ID 在源上的内容不同。仓库镜像保留自己的文件。请调查该制品；在查明原因之前，不要删除任何一份副本                                                                                |
 | `mirror_source_changed`   | 该仓库已经保存了另一个源的副本。请分离它，或把新的源镜像到新的仓库中                                                                                                                      |
-| `mirror_source_behind`    | 源已被恢复或重新安装：仓库镜像所在位置上的更改并不是它在那里应用的更改。仓库镜像会重新读取源，追平之后该代码会清除。恢复后的源所缺少的文件会保留在仓库镜像上                              |
+| `mirror_source_behind`    | 源恢复后，即使最后一条记录相同，`epoch` 也会变化。镜像会重新读取目录并保留源中缺少的文件。如果升级前的游标没有世代标识，也会重新执行首次填充。                                            |
+| `mirror_key_unreadable`   | 后台服务无法读取镜像密钥。请检查文件是否存在，以及服务账户是否有读取权限。                                                                                                                |
+| `mirror_worker_offline`   | 后台服务已离线。请检查服务及其数据库连接。                                                                                                                                                |
+| `mirror_stale`            | 缺少上次变更流检查记录或记录已过期。请检查后台服务日志及与源的连接。                                                                                                                      |
+| `mirror_epoch_required`   | 请先更新源。此镜像需要带有世代标识符的变更流。                                                                                                                                            |
 | `mirror_delete_blocked`   | 源删除了一个镜像端无法删除的文件，因为这里仍有内容在使用它，例如引用或文件路径历史记录                                                                                                    |
 | `mirror_detached`         | 该仓库已被分离，并且有自己的更改。它永远不会再被同步。请把源镜像到一个新仓库中                                                                                                            |
 | `mirror_package_conflict` | 源的某个版本包含一个包版本，而此仓库以不同的字节内容保存着该包版本。该条目会被搁置，同步继续进行：参见[被搁置的条目](#conflicts)。早期版本的产品会在此停止                                |
@@ -183,7 +187,7 @@ worker 日志（`component` 为 `mirror`）包含 `mirror.started`、带有 `err
 
 - `arkvory_mirror_last_sync_timestamp_seconds`：仓库镜像上次追平的时间。
 - `arkvory_mirror_last_check_timestamp_seconds`：上次读取更改源的时间。
-- `arkvory_mirror_failing`：上一次尝试失败时为 1；仓库镜像重新读取已恢复的源时（`mirror_source_behind`）不为 1。
+- `arkvory_mirror_failing` — 步骤失败、后台服务离线或一小时未检查变更流时为 1。仅重新填充（`mirror_source_behind`）不表示失败。
 - `arkvory_mirror_conflicts`：[被搁置的条目](#conflicts)数量。
 
 现成的 Prometheus 规则是 `ArkvoryMirrorStale`（超过一小时未追平，并持续 15 分钟）和 `ArkvoryMirrorFailing`（失败持续 15 分钟）。参见[监控](./monitoring)。worker 尚未处理到的仓库镜像没有同步时间，因此在首次同步之前，过期规则不会触发。`ArkvoryMirrorConflicts` 在条目被搁置持续 30 分钟时发出警告。

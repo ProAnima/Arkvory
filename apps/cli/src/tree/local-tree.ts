@@ -159,6 +159,7 @@ export async function localSize(root: string, path: string): Promise<number | nu
 export async function localPaths(
   root: string,
   signal: AbortSignal,
+  required: ReadonlySet<string> = new Set(),
 ): Promise<{ readonly paths: readonly string[]; readonly temporary: readonly string[] }> {
   const paths: string[] = [];
   const temporary: string[] = [];
@@ -177,7 +178,12 @@ export async function localPaths(
     for (const item of items) {
       const absolute = join(directory, item.name);
       if (item.isDirectory()) pending.push(absolute);
-      else if (item.isFile() && TEMPORARY.test(item.name)) temporary.push(absolute);
+      else if (
+        item.isFile() &&
+        TEMPORARY.test(item.name) &&
+        !required.has(relativeTreePath(root, absolute))
+      )
+        temporary.push(absolute);
       else paths.push(relativeTreePath(root, absolute));
     }
   }

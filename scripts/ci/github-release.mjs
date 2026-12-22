@@ -99,12 +99,15 @@ export async function releasePreconditions(
   return { commit, tag: `v${version}`, warnings };
 }
 
-export function releaseNotes(version, evidence, acceptance) {
+export function releaseNotes(version, evidence, acceptance, signed = true) {
+  const signatures = signed
+    ? 'Verify release-inventory.json.sig and arkvory-release.json.sig before distribution.'
+    : 'Unsigned rehearsal. Do not distribute.';
   const ci = evidence.ci?.run
     ? `GitHub CI run ${evidence.ci.run.url} passed the complete merge gate for the same commit, including every gate local CI cannot run (listed below).`
     : 'GitHub CI coverage of the local gaps was NOT confirmed (rehearsal only; not releasable).';
   return [
-    `All release gates of local CI passed for this commit on the maintainer workstation. ${ci} The release is signed (arkvory-release.json.sig, latest.json). Review deployment notes and platform evidence before publishing; after publishing, approve the version for a channel in the hub.`,
+    `All release gates of local CI passed for this commit on the maintainer workstation. ${ci} ${signatures} Review deployment notes and platform evidence before publishing; after publishing, approve the version for a channel in the hub.`,
     '',
     `### Release gates (${version})`,
     '',

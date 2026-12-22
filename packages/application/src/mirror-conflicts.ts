@@ -101,7 +101,7 @@ export async function setAside(
 export async function retryConflicts(
   d: ConflictDependencies,
   apply: (entry: MirrorConflictEntry) => Promise<unknown>,
-): Promise<void> {
+): Promise<boolean> {
   const before = new Date(Date.parse(d.now()) - CONFLICT_RETRY_MS).toISOString();
   const due = await d.conflicts.due(d.repository, before, CONFLICT_RETRY_LIMIT);
   for (const conflict of due) {
@@ -115,4 +115,5 @@ export async function retryConflicts(
       await d.conflicts.resolve(d.repository, entry);
     });
   }
+  return due.length > 0;
 }

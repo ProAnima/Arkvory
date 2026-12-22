@@ -246,7 +246,6 @@ class BuildAttachments {
     const current = ui.file.files?.[0];
     if (!current) throw new UiError('chooseFileError');
     if (!selection.canUpload) throw new UiError('errorForbidden');
-    if (await exceedsServerLimit(this.client, current.size)) throw new UiError('fileTooLarge');
     this.pending ??= { file: current, key: crypto.randomUUID() };
     const attempt = this.pending;
     this.controller = new AbortController();
@@ -256,23 +255,25 @@ class BuildAttachments {
     ui.progress.max = Math.max(1, current.size);
     this.controls();
     try {
+      if (await exceedsServerLimit(this.client, current.size)) throw new UiError('fileTooLarge');
       if (!attempt.sha256) {
         feedback(ui.status, 'hashing');
         attempt.sha256 = await hashFile(attempt.file, signal, (bytes) => {
           if (visible()) ui.progress.value = bytes;
         });
       }
+      const descriptor = {
+        name: attempt.file.name,
+        size: String(attempt.file.size),
+        sha256: attempt.sha256,
+        labels: [],
+        metadata: {},
+      };
       if (!attempt.id) {
         const created = await this.client.create(
           selection.repository,
           attempt.key,
-          {
-            name: attempt.file.name,
-            size: String(attempt.file.size),
-            sha256: attempt.sha256,
-            labels: [],
-            metadata: {},
-          },
+          descriptor,
           signal,
         );
         attempt.id = created.id;
@@ -280,6 +281,7 @@ class BuildAttachments {
       }
       await this.client.resume(selection.repository, attempt.id, attempt.file, {
         signal,
+        prepared: { file: attempt.file, descriptor },
         onProgress: (bytes) => {
           if (!visible()) return;
           ui.progress.value = bytes;

@@ -1312,8 +1312,8 @@
     "text": "恢复点"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "保留规则会按计划所用时区，为最近 N 个本地日各保留最新的一个恢复点，周和月同理；此外还会保留已固定的恢复点和最新的恢复点。同一天的其他恢复点将被删除：必须保留的恢复点请固定。"
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "保留规则按计划时区选择每天、每周和每月最新的已验证恢复点。固定的恢复点、最新的已验证恢复点及最新的完整验证恢复点始终受保护。"
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1838,6 +1838,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "处理方法"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "后台服务无法读取镜像密钥。请检查文件是否存在，以及服务账户是否有读取权限。"
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "后台服务已离线。请检查服务及其数据库连接。"
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "缺少上次变更流检查记录或记录已过期。请检查后台服务日志及与源的连接。"
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "请先更新源。此镜像需要带有世代标识符的变更流。"
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3768,8 +3784,8 @@
     "text": "无法读取或验证所选文件。请重新选择该文件。"
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "流式保存需要通过 HTTPS 使用 Chrome 或 Edge。其他客户端可以通过 SDK 下载。"
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "此浏览器无法保存下载的文件。请在 Chrome 或 Edge 中通过 HTTPS 打开控制台，或使用 arkvoryctl download 或 SDK。"
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5155,6 +5171,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "付费模块会检查许可证；免费核心无需许可证即可使用。"
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "激活数 {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "已获许可的功能"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "已安装的模块以及每个许可证的状态。"
@@ -5862,5 +5886,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "保留条件已更改。请重新核对列表后再确认。"
   }
 }

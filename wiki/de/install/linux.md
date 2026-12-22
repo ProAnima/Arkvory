@@ -33,8 +33,18 @@ Das Paket ändert niemals einen vorhandenen PostgreSQL-Cluster oder -Dienst. Ark
 
 ## Das Paket installieren {#install-package}
 
+**Vor der Installation prüfen**
+
+Der SHA-256-Wert allein bestätigt den Herausgeber nicht. Bei neuen Releases prüft der integrierte Ed25519-Schlüssel die Signatur `release-inventory.json.sig` des Verzeichnisses `release-inventory.json`. Für Version 0.8.0 gibt es kein signiertes Gesamtverzeichnis.
+
+Legen Sie genau die 22 Release-Dateien in `RELEASE_DIR` ab. Führen Sie in einem separaten, vertrauenswürdigen Checkout des passenden Commits `npm ci` und `npm run build` aus. Ersetzen Sie `X.Y.Z` durch die erwartete Version ohne `v` und `COMMIT` durch die vollständige 40-stellige Commit-ID. Brechen Sie bei einem Prüffehler ab.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. Laden Sie das Paket für Ihre Distribution von [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) herunter, zusammen mit `native-linux.json` desselben Releases.
-2. Vergleichen Sie den SHA-256 des Pakets mit dem Wert in `native-linux.json`. Die Pakete sind nicht mit einem Herausgeberschlüssel signiert, daher ist diese Prüfung der einzige Nachweis dessen, was Sie heruntergeladen haben.
+2. Vergleichen Sie den SHA-256 des Pakets mit dem Wert in `native-linux.json`.
 3. Installieren Sie das Paket. Behalten Sie das `./` vor dem Dateinamen bei: Es sagt der Paketverwaltung, dass die Datei lokal ist. Unter Debian und Ubuntu:
 
 ```bash

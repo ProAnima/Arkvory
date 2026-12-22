@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "Просмотреть, что сохранят правила хранения копий",
-      "description": "Показывает, какие точки политика хранения сохранила бы, каждую с причинами (`daily`, `weekly`, `monthly`, `pinned`, `newest`), и какие удалила бы сейчас. Точки, не прошедшие проверку, не учитываются. Просмотр носит справочный характер: `requestBackupRetention` при запуске решает заново по состоянию хранилища."
+      "description": "В расчёт входят только проверенные точки. Агент защищает новейшую полностью проверенную точку (`deep`). Поле `previewHash` связывает хранилище, ревизию плана и список удаления. При значении null ручная очистка недоступна."
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "Запросить применение правил хранения копий",
-      "description": "Ставит в очередь задание хранения: агент забывает точки вне политики, а затем удаляет содержимое, которое не использует ни одна оставшаяся точка, поэтому место возвращается в хранилище только после завершения задания. Возвращает 202 с заданием; `Idempotency-Key` обязателен, и его повтор возвращает то же задание. Сначала посмотрите `previewBackupRetention`."
+      "description": "Передайте `previewHash` из `previewBackupRetention` в теле JSON и заголовок `Idempotency-Key`. HTTP 202 означает постановку в очередь. Изменение до отправки даёт HTTP 409, позднее изменение может завершить задание с `revision_mismatch`. Проверьте список заново."
     },
     "getSystemUpdates": {
       "en": {
@@ -1266,6 +1266,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "Меняется при восстановлении. Продолжайте с сохранённой позиции только в том же поколении ленты.",
     "Byte size, decimal string": "Размер в байтах, десятичная строка",
     "Bytes this point added to the vault.": "Байты, которые эта точка добавила в хранилище копий.",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "Текущие метки: из аннотации, если её заменяли, иначе из дескриптора загрузки",

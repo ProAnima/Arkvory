@@ -133,9 +133,9 @@ async function configureMirrors(root: string, state: Installation, options: Map<
   );
   report(
     'info',
-    outcome === 'attached'
-      ? stages
-        ? `${repository ?? ''} imports versions with stage ${stages.join(', ')}; it stays writable here`
+    outcome.kind === 'attached'
+      ? outcome.stages
+        ? `${repository ?? ''} imports versions with stage ${outcome.stages.join(', ')} and stays writable here`
         : `${repository ?? ''} is a mirror; the worker synchronizes it and clients can only read it`
       : `${detach ?? ''} is an ordinary repository again; its artifacts stay and accept writes`,
   );

@@ -228,7 +228,11 @@ async function captures(page, f, vault) {
     agent = startAgent(f, vault);
     await eventually(() => agent.has('backup.catalog.reconciled'), 'second rebuild');
     await page.locator('#backup-refresh').click();
-    await pointRow(page, third.pointId).waitFor();
+    const thirdRow = pointRow(page, third.pointId);
+    await thirdRow.waitFor();
+    // CLI points newly discovered in the vault cannot replace verified points until checked.
+    await thirdRow.getByRole('button', { name: 'Verify fully' }).click();
+    await thirdRow.locator('.backup-chip[data-verify=deep]').waitFor({ timeout: 30000 });
     return { agent, pinned: first.pointId, older: second.id, newest: third.pointId };
   } catch (error) {
     await agent.stop();
@@ -246,6 +250,7 @@ async function retention(page, f, points) {
   const lists = dialog.locator('.backup-retention-preview section');
   assert.match(await lists.nth(0).locator('h3').innerText(), /Removed: 1/);
   assert.match(await lists.nth(1).locator('h3').innerText(), /Kept: 2/);
+  assert.ok((await lists.nth(0).locator('li').first().innerText()).includes(points.older));
   const kept = await lists.nth(1).locator('li').allInnerTexts();
   assert.ok(
     kept.some((text) => /newest/.test(text) && /day/.test(text)),
@@ -259,6 +264,13 @@ async function retention(page, f, points) {
   await page.locator('#action-confirm-cancel').click();
   assert.equal(await dialog.isVisible(), false);
   assert.equal(await retentionRequests(), queued);
+  // A second operator changes the revision while the confirmation remains open.
+  await page.locator('#backup-retention').click();
+  await dialog.waitFor();
+  await savePlan(f, { minute: 16 });
+  await page.locator('#action-confirm-proceed').click();
+  await page.locator('#backup-points-status[data-i18n=backupRetentionChanged]').waitFor();
+  assert.equal(await retentionRequests(), queued);
   await page.locator('#backup-retention').click();
   await page.locator('#action-confirm-proceed').click();
   await page.locator('#backup-points-status[data-i18n=backupRetentionQueued]').waitFor();
@@ -271,10 +283,9 @@ async function retention(page, f, points) {
     (await api(f, 'GET', '/points')).body.items.map((point) => point.id),
     [points.newest, points.pinned],
   );
-  const newest = pointRow(page, points.newest);
-  await newest.getByRole('button', { name: 'Verify fully' }).click();
-  await page.locator('#backup-points-status[data-i18n=backupVerifyQueued]').waitFor();
-  await newest.locator('.backup-chip[data-verify=deep]').waitFor({ timeout: 30000 });
+  await pointRow(page, points.newest)
+    .locator('.backup-chip[data-verify=deep]')
+    .waitFor({ timeout: 30000 });
 }
 
 async function layouts(page, paths) {

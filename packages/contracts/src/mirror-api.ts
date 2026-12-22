@@ -13,6 +13,8 @@ export interface CatalogChangeResponse {
   readonly detail: string | null;
 }
 export interface CatalogChangePageResponse {
+  /** Absent on legacy servers. A cursor can only be resumed in the same epoch. */
+  readonly epoch?: string;
   readonly items: readonly CatalogChangeResponse[];
   /** Newest committed sequence of the repository when the page was read. */
   readonly head: string;
@@ -33,7 +35,8 @@ export type MirrorPhaseName = (typeof mirrorPhases)[number];
 export const mirrorSeedSteps = ['artifacts', 'packages', 'assets'] as const;
 /**
  * Synchronization of a mirrored repository (ADR 0058). `pending`: the worker has not started
- * it yet. `caughtUp`: the applied cursor equals the last source head seen; null while seeding.
+ * it yet. `caughtUp`: the live worker confirmed the current epoch and head without a stale check
+ * or failure; null before confirmation or while seeding.
  * Sequences are global journal numbers, so their difference is not a count of changes.
  * Times are ISO 8601 UTC; byte counts are decimal strings.
  */
@@ -153,7 +156,14 @@ export function readRepositoryMirror(value: unknown): RepositoryMirrorResponse {
 
 export function readCatalogChangePage(value: unknown): CatalogChangePageResponse {
   const page = record(value);
+  const epoch = page['epoch'] === undefined ? undefined : text(page['epoch']);
+  if (
+    epoch !== undefined &&
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(epoch)
+  )
+    throw new Error('Invalid change feed epoch');
   return {
+    ...(epoch === undefined ? {} : { epoch }),
     items: items(page['items']).map((entry) => {
       const change = record(entry);
       const detail = change['detail'];
@@ -299,6 +309,11 @@ export const mirrorPaths: Record<string, Record<string, unknown>> = {
                 type: 'object',
                 required: ['items', 'head', 'next'],
                 properties: {
+                  epoch: {
+                    type: 'string',
+                    format: 'uuid',
+                    description: 'Changes after restore. Resume a cursor only in the same epoch.',
+                  },
                   items: {
                     type: 'array',
                     items: {

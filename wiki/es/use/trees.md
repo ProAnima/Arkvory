@@ -40,6 +40,10 @@ arkvoryctl tree pull 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 ./Game
 
 La carpeta principal debe existir. Un archivo dentro del destino se reemplaza en un solo paso: se escribe en un archivo temporal junto a él, se comprueba y se renombra. Un programa que lea el archivo ve la versión antigua o la nueva.
 
+Use un directorio real como destino de `pull`, `verify` o `repair`. Se rechazan los enlaces simbólicos y las uniones en la raíz. Al sincronizar o reparar, la CLI comprueba si nombres como `Game` y `game` identifican la misma entrada en este volumen. Corrige las mayúsculas y minúsculas y vuelve a comprobar los archivos. Si no se puede resolver un alias, devuelve `path_conflict`.
+
+Si el proceso termina entre los dos cambios de nombre, repita `tree pull` o `tree repair` en el mismo equipo. Para `./Game`, el comando restaura primero el directorio ausente desde `.Game.arkvory-swap/previous`. Conserve este directorio. Si el bloqueo pertenece a un proceso activo, a otro equipo o a un propietario desconocido, el comando devuelve `state_locked`. Compruebe quién tiene el bloqueo antes de reintentar.
+
 ## Comprobar un directorio {#verify}
 
 ```bash

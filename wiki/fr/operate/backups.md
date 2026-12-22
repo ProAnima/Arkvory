@@ -161,14 +161,11 @@ Le plan suit ces règles :
 
 La rétention conserve le point de restauration le plus récent de chacun des N derniers jours locaux, de chacune des N dernières semaines ISO et de chacun des N derniers mois, comptés dans le fuseau horaire du plan. Les trois groupes sont réunis, donc 7, 4 et 6 conservent au plus 17 points, et souvent moins.
 
-La rétention conserve toujours :
+La rétention choisit le dernier point vérifié par jour, semaine et mois selon le fuseau du plan. Elle protège les points épinglés, le dernier point vérifié et le dernier point entièrement vérifié.
 
-- Les points épinglés.
-- Le point le plus récent, donc il reste toujours au moins un point.
+Les vérifications en attente ou en échec ne remplacent aucun point vérifié. Les points des autres installations restent intacts. Après reconstruction du catalogue, faites vérifier les points trouvés par l’agent.
 
-La rétention ne supprime jamais un point qui a échoué à la vérification, et ne touche jamais aux points d’une autre installation dans le même stockage des sauvegardes.
-
-Après chaque sauvegarde, l’agent met la rétention en file d’attente comme tâche distincte. Vous pouvez aussi sélectionner [[ui:backupRetentionApply]]. La console affiche d’abord quels points restent et lesquels sont supprimés. Une suppression est irréversible. L’agent supprime ensuite le point puis, après, les fichiers dont plus aucun point restant n’a besoin. Si le stockage des sauvegardes contient un point endommagé (un répertoire de point sans `COMMITTED` ou avec un manifeste invalide), la suppression s’arrête avec `invalid_manifest`. Laissez le stockage des sauvegardes tel quel, trouvez la cause, puis supprimez le répertoire endommagé à la main.
+Après chaque sauvegarde, l’agent met la rétention en file. Pour la lancer manuellement, choisissez [[ui:backupRetentionApply]] et vérifiez les identifiants. La suppression est définitive. L’agent termine les suppressions déjà consignées. Un manifeste invalide ou l’absence inattendue de `COMMITTED` bloque les nouvelles suppressions avec `invalid_manifest`. Conservez le stockage en l’état pendant l’enquête.
 
 La rétention des sauvegardes ne change pas la rétention des builds dans vos dépôts. Voir [Stockage](./storage).
 

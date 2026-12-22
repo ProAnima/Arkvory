@@ -1,10 +1,9 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
 import { GitHubReleases } from './github.js';
-import { record, version } from './model.js';
+import { localInstaller } from './remote-artifact.js';
+import { releaseKeys } from './release-keys.js';
 import { RemoteError } from './remote-model.js';
 import type { RemoteInput, RemoteTarget, RemoteOwner } from './remote-model.js';
 import { RemoteSsh, discoverHost } from './remote-ssh.js';
@@ -142,33 +141,14 @@ export class RemoteWorkflow {
     }
   }
   private async installer(target: RemoteTarget, directory: string) {
+    if (this.artifact)
+      return localInstaller(this.artifact, directory, target, this.lifecycle.signal, releaseKeys);
     const name = nativeAsset(target);
-    if (this.artifact) {
-      const manifest = record(
-        JSON.parse(
-          await readFile(
-            join(this.artifact, `native-${target.platform === 'windows' ? 'win32' : 'linux'}.json`),
-            'utf8',
-          ),
-        ),
-      );
-      const hash = record(manifest['files'])[name],
-        path = join(this.artifact, name);
-      const digest = createHash('sha256');
-      for await (const chunk of createReadStream(path, { signal: this.lifecycle.signal })) {
-        const bytes: unknown = chunk;
-        if (!(bytes instanceof Uint8Array)) throw new RemoteError('checksum');
-        digest.update(bytes);
-      }
-      if (typeof hash !== 'string' || digest.digest('hex') !== hash)
-        throw new RemoteError('checksum');
-      return { path, hash, version: version(String(manifest['version'])) };
-    }
     const github = new GitHubReleases(this.input.githubToken, this.lifecycle.signal);
     try {
       const source = await github.native(target.platform, name),
         path = join(directory, name);
-      await github.download(source.url, path, source.hash);
+      await github.download(source.url, path, source.hash, 'native');
       return { ...source, path };
     } catch {
       throw new RemoteError('release');

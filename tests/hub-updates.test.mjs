@@ -19,6 +19,7 @@ import {
 import { ReleaseHttpError } from '../apps/deploy/dist/release-http.js';
 import { signRelease } from '../apps/deploy/dist/release-signature.js';
 import { chooseRelease, hubClient } from '../apps/deploy/dist/staging.js';
+import { initialUpdateSnapshot, monitorUpdates } from '../apps/deploy/dist/update-monitor.js';
 import { removeTestDirectory } from './helpers.mjs';
 import { testKey } from './release-test-key.mjs';
 
@@ -51,15 +52,20 @@ async function fakeHub(t, key, { offer = '1.1.0', manifest = next } = {}) {
     'arkvory-runtime.zip': archive,
   };
   const seen = [];
+  const offers = new Map([
+    ['stable', offer],
+    ['beta', offer],
+  ]);
   const server = createServer((request, response) => {
     const url = new URL(request.url, 'http://hub');
     seen.push({ path: url.pathname, query: url.search, headers: request.headers });
     const update = /^\/v1\/arkvory\/update\/[^/]+\/[^/]+\/([^/]+)$/.exec(url.pathname);
     const download = /^\/v1\/arkvory\/download\/1\.1\.0\/([^/]+)$/.exec(url.pathname);
     const file = /^\/github\/([^/]+)$/.exec(url.pathname);
-    if (update && offer && update[1] !== offer) {
+    const version = offers.get(url.searchParams.get('channel'));
+    if (update && version && update[1] !== version) {
       response.writeHead(200, { 'content-type': 'application/json' });
-      response.end(JSON.stringify({ version: offer, platforms: {} }));
+      response.end(JSON.stringify({ version, platforms: {} }));
     } else if (update) response.writeHead(204).end();
     else if (download) response.writeHead(302, { location: `/github/${download[1]}` }).end();
     else if (file && files[file[1]]) response.writeHead(200).end(files[file[1]]);
@@ -69,7 +75,7 @@ async function fakeHub(t, key, { offer = '1.1.0', manifest = next } = {}) {
   await once(server, 'listening');
   t.after(() => server.close());
   const url = `http://127.0.0.1:${String(server.address().port)}`;
-  return { url, seen, files };
+  return { url, seen, files, offers };
 }
 const statisticsOn = (id) => ({ enabled: true, asked: '2026-12-01T10:00:00.000Z', installId: id });
 const client = (url, id = '6f1d2c3b-4a5e-4f60-8a7b-9c0d1e2f3a4b') => ({
@@ -100,6 +106,93 @@ test('the hub offers a version; its signed manifest and the archive are verified
   hub.seen.length = 0;
   await new HubReleases(client(hub.url, null), undefined, key.trusted).resolve(null, current);
   assert.equal(hub.seen[0].headers['x-install-id'], undefined);
+});
+
+const beforeWindow = '2026-12-10T02:55:00.000Z';
+const inWindow = '2026-12-10T03:01:00.000Z';
+
+/** Real channel settings, approval requests and signed manifests. Never start a deployment. */
+async function monitoredHub(t) {
+  const key = testKey();
+  const hub = await fakeHub(t, key);
+  const root = await mkdtemp(join(tmpdir(), 'arkvory-hub-monitor-'));
+  t.after(() => removeTestDirectory(root));
+  await mkdir(join(root, 'config'));
+  const state = { current, automatic: true, pin: null };
+  const initial = initialUpdateSnapshot(state, beforeWindow);
+  const applied = [];
+  const phases = [];
+  const channel = (name) => saveHubSettings(root, { ...defaultHub, url: hub.url, channel: name });
+  const poll = async (previous, at, request = null) => {
+    const connection = await hubClient(root);
+    const releases = new HubReleases(connection, undefined, key.trusted);
+    return monitorUpdates(
+      state,
+      previous,
+      request,
+      at,
+      {
+        save: async (snapshot) => phases.push(snapshot.phase),
+        resolve: async () => (await releases.resolve(null, current))?.release ?? current,
+        apply: async (...approval) => {
+          applied.push(approval);
+          return { ...state, current: next };
+        },
+      },
+      { channel: connection.settings.channel, statistics: false, statisticsAsked: null },
+    );
+  };
+  const checks = () => hub.seen.filter((r) => r.path.includes('/update/')).map((r) => r.query);
+  return { hub, initial, applied, phases, channel, poll, checks };
+}
+
+const applyOffer = (snapshot) => ({
+  kind: 'apply',
+  id: uuid,
+  expectedRevision: snapshot.revision,
+  version: snapshot.latest.version,
+  sha256: snapshot.latest.sha256,
+});
+
+test('a hub withdrawal (204) revokes a recent signed offer for the timer and the console', async (t) => {
+  const f = await monitoredHub(t);
+  await f.channel('stable');
+  const offered = await f.poll(f.initial, beforeWindow);
+  assert.deepEqual(offered.latest, {
+    version: next.version,
+    schema: next.schema,
+    sha256: next.archiveSha256,
+  });
+  f.hub.offers.delete('stable');
+  const timed = await f.poll(offered, inWindow);
+  assert.equal(timed.latest.version, current.version);
+  assert.equal(timed.checkedAt, inWindow);
+  const manual = await f.poll(offered, inWindow, applyOffer(offered));
+  assert.equal(manual.error, 'update_failed');
+  assert.equal(manual.latest.version, current.version);
+  assert.deepEqual(f.checks(), Array(3).fill('?channel=stable'));
+  assert.deepEqual(f.applied, []);
+  assert.ok(!f.phases.includes('updating'));
+});
+
+test('switching from beta to stable discards the queued beta approval and polls stable immediately', async (t) => {
+  const f = await monitoredHub(t);
+  f.hub.offers.delete('stable');
+  await f.channel('beta');
+  const beta = await f.poll(f.initial, beforeWindow);
+  assert.equal(beta.latest.version, next.version);
+  await f.channel('stable');
+  const stale = await f.poll(beta, '2026-12-10T02:56:00.000Z', applyOffer(beta));
+  assert.equal(stale.error, 'conflict');
+  assert.equal(stale.latest, null);
+  assert.equal(stale.checkedAt, null);
+  const stable = await f.poll(stale, '2026-12-10T02:57:00.000Z');
+  assert.equal(stable.channel, 'stable');
+  assert.equal(stable.latest.version, current.version);
+  await f.poll(stable, inWindow);
+  assert.deepEqual(f.checks(), ['?channel=beta', '?channel=stable']);
+  assert.deepEqual(f.applied, []);
+  assert.ok(!f.phases.includes('updating'));
 });
 
 test('nothing newer, a foreign signature or a mismatched manifest install nothing', async (t) => {

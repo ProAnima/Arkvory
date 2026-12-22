@@ -10,7 +10,7 @@ export interface UpdateMonitorPort {
   configure(automatic: boolean): Promise<void>;
   /** Stores an administrator's answer about statistics and returns what the hub settings hold. */
   statistics(enabled: boolean): Promise<HubView>;
-  apply(version: string, sha256: string): Promise<Installation>;
+  apply(version: string, sha256: string, schema: number, window?: string): Promise<Installation>;
 }
 export function initialUpdateSnapshot(state: Installation, now: string): UpdateSnapshot {
   return {
@@ -34,6 +34,7 @@ export interface HubView {
   readonly statistics: boolean;
   /** When an administrator answered the statistics question; null until someone did. */
   readonly statisticsAsked: string | null;
+  readonly source?: string;
   readonly channel: 'stable' | 'beta';
 }
 /** Called under the installation lock. Persist intent before any operation that can stop services. */
@@ -74,10 +75,22 @@ function synchronize(
 ): UpdateSnapshot {
   const snapshot = { ...previous, heartbeatAt: now };
   if (
+    snapshot.currentVersion !== state.current.version ||
+    snapshot.currentSchema !== state.current.schema ||
+    snapshot.pin !== state.pin ||
+    (hub &&
+      (snapshot.latest || snapshot.channel !== undefined || snapshot.source !== undefined) &&
+      (hub.channel !== snapshot.channel || hub.source !== snapshot.source))
+  ) {
+    snapshot.latest = null;
+    snapshot.checkedAt = null;
+  }
+  if (
     hub &&
     (snapshot.statistics !== hub.statistics ||
       snapshot.statisticsAsked !== hub.statisticsAsked ||
-      snapshot.channel !== hub.channel)
+      snapshot.channel !== hub.channel ||
+      snapshot.source !== hub.source)
   ) {
     // A change made on the host (configure) invalidates a console form that showed the old
     // value. Filling in fields a snapshot did not know yet (new installation, update from an
@@ -92,6 +105,7 @@ function synchronize(
   }
   if (
     snapshot.currentVersion !== state.current.version ||
+    snapshot.currentSchema !== state.current.schema ||
     snapshot.automatic !== state.automatic ||
     snapshot.pin !== state.pin
   ) {
@@ -106,6 +120,8 @@ function synchronize(
 function showHub(snapshot: UpdateSnapshot, hub: HubView) {
   snapshot.statistics = hub.statistics;
   snapshot.statisticsAsked = hub.statisticsAsked;
+  if (hub.source === undefined) delete snapshot.source;
+  else snapshot.source = hub.source;
   snapshot.channel = hub.channel;
 }
 /**
@@ -128,21 +144,24 @@ async function execute(
   now: string,
   port: UpdateMonitorPort,
 ) {
-  const save = () => port.save(snapshot);
   const due =
     snapshot.checkedAt === null || Date.parse(now) - Date.parse(snapshot.checkedAt) >= 6 * 3600000;
   try {
     if (request?.kind === 'statistics') {
       await answer(snapshot, request, port);
-      snapshot.error = null;
-      snapshot.phase = 'idle';
+      if (snapshot.error === 'conflict' || snapshot.error === 'update_failed') {
+        snapshot.error = null;
+        snapshot.phase = 'idle';
+      }
     } else if (request?.kind === 'configure') {
       await port.configure(request.automatic);
       await answer(snapshot, request, port);
       snapshot.automatic = request.automatic;
       snapshot.hourUTC = request.hourUTC;
-      snapshot.error = null;
-      snapshot.phase = 'idle';
+      if (snapshot.error === 'conflict' || snapshot.error === 'update_failed') {
+        snapshot.error = null;
+        snapshot.phase = 'idle';
+      }
     } else if (request?.kind === 'apply') {
       const candidate = snapshot.latest;
       if (
@@ -152,27 +171,14 @@ async function execute(
         snapshot.pin !== null
       )
         throw new Error('Release selection changed');
-      await applyRelease(snapshot, now, port);
-    } else {
-      if (request?.kind === 'check' || due) {
-        snapshot.phase = 'checking';
-        await save();
-        // Failed checks are also throttled; the last successful candidate stays visible as stale.
-        snapshot.checkedAt = now;
-        try {
-          const release = await port.resolve();
-          snapshot.latest = {
-            version: release.version,
-            schema: release.schema,
-            sha256: release.archiveSha256,
-          };
-          snapshot.error = null;
-          snapshot.phase = 'idle';
-        } catch {
-          snapshot.error = 'check_failed';
-          snapshot.phase = 'failed';
-        }
+      if (await refresh(snapshot, now, port)) {
+        if (!sameCandidate(candidate, snapshot.latest))
+          throw new Error('Release selection changed');
+        await applyRelease(snapshot, now, port);
       }
+    } else {
+      const candidate = snapshot.latest;
+      if (request?.kind === 'check' || due) await refresh(snapshot, now, port);
       const date = new Date(now),
         day = now.slice(0, 10);
       if (
@@ -184,8 +190,15 @@ async function execute(
         snapshot.lastAttemptDay !== day &&
         snapshot.latest &&
         newer(snapshot.latest.version, snapshot.currentVersion)
-      )
-        await applyRelease(snapshot, now, port);
+      ) {
+        if (!due && !(await refresh(snapshot, now, port))) return;
+        // A replaced offer must wait for another check. Never install it on this tick.
+        if (candidate && !sameCandidate(candidate, snapshot.latest)) {
+          snapshot.lastAttemptDay = day;
+          return;
+        }
+        await applyRelease(snapshot, now, port, now.slice(0, 13));
+      }
     }
   } catch (error) {
     snapshot.phase = 'failed';
@@ -196,12 +209,43 @@ async function execute(
         ? 'maintenance_required'
         : 'update_failed';
     if (isUnconfirmedTermination(error)) {
-      await save().catch(() => undefined);
+      await port.save(snapshot).catch(() => undefined);
       throw error;
     }
   }
 }
-async function applyRelease(snapshot: UpdateSnapshot, now: string, port: UpdateMonitorPort) {
+function sameCandidate(a: NonNullable<UpdateSnapshot['latest']>, b: UpdateSnapshot['latest']) {
+  return b !== null && a.version === b.version && a.schema === b.schema && a.sha256 === b.sha256;
+}
+
+async function refresh(snapshot: UpdateSnapshot, now: string, port: UpdateMonitorPort) {
+  snapshot.phase = 'checking';
+  snapshot.latest = null;
+  await port.save(snapshot);
+  snapshot.checkedAt = now;
+  try {
+    const release = await port.resolve();
+    snapshot.latest = {
+      version: release.version,
+      schema: release.schema,
+      sha256: release.archiveSha256,
+    };
+    snapshot.error = null;
+    snapshot.phase = 'idle';
+    return true;
+  } catch {
+    snapshot.error = 'check_failed';
+    snapshot.phase = 'failed';
+    return false;
+  }
+}
+
+async function applyRelease(
+  snapshot: UpdateSnapshot,
+  now: string,
+  port: UpdateMonitorPort,
+  window?: string,
+) {
   const latest = snapshot.latest;
   if (!latest || !newer(latest.version, snapshot.currentVersion))
     throw new Error('No newer release');
@@ -209,8 +253,10 @@ async function applyRelease(snapshot: UpdateSnapshot, now: string, port: UpdateM
   snapshot.error = null;
   snapshot.lastAttemptDay = now.slice(0, 10);
   await port.save(snapshot);
-  const installed = await port.apply(latest.version, latest.sha256);
+  const installed = await port.apply(latest.version, latest.sha256, latest.schema, window);
   snapshot.currentVersion = installed.current.version;
   snapshot.currentSchema = installed.current.schema;
+  snapshot.latest = null;
+  snapshot.checkedAt = null;
   snapshot.phase = 'idle';
 }

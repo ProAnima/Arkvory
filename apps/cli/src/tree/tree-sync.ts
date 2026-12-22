@@ -1,9 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { lstat, mkdir, readdir, rename, rm, rmdir, unlink } from 'node:fs/promises';
+import { lstat, mkdir, readdir, rm, unlink } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { CliError } from '../errors.js';
-import { isMissing } from '../local-files.js';
+import { exists, isMissing } from '../local-files.js';
 import { localDigest, localPaths, localSize, writeTreeFile } from './local-tree.js';
+import { alignTree } from './tree-spelling.js';
+import { promoteTree } from './tree-swap.js';
 import { placeInside } from './tree-paths.js';
 import type { SourceEntry, TreeSource } from './tree-source.js';
 
@@ -44,7 +46,7 @@ export async function compareTree(
     }
   }
   const known = new Set(source.entries.map((entry) => entry.path));
-  const { paths } = await localPaths(root, signal);
+  const { paths } = await localPaths(root, signal, known);
   const extra = paths.filter((path) => !known.has(path));
   return {
     report: { mode: source.mode, entries: source.entries.length, missing, mismatched, extra },
@@ -93,10 +95,15 @@ export async function writeEntries(
  * and reported; our leftover temporary files are removed.
  */
 export async function repairTree(source: TreeSource, root: string, signal: AbortSignal) {
+  if (!(await exists(root))) await mkdir(root, { mode: 0o755 });
+  await alignTree(root, source.entries, signal);
   const { report, differing } = await compareTree(source, root, signal);
   await writeEntries(source, root, differing, signal);
-  for (const file of (await localPaths(root, signal)).temporary)
-    await unlink(file).catch(() => undefined);
+  const required = new Set(source.entries.map((entry) => entry.path));
+  const local = await checkedNames(root, signal, required);
+  for (const file of local.temporary) await unlink(file).catch(() => undefined);
+  if ((await compareTree(source, root, signal)).differing.length)
+    throw new CliError('checksum_mismatch', 5);
   return {
     ...shown(report),
     repaired: differing.length,
@@ -126,12 +133,29 @@ export function shown(report: TreeReport) {
  * are removed (a link is removed itself, never what it points to). Directories stay.
  */
 export async function syncTree(source: TreeSource, root: string, signal: AbortSignal) {
+  await alignTree(root, source.entries, signal);
   const { report, differing } = await compareTree(source, root, signal);
-  // Extra files first: one of them may stand where an entry needs a directory.
-  for (const path of report.extra) await unlink(join(root, ...path.split('/')));
+  // Only a file blocking a required directory has to go before the writes.
+  const parents = new Set<string>();
+  for (const entry of differing) {
+    for (let cut = entry.path.indexOf('/'); cut >= 0; cut = entry.path.indexOf('/', cut + 1))
+      parents.add(entry.path.slice(0, cut));
+  }
+  for (const path of report.extra) {
+    signal.throwIfAborted();
+    if (parents.has(path)) await unlink(join(root, ...path.split('/')));
+  }
   await writeEntries(source, root, differing, signal);
-  for (const file of (await localPaths(root, signal)).temporary)
-    await unlink(file).catch(() => undefined);
+  const required = new Set(source.entries.map((entry) => entry.path));
+  const local = await checkedNames(root, signal, required);
+  for (const path of local.paths) {
+    signal.throwIfAborted();
+    if (!required.has(path)) await unlink(join(root, ...path.split('/')));
+  }
+  for (const file of local.temporary) await unlink(file);
+  const checked = await compareTree(source, root, signal);
+  if (checked.differing.length || checked.report.extra.length)
+    throw new CliError('checksum_mismatch', 5);
   return {
     mode: source.mode,
     entries: report.entries,
@@ -165,16 +189,7 @@ export async function extractTree(source: TreeSource, root: string, signal: Abor
   try {
     await writeEntries(source, staging, source.entries, signal);
     signal.throwIfAborted();
-    let previous: string | null = null;
-    if (!(await emptyTarget(root))) {
-      previous = join(dirname(root), `.${basename(root)}.arkvory-old-${randomUUID()}`);
-      await rename(root, previous);
-    } else
-      await rmdir(root).catch((error: unknown) => {
-        if (!isMissing(error)) throw error;
-      });
-    await rename(staging, root);
-    if (previous !== null) await rm(previous, { recursive: true, force: true });
+    await promoteTree(staging, root);
   } catch (error) {
     await rm(staging, { recursive: true, force: true });
     throw error;
@@ -184,4 +199,11 @@ export async function extractTree(source: TreeSource, root: string, signal: Abor
     entries: source.entries.length,
     fetchedBytes: String(source.fetched()),
   };
+}
+/** Never prune an unresolved alias, even one that looks like a temporary file. */
+async function checkedNames(root: string, signal: AbortSignal, required: ReadonlySet<string>) {
+  const local = await localPaths(root, signal, required);
+  const remaining = new Set(local.paths);
+  for (const path of required) if (!remaining.has(path)) throw new CliError('path_conflict', 6);
+  return local;
 }

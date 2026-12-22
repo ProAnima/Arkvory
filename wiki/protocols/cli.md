@@ -8,14 +8,26 @@ title: Command line (arkvoryctl)
 
 ## Install {#install}
 
-| System                                               | Package                     | How to install                                                                                                                         |
-| ---------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11, Windows Server 2019+ (x64)            | `Arkvory-CLI-Setup-x64.exe` | Run it. It installs for the current user, without administrator rights, and adds `arkvoryctl` to the user `PATH`. Open a new terminal. |
-| Debian, Ubuntu (x64)                                 | `Arkvory-CLI-amd64.deb`     | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                             |
-| Fedora, RHEL-compatible (x64)                        | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                            |
-| Any system with Node.js 24 (for example a CI runner) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                         |
+| System                                               | Package                     | SHA-256                  | How to install                                                                                                                         |
+| ---------------------------------------------------- | --------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11, Windows Server 2019+ (x64)            | `Arkvory-CLI-Setup-x64.exe` | `native-win32.json`      | Run it. It installs for the current user, without administrator rights, and adds `arkvoryctl` to the user `PATH`. Open a new terminal. |
+| Debian, Ubuntu (x64)                                 | `Arkvory-CLI-amd64.deb`     | `native-linux.json`      | `sudo apt install ./Arkvory-CLI-amd64.deb`                                                                                             |
+| Fedora, RHEL-compatible (x64)                        | `Arkvory-CLI-x86_64.rpm`    | `native-linux.json`      | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                            |
+| Any system with Node.js 24 (for example a CI runner) | `arkvoryctl.mjs`            | `release-checksums.json` | `node ./arkvoryctl.mjs --help`                                                                                                         |
 
-The native packages include their own Node.js. The single file `arkvoryctl.mjs` has no npm dependencies. Take the files from a trusted release of `ProAnima/Arkvory` and compare the SHA-256 of a package with `native-win32.json` or `native-linux.json`, and of `arkvoryctl.mjs` with `release-checksums.json`. The packages are not signed with a publisher certificate, and on Windows SmartScreen may warn. ARM64 packages are not available yet. To update, install a newer stable release. Uninstalling keeps your profiles, key files and checkpoints.
+The native packages include their own Node.js. The single file `arkvoryctl.mjs` has no npm dependencies. Get the files from a trusted `ProAnima/Arkvory` release and compare each SHA-256 with the inventory in its row. ARM64 packages are not available yet. To update, install a newer stable release. Uninstalling keeps your profiles, key files and checkpoints.
+
+**Verify before installing**
+
+SHA-256 alone cannot identify the publisher. For new releases the built-in Ed25519 release key verifies `release-inventory.json.sig` against `release-inventory.json`. Version 0.8.0 has no signed inventory for the full release.
+
+Put exactly the 22 release files in `RELEASE_DIR`. In a separate trusted checkout of the matching commit, run `npm ci` and `npm run build`. Replace `X.Y.Z` with the expected version without `v` and `COMMIT` with the full 40-character commit ID. Stop if verification fails.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
+The packages are not signed with a publisher certificate, and on Windows SmartScreen may warn.
 
 ## Connect to a server {#connect-to-a-server}
 

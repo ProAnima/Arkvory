@@ -166,8 +166,18 @@ export class BackupControl {
     return this.request(principal, 'verify', key, id, 'deep');
   }
 
-  applyRetention(principal: Principal, key: unknown): Promise<BackupRequestReceipt> {
-    return this.request(principal, 'retention', key, null, null);
+  async applyRetention(
+    principal: Principal,
+    key: unknown,
+    previewHash: unknown,
+  ): Promise<BackupRequestReceipt> {
+    requireBackupPermission(principal, 'backup.manage');
+    if (typeof previewHash !== 'string' || !/^[a-f0-9]{64}$/.test(previewHash))
+      throw new ArkvoryError('invalid_input', 'Expected the hash from retention preview', {
+        reason: 'validation',
+        details: [{ field: '/previewHash', problem: 'format' }],
+      });
+    return this.request(principal, 'retention', key, null, null, previewHash);
   }
 
   async jobs(principal: Principal, query: BackupPageQuery): Promise<BackupPage<BackupJobRecord>> {
@@ -194,18 +204,25 @@ export class BackupControl {
     return point;
   }
 
-  /** The plan apply would follow now; points that failed verification are not candidates. */
-  async retentionPreview(principal: Principal): Promise<RetentionPlan> {
+  async retentionPreview(principal: Principal) {
     requireBackupPermission(principal, 'backup.read');
+    return this.preview();
+  }
+
+  private async preview(): Promise<RetentionPlan & { readonly previewHash: string | null }> {
     const [vault, plan] = await Promise.all([
       this.deps.status.currentVault(),
       this.deps.plans.read(),
     ]);
-    if (!vault) return { keep: [], delete: [] };
-    const points = (await this.deps.catalog.live(vault)).filter(
-      (point) => point.verifyError === null,
+    if (!vault) return { keep: [], delete: [], previewHash: null };
+    const points = await this.deps.catalog.live(vault);
+    const decision = planRetention(points, plan.retention, plan.timezone);
+    const previewHash = this.deps.catalog.retentionHash(
+      vault,
+      plan.revision,
+      decision.delete.map(({ id }) => id),
     );
-    return planRetention(points, plan.retention, plan.timezone);
+    return { ...decision, previewHash };
   }
 
   private async request(
@@ -214,9 +231,10 @@ export class BackupControl {
     key: unknown,
     pointId: string | null,
     depth: VerifyDepth | null,
+    retentionHash: string | null = null,
   ): Promise<BackupRequestReceipt> {
     requireBackupPermission(principal, 'backup.manage');
-    return this.deps.requests.enqueue({
+    const request = {
       id: this.deps.next(),
       kind,
       pointId,
@@ -224,6 +242,15 @@ export class BackupControl {
       idempotencyKey: requireBackupRequestKey(key),
       requestedBy: principal.id,
       requestId: principal.requestId ?? null,
-    });
+      retentionHash,
+    };
+    if (kind === 'retention' && retentionHash !== (await this.preview()).previewHash) {
+      const existing = await this.deps.requests.receipt(request);
+      if (existing) return existing;
+      throw new ArkvoryError('conflict', 'Retention preview changed; preview again', {
+        reason: 'revision_mismatch',
+      });
+    }
+    return this.deps.requests.enqueue(request);
   }
 }

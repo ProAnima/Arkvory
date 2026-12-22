@@ -6,6 +6,9 @@ import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import { once } from 'node:events';
+import { randomUUID } from 'node:crypto';
+import { SdkMirrorSource } from '../apps/worker/dist/mirror-source.js';
+import { readCatalogChangePage } from '@proanima/arkvory-contracts';
 import { configureMirror, fetchProbe, upstreamOrigin } from '../apps/deploy/dist/mirror-setup.js';
 import { removeTestDirectory } from './helpers.mjs';
 
@@ -60,7 +63,7 @@ test('attaching checks the source with the key, writes the mirror and restarts',
       probes.push(args);
     },
   );
-  assert.equal(outcome, 'attached');
+  assert.deepEqual(outcome, { kind: 'attached', stages: undefined });
   assert.deepEqual(probes, [['https://arkvory.example', 'releases', key]]);
   const mirrorsFile = join(root, 'config/mirrors/mirrors.json');
   assert.equal((await json(join(root, 'config/runtime.json'))).ARKVORY_MIRRORS_FILE, mirrorsFile);
@@ -75,7 +78,9 @@ test('attaching checks the source with the key, writes the mirror and restarts',
   assert.equal((await readFile(join(root, 'config/mirrors/releases.token'), 'utf8')).trim(), key);
   assert.deepEqual(control.calls, ['stop', 'start', 'healthy']);
   // Detaching keeps the data and removes the setting, the key and the variable.
-  assert.equal(await configureMirror(root, state, { detach: 'releases' }, services()), 'detached');
+  assert.deepEqual(await configureMirror(root, state, { detach: 'releases' }, services()), {
+    kind: 'detached',
+  });
   assert.equal((await json(join(root, 'config/runtime.json'))).ARKVORY_MIRRORS_FILE, undefined);
   await assert.rejects(readFile(join(root, 'config/mirrors/releases.token')), { code: 'ENOENT' });
 });
@@ -200,7 +205,14 @@ test('the probe asks the source for the mirror feed with the key and never echoe
     response.writeHead(200, { 'content-type': 'application/json' });
     if (request.url === '/api/v1/capabilities')
       return response.end(JSON.stringify({ features: mode === 'old' ? {} : { mirrorFeed: true } }));
-    response.end(JSON.stringify({ items: [], head: '0', next: null }));
+    response.end(
+      JSON.stringify({
+        items: [],
+        head: '0',
+        next: null,
+        epoch: mode === 'legacy' ? undefined : randomUUID(),
+      }),
+    );
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   t.after(() => new Promise((done) => server.close(done)));
@@ -218,6 +230,15 @@ test('the probe asks the source for the mirror feed with the key and never echoe
   });
   mode = 'old';
   await assert.rejects(fetchProbe(origin, 'releases', key), /without the mirror change feed/);
+  mode = 'legacy';
+  const legacy = { items: [], head: '0', next: null };
+  assert.deepEqual(readCatalogChangePage(legacy), legacy);
+  assert.throws(() => readCatalogChangePage({ ...legacy, epoch: 'bad' }), /epoch/);
+  await assert.rejects(fetchProbe(origin, 'releases', key), /epoch/);
+  const source = new SdkMirrorSource(origin, 'releases', () => key, new AbortController().signal);
+  await assert.rejects(source.changes('0', { throwIfAborted() {} }), {
+    code: 'mirror_epoch_required',
+  });
 });
 
 test('a source with a self-signed certificate is reached only with its authority', async (t) => {
@@ -229,7 +250,7 @@ test('a source with a self-signed certificate is reached only with its authority
       JSON.stringify(
         request.url?.startsWith('/api/v1/capabilities')
           ? { features: { mirrorFeed: true } }
-          : { items: [], head: '0', next: null },
+          : { items: [], head: '0', next: null, epoch: randomUUID() },
       ),
     );
   });
@@ -259,7 +280,10 @@ test('a source with a self-signed certificate is reached only with its authority
 
   const authority = join(root, 'source-ca.pem');
   await writeFile(authority, certificate.cert);
-  assert.equal(await configureMirror(root, state, change(authority), services()), 'attached');
+  assert.equal(
+    (await configureMirror(root, state, change(authority), services())).kind,
+    'attached',
+  );
   const stored = join(root, 'config/mirrors/ca.pem');
   assert.equal((await json(join(root, 'config/runtime.json'))).ARKVORY_MIRRORS_CA_FILE, stored);
   assert.equal(await readFile(stored, 'utf8'), certificate.cert);
@@ -268,14 +292,20 @@ test('a source with a self-signed certificate is reached only with its authority
   const both = join(root, 'other-ca.pem');
   await writeFile(both, other.cert + certificate.cert);
   const second = { ...change(both), repository: 'builds' };
-  assert.equal(await configureMirror(root, state, second, services()), 'attached');
+  assert.equal((await configureMirror(root, state, second, services())).kind, 'attached');
   const bundle = await readFile(stored, 'utf8');
   assert.equal(bundle.split('-----BEGIN CERTIFICATE-----').length - 1, 2, 'each one once');
   assert.ok(bundle.includes(certificate.cert.trim()) && bundle.includes(other.cert.trim()));
   // The authorities go with the last mirror.
-  assert.equal(await configureMirror(root, state, { detach: 'releases' }, services()), 'detached');
+  assert.equal(
+    (await configureMirror(root, state, { detach: 'releases' }, services())).kind,
+    'detached',
+  );
   assert.equal(await readFile(stored, 'utf8'), bundle);
-  assert.equal(await configureMirror(root, state, { detach: 'builds' }, services()), 'detached');
+  assert.equal(
+    (await configureMirror(root, state, { detach: 'builds' }, services())).kind,
+    'detached',
+  );
   assert.equal((await json(join(root, 'config/runtime.json'))).ARKVORY_MIRRORS_CA_FILE, undefined);
   await assert.rejects(readFile(stored), { code: 'ENOENT' });
 });
@@ -287,7 +317,7 @@ test('a new key needs only the repository: source and stages stay, the mode neve
   const rotated = join(root, 'rotated.key');
   await writeFile(rotated, 'arkvory_' + 'r'.repeat(40));
   const probes = [];
-  await configureMirror(
+  const result = await configureMirror(
     root,
     state,
     { repository: 'releases', tokenFile: rotated },
@@ -296,6 +326,7 @@ test('a new key needs only the repository: source and stages stay, the mode neve
       probes.push(args);
     },
   );
+  assert.deepEqual(result, { kind: 'attached', stages: ['release'] });
   assert.deepEqual(probes, [['https://arkvory.example', 'releases', 'arkvory_' + 'r'.repeat(40)]]);
   const [entry] = (await json(join(root, 'config/mirrors/mirrors.json'))).mirrors;
   assert.deepEqual(entry.stages, ['release'], 'still an import, not a read-only mirror');
@@ -329,14 +360,17 @@ test('several repositories or all are detached with one restart', async (t) => {
       ok,
     );
   const control = services();
-  assert.equal(await configureMirror(root, state, { detach: 'a, b' }, control), 'detached');
+  assert.equal((await configureMirror(root, state, { detach: 'a, b' }, control)).kind, 'detached');
   assert.deepEqual(control.calls, ['stop', 'start', 'healthy']);
   assert.deepEqual(
     (await json(join(root, 'config/mirrors/mirrors.json'))).mirrors.map((m) => m.repository),
     ['c'],
   );
   await assert.rejects(configureMirror(root, state, { detach: 'c,x' }, services()), /x is not/);
-  assert.equal(await configureMirror(root, state, { detach: 'all' }, services()), 'detached');
+  assert.equal(
+    (await configureMirror(root, state, { detach: 'all' }, services())).kind,
+    'detached',
+  );
   assert.equal((await json(join(root, 'config/runtime.json'))).ARKVORY_MIRRORS_FILE, undefined);
   for (const repository of ['a', 'b', 'c'])
     await assert.rejects(readFile(join(root, `config/mirrors/${repository}.token`)), {

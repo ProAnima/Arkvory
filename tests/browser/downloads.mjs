@@ -34,12 +34,81 @@ try {
   const address = await f.listen(),
     page = await context.newPage(),
     errors = [];
+  for (const missing of ['picker', 'storage', 'locks']) {
+    const touch = missing === 'storage';
+    const unavailable = touch
+      ? await browser.newPage({
+          viewport: { width: 390, height: 844 },
+          isMobile: true,
+          hasTouch: true,
+        })
+      : await context.newPage();
+    const activate = (button) => (touch ? button.tap() : button.press('Enter'));
+    const requests = [];
+    unavailable.on('request', (request) => {
+      if (request.url().includes('/content')) requests.push(request.url());
+    });
+    await unavailable.addInitScript((missing) => {
+      if (missing === 'picker')
+        Object.defineProperty(window, 'showSaveFilePicker', { value: undefined });
+      else Object.defineProperty(navigator, missing, { value: {} });
+    }, missing);
+    await unavailable.goto(`${address}/console/`);
+    await chooseLanguage(unavailable, 'en');
+    await fillKey(unavailable, f.headers.authorization.slice(7));
+    await activate(unavailable.locator('#connect-submit'));
+    await unavailable.locator('#artifacts button').first().waitFor();
+    const hint = unavailable.locator('#catalog-panel [data-i18n=saveUnsupported]');
+    assert.equal(await hint.isVisible(), true, missing);
+    assert.match(await hint.innerText(), /arkvoryctl download/);
+    assert.equal(
+      await unavailable.locator('#artifacts [data-i18n=download]').first().isDisabled(),
+      true,
+    );
+    await activate(unavailable.locator('#artifacts button').first());
+    await unavailable.locator('#editor').waitFor();
+    assert.equal(
+      await unavailable.locator('#editor [data-i18n=saveUnsupported]').isVisible(),
+      true,
+    );
+    assert.equal(await unavailable.locator('#download').isDisabled(), true);
+    if (touch) {
+      assert.equal(
+        await unavailable.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
+      await unavailable.evaluate(() => (location.hash = '#/downloads'));
+      await unavailable.locator('#downloads-panel').waitFor();
+    } else await unavailable.locator('[data-nav=downloads]').press('Enter');
+    assert.equal(
+      await unavailable.locator('#downloads-panel [data-i18n=saveUnsupported]').isVisible(),
+      true,
+    );
+    assert.equal(await unavailable.locator('#downloads-restore').isDisabled(), true);
+    if (missing === 'picker') {
+      await unavailable.evaluate(() => (document.documentElement.style.zoom = '200%'));
+      assert.match(
+        await unavailable.locator('#downloads-panel').ariaSnapshot(),
+        /arkvoryctl download/,
+      );
+      assert.equal(
+        await unavailable.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
+    }
+    assert.deepEqual(requests, []);
+    await unavailable.close();
+  }
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('dialog', (dialog) => dialog.accept());
   // Use real OPFS handles for final destinations; bypass only the OS file picker.
   await page.addInitScript(() => {
     let sequence = 0;
     window.showSaveFilePicker = async () => {
+      if (window.cancelSave) {
+        window.cancelSave = false;
+        throw new DOMException('Cancelled', 'AbortError');
+      }
       const root = await navigator.storage.getDirectory();
       const file = await root.getFileHandle(`test-destination-${sequence++}`, { create: true });
       const writer = await file.createWritable();
@@ -53,7 +122,23 @@ try {
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
   await page.locator('#artifacts button').first().click();
-  await page.locator('#download').click();
+  // Keyboard presses can target a hidden element while annotations and permissions load.
+  await page.locator('#editor #download').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#download').isEnabled(), true);
+  assert.equal(await page.locator('#editor [data-i18n=saveUnsupported]').isVisible(), false);
+  await page.evaluate(() => (window.cancelSave = true));
+  await page.locator('#download').press('Enter');
+  await page.waitForFunction(() => window.cancelSave === false);
+  assert.equal(await page.locator('#download-rows tr').count(), 0);
+  assert.equal(await page.locator('#editor').isVisible(), true);
+  // Limit this test origin's real OPFS quota below a segment, then release space and retry.
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Storage.overrideQuotaForOrigin', { origin: address, quotaSize: 1024 ** 2 });
+  await page.locator('#download').press('Enter');
+  await page.locator('#download-rows [data-i18n=downloadDiskFull]').waitFor({ timeout: 15000 });
+  await cdp.send('Storage.overrideQuotaForOrigin', { origin: address });
+  await cdp.detach();
+  await page.locator('#download-rows button[data-i18n=downloadResume]').press('Enter');
   await page.getByRole('cell', { name: '8 MiB written', exact: true }).waitFor({ timeout: 15000 });
   await page
     .locator('#download-rows tr')
@@ -182,8 +267,29 @@ try {
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
   await page.locator('[data-nav=catalog]').click();
-  await page.locator('#artifacts button').first().click();
-  await page.locator('[data-nav=downloads]').click();
+  // Hold a real annotation request until the user has left the catalog. A late response
+  // should prepare the selection for Metadata without pulling focus out of Downloads.
+  const release = Promise.withResolvers();
+  await page.route(
+    '**/annotations',
+    async (route) => {
+      await release.promise;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  try {
+    const loading = page.waitForRequest('**/annotations');
+    await page.locator('#artifacts button').first().click();
+    await loading;
+    await page.locator('[data-nav=downloads]').click();
+    await page.locator('#downloads-pause').focus();
+  } finally {
+    release.resolve();
+  }
+  await page.locator('#editor:not([hidden])').waitFor({ state: 'attached' });
+  assert.equal(await page.evaluate(() => location.hash), '#/downloads');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-pause');
   // Hold an empty queue, enqueue two selected files, then cancel only waiting entries.
   await page.locator('#downloads-pause').click();
   for (let i = 0; i < 2; i++) {
@@ -246,6 +352,7 @@ try {
     await fillKey(other, f.headers.authorization.slice(7));
     await other.locator('#connect-submit').click();
     await other.locator('#artifacts button').first().click();
+    await other.locator('#editor').waitFor();
     await other.locator('[data-nav=downloads]').click();
     await other.locator('#downloads-pause').click();
     await other.locator('[data-nav=metadata]').click();
@@ -277,7 +384,7 @@ try {
   await next.close();
   assert.deepEqual(errors, []);
   console.log(
-    'PASS browser download: real HTTP/OPFS, pause/reload, identity-isolated recovery, Range resume, verified commit, clearing waiting, RU/EN, light/dark, 390px/1440px',
+    'PASS browser download: missing APIs, picker cancel, OPFS quota and retry, pause/reload, identity-isolated recovery, Range resume, verified commit, clearing waiting, RU/EN, light/dark, 390px/1440px',
   );
 } finally {
   await browser.close();

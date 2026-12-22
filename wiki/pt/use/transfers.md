@@ -11,7 +11,7 @@ Um upload exige as ações `upload.create`, `upload.read`, `upload.write` e `upl
 
 ## Envie um arquivo {#upload}
 
-Todo upload segue as mesmas etapas. O cliente calcula o SHA-256 do arquivo inteiro e inicia uma sessão de upload com nome, tamanho e soma de verificação. Envia o arquivo em partes. Quando todas chegam, o servidor as monta, verifica a soma e publica o arquivo como artefato imutável.
+O upload padrão em partes funciona assim. O cliente calcula o SHA-256 do arquivo inteiro e inicia uma sessão de upload com nome, tamanho e soma de verificação. Envia o arquivo em partes. Quando todas chegam, o servidor as monta, verifica a soma e publica o arquivo como artefato imutável.
 
 ### No console {#upload-console}
 
@@ -48,7 +48,7 @@ const artifact = await releases.uploads.resume(session.id, file, {
 });
 ```
 
-`resume` envia as partes ausentes no servidor e conclui o upload. O exemplo completo, com cálculo do hash no Node.js, está em [SDK TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
+`resume` envia as partes ausentes no servidor e conclui o upload. Se uma extensão confirmar que o servidor recebeu o arquivo inteiro e não houver partes comuns, o SDK solicita diretamente a verificação e a publicação pelo servidor. O exemplo completo, com cálculo do hash no Node.js, está em [SDK TypeScript](../protocols/sdk#upload-a-large-file-with-resume-node-js).
 
 ### Com a API HTTP {#upload-http}
 
@@ -95,6 +95,8 @@ A sessão mantém suas partes após uma falha. Para continuar, forneça ao clien
 **Console.** Na aba aberta, selecione [[ui:startUpload]] novamente após [[ui:pause]]. Depois de fechar a aba, guarde o ID do upload. Expanda [[ui:resumeTitle]]: [[ui:uploadId]] mostra o ID durante o upload. Depois, escolha o mesmo arquivo, informe o ID e selecione [[ui:startUpload]]. O console compara as partes com seu arquivo. Se diferirem, ele para e avisa. [[ui:newUpload]] limpa ambos os campos e inicia um novo upload.
 
 O campo [[ui:idempotency]] é outra forma de retomar. O console o preenche sozinho. A mesma chave com o mesmo arquivo retorna a mesma sessão, em vez de criar outra.
+
+Mesmo para um ID já publicado, o console verifica o repositório, o nome, o tamanho e o SHA-256 do arquivo. Após o sucesso, limpa a seleção do arquivo, o ID e a chave. Em caso de pausa ou perda da resposta, mantém esses dados para nova tentativa.
 
 **arkvoryctl.** Execute o mesmo comando com as mesmas opções. Antes da primeira solicitação, o cliente salvou um checkpoint `<file>.arkvory-upload.json` junto ao arquivo de origem, ou no arquivo informado em `--state`. Para publicar os mesmos bytes como novo artefato, use um novo `--state`. Em CI, mantenha o arquivo de origem e a pasta de estado entre tentativas. Alterar arquivo, servidor, repositório ou opções resulta em `checkpoint_mismatch` (código de saída 6).
 

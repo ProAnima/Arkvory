@@ -262,6 +262,10 @@ td .backup-secondary {
   list-style: none;
   font-size: var(--text-sm);
 }
+.backup-retention-preview code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .backup-retention-preview li {
   display: flex;
   flex-wrap: wrap;

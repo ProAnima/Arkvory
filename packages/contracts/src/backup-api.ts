@@ -127,7 +127,9 @@ const status = object({
     }),
   },
 });
+const previewHash = { type: 'string', pattern: '^[a-f0-9]{64}$' };
 const preview = object({
+  previewHash: nullable(previewHash),
   keep: {
     type: 'array',
     items: object({
@@ -219,10 +221,18 @@ export const backupPaths = {
   '/api/v1/backup/retention/preview': {
     get: {
       summary: 'Points the retention policy keeps (with reasons) and deletes now',
-      responses: { '200': json('Advisory: apply decides again from the vault.', preview) },
+      responses: {
+        '200': json(
+          'Pass previewHash to apply. A changed vault, revision or deletion list invalidates it.',
+          preview,
+        ),
+      },
     },
   },
   '/api/v1/backup/retention/apply': {
-    post: queued('Queue retention: forget points outside the policy, then prune unused content'),
+    post: {
+      ...queued('Queue retention: forget points outside the policy, then prune unused content'),
+      requestBody: body(object({ previewHash })),
+    },
   },
 };

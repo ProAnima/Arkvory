@@ -68,7 +68,7 @@ npm run release:local -- 1.2.3  # черновик релиза на GitHub
 4. Упаковывает один candidate в `artifacts/<версия>`.
 5. Принимает его на Windows и в systemd-контейнере.
 6. Сверяет хеши.
-7. Создаёт `gh release create --draft --target <sha>` с проверенными файлами, `arkvory-local-ci-evidence.json` и заметками о пробелах.
+7. Создаёт `gh release create --draft --target <sha>` с 22 проверенными файлами. Протокол `arkvory-local-ci-evidence.json` остаётся локально в каталоге `artifacts/<версия>-evidence` вне комплекта. В заметки попадает сводка.
 
 Опубликовать черновик на GitHub нужно вручную. До публикации автообновление его не видит.
 

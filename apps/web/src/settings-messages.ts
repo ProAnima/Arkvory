@@ -26,6 +26,8 @@ export const settingsEnglish = {
   settingsToursSeenHint: 'Finished and skipped tours do not open by themselves.',
   settingsToursForgotten: 'Tours will open again on each screen.',
   settingsLicenceHint: 'Paid modules check it; the free core works without one.',
+  settingsActivationCount: 'Activations {count}',
+  settingsLicensedFeatures: 'Licensed features',
   settingsModulesHint: 'Installed modules and the state of every licence.',
   settingsUpdatesHint:
     'The server checks for new versions every 6 hours; administrators choose the channel and when to install.',
@@ -70,6 +72,8 @@ export const settingsRussian: Record<keyof typeof settingsEnglish, string> = {
   settingsToursSeenHint: 'Пройденные и пропущенные туры сами не открываются.',
   settingsToursForgotten: 'Туры снова откроются на каждом экране.',
   settingsLicenceHint: 'Её проверяют платные модули; бесплатное ядро работает без неё.',
+  settingsActivationCount: 'Активаций {count}',
+  settingsLicensedFeatures: 'Функции по лицензии',
   settingsModulesHint: 'Установленные модули и состояние каждой лицензии.',
   settingsUpdatesHint:
     'Сервер проверяет новые версии каждые 6 часов; канал и время установки выбирают администраторы.',

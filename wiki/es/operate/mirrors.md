@@ -132,15 +132,15 @@ Conectada a un repositorio espejo, la consola muestra además una insignia sobre
 
 [getRepositoryMirror](../api/reference/mirrors#getRepositoryMirror) devuelve el estado de un repositorio. Requiere el permiso para leer el repositorio. Para un repositorio normal, la respuesta es 404.
 
-| Campo                            | Significado                                                                                                                     |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`                           | `mirror` o `import`                                                                                                             |
-| `phase`                          | `pending` (el worker no ha empezado), `seeding` (carga inicial) o `following`                                                   |
-| `caughtUp`                       | `true` cuando la posición guardada es igual a la posición más reciente del origen. `null` antes de que termine la carga inicial |
-| `checkedAt`, `syncedAt`          | Cuándo leyó el worker el flujo por última vez y cuándo estuvo al día por última vez                                             |
-| `copiedArtifacts`, `copiedBytes` | Totales copiados hasta ahora (`copiedBytes` es una cadena decimal)                                                              |
-| `conflicts`                      | Entradas del origen apartadas: `count`, `oldestAt` y hasta 10 entradas en `sample`. Consulte [Entradas apartadas](#conflicts)   |
-| `errorCode`, `errorAt`           | El último fallo de un paso, o `null`                                                                                            |
+| Campo                            | Significado                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `mode`                           | `mirror` o `import`                                                                                                           |
+| `phase`                          | `pending` (el worker no ha empezado), `seeding` (carga inicial) o `following`                                                 |
+| `caughtUp`                       | `true` tras verificar la posición y la generación del origen. `null` durante la carga inicial o a la espera de confirmación.  |
+| `checkedAt`, `syncedAt`          | Cuándo leyó el worker el flujo por última vez y cuándo estuvo al día por última vez                                           |
+| `copiedArtifacts`, `copiedBytes` | Totales copiados hasta ahora (`copiedBytes` es una cadena decimal)                                                            |
+| `conflicts`                      | Entradas del origen apartadas: `count`, `oldestAt` y hasta 10 entradas en `sample`. Consulte [Entradas apartadas](#conflicts) |
+| `errorCode`, `errorAt`           | El último fallo de un paso, o `null`                                                                                          |
 
 ### Códigos de error {#error-codes}
 
@@ -148,7 +148,11 @@ Conectada a un repositorio espejo, la consola muestra además una insignia sobre
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mirror_mismatch`         | El mismo ID de artefacto tiene contenido distinto en el origen. El espejo conserva su archivo. Investigue el artefacto; no elimine ninguna de las copias hasta conocer la causa                                                                                                                       |
 | `mirror_source_changed`   | El repositorio ya contiene una copia de otro origen. Desvincúlelo o replique el origen nuevo en un repositorio nuevo                                                                                                                                                                                  |
-| `mirror_source_behind`    | El origen se restauró o se reinstaló: el cambio en la posición del espejo no es el que este aplicó allí. El espejo lee el origen de nuevo y el código desaparece cuando se pone al día. Los archivos que le faltan al origen restaurado permanecen en el espejo                                       |
+| `mirror_source_behind`    | Tras una restauración, el origen tiene un nuevo valor de `epoch` aunque coincida la última entrada. La réplica vuelve a leer el catálogo y conserva los archivos ausentes en el origen. También repite la carga inicial al actualizar desde un cursor sin generación.                                 |
+| `mirror_key_unreadable`   | El proceso de trabajo no puede leer la clave de la réplica. Compruebe que el archivo existe y que la cuenta del servicio puede leerlo.                                                                                                                                                                |
+| `mirror_worker_offline`   | El proceso de trabajo está desconectado. Compruebe el servicio y su conexión con la base de datos.                                                                                                                                                                                                    |
+| `mirror_stale`            | Falta la última comprobación del registro de cambios o está desactualizada. Revise el registro del proceso de trabajo y la conexión con el origen.                                                                                                                                                    |
+| `mirror_epoch_required`   | Actualice primero el origen. Esta réplica requiere un registro de cambios con un identificador de generación.                                                                                                                                                                                         |
 | `mirror_delete_blocked`   | El origen eliminó un archivo que el espejo no puede eliminar porque algo aquí todavía lo usa, como una referencia o el historial de una ruta de archivo                                                                                                                                               |
 | `mirror_detached`         | El repositorio se desvinculó y tiene cambios propios. No se vuelve a sincronizar nunca. Refleje el origen en un repositorio nuevo                                                                                                                                                                     |
 | `mirror_package_conflict` | Una versión del origen tiene una versión de paquete que este repositorio guarda con otros bytes. La entrada se aparta y la sincronización continúa: consulte [Entradas apartadas](#conflicts). Las versiones anteriores del producto se detenían aquí                                                 |
@@ -183,7 +187,7 @@ La API de la instalación del espejo expone cuatro métricas por cada repositori
 
 - `arkvory_mirror_last_sync_timestamp_seconds`: la última vez que el espejo estuvo al día.
 - `arkvory_mirror_last_check_timestamp_seconds`: la última vez que leyó el flujo.
-- `arkvory_mirror_failing`: 1 mientras el último intento falló; no mientras el espejo lee de nuevo un origen restaurado (`mirror_source_behind`).
+- `arkvory_mirror_failing` — 1 si falla un paso, el proceso está desconectado o pasa una hora sin comprobar los cambios. La repetición de la carga inicial (`mirror_source_behind`) por sí sola no indica un fallo.
 - `arkvory_mirror_conflicts`: el número de [entradas apartadas](#conflicts).
 
 Las reglas de Prometheus ya preparadas son `ArkvoryMirrorStale` (sin estar al día durante más de una hora, durante 15 minutos) y `ArkvoryMirrorFailing` (el fallo dura 15 minutos). Consulte [Monitorización](./monitoring). Un espejo al que el worker aún no ha llegado no tiene hora de sincronización, por lo que la regla de retraso no se activa antes de su primera sincronización. `ArkvoryMirrorConflicts` avisa cuando hay entradas apartadas durante 30 minutos.

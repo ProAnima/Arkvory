@@ -24,6 +24,7 @@ export const backupRetentionReasonNames = [
   'weekly',
   'monthly',
   'pinned',
+  'deep',
   'newest',
 ] as const;
 export type BackupRetentionReasonName = (typeof backupRetentionReasonNames)[number];
@@ -122,6 +123,8 @@ export interface BackupPageResponse<T> {
   readonly next: string | null;
 }
 export interface BackupRetentionPreviewResponse {
+  /** Null if the server does not support bound previews or no vault is known. */
+  readonly previewHash: string | null;
   readonly keep: readonly {
     readonly id: string;
     readonly reasons: readonly BackupRetentionReasonName[];
@@ -294,7 +297,11 @@ export function readBackupRetentionPreview(value: unknown): BackupRetentionPrevi
   const keep = items(r['keep']);
   const remove = items(r['delete']);
   if (keep.length + remove.length > 10000) throw new Error('Backup preview too large');
+  const previewHash = r['previewHash'] === undefined ? null : nullable(r['previewHash'], text);
+  if (previewHash !== null && !/^[a-f0-9]{64}$/.test(previewHash))
+    throw new Error('Invalid retention preview hash');
   return {
+    previewHash,
     keep: keep.map((item) => {
       const row = record(item);
       return {

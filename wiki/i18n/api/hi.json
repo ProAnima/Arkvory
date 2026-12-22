@@ -939,18 +939,18 @@
     "previewBackupRetention": {
       "en": {
         "summary": "Preview what backup retention keeps",
-        "description": "Shows which points the retention policy would keep, each with the reasons (`daily`, `weekly`, `monthly`, `pinned`, `newest`), and which it would delete now. Points that failed verification are not considered. The preview is advisory: `requestBackupRetention` decides again from the vault when it runs."
+        "description": "Only verified points participate. The newest fully verified point is protected (`deep`). The `previewHash` binds the vault, plan revision and deletion list. A null value prevents manual application."
       },
       "summary": "पूर्वावलोकन करें कि बैकअप प्रतिधारण क्या रखेगा",
-      "description": "दिखाता है कि प्रतिधारण नीति कौन-से बिंदु रखेगी, प्रत्येक के कारणों (`daily`, `weekly`, `monthly`, `pinned`, `newest`) के साथ, और कौन-से वह अभी हटा देगी। जिन बिंदुओं का सत्यापन विफल रहा उन पर विचार नहीं किया जाता। पूर्वावलोकन परामर्शात्मक है: `requestBackupRetention` चलते समय बैकअप स्टोरेज से फिर निर्णय लेता है।"
+      "description": "केवल सत्यापित बिंदु गिने जाते हैं। पूर्ण सत्यापन में सफल नवीनतम बिंदु सुरक्षित है (`deep`)। `previewHash` भंडार, योजना के संशोधन और हटाने की सूची को जोड़ता है। मान null होने पर मैन्युअल रूप से लागू नहीं कर सकते।"
     },
     "requestBackupRetention": {
       "en": {
         "summary": "Request backup retention",
-        "description": "Queues a retention job: the agent forgets the points outside the policy and then removes content no remaining point uses, so space returns to the vault only when the job has completed. Returns 202 with the job; `Idempotency-Key` is required and repeating it returns the same job. Look at `previewBackupRetention` first."
+        "description": "Send `previewHash` from `previewBackupRetention` in the JSON body with the `Idempotency-Key` header. HTTP 202 queues the job. A change before submission returns HTTP 409. A later change may fail the job with `revision_mismatch`. Review the list again."
       },
       "summary": "बैकअप प्रतिधारण माँगें",
-      "description": "प्रतिधारण जॉब कतार में लगाता है: एजेंट नीति से बाहर के बिंदुओं को भुला देता है और फिर वह सामग्री हटाता है जिसका कोई शेष बिंदु उपयोग नहीं करता, इसलिए बैकअप स्टोरेज में स्थान जॉब पूरा होने पर ही लौटता है। जॉब के साथ 202 लौटाता है; `Idempotency-Key` आवश्यक है और उसे दोहराने पर वही जॉब मिलता है। पहले `previewBackupRetention` देखें।"
+      "description": "JSON बॉडी में `previewBackupRetention` से मिला `previewHash` और साथ में `Idempotency-Key` हेडर भेजें। HTTP 202 का मतलब है कि काम कतार में है। भेजने से पहले बदलाव पर HTTP 409 मिलता है। बाद में बदलाव होने पर काम `revision_mismatch` के साथ विफल हो सकता है। सूची फिर से जाँचें।"
     },
     "getSystemUpdates": {
       "en": {
@@ -1266,6 +1266,7 @@
     }
   },
   "fields": {
+    "Changes after restore. Resume a cursor only in the same epoch.": "पुनर्स्थापना के बाद बदलता है। कर्सर से केवल उसी पीढ़ी में जारी रखें।",
     "Byte size, decimal string": "बाइट में आकार, दशमलव स्ट्रिंग",
     "Bytes this point added to the vault.": "इस बिंदु ने बैकअप स्टोरेज (vault) में जितने बाइट जोड़े।",
     "Current labels: annotation when replaced, otherwise the upload descriptor": "वर्तमान लेबल: बदले जाने पर एनोटेशन के, अन्यथा अपलोड डिस्क्रिप्टर के",

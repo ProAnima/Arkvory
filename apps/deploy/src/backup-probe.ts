@@ -4,6 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import {
   readBackupJobPage,
   readBackupPointPage,
+  readBackupPoint,
   readBackupReceipt,
   readBackupStatus,
 } from '@proanima/arkvory-contracts';
@@ -38,7 +39,7 @@ async function backupCall(
   root: string,
   state: Installation,
   path: string,
-  options: { method?: string; headers?: Readonly<Record<string, string>> } = {},
+  options: { method?: string; body?: string; headers?: Readonly<Record<string, string>> } = {},
 ): Promise<unknown> {
   const env = runtimeEnvironment(await jsonFile(join(root, 'config/runtime.json')));
   const token = (await readFile(join(root, 'config/bootstrap-token.txt'), 'utf8')).trim();
@@ -78,6 +79,14 @@ export function localBackupControl(root: string, state: Installation): BackupCon
         await backupCall(root, state, '/runs', {
           method: 'POST',
           headers: { 'Idempotency-Key': key },
+        }),
+      ),
+    pin: async (id) =>
+      readBackupPoint(
+        await backupCall(root, state, `/points/${encodeURIComponent(id)}/pin`, {
+          method: 'PUT',
+          body: JSON.stringify({ pinned: true }),
+          headers: { 'Content-Type': 'application/json' },
         }),
       ),
     jobs: async () => readBackupJobPage(await backupCall(root, state, '/jobs?limit=100')).items,

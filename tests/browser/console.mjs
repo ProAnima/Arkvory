@@ -223,6 +223,55 @@ try {
   // Publication succeeds before the catalog refresh releases the connection controls.
   await page.waitForFunction(() => !document.querySelector('#login-name').disabled);
   assert.equal(await page.locator('#login-name').isEnabled(), true);
+  assert.equal(await page.locator('#upload-id').inputValue(), '');
+  assert.equal(await page.locator('#idempotency').inputValue(), '');
+  const keys = new Set();
+  const ids = new Set();
+  for (const [name, content] of [
+    ['A.txt', 'abc'],
+    ['B.txt', 'xyz'],
+    ['B.txt', 'XYZ'],
+    ['empty.txt', ''],
+  ]) {
+    const buffer = Buffer.from(content);
+    await page.locator('#file').setInputFiles({ name, mimeType: 'text/plain', buffer });
+    const [created] = await Promise.all([
+      page.waitForResponse(
+        (response) => response.request().method() === 'POST' && response.url().endsWith('/uploads'),
+      ),
+      page.locator('#upload-submit').click(),
+    ]);
+    const { id } = await created.json();
+    const key = await created.request().headerValue('idempotency-key');
+    assert.ok(key && !keys.has(key));
+    keys.add(key);
+    assert.ok(id && !ids.has(id));
+    ids.add(id);
+    await page.waitForFunction(
+      (id) =>
+        !document.querySelector('#upload-submit').disabled &&
+        document.querySelector('#transfer-status').textContent.includes(id),
+      id,
+    );
+    assert.equal(await page.locator('#upload-id').inputValue(), '');
+    assert.equal(await page.locator('#idempotency').inputValue(), '');
+    const downloaded = await f.app.inject({
+      method: 'GET',
+      url: `${base}/artifacts/${id}/content`,
+      headers: f.headers,
+    });
+    assert.equal(downloaded.statusCode, 200);
+    assert.deepEqual(downloaded.rawPayload, buffer);
+  }
+  await page
+    .locator('#file')
+    .setInputFiles({ name: 'A.txt', mimeType: 'text/plain', buffer: Buffer.from('xyz') });
+  await page.locator('#upload .resume-settings summary').click();
+  await page.locator('#upload-id').fill([...ids][0]);
+  await page.locator('#upload-submit').click();
+  await page.locator('#transfer-status[data-i18n=mismatch]').waitFor();
+  await page.locator('#new-upload').click();
+  await page.locator('#upload .resume-settings summary').click();
   assert.equal(
     await page.evaluate(() => {
       const event = new Event('beforeunload', { cancelable: true });

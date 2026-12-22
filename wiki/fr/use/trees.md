@@ -40,6 +40,10 @@ arkvoryctl tree pull 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 ./Game
 
 Le dossier parent doit exister. Un fichier dans la cible est remplacé en une seule étape : il est écrit dans un fichier temporaire à côté, vérifié, puis renommé. Un programme qui lit le fichier voit soit l’ancienne version, soit la nouvelle.
 
+Utilisez un dossier réel comme cible de `pull`, `verify` ou `repair`. Un lien symbolique ou une jonction à la racine est refusé. Lors de la synchronisation ou de la réparation, le client vérifie si deux graphies comme `Game` et `game` désignent la même entrée sur ce volume. Il rectifie la casse et revérifie les fichiers. En cas d’ambiguïté, l’opération s’arrête avec `path_conflict`.
+
+Si le processus se termine entre les deux renommages, relancez `tree pull` ou `tree repair` sur la même machine. Pour `./Game`, la commande restaure d’abord le dossier manquant depuis `.Game.arkvory-swap/previous`. Conservez ce dossier. Si le verrou appartient à un processus actif, à une autre machine ou à un propriétaire inconnu, la commande renvoie `state_locked`. Identifiez le propriétaire avant de réessayer.
+
 ## Vérifier un répertoire {#verify}
 
 ```bash

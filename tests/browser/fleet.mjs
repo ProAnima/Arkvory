@@ -7,6 +7,7 @@ import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
 import { separateInstance } from '../integration/mirror-fixture.mjs';
 import { base, create } from '../integration/fixture.mjs';
+import { removeTestDirectory } from '../helpers.mjs';
 
 /**
  * The Sites page (ADR 0077) on two real installations: this server becomes a controller (a key
@@ -16,6 +17,7 @@ import { base, create } from '../integration/fixture.mjs';
  */
 export async function exerciseFleet(browser, f, cleanup) {
   const secrets = await mkdtemp(join(tmpdir(), 'arkvory-fleet-ui-'));
+  cleanup.push(() => removeTestDirectory(secrets));
   const keyFile = join(secrets, 'fleet.key');
   await writeFile(keyFile, randomBytes(32).toString('hex'));
   f.config.fleetKeyFile = keyFile;
@@ -36,13 +38,27 @@ export async function exerciseFleet(browser, f, cleanup) {
     reducedMotion: 'reduce',
   });
   try {
+    const reader = await context.newPage();
+    const calls = [];
+    reader.on('request', (request) => {
+      if (request.url().includes('/fleet/')) calls.push(request.url());
+    });
+    await reader.goto(`${origin}/console/#/fleet`);
+    await chooseLanguage(reader, 'en');
+    await connectWithKey(reader, f.readerHeaders.authorization.slice(7));
+    await reader.locator('#status[data-i18n=routeUnavailable]').waitFor({ timeout: 5000 });
+    assert.equal(await reader.locator('#fleet-panel').isVisible(), false);
+    assert.equal(await reader.locator('#catalog-panel').isVisible(), true);
+    await reader.evaluate(() => (location.hash = '#/fleet'));
+    await reader.waitForFunction(() => location.hash === '#/catalog');
+    assert.deepEqual(calls, [], 'Reader links never open or query the sites page');
+    await reader.close();
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`${origin}/console/`);
+    await page.goto(`${origin}/console/#/fleet`);
     await chooseLanguage(page, 'en');
     await connectWithKey(page, f.headers.authorization.slice(7));
-    await page.locator('[data-nav=fleet]').click();
     await page.locator('#fleet-empty').waitFor();
     // This site's own line arrives with its own request, after the empty list.
     await page.waitForFunction(() =>

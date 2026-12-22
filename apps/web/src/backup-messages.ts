@@ -75,7 +75,8 @@ export const backupEnglish = {
   backupUnpinDone: 'Point unpinned.',
   backupPoints: 'Restore points',
   backupPointsHelp:
-    'Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.',
+    'Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.',
+  backupRetentionChanged: 'Retention changed. Review the list again before confirming.',
   backupPointsHelpLabel: 'About retention',
   backupRetentionApply: 'Apply retention',
   backupPointsEmpty: 'No restore points in the current backup storage yet.',
@@ -233,7 +234,9 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupUnpinDone: 'Закрепление снято.',
   backupPoints: 'Точки восстановления',
   backupPointsHelp:
-    'Хранение оставляет новейшую точку каждого из последних N местных дней пояса плана, так же для недель и месяцев, а также закреплённые и новейшую точку. Остальные точки того же дня удаляются: закрепите точку, которую нужно сохранить.',
+    'Хранение выбирает новейшую проверенную точку за день, неделю и месяц в часовом поясе плана. Агент защищает закреплённые точки, новейшую проверенную и новейшую полностью проверенную точку.',
+  backupRetentionChanged:
+    'Условия хранения изменились. Ещё раз проверьте список перед подтверждением.',
   backupPointsHelpLabel: 'О правилах хранения',
   backupRetentionApply: 'Применить хранение',
   backupPointsEmpty: 'В текущем хранилище копий ещё нет точек восстановления.',

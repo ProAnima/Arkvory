@@ -31,7 +31,7 @@ The old version stays in `releases/`. All data, keys and configuration stay as t
 
 Sign in to the console as an administrator and open [[ui:updates]]. The page shows [[ui:updateCurrent]], [[ui:updateLatest]] and [[ui:updateChecked]]. Select [[ui:updateCheck]] to ask the hub now. After you sign in, a banner with [[ui:updateOpen]] tells you when a newer release exists.
 
-If a check fails, for example without network access, the page keeps the last release it found and marks it as possibly outdated. The check is tried again after 6 hours, or when you select [[ui:updateCheck]].
+If a check fails or the update channel or source changes, the updater clears the previous offer. Checks normally run every 6 hours. Select [[ui:updateCheck]] to try again now.
 
 On the server, `arkvory status --root <root>` shows the installed version, the automatic update setting and the pin.
 
@@ -67,12 +67,12 @@ Turn automatic updates on in one of three ways:
 
 Turn them off with the console or `arkvory configure --root <root> --disable-updates`.
 
-| Rule         | Value                                                                                                  |
-| ------------ | ------------------------------------------------------------------------------------------------------ |
-| Window       | The chosen UTC hour. The default is 03:00 to 03:59 UTC. Only the console sets the hour                 |
-| Attempts     | At most one per UTC day, whether it succeeds or fails. A missed window is not made up later in the day |
-| Skipped when | The version is pinned, the last check failed, or no newer release is known                             |
-| Release      | The newest release that the hub approved at the last check                                             |
+| Rule         | Value                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Window       | The chosen UTC hour. The default is 03:00 to 03:59 UTC. Only the console sets the hour                                             |
+| Attempts     | At most one per UTC day, whether it succeeds or fails. A missed window is not made up later in the day                             |
+| Skipped when | The version is pinned, the last check failed, or no newer release is known                                                         |
+| Release      | The same release must be approved in the window and again before services stop. If the UTC hour ends first, services keep running. |
 
 Schedule your backups outside the update window. An update stops the backup agent, and a running backup is interrupted and queued again.
 
@@ -82,12 +82,14 @@ An update that does not change the database schema takes no backup. Rely on your
 
 A release that changes the database schema installs only behind a fresh, verified backup. The updater does this while the services still run:
 
-1. It asks the backup agent for a new backup and waits until the backup is made and checked. It waits up to 6 hours. The console shows that the release is installing during this time.
-2. Only then it stops the services, migrates the database and starts the new version.
+1. The updater requests a fresh backup, waits for its structural check and pins that restore point. All three steps share one 6-hour limit.
+2. Before stopping services, the updater rechecks the vault and confirms the same verified point is still pinned. It then stops services, migrates the database and starts the new release.
 
 The backup needs three things: a connected backup vault that is available, a backup agent that is online, and at least one backup that has completed earlier. The first full backup of terabytes is planned work, never a side effect of an update. If one of the three is missing, the update is **refused before anything changes**. The services keep running, the console shows that the installation was refused, and an automatic update tries again on the next day. Connect the vault and run the first backup: see [Backups](../operate/backups).
 
-Changes that arrive after the snapshot and before the services stop are not in that backup. The backup matters only if the new version fails after its migration: see [Roll back and recover](#rollback).
+The point excludes writes accepted after the snapshot. If you cannot lose any acknowledged writes (RPO 0), arrange a write pause before starting the update, let pending writes finish and keep writers paused until you verify the installation. The updater does not pause writes for you.
+
+The point stays pinned even if the update stops early. Unpin it manually only after you verify the installation and a replacement point. See [Roll back and recover](#rollback).
 
 ### Upgrade with a backup of your own {#manual-upgrade}
 
@@ -116,11 +118,11 @@ A crash or a power loss during an update leaves two things: the lock `operation.
 When no update was in progress (the journal is complete or missing) and the process that held the lock no longer runs, for example a stopped update check or, on a [cluster](../operate/cluster), a lock taken on the server that was fenced, the next command removes the lock by itself and logs a warning.
 
 1. Stop the update timer, so that no new run starts. On Linux: `sudo systemctl stop arkvory-update.timer`. On Windows: `Disable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`. In a Compose installation without the timer, stop your scheduled job.
-2. Make sure that no updater process runs. Save `journal.json` and the logs.
+2. Make sure that no updater process runs. Save `journal.json` and the logs. If the stop was unconfirmed (`stop-unconfirmed`), check the running services before recovery.
 3. Only then delete `operation.lock`.
 4. Run `arkvory recover --root <root>`. It moves in the direction the journal allows:
-   - for an update without a schema change, or before the migration started, it returns to the previous version,
-   - after the migration started, it goes forward: it repeats the migration, which is safe to repeat, and starts the new version.
+   - For the same schema, before migration or when the journal records a rollback in progress, it restores the previous release.
+   - For a schema change with migration under way or complete, it repeats the migration and starts the new release.
 5. Check that the services are ready and that a test download works. Start the timer again: `sudo systemctl start arkvory-update.timer`, or `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 If the console request that started the update is still stored, `arkvory updates-reset --root <root>` removes it. Run it only after you have checked the state. It does not remove the lock.
@@ -182,7 +184,7 @@ All of them are `arkvory configure --root <root>` options and take effect withou
 
 ### When the hub is unreachable {#hub-unreachable}
 
-If the hub does not answer (network failure, timeout or a server error), the updater reads the latest stable release on GitHub instead and logs a warning. It makes the same signature and SHA-256 checks. A refusal from the hub (status 4xx), a missing file or a bad signature is an error, and there is no fallback.
+For automatic updates and installs from the console, the updater asks the configured source to confirm the same version, schema and SHA-256 before preparation and again before stopping services. If the hub is unavailable or withdraws approval, the update stops without switching to GitHub. A manual `arkvory update` on the host can use GitHub’s latest stable release if the hub times out, is unreachable or returns a server error. A refusal or an invalid signature blocks the update.
 
 If the releases on GitHub need authentication, create the file `github-token.txt` in the installation root with a token that can read the repository contents. Only administrators may read the file. The updater uses it, the services do not, and it is never passed as a command option. With `--hub-off`, the updater always uses GitHub.
 
@@ -197,14 +199,14 @@ A server without internet access cannot check for releases. The page [[ui:update
 3. Run the update with the absolute path of the directory:
 
    ```bash
-   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release
+   sudo arkvory update --root /opt/proanima-arkvory --artifact /media/release --require-signature
    ```
 
    ```powershell
-   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release --require-signature
    ```
 
-The updater checks the SHA-256 of the archive against the manifest. It checks the signature only when `arkvory-release.json.sig` is next to the manifest. A local directory is your own choice, so the update does not require the signature. Without it, the comparison of the kit with `release-checksums.json` in step 1 is your only proof of origin. The same rules for a schema change apply: you need a verified backup first.
+With `--require-signature`, the host CLI rejects a local `--artifact` if `arkvory-release.json.sig` is missing. Without that flag a signature is optional. The CLI always checks a supplied signature and the archive SHA-256 against the manifest. A schema change still requires a verified backup.
 
 A native package or `Arkvory-Setup-x64.exe` carries its release and needs no internet access. A Compose update builds the image on the host. It needs Docker Hub only when the base image `node:24.22.3-bookworm-slim` is not on the host yet.
 

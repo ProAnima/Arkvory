@@ -17,6 +17,7 @@ const restricted: Partial<Record<View, string>> = {
   modules: 'modules-nav',
   capacity: 'capacity-nav',
   backups: 'backups-nav',
+  fleet: 'fleet-nav',
 };
 
 export interface DeepLinkContext {
@@ -53,7 +54,8 @@ export function installDeepLinks(ctx: DeepLinkContext) {
       try {
         await ctx.open(repository, id);
       } catch {
-        fallback('routeArtifactMissing');
+        if (sameRoute(parseRoute(location.hash), { kind: 'artifact', repository, id }))
+          fallback('routeArtifactMissing');
       }
     });
   };

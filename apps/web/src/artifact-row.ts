@@ -1,4 +1,5 @@
 import type { ArtifactSearchItemResponse } from '@proanima/arkvory-contracts';
+import { supportsDownloads } from './download-picker.js';
 import { bytesMessage, dateMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
 
@@ -61,6 +62,7 @@ function actionButton(key: MessageKey, describedBy: string, action: () => void) 
   message(button, key);
   button.type = 'button';
   button.className = 'secondary small';
+  if (key === 'download') button.disabled = !supportsDownloads();
   button.setAttribute('aria-describedby', describedBy);
   button.onclick = action;
   return button;

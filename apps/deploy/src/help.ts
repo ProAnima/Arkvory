@@ -125,7 +125,8 @@ configure      --enable-updates | --disable-updates | --pin --version X.Y.Z | --
                restarts, rolls back / Вебхук на получателя с подписью и откатом
 
 Installation options:
-  --artifact <directory>  Verified local release (offline)
+  --artifact <directory>  Trusted local release (offline)
+  --require-signature     Refuse local artifacts without a valid trusted release signature
   --mode windows|systemd|compose
   --config <json>         External database and runtime configuration
   --database-bin <path>   Dedicated local database; cannot combine with external DB

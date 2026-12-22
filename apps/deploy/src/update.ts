@@ -4,6 +4,7 @@ import { isUnconfirmedTermination } from './process.js';
 
 export interface UpdatePort {
   stage(release: Release): Promise<void>;
+  beforeStop?(): Promise<void>;
   stop(): Promise<void>;
   start(release: Release): Promise<void>;
   healthy(): Promise<void>;
@@ -26,6 +27,7 @@ export async function applyUpdate(
   if (decision === 'migrate') throw new Error('Schema change requires a verified backup first');
   // Complete download, verification and extraction before interrupting active transfers.
   await port.stage(next);
+  await port.beforeStop?.();
   await port.journal({ phase: 'prepared', previous: state.current, next });
   try {
     await port.stop();

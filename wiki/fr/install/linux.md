@@ -33,8 +33,18 @@ Le paquet ne modifie jamais un cluster ou un service PostgreSQL existant. Arkvor
 
 ## Installer le paquet {#install-package}
 
+**Vérification avant l’installation**
+
+Le SHA-256 seul ne confirme pas l’identité de l’éditeur. Pour les nouvelles versions, la clé Ed25519 intégrée vérifie la signature `release-inventory.json.sig` de l’inventaire `release-inventory.json`. La version 0.8.0 ne fournit pas d’inventaire signé de l’ensemble des fichiers.
+
+Placez exactement les 22 fichiers de la version dans `RELEASE_DIR`. Dans une copie distincte et fiable du code au commit correspondant, exécutez `npm ci` puis `npm run build`. Remplacez `X.Y.Z` par la version attendue sans `v` et `COMMIT` par l’identifiant complet du commit sur 40 caractères. En cas d’échec, interrompez l’installation.
+
+```text
+npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
+```
+
 1. Téléchargez le paquet correspondant à votre distribution depuis [GitHub Releases](https://github.com/ProAnima/Arkvory/releases), avec `native-linux.json` de la même version.
-2. Comparez le SHA-256 du paquet avec la valeur dans `native-linux.json`. Les paquets ne sont pas signés par une clé d’éditeur : cette vérification est donc la seule preuve de ce que vous avez téléchargé.
+2. Comparez le SHA-256 du paquet avec la valeur dans `native-linux.json`.
 3. Installez le paquet. Gardez le `./` devant le nom du fichier : il indique au gestionnaire de paquets que le fichier est local. Sur Debian et Ubuntu :
 
 ```bash

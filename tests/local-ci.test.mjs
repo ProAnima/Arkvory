@@ -135,6 +135,8 @@ test('release notes list local gaps next to both evidence runs', () => {
   const notes = releaseNotes('1.0.0', evidence, evidence);
   assert.match(notes, /local CI/);
   assert.match(notes, /Candidate acceptance/);
+  assert.match(notes, /release-inventory.json.sig/);
+  assert.match(releaseNotes('1.0.0', evidence, evidence, false), /Unsigned rehearsal/);
   assert.match(notes, /native-install \(win32\)/);
 });
 

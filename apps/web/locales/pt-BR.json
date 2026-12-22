@@ -1312,8 +1312,8 @@
     "text": "Pontos de restauração"
   },
   "backupPointsHelp": {
-    "en": "Retention keeps the newest point of each of the last N local days of the plan time zone, and likewise of weeks and months, plus pinned points and the newest point. Other points of the same day are removed: pin a point you must keep.",
-    "text": "A retenção mantém o ponto mais recente de cada um dos últimos N dias locais no fuso horário do plano, e o mesmo para semanas e meses, além dos pontos fixados e do ponto mais recente. Os demais pontos do mesmo dia são removidos: fixe um ponto que você precise manter."
+    "en": "Retention selects the newest verified point per day, week and month in the plan time zone. Pinned points, the newest verified point and the newest fully verified point are protected.",
+    "text": "A retenção seleciona o ponto verificado mais recente de cada dia, semana e mês no fuso horário do plano. Protege os pontos fixados, o último ponto verificado e o último verificado por completo."
   },
   "backupPointsHelpLabel": {
     "en": "About retention",
@@ -1838,6 +1838,22 @@
   "mirrorFixLink": {
     "en": "What to do",
     "text": "O que fazer"
+  },
+  "mirrorReasonKeyUnreadable": {
+    "en": "The worker cannot read the mirror key. Check that the file exists and the service account can read it.",
+    "text": "O serviço em segundo plano não consegue ler a chave do espelho. Verifique se o arquivo existe e se a conta do serviço pode lê-lo."
+  },
+  "mirrorReasonOffline": {
+    "en": "The worker is offline. Check its service and database connection.",
+    "text": "O serviço em segundo plano está offline. Verifique o serviço e sua conexão com o banco de dados."
+  },
+  "mirrorReasonStale": {
+    "en": "The last feed check is missing or out of date. Check the worker log and the source connection.",
+    "text": "A última verificação do fluxo de alterações está ausente ou desatualizada. Confira o registro do serviço e a conexão com a origem."
+  },
+  "mirrorReasonEpoch": {
+    "en": "Update the source first. This mirror needs a change feed with an epoch.",
+    "text": "Atualize a origem primeiro. Este espelho exige um fluxo de alterações com identificador de geração."
   },
   "mirrorReasonUnauthorized": {
     "en": "The source no longer accepts this server’s key. An administrator gives the mirror a new key:",
@@ -3768,8 +3784,8 @@
     "text": "Não foi possível ler ou verificar o arquivo selecionado. Selecione-o novamente."
   },
   "saveUnsupported": {
-    "en": "Streaming save requires Chrome or Edge over HTTPS. Other clients can download through the SDK.",
-    "text": "Salvar por streaming requer Chrome ou Edge via HTTPS. Outros clientes podem baixar pelo SDK."
+    "en": "This browser cannot save downloads. Open the console in Chrome or Edge over HTTPS, or use arkvoryctl download or the SDK.",
+    "text": "Este navegador não pode salvar downloads. Abra o console no Chrome ou Edge via HTTPS ou use arkvoryctl download ou o SDK."
   },
   "mismatch": {
     "en": "This file differs from the upload. Select the original file or start a new upload.",
@@ -5155,6 +5171,14 @@
     "en": "Paid modules check it; the free core works without one.",
     "text": "Os módulos pagos a verificam; o núcleo gratuito funciona sem ela."
   },
+  "settingsActivationCount": {
+    "en": "Activations {count}",
+    "text": "Ativações {count}"
+  },
+  "settingsLicensedFeatures": {
+    "en": "Licensed features",
+    "text": "Recursos licenciados"
+  },
   "settingsModulesHint": {
     "en": "Installed modules and the state of every licence.",
     "text": "Módulos instalados e o estado de cada licença."
@@ -5862,5 +5886,9 @@
   "proMark": {
     "en": "PRO",
     "text": "PRO"
+  },
+  "backupRetentionChanged": {
+    "en": "Retention changed. Review the list again before confirming.",
+    "text": "A retenção mudou. Confira a lista novamente antes de confirmar."
   }
 }
