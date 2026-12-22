@@ -277,7 +277,7 @@ sudo arkvory runtime-update --root /opt/proanima-arkvory --archive /media/node-v
 Un paquete y el Setup hacen lo mismo, así que con un Node.js más reciente los servicios se detienen una segunda vez después de la versión. Si este paso falla, la versión nueva se queda y funciona con el Node.js anterior, y el paquete o el Setup informa de un error. Corrija la causa e instale otra vez el mismo paquete o Setup: la versión queda como está y este paso se ejecuta de nuevo.
 
 - El archivo conserva su lugar, así que no hace falta cambiar los servicios ni los comandos programados. Por eso el directorio `runtime/node-v…` de una instalación con script conserva en su nombre la versión de la primera instalación. `node --version` muestra la real.
-- El servicio de base de datos de un paquete o del Setup, y `arkvory-replica` en un clúster, toman el Node.js nuevo en su siguiente inicio, por ejemplo al reiniciar el servidor.
+- En Linux, el servicio de base de datos de un paquete, y `arkvory-replica` en un clúster, se reinician en esa misma parada. En Windows, el servicio de base de datos toma el Node.js nuevo en su siguiente inicio, por ejemplo al reiniciar el servidor.
 - Nunca se instala una versión anterior, y se rechaza el paso a otra versión principal.
 - Si los servicios se ejecutan con un Node.js fuera del directorio `runtime`, el comando se niega, y un paquete o el Setup lo deja como está con una advertencia. Actualícelo usted.
 

@@ -36,7 +36,10 @@ export interface RuntimeSource {
   executable(workspace: string): Promise<string>;
 }
 /** The part of `Services` a switch needs. Compose has no services on the host to stop. */
-export type RuntimeServices = Pick<Services, 'stop' | 'start' | 'healthy' | 'confirmBackup'>;
+export type RuntimeServices = Pick<
+  Services,
+  'stop' | 'restartSupport' | 'start' | 'healthy' | 'confirmBackup'
+>;
 export interface RuntimeTarget {
   /** The installation root with links resolved, and the executable inside its `runtime`. */
   readonly root: string;
@@ -48,6 +51,7 @@ export interface RuntimeTarget {
 
 const hostOnly: RuntimeServices = {
   stop: () => Promise.resolve(),
+  restartSupport: () => Promise.resolve(),
   start: () => Promise.resolve(),
   healthy: () => Promise.resolve(),
   confirmBackup: () => Promise.resolve(),
@@ -95,6 +99,7 @@ export async function switchRuntime(
         restore: () => files.restore(),
         start: async (which) => {
           await files.verify(which === 'next' ? 'after' : 'before');
+          await services.restartSupport();
           await services.start(state.current);
           await services.healthy();
         },
@@ -134,6 +139,7 @@ export async function recoverRuntime(
   await services.stop();
   await files.restore();
   await files.verify('before');
+  await services.restartSupport();
   await services.start(state.current);
   await services.healthy();
   await atomicJson(join(root, 'journal.json'), { ...journal, phase: 'recovered' });

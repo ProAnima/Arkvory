@@ -90,6 +90,15 @@ async function installation(t, installed = '24.21.0') {
     root,
     executable,
     events,
+    /** The events of services stopped and brought up again on this Node.js. */
+    restarted: (version) => [
+      'stop',
+      `support on ${version}`,
+      'support',
+      `start on ${version}`,
+      'start',
+      'healthy',
+    ],
     journal,
     /** The next calls of these steps fail, one failure per entry. */
     fail: (...steps) => {
@@ -106,6 +115,10 @@ async function installation(t, installed = '24.21.0') {
       probe,
       services: {
         stop: step('stop'),
+        restartSupport: async () => {
+          events.push(`support on ${await readFile(executable, 'utf8')}`);
+          await step('support')();
+        },
         start: async () => {
           events.push(`start on ${await readFile(executable, 'utf8')}`);
           await step('start')();
@@ -192,7 +205,7 @@ test('a newer Node.js is prepared before the stop and committed after readiness'
   };
   assert.equal(await switchRuntime(fake.target, await fake.source('24.22.3')), true);
   assert.deepEqual(phases, ['prepared']);
-  assert.deepEqual(fake.events, ['stop', 'start on 24.22.3', 'start', 'healthy', 'backup']);
+  assert.deepEqual(fake.events, [...fake.restarted('24.22.3'), 'backup']);
   assert.equal(await fake.version(), '24.22.3');
   assert.deepEqual(await fake.journal(), {
     phase: 'committed',
@@ -238,7 +251,7 @@ test('a Node.js that does not run here is refused before anything stops', async 
 });
 
 test('services that do not start on the new Node.js return to the previous one', async (t) => {
-  for (const step of ['stop', 'start', 'healthy']) {
+  for (const step of ['stop', 'support', 'start', 'healthy']) {
     const fake = await installation(t);
     fake.fail(step);
     await assert.rejects(
@@ -247,7 +260,7 @@ test('services that do not start on the new Node.js return to the previous one',
       step,
     );
     assert.equal(await fake.version(), '24.21.0', step);
-    assert.deepEqual(fake.events.slice(-4), ['stop', 'start on 24.21.0', 'start', 'healthy'], step);
+    assert.deepEqual(fake.events.slice(-6), fake.restarted('24.21.0'), step);
     assert.equal((await fake.journal()).phase, 'rolled-back', step);
     assert.deepEqual(await fake.leftovers(), [`node${suffix}`], step);
     // A repeated installer run starts over from a settled journal.
@@ -270,7 +283,7 @@ test('a failed rollback keeps the previous Node.js, blocks further work and reco
   );
   fake.events.length = 0;
   await recoverRuntime(fake.root, state, await fake.journal(), fake.target.services, probe);
-  assert.deepEqual(fake.events, ['stop', 'start on 24.21.0', 'start', 'healthy', 'backup']);
+  assert.deepEqual(fake.events, [...fake.restarted('24.21.0'), 'backup']);
   assert.equal((await fake.journal()).phase, 'recovered');
   await discardReplacedRuntime(fake.root);
   assert.deepEqual(await fake.leftovers(), [`node${suffix}`]);

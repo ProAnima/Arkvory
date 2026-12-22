@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFile, link, mkdir, rename, writeFile } from 'node:fs/promises';
+import { get } from 'node:http';
 import { join } from 'node:path';
 import { dependency } from '../../scripts/native-dependencies.mjs';
 import { requireDisposableHost } from './disposable-host.mjs';
@@ -31,17 +32,32 @@ export async function exerciseNativeRuntime({ root, token, read, reinstall, temp
   const manage = (...args) => arkvory(join(root, 'manage.mjs'), args);
   const version = () => output(executable, ['--version']).replace(/^v/, '');
   const journal = async () => JSON.parse(await read(join(root, 'journal.json')));
+  /**
+   * One request, no retries: an update that reported success left Arkvory ready. On a connection
+   * of its own: the services restarted while a synchronous command blocked this process, so a
+   * pooled connection of `fetch` may be one the old API closed without this process noticing.
+   */
   const ready = async () => {
-    const response = await fetch('http://127.0.0.1:8080/health/ready', {
-      headers: { Authorization: `Bearer ${token.trim()}` },
-      signal: AbortSignal.timeout(15000),
+    const status = await new Promise((done, failed) => {
+      const options = {
+        agent: false,
+        headers: { Authorization: `Bearer ${token.trim()}` },
+        signal: AbortSignal.timeout(15000),
+      };
+      get('http://127.0.0.1:8080/health/ready', options, (response) => {
+        response.resume();
+        done(response.statusCode);
+      }).on('error', failed);
     });
-    assert.equal(response.status, 200);
+    assert.equal(status, 200);
   };
-  /** Linux: a process on a replaced file shows it as deleted. Windows keeps no such trace. */
+  /**
+   * Linux: a process on a replaced file shows it as deleted, and needrestart would restart that
+   * service after the package. Windows keeps no such trace.
+   */
   const servicesRunInstalled = () => {
     if (windows) return;
-    for (const role of ['api', 'worker', 'backup']) {
+    for (const role of ['database', 'api', 'worker', 'backup']) {
       const pid = output('systemctl', ['show', `arkvory-${role}`, '-p', 'MainPID', '--value']);
       assert.equal(output('readlink', [`/proc/${pid}/exe`]), executable, role);
     }

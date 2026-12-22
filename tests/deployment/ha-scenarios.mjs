@@ -545,6 +545,11 @@ export const updateAndSwitchover = {
     await updateUnderMonitor(primary);
     const shipped = await primary.shell.exec('/usr/lib/proanima-arkvory/node --version');
     assert.equal(await primary.shell.exec(`${node} --version`), shipped);
+    // A service left on the replaced file shows it as deleted, and needrestart would restart it.
+    for (const unit of ['arkvory-database', 'arkvory-replica', 'arkvory-api']) {
+      const pid = `$(systemctl show ${unit} -p MainPID --value)`;
+      assert.equal((await primary.shell.exec(`readlink /proc/${pid}/exe`)).trim(), node, unit);
+    }
     const installation = JSON.parse(await primary.shell.exec(`cat ${ROOT}/installation.json`));
     assert.equal(installation.current.version, next.version);
     const managed = await primary.shell.tryExec(
