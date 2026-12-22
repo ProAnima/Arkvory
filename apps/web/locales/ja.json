@@ -2872,8 +2872,8 @@
     "text": "グループと権限"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "結果の表 — 横にスクロールすると、ほかの列が表示されます"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "結果の表。横にスクロールすると、ほかの列が表示されます"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

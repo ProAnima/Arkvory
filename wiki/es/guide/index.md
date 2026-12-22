@@ -42,7 +42,7 @@ Cada archivo almacenado es un **artefacto** inmutable con una suma de comprobaci
 - **Espejos.** Una segunda instalación puede mantener una copia de solo lectura de un repositorio y servirla cuando el servidor principal no está disponible.
 - **Puertas de enlace de lectura.** Procesos de descarga adicionales sobre el mismo almacenamiento compartido, que comparten un único presupuesto de descarga.
 - **Autorrecuperación.** Los servicios se reinician tras una caída o cuando dejan de responder. Las transferencias largas pueden continuar tras el reinicio.
-- **Actualizaciones.** El servidor comprueba en el hub las versiones estables firmadas que aprueba ProAnimaStudio. Las instala manualmente o de forma automática en una hora de mantenimiento, y puede volver a la versión anterior.
+- **Actualizaciones.** El servidor comprueba en el hub las versiones estables firmadas que aprueba ProAnima Studio. Las instala manualmente o de forma automática en una hora de mantenimiento, y puede volver a la versión anterior.
 - **Consola web.** Temas claro y oscuro, en once idiomas: inglés, ruso, español, francés, alemán, portugués, chino, japonés, coreano, hindi y árabe (de derecha a izquierda). Esta documentación está en los mismos idiomas. Consulte [La consola web](./console).
 
 ## Cómo se ejecuta {#how-it-runs}

@@ -11,7 +11,7 @@ Die Dienste prüfen die installierten Module bei jedem Start erneut und laden si
 
 ## Arkvory Pro {#pro}
 
-Arkvory Pro ist ein optionales Paket kostenpflichtiger, signierter ProAnimaStudio-Module für den kostenlosen Arkvory-Kern. Pro 0.1.1 läuft mit Arkvory 0.6.3 bis 0.7.0 (Erweiterungs-API 0.13) auf Windows/Linux x64. Pakete und Lizenz erhalten Sie von ProAnimaStudio; die Module werden getrennt vom Kern installiert. Siehe [Installation](#install) und [Lizenzen](licenses).
+Arkvory Pro ist ein optionales Paket kostenpflichtiger, signierter ProAnima-Studio-Module für den kostenlosen Arkvory-Kern. Pro 0.1.1 läuft mit Arkvory 0.6.3 bis 0.7.0 (Erweiterungs-API 0.13) auf Windows/Linux x64. Pakete und Lizenz erhalten Sie von ProAnima Studio; die Module werden getrennt vom Kern installiert. Siehe [Installation](#install) und [Lizenzen](licenses).
 
 - **Deduplizierung:** speichert gemeinsame Chunks einmal und verwendet sie für mehrere Objekte. Der gemeinsame Katalog stimmt die Speicherbereinigung mit Veröffentlichung, Lesern und Backups ab.
 - **Delta-Übertragungen:** verwenden Inhalte eines kompatiblen Clients erneut und übertragen fehlende Daten oder Patches. Das Paket enthält serverseitige Speicher- und Übertragungsmodule sowie ein Delta-Client-Modul. Die Einsparung hängt von Daten und Client ab; gewöhnliche HTTP-Downloads werden nicht automatisch zu Delta-Übertragungen.
@@ -23,7 +23,7 @@ Große Kataloge brauchen Zeit: Im Abnahmetest waren 4 Millionen Chunks bei berei
 
 ## Modulfunktionen und Drittanbieter-Plugins {#module-capabilities}
 
-Signierte ProAnimaStudio-Module können Speicher, Übertragungsprotokolle und HTTP-Routen ergänzen und je nach Rolle Dienste für Hintergrundarbeit, begrenzte Berechnungen und koordinierte Bereinigung nutzen. Kostenlose Module benötigen keine Lizenz für kostenpflichtige Funktionen; kostenpflichtige Module deklarieren ihre Anforderungen. Jedes Paket muss zur extension API des Kerns passen und Signatur- und Integritätsprüfungen bestehen.
+Signierte ProAnima-Studio-Module können Speicher, Übertragungsprotokolle und HTTP-Routen ergänzen und je nach Rolle Dienste für Hintergrundarbeit, begrenzte Berechnungen und koordinierte Bereinigung nutzen. Kostenlose Module benötigen keine Lizenz für kostenpflichtige Funktionen; kostenpflichtige Module deklarieren ihre Anforderungen. Jedes Paket muss zur extension API des Kerns passen und Signatur- und Integritätsprüfungen bestehen.
 
 Installation und Ausführung von Drittanbieter-Plugins sind in dieser Version nicht verfügbar. Sie können [vertrauenswürdige Autorenschlüssel](#trust) verwalten, aber ein hinzugefügter Schlüssel aktiviert keine Plugin-Installation. Die Modulschnittstelle ist keine Sandbox für beliebigen Code.
 
@@ -48,12 +48,12 @@ Arkvory lehnt ein Paket ab, wenn:
 
 | Grund                                                                                                                                | Code in der Meldung                                            |
 | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Die Signatur stammt nicht von einem Modulschlüssel von ProAnimaStudio, oder das Manifest wurde geändert                              | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
+| Die Signatur stammt nicht von einem Modulschlüssel von ProAnima Studio, oder das Manifest wurde geändert                             | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
 | Eine Datei fehlt, wurde geändert oder steht nicht im Manifest                                                                        | `file_missing`, `file_mismatch`, `file_unlisted`               |
 | Das Archiv enthält Links, Geräte, Pfade außerhalb des Pakets oder Namen, die sich nur in der Groß- und Kleinschreibung unterscheiden | `link_entry`, `special_entry`, `unsafe_path`, `case_collision` |
 | Das Archiv enthält ein natives Add-on (`.node`)                                                                                      | `native_addon`                                                 |
 | Das Modul braucht eine andere Version von Arkvory                                                                                    | `module_incompatible`                                          |
-| ProAnimaStudio hat diese Version widerrufen                                                                                          | `module_revoked`, mit der Ersatzversion                        |
+| ProAnima Studio hat diese Version widerrufen                                                                                         | `module_revoked`, mit der Ersatzversion                        |
 | Keine aktuelle Widerrufsliste (siehe unten)                                                                                          | `stale_revocations`                                            |
 
 Grenzen: 1 GiB pro Paket, 256 MiB pro Datei, 4096 Dateien. Ein größeres Paket wird abgelehnt, bevor seine Daten gelesen werden.
@@ -89,7 +89,7 @@ Ein Modul, das eine Prüfung nicht besteht, wird nicht geladen; die anderen Modu
 | `health.status` | Bedeutung                                                                    | Codes                                                                                                                |
 | --------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `failed`        | Das Paket wurde abgelehnt, oder sein Code ließ sich nicht laden oder starten | `file_mismatch`, `unknown_key`, `module_incompatible`, `access_unsafe`, `config_invalid`, `start_failed` und weitere |
-| `revoked`       | ProAnimaStudio hat diese Version widerrufen                                  | der Grund aus der Widerrufsliste                                                                                     |
+| `revoked`       | ProAnima Studio hat diese Version widerrufen                                 | der Grund aus der Widerrufsliste                                                                                     |
 | `unavailable`   | Das Paketverzeichnis fehlt auf dem Host                                      | `module_unavailable`                                                                                                 |
 
 Ein ausgefallenes Modul nimmt Arkvory nur dann die Bereitschaft (`/health/ready` antwortet 503 mit `module_failed`), wenn ein anderes eingeschaltetes Modul es braucht. Ein Modul, das die Bytes veröffentlichter Dateien speichert (Daten `layout`), tut das nie: Arkvory liefert seine Daten weiter aus und schreibt neue Uploads in den eigenen Speicher statt in den des Moduls. Das Protokoll verzeichnet `module.refused` und `module.failed` mit dem Code in `errorCode`.
@@ -159,7 +159,7 @@ Der Befehl prüft jedes installierte Paket erneut, so wie die Dienste es vor dem
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `ok`                 | Das Paket ist unversehrt                                                                                                         |
 | `refused: <code>`    | Eine Datei wurde geändert, hinzugefügt oder durch einen Link ersetzt (`file_mismatch`, `file_unlisted`, `link_entry` und andere) |
-| `revoked (<reason>)` | ProAnimaStudio hat diese Version widerrufen. `read path only` bedeutet, dass ihre Daten lesbar bleiben                           |
+| `revoked (<reason>)` | ProAnima Studio hat diese Version widerrufen. `read path only` bedeutet, dass ihre Daten lesbar bleiben                          |
 
 Ein abgelehntes Paket wird nie verwendet. Installieren Sie die Paketdatei erneut, um es zu reparieren.
 
@@ -177,7 +177,7 @@ Das Modul verlässt die Installation, und sein Paket bleibt bis zur nächsten Mo
 
 ## Widerrufsliste {#revocations}
 
-ProAnimaStudio veröffentlicht eine signierte Liste widerrufener Modulversionen. Jede Liste hat eine Nummer, und Arkvory nimmt nie eine Liste an, deren Nummer kleiner ist als die der vorhandenen. Ein Modulpaket kann eine neuere Liste mitbringen: Arkvory behält sie, wenn Sie das Paket installieren. Auf einem Host ohne Zugang zum Hub speichern Sie eine Listendatei selbst:
+ProAnima Studio veröffentlicht eine signierte Liste widerrufener Modulversionen. Jede Liste hat eine Nummer, und Arkvory nimmt nie eine Liste an, deren Nummer kleiner ist als die der vorhandenen. Ein Modulpaket kann eine neuere Liste mitbringen: Arkvory behält sie, wenn Sie das Paket installieren. Auf einem Host ohne Zugang zum Hub speichern Sie eine Listendatei selbst:
 
 ```bash
 sudo arkvory module revocations /root/module-revocations.json --root /opt/proanima-arkvory
@@ -185,7 +185,7 @@ sudo arkvory module revocations /root/module-revocations.json --root /opt/proani
 
 Jede Liste ist mit einem Ablaufdatum signiert: standardmäßig 90 Tage, nie mehr als 180. `module install` und `module pin <id> <version>` brauchen eine aktuelle Liste; mit einer abgelaufenen oder ohne Liste lehnen sie mit `stale_revocations` ab. Ein Paket mit einer aktuellen Liste zählt. Um trotzdem fortzufahren, fügen Sie `--allow-stale-revocations` hinzu: Arkvory gibt eine Warnung aus und hält die Entscheidung in `modules/audit.jsonl` fest. Eine abgelaufene Liste hält installierte Module nie an: Sie laufen weiter, und ihre Daten bleiben lesbar; nur ein Widerrufseintrag stoppt eine Version. Eine Liste mit höherer Nummer ersetzt die gespeicherte immer, auch wenn sie abgelaufen ist.
 
-Wenn ProAnimaStudio seinen Modul-Signaturschlüssel ersetzt, enthält ein Release beide Schlüssel, und die nächste Liste wird mit dem neuen Schlüssel signiert; erst ein späteres Release entfernt den alten Schlüssel. Ein Update auf dieses Release wird abgelehnt, solange der Host noch eine mit dem alten Schlüssel signierte Liste speichert: Speichern Sie zuerst eine aktuelle Liste. `sudo arkvory module check-revocations --root …` zeigt, ob dieses Release dem Schlüssel der gespeicherten Liste vertraut.
+Wenn ProAnima Studio seinen Modul-Signaturschlüssel ersetzt, enthält ein Release beide Schlüssel, und die nächste Liste wird mit dem neuen Schlüssel signiert; erst ein späteres Release entfernt den alten Schlüssel. Ein Update auf dieses Release wird abgelehnt, solange der Host noch eine mit dem alten Schlüssel signierte Liste speichert: Speichern Sie zuerst eine aktuelle Liste. `sudo arkvory module check-revocations --root …` zeigt, ob dieses Release dem Schlüssel der gespeicherten Liste vertraut.
 
 ## Einem Plugin-Autor vertrauen {#trust}
 
@@ -207,7 +207,7 @@ Plugins Ihres Teams oder eines anderen Autors sind mit dem Schlüssel des Autors
 | `--expires`          | UTC-Zeit wie `2027-01-31T00:00:00Z`. Danach nimmt der Schlüssel keine neue Installation mehr an                              |
 | `--allow-in-process` | Erlaubt den Plugins des Schlüssels, im Prozess von Arkvory zu laufen. Solcher Code erhält alle Rechte des Dienstes           |
 
-Plugin-IDs beginnen immer mit `op-`. Ein Plugin-Schlüssel signiert nie Module von ProAnimaStudio, und Schlüssel von ProAnimaStudio signieren nie `op-`-Plugins. Ein Schlüssel, den der Host schon unter einer anderen ID oder als Schlüssel einer anderen Art kennt, wird abgelehnt (`duplicate_key`). Signaturen müssen vorab gehasht sein, die Vorgabe aktueller minisign-Versionen; alte Signaturen werden mit `signature_algorithm` abgelehnt.
+Plugin-IDs beginnen immer mit `op-`. Ein Plugin-Schlüssel signiert nie Module von ProAnima Studio, und Schlüssel von ProAnima Studio signieren nie `op-`-Plugins. Ein Schlüssel, den der Host schon unter einer anderen ID oder als Schlüssel einer anderen Art kennt, wird abgelehnt (`duplicate_key`). Signaturen müssen vorab gehasht sein, die Vorgabe aktueller minisign-Versionen; alte Signaturen werden mit `signature_algorithm` abgelehnt.
 
 `sudo arkvory module trust list --root …` zeigt die vertrauenswürdigen Schlüssel. `sudo arkvory module trust remove <key id> --root …` entfernt einen.
 

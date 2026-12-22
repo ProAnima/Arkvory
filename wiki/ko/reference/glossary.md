@@ -125,7 +125,7 @@ SHA-256과 함께 저장된 하나의 변경 불가능한 파일입니다. 새 �
 
 ### 피드백 {#feedback}
 
-로그인한 사용자가 콘솔에서 ProAnimaStudio로 보내는 스크린샷과 로그가 포함된 보고서입니다. 콘솔은 무언가를 보내기 전에 첨부되는 내용을 보여 줍니다. [웹 콘솔](../guide/console#feedback)을 참조하세요.
+로그인한 사용자가 콘솔에서 ProAnima Studio로 보내는 스크린샷과 로그가 포함된 보고서입니다. 콘솔은 무언가를 보내기 전에 첨부되는 내용을 보여 줍니다. [웹 콘솔](../guide/console#feedback)을 참조하세요.
 
 ### 경로 기반 파일 {#file-by-path}
 
@@ -153,7 +153,7 @@ SHA-256이 서버의 키 파일(`ARKVORY_KEYS_FILE`)에 나열된 시크릿입�
 
 ### 허브 {#hub}
 
-안정 릴리스를 알리고 피드백을 받는 `https://hub.proanima.net`의 ProAnimaStudio 서비스입니다. [업데이트](../install/updates)를 참조하세요.
+안정 릴리스를 알리고 피드백을 받는 `https://hub.proanima.net`의 ProAnima Studio 서비스입니다. [업데이트](../install/updates)를 참조하세요.
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ Arkvory가 아티팩트, 파트, 릴리스에 사용하는 해시 함수입니�
 
 ### 안정 릴리스 {#stable-release}
 
-ProAnimaStudio가 안정 채널의 설치를 위해 승인한 릴리스입니다. [업데이트](../install/updates)를 참조하세요.
+ProAnima Studio가 안정 채널의 설치를 위해 승인한 릴리스입니다. [업데이트](../install/updates)를 참조하세요.
 
 ### 스테이지 {#stage}
 

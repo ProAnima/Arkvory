@@ -125,7 +125,7 @@ SHA-256を持つ、保存済みの1つの不変ファイルです。新しい内
 
 ### フィードバック {#feedback}
 
-サインイン済みユーザーがコンソールからProAnimaStudioに送る、スクリーンショットとログ付きの報告です。送信前に、添付内容をコンソールで確認できます。[Webコンソール](../guide/console#feedback)を参照してください。
+サインイン済みユーザーがコンソールからProAnima Studioに送る、スクリーンショットとログ付きの報告です。送信前に、添付内容をコンソールで確認できます。[Webコンソール](../guide/console#feedback)を参照してください。
 
 ### パス指定ファイル {#file-by-path}
 
@@ -153,7 +153,7 @@ SHA-256を持つ、保存済みの1つの不変ファイルです。新しい内
 
 ### ハブ {#hub}
 
-安定版リリースを通知し、フィードバックを受け取る、`https://hub.proanima.net`のProAnimaStudioサービスです。[更新](../install/updates)を参照してください。
+安定版リリースを通知し、フィードバックを受け取る、`https://hub.proanima.net`のProAnima Studioサービスです。[更新](../install/updates)を参照してください。
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ Arkvoryがアーティファクト、パート、リリースに使用するハ�
 
 ### 安定版リリース {#stable-release}
 
-ProAnimaStudioが安定版チャネルのインストール向けに承認したリリースです。[更新](../install/updates)を参照してください。
+ProAnima Studioが安定版チャネルのインストール向けに承認したリリースです。[更新](../install/updates)を参照してください。
 
 ### ステージ {#stage}
 

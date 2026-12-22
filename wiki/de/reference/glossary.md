@@ -125,7 +125,7 @@ Verlagerung des Dienstes auf einen anderen Server, nachdem der aktive Server aus
 
 ### Feedback {#feedback}
 
-Ein Bericht mit Screenshots und Protokollen, den ein angemeldeter Benutzer aus der Konsole an ProAnimaStudio sendet. Die Konsole zeigt, was angehängt ist, bevor sie etwas sendet. Siehe [Die Webkonsole](../guide/console#feedback).
+Ein Bericht mit Screenshots und Protokollen, den ein angemeldeter Benutzer aus der Konsole an ProAnima Studio sendet. Die Konsole zeigt, was angehängt ist, bevor sie etwas sendet. Siehe [Die Webkonsole](../guide/console#feedback).
 
 ### Datei nach Pfad {#file-by-path}
 
@@ -153,7 +153,7 @@ Die früheren Revisionen einer Datei nach Pfad oder einer Anhangsmenge. Siehe [D
 
 ### Hub {#hub}
 
-Der ProAnimaStudio-Dienst unter `https://hub.proanima.net`, der stabile Releases ankündigt und Feedback entgegennimmt. Siehe [Updates](../install/updates).
+Der ProAnima-Studio-Dienst unter `https://hub.proanima.net`, der stabile Releases ankündigt und Feedback entgegennimmt. Siehe [Updates](../install/updates).
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ Die Hashfunktion, die Arkvory für Artefakte, Teile und Releases verwendet. Sie 
 
 ### Stabiles Release {#stable-release}
 
-Ein Release, das ProAnimaStudio für Installationen im stabilen Kanal freigegeben hat. Siehe [Updates](../install/updates).
+Ein Release, das ProAnima Studio für Installationen im stabilen Kanal freigegeben hat. Siehe [Updates](../install/updates).
 
 ### Stufe {#stage}
 

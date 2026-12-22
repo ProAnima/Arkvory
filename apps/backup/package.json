@@ -13,7 +13,7 @@
     "import": "./dist/index.js"
   },
   "license": "SEE LICENSE IN LICENSE.md",
-  "author": "Ian Panaev",
+  "author": "ProAnima Studio",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ProAnima/Arkvory.git"

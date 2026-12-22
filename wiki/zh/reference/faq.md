@@ -49,9 +49,9 @@ PostgreSQL，每个安装实例一个数据库。Windows 安装程序包含 Post
 
 即使自动安装关闭，服务器也会每 6 小时检查一次发行版。开启后，稳定版会在维护时段（默认 03:00 UTC）每天安装一次，除非版本被固定。更改数据库架构的发行版只有在服务器已创建并验证新备份之后才会安装。参见[更新](../install/updates)。
 
-### Arkvory 会向 ProAnimaStudio 发送什么？ {#hub-traffic}
+### Arkvory 会向 ProAnima Studio 发送什么？ {#hub-traffic}
 
-存储的内容保留在您的服务器上。安装会为以下用途联系 ProAnimaStudio 中心（`hub.proanima.net`）。GitHub 是发行版发现的后备来源，不用于许可证激活：
+存储的内容保留在您的服务器上。安装会为以下用途联系 ProAnima Studio 中心（`hub.proanima.net`）。GitHub 是发行版发现的后备来源，不用于许可证激活：
 
 - **更新检查。** 请求携带项目名称、操作系统、处理器架构、已安装版本和更新渠道。开启统计后，它还会携带一个随机安装 ID。
 - **匿名统计。** 每次安装更新后有一个事件，包含安装 ID、版本、系统、架构和渠道。不会存储名称、地址、内容或 IP 地址。在管理员于控制台或 `arkvory configure` 中回答问题之前，统计保持关闭；可通过 [[ui:privacy]] 页面上的 [[ui:privacyStatistics]]，或通过 `arkvory configure --statistics on` 或 `off` 更改回答。没有统计时，新版本只有在向所有人推出时才会到达您这里。
@@ -116,7 +116,7 @@ PostgreSQL，每个安装实例一个数据库。Windows 安装程序包含 Post
 
 ### 什么是不允许的？ {#license-forbidden}
 
-您不得将软件或修改后的版本分发给组织外的任何人，发布包含其代码的分支、构建、容器镜像或补丁，出售、出租或出借它或对它的访问权，对它收费，或将其作为托管或管理服务提供给第三方。您不得移除版权声明、许可证或 ProAnima Arkvory 和 ProAnimaStudio 名称，或将修改后的版本呈现为原始版本。当您在公开场合描述基于 Arkvory 构建的系统时，请注明来源：“ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>”。请仅从官方来源获取副本。如需其他许可，请写信至 info@proanima.net。
+您不得将软件或修改后的版本分发给组织外的任何人，发布包含其代码的分支、构建、容器镜像或补丁，出售、出租或出借它或对它的访问权，对它收费，或将其作为托管或管理服务提供给第三方。您不得移除版权声明、许可证或 ProAnima Arkvory 和 ProAnima Studio 名称，或将修改后的版本呈现为原始版本。当您在公开场合描述基于 Arkvory 构建的系统时，请注明来源：“ProAnima Arkvory by ProAnima Studio (Ian Panaev), <https://github.com/ProAnima/Arkvory>”。请仅从官方来源获取副本。如需其他许可，请写信至 info@proanima.net。
 
 ### 我在哪里报告问题或漏洞？ {#report}
 

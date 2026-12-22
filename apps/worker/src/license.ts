@@ -238,7 +238,7 @@ async function run(command: string, args: readonly string[]): Promise<boolean> {
           return `${JSON.stringify(request, null, 2)}\n`;
         });
         console.log(
-          'Request written; it holds no secret. Upload it in your ProAnimaStudio account',
+          'Request written; it holds no secret. Upload it in your ProAnima Studio account',
         );
         return true;
       }

@@ -970,11 +970,11 @@
     },
     "sendFeedback": {
       "en": {
-        "summary": "Send feedback to ProAnimaStudio",
-        "description": "Forwards a message through this server to the ProAnimaStudio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
+        "summary": "Send feedback to ProAnima Studio",
+        "description": "Forwards a message through this server to the ProAnima Studio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
       },
-      "summary": "إرسال ملاحظات إلى ProAnimaStudio",
-      "description": "يمرّر رسالة عبر هذا الخادم إلى مركز ProAnimaStudio (hub) ويردّ بـ 202 مع `id` الذي يعطيه المركز. أرسل `message` (حتى 20 000 حرف)، و`lang` (`ru` أو `en`)، و`serverLog` (القيمة true ترفق سجل هذا الخادم وملخصًا للنظام، للمسؤولين فقط)، واختياريًا `email` للردّ، و`screen`، وحتى 6 لقطات شاشة `screenshots` بترميز base64 (PNG أو JPEG أو WebP أو GIF، 8 MiB لكل منها) و`clientLog` الخاص بوحدة التحكم؛ ويُحدّ المجموع بـ 15 MiB. لا تُعاد أي محاولة تلقائيًا، فالاستدعاء الثاني رسالة ثانية. والنتيجة 503 `feedback_disabled` إذا عطّل المشغّل الميزة، و503 `hub_unreachable` إذا لم يردّ المركز، و429 `feedback_attempts` إذا أرسل هذا الخادم أكثر من اللازم."
+      "summary": "إرسال ملاحظات إلى ProAnima Studio",
+      "description": "يمرّر رسالة عبر هذا الخادم إلى مركز ProAnima Studio (hub) ويردّ بـ 202 مع `id` الذي يعطيه المركز. أرسل `message` (حتى 20 000 حرف)، و`lang` (`ru` أو `en`)، و`serverLog` (القيمة true ترفق سجل هذا الخادم وملخصًا للنظام، للمسؤولين فقط)، واختياريًا `email` للردّ، و`screen`، وحتى 6 لقطات شاشة `screenshots` بترميز base64 (PNG أو JPEG أو WebP أو GIF، 8 MiB لكل منها) و`clientLog` الخاص بوحدة التحكم؛ ويُحدّ المجموع بـ 15 MiB. لا تُعاد أي محاولة تلقائيًا، فالاستدعاء الثاني رسالة ثانية. والنتيجة 503 `feedback_disabled` إذا عطّل المشغّل الميزة، و503 `hub_unreachable` إذا لم يردّ المركز، و429 `feedback_attempts` إذا أرسل هذا الخادم أكثر من اللازم."
     },
     "getFeedbackAttachments": {
       "en": {

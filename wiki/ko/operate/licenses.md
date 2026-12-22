@@ -5,13 +5,13 @@ description: 유료 모듈의 라이선스를 온라인 또는 오프라인으�
 
 # 라이선스
 
-무료 Arkvory 코어는 유료 모듈 라이선스 없이 작동합니다. 라이선스는 [Arkvory Pro](modules#pro)를 포함한 ProAnimaStudio의 유료 기능을 활성화합니다. 만료되어도 기존 Pro 데이터는 읽을 수 있으며 유료 기능을 사용할 수 없으면 새 업로드는 코어 저장소와 일반 전송을 사용합니다. 라이선스를 활성화하기 전까지 Arkvory는 라이선스 정보를 보내지 않습니다.
+무료 Arkvory 코어는 유료 모듈 라이선스 없이 작동합니다. 라이선스는 [Arkvory Pro](modules#pro)를 포함한 ProAnima Studio의 유료 기능을 활성화합니다. 만료되어도 기존 Pro 데이터는 읽을 수 있으며 유료 기능을 사용할 수 없으면 새 업로드는 코어 저장소와 일반 전송을 사용합니다. 라이선스를 활성화하기 전까지 Arkvory는 라이선스 정보를 보내지 않습니다.
 
 이 페이지의 명령은 설치가 있는 호스트에서 Linux에서는 root로, Windows에서는 관리자로 실행합니다. Docker Compose 설치는 모듈을 로드하지 않으므로 이 명령을 거부합니다.
 
 ## 온라인 활성화 {#activate}
 
-1. ProAnimaStudio 사이트에서 받은 라이선스 키를 본인만 읽을 수 있는 파일에 저장합니다. 예: `/root/arkvory.key`.
+1. ProAnima Studio 사이트에서 받은 라이선스 키를 본인만 읽을 수 있는 파일에 저장합니다. 예: `/root/arkvory.key`.
 2. 활성화합니다:
 
    ```bash
@@ -20,7 +20,7 @@ description: 유료 모듈의 라이선스를 온라인 또는 오프라인으�
 
 3. 활성화 후 로컬 키 파일을 삭제하세요. 복구 시 키가 다시 필요할 수 있으므로 계정에서 라이선스 키에 접근할 수 있어야 합니다.
 
-Arkvory는 인증서를 검증하는 HTTPS로 설치의 허브(`config/hub.json`의 주소, 업데이트와 같은 주소)에 요청을 보냅니다. 응답은 ProAnimaStudio의 라이선스 키가 이 설치와 이 요청에 대해 서명한 경우에만 받아들입니다. 오타가 있는 키는 아무것도 보내기 전에 거부됩니다. 같은 설치를 같은 키로 다시 활성화해도 라이선스의 새 자리를 차지하지 않습니다.
+Arkvory는 인증서를 검증하는 HTTPS로 설치의 허브(`config/hub.json`의 주소, 업데이트와 같은 주소)에 요청을 보냅니다. 응답은 ProAnima Studio의 라이선스 키가 이 설치와 이 요청에 대해 서명한 경우에만 받아들입니다. 오타가 있는 키는 아무것도 보내기 전에 거부됩니다. 같은 설치를 같은 키로 다시 활성화해도 라이선스의 새 자리를 차지하지 않습니다.
 
 ### 보내는 내용 {#sent}
 
@@ -43,7 +43,7 @@ Arkvory는 인증서를 검증하는 HTTPS로 설치의 허브(`config/hub.json`
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-스크립트에는 `--json`을 추가합니다. 전역 관리자는 `GET /api/v1/system/license`에서 같은 내용을 봅니다([참조](../api/reference/system#getSystemLicense)). Arkvory는 저장된 모든 문서를 매번 다시 검증합니다. ProAnimaStudio가 서명하지 않은 문서는 `invalid`이며 아무것도 켜지 않습니다.
+스크립트에는 `--json`을 추가합니다. 전역 관리자는 `GET /api/v1/system/license`에서 같은 내용을 봅니다([참조](../api/reference/system#getSystemLicense)). Arkvory는 저장된 모든 문서를 매번 다시 검증합니다. ProAnima Studio가 서명하지 않은 문서는 `invalid`이며 아무것도 켜지 않습니다.
 
 | 상태            | 의미                                                                        | 유료 쓰기              |
 | --------------- | --------------------------------------------------------------------------- | ---------------------- |
@@ -99,7 +99,7 @@ sudo arkvory license deactivate lic_0123456789ABCDEFGHJKMNPQRS --root /opt/proan
 
    파일에는 키가 아니라 키의 SHA-256이 들어 있습니다. Arkvory는 이를 위해 어떤 네트워크도 사용하지 않습니다.
 
-2. ProAnimaStudio 계정에서 파일을 업로드하고 응답을 내려받습니다.
+2. ProAnima Studio 계정에서 파일을 업로드하고 응답을 내려받습니다.
 3. 응답을 설치합니다:
 
    ```bash
@@ -110,12 +110,12 @@ sudo arkvory license deactivate lic_0123456789ABCDEFGHJKMNPQRS --root /opt/proan
 
 ## 오류 {#errors}
 
-| 코드                                                | 의미                                                                                               |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `licence_key_invalid`                               | 허브가 이 키를 모릅니다                                                                            |
-| `activation_limit_reached`                          | 라이선스의 모든 자리가 찼습니다. 다른 설치를 비활성화하세요                                        |
-| `answer_invalid`                                    | 응답이 ProAnimaStudio의 서명이 아니거나 다른 설치 또는 요청의 것입니다. 아무것도 보관하지 않습니다 |
-| `installation_mismatch`, `nonce_unknown`            | 오프라인 응답이 다른 설치의 것이거나 기다리는 요청이 없습니다                                      |
-| `seq_replayed`                                      | 보관된 것보다 오래된 문서입니다. 거부됩니다                                                        |
-| `revocation_rollback`                               | 보관된 것보다 오래된 취소 목록입니다                                                               |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | 허브에 연결할 수 없었습니다. 워커가 다시 시도합니다                                                |
+| 코드                                                | 의미                                                                                                |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `licence_key_invalid`                               | 허브가 이 키를 모릅니다                                                                             |
+| `activation_limit_reached`                          | 라이선스의 모든 자리가 찼습니다. 다른 설치를 비활성화하세요                                         |
+| `answer_invalid`                                    | 응답이 ProAnima Studio의 서명이 아니거나 다른 설치 또는 요청의 것입니다. 아무것도 보관하지 않습니다 |
+| `installation_mismatch`, `nonce_unknown`            | 오프라인 응답이 다른 설치의 것이거나 기다리는 요청이 없습니다                                       |
+| `seq_replayed`                                      | 보관된 것보다 오래된 문서입니다. 거부됩니다                                                         |
+| `revocation_rollback`                               | 보관된 것보다 오래된 취소 목록입니다                                                                |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | 허브에 연결할 수 없었습니다. 워커가 다시 시도합니다                                                 |
