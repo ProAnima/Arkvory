@@ -73,8 +73,8 @@ export async function exerciseClient(output, version) {
       path.split(';').filter((p) => p.trim().toLowerCase() === installation.toLowerCase()).length,
       1,
     );
-    // ProAnima Setup removes the files before it exits (ADR 0099); only its own uninstall.exe
-    // may wait for the next restart. The removal itself is asserted below, not the exit code.
+    // ProAnima Setup removes the files before it exits (ADR 0099); only its own uninstall.exe,
+    // still running, goes right after. The removal itself is asserted below, not the exit code.
     run(join(installation, 'uninstall.exe'), ['--uninstall', '--silent']);
     const after = run('powershell.exe', [
       '-NoProfile',

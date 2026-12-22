@@ -1,5 +1,5 @@
 {
   "comment": "The commit of ProAnima/proanima-brand whose setup/ (ProAnima Setup) builds the Windows installers (ADR 0099). scripts/windows-setup.mjs and the Windows native jobs in CI read it; move it only to a brand commit that is pushed.",
-  "commit": "9f71eee6d53c5a2ccfec33f5a1d7dd285af13abd",
-  "brand": "2.13.37"
+  "commit": "6304cdc4c252fc733ddde38df53322d684f26da4",
+  "brand": "2.17.0"
 }
