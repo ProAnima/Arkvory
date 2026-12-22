@@ -57,11 +57,11 @@ Arkvory runs on one server. It uses PostgreSQL for the catalog and a local direc
 
 You can install it in three ways:
 
-| Platform                      | Installer                                 | Details                                                                                                                                                      |
-| ----------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Windows 10/11, Windows Server | `Arkvory-Setup-x64.exe`                   | A setup wizard. It includes Node.js and PostgreSQL and works without internet. The services run without a signed-in user. See [Windows](../install/windows). |
-| Linux                         | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` | Packages for apt and dnf, with systemd services. See [Linux](../install/linux).                                                                              |
-| Docker                        | Docker Compose                            | The API, worker, backup agent and PostgreSQL in containers. See [Docker](../install/docker).                                                                 |
+| Platform                      | Installer                                 | Details                                                                                                                                                                                       |
+| ----------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11, Windows Server | `Arkvory-Setup-x64.exe`                   | An installer in the 11 languages of the console. It includes Node.js and PostgreSQL and works without internet. The services run without a signed-in user. See [Windows](../install/windows). |
+| Linux                         | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` | Packages for apt and dnf, with systemd services. See [Linux](../install/linux).                                                                                                               |
+| Docker                        | Docker Compose                            | The API, worker, backup agent and PostgreSQL in containers. See [Docker](../install/docker).                                                                                                  |
 
 By default, the server listens only on `127.0.0.1:8080`. Before other machines connect, set up [HTTPS](../install/https).
 

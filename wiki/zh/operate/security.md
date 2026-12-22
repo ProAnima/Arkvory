@@ -144,7 +144,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - 来自中心（hub）或 GitHub 的发行版，只有当其签名与内置密钥匹配且 SHA-256 值与清单匹配时才会安装。错误的签名会报错，更新程序不会寻找其他来源。
 - 私有签名密钥保留在维护者手中，绝不会出现在您的服务器上。发行版可以同时携带旧公钥和新公钥，以便轮换密钥。
 - 您通过 `--artifact` 传入的本地文件夹由您自行选择。其中的签名文件在存在时会被检查。
-- 图形安装程序以及 `.deb` 和 `.rpm` 软件包尚未使用发布者证书签名。Windows 会显示发布者未知。请仅从 [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) 下载它们，并将 SHA-256 值与 `release-checksums.json` 比对。
+- Windows 安装程序以及 `.deb` 和 `.rpm` 软件包没有使用发布者证书签名。Windows 会显示发布者未知，SmartScreen 可能会在安装程序启动前发出警告。请仅从 [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) 下载它们，并将 SHA-256 值与同一版本的 `native-win32.json` 或 `native-linux.json` 比对。
 - 更改数据库模式的发行版，只有在服务器已生成并验证新的备份之后才会安装。参见[更新](../install/updates)。
 
 ## Arkvory 加载哪些代码 {#code-loading}

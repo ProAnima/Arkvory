@@ -15,7 +15,7 @@ title: Ligne de commande (arkvoryctl)
 | Fedora, distributions compatibles RHEL (x64)               | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                         |
 | Tout système avec Node.js 24 (par exemple un runner de CI) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                                      |
 
-Les paquets natifs incluent leur propre Node.js. Le fichier unique `arkvoryctl.mjs` n’a aucune dépendance npm. Prenez les fichiers dans une version fiable de `ProAnima/Arkvory` et comparez leur SHA-256 avec `release-checksums.json`. Les paquets ARM64 ne sont pas encore disponibles. Pour mettre à jour, installez une version stable plus récente. La désinstallation conserve vos profils, vos fichiers de clés et vos points de contrôle.
+Les paquets natifs incluent leur propre Node.js. Le fichier unique `arkvoryctl.mjs` n’a aucune dépendance npm. Prenez les fichiers dans une version fiable de `ProAnima/Arkvory` et comparez le SHA-256 d’un paquet avec `native-win32.json` ou `native-linux.json`, et celui de `arkvoryctl.mjs` avec `release-checksums.json`. Les paquets ne sont pas signés avec un certificat d’éditeur, et sous Windows, SmartScreen peut afficher un avertissement. Les paquets ARM64 ne sont pas encore disponibles. Pour mettre à jour, installez une version stable plus récente. La désinstallation conserve vos profils, vos fichiers de clés et vos points de contrôle.
 
 ## Se connecter à un serveur {#connect-to-a-server}
 

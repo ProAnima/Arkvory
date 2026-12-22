@@ -15,7 +15,7 @@ title: 명령줄(arkvoryctl)
 | Fedora, RHEL 호환(x64)                       | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                            |
 | Node.js 24가 있는 모든 시스템(예: CI 러너)   | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                         |
 
-네이티브 패키지에는 자체 Node.js가 포함되어 있습니다. 단일 파일 `arkvoryctl.mjs`에는 npm 의존성이 없습니다. 신뢰할 수 있는 `ProAnima/Arkvory` 릴리스에서 파일을 받고, SHA-256을 `release-checksums.json`과 비교하세요. ARM64 패키지는 아직 제공되지 않습니다. 업데이트하려면 더 새로운 안정 릴리스를 설치하세요. 제거해도 프로필, 키 파일, 체크포인트는 유지됩니다.
+네이티브 패키지에는 자체 Node.js가 포함되어 있습니다. 단일 파일 `arkvoryctl.mjs`에는 npm 의존성이 없습니다. 신뢰할 수 있는 `ProAnima/Arkvory` 릴리스에서 파일을 받고, 패키지의 SHA-256은 `native-win32.json` 또는 `native-linux.json`과, `arkvoryctl.mjs`의 SHA-256은 `release-checksums.json`과 비교하세요. 패키지는 게시자 인증서로 서명되어 있지 않으며, Windows에서는 SmartScreen이 경고할 수 있습니다. ARM64 패키지는 아직 제공되지 않습니다. 업데이트하려면 더 새로운 안정 릴리스를 설치하세요. 제거해도 프로필, 키 파일, 체크포인트는 유지됩니다.
 
 ## 서버에 연결 {#connect-to-a-server}
 

@@ -48,7 +48,7 @@ Nach der Anmeldung mit einem Passwort können Sie [[ui:changeOwnPassword]] und [
 
 ### Der erste Besitzer {#the-first-owner}
 
-Eine neue Installation hat keine Konten. Der grafische Windows-Installer `Arkvory-Setup-x64.exe` erstellt den Besitzer. Beim PowerShell-Skript für Windows, unter Linux oder mit Docker erstellen Sie den Besitzer in der Konsole:
+Eine neue Installation hat keine Konten. Der grafische Windows-Installer `Arkvory-Setup-x64.exe` stellt den Einrichtungscode selbst aus und öffnet die Konsole damit, Sie beginnen also bei Schritt 3. Beim PowerShell-Skript für Windows, unter Linux oder mit Docker führen Sie alle Schritte aus:
 
 1. Führen Sie auf dem Server `arkvory owner-code` als Administrator aus. Der Befehl gibt einen einmaligen Einrichtungscode und eine Konsolenadresse aus, die ihn bereits enthält.
 2. Öffnen Sie die Adresse, oder öffnen Sie [[ui:navStart]], erweitern Sie [[ui:welcomeOwner]] und geben Sie den Code in [[ui:welcomeSetupCode]] ein.

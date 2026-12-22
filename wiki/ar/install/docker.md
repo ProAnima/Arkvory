@@ -241,7 +241,7 @@ sudo rm -rf /opt/proanima-arkvory
 
    تُشرح المعاملات `-Root` و`-Version` و`-Engine` و`-Artifact` و`-AutomaticUpdates` و`-Pin` في [Windows](./windows#install-with-powershell-and-an-existing-postgresql). مرّر `-Root` و`-Artifact` كمسارات مطلقة.
 
-4. افتح `http://127.0.0.1:8080/console/#onboarding`، واقرأ مفتاح الاسترداد من `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt`، وأنشئ المالك كما هو موضح في [التشغيل الأول والخطوات الأولى](#first-start).
+4. احصل على رمز إعداد لمرة واحدة باستخدام `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`، حيث `$root` هو `C:\ProgramData\ProAnima\Arkvory`. افتح عنوان وحدة التحكم الذي يطبعه الأمر، وأنشئ المالك كما هو موضح في [التشغيل الأول والخطوات الأولى](#first-start).
 
 يمنح جذر التثبيت `C:\ProgramData\ProAnima\Arkvory` حق الوصول إلى SYSTEM وAdministrators ومستخدم التثبيت من دون توريث، لأن Docker Desktop يقرأ الأدلة المرتبطة باستخدام رمز وصول هذا المستخدم. لا تشغّل برنامج التثبيت بحقوق مرتفعة عند استخدام Compose.
 

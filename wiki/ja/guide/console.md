@@ -48,7 +48,7 @@ Webコンソールは、ArkvoryのブラウザーUIです。サーバーの一�
 
 ### 最初の所有者 {#the-first-owner}
 
-新しいインストールにはアカウントがありません。Windowsのグラフィカルインストーラー `Arkvory-Setup-x64.exe` が所有者を作成します。Windows PowerShellスクリプト、Linux、Dockerでは、コンソールで所有者を作成します。
+新しいインストールにはアカウントがありません。Windowsのグラフィカルインストーラー `Arkvory-Setup-x64.exe` はセットアップコードを自分で発行し、そのコードでコンソールを開くため、手順3から始めます。Windows PowerShellスクリプト、Linux、Dockerでは、すべての手順を実行します。
 
 1. サーバー上で、管理者として`arkvory owner-code`を実行します。1回限りのセットアップコードと、そのコードを含むコンソールのアドレスが表示されます。
 2. そのアドレスを開くか、[[ui:navStart]]を開いて[[ui:welcomeOwner]]を展開し、[[ui:welcomeSetupCode]]にコードを入力します。

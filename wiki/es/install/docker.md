@@ -241,7 +241,7 @@ Use Docker Desktop solo para evaluación en una estación de trabajo. Docker Des
 
    Los parámetros `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` y `-Pin` se describen en [Windows](./windows#install-with-powershell-and-an-existing-postgresql). Indique `-Root` y `-Artifact` como rutas absolutas.
 
-4. Abra `http://127.0.0.1:8080/console/#onboarding`, lea la clave de recuperación de `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` y cree el propietario como se describe en [Primer inicio y primeros pasos](#first-start).
+4. Obtenga un código de instalación de un solo uso con `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, donde `$root` es `C:\ProgramData\ProAnima\Arkvory`. Abra la dirección de la consola que muestra el comando y cree el propietario como se describe en [Primer inicio y primeros pasos](#first-start).
 
 La raíz de la instalación `C:\ProgramData\ProAnima\Arkvory` concede acceso a SYSTEM, Administrators y al usuario que instala, sin herencia, porque Docker Desktop lee los montajes de enlace con el token de este usuario. No ejecute el instalador con privilegios elevados para Compose.
 

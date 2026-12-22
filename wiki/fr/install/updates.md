@@ -212,7 +212,7 @@ Un paquet natif ou `Arkvory-Setup-x64.exe` embarque sa version et ne nécessite 
 
 ### Windows {#platform-windows}
 
-Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et ne redemande pas le propriétaire. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Le programme d’installation n’existe qu’en anglais et en russe. Vous pouvez aussi mettre à jour depuis la console ou avec la commande.
+Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et conserve les comptes. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Vous pouvez aussi mettre à jour depuis la console ou avec la commande.
 
 ### Paquets Linux {#platform-linux}
 

@@ -43,6 +43,8 @@
 - `{user_sid}`;
 - поле `part`.
 
+Свойства файлов следуют [ADR 0097](0097-studio-copyright-and-legal-line.md): издатель «ProAnima Studio» и копирайт «© {год} ProAnima Studio». У установщиков и `uninstall.exe` их берёт из бренда ProAnima Setup, у `arkvory.exe` и `arkvory-remote.exe` задаёт `deploy/launcher/build.rs`. Юридическая строка стоит в лицензии, а не в свойствах файлов.
+
 Лицензия показывается в окне установщика на языке окна (`deploy/legal/EULA.*.txt`, UTF-8 без BOM, CRLF).
 
 **CI.** Бренд — закрытый репозиторий. Задания Windows `native` в `check.yml` и `release.yml` забирают `setup/` на закреплённом коммите токеном `PROANIMA_BRAND_TOKEN` (только чтение содержимого ProAnima/proanima-brand). Без токена задание падает: несобранный установщик не проверен.
@@ -54,4 +56,4 @@
 - Новая установка сервера ставится в `C:\Program Files\Arkvory`. Перенесённая с Inno копия остаётся в `C:\Program Files\ProAnima\Arkvory`. Деинсталлятор — `uninstall.exe --uninstall [--silent]` в папке установки.
 - Тихие ключи Inno `/VERYSILENT`, `/SUPPRESSMSGBOXES`, `/NORESTART` и `/SP-` ProAnima Setup принимает: их передаёт Remote Setup прежних выпусков, а он всегда ставит последний выпуск. `/OWNERFILE=`, `/DIR=` и `/LOG=` больше не действуют. Вместо них: `--owner-file` и `--dir`, журнал всегда пишется в `%TEMP%`. Remote Setup этого выпуска запускает установщик с `--silent`.
 - Остаточный риск кода во фрагменте адреса тот же, что в ADR 0098. Файл с кодом читает только тот, кто ставил программу, и только сутки.
-- Подписи EXE по-прежнему нет (ADR 0033): SmartScreen может предупреждать.
+- Установщики не подписаны сертификатом издателя, и по решению владельца от 22 декабря 2026 подписи пока не будет. Windows показывает неизвестного издателя, SmartScreen может предупредить. Документация говорит об этом прямо и предлагает сверить SHA-256 с `native-win32.json`.

@@ -57,11 +57,11 @@ O Arkvory é executado em um único servidor. Ele usa o PostgreSQL para o catál
 
 Você pode instalá-lo de três maneiras:
 
-| Plataforma                    | Instalador                                | Detalhes                                                                                                                                                                               |
-| ----------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11, Windows Server | `Arkvory-Setup-x64.exe`                   | Um assistente de instalação. Inclui o Node.js e o PostgreSQL e funciona sem internet. Os serviços são executados sem nenhum usuário conectado. Consulte [Windows](../install/windows). |
-| Linux                         | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` | Pacotes para apt e dnf, com serviços systemd. Consulte [Linux](../install/linux).                                                                                                      |
-| Docker                        | Docker Compose                            | A API, o worker, o agente de backup e o PostgreSQL em contêineres. Consulte [Docker](../install/docker).                                                                               |
+| Plataforma                    | Instalador                                | Detalhes                                                                                                                                                                                           |
+| ----------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows 10/11, Windows Server | `Arkvory-Setup-x64.exe`                   | Um instalador nos 11 idiomas do console. Inclui o Node.js e o PostgreSQL e funciona sem internet. Os serviços são executados sem nenhum usuário conectado. Consulte [Windows](../install/windows). |
+| Linux                         | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` | Pacotes para apt e dnf, com serviços systemd. Consulte [Linux](../install/linux).                                                                                                                  |
+| Docker                        | Docker Compose                            | A API, o worker, o agente de backup e o PostgreSQL em contêineres. Consulte [Docker](../install/docker).                                                                                           |
 
 Por padrão, o servidor escuta somente em `127.0.0.1:8080`. Antes de outras máquinas se conectarem, configure o [HTTPS](../install/https).
 

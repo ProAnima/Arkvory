@@ -6,7 +6,7 @@ title: 快速入门
 
 本页介绍从零开始、运行 Arkvory 服务器并上传一个文件的最短路径。在步骤 1 中选择一种安装方式，然后按顺序完成其余步骤。
 
-请只从项目的[发布页面](https://github.com/ProAnima/Arkvory/releases)下载安装程序，并把它们的 SHA-256 与该版本的校验和文件进行比对。
+请只从项目的[发布页面](https://github.com/ProAnima/Arkvory/releases)下载安装程序，并把它们的 SHA-256 与同一版本的 `native-win32.json` 或 `native-linux.json` 进行比对。安装程序和软件包没有使用发布者证书签名。
 
 ## 步骤 1：安装服务器 {#step-1-install-the-server}
 
@@ -14,10 +14,10 @@ title: 快速入门
 
 需要 x64 架构的 Windows 10 1809 版或更高版本，或 Windows Server 2019 或更高版本，以及管理员权限。不需要联网。
 
-1. 运行 `Arkvory-Setup-x64.exe`，并确认管理员权限提示。
-2. 选择语言并接受许可协议。
-3. 在所有者页面，输入名称（3–64 个拉丁字母、数字、`.`、`-` 或 `_`）和至少 12 个字符的密码。这是第一个管理员账户。
-4. 完成向导。向导可以为您打开控制台。
+1. 运行 `Arkvory-Setup-x64.exe`。Windows SmartScreen 可能会提示发布者未知。
+2. 点击 **安装**，并确认管理员权限提示。进行安装即表示接受许可条款。
+3. 安装完成后，点击 **启动 Arkvory**。控制台会打开所有者表单，一次性安装代码已自动填好。
+4. 输入名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。这是第一个管理员账户，因此可以跳过下面的第 3 步。
 
 安装程序把程序文件安装到 `C:\Program Files\Arkvory`，把数据放在 `C:\ProgramData\ProAnima\Arkvory`。它会创建四个 Windows 服务：`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker` 和 `Arkvorybackup`。这些服务无需用户登录即可运行。参见 [Windows](../install/windows)。
 
@@ -73,9 +73,9 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 ## 步骤 3：创建所有者 {#step-3-create-the-owner}
 
-如果您通过 `Arkvory-Setup-x64.exe` 安装，请跳过此步骤：安装程序已经创建了所有者。
+如果您在 `Arkvory-Setup-x64.exe` 完成后立即创建了所有者，请跳过此步骤。否则，请在 24 小时内打开开始菜单中的 **Arkvory**：表单中仍带有安装代码。
 
-使用其他安装方式（包括 Windows 上的 PowerShell、Linux 和 Docker）时，第一个账户使用一次性**安装代码**创建。请以管理员身份在服务器上获取它：
+使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，或者上述代码已过期时，请使用一次性**安装代码**创建第一个账户。请以管理员身份在服务器上获取它：
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory

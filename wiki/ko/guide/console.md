@@ -48,7 +48,7 @@ title: 웹 콘솔
 
 ### 첫 번째 소유자 {#the-first-owner}
 
-새로 설치한 환경에는 계정이 없습니다. 소유자는 Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`로 설치할 때만 자동으로 만들어집니다. PowerShell 스크립트, Linux 또는 Docker(Windows의 Docker 포함)로 설치하면 콘솔에서 소유자를 만드세요.
+새로 설치한 환경에는 계정이 없습니다. Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`는 설치 코드를 직접 발급하고 코드가 들어 있는 콘솔을 열므로 3단계부터 시작합니다. Windows PowerShell 스크립트, Linux 또는 Docker로 설치했다면 모든 단계를 수행하세요.
 
 1. 서버에서 관리자 권한으로 `arkvory owner-code`를 실행하세요. 일회용 설치 코드와 이 코드가 들어 있는 콘솔 주소가 출력됩니다.
 2. 이 주소를 열거나, [[ui:navStart]] 섹션을 열고 [[ui:welcomeOwner]] 항목을 펼친 다음 [[ui:welcomeSetupCode]]에 코드를 입력하세요.

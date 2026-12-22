@@ -20,4 +20,4 @@ CLI Linux: `arkvory help`. Windows: `& 'C:\Program Files\Arkvory\arkvory.ps1' he
 
 Удаление сохраняет данные намеренно; на Windows оно снимает только исключение порта БД, записанное в `database/port-exclusion` ([ADR 0033](../../docs/adr/0033-native-installers-and-guided-setup.md)). Резервное копирование должно включать PostgreSQL и blobs, а не только директорию Program Files или пакет. Смена PostgreSQL major — отдельная миграция с резервной копией. Автообновления Arkvory не обновляют системные зависимости и runtime Node.
 
-[Границы, безопасность и приёмка](../../docs/adr/0033-native-installers-and-guided-setup.md). До предоставления signing credentials артефакты не подписаны издателем Arkvory; это не готовый доверенный публичный релиз.
+[Границы, безопасность и приёмка](../../docs/adr/0033-native-installers-and-guided-setup.md). Установщики и пакеты не подписаны сертификатом издателя, и сроков подписи нет: Windows показывает неизвестного издателя, SmartScreen может предупредить. Проверить файл можно по SHA-256 из `native-win32.json` / `native-linux.json`.

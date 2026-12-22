@@ -48,7 +48,7 @@ After you sign in with a password, you can use [[ui:changeOwnPassword]] and [[ui
 
 ### The first owner {#the-first-owner}
 
-A new installation has no accounts. The Windows graphical installer `Arkvory-Setup-x64.exe` creates the owner. With the Windows PowerShell script, Linux or Docker, create the owner in the console:
+A new installation has no accounts. The Windows graphical installer `Arkvory-Setup-x64.exe` issues the setup code itself and opens the console with it, so you start at step 3. With the Windows PowerShell script, Linux or Docker, do all the steps:
 
 1. On the server, run `arkvory owner-code` as an administrator. It prints a one-time setup code and a console address that carries it.
 2. Open the address, or open [[ui:navStart]], expand [[ui:welcomeOwner]] and enter the code in [[ui:welcomeSetupCode]].

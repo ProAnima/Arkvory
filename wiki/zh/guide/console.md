@@ -48,7 +48,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 第一个所有者 {#the-first-owner}
 
-全新安装没有任何账户。Windows 图形安装程序 `Arkvory-Setup-x64.exe` 会创建所有者。使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，请在控制台中创建所有者：
+全新安装没有任何账户。Windows 图形安装程序 `Arkvory-Setup-x64.exe` 会自行签发安装代码并用它打开控制台，因此您从第 3 步开始。使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，请完成所有步骤：
 
 1. 在服务器上以管理员身份运行 `arkvory owner-code`。它会输出一次性安装代码以及包含该代码的控制台地址。
 2. 打开该地址，或者打开 [[ui:navStart]]，展开 [[ui:welcomeOwner]]，并在 [[ui:welcomeSetupCode]] 中输入代码。

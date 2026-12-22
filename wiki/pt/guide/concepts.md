@@ -98,7 +98,7 @@ Uma chave de serviço é emitida uma vez, mostrada uma vez, e só se torna utili
 
 ## O proprietário e a chave de recuperação {#owner-and-recovery-key}
 
-O **proprietário** é a primeira conta. É um administrador e membro do grupo `arkvory-owners`, que tem acesso `write` a `releases`. O instalador gráfico do Windows `Arkvory-Setup-x64.exe` o cria; com o script do Windows PowerShell, Linux ou Docker, você o cria no console com a chave de recuperação.
+O **proprietário** é a primeira conta. É um administrador e membro do grupo `arkvory-owners`, que tem acesso `write` a `releases`. Você o cria no console com um código de instalação de uso único. O instalador gráfico do Windows `Arkvory-Setup-x64.exe` emite o código e abre o console com ele; com o script do Windows PowerShell, Linux ou Docker, o comando `arkvory owner-code` o exibe.
 
 A **chave de recuperação** é um segredo que o instalador grava em `config/bootstrap-token.txt` na raiz da instalação. Ela pode criar o primeiro proprietário e contas, gerenciar contas de serviço e suas delegações, executar backups e solicitar atualizações. As ferramentas de instalação a leem no servidor. Ela não é para CI nem para o trabalho diário: mantenha-a no servidor e não a copie. Consulte [Escolher uma instalação](../install/index#recovery-key) e [Segurança](../operate/security).
 

@@ -6,7 +6,7 @@ title: Inicio rápido
 
 Esta página muestra el camino más corto desde cero hasta un servidor Arkvory en funcionamiento con un archivo subido. Elija un método de instalación en el paso 1 y siga los demás pasos en orden.
 
-Descargue los instaladores solo de la [página de versiones](https://github.com/ProAnima/Arkvory/releases) del proyecto y compare su SHA-256 con los archivos de sumas de comprobación de la versión.
+Descargue los instaladores solo de la [página de versiones](https://github.com/ProAnima/Arkvory/releases) del proyecto y compare su SHA-256 con `native-win32.json` o `native-linux.json` de la misma versión. Los instaladores y los paquetes no están firmados con un certificado de editor.
 
 ## Paso 1. Instalar el servidor {#step-1-install-the-server}
 
@@ -14,10 +14,10 @@ Descargue los instaladores solo de la [página de versiones](https://github.com/
 
 Necesita Windows 10 versión 1809 o posterior, o Windows Server 2019 o posterior, en x64, y derechos de administrador. No se necesita conexión a internet.
 
-1. Ejecute `Arkvory-Setup-x64.exe` y confirme la solicitud de permisos de administrador.
-2. Elija el idioma y acepte la licencia.
-3. En la página del propietario, introduzca un nombre (3–64 letras latinas, dígitos, `.`, `-` o `_`) y una contraseña de al menos 12 caracteres. Es la primera cuenta de administrador.
-4. Finalice el asistente. Este puede abrir la consola por usted.
+1. Ejecute `Arkvory-Setup-x64.exe`. Windows SmartScreen puede advertir de un editor desconocido.
+2. Haga clic en **Instalar** y confirme la solicitud de permisos de administrador. Al instalar, acepta los términos de la licencia.
+3. Cuando el instalador termine, haga clic en **Abrir Arkvory**. La consola se abre en el formulario del propietario con un código de instalación de un solo uso ya rellenado.
+4. Introduzca un nombre y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. Es la primera cuenta de administrador, así que puede omitir el paso 3 más abajo.
 
 El instalador instala el programa en `C:\Program Files\Arkvory` y los datos en `C:\ProgramData\ProAnima\Arkvory`. Crea cuatro servicios de Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` y `Arkvorybackup`. Se ejecutan sin un usuario con sesión iniciada. Consulte [Windows](../install/windows).
 
@@ -73,9 +73,9 @@ Después abra `http://127.0.0.1:8080/console/` en su equipo. Para dar acceso a o
 
 ## Paso 3. Crear el propietario {#step-3-create-the-owner}
 
-Omita este paso si instaló con `Arkvory-Setup-x64.exe`: el instalador ya ha creado al propietario.
+Omita este paso si creó al propietario justo después de `Arkvory-Setup-x64.exe`. Si no lo hizo, abra **Arkvory** en el menú Inicio en un plazo de 24 horas: el formulario aún tiene el código de instalación.
 
-Con los demás métodos de instalación, incluidos PowerShell en Windows, Linux y Docker, la primera cuenta se crea con un **código de instalación** de un solo uso. Obténgalo en el servidor como administrador:
+En una instalación con el script de Windows PowerShell, en Linux o con Docker, o cuando ese código haya caducado, cree la primera cuenta con un **código de instalación** de un solo uso. Obténgalo en el servidor como administrador:
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory

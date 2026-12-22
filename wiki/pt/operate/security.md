@@ -144,7 +144,7 @@ Cada release tem um manifesto `arkvory-release.json` com o SHA-256 do arquivo e 
 - Um release do hub ou do GitHub só é instalado quando sua assinatura corresponde a uma chave incorporada e os valores SHA-256 correspondem ao manifesto. Uma assinatura incorreta é um erro, e o atualizador não procura outra origem.
 - A chave privada de assinatura fica com o mantenedor e nunca no seu servidor. Um release pode conter uma chave pública antiga e uma nova para rotacioná-las.
 - Uma pasta local passada com `--artifact` é uma escolha sua. Um arquivo de assinatura nela é verificado quando presente.
-- O instalador gráfico e os pacotes `.deb` e `.rpm` ainda não são assinados com um certificado de editor. O Windows mostra o editor como desconhecido. Baixe-os somente do [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) e compare os valores SHA-256 com `release-checksums.json`.
+- Os instaladores do Windows e os pacotes `.deb` e `.rpm` não são assinados com um certificado de editor. O Windows mostra o editor como desconhecido, e o SmartScreen pode exibir um aviso antes de um instalador iniciar. Baixe-os somente do [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) e compare os valores SHA-256 com `native-win32.json` ou `native-linux.json` do mesmo release.
 - Um release que muda o esquema do banco de dados só é instalado depois que o servidor cria e verifica um backup recente. Consulte [Atualizações](../install/updates).
 
 ## Que código o Arkvory carrega {#code-loading}

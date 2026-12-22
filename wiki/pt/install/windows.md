@@ -25,6 +25,8 @@ Há três maneiras de executar o Arkvory no Windows:
 4. Aguarde enquanto o instalador prepara o banco de dados e os serviços. A última etapa emite um código de instalação de uso único para a conta do proprietário.
 5. Clique em **Abrir Arkvory**. O console abre no formulário do proprietário com o código de instalação já preenchido. Informe o nome e a senha do proprietário e selecione **[[ui:welcomeCreate]]**. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. A senha tem de 12 a 128 caracteres.
 
+O instalador não é assinado com um certificado de editor. O Windows mostra o editor como desconhecido, e o SmartScreen pode exibir um aviso antes de o instalador iniciar. Antes de executar o arquivo, compare o SHA-256 dele com o valor em `native-win32.json` do mesmo release.
+
 Somente a conta do Windows que executou o instalador pode ler o código de instalação. O código vale por 24 horas, uma única vez e apenas enquanto não há contas. Até lá, **Arkvory** no menu Iniciar também abre o formulário do proprietário com o código. Depois de 24 horas, emita um novo código com o comando `owner-code` (consulte [Instalar com o PowerShell](#install-with-powershell-and-an-existing-postgresql)).
 
 O instalador também cria dois atalhos no menu Iniciar: **Arkvory** (o console) e **Arkvory API and CLI** (a página de ajuda do console).

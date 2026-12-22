@@ -15,7 +15,7 @@ title: 命令行（arkvoryctl）
 | Fedora、兼容 RHEL 的发行版（x64）            | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                       |
 | 任何装有 Node.js 24 的系统（例如 CI runner） | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                    |
 
-原生软件包自带 Node.js。单文件 `arkvoryctl.mjs` 没有 npm 依赖。请从 `ProAnima/Arkvory` 的可信发行版获取这些文件，并把它们的 SHA-256 与 `release-checksums.json` 比对。暂无 ARM64 软件包。要更新，请安装较新的稳定版。卸载时会保留您的配置文件、密钥文件和检查点。
+原生软件包自带 Node.js。单文件 `arkvoryctl.mjs` 没有 npm 依赖。请从 `ProAnima/Arkvory` 的可信发行版获取这些文件，把软件包的 SHA-256 与 `native-win32.json` 或 `native-linux.json` 比对，把 `arkvoryctl.mjs` 的 SHA-256 与 `release-checksums.json` 比对。软件包没有使用发布者证书签名，在 Windows 上 SmartScreen 可能会发出警告。暂无 ARM64 软件包。要更新，请安装较新的稳定版。卸载时会保留您的配置文件、密钥文件和检查点。
 
 ## 连接到服务器 {#connect-to-a-server}
 

@@ -98,7 +98,7 @@ description: 文档其余部分使用的概念，从安装和仓库到访问、�
 
 ## 所有者与恢复密钥 {#owner-and-recovery-key}
 
-**所有者**是第一个账户。它是管理员，也是 `arkvory-owners` 组的成员，该组对 `releases` 具有 `write` 访问权限。只有图形安装程序 `Arkvory-Setup-x64.exe` 会创建它；使用 PowerShell 脚本、Linux 或 Docker（包括 Windows 上的 Docker）安装时，您需要使用恢复密钥在控制台中创建它。
+**所有者**是第一个账户。它是管理员，也是 `arkvory-owners` 组的成员，该组对 `releases` 具有 `write` 访问权限。您使用一次性安装代码在控制台中创建它。Windows 图形安装程序 `Arkvory-Setup-x64.exe` 会签发该代码并用它打开控制台；使用 Windows PowerShell 脚本、Linux 或 Docker 安装时，由 `arkvory owner-code` 命令输出该代码。
 
 **恢复密钥**是安装程序写入安装根目录中 `config/bootstrap-token.txt` 的机密。它可以创建第一个所有者和账户、管理服务账户及其委派、运行备份并请求更新。安装工具会在服务器上读取它。它不用于 CI 或日常工作：请把它保存在服务器上，不要复制。参见[选择安装方式](../install/index#recovery-key)和[安全](../operate/security)。
 

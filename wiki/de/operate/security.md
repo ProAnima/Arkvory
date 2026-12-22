@@ -144,7 +144,7 @@ Jedes Release hat ein Manifest `arkvory-release.json` mit dem SHA-256 seines Arc
 - Ein Release aus dem Hub oder von GitHub wird nur installiert, wenn seine Signatur zu einem eingebauten Schlüssel passt und die SHA-256-Werte zum Manifest passen. Eine falsche Signatur ist ein Fehler, und der Updater sucht nicht nach einer anderen Quelle.
 - Der private Signierschlüssel bleibt beim Maintainer und ist nie auf Ihrem Server. Ein Release kann einen alten und einen neuen öffentlichen Schlüssel tragen, um Schlüssel zu rotieren.
 - Ein lokaler Ordner, den Sie mit `--artifact` übergeben, ist Ihre eigene Wahl. Eine Signaturdatei darin wird geprüft, wenn sie vorhanden ist.
-- Der grafische Installer und die Pakete `.deb` und `.rpm` sind noch nicht mit einem Herausgeberzertifikat signiert. Windows zeigt den Herausgeber als unbekannt an. Laden Sie sie nur von [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) herunter und vergleichen Sie die SHA-256-Werte mit `release-checksums.json`.
+- Die Windows-Installer und die Pakete `.deb` und `.rpm` sind nicht mit einem Herausgeberzertifikat signiert. Windows zeigt den Herausgeber als unbekannt an, und SmartScreen kann vor dem Start eines Installers warnen. Laden Sie sie nur von [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) herunter und vergleichen Sie die SHA-256-Werte mit `native-win32.json` oder `native-linux.json` desselben Releases.
 - Ein Release, das das Datenbankschema ändert, wird erst installiert, nachdem der Server ein frisches Backup erstellt und geprüft hat. Siehe [Updates](../install/updates).
 
 ## Welchen Code Arkvory lädt {#code-loading}

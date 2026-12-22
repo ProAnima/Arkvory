@@ -11,7 +11,7 @@
 | Fedora/RHEL-compatible x64           | `Arkvory-CLI-x86_64.rpm`    | Открыть в менеджере пакетов либо `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                     |
 | CI с Node.js 24 / CI with Node.js 24 | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                   |
 
-Нативные установщики включают private Node.js. CLI не устанавливает PostgreSQL или службы сервера; Linux package manager разрешает системные библиотеки. Windows EXE не требует administrator/UAC; добавляет команду в пользовательский PATH. Существующий терминал нужно открыть заново. `arkvoryctl.cmd` внутри установки — command shim, не установщик. Подпись EXE пока не настроена.
+Нативные установщики включают private Node.js. CLI не устанавливает PostgreSQL или службы сервера; Linux package manager разрешает системные библиотеки. Windows EXE не требует administrator/UAC; добавляет команду в пользовательский PATH. Существующий терминал нужно открыть заново. `arkvoryctl.cmd` внутри установки — command shim, не установщик. EXE не подписан сертификатом издателя: Windows показывает неизвестного издателя, SmartScreen может предупредить. SHA-256 сверяют с `native-win32.json`.
 
 Артефакты формируются release pipeline; этот документ не означает, что публичный релиз уже опубликован. Брать их следует из доверенного релиза `ProAnima/Arkvory` и сверять SHA-256 с `release-checksums.json` / `native-*.json`. Обновление клиента: повторная установка выбранного стабильного релиза. Профили, ключи и чекпойнты не удаляются при удалении приложения. Не обновляйте runtime во время активных передач.
 

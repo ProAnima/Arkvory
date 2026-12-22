@@ -212,7 +212,7 @@ Um pacote nativo ou `Arkvory-Setup-x64.exe` carrega seu release e não precisa d
 
 ### Windows {#platform-windows}
 
-Execute um `Arkvory-Setup-x64.exe` mais recente sobre o instalado. O Setup encontra os dados e não pede o proprietário novamente. Ele atualiza os programas, os serviços e o release do banco de dados da mesma forma que uma atualização pelo console. Um Setup de uma versão mais antiga é recusado, e um Setup da mesma versão repara os serviços. Não inicie o Setup enquanto uma atualização está em execução. O instalador está disponível somente em inglês e russo. Você também pode atualizar pelo console ou com o comando.
+Execute um `Arkvory-Setup-x64.exe` mais recente sobre o instalado. O Setup encontra os dados e mantém as contas. Ele atualiza os programas, os serviços e o release do banco de dados da mesma forma que uma atualização pelo console. Um Setup de uma versão mais antiga é recusado, e um Setup da mesma versão repara os serviços. Não inicie o Setup enquanto uma atualização está em execução. Você também pode atualizar pelo console ou com o comando.
 
 ### Pacotes Linux {#platform-linux}
 

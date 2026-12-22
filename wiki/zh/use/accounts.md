@@ -24,7 +24,7 @@ Arkvory 识别四种凭据。人使用密码登录。他们自己的工具使用
 
 ## 所有者与恢复密钥 {#owner}
 
-第一个账户是所有者。它是一个管理员账户。Windows 安装向导会创建它。在 Linux 和 Docker 上，您使用 `arkvory owner-code` 提供的一次性安装代码在控制台中创建它，如 [Web 控制台](../guide/console#the-first-owner)所述。
+第一个账户是所有者。它是一个管理员账户。您使用一次性安装代码在控制台中创建它。Windows 图形安装程序会签发该代码并用它打开控制台；在其他情况下，由 `arkvory owner-code` 命令输出该代码，如 [Web 控制台](../guide/console#the-first-owner)所述。
 
 所有者是组 `arkvory-owners` 的成员，该组对仓库 `releases` 具有写入权限。对于任何其他仓库，请自行授予组访问权限。参见[组与仓库访问](#groups)。
 

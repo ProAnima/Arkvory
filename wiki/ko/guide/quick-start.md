@@ -6,7 +6,7 @@ title: 빠른 시작
 
 이 페이지는 아무것도 없는 상태에서 Arkvory 서버를 실행하고 파일 하나를 업로드하기까지의 가장 짧은 경로를 안내합니다. 1단계에서 설치 방법을 하나 선택한 다음, 나머지 단계를 순서대로 따라 하세요.
 
-설치 프로그램은 프로젝트의 [릴리스 페이지](https://github.com/ProAnima/Arkvory/releases)에서만 다운로드하고, SHA-256을 릴리스의 체크섬 파일과 비교하세요.
+설치 프로그램은 프로젝트의 [릴리스 페이지](https://github.com/ProAnima/Arkvory/releases)에서만 다운로드하고, SHA-256을 같은 릴리스의 `native-win32.json` 또는 `native-linux.json`과 비교하세요. 설치 프로그램과 패키지는 게시자 인증서로 서명되어 있지 않습니다.
 
 ## 1단계. 서버 설치 {#step-1-install-the-server}
 
@@ -14,10 +14,10 @@ title: 빠른 시작
 
 x64 기반 Windows 10 버전 1809 이상 또는 Windows Server 2019 이상과 관리자 권한이 필요합니다. 인터넷 연결은 필요하지 않습니다.
 
-1. `Arkvory-Setup-x64.exe`를 실행하고 관리자 권한 확인 메시지를 승인하세요.
-2. 언어를 선택하고 라이선스에 동의하세요.
-3. 소유자 페이지에서 이름(라틴 문자, 숫자, `.`, `-`, `_`로 3~64자)과 12자 이상의 비밀번호를 입력하세요. 이 계정이 첫 번째 관리자 계정입니다.
-4. 마법사를 완료하세요. 마법사가 콘솔을 대신 열어 줄 수 있습니다.
+1. `Arkvory-Setup-x64.exe`를 실행하세요. Windows SmartScreen이 알 수 없는 게시자에 대해 경고할 수 있습니다.
+2. **설치**를 클릭하고 관리자 권한 확인 메시지를 승인하세요. 설치하면 라이선스 조건에 동의하는 것입니다.
+3. Setup이 끝나면 **Arkvory 실행**을 클릭하세요. 일회용 설치 코드가 미리 입력된 소유자 양식에서 콘솔이 열립니다.
+4. 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]] 버튼을 선택하세요. 이 계정이 첫 번째 관리자 계정이므로 아래 3단계는 건너뛰어도 됩니다.
 
 Setup은 프로그램을 `C:\Program Files\Arkvory`에, 데이터를 `C:\ProgramData\ProAnima\Arkvory`에 설치합니다. 그리고 `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker`, `Arkvorybackup`의 네 가지 Windows 서비스를 만듭니다. 이 서비스는 로그인한 사용자 없이 실행됩니다. [Windows](../install/windows)를 참조하세요.
 
@@ -73,9 +73,9 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 ## 3단계. 소유자 만들기 {#step-3-create-the-owner}
 
-`Arkvory-Setup-x64.exe`로 설치했다면 이 단계를 건너뛰세요. Setup이 이미 소유자를 만들었습니다.
+`Arkvory-Setup-x64.exe` 직후에 소유자를 만들었다면 이 단계를 건너뛰세요. 만들지 않았다면 24시간 안에 시작 메뉴에서 **Arkvory**를 여세요. 양식에 설치 코드가 아직 들어 있습니다.
 
-Windows의 PowerShell, Linux, Docker 등 다른 설치 방법에서는 일회용 **설치 코드**로 첫 번째 계정을 만듭니다. 서버에서 관리자 권한으로 코드를 받으세요.
+Windows PowerShell 스크립트, Linux, Docker로 설치했거나 그 코드가 만료되었다면 일회용 **설치 코드**로 첫 번째 계정을 만드세요. 서버에서 관리자 권한으로 코드를 받으세요.
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory

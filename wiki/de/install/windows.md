@@ -25,6 +25,8 @@ Es gibt drei Wege, Arkvory unter Windows zu betreiben:
 4. Warten Sie, während das Setup die Datenbank und die Dienste vorbereitet. Im letzten Schritt stellt es einen einmaligen Einrichtungscode für das Besitzerkonto aus.
 5. Klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem der Einrichtungscode bereits eingetragen ist. Geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Das Passwort hat 12 bis 128 Zeichen.
 
+Der Installer ist nicht mit einem Herausgeberzertifikat signiert. Windows zeigt den Herausgeber als unbekannt an, und SmartScreen kann vor dem Start des Setups warnen. Vergleichen Sie vor dem Ausführen den SHA-256-Wert der Datei mit dem Wert in `native-win32.json` desselben Releases.
+
 Nur das Windows-Konto, das das Setup ausgeführt hat, kann den Einrichtungscode lesen. Der Code gilt 24 Stunden, nur einmal und nur, solange es keine Konten gibt. Bis dahin öffnet auch **Arkvory** im Startmenü das Formular für den Besitzer mit dem Code. Nach 24 Stunden stellen Sie mit dem Befehl `owner-code` einen neuen Code aus (siehe [Mit PowerShell installieren](#install-with-powershell-and-an-existing-postgresql)).
 
 Das Setup erstellt außerdem zwei Verknüpfungen im Startmenü: **Arkvory** (die Konsole) und **Arkvory API and CLI** (die Hilfeseite der Konsole).

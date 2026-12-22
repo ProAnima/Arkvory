@@ -15,7 +15,7 @@ title: コマンドライン（arkvoryctl）
 | Fedora、RHEL互換（x64）                              | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                        |
 | Node.js 24がある任意のシステム（たとえばCIランナー） | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                     |
 
-ネイティブパッケージには、専用のNode.jsが含まれています。単一ファイルの`arkvoryctl.mjs`には、npmの依存関係がありません。ファイルは`ProAnima/Arkvory`の信頼できるリリースから取得し、SHA-256を`release-checksums.json`と照合してください。ARM64パッケージはまだありません。更新するには、新しい安定版リリースをインストールします。アンインストールしても、プロファイル、キーファイル、チェックポイントは残ります。
+ネイティブパッケージには、専用のNode.jsが含まれています。単一ファイルの`arkvoryctl.mjs`には、npmの依存関係がありません。ファイルは`ProAnima/Arkvory`の信頼できるリリースから取得し、パッケージのSHA-256は`native-win32.json`または`native-linux.json`と、`arkvoryctl.mjs`のSHA-256は`release-checksums.json`と照合してください。パッケージには発行元証明書の署名がなく、WindowsではSmartScreenが警告することがあります。ARM64パッケージはまだありません。更新するには、新しい安定版リリースをインストールします。アンインストールしても、プロファイル、キーファイル、チェックポイントは残ります。
 
 ## サーバーに接続する {#connect-to-a-server}
 

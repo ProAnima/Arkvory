@@ -241,7 +241,7 @@ Verwenden Sie Docker Desktop nur zur Evaluierung auf einem Arbeitsplatzrechner. 
 
    Die Parameter `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` und `-Pin` sind unter [Windows](./windows#install-with-powershell-and-an-existing-postgresql) beschrieben. Geben Sie `-Root` und `-Artifact` als absolute Pfade an.
 
-4. Öffnen Sie `http://127.0.0.1:8080/console/#onboarding`, lesen Sie den Wiederherstellungsschlüssel aus `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` und erstellen Sie den Besitzer, wie unter [Erster Start und Erste Schritte](#first-start) beschrieben.
+4. Holen Sie einen einmaligen Einrichtungscode mit `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, wobei `$root` für `C:\ProgramData\ProAnima\Arkvory` steht. Öffnen Sie die Konsolenadresse, die der Befehl ausgibt, und erstellen Sie den Besitzer, wie unter [Erster Start und Erste Schritte](#first-start) beschrieben.
 
 Das Installationsverzeichnis `C:\ProgramData\ProAnima\Arkvory` gewährt SYSTEM, Administratoren und dem installierenden Benutzer Zugriff, ohne Vererbung, weil Docker Desktop die Bind-Mounts mit dem Token dieses Benutzers liest. Führen Sie den Installer für Compose nicht mit erhöhten Rechten aus.
 

@@ -144,7 +144,7 @@ Every release has a manifest `arkvory-release.json` with the SHA-256 of its arch
 - A release from the hub or from GitHub installs only when its signature matches a built-in key and the SHA-256 values match the manifest. A wrong signature is an error, and the updater does not look for another source.
 - The private signing key stays with the maintainer and is never on your server. A release can carry an old and a new public key to rotate keys.
 - A local folder that you pass with `--artifact` is your own choice. A signature file in it is checked when present.
-- The graphical installer and the `.deb` and `.rpm` packages are not signed with a publisher certificate yet. Windows shows the publisher as unknown. Download them only from [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) and compare the SHA-256 values with `release-checksums.json`.
+- The Windows installers and the `.deb` and `.rpm` packages are not signed with a publisher certificate. Windows shows the publisher as unknown, and SmartScreen may warn before an installer starts. Download them only from [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) and compare the SHA-256 values with `native-win32.json` or `native-linux.json` of the same release.
 - A release that changes the database schema installs only after the server has made and verified a fresh backup. See [Updates](../install/updates).
 
 ## Code that Arkvory loads {#code-loading}

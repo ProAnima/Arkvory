@@ -106,6 +106,15 @@ test('the setup code goes to the person who installed and to no log', async () =
   assert.match(launcher, /"owner-setup\.url"/);
 });
 
+test('the launchers name ProAnima Studio in their file properties (ADR 0097)', async () => {
+  const build = await readFile('deploy/launcher/build.rs', 'utf8');
+  assert.match(build, /\.set\("CompanyName", "ProAnima Studio"\)/);
+  assert.match(build, /\.set\("LegalCopyright", &format!\("© \{year\} ProAnima Studio"\)\)/);
+  // The installers take both from the brand; a manifest that named someone else would differ.
+  for (const manifest of [server, client])
+    assert.doesNotMatch(manifest, /ProAnimaStudio|Panaev|—/, 'studio name and no long dash');
+});
+
 test('the build is pinned to a brand commit', async () => {
   const pin = JSON.parse(await readFile('deploy/proanima-setup.json', 'utf8'));
   assert.match(pin.commit, /^[0-9a-f]{40}$/);

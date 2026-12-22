@@ -15,7 +15,7 @@ O `arkvoryctl` é o cliente remoto do Arkvory para pessoas e para CI/CD. Ele env
 | Fedora, compatíveis com RHEL (x64)                             | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                |
 | Qualquer sistema com Node.js 24 (por exemplo, um runner de CI) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                             |
 
-Os pacotes nativos incluem o próprio Node.js. O arquivo único `arkvoryctl.mjs` não tem dependências npm. Obtenha os arquivos de um release confiável de `ProAnima/Arkvory` e compare o SHA-256 deles com `release-checksums.json`. Ainda não há pacotes para ARM64. Para atualizar, instale uma versão estável mais recente. A desinstalação mantém seus perfis, arquivos de chave e checkpoints.
+Os pacotes nativos incluem o próprio Node.js. O arquivo único `arkvoryctl.mjs` não tem dependências npm. Obtenha os arquivos de um release confiável de `ProAnima/Arkvory` e compare o SHA-256 de um pacote com `native-win32.json` ou `native-linux.json`, e o de `arkvoryctl.mjs` com `release-checksums.json`. Os pacotes não são assinados com um certificado de editor, e no Windows o SmartScreen pode exibir um aviso. Ainda não há pacotes para ARM64. Para atualizar, instale uma versão estável mais recente. A desinstalação mantém seus perfis, arquivos de chave e checkpoints.
 
 ## Conectar a um servidor {#connect-to-a-server}
 

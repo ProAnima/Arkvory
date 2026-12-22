@@ -144,7 +144,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - ハブまたはGitHubからのリリースは、署名が組み込み鍵と一致し、SHA-256がマニフェストと一致する場合だけインストールします。署名の不一致はエラーとなり、別の取得元を探すことはありません。
 - 署名秘密鍵は保守担当者が保管し、サーバーには置きません。鍵のローテーションのため、リリースに新旧の公開鍵を含めることがあります。
 - `--artifact`で渡すローカルフォルダーは、自分の判断で選びます。署名ファイルがあれば検証します。
-- グラフィカルインストーラーと`.deb`、`.rpm`パッケージには、まだ発行元証明書の署名がありません。Windowsでは発行元が不明と表示されます。[GitHub Releases](https://github.com/ProAnima/Arkvory/releases)からだけダウンロードし、`release-checksums.json`とSHA-256を比較してください。
+- Windowsインストーラーと`.deb`、`.rpm`パッケージには、発行元証明書の署名がありません。Windowsでは発行元が不明と表示され、インストーラーの開始前にSmartScreenが警告することがあります。[GitHub Releases](https://github.com/ProAnima/Arkvory/releases)からだけダウンロードし、同じリリースの`native-win32.json`または`native-linux.json`とSHA-256を比較してください。
 - データベーススキーマを変更するリリースは、サーバーが新しいバックアップを作成して検証した後にだけインストールします。[更新](../install/updates)を参照してください。
 
 ## Arkvoryが読み込むコード {#code-loading}

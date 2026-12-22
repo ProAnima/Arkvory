@@ -25,6 +25,8 @@ There are three ways to run Arkvory on Windows:
 4. Wait while Setup prepares the database and the services. Its last step issues a one-time setup code for the owner account.
 5. Click **Launch Arkvory**. The console opens at the owner form with the setup code filled in. Enter the owner name and password and select **[[ui:welcomeCreate]]**. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The password has 12 to 128 characters.
 
+The installer is not signed with a publisher certificate. Windows shows the publisher as unknown, and SmartScreen may warn before Setup starts. Before you run the file, compare its SHA-256 with the value in `native-win32.json` of the same release.
+
 Only the Windows account that ran Setup can read the setup code. The code works for 24 hours, once, and only while there are no accounts. Until then, **Arkvory** in the Start menu also opens the owner form with the code. After 24 hours, issue a new code with the `owner-code` command (see [Install with PowerShell](#install-with-powershell-and-an-existing-postgresql)).
 
 Setup also creates two Start menu shortcuts: **Arkvory** (the console) and **Arkvory API and CLI** (the help page of the console).

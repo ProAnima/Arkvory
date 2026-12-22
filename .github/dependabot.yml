@@ -31,6 +31,18 @@ updates:
     commit-message:
       prefix: CI
 
+  # The Windows launchers (ADR 0099). ProAnima Setup itself is updated in proanima-brand and
+  # comes here with the commit in deploy/proanima-setup.json.
+  - package-ecosystem: cargo
+    directory: /deploy/launcher
+    schedule:
+      interval: weekly
+    groups:
+      launcher:
+        patterns: ['*']
+    commit-message:
+      prefix: Dependencies
+
   # Base images of the server image and of the Linux CI lane.
   - package-ecosystem: docker
     directories:
