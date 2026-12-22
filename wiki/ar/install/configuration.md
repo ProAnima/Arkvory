@@ -40,7 +40,7 @@ description: مواقع إعدادات Arkvory، وأوامر دورة الحي�
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | حزمة Linux                      | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                         |
 | Windows، برنامج التثبيت الرسومي | في PowerShell بحقوق مرتفعة: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                       |
-| التثبيت بنص برمجي، Compose      | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. على Windows استخدم `runtime\node-v24.22.3-win-x64\node.exe` |
+| التثبيت بنص برمجي، Compose      | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. على Windows استخدم `runtime\node-v24.24.0-win-x64\node.exe` |
 
 يسرد `arkvory help` الأوامر من دون حقوق خاصة. تستخدم أمثلة هذا الموقع الصيغة المختصرة `arkvory <command>`.
 
@@ -223,7 +223,7 @@ description: مواقع إعدادات Arkvory، وأوامر دورة الحي�
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   بعد التثبيت بنص برمجي، استخدم Node.js تحت `runtime\node-v24.22.3-…` بدلًا من ذلك.
+   بعد التثبيت بنص برمجي، استخدم Node.js تحت `runtime\node-v24.24.0-…` بدلًا من ذلك.
 
 4. أعد تشغيل الخدمات كما هو موضح في [تطبيق تغيير](#apply-change).
 5. اقرأ المفتاح الجديد من `config/bootstrap-token.txt`، واحذف النص البرمجي ونسخة `keys.json`.

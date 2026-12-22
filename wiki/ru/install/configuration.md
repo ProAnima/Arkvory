@@ -40,7 +40,7 @@ description: Где хранится конфигурация Arkvory, каки�
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Пакет для Linux                 | `sudo arkvory <команда> --root /opt/proanima-arkvory`                                                                                                                  |
 | Windows, графический установщик | В PowerShell с повышенными правами: `& 'C:\Program Files\Arkvory\arkvory.ps1' <команда> --root C:\ProgramData\ProAnima\Arkvory`                                        |
-| Установка скриптом, Compose     | `sudo <корень>/runtime/node-v24.22.3-linux-x64/bin/node <корень>/manage.mjs <команда> --root <корень>`. В Windows используйте `runtime\node-v24.22.3-win-x64\node.exe` |
+| Установка скриптом, Compose     | `sudo <корень>/runtime/node-v24.24.0-linux-x64/bin/node <корень>/manage.mjs <команда> --root <корень>`. В Windows используйте `runtime\node-v24.24.0-win-x64\node.exe` |
 
 `arkvory help` перечисляет команды без особых прав. В примерах на этом сайте используется краткая форма `arkvory <команда>`.
 
@@ -223,7 +223,7 @@ description: Где хранится конфигурация Arkvory, каки�
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   После установки скриптом используйте Node.js из `runtime\node-v24.22.3-…`.
+   После установки скриптом используйте Node.js из `runtime\node-v24.24.0-…`.
 
 4. Перезапустите службы, как показано в разделе [Применение изменения](#apply-change).
 5. Прочитайте новый ключ из `config/bootstrap-token.txt`, а скрипт и копию `keys.json` удалите.

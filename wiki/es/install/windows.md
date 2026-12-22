@@ -89,7 +89,7 @@ Use este método si su organización ya tiene un servidor PostgreSQL en funciona
 .\install.ps1 -AutomaticUpdates
 ```
 
-El script solicita la URL de conexión de PostgreSQL. La entrada está oculta. Después descarga Node.js 24.22.3 de `nodejs.org`, comprueba su SHA-256 e instala la última versión estable. Si la raíz ya contiene Node.js, el script lo usa solo cuando `node.exe` tiene el SHA-256 esperado y la carpeta no contiene nada más. En caso contrario, vuelve a descargar Node.js y mueve la carpeta anterior a `runtime\unverified-…`.
+El script solicita la URL de conexión de PostgreSQL. La entrada está oculta. Después descarga Node.js 24.24.0 de `nodejs.org`, comprueba su SHA-256 e instala la última versión estable. Si la raíz ya contiene Node.js, el script lo usa solo cuando `node.exe` tiene el SHA-256 esperado y la carpeta no contiene nada más. En caso contrario, vuelve a descargar Node.js y mueve la carpeta anterior a `runtime\unverified-…`.
 
 En lugar de la solicitud, puede pasar un archivo JSON protegido:
 
@@ -133,7 +133,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Instalador gráfico
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Instalación con script
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 Ejecute `arkvory.ps1 help` para ver todos los comandos. Los comandos se describen en [Configuración](./configuration) y [Actualizaciones](./updates).

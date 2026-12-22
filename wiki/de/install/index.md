@@ -71,10 +71,10 @@ Der grafische Installer funktioniert ohne Internetzugang. Die anderen Optionen l
 
 | Host                                                     | Verwendet von                                                                                |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `nodejs.org`                                             | `install.sh` und `install.ps1` laden Node.js 24.22.3 herunter und prüfen dessen SHA-256-Wert |
+| `nodejs.org`                                             | `install.sh` und `install.ps1` laden Node.js 24.24.0 herunter und prüfen dessen SHA-256-Wert |
 | `api.github.com`, `github.com` und GitHub-Download-Hosts | Skript-Installer sowie Updates, wenn der Update-Hub nicht erreichbar ist                     |
 | `hub.proanima.net`                                       | Update-Prüfungen und Downloads. Siehe [Updates](./updates)                                   |
-| Docker Hub                                               | Compose baut sein Image aus `node:24.22.3-bookworm-slim` und führt `postgres:18.7` aus       |
+| Docker Hub                                               | Compose baut sein Image aus `node:24.24.0-bookworm-slim` und führt `postgres:18.7` aus       |
 
 Ohne Internetzugang installieren und aktualisieren Sie aus einer lokalen Kopie eines Releases. Siehe [Updates](./updates).
 

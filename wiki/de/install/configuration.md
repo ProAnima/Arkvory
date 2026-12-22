@@ -40,7 +40,7 @@ Bei einer nativen Linux-Installation gehören `runtime.json` und `keys.json` `ro
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux-Paket                   | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                                  |
 | Windows, grafischer Installer | In einer PowerShell mit erhöhten Rechten: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                  |
-| Skriptinstallation, Compose   | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Unter Windows verwenden Sie `runtime\node-v24.22.3-win-x64\node.exe` |
+| Skriptinstallation, Compose   | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Unter Windows verwenden Sie `runtime\node-v24.24.0-win-x64\node.exe` |
 
 `arkvory help` listet die Befehle ohne besondere Rechte auf. Die Beispiele auf dieser Seite verwenden die Kurzform `arkvory <command>`.
 
@@ -223,7 +223,7 @@ Ersetzen Sie den Wiederherstellungsschlüssel, wenn Sie vermuten, dass jemand `c
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   Verwenden Sie nach einer Skriptinstallation stattdessen das Node.js unter `runtime\node-v24.22.3-…`.
+   Verwenden Sie nach einer Skriptinstallation stattdessen das Node.js unter `runtime\node-v24.24.0-…`.
 
 4. Starten Sie die Dienste neu, wie unter [Eine Änderung anwenden](#apply-change) beschrieben.
 5. Lesen Sie den neuen Schlüssel aus `config/bootstrap-token.txt` und löschen Sie das Skript und die Kopie von `keys.json`.

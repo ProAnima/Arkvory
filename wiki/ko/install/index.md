@@ -71,10 +71,10 @@ Arkvory는 프로세서나 메모리의 고정 최소 사양을 정의하지 않
 
 | 호스트                                                   | 사용하는 대상                                                                             |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `nodejs.org`                                             | `install.sh`와 `install.ps1`이 Node.js 24.22.3을 다운로드하고 SHA-256을 확인합니다        |
+| `nodejs.org`                                             | `install.sh`와 `install.ps1`이 Node.js 24.24.0을 다운로드하고 SHA-256을 확인합니다        |
 | `api.github.com`, `github.com` 및 GitHub 다운로드 호스트 | 스크립트 설치 프로그램, 그리고 업데이트 허브에 연결할 수 없을 때의 업데이트               |
 | `hub.proanima.net`                                       | 업데이트 확인과 다운로드. [업데이트](./updates)를 참조하세요                              |
-| Docker Hub                                               | Compose가 `node:24.22.3-bookworm-slim`으로 이미지를 빌드하고 `postgres:18.7`를 실행합니다 |
+| Docker Hub                                               | Compose가 `node:24.24.0-bookworm-slim`으로 이미지를 빌드하고 `postgres:18.7`를 실행합니다 |
 
 인터넷 연결이 없으면 릴리스의 로컬 사본으로 설치하고 업데이트하세요. [업데이트](./updates)를 참조하세요.
 

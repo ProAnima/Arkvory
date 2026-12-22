@@ -91,7 +91,7 @@ A standalone installation is one server with PostgreSQL and a local content dire
 
 ## For developers
 
-Requires Node.js 24.22.3 LTS, npm 11 and PostgreSQL 18 (Docker is optional).
+Requires Node.js 24.24.0 LTS, npm 11 and PostgreSQL 18 (Docker is optional).
 
 ```bash
 git clone https://github.com/ProAnima/Arkvory.git

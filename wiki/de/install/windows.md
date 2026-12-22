@@ -89,7 +89,7 @@ Verwenden Sie diese Methode, wenn Ihre Organisation bereits PostgreSQL betreibt.
 .\install.ps1 -AutomaticUpdates
 ```
 
-Das Skript fragt nach der PostgreSQL-Verbindungs-URL. Die Eingabe wird nicht angezeigt. Anschließend lädt es Node.js 24.22.3 von `nodejs.org` herunter, prüft dessen SHA-256-Wert und installiert das neueste stabile Release. Liegt Node.js bereits im Installationsverzeichnis, verwendet das Skript es nur, wenn `node.exe` den erwarteten SHA-256-Wert hat und der Ordner nichts anderes enthält. Andernfalls lädt es Node.js erneut herunter und verschiebt den alten Ordner nach `runtime\unverified-…`.
+Das Skript fragt nach der PostgreSQL-Verbindungs-URL. Die Eingabe wird nicht angezeigt. Anschließend lädt es Node.js 24.24.0 von `nodejs.org` herunter, prüft dessen SHA-256-Wert und installiert das neueste stabile Release. Liegt Node.js bereits im Installationsverzeichnis, verwendet das Skript es nur, wenn `node.exe` den erwarteten SHA-256-Wert hat und der Ordner nichts anderes enthält. Andernfalls lädt es Node.js erneut herunter und verschiebt den alten Ordner nach `runtime\unverified-…`.
 
 Statt der Abfrage können Sie eine geschützte JSON-Datei übergeben:
 
@@ -133,7 +133,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Grafischer Installer
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Installation per Skript
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 Mit `arkvory.ps1 help` sehen Sie alle Befehle. Die Befehle sind unter [Konfiguration](./configuration) und [Updates](./updates) beschrieben.

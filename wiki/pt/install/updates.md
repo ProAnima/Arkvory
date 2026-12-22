@@ -206,7 +206,7 @@ Um servidor sem acesso à internet não pode verificar releases. A página [[ui:
 
 O atualizador verifica o SHA-256 do arquivo em relação ao manifesto. Ele verifica a assinatura somente quando `arkvory-release.json.sig` está ao lado do manifesto. Um diretório local é escolha sua, então a atualização não exige a assinatura. Sem ela, a comparação do kit com `release-checksums.json` na etapa 1 é sua única prova de origem. As mesmas regras para uma alteração de esquema se aplicam: você precisa de um backup verificado primeiro.
 
-Um pacote nativo ou `Arkvory-Setup-x64.exe` carrega seu release e não precisa de acesso à internet. Uma atualização do Compose compila a imagem no host. Ela precisa do Docker Hub somente quando a imagem base `node:24.22.3-bookworm-slim` ainda não está no host.
+Um pacote nativo ou `Arkvory-Setup-x64.exe` carrega seu release e não precisa de acesso à internet. Uma atualização do Compose compila a imagem no host. Ela precisa do Docker Hub somente quando a imagem base `node:24.24.0-bookworm-slim` ainda não está no host.
 
 ## Atualização por plataforma {#platforms}
 

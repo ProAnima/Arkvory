@@ -71,10 +71,10 @@ Arkvory 没有规定固定的处理器或内存最低配置。请按您的文件
 
 | 主机                                                | 用途                                                                       |
 | --------------------------------------------------- | -------------------------------------------------------------------------- |
-| `nodejs.org`                                        | `install.sh` 和 `install.ps1` 下载 Node.js 24.22.3 并检查其 SHA-256        |
+| `nodejs.org`                                        | `install.sh` 和 `install.ps1` 下载 Node.js 24.24.0 并检查其 SHA-256        |
 | `api.github.com`、`github.com` 以及 GitHub 下载主机 | 脚本安装程序，以及无法连接更新中心时的更新                                 |
 | `hub.proanima.net`                                  | 检查和下载更新。参见[更新](./updates)                                      |
-| Docker Hub                                          | Compose 基于 `node:24.22.3-bookworm-slim` 构建镜像，并运行 `postgres:18.7` |
+| Docker Hub                                          | Compose 基于 `node:24.24.0-bookworm-slim` 构建镜像，并运行 `postgres:18.7` |
 
 没有互联网访问时，请从发行版的本地副本安装和更新。参见[更新](./updates)。
 

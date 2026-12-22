@@ -89,7 +89,7 @@ title: Windows
 .\install.ps1 -AutomaticUpdates
 ```
 
-Скрипт запросит URL подключения к PostgreSQL. Вводимый текст скрыт. Затем он скачивает Node.js 24.22.3 с `nodejs.org`, проверяет его SHA-256 и устанавливает последний стабильный релиз. Если Node.js уже есть в корне, скрипт использует его, только когда SHA-256 файла `node.exe` совпадает и в папке нет ничего лишнего. Иначе он скачивает Node.js заново, а прежнюю папку переносит в `runtime\unverified-…`.
+Скрипт запросит URL подключения к PostgreSQL. Вводимый текст скрыт. Затем он скачивает Node.js 24.24.0 с `nodejs.org`, проверяет его SHA-256 и устанавливает последний стабильный релиз. Если Node.js уже есть в корне, скрипт использует его, только когда SHA-256 файла `node.exe` совпадает и в папке нет ничего лишнего. Иначе он скачивает Node.js заново, а прежнюю папку переносит в `runtime\unverified-…`.
 
 Вместо запроса можно передать защищённый файл JSON:
 
@@ -133,7 +133,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Графический установщик
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Установка скриптом
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 Выполните `arkvory.ps1 help`, чтобы увидеть все команды. Они описаны в разделах [Настройка](./configuration) и [Обновления](./updates).

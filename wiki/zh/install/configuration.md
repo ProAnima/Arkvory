@@ -40,7 +40,7 @@ Arkvory 有两类设置：
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Linux 软件包          | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                        |
 | Windows，图形安装程序 | 在提升权限的 PowerShell 中：`& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                      |
-| 脚本安装，Compose     | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。在 Windows 上使用 `runtime\node-v24.22.3-win-x64\node.exe` |
+| 脚本安装，Compose     | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。在 Windows 上使用 `runtime\node-v24.24.0-win-x64\node.exe` |
 
 `arkvory help` 无需特殊权限即可列出命令。本站示例使用简写形式 `arkvory <command>`。
 
@@ -223,7 +223,7 @@ API 前面的代理必须允许请求的持续时间至少与 `ARKVORY_UPLOAD_DE
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   在脚本安装之后，请改用 `runtime\node-v24.22.3-…` 下的 Node.js。
+   在脚本安装之后，请改用 `runtime\node-v24.24.0-…` 下的 Node.js。
 
 4. 如[应用更改](#apply-change)所示重启服务。
 5. 从 `config/bootstrap-token.txt` 读取新密钥，并删除脚本和 `keys.json` 的副本。

@@ -50,11 +50,11 @@ test('install.ps1 runs Node.js only after the runtime passed verification', asyn
     '& takeown.exe /F $Root /A',
     'try { Set-ExactAccess $Root $grants }',
     "Protect-CodeDirectory $path @('S-1-5-19')",
-    "$nodeSha256 = '86FC4785327DB5F5C7558DC6156C543B433C313E813A222E088086222AB4AFA6'",
+    "$nodeSha256 = '48D1892809AC34D21AED7B21B3FBF6D6A4273B34A6637215E02F2D8FCEFCB38E'",
     'return (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -eq $nodeSha256',
     '$node = Join-Path $current',
     'if (-not (Test-NodeRuntime $current)) {',
-    "-ne 'E612AF99F626AB415EA225AF6BCE5C971FEB448CB5CAE250BB1C3FA50C5F7D9F'",
+    "-ne '97CDE0E6F2BFC44422CDB37EA507CA06F257B8BD70852EE532D44684E46561FC'",
     "[IO.Directory]::GetDirectories($runtime, 'fresh-*')",
     "$fresh = Join-Path $runtime ('fresh-'",
     'try {',
@@ -73,9 +73,9 @@ test('install.ps1 runs Node.js only after the runtime passed verification', asyn
   const nodeName = /\$nodeName = '(node-v[0-9.]+-win-x64)'/.exec(install)?.[1];
   assert.match(
     install,
-    /Invoke-WebRequest "https:\/\/nodejs\.org\/dist\/v24\.22\.3\/\$nodeName\.zip"/,
+    /Invoke-WebRequest "https:\/\/nodejs\.org\/dist\/v24\.24\.0\/\$nodeName\.zip"/,
   );
-  assert.equal(`https://nodejs.org/dist/v24.22.3/${nodeName}.zip`, url);
+  assert.equal(`https://nodejs.org/dist/v24.24.0/${nodeName}.zip`, url);
   assert.ok(install.includes(`-ne '${archiveSha256.toUpperCase()}'`), 'archive SHA-256');
   assert.ok(
     (await read('scripts/package-native.mjs')).includes(

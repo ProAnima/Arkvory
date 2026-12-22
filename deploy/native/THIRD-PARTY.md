@@ -2,7 +2,7 @@
 
 Arkvory is provided under the ProAnima Arkvory License 1.0 (LICENSE.md), © 2026 ProAnima Studio. Independent components retain their own licenses:
 
-- Node.js 24.22.3: MIT and bundled notices in `runtime/NODE-LICENSE.txt` (Linux: `NODE-LICENSE.txt`).
+- Node.js 24.24.0: MIT and bundled notices in `runtime/NODE-LICENSE.txt` (Linux: `NODE-LICENSE.txt`).
 - PostgreSQL 18.7 Windows binaries supplied by EDB: `runtime/postgres/server_license.txt`, `commandlinetools_3rd_party_licenses.txt` and `doc`. Linux uses distribution packages with their original notices.
 - WinSW 2.12.0: MIT, copyright 2008–2020 Kohsuke Kawaguchi, Sun Microsystems, Inc., CloudBees, Inc., Oleg Nenashev, and other contributors. https://github.com/winsw/winsw/blob/v2.12.0/LICENSE.txt
 - Microsoft Visual C++ Redistributable x64: Microsoft redistribution license and bundled installer terms. https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
