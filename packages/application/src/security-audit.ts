@@ -16,7 +16,9 @@ export type SecurityAction =
   | 'group.grant.remove'
   | 'token.create'
   | 'token.list'
-  | 'token.revoke';
+  | 'token.revoke'
+  | 'owner.setup.issue'
+  | 'owner.setup.claim';
 export type SecurityOutcome = 'success' | 'failure' | 'denied';
 export type SecurityDetails = Readonly<Record<string, string | number | boolean | null>>;
 

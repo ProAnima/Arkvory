@@ -9,6 +9,7 @@ import {
   readUserToken,
   readCreatedUserToken,
   readAuthOptions,
+  readOwnerSetupCode,
 } from '@proanima/arkvory-contracts';
 import type { UserTokenScope } from '@proanima/arkvory-contracts';
 
@@ -64,6 +65,14 @@ export class IdentityApi {
   }
   async register(name: string, password: string) {
     return readLogin(await this.http.call('api/v1/auth/register', 'POST', { name, password }));
+  }
+  /** The recovery key only, before any account exists (ADR 0098). Shown once. */
+  async issueOwnerSetupCode() {
+    return readOwnerSetupCode(await this.http.call('api/v1/setup/owner-code', 'POST'));
+  }
+  /** Creates the first owner with a one-time code and signs it in. */
+  async claimOwner(code: string, name: string, password: string) {
+    return readLogin(await this.http.call('api/v1/setup/owner', 'POST', { code, name, password }));
   }
   async tokens() {
     const result = record(await this.http.call('api/v1/auth/tokens'));

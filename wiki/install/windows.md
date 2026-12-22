@@ -109,7 +109,7 @@ If PowerShell blocks scripts, run `powershell -ExecutionPolicy Bypass -File .\in
 
 Give `-Root`, `-Config` and `-Artifact` as absolute paths, for example `-Artifact $PWD.Path`.
 
-The script does not create an owner account. Open `http://127.0.0.1:8080/console/` on the server, select **[[ui:welcomeOwner]]** and enter the recovery key from `config\bootstrap-token.txt`.
+The script does not create an owner account. In an administrator PowerShell, run `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. It prints a one-time setup code and a console address that carries it. Open the address on the server, enter the owner name and password and select **[[ui:welcomeCreate]]**. The code works for 24 hours, once, and only while there are no accounts.
 
 ## Manage the services {#manage-the-services}
 

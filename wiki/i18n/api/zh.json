@@ -955,18 +955,18 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "获取更新状态",
-      "description": "返回主机更新程序报告的信息：已安装的版本和数据库架构（schema）、发现的最新发布（`latest`）、自动更新设置（`automatic`、`hourUTC`、`pin`、`channel`、`statistics`）、`phase`（`idle`、`checking`、`updating`、`failed`）、上一次 `error`、上次心跳和设置的 `revision`，以及仍在更新程序邮箱中等待的请求（`pending`）。没有连接主机更新程序时，`snapshot` 为 null。把 `revision` 传给 `requestSystemUpdate`。"
+      "description": "返回主机更新程序报告的信息：已安装的版本和数据库架构（schema）、发现的最新发布（`latest`）、自动更新设置（`automatic`、`hourUTC`、`pin`、`channel`）、统计回答（`statistics`，以及在没有管理员回答之前为 null 的 `statisticsAsked`）、`phase`（`idle`、`checking`、`updating`、`failed`）、上一次 `error`、上次心跳和设置的 `revision`，以及仍在更新程序邮箱中等待的请求（`pending`）。没有连接主机更新程序时，`snapshot` 为 null。把 `revision` 传给 `requestSystemUpdate`。"
     },
     "requestSystemUpdate": {
       "en": {
         "summary": "Request an update action",
-        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic`, `hourUTC` and optionally `statistics`. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
+        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic` and `hourUTC`, `statistics` records an administrator's answer about anonymous statistics with `enabled`; the older `configure` field `statistics` can only turn them off. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
       },
       "summary": "请求更新操作",
-      "description": "向主机更新程序下达一条由它执行的命令：`kind` 为 `check` 表示检查新发布版本，`apply` 表示安装给定的稳定版 `version` 及其 `sha256`，`configure` 表示设置 `automatic`、`hourUTC` 以及可选的 `statistics`。请将新的 UUID 作为 `id` 发送，并附上来自 `getSystemUpdates` 的 `expectedRevision`；409 `revision_mismatch` 表示设置已变化，503 `busy` 表示有请求正在等待或更新程序正在工作，503 `unavailable` 表示没有连接更新程序或其心跳已超过五分钟。响应 202 只表示请求已排队：请在 `getSystemUpdates` 中跟踪 `phase`、`currentVersion` 和 `lastRequestId`。使用相同的 `id` 和请求体重复请求是安全的。"
+      "description": "向主机更新程序下达一条由它执行的命令：`kind` 为 `check` 表示检查新发布版本，`apply` 表示安装给定的稳定版 `version` 及其 `sha256`，`configure` 表示设置 `automatic` 和 `hourUTC`，`statistics` 表示用 `enabled` 记录管理员关于匿名统计的回答；`configure` 中较旧的 `statistics` 字段只能关闭统计。请将新的 UUID 作为 `id` 发送，并附上来自 `getSystemUpdates` 的 `expectedRevision`；409 `revision_mismatch` 表示设置已变化，503 `busy` 表示有请求正在等待或更新程序正在工作，503 `unavailable` 表示没有连接更新程序或其心跳已超过五分钟。响应 202 只表示请求已排队：请在 `getSystemUpdates` 中跟踪 `phase`、`currentVersion` 和 `lastRequestId`。使用相同的 `id` 和请求体重复请求是安全的。"
     },
     "sendFeedback": {
       "en": {
@@ -1167,6 +1167,22 @@
       },
       "summary": "列出事件类型",
       "description": "返回此服务器写入的每种事件类型：名称、`schemaVersion`、范围、读取者所需的权限、保持其顺序的分区，以及 `data` 的 JSON Schema。CloudEvents 的 `type` 为 `arkvory.<name>.v<schemaVersion>`。"
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "签发第一个所有者的安装代码",
+      "description": "返回 201 以及 `code`（`XXXXX-XXXXX-XXXXX-XXXXX`，Crockford base32，100 个随机位）和 24 小时后的 `expiresAt`。只有安装的恢复密钥可以调用它，且仅在尚无任何账户时可用；之后返回 409 `owner_exists`。新代码会取代之前的任何代码。服务器只保存 SHA-256 摘要；代码只显示一次。`arkvory owner-code` 在服务器上调用此操作。"
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "使用安装代码创建第一个所有者",
+      "description": "接收 `code`、`name`（3–64 个字母、数字或 `_.-`）和 `password`（12–128 个字符），创建一个通过访问组 `arkvory-owners` 写入 `releases` 的管理员，并返回 201 和与 `login` 相同的 12 小时会话。代码去掉分隔符后按大写比较，只能使用一次。未知、已使用或已过期的代码返回 401 `setup_code_invalid`；已有账户时返回 409 `owner_exists`。尝试次数按客户端地址和总量限流（429 `setup_attempts` 并带有 Retry-After）。无需凭据。"
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "事件游标早于服务器保留的最早事件；请读取当前状态，然后从 `oldest` 继续。",
       "events_epoch_changed": "服务器已从备份恢复，其事件开始了新的纪元；请读取当前状态，然后在新纪元中继续。",
       "module_failed": "此节点不可缺少的模块已失败，因此节点未就绪；`getSystemModules` 会指出是哪个模块。",
-      "module_plan_mismatch": "此节点规划的模块与写入进程记录的不同；请使用安装的 `ARKVORY_MODULES_FILE` 重启它。"
+      "module_plan_mismatch": "此节点规划的模块与写入进程记录的不同；请使用安装的 `ARKVORY_MODULES_FILE` 重启它。",
+      "owner_exists": "已存在账户；第一个所有者的设置已经结束。",
+      "setup_code_invalid": "安装代码未知、已使用或已过期。",
+      "setup_attempts": "安装代码尝试次数过多；请等待。"
     }
   },
   "fields": {

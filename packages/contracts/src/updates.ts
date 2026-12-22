@@ -24,6 +24,11 @@ export interface UpdateSnapshot {
   lastRequestId: string | null;
   /** Anonymous statistics to the ProAnimaStudio hub (ADR 0060); absent from older updaters. */
   statistics?: boolean;
+  /**
+   * When an administrator answered the statistics question (ADR 0092); null while nobody has,
+   * absent from older updaters. The console asks an administrator while it is null.
+   */
+  statisticsAsked?: string | null;
   /** The hub's update channel of this installation; absent from older updaters. */
   channel?: 'stable' | 'beta';
 }
@@ -31,6 +36,7 @@ export type UpdateRequest = { id: string; expectedRevision: number } & (
   | { kind: 'check' }
   | { kind: 'apply'; version: string; sha256: string }
   | { kind: 'configure'; automatic: boolean; hourUTC: number; statistics?: boolean }
+  | { kind: 'statistics'; enabled: boolean }
 );
 export function updateVersion(value: unknown): string {
   const result = text(value);
@@ -73,7 +79,9 @@ export function readUpdateRequest(value: unknown): UpdateRequest {
       ? ['version', 'sha256']
       : kind === 'configure'
         ? ['automatic', 'hourUTC', 'statistics']
-        : [];
+        : kind === 'statistics'
+          ? ['enabled']
+          : [];
   if (Object.keys(r).some((key) => !['id', 'expectedRevision', 'kind', ...keys].includes(key)))
     throw new Error('Unknown update field');
   if (kind === 'check') return { ...base, kind };
@@ -87,6 +95,7 @@ export function readUpdateRequest(value: unknown): UpdateRequest {
       hourUTC: number(r['hourUTC'], 23),
       ...('statistics' in r ? { statistics: bool(r['statistics']) } : {}),
     };
+  if (kind === 'statistics') return { ...base, kind, enabled: bool(r['enabled']) };
   throw new Error('Invalid update operation');
 }
 export function readUpdateSnapshot(value: unknown): UpdateSnapshot {
@@ -124,6 +133,9 @@ export function readUpdateSnapshot(value: unknown): UpdateSnapshot {
     lastRequestId: r['lastRequestId'] === null ? null : id(r['lastRequestId']),
     ...('statistics' in r ? { statistics: bool(r['statistics']) } : {}),
     ...('channel' in r ? { channel: channelOf(r['channel']) } : {}),
+    ...('statisticsAsked' in r
+      ? { statisticsAsked: r['statisticsAsked'] === null ? null : date(r['statisticsAsked']) }
+      : {}),
   };
 }
 function channelOf(value: unknown): 'stable' | 'beta' {

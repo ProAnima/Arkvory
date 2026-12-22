@@ -1,7 +1,7 @@
+import { launchBrowser } from './launch.mjs';
 // Sign-in, deep links, phone layout and destructive admin confirmations against the real API.
 import assert from 'node:assert/strict';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { chromium } from 'playwright';
 import { chooseLanguage } from './language.mjs';
 
 /** Internal terms that must not reach people in RU/EN copy (technical help keeps API names). */
@@ -21,6 +21,42 @@ export async function fillKey(page, secret) {
 export async function connectWithKey(page, secret) {
   await fillKey(page, secret);
   await page.locator('#connect-submit').click();
+}
+
+/**
+ * Signed out, a screen with data is the sign-in page: one card of the brand's width in the middle
+ * with the product lockup and nothing of the workspace. The two guides are readable without an
+ * account and keep the plain card with its header.
+ */
+export async function exerciseSignInPage(page) {
+  const card = page.locator('#connection-card');
+  const header = card.locator(':scope > summary');
+  const lockup = card.locator('.sign-in-lockup');
+  for (const view of ['catalog', 'packages', 'upload']) {
+    await page.locator(`[data-nav=${view}]`).click();
+    assert.equal(await page.locator('main > [data-view]:visible').count(), 0, view);
+    assert.equal(await header.isVisible(), false, view);
+    assert.equal(await lockup.isVisible(), true, view);
+    assert.equal(await page.locator('#login-name').isVisible(), true, view);
+  }
+  assert.match(await lockup.textContent(), /Arkvorys*by ProAnima/);
+  const [box, main] = [await card.boundingBox(), await page.locator('#main').boundingBox()];
+  assert.equal(Math.round(box.width), 360);
+  assert.ok(Math.abs(box.x + box.width / 2 - (main.x + main.width / 2)) <= 1, 'card is centred');
+  for (const view of ['onboarding', 'help']) {
+    await page.locator(`[data-nav=${view}]`).click();
+    assert.equal(await page.locator(`#${view}-panel`).isVisible(), true);
+    assert.equal(await header.isVisible(), true, view);
+    assert.equal(await lockup.isVisible(), false, view);
+  }
+  // A card folded on a guide opens again on the sign-in page, which has no header to unfold it.
+  await header.click();
+  assert.equal(await page.locator('#login-name').isVisible(), false);
+  await page.locator('[data-nav=catalog]').click();
+  assert.equal(await page.locator('#login-name').isVisible(), true);
+  console.log(
+    'PASS sign-in page: 360px card in the middle with the lockup, no workspace behind it, guides keep the plain card',
+  );
 }
 
 /** Every word of every visible button label renders on one line (no mid-word wrapping). */
@@ -63,13 +99,7 @@ async function phoneLayout(page) {
  * window gives the rail a vertical scrollbar, which used to add a horizontal one as well.
  */
 async function railLayout(url) {
-  const browser = await chromium.launch({
-    headless: true,
-    ignoreDefaultArgs: ['--hide-scrollbars'],
-    ...(process.env.ARKVORY_BROWSER_CHANNEL
-      ? { channel: process.env.ARKVORY_BROWSER_CHANNEL }
-      : {}),
-  });
+  const browser = await launchBrowser({ ignoreDefaultArgs: ['--hide-scrollbars'] });
   try {
     const page = await browser.newPage({ viewport: { width: 800, height: 420 } });
     await page.goto(url);

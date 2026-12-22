@@ -24,8 +24,8 @@
     "text": "Feedback ist auf diesem Server deaktiviert. Schreiben Sie stattdessen an info@proanima.net."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "Der Server erreicht ProAnimaStudio derzeit nicht. Versuchen Sie es später erneut oder schreiben Sie an info@proanima.net."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "Der Server erreicht ProAnima Studio derzeit nicht. Versuchen Sie es später erneut oder schreiben Sie an info@proanima.net."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -70,6 +70,18 @@
   "errorRegistrationLimited": {
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "Zu viele Registrierungsversuche aus diesem Netzwerk. Warten Sie und versuchen Sie es erneut."
+  },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "Zu viele Versuche mit dem Einrichtungscode. Warten Sie eine Minute und versuchen Sie es erneut."
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "Dieser Einrichtungscode ist unbekannt, bereits verwendet oder abgelaufen. Für einen neuen Code führen Sie arkvory owner-code auf dem Server als Administrator aus."
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "Der Besitzer existiert bereits. Melden Sie sich mit Name und Passwort des Besitzers an."
   },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "Dienst-Audit lesen"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "Das Besitzerkonto existiert bereits. Melden Sie sich an und vervollständigen Sie die Repository-Berechtigungen unter „Zugriffsgruppen“; das Konto darf nicht noch einmal erstellt werden."
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "Willkommen bei Arkvory"
@@ -652,8 +660,8 @@
     "text": "01 · Anmelden"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "Unter Windows verwenden Sie das Besitzerkonto, das Sie im Setup angelegt haben. Bei einer Installation ohne grafische Oberfläche erstellen Sie einen Besitzer mit dem privaten Wiederherstellungsschlüssel auf dem Server."
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "Das Setup öffnet diese Seite mit einem Einmalcode: Legen Sie unten Namen und Passwort des Besitzers fest. Auf einem Server ohne Fenster führen Sie arkvory owner-code als Administrator aus und geben den angezeigten Code ein."
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "Ersten Besitzer erstellen"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "Wiederherstellungsschlüssel"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "Einrichtungscode"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "Besitzer erstellen"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "Besitzer erstellt. Melden Sie sich mit Ihrem neuen Passwort an. Bewahren Sie den Wiederherstellungsschlüssel offline auf."
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "Besitzer erstellt, Sie sind angemeldet. Bewahren Sie den Wiederherstellungsschlüssel offline auf."
   },
   "welcomePublish": {
     "en": "02 · Publish a file",
@@ -940,8 +948,8 @@
     "text": "Letzte Prüfung"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "Jetzt prüfen"
+    "en": "Check for updates",
+    "text": "Nach Updates suchen"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +971,9 @@
     "en": "Save settings",
     "text": "Einstellungen speichern"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "Anonyme Statistiken an ProAnimaStudio senden"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnimaStudio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist. Statistiken: eine zufällige Installations-ID, Version, System und installierte Updates – keine Namen, Adressen oder Inhalte. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "Kanal: {channel}. Versionen werden im Hub von ProAnima Studio freigegeben; GitHub wird nur verwendet, wenn der Hub nicht erreichbar ist."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,20 +2132,20 @@
     "text": "Feedback"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "Feedback an ProAnimaStudio"
+    "en": "Feedback to ProAnima Studio",
+    "text": "Feedback an ProAnima Studio"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "Ihre Nachricht geht über den Hub von ProAnimaStudio an die Entwickler von Arkvory. Gesendet wird nur, was dieses Formular anzeigt."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "Ihre Nachricht geht über den Hub von ProAnima Studio an die Entwickler von Arkvory. Gesendet wird nur, was dieses Formular anzeigt."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "Was ist passiert, oder was sollte besser funktionieren?"
+    "en": "What happened or what could be better",
+    "text": "Was ist passiert oder was ließe sich verbessern"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "E-Mail für eine Antwort (optional)"
+    "en": "Reply address, optional",
+    "text": "Antwortadresse, optional"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,8 +2168,8 @@
     "text": "Protokolle"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "Protokoll dieser Seite – Einträge: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "Protokoll dieser Seite, Einträge: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2192,8 +2196,8 @@
     "text": "Wird gesendet…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "Vielen Dank! Ihre Nachricht wurde gesendet, Referenz {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "Nachricht gesendet. Vorgangsnummer: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -2224,20 +2228,20 @@
     "text": "Zusammen sind es mehr als 15 MB: Entfernen Sie einige Bilder."
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3084,8 +3088,8 @@
     "text": "Dunkel"
   },
   "system": {
-    "en": "System",
-    "text": "System"
+    "en": "Same as system",
+    "text": "Wie im System"
   },
   "connection": {
     "en": "Repository connection",
@@ -4800,20 +4804,20 @@
     "text": "Unbefristet"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "Gültig"
+    "en": "Active",
+    "text": "Aktiv"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "Offline, im Kulanzzeitraum"
+    "en": "Licence server unreachable",
+    "text": "Lizenzserver nicht erreichbar"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "Laufzeit beendet, Verlängerungsfrist"
+    "en": "Grace period",
+    "text": "Kulanzzeitraum"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "Gehört zu einer anderen Installation"
+    "en": "Does not match this installation",
+    "text": "Passt nicht zu dieser Installation"
   },
   "licenseExpired": {
     "en": "Expired",
@@ -4958,5 +4962,905 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "Die Summen lassen {count} Repositorys aus, deren Nutzung nicht gelesen werden konnte."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "Datenschutz"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "Nutzungsstatistiken senden"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "Version, System, Starts und Sitzungsdauer. Keine Dateien, Namen oder Adressen."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "Die Suche nach Updates läuft getrennt davon und überträgt Version, System und Update-Kanal. Ohne Statistiken erhalten Sie eine Version erst, wenn sie für alle ausgerollt wird."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "Möchten Sie helfen, {product} zu verbessern?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} kann anonyme Statistiken an das Studio senden: Version, System, Starts und Sitzungsdauer. Dateien, Namen und Adressen werden nie gesendet. Sie können das in den Einstellungen ändern."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "Statistiken senden"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "Nicht senden"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "Wie im System"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "Design"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "Allgemein"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "Darstellung"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "Konto und Lizenz"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "Erweitert"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "Über"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "Einstellungen zurücksetzen"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "Beta"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "Version {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "Website des Produkts"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "Neuigkeiten"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "Lizenzen von Drittanbietern"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "Rechtliche Hinweise"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "Datenschutz"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "Angaben kopieren"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "Einstellungen"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "Module und Lizenz verwalten"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "Updates verwalten"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "Statistiken verwalten"
+  },
+  "settingsBrowser": {
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "Speichert nur die Sprache, das Design und die bereits gesehenen Touren, nichts über Ihr Konto oder Ihre Repositorys."
+  },
+  "settingsResetHint": {
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "Sprache, Design und Touren dieses Browsers werden auf die Standardwerte zurückgesetzt. Repositorys, Dateien und Konten bleiben unverändert."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "Angaben kopiert."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "Kopieren nicht möglich. Markieren Sie die Angaben unten und kopieren Sie sie."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "Ohne Speichern schließen?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "Ihre Eingaben in diesem Fenster gehen verloren."
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "Weiter bearbeiten"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "Ohne Speichern schließen"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "Dieser Browser"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "Legt fest, ob diese Installation anonyme Statistiken an ProAnima Studio sendet."
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "„Wie im System“ folgt der Sprache des Browsers."
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "„Wie im System“ folgt dem hellen oder dunklen Modus des Geräts."
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "Geführte Touren anzeigen"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "Jeder wichtige Bildschirm zeigt seine Tour einmal; „Tour starten“ in der oberen Leiste öffnet sie jederzeit."
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "Abgeschlossene Touren"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "Abgeschlossene und übersprungene Touren öffnen sich nicht von selbst."
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "Die Touren öffnen sich auf jedem Bildschirm wieder."
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "Kostenpflichtige Module prüfen sie; der kostenlose Kern funktioniert ohne."
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "Installierte Module und der Status jeder Lizenz."
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "Der Server prüft alle 6 Stunden auf neue Versionen; Administratoren wählen den Kanal und den Installationszeitpunkt."
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "Tour starten"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "Weiter"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "Zurück"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "Überspringen"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "Fertig"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "Schritt {n} von {total}"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "Touren erneut zeigen"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "Bibliothek"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "Artefakte, UPack-Pakete, Dateiverlauf und die Details des geöffneten Artefakts."
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "Übertragungen"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "Uploads, die nach einem Verbindungsabbruch fortgesetzt werden, und die Warteschlange Ihrer Downloads."
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "Ressourcen"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "Zugriff, Repositorys, Spiegel, Standorte, Updates, Module und Backups, für Berechtigte."
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "Repository-Verbindung"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "Das Repository, mit dem die Bildschirme arbeiten, und der Status der Verbindung zum Server."
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "Feedback"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "Teilen Sie ProAnima Studio ein Problem oder eine Idee mit. Gesendet wird nur, was das Formular zeigt."
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "Sprache"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "Die Sprache der Konsole. Daneben das helle oder dunkle Design; beide folgen zunächst dem System."
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "Einstellungen"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "Sprache, Design, Touren, Lizenz, Datenschutz und Über. Strg+, öffnet sie von jedem Bildschirm aus."
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "Tour durch einen Bildschirm"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "Diese Schaltfläche zeigt die Tour des aktuellen Bildschirms. Touren lassen sich in den Einstellungen ausschalten."
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "Suchen"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "Ein Dateiname oder ein Metadatenwert findet die Artefakte, die ihn enthalten."
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "Label"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "Zeigt nur Artefakte mit dem gewählten Label, zum Beispiel release."
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "Exakte Metadaten"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "Suche nach Schlüssel und Wert, wenn der ganze Wert übereinstimmen muss."
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "Artefakte"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "Name, Größe, Datum und Labels jedes Artefakts. Wählen Sie einen Namen, um die Details zu öffnen."
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "Öffnen und herunterladen"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "Ein Link zum Artefakt und ein Download über Ihre Warteschlange auf dem Bildschirm „Downloads“."
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "Wie viele angezeigt werden"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "Die Zahl der bisher geladenen Artefakte; „Mehr laden“ holt die nächsten."
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "Datei hochladen"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "Der kurze Weg zu einem Upload in das Repository der Verbindung."
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "Gruppe"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "Zeigt die UPack-Pakete einer Gruppe."
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "Paketname"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "Findet ein Paket anhand seines Namens."
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "Reihenfolge"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "Sortiert nach Gruppe, Name oder Version, in beide Richtungen."
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "Gruppierung"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "Gruppiert die Liste nach Paketgruppe oder nach Paketname."
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "Pakete"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "Jede Version eines Pakets und die Stufen, die sie durchlaufen hat."
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "Seiten"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "Lange Listen sind in Seiten unterteilt; die Schaltflächen wechseln zwischen ihnen."
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "Zurücksetzen"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "Entfernt die Filter und zeigt wieder alle Pakete an."
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "Zusammenfassung"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "Größe, Erstellungszeit und SHA-256 der Datei, zum Kopieren bereit."
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "Labels"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "Kurze Markierungen wie release oder linux, nach denen der Katalog filtert."
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "Metadaten"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "Ihre eigenen Schlüssel und Werte: eine Build-Nummer, ein Branch, ein Commit."
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "Speichern"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "Speichert Labels und Metadaten; die Datei selbst ändert sich nie."
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "Herunterladen"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "Legt die Datei in Ihre Download-Warteschlange oder erstellt einen Link dazu."
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "Stufen"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "Beförderung eines Builds durch die Stufen des Repositorys, mit Verlauf."
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "Dateiverlauf"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "Frühere Versionen desselben Dateipfads in diesem Repository."
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "Datei"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "Wählen Sie eine Datei beliebiger Größe aus oder ziehen Sie sie hierher. Sie wird in Teilen gesendet und nie vollständig in den Speicher gelesen."
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "Repository"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "Die Datei geht in das Repository, das in der Verbindung gewählt ist."
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "Upload fortsetzen"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "Mit der Upload-ID und derselben Datei wird ein unterbrochener Upload an der Abbruchstelle fortgesetzt."
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "Upload"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "Startet oder setzt die Übertragung fort. Die Datei wird veröffentlicht, sobald sie vollständig ist."
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "Pausieren"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "Hält die Übertragung an; „Upload“ setzt sie fort."
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "Neuer Upload"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "Leert das Formular für die nächste Datei."
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "Übertragungsstatus"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "Fortschritt und die Upload-ID, die Sie zum Fortsetzen nach dem Schließen des Tabs brauchen."
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "Warteschlange"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "Wie viele Downloads laufen, warten und insgesamt in der Warteschlange sind."
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "Einstellungen der Warteschlange"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "Wie viele Dateien gleichzeitig geladen werden und wie oft die nächste startet."
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "Warteschlange wiederherstellen"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "Holt Downloads zurück, die vor dem Neuladen der Seite gestartet wurden."
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "Pausieren"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "Pausiert alle Downloads; sie werden an der Abbruchstelle fortgesetzt."
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "Downloads"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "Jede Datei mit ihrem Fortschritt und eigenen Schaltflächen."
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "Aufräumen"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "Entfernt abgeschlossene Downloads aus der Liste."
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "Wo Sie beginnen"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "Ein Download beginnt mit „Herunterladen“ neben einer Datei unter Artefakte."
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "Neuer Benutzer"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "Erstellt ein Konto mit Passwort; hier lässt sich auch ein Administrator anlegen."
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "Benutzer"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "Alle Konten der Konsole und was sie dürfen."
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "Passwort zurücksetzen"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "Vergibt einem Benutzer ein neues Passwort, wenn das alte verloren ist."
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "Neue Gruppe"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "Zugriff wird Gruppen erteilt, sodass Rechte einmal für viele Personen vergeben werden."
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "Mitglieder"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "Fügt Personen zu einer Gruppe hinzu und entfernt sie."
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "Zugriff"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "Gibt einer Gruppe Lese- oder Schreibzugriff auf ein Repository."
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "Gruppen"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "Jede Gruppe mit ihren Mitgliedern und Repositorys."
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "Zustand des Clusters"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "Standorte, Verbindungen und Replikation auf einen Blick."
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "Warnungen"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "Was jetzt Aufmerksamkeit braucht, die neuesten zuerst."
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "Verbindungen"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "Welcher Standort von welchem kopiert und in welchem Zustand jede Verbindung ist."
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "Standorte"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "Jede Installation der Flotte mit Version und Zustand."
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "Als gelesen markieren"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "Entfernt die Warnungen, die Sie bereits gesehen haben."
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "Spiegel"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "Repositorys, die von einem anderen Standort kopiert werden, richten Sie unter „Spiegel“ ein."
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "Zustand"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "Ob Backups planmäßig laufen und wann das neueste erstellt wurde."
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "Jetzt sichern"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "Startet ein Backup außerhalb des Zeitplans, zum Beispiel vor einem Upgrade."
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "Backup-Agent"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "Der Dienst, der die Kopien erstellt, und wann er zuletzt gesehen wurde."
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "Backup-Speicher"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "Wo die Kopien liegen und ob sie verschlüsselt sind."
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "Wiederherstellungspunkte"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "Kopien, aus denen Sie wiederherstellen können, mit Zeit und Größe."
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "Jobs"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "Jedes ausgeführte Backup und jede Prüfung mit ihrem Ergebnis."
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "Zeitplan und Aufbewahrung"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "Wann Backups laufen und wie viele tägliche, wöchentliche und monatliche aufbewahrt werden."
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "Installierte Module"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "Jedes Modul mit Version, Quelle und Laufzeitstatus."
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "Erweiterungs-API"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "Module müssen für diese Version der Erweiterungs-API gebaut sein."
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "Lizenz"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "Der Status jeder vom Server geprüften Lizenz; der kostenlose Kern braucht keine."
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "Was die kostenpflichtigen Module ergänzen und wie man sie erhält."
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "Auf dem Host"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "Module werden auf dem Server selbst installiert, daher kann ein Konsolenkonto dort keinen Code ausführen."
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "Anleitungen"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "Schritt für Schritt: Module installieren und eine Lizenz aktivieren."
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "Sprache"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "Die Sprache der Konsole; „Wie im System“ folgt dem Browser."
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "Design"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "Hell, dunkel oder wie das Gerät."
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "Geführte Touren"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "Schaltet die Touren aus oder zeigt sie noch einmal alle."
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "Konto und Lizenz"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "Der Lizenzstatus und was Arkvory Pro ergänzt."
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "Datenschutz"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "Was dieser Browser speichert und ob Statistiken gesendet werden."
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "Über"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "Version, Links und „Angaben kopieren“ für eine Feedback-Nachricht."
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Was Pro ergänzt"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "Deduplizierung und Delta-Übertragungen für große Repositorys, zusätzlich zum kostenlosen Kern."
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "Kostenpflichtige Module von ProAnima Studio für denselben Server und dieselben Daten."
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "Deduplizierung: gemeinsame Teile von Dateien werden nur einmal gespeichert."
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "Delta-Übertragungen: Ein kompatibler Client lädt nur das, was ihm fehlt."
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "Ohne Lizenz bleiben Ihre Daten lesbar, und Backups und Wiederherstellungen funktionieren weiter."
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "Pro wird in der Konsole noch nicht verkauft. Schreiben Sie an ProAnima Studio, um einen Schlüssel und die Module zu erhalten."
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "An ProAnima Studio schreiben"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "Ein Schlüssel wird auf dem Server-Host aktiviert, nicht in der Konsole: Speichern Sie ihn in einer Datei, die nur Sie lesen können, und führen Sie aus"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "Der Schlüssel bleibt in dem Konto, in dem Sie ihn erhalten haben. Aktivieren Sie ihn mit demselben Befehl erneut; nach einer Wiederherstellung auf einem anderen Server aktivieren Sie diesen Server und deaktivieren den alten."
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "Schließen"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "Ich habe einen Schlüssel"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "Kauf wiederherstellen"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "Nicht jetzt"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "Keine Lizenz"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

@@ -44,9 +44,12 @@ export async function exerciseDeletion(page, f) {
   await chooseLanguage(page, 'en');
   await fillKey(page, issued.secret);
   await page.locator('[data-nav=catalog]').click();
+  await page.locator('#connect-submit').click();
+  // The catalog is behind the sign-in page: an earlier search is cleared once connected.
+  await page.locator('#connection-state[data-connected=true]').waitFor();
   await page.locator('#query').fill('');
   await page.locator('#filter-label').fill('');
-  await page.locator('#connect-submit').click();
+  await page.locator('#search button').first().click();
   const row = page.locator('#artifacts tr').filter({ hasText: id });
   await row.waitFor();
   await row.locator('button').first().click();

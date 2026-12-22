@@ -26,6 +26,8 @@ export function installConnectionState(storage: RepositoryStorage, repository: H
       if (!active) card.open = true;
       credential = next;
       describeCredential(next);
+      // Signed out, a screen with data is the sign-in page (sign-in.css reads this).
+      document.documentElement.dataset['session'] = active ? 'active' : 'none';
       badge.dataset['connected'] = String(active);
       message(badge, active ? 'connected' : 'disconnected');
       actions.hidden = !active;

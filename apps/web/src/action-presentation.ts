@@ -29,8 +29,11 @@ const compact: Partial<Record<MessageKey, IconName>> = {
   keyCopied: 'check',
   navigationExpand: 'expand',
   navigationCollapse: 'collapse',
+  tourStart: 'tour',
+  paywallClose: 'close',
 };
 const labeled: Partial<Record<MessageKey, IconName>> = {
+  proOpen: 'pro',
   uploadFile: 'upload',
   startUpload: 'upload',
   newUpload: 'plus',

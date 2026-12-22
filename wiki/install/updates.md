@@ -23,7 +23,7 @@ An update is not a rolling update. The services stop for a short time, and runni
 3. It stops the backup agent, the worker and the API. Each gets up to 120 seconds to finish.
 4. It switches the installation to the new version. A schema change runs its migration now.
 5. It starts the API and the worker and waits until the API reports ready three times in a row. Then it starts the backup agent. The agent is not part of the check: if it does not report within about 90 seconds, the update prints a warning and stays.
-6. It sends the anonymous `updated` event to the hub, if statistics are on. A failure here never undoes the update.
+6. It sends the anonymous `updated` event to the hub, if an administrator has turned statistics on. A failure here never undoes the update.
 
 The old version stays in `releases/`. All data, keys and configuration stay as they were.
 
@@ -156,15 +156,27 @@ To install a newer version after you have pinned an older one, pin the newer ver
 
 No key, account, host name or stored content is sent, and no credential reaches the hub. The installation ID is a random value that identifies nothing but the installation. According to the project, the hub stores no IP addresses, names or content. The hub also receives feedback that a user sends from the console. That is a separate action of the user.
 
-With statistics off, the server sends no installation ID and no events. The hub then offers a version only when it has released it to all installations.
+Statistics stay off until an administrator turns them on. With statistics off, the server sends no installation ID and no events. The hub then offers a version only when it has released it to all installations.
+
+### Statistics {#statistics}
+
+Arkvory asks once, where an administrator first sets it up, and sends nothing to the studio before the answer:
+
+- **Console.** The first administrator who signs in is asked whether Arkvory may send anonymous statistics, with two equal answers: [[ui:consentYes]] and [[ui:consentNo]]. Later the switch [[ui:privacyStatistics]] on the page [[ui:privacy]] changes the answer. The change goes to the host updater at once, without a save button, and applies within a minute.
+- **Command line.** `arkvory configure` in a terminal asks the same question while nobody has answered it. `--statistics on` or `--statistics off` answers it in a script.
+- **Installation without questions.** `install.sh`, `install.ps1`, the packages and Setup never ask. Statistics stay off unless you pass `--statistics on` to `arkvory install` or set the environment variable `ARKVORY_STATISTICS=on`.
+
+Each time statistics are turned off, the installation ID is deleted. Turning them on again creates a new one, so the hub cannot connect the two periods. This ID is separate from the licence ID in `config/install-id`, which never goes with statistics.
+
+Version 0.7 and earlier had statistics on by default. Such installations are asked again after the update: that default does not count as an answer. If you had turned statistics off, they stay off and you are not asked.
 
 ### Options {#hub-options}
 
-| Setting     | Default                    | Change it                                                                                                           |
-| ----------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Statistics  | on                         | Console: [[ui:updateStatistics]] under [[ui:updateSettings]]. Command: `--statistics off` or `--statistics on`      |
-| Channel     | `stable`                   | `--update-channel beta` to receive versions that ProAnimaStudio offers earlier, `--update-channel stable` to return |
-| Hub address | `https://hub.proanima.net` | `--hub-url https://hub.example` for a hub of your own, `--hub-off` to use GitHub only. The address must use HTTPS   |
+| Setting     | Default                            | Change it                                                                                                           |
+| ----------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Statistics  | off until an administrator answers | Console: [[ui:privacyStatistics]] on [[ui:privacy]]. Command: `--statistics off` or `--statistics on`               |
+| Channel     | `stable`                           | `--update-channel beta` to receive versions that ProAnimaStudio offers earlier, `--update-channel stable` to return |
+| Hub address | `https://hub.proanima.net`         | `--hub-url https://hub.example` for a hub of your own, `--hub-off` to use GitHub only. The address must use HTTPS   |
 
 All of them are `arkvory configure --root <root>` options and take effect without a restart. The settings are stored in `config/hub.json`. A change of the hub address also changes where the console sends feedback, after the next restart of the services.
 

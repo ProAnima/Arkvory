@@ -6,7 +6,7 @@ import { parseInstallation } from './model.js';
 import { install, update, recover, upgrade, finishInstall, checkJournal } from './operations.js';
 import { Services } from './services.js';
 import { deploymentHelp } from './help.js';
-import { createOwner } from './owner.js';
+import { createOwner, issueOwnerCode } from './owner.js';
 import { pollChanges, resetChanges } from './site-changes.js';
 import { isUnconfirmedTermination } from './process.js';
 import { pollUpdates, resetUpdateRequest } from './update-control.js';
@@ -25,6 +25,11 @@ import { moduleCommand } from './module-commands.js';
 import { storageCommand } from './storage-commands.js';
 import { licenseCommand } from './license-commands.js';
 import { expectMount, initializeVolume } from './storage-volume.js';
+import {
+  processTerminal,
+  recordStatisticsOption,
+  settleStatisticsOption,
+} from './statistics-setup.js';
 
 function argumentsOf(args: string[]): Map<string, string> {
   const options = new Map<string, string>();
@@ -201,13 +206,16 @@ async function locked(operation: string, root: string, options: Map<string, stri
     case 'install':
       await install(root, options);
       if (options.get('owner-file')) await createOwner(root, options.get('owner-file') ?? '');
+      await recordStatisticsOption(root, options);
       break;
     case 'finish-install':
       await finishInstall(root);
       if (options.get('owner-file')) await createOwner(root, options.get('owner-file') ?? '');
+      await recordStatisticsOption(root, options);
       break;
     case 'apply-installer':
       await applyInstaller(root, options);
+      await recordStatisticsOption(root, options);
       break;
     case 'update':
       await update(root, options);
@@ -221,6 +229,13 @@ async function locked(operation: string, root: string, options: Map<string, stri
     case 'configure':
       await configure(root, options);
       break;
+    case 'owner-code': {
+      const issued = await issueOwnerCode(root);
+      console.log(
+        `Setup code / Код установки: ${issued.code}\nValid 24 hours, once / Действует 24 часа, один раз\nConsole / Консоль: ${issued.url}`,
+      );
+      break;
+    }
     default:
       throw new Error(`Unknown command ${operation}`);
   }
@@ -236,6 +251,7 @@ const COMMANDS = new Set([
   'recover',
   'upgrade',
   'configure',
+  'owner-code',
   'updates-poll',
   'updates-reset',
   'changes-reset',
@@ -339,6 +355,13 @@ async function main(): Promise<void> {
   }
   if (await nodeOperation(operation, root, options)) return;
   if (await capturedUpdater(operation, options, root)) return;
+  await settleStatisticsOption(
+    operation,
+    root,
+    options,
+    process.env['ARKVORY_STATISTICS'],
+    processTerminal(),
+  );
   // The timer's own tick tries again in a minute; an operator's command waits for it instead.
   const waitMs = operation === 'updates-poll' ? 0 : 120_000;
   await exclusive(

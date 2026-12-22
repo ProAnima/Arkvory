@@ -34,7 +34,7 @@ Certaines sections n’apparaissent que pour certains utilisateurs :
 
 ## Connexion {#signing-in}
 
-La carte [[ui:connection]] se trouve en haut de la page.
+Avant la connexion, la console affiche une seule carte de connexion au centre de la page. Après la connexion, elle se replie dans la carte [[ui:connection]], en haut de la page.
 
 1. Renseignez [[ui:accountName]] et [[ui:password]].
 2. Sélectionnez [[ui:signIn]]. Une session dure 12 heures.
@@ -50,12 +50,11 @@ Après une connexion par mot de passe, vous pouvez utiliser [[ui:changeOwnPasswo
 
 Une nouvelle installation n’a aucun compte. Le programme d’installation graphique Windows `Arkvory-Setup-x64.exe` crée le propriétaire. Avec le script Windows PowerShell, Linux ou Docker, créez le propriétaire dans la console :
 
-1. Ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]].
-2. Collez la clé de récupération qui se trouve dans `config/bootstrap-token.txt`, dans le répertoire d’installation.
-3. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]].
-4. Connectez-vous avec le nouveau nom et le mot de passe.
+1. Sur le serveur, exécutez `arkvory owner-code` en tant qu’administrateur. La commande affiche un code d’installation à usage unique et une adresse de la console qui le contient déjà.
+2. Ouvrez l’adresse, ou ouvrez [[ui:navStart]], développez [[ui:welcomeOwner]] et saisissez le code dans [[ui:welcomeSetupCode]].
+3. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte.
 
-Le formulaire ne fonctionne que tant qu’il n’existe aucun compte. Le propriétaire est un administrateur. Il obtient aussi l’accès en écriture au dépôt `releases` par l’intermédiaire du groupe `arkvory-owners`.
+Un code est valable 24 heures et une seule fois ; un nouveau code remplace le précédent. Le formulaire ne fonctionne que tant qu’il n’existe aucun compte. Vous ne saisissez jamais la clé de récupération dans le navigateur. Le propriétaire est un administrateur. Il obtient aussi l’accès en écriture au dépôt `releases` par l’intermédiaire du groupe `arkvory-owners`.
 
 ## Bibliothèque {#library}
 
@@ -137,7 +136,17 @@ Une fois connecté, [[ui:reportOpen]] envoie un message à ProAnimaStudio par l�
 
 ## Apparence et langue {#appearance-and-language}
 
-[[ui:theme]] propose trois options : [[ui:system]], [[ui:light]] et [[ui:dark]]. [[ui:language]] liste chaque langue de la console sous son propre nom : English, Русский, Español, Français, Deutsch, Português, 中文, 日本語, 한국어, हिन्दी et العربية. La page change aussitôt, sans rechargement et sans perdre ce que vous avez saisi ; en arabe, elle se lit de droite à gauche. À la première visite, la console suit les langues du navigateur et se rabat sur l’anglais. [[ui:helpDocs]] dans [[ui:help]] ouvre cette documentation dans la langue de la console. Le navigateur n’enregistre que le thème et la langue, rien sur votre compte ni sur vos dépôts.
+[[ui:theme]] propose trois options : [[ui:system]], [[ui:light]] et [[ui:dark]]. [[ui:language]] commence par [[ui:languageSystem]], le choix par défaut : la console suit les langues du navigateur et se rabat sur l’anglais. Viennent ensuite toutes les langues de la console, chacune sous son propre nom : Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी et العربية. La page change aussitôt, sans rechargement et sans perdre ce que vous avez saisi ; en arabe, elle se lit de droite à gauche. [[ui:helpDocs]] dans [[ui:help]] ouvre cette documentation dans la langue de la console. Le navigateur n’enregistre que le thème et la langue, rien sur votre compte ni sur vos dépôts.
+
+[[ui:settings]] s’ouvre avec Ctrl+, ou Cmd+, et range ces réglages dans le même ordre que les autres produits ProAnima : [[ui:settingsGeneral]] (langue), [[ui:settingsAppearance]] (thème), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] et [[ui:settingsAbout]]. Une modification s’applique aussitôt. Les administrateurs y voient aussi des liens vers les pages de la licence, des mises à jour et des statistiques. [[ui:settingsReset]] rend à la langue et au thème de ce navigateur leurs valeurs par défaut. [[ui:settingsAbout]] montre la version aux administrateurs et renvoie vers le site du produit, les notes de version, les licences tierces, les informations juridiques et la confidentialité ; [[ui:aboutCopy]] copie ce dont un message de retour a besoin.
+
+## Visites guidées {#guided-tours}
+
+Après la première connexion, une courte visite parcourt les parties principales de la fenêtre : bibliothèque, transferts, ressources, connexion au dépôt, retour d’information, langue et paramètres. Chaque écran clé (artefacts, paquets, détails d’un artefact, envoi, téléchargements, utilisateurs et accès, sites, sauvegardes, modules et paramètres) montre sa propre visite la première fois que vous l’ouvrez. [[ui:tourSkip]] est toujours visible ; [[ui:tourSkip]], Échap et [[ui:tourDone]] terminent une visite, qui ne s’ouvre plus d’elle-même. [[ui:tourStart]] dans la barre du haut montre à tout moment la visite de l’écran affiché. Dans [[ui:settings]] › [[ui:settingsGeneral]], désactivez [[ui:settingsTours]] ou choisissez [[ui:tourRestart]] ; [[ui:settingsReset]] réactive aussi les visites. Le navigateur ne garde que la liste des visites terminées.
+
+## Arkvory Pro {#arkvory-pro}
+
+[[ui:proOpen]] dans [[ui:modules]] et dans [[ui:settings]] › [[ui:settingsAccount]] montre ce qu’ajoutent les modules payants : déduplication et transferts delta ; sans licence, les données restent lisibles. La console ne vend pas Pro : la même fenêtre permet d’écrire à ProAnima Studio, et [[ui:licenceHaveKey]] montre la commande qui active une clé sur le serveur. Voir [Licences](../operate/licenses).
 
 ## Pages associées {#related-pages}
 

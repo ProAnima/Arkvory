@@ -10,7 +10,7 @@ export const errorEnglish = {
   errorFeedbackDisabled:
     'Feedback is turned off on this server. Write to info@proanima.net instead.',
   errorHubUnreachable:
-    'The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.',
+    'The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.',
   errorReplicationDegraded:
     'The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.',
   errorMirrorReadOnly:
@@ -29,6 +29,10 @@ export const errorEnglish = {
   errorRange: 'The requested part of the file is not available. Restart the download.',
   errorTooManyRequests: 'Too many requests. Wait a moment and try again.',
   errorRegistrationLimited: 'Too many sign-up attempts from this network. Wait and try again.',
+  errorSetupLimited: 'Too many setup code attempts. Wait a minute and try again.',
+  errorSetupCode:
+    'This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.',
+  errorOwnerExists: 'The owner already exists. Sign in with the owner name and password.',
   errorPasswordLimited: 'Too many wrong attempts at the current password. Wait and try again.',
   sessionEnded:
     'Your session has ended: you signed out elsewhere, changed the password or access was revoked. Sign in again.',
@@ -89,7 +93,7 @@ export const errorRussian: Record<keyof typeof errorEnglish, string> = {
   errorUnavailable: 'Сервис временно недоступен. Повторите чуть позже.',
   errorFeedbackDisabled: 'Обратная связь на этом сервере выключена. Напишите на info@proanima.net.',
   errorHubUnreachable:
-    'Сервер сейчас не может связаться с ProAnimaStudio. Повторите позже или напишите на info@proanima.net.',
+    'Сервер сейчас не может связаться с ProAnima Studio. Повторите позже или напишите на info@proanima.net.',
   errorReplicationDegraded:
     'В кластере не хватает копии данных, поэтому изменения приостановлены. Скачивание работает; повторите позже.',
   errorMirrorReadOnly:
@@ -108,6 +112,10 @@ export const errorRussian: Record<keyof typeof errorEnglish, string> = {
   errorTooManyRequests: 'Слишком много запросов. Подождите немного и повторите.',
   errorRegistrationLimited:
     'Слишком много попыток регистрации из этой сети. Подождите и повторите.',
+  errorSetupLimited: 'Слишком много попыток ввести код установки. Подождите минуту и повторите.',
+  errorSetupCode:
+    'Код установки неизвестен, уже использован или устарел. Для нового кода выполните arkvory owner-code на сервере от имени администратора.',
+  errorOwnerExists: 'Владелец уже создан. Войдите с его именем и паролем.',
   errorPasswordLimited:
     'Слишком много неверных попыток ввести текущий пароль. Подождите и повторите.',
   sessionEnded:

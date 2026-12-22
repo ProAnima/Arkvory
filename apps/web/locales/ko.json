@@ -24,8 +24,8 @@
     "text": "이 서버에서는 피드백이 꺼져 있습니다. 대신 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "지금은 서버가 ProAnimaStudio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "지금은 서버가 ProAnima Studio에 연결할 수 없습니다. 나중에 다시 시도하거나 info@proanima.net으로 메일을 보내 주세요."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -70,6 +70,18 @@
   "errorRegistrationLimited": {
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "이 네트워크에서 가입 시도가 너무 많습니다. 잠시 기다린 후 다시 시도하세요."
+  },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "설치 코드 시도가 너무 많습니다. 1분 기다린 후 다시 시도하세요."
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "알 수 없거나 이미 사용했거나 만료된 설치 코드입니다. 새 코드를 받으려면 서버에서 관리자로 arkvory owner-code를 실행하세요."
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "소유자가 이미 있습니다. 소유자 이름과 비밀번호로 로그인하세요."
   },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "서비스 감사 로그 읽기"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "소유자 계정이 이미 있습니다. 로그인한 후 액세스 그룹에서 리포지토리 권한 설정을 마치세요. 계정을 다시 만들면 안 됩니다."
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "Arkvory에 오신 것을 환영합니다"
@@ -652,8 +660,8 @@
     "text": "01 · 로그인"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "Windows에서는 설치 프로그램에서 만든 소유자 계정을 사용하세요. 헤드리스 설치에서는 서버에 있는 비공개 복구 키로 소유자를 만드세요."
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "설치 프로그램이 일회용 코드와 함께 이 페이지를 엽니다. 아래에서 소유자 이름과 비밀번호를 정하세요. 창이 없는 서버에서는 관리자로 arkvory owner-code를 실행하고 표시된 코드를 입력하세요."
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "첫 번째 소유자 만들기"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "복구 키"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "설치 코드"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "소유자 만들기"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "소유자를 만들었습니다. 새 비밀번호로 로그인하세요. 복구 키는 오프라인으로 보관하세요."
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "소유자를 만들었고 로그인되었습니다. 복구 키는 오프라인으로 보관하세요."
   },
   "welcomePublish": {
     "en": "02 · Publish a file",
@@ -940,8 +948,8 @@
     "text": "마지막 확인"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "지금 확인"
+    "en": "Check for updates",
+    "text": "업데이트 확인"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +971,9 @@
     "en": "Save settings",
     "text": "설정 저장"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "ProAnimaStudio에 익명 통계 보내기"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "채널: {channel}. 버전은 ProAnimaStudio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다. 통계에는 임의의 설치 ID, 버전, 시스템, 설치된 업데이트만 포함되며 이름, 주소, 콘텐츠는 포함되지 않습니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "채널: {channel}. 버전은 ProAnima Studio 허브에서 승인되며, 허브에 연결할 수 없을 때만 GitHub를 사용합니다."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,20 +2132,20 @@
     "text": "피드백"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ProAnimaStudio에 피드백 보내기"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ProAnima Studio에 피드백 보내기"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "메시지는 ProAnimaStudio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "메시지는 ProAnima Studio 허브를 통해 Arkvory 개발자에게 전달됩니다. 이 양식에 표시된 내용만 전송됩니다."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "어떤 문제가 있었나요? 또는 무엇이 더 나아지면 좋을까요?"
+    "en": "What happened or what could be better",
+    "text": "무슨 일이 있었는지, 무엇을 개선하면 좋을지"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "회신받을 이메일(선택 사항)"
+    "en": "Reply address, optional",
+    "text": "회신 주소(선택 사항)"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,8 +2168,8 @@
     "text": "로그"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "이 페이지의 로그 — 항목: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "이 페이지의 로그(항목: {count})"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2192,8 +2196,8 @@
     "text": "보내는 중…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "감사합니다! 메시지를 보냈습니다. 참조 번호: {id}"
+    "en": "Message sent. Reference: {id}.",
+    "text": "메시지를 보냈습니다. 접수 번호: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -2224,20 +2228,20 @@
     "text": "전체 크기가 15 MB를 넘습니다. 이미지 일부를 제거하세요."
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3077,15 +3081,15 @@
   },
   "light": {
     "en": "Light",
-    "text": "밝게"
+    "text": "라이트"
   },
   "dark": {
     "en": "Dark",
-    "text": "어둡게"
+    "text": "다크"
   },
   "system": {
-    "en": "System",
-    "text": "시스템 설정"
+    "en": "Same as system",
+    "text": "시스템 설정과 동일"
   },
   "connection": {
     "en": "Repository connection",
@@ -4800,20 +4804,20 @@
     "text": "종료일 없음"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "유효"
+    "en": "Active",
+    "text": "활성"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "오프라인, 유예 기간 내"
+    "en": "Licence server unreachable",
+    "text": "라이선스 서버에 연결할 수 없음"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "기간 종료, 갱신 유예 중"
+    "en": "Grace period",
+    "text": "유예 기간"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "다른 설치에 속함"
+    "en": "Does not match this installation",
+    "text": "이 설치와 맞지 않음"
   },
   "licenseExpired": {
     "en": "Expired",
@@ -4958,5 +4962,905 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "사용량을 읽을 수 없는 저장소 {count}개는 합계에서 빠졌습니다."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "개인정보 보호"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "사용 통계 보내기"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 포함되지 않습니다."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "업데이트 확인은 별도로 작동하며 버전, 시스템, 업데이트 채널을 보냅니다. 통계를 보내지 않으면 새 버전은 모든 설치에 배포될 때에만 제공됩니다."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "{product} 개선에 도움을 주시겠습니까?"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product}은(는) 익명 통계를 스튜디오에 보낼 수 있습니다: 버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 절대 보내지 않습니다. 이 선택은 설정에서 바꿀 수 있습니다."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "통계 보내기"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "보내지 않기"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "시스템 설정과 동일"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "테마"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "일반"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "화면"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "계정 및 라이선스"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "고급"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "정보"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "설정 초기화"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "베타"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "버전 {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "제품 웹사이트"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "새로운 기능"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "타사 라이선스"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "법률 정보"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "개인정보 보호"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "정보 복사"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "설정"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "모듈 및 라이선스 관리"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "업데이트 관리"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "통계 관리"
+  },
+  "settingsBrowser": {
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "언어, 테마, 이미 본 둘러보기만 저장하며 계정이나 리포지토리에 관한 정보는 저장하지 않습니다."
+  },
+  "settingsResetHint": {
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "이 브라우저의 언어, 테마, 둘러보기가 기본값으로 돌아갑니다. 리포지토리, 파일, 계정은 그대로 유지됩니다."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "정보를 복사했습니다."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "복사하지 못했습니다. 아래 정보를 선택해 복사하세요."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "저장하지 않고 닫을까요?"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "이 창에 입력한 내용이 사라집니다."
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "계속 편집"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "저장하지 않고 닫기"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "이 브라우저"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "이 설치본이 ProAnima Studio에 익명 통계를 보낼지 여부입니다."
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "시스템 설정과 동일은 브라우저의 언어를 따릅니다."
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "시스템 설정과 동일은 기기의 라이트 또는 다크 모드를 따릅니다."
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "안내 둘러보기 표시"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "주요 화면마다 둘러보기가 한 번 표시됩니다. 상단 막대의 '둘러보기 시작'로 언제든지 열 수 있습니다."
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "완료한 둘러보기"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "완료했거나 건너뛴 둘러보기는 저절로 열리지 않습니다."
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "각 화면에서 둘러보기가 다시 열립니다."
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "유료 모듈이 이를 확인하며, 무료 코어는 라이선스 없이 작동합니다."
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "설치된 모듈과 모든 라이선스의 상태입니다."
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "서버가 6시간마다 새 버전을 확인하며, 채널과 설치 시점은 관리자가 정합니다."
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "둘러보기 시작"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "다음"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "이전"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "건너뛰기"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "완료"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "{total}단계 중 {n}단계"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "둘러보기 다시 보기"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "라이브러리"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "아티팩트, UPack 패키지, 파일 기록, 그리고 연 아티팩트의 세부 정보입니다."
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "전송"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "연결이 끊겨도 이어지는 업로드와 다운로드 대기열입니다."
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "리소스"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "권한이 있는 사용자를 위한 액세스, 리포지토리, 미러, 사이트, 업데이트, 모듈, 백업입니다."
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "리포지토리 연결"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "화면들이 사용하는 리포지토리와 서버 연결 상태입니다."
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "피드백"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "문제나 아이디어를 ProAnima Studio에 알려 주세요. 양식에 표시된 내용만 전송됩니다."
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "언어"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "콘솔의 언어입니다. 그 옆에서 라이트 또는 다크 테마를 고를 수 있으며, 처음에는 둘 다 시스템 설정을 따릅니다."
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "설정"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "언어, 테마, 둘러보기, 라이선스, 개인정보 보호, 정보입니다. Ctrl+,로 어느 화면에서나 열 수 있습니다."
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "화면 둘러보기"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "이 버튼은 현재 화면의 둘러보기를 보여 줍니다. 둘러보기는 설정에서 끌 수 있습니다."
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "검색"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "파일 이름이나 메타데이터 값으로 해당 아티팩트를 찾습니다."
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "레이블"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "release와 같이 선택한 레이블이 있는 아티팩트만 표시합니다."
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "정확한 메타데이터"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "값 전체가 일치해야 할 때 키와 값으로 검색합니다."
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "아티팩트"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "각 아티팩트의 이름, 크기, 날짜, 레이블입니다. 이름을 선택하면 세부 정보가 열립니다."
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "열기 및 다운로드"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "아티팩트로 연결되는 링크와, 다운로드 화면의 대기열을 통한 다운로드입니다."
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "표시된 개수"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "지금까지 불러온 아티팩트의 개수입니다. 더 불러오기를 누르면 다음 항목을 가져옵니다."
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "파일 업로드"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "연결된 리포지토리로 업로드하는 간단한 방법입니다."
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "그룹"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "한 그룹의 UPack 패키지를 표시합니다."
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "패키지 이름"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "이름으로 패키지를 찾습니다."
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "순서"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "그룹, 이름 또는 버전을 기준으로 오름차순이나 내림차순으로 정렬합니다."
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "그룹화"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "목록을 패키지 그룹 또는 패키지 이름으로 묶습니다."
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "패키지"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "패키지의 각 버전과 거친 스테이지입니다."
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "페이지"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "긴 목록은 페이지로 나뉘며, 버튼으로 페이지를 이동합니다."
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "초기화"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "필터를 지우고 모든 패키지를 다시 표시합니다."
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "요약"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "파일의 크기, 생성 시각, SHA-256이며 바로 복사할 수 있습니다."
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "레이블"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "release나 linux처럼 카탈로그가 필터링에 사용하는 짧은 표시입니다."
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "메타데이터"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "빌드 번호, 브랜치, 커밋 같은 직접 정한 키와 값입니다."
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "저장"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "레이블과 메타데이터를 저장하며, 파일 자체는 바뀌지 않습니다."
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "다운로드"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "파일을 다운로드 대기열에 넣거나 파일 링크를 만듭니다."
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "스테이지"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "리포지토리의 스테이지를 거치는 빌드의 승격과 그 기록입니다."
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "파일 기록"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "이 리포지토리에서 같은 파일 경로의 이전 버전입니다."
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "파일"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "크기와 관계없이 파일을 선택하거나 끌어다 놓습니다. 파일은 여러 부분으로 나뉘어 전송되며 통째로 메모리에 읽히지 않습니다."
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "리포지토리"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "파일은 연결에서 선택한 리포지토리로 올라갑니다."
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "업로드 이어서 하기"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "업로드 ID와 같은 파일이 있으면 중단된 업로드가 멈춘 지점부터 이어집니다."
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "업로드"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "전송을 시작하거나 이어서 합니다. 파일은 전송이 끝나면 게시됩니다."
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "일시 중지"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "전송을 멈춥니다. 업로드를 누르면 계속됩니다."
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "새 업로드"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "다음 파일을 위해 양식을 비웁니다."
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "전송 상태"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "진행 상황과, 탭을 닫은 뒤 이어서 하는 데 필요한 업로드 ID입니다."
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "대기열"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "진행 중인 다운로드, 대기 중인 다운로드, 그리고 대기열 전체의 개수입니다."
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "대기열 설정"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "동시에 다운로드할 파일 수와 다음 다운로드를 시작하는 간격입니다."
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "대기열 복원"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "페이지를 새로 고치기 전에 시작한 다운로드를 되살립니다."
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "일시 중지"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "모든 다운로드를 일시 중지하며, 멈춘 지점부터 다시 이어집니다."
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "다운로드"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "각 파일의 진행 상황과 파일별 버튼입니다."
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "정리"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "완료된 다운로드를 목록에서 제거합니다."
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "시작하는 곳"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "다운로드는 아티팩트에서 파일 옆의 다운로드로 시작합니다."
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "새 사용자"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "비밀번호가 있는 계정을 만듭니다. 여기서 관리자도 지정할 수 있습니다."
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "사용자"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "콘솔의 모든 계정과 각 계정이 할 수 있는 일입니다."
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "비밀번호 재설정"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "기존 비밀번호를 잃어버렸을 때 사용자에게 새 비밀번호를 지정합니다."
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "새 그룹"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "그룹이 액세스를 담당하므로 여러 사람에게 한 번에 권한을 부여할 수 있습니다."
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "구성원"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "그룹에 사람을 추가하거나 제거합니다."
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "액세스"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "그룹에 리포지토리에 대한 읽기 또는 쓰기 액세스를 부여합니다."
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "그룹"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "모든 그룹과 해당 구성원 및 리포지토리입니다."
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "클러스터 상태"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "사이트, 연결, 복제를 한눈에 확인합니다."
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "경고"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "지금 확인이 필요한 내용이며 최신순입니다."
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "연결"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "어느 사이트가 어디에서 복사하는지와 각 연결의 상태입니다."
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "사이트"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "플릿의 모든 설치본과 각각의 버전 및 상태입니다."
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "읽음으로 표시"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "이미 확인한 경고를 지웁니다."
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "미러"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "다른 사이트에서 복사해 오는 리포지토리는 미러에서 설정합니다."
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "상태"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "백업이 제때 실행되는지와 가장 최근 백업을 만든 시각입니다."
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "지금 백업"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "업그레이드 전처럼 일정과 관계없이 백업을 시작합니다."
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "백업 에이전트"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "복사본을 만드는 서비스와 마지막으로 확인된 시각입니다."
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "백업 스토리지"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "복사본이 보관되는 위치와 암호화 여부입니다."
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "복원 지점"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "복원할 수 있는 복사본과 그 시각 및 크기입니다."
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "작업"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "실행된 모든 백업과 검사 및 그 결과입니다."
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "일정과 보존"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "백업이 실행되는 시점과 일별, 주별, 월별로 보관하는 개수입니다."
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "설치된 모듈"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "각 모듈의 버전, 출처, 실행 여부입니다."
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "확장 API"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "모듈은 이 버전의 확장 API에 맞게 빌드되어야 합니다."
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "라이선스"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "서버가 검증한 각 라이선스의 상태입니다. 무료 코어에는 필요하지 않습니다."
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "유료 모듈이 추가하는 기능과 이를 받는 방법입니다."
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "호스트에서"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "모듈은 서버 자체에 설치되므로 콘솔 계정으로는 그곳에서 코드를 실행할 수 없습니다."
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "안내서"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "모듈 설치와 라이선스 활성화를 단계별로 설명합니다."
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "언어"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "콘솔의 언어입니다. 시스템 설정과 동일은 브라우저를 따릅니다."
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "테마"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "라이트, 다크 또는 기기와 동일 중에서 고릅니다."
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "안내 둘러보기"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "둘러보기를 끄거나 모두 한 번 더 표시합니다."
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "계정 및 라이선스"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "라이선스 상태와 Arkvory Pro가 추가하는 기능입니다."
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "개인정보 보호"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "이 브라우저가 저장하는 내용과 통계 전송 여부입니다."
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "정보"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "버전, 링크, 그리고 피드백 메시지에 첨부할 세부 정보 복사입니다."
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "Pro가 추가하는 기능"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "무료 코어에 더해 대규모 리포지토리를 위한 중복 제거와 델타 전송을 제공합니다."
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "같은 서버와 같은 데이터에서 사용하는 ProAnima Studio의 유료 모듈입니다."
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "중복 제거: 여러 파일이 공유하는 부분을 한 번만 저장합니다."
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "델타 전송: 호환되는 클라이언트가 부족한 부분만 가져옵니다."
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "라이선스가 없어도 데이터는 계속 읽을 수 있으며, 백업과 복원도 계속 작동합니다."
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "Pro는 아직 콘솔에서 판매하지 않습니다. 키와 모듈을 받으려면 ProAnima Studio에 문의하세요."
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "ProAnima Studio에 문의"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "키는 콘솔이 아니라 서버 호스트에서 활성화합니다. 본인만 읽을 수 있는 파일에 키를 저장한 뒤 다음을 실행하세요"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "키는 받은 계정에 그대로 남아 있습니다. 같은 명령으로 다시 활성화하세요. 다른 서버에서 복원한 경우에는 그 서버를 활성화하고 이전 서버는 비활성화하세요."
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "닫기"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "키가 있습니다"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "구매 복원"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "나중에 하기"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "라이선스 없음"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

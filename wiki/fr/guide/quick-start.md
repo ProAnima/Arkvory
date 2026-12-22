@@ -75,22 +75,23 @@ Ouvrez ensuite `http://127.0.0.1:8080/console/` sur votre ordinateur. Pour donne
 
 Ignorez cette étape si vous avez installé Arkvory avec `Arkvory-Setup-x64.exe` : le programme d’installation a déjà créé le propriétaire.
 
-Avec les autres méthodes d’installation, notamment PowerShell sous Windows, Linux et Docker, le premier compte se crée avec la **clé de récupération**. Le programme d’installation l’écrit dans `config/bootstrap-token.txt`, dans la racine d’installation. Seul un administrateur peut lire ce fichier.
+Avec les autres méthodes d’installation, notamment PowerShell sous Windows, Linux et Docker, le premier compte se crée avec un **code d’installation** à usage unique. Obtenez-le sur le serveur en tant qu’administrateur :
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. Dans la console, ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]].
-2. Collez la clé dans [[ui:welcomeRecovery]].
-3. Saisissez le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]].
-4. Connectez-vous avec le nouveau nom et le mot de passe dans la carte [[ui:connection]].
+La commande affiche le code et une adresse de la console qui le contient déjà. Le code est valable 24 heures, une seule fois, et seulement tant que l’installation n’a aucun compte.
 
-Gardez la clé de récupération secrète et ne supprimez pas le fichier. Les outils d’installation et de mise à jour l’utilisent. Voir [Sécurité](../operate/security).
+1. Ouvrez l’adresse affichée, ou ouvrez [[ui:navStart]] dans la console et développez [[ui:welcomeOwner]].
+2. Saisissez le code dans [[ui:welcomeSetupCode]] si le champ est vide.
+3. Saisissez le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
+
+La commande lit la **clé de récupération** dans `config/bootstrap-token.txt`, dans la racine d’installation. Gardez ce fichier secret et ne le supprimez pas : les outils d’installation et de mise à jour l’utilisent, et vous ne saisissez jamais la clé dans le navigateur. Voir [Sécurité](../operate/security).
 
 Le propriétaire est un administrateur et peut écrire dans le dépôt `releases`. Pour créer un autre dépôt, ouvrez [[ui:administration]], développez [[ui:manageGrants]], donnez au groupe `arkvory-owners` l’accès [[ui:write]] à un nouveau nom, par exemple `builds`, puis sélectionnez [[ui:saveGrant]]. Un nom de dépôt se compose de lettres latines minuscules, de chiffres, de `-` et de `_`, et compte 64 caractères au plus.
 

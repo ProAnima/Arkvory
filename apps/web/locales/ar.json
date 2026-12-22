@@ -24,8 +24,8 @@
     "text": "الملاحظات معطّلة على هذا الخادم. راسلنا بدلًا من ذلك على info@proanima.net."
   },
   "errorHubUnreachable": {
-    "en": "The server cannot reach ProAnimaStudio right now. Try again later or write to info@proanima.net.",
-    "text": "يتعذّر على الخادم الوصول إلى ProAnimaStudio حاليًا. حاول لاحقًا أو راسلنا على info@proanima.net."
+    "en": "The server cannot reach ProAnima Studio right now. Try again later or write to info@proanima.net.",
+    "text": "يتعذّر على الخادم الوصول إلى ProAnima Studio حاليًا. حاول لاحقًا أو راسلنا على info@proanima.net."
   },
   "errorReplicationDegraded": {
     "en": "The cluster is missing a copy of the data, so changes are paused. Downloads still work; try again later.",
@@ -70,6 +70,18 @@
   "errorRegistrationLimited": {
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "محاولات تسجيل كثيرة جدًا من هذه الشبكة. انتظر ثم حاول مرة أخرى."
+  },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "محاولات كثيرة جدًا لرمز الإعداد. انتظر دقيقة ثم حاول مرة أخرى."
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "رمز الإعداد هذا غير معروف أو مستخدم أو منتهي الصلاحية. للحصول على رمز جديد، شغّل arkvory owner-code على الخادم بصلاحيات المسؤول."
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "المالك موجود بالفعل. سجّل الدخول باسم المالك وكلمة مروره."
   },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "قراءة سجل تدقيق الخدمات"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "حساب المالك موجود بالفعل. سجّل الدخول وأكمل منح أذونات المستودعات في «مجموعات الوصول»؛ ولا تكرّر إنشاء الحساب."
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "مرحبًا بك في Arkvory"
@@ -652,8 +660,8 @@
     "text": "01 · سجّل الدخول"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "على Windows، استخدم حساب المالك الذي أنشأته في برنامج الإعداد. أما في التثبيت دون واجهة، فأنشئ مالكًا باستخدام مفتاح الاسترداد الخاص الموجود على الخادم."
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "يفتح برنامج الإعداد هذه الصفحة مع رمز لمرة واحدة: اختر أدناه اسم المالك وكلمة المرور. على خادم بلا نافذة، شغّل arkvory owner-code بصلاحيات المسؤول وأدخل الرمز الذي يعرضه."
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "إنشاء المالك الأول"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "مفتاح الاسترداد"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "رمز الإعداد"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "إنشاء المالك"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "تم إنشاء المالك. سجّل الدخول بكلمة مرورك الجديدة. واحتفظ بمفتاح الاسترداد بعيدًا عن الشبكة."
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "تم إنشاء المالك وتسجيل دخولك. واحتفظ بمفتاح الاسترداد بعيدًا عن الشبكة."
   },
   "welcomePublish": {
     "en": "02 · Publish a file",
@@ -940,8 +948,8 @@
     "text": "آخر فحص"
   },
   "updateCheck": {
-    "en": "Check now",
-    "text": "التحقق الآن"
+    "en": "Check for updates",
+    "text": "البحث عن تحديثات"
   },
   "updateInstall": {
     "en": "Install update",
@@ -963,13 +971,9 @@
     "en": "Save settings",
     "text": "حفظ الإعدادات"
   },
-  "updateStatistics": {
-    "en": "Send anonymous statistics to ProAnimaStudio",
-    "text": "إرسال إحصاءات مجهولة الهوية إلى ProAnimaStudio"
-  },
   "updateHub": {
-    "en": "Channel: {channel}. Versions are approved in the ProAnimaStudio hub; GitHub is used only when the hub cannot be reached. Statistics: a random installation id, version, system and installed updates — no names, addresses or content. Without statistics a version arrives only when it is rolled out to everyone.",
-    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnimaStudio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز. الإحصاءات: معرّف تثبيت عشوائي، والإصدار، والنظام، والتحديثات المثبّتة — دون أسماء أو عناوين أو محتوى. ومن دون الإحصاءات لا يصلك الإصدار إلا عند طرحه للجميع."
+    "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
+    "text": "القناة: {channel}. تُعتمد الإصدارات في مركز ProAnima Studio، ولا يُستخدم GitHub إلا عند تعذّر الوصول إلى المركز."
   },
   "updatePolicyHelp": {
     "en": "Checks run every 6 hours, even when automatic installation is off. Automatic installation runs once per day during the selected UTC hour. A release that changes the database schema installs only after the server has captured and verified a fresh backup.",
@@ -2128,20 +2132,20 @@
     "text": "الملاحظات"
   },
   "reportTitle": {
-    "en": "Feedback to ProAnimaStudio",
-    "text": "ملاحظات إلى ProAnimaStudio"
+    "en": "Feedback to ProAnima Studio",
+    "text": "ملاحظات إلى ProAnima Studio"
   },
   "reportIntro": {
-    "en": "Your message goes to the developers of Arkvory through the ProAnimaStudio hub. Only what this form shows is sent.",
-    "text": "تصل رسالتك إلى مطوّري Arkvory عبر مركز ProAnimaStudio. ولا يُرسل إلا ما يظهر في هذا النموذج."
+    "en": "Your message goes to the developers of Arkvory through the ProAnima Studio hub. Only what this form shows is sent.",
+    "text": "تصل رسالتك إلى مطوّري Arkvory عبر مركز ProAnima Studio. ولا يُرسل إلا ما يظهر في هذا النموذج."
   },
   "reportMessage": {
-    "en": "What happened, or what should work better?",
-    "text": "ماذا حدث، أو ما الذي ينبغي أن يعمل بشكل أفضل؟"
+    "en": "What happened or what could be better",
+    "text": "ما الذي حدث أو ما الذي يمكن تحسينه"
   },
   "reportEmail": {
-    "en": "Email for a reply (optional)",
-    "text": "البريد الإلكتروني للرد (اختياري)"
+    "en": "Reply address, optional",
+    "text": "عنوان للرد، اختياري"
   },
   "reportScreenshots": {
     "en": "Screenshots: paste from the clipboard (Ctrl+V), drop files here or choose them. Up to 6 PNG, JPEG, WebP or GIF images, 8 MB each.",
@@ -2164,8 +2168,8 @@
     "text": "السجلات"
   },
   "reportClientLog": {
-    "en": "Log of this page — entries: {count}",
-    "text": "سجل هذه الصفحة — الإدخالات: {count}"
+    "en": "Log of this page, entries: {count}",
+    "text": "سجل هذه الصفحة، الإدخالات: {count}"
   },
   "reportServerLog": {
     "en": "Server log and system summary",
@@ -2192,8 +2196,8 @@
     "text": "جارٍ الإرسال…"
   },
   "reportSent": {
-    "en": "Thank you! Your message was sent, reference {id}.",
-    "text": "شكرًا لك! أُرسلت رسالتك، ورقمها المرجعي {id}."
+    "en": "Message sent. Reference: {id}.",
+    "text": "تم إرسال الرسالة. الرقم المرجعي: {id}."
   },
   "reportClose": {
     "en": "Close",
@@ -2224,20 +2228,20 @@
     "text": "الحجم الإجمالي يتجاوز 15 MB: أزل بعض الصور."
   },
   "productName": {
-    "en": "ProAnima Arkvory",
-    "text": "ProAnima Arkvory"
+    "en": "Arkvory",
+    "text": "Arkvory"
   },
   "productShortName": {
     "en": "Arkvory",
     "text": "Arkvory"
   },
   "studioName": {
-    "en": "PROANIMA STUDIO",
-    "text": "PROANIMA STUDIO"
+    "en": "by ProAnima",
+    "text": "by ProAnima"
   },
   "copyright": {
-    "en": "© Ian Panaev · ProAnimaStudio",
-    "text": "© Ian Panaev · ProAnimaStudio"
+    "en": "© {year} ProAnima Studio",
+    "text": "© {year} ProAnima Studio"
   },
   "themeCurrent": {
     "en": "Appearance: {value}",
@@ -3084,8 +3088,8 @@
     "text": "داكن"
   },
   "system": {
-    "en": "System",
-    "text": "حسب النظام"
+    "en": "Same as system",
+    "text": "مثل النظام"
   },
   "connection": {
     "en": "Repository connection",
@@ -4800,24 +4804,24 @@
     "text": "بلا تاريخ انتهاء"
   },
   "licenseValid": {
-    "en": "Valid",
-    "text": "صالح"
+    "en": "Active",
+    "text": "نشط"
   },
   "licenseOfflineGrace": {
-    "en": "Offline, within the grace window",
-    "text": "غير متصل، ضمن فترة السماح"
+    "en": "Licence server unreachable",
+    "text": "تعذّر الاتصال بخادم التراخيص"
   },
   "licenseGrace": {
-    "en": "Term ended, renewal grace",
-    "text": "انتهت المدة، فترة سماح للتجديد"
+    "en": "Grace period",
+    "text": "فترة سماح"
   },
   "licenseMismatch": {
-    "en": "Belongs to another installation",
-    "text": "يخص تثبيتًا آخر"
+    "en": "Does not match this installation",
+    "text": "لا يطابق هذا التثبيت"
   },
   "licenseExpired": {
     "en": "Expired",
-    "text": "منتهٍ"
+    "text": "منتهي الصلاحية"
   },
   "licenseRevoked": {
     "en": "Revoked",
@@ -4958,5 +4962,905 @@
   "capacityPartial": {
     "en": "Left out of the totals because their usage could not be read: {count}.",
     "text": "لا تشمل الإجماليات {count} من المستودعات تعذّرت قراءة استخدامها."
+  },
+  "privacy": {
+    "en": "Privacy",
+    "text": "الخصوصية"
+  },
+  "privacyStatistics": {
+    "en": "Send usage statistics",
+    "text": "إرسال إحصاءات الاستخدام"
+  },
+  "privacyStatisticsHint": {
+    "en": "Version, system, launches and session length. No files, names or addresses.",
+    "text": "الإصدار والنظام ومرات التشغيل ومدة الجلسات. من دون ملفات أو أسماء أو عناوين."
+  },
+  "privacyUpdates": {
+    "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
+    "text": "يعمل التحقق من التحديثات بشكل منفصل ويرسل الإصدار والنظام وقناة التحديثات. ومن دون الإحصاءات لا يصلك الإصدار إلا عند طرحه للجميع."
+  },
+  "consentTitle": {
+    "en": "Help improve {product}?",
+    "text": "المساعدة في تحسين {product}؟"
+  },
+  "consentBody": {
+    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "يمكن لـ {product} إرسال إحصاءات مجهولة الهوية إلى الاستوديو: الإصدار والنظام ومرات التشغيل ومدة الجلسات. لا تُرسَل الملفات والأسماء والعناوين أبدًا. يمكن تغيير ذلك من الإعدادات."
+  },
+  "consentYes": {
+    "en": "Send statistics",
+    "text": "إرسال الإحصاءات"
+  },
+  "consentNo": {
+    "en": "Do not send",
+    "text": "عدم الإرسال"
+  },
+  "languageSystem": {
+    "en": "Same as system",
+    "text": "مثل النظام"
+  },
+  "themeMode": {
+    "en": "Theme",
+    "text": "السمة"
+  },
+  "settingsGeneral": {
+    "en": "General",
+    "text": "عام"
+  },
+  "settingsAppearance": {
+    "en": "Appearance",
+    "text": "المظهر"
+  },
+  "settingsAccount": {
+    "en": "Account and licence",
+    "text": "الحساب والترخيص"
+  },
+  "settingsAdvanced": {
+    "en": "Advanced",
+    "text": "متقدم"
+  },
+  "settingsAbout": {
+    "en": "About",
+    "text": "حول"
+  },
+  "settingsReset": {
+    "en": "Reset settings",
+    "text": "إعادة ضبط الإعدادات"
+  },
+  "updateChannelBeta": {
+    "en": "Beta",
+    "text": "تجريبي"
+  },
+  "aboutVersion": {
+    "en": "Version {version}",
+    "text": "الإصدار {version}"
+  },
+  "aboutSite": {
+    "en": "Product website",
+    "text": "موقع المنتج"
+  },
+  "aboutWhatsNew": {
+    "en": "What is new",
+    "text": "ما الجديد"
+  },
+  "aboutLicences": {
+    "en": "Third-party licences",
+    "text": "تراخيص الجهات الخارجية"
+  },
+  "aboutLegal": {
+    "en": "Legal information",
+    "text": "معلومات قانونية"
+  },
+  "aboutPrivacy": {
+    "en": "Privacy",
+    "text": "الخصوصية"
+  },
+  "aboutCopy": {
+    "en": "Copy details",
+    "text": "نسخ التفاصيل"
+  },
+  "settings": {
+    "en": "Settings",
+    "text": "الإعدادات"
+  },
+  "settingsManageLicence": {
+    "en": "Manage modules and licence",
+    "text": "إدارة الوحدات والترخيص"
+  },
+  "settingsManageUpdates": {
+    "en": "Manage updates",
+    "text": "إدارة التحديثات"
+  },
+  "settingsManagePrivacy": {
+    "en": "Manage statistics",
+    "text": "إدارة الإحصاءات"
+  },
+  "settingsBrowser": {
+    "en": "Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.",
+    "text": "يحتفظ فقط باللغة والسمة والجولات التي شاهدتها، ولا يحتفظ بأي شيء عن حسابك أو مستودعاتك."
+  },
+  "settingsResetHint": {
+    "en": "The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.",
+    "text": "تعود لغة هذا المتصفح وسمته وجولاته إلى القيم الافتراضية. وتبقى المستودعات والملفات والحسابات كما هي."
+  },
+  "aboutCopied": {
+    "en": "Details copied.",
+    "text": "تم نسخ المعلومات."
+  },
+  "aboutCopyFailed": {
+    "en": "Could not copy. Select the details below and copy them.",
+    "text": "تعذّر النسخ. حدّد المعلومات أدناه وانسخها."
+  },
+  "aboutName": {
+    "en": "Arkvory",
+    "text": "Arkvory"
+  },
+  "aboutBy": {
+    "en": "by ProAnima",
+    "text": "by ProAnima"
+  },
+  "unsavedTitle": {
+    "en": "Close without saving?",
+    "text": "الإغلاق دون حفظ؟"
+  },
+  "unsavedBody": {
+    "en": "What you entered in this window will be lost.",
+    "text": "سيُفقد ما أدخلته في هذه النافذة."
+  },
+  "unsavedKeep": {
+    "en": "Keep editing",
+    "text": "متابعة التحرير"
+  },
+  "unsavedDiscard": {
+    "en": "Close without saving",
+    "text": "إغلاق دون حفظ"
+  },
+  "settingsBrowserTitle": {
+    "en": "This browser",
+    "text": "هذا المتصفح"
+  },
+  "settingsStatisticsHint": {
+    "en": "Whether this installation sends anonymous statistics to ProAnima Studio.",
+    "text": "ما إذا كان هذا التثبيت يرسل إحصاءات مجهولة إلى ProAnima Studio."
+  },
+  "settingsLanguageHint": {
+    "en": "Same as system follows the language of the browser.",
+    "text": "مثل النظام يتبع لغة المتصفح."
+  },
+  "settingsThemeHint": {
+    "en": "Same as system follows the light or dark mode of the device.",
+    "text": "مثل النظام يتبع الوضع الفاتح أو الداكن للجهاز."
+  },
+  "settingsTours": {
+    "en": "Show guided tours",
+    "text": "إظهار الجولات الإرشادية"
+  },
+  "settingsToursHint": {
+    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
+    "text": "تعرض كل شاشة رئيسية جولتها مرة واحدة؛ ويفتحها «ابدأ الجولة» في الشريط العلوي في أي وقت."
+  },
+  "settingsToursSeen": {
+    "en": "Finished tours",
+    "text": "الجولات المكتملة"
+  },
+  "settingsToursSeenHint": {
+    "en": "Finished and skipped tours do not open by themselves.",
+    "text": "الجولات المكتملة أو التي تم تخطيها لا تفتح تلقائيًا."
+  },
+  "settingsToursForgotten": {
+    "en": "Tours will open again on each screen.",
+    "text": "ستفتح الجولات مجددًا في كل شاشة."
+  },
+  "settingsLicenceHint": {
+    "en": "Paid modules check it; the free core works without one.",
+    "text": "تتحقق منه الوحدات المدفوعة، أما النواة المجانية فتعمل من دونه."
+  },
+  "settingsModulesHint": {
+    "en": "Installed modules and the state of every licence.",
+    "text": "الوحدات المثبّتة وحالة كل ترخيص."
+  },
+  "settingsUpdatesHint": {
+    "en": "The server checks for new versions every 6 hours; administrators choose the channel and when to install.",
+    "text": "يتحقق الخادم من وجود إصدارات جديدة كل 6 ساعات، ويختار المسؤولون القناة وموعد التثبيت."
+  },
+  "tourStart": {
+    "en": "Take the tour",
+    "text": "ابدأ الجولة"
+  },
+  "tourNext": {
+    "en": "Next",
+    "text": "التالي"
+  },
+  "tourBack": {
+    "en": "Back",
+    "text": "السابق"
+  },
+  "tourSkip": {
+    "en": "Skip",
+    "text": "تخطٍّ"
+  },
+  "tourDone": {
+    "en": "Done",
+    "text": "تم"
+  },
+  "tourStep": {
+    "en": "Step {n} of {total}",
+    "text": "الخطوة {n} من {total}"
+  },
+  "tourRestart": {
+    "en": "Show tours again",
+    "text": "إظهار الجولات مجددًا"
+  },
+  "tourConsoleLibrary": {
+    "en": "Library",
+    "text": "المكتبة"
+  },
+  "tourConsoleLibraryText": {
+    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
+    "text": "المُخرَجات وحزم UPack ومحفوظات الملفات وتفاصيل المُخرَج الذي فتحته."
+  },
+  "tourConsoleTransfers": {
+    "en": "Transfers",
+    "text": "النقل"
+  },
+  "tourConsoleTransfersText": {
+    "en": "Uploads that resume after a broken connection, and the queue of your downloads.",
+    "text": "عمليات الرفع التي تُستأنف بعد انقطاع الاتصال، وقائمة انتظار تنزيلاتك."
+  },
+  "tourConsoleResources": {
+    "en": "Resources",
+    "text": "الموارد"
+  },
+  "tourConsoleResourcesText": {
+    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
+    "text": "الوصول والمستودعات والمرايا والمواقع والتحديثات والوحدات والنسخ الاحتياطية، لمن يملك الصلاحيات."
+  },
+  "tourConsoleConnection": {
+    "en": "Repository connection",
+    "text": "الاتصال بالمستودع"
+  },
+  "tourConsoleConnectionText": {
+    "en": "The repository the screens work with and the state of the connection to the server.",
+    "text": "المستودع الذي تعمل معه الشاشات وحالة الاتصال بالخادم."
+  },
+  "tourConsoleFeedback": {
+    "en": "Feedback",
+    "text": "الملاحظات"
+  },
+  "tourConsoleFeedbackText": {
+    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
+    "text": "أخبر ProAnima Studio عن مشكلة أو فكرة. لا يُرسل إلا ما يعرضه النموذج."
+  },
+  "tourConsoleLanguage": {
+    "en": "Language",
+    "text": "اللغة"
+  },
+  "tourConsoleLanguageText": {
+    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
+    "text": "لغة وحدة التحكم. وبجانبها السمة الفاتحة أو الداكنة؛ وكلتاهما تتبعان النظام في البداية."
+  },
+  "tourConsoleSettings": {
+    "en": "Settings",
+    "text": "الإعدادات"
+  },
+  "tourConsoleSettingsText": {
+    "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
+    "text": "اللغة والسمة والجولات والترخيص والخصوصية وحول. يفتحها Ctrl+, من أي شاشة."
+  },
+  "tourConsoleAgain": {
+    "en": "Tour of a screen",
+    "text": "جولة الشاشة"
+  },
+  "tourConsoleAgainText": {
+    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
+    "text": "يعرض هذا الزر جولة الشاشة التي أنت فيها. ويمكن إيقاف الجولات من الإعدادات."
+  },
+  "tourCatalogSearch": {
+    "en": "Search",
+    "text": "بحث"
+  },
+  "tourCatalogSearchText": {
+    "en": "A file name or a metadata value finds the artifacts that have it.",
+    "text": "اسم ملف أو قيمة من بيانات التعريف يعثر على المُخرَجات التي تحتوي عليها."
+  },
+  "tourCatalogLabel": {
+    "en": "Label",
+    "text": "التسمية"
+  },
+  "tourCatalogLabelText": {
+    "en": "Keeps only the artifacts with the chosen label, such as release.",
+    "text": "يُبقي فقط المُخرَجات ذات التسمية المختارة، مثل release."
+  },
+  "tourCatalogExact": {
+    "en": "Exact metadata",
+    "text": "مطابقة بيانات التعريف"
+  },
+  "tourCatalogExactText": {
+    "en": "Search by a key and its value when the whole value must match.",
+    "text": "ابحث بمفتاح وقيمته عندما يجب أن تتطابق القيمة كاملة."
+  },
+  "tourCatalogList": {
+    "en": "Artifacts",
+    "text": "المُخرَجات"
+  },
+  "tourCatalogListText": {
+    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
+    "text": "اسم كل مُخرَج وحجمه وتاريخه وتسمياته. اختر اسمًا لفتح تفاصيله."
+  },
+  "tourCatalogActions": {
+    "en": "Open and download",
+    "text": "الفتح والتنزيل"
+  },
+  "tourCatalogActionsText": {
+    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
+    "text": "رابط إلى المُخرَج، وتنزيل عبر قائمة الانتظار في شاشة التنزيلات."
+  },
+  "tourCatalogCount": {
+    "en": "How many are shown",
+    "text": "عدد العناصر المعروضة"
+  },
+  "tourCatalogCountText": {
+    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
+    "text": "عدد المُخرَجات المحمّلة حتى الآن؛ ويجلب تحميل المزيد التالية منها."
+  },
+  "tourCatalogUpload": {
+    "en": "Upload a file",
+    "text": "رفع ملف"
+  },
+  "tourCatalogUploadText": {
+    "en": "The short way to an upload into the repository of the connection.",
+    "text": "الطريق المختصر للرفع إلى مستودع الاتصال."
+  },
+  "tourPackagesGroup": {
+    "en": "Group",
+    "text": "المجموعة"
+  },
+  "tourPackagesGroupText": {
+    "en": "Shows the UPack packages of one group.",
+    "text": "يعرض حزم UPack لمجموعة واحدة."
+  },
+  "tourPackagesName": {
+    "en": "Package name",
+    "text": "اسم الحزمة"
+  },
+  "tourPackagesNameText": {
+    "en": "Finds a package by its name.",
+    "text": "يعثر على حزمة باسمها."
+  },
+  "tourPackagesSort": {
+    "en": "Order",
+    "text": "الترتيب"
+  },
+  "tourPackagesSortText": {
+    "en": "Sorts by group, name or version, in either direction.",
+    "text": "يرتّب حسب المجموعة أو الاسم أو الإصدار، في أي اتجاه."
+  },
+  "tourPackagesGroupBy": {
+    "en": "Grouping",
+    "text": "التجميع"
+  },
+  "tourPackagesGroupByText": {
+    "en": "Groups the list by package group or by package name.",
+    "text": "يجمّع القائمة حسب مجموعة الحزمة أو اسمها."
+  },
+  "tourPackagesList": {
+    "en": "Packages",
+    "text": "الحزم"
+  },
+  "tourPackagesListText": {
+    "en": "Each version of a package and the stages it has passed.",
+    "text": "كل إصدار من الحزمة والمراحل التي مرّ بها."
+  },
+  "tourPackagesPages": {
+    "en": "Pages",
+    "text": "الصفحات"
+  },
+  "tourPackagesPagesText": {
+    "en": "Long lists come in pages; the buttons move between them.",
+    "text": "تأتي القوائم الطويلة في صفحات؛ وتنقلك الأزرار بينها."
+  },
+  "tourPackagesClear": {
+    "en": "Reset",
+    "text": "إعادة تعيين"
+  },
+  "tourPackagesClearText": {
+    "en": "Clears the filters and shows every package again.",
+    "text": "يمسح عوامل التصفية ويعرض كل الحزم من جديد."
+  },
+  "tourDetailsSummary": {
+    "en": "Summary",
+    "text": "الملخص"
+  },
+  "tourDetailsSummaryText": {
+    "en": "Size, creation time and the SHA-256 of the file, ready to copy.",
+    "text": "حجم الملف ووقت إنشائه وقيمة SHA-256، جاهزة للنسخ."
+  },
+  "tourDetailsLabels": {
+    "en": "Labels",
+    "text": "التسميات"
+  },
+  "tourDetailsLabelsText": {
+    "en": "Short marks such as release or linux that the catalog filters by.",
+    "text": "علامات قصيرة مثل release أو linux يصفّي الفهرس بحسبها."
+  },
+  "tourDetailsFields": {
+    "en": "Metadata",
+    "text": "بيانات التعريف"
+  },
+  "tourDetailsFieldsText": {
+    "en": "Your own keys and values: a build number, a branch, a commit.",
+    "text": "مفاتيحك وقيمك الخاصة: رقم بناء أو فرع أو إيداع."
+  },
+  "tourDetailsSave": {
+    "en": "Save",
+    "text": "حفظ"
+  },
+  "tourDetailsSaveText": {
+    "en": "Keeps the labels and metadata; the file itself never changes.",
+    "text": "يحفظ التسميات وبيانات التعريف؛ أما الملف نفسه فلا يتغير أبدًا."
+  },
+  "tourDetailsDownload": {
+    "en": "Download",
+    "text": "تنزيل"
+  },
+  "tourDetailsDownloadText": {
+    "en": "Puts the file into your download queue or makes a link to it.",
+    "text": "يضع الملف في قائمة انتظار تنزيلاتك أو ينشئ رابطًا إليه."
+  },
+  "tourDetailsStages": {
+    "en": "Stages",
+    "text": "المراحل"
+  },
+  "tourDetailsStagesText": {
+    "en": "Promotion of a build through the stages of the repository, with history.",
+    "text": "ترقية البناء عبر مراحل المستودع، مع السجل."
+  },
+  "tourDetailsHistory": {
+    "en": "File history",
+    "text": "محفوظات الملفات"
+  },
+  "tourDetailsHistoryText": {
+    "en": "Earlier versions of the same file path in this repository.",
+    "text": "الإصدارات السابقة لمسار الملف نفسه في هذا المستودع."
+  },
+  "tourUploadFile": {
+    "en": "File",
+    "text": "الملف"
+  },
+  "tourUploadFileText": {
+    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
+    "text": "اختر ملفًا بأي حجم أو أفلته هنا. يُرسل على أجزاء ولا يُقرأ كاملًا في الذاكرة أبدًا."
+  },
+  "tourUploadRepository": {
+    "en": "Repository",
+    "text": "المستودع"
+  },
+  "tourUploadRepositoryText": {
+    "en": "The file goes to the repository chosen in the connection.",
+    "text": "يذهب الملف إلى المستودع المختار في الاتصال."
+  },
+  "tourUploadResume": {
+    "en": "Resume an upload",
+    "text": "استئناف عملية رفع"
+  },
+  "tourUploadResumeText": {
+    "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
+    "text": "بمعرّف الرفع والملف نفسه تتابع عملية الرفع المقطوعة من حيث توقفت."
+  },
+  "tourUploadStart": {
+    "en": "Upload",
+    "text": "الرفع"
+  },
+  "tourUploadStartText": {
+    "en": "Starts or resumes the transfer. The file is published once it is complete.",
+    "text": "يبدأ النقل أو يستأنفه. ويُنشر الملف عند اكتماله."
+  },
+  "tourUploadPause": {
+    "en": "Pause",
+    "text": "إيقاف مؤقت"
+  },
+  "tourUploadPauseText": {
+    "en": "Stops the transfer; Upload continues it.",
+    "text": "يوقف النقل؛ ويتابعه زر الرفع."
+  },
+  "tourUploadNew": {
+    "en": "New upload",
+    "text": "عملية رفع جديدة"
+  },
+  "tourUploadNewText": {
+    "en": "Clears the form for the next file.",
+    "text": "يفرّغ النموذج للملف التالي."
+  },
+  "tourUploadState": {
+    "en": "Transfer status",
+    "text": "حالة النقل"
+  },
+  "tourUploadStateText": {
+    "en": "Progress and the upload ID you need to resume after closing the tab.",
+    "text": "التقدّم ومعرّف الرفع الذي تحتاجه للاستئناف بعد إغلاق علامة التبويب."
+  },
+  "tourDownloadsQueue": {
+    "en": "Queue",
+    "text": "قائمة الانتظار"
+  },
+  "tourDownloadsQueueText": {
+    "en": "How many downloads are running, waiting and in the queue in all.",
+    "text": "عدد التنزيلات الجارية والمنتظرة والإجمالي في قائمة الانتظار."
+  },
+  "tourDownloadsLimits": {
+    "en": "Queue settings",
+    "text": "إعدادات قائمة الانتظار"
+  },
+  "tourDownloadsLimitsText": {
+    "en": "How many files download at once and how often the next one starts.",
+    "text": "عدد الملفات التي تُنزَّل في وقت واحد ومدى تكرار بدء التنزيل التالي."
+  },
+  "tourDownloadsRestore": {
+    "en": "Restore the queue",
+    "text": "استعادة قائمة الانتظار"
+  },
+  "tourDownloadsRestoreText": {
+    "en": "Brings back downloads started before the page was reloaded.",
+    "text": "يعيد التنزيلات التي بدأت قبل إعادة تحميل الصفحة."
+  },
+  "tourDownloadsPause": {
+    "en": "Pause",
+    "text": "إيقاف مؤقت"
+  },
+  "tourDownloadsPauseText": {
+    "en": "Pauses every download; they resume from where they stopped.",
+    "text": "يوقف كل التنزيلات مؤقتًا؛ وتُستأنف من حيث توقفت."
+  },
+  "tourDownloadsList": {
+    "en": "Downloads",
+    "text": "التنزيلات"
+  },
+  "tourDownloadsListText": {
+    "en": "Each file with its progress and its own buttons.",
+    "text": "كل ملف مع تقدّمه وأزراره الخاصة."
+  },
+  "tourDownloadsClear": {
+    "en": "Clean up",
+    "text": "تنظيف"
+  },
+  "tourDownloadsClearText": {
+    "en": "Removes finished downloads from the list.",
+    "text": "يزيل التنزيلات المكتملة من القائمة."
+  },
+  "tourDownloadsStart": {
+    "en": "Where to start",
+    "text": "من أين تبدأ"
+  },
+  "tourDownloadsStartText": {
+    "en": "A download starts from Download next to a file in Artifacts.",
+    "text": "يبدأ التنزيل من زر تنزيل بجانب الملف في المُخرَجات."
+  },
+  "tourAdminCreate": {
+    "en": "New user",
+    "text": "مستخدم جديد"
+  },
+  "tourAdminCreateText": {
+    "en": "Creates an account with a password; an administrator can be made here too.",
+    "text": "ينشئ حسابًا بكلمة مرور؛ ويمكن هنا أيضًا جعل المستخدم مسؤولًا."
+  },
+  "tourAdminUsers": {
+    "en": "Users",
+    "text": "المستخدمون"
+  },
+  "tourAdminUsersText": {
+    "en": "Every account of the console and what it may do.",
+    "text": "كل حسابات وحدة التحكم وما يُسمح لها به."
+  },
+  "tourAdminReset": {
+    "en": "Reset a password",
+    "text": "إعادة تعيين كلمة المرور"
+  },
+  "tourAdminResetText": {
+    "en": "Gives a user a new password when the old one is lost.",
+    "text": "يمنح المستخدم كلمة مرور جديدة عند فقدان القديمة."
+  },
+  "tourAdminGroup": {
+    "en": "New group",
+    "text": "مجموعة جديدة"
+  },
+  "tourAdminGroupText": {
+    "en": "Groups carry access, so rights are given once for many people.",
+    "text": "تحمل المجموعات الوصول، فتُمنح الصلاحيات مرة واحدة لعدد من الأشخاص."
+  },
+  "tourAdminMembers": {
+    "en": "Members",
+    "text": "الأعضاء"
+  },
+  "tourAdminMembersText": {
+    "en": "Adds people to a group and removes them.",
+    "text": "يضيف الأشخاص إلى مجموعة ويزيلهم منها."
+  },
+  "tourAdminGrants": {
+    "en": "Access",
+    "text": "الوصول"
+  },
+  "tourAdminGrantsText": {
+    "en": "Gives a group read or write access to a repository.",
+    "text": "يمنح مجموعة وصولًا للقراءة أو للكتابة إلى مستودع."
+  },
+  "tourAdminGroups": {
+    "en": "Groups",
+    "text": "المجموعات"
+  },
+  "tourAdminGroupsText": {
+    "en": "Every group with its members and repositories.",
+    "text": "كل مجموعة مع أعضائها ومستودعاتها."
+  },
+  "tourFleetOverview": {
+    "en": "State of the cluster",
+    "text": "حالة العنقود"
+  },
+  "tourFleetOverviewText": {
+    "en": "Sites, links and replication at a glance.",
+    "text": "المواقع والروابط والنسخ المتماثل في لمحة."
+  },
+  "tourFleetAlerts": {
+    "en": "Warnings",
+    "text": "التحذيرات"
+  },
+  "tourFleetAlertsText": {
+    "en": "What needs attention now, newest first.",
+    "text": "ما يحتاج إلى انتباه الآن، الأحدث أولًا."
+  },
+  "tourFleetMap": {
+    "en": "Links",
+    "text": "الروابط"
+  },
+  "tourFleetMapText": {
+    "en": "Which site copies from which, and the state of each link.",
+    "text": "أي موقع ينسخ من أي موقع، وحالة كل رابط."
+  },
+  "tourFleetSites": {
+    "en": "Sites",
+    "text": "المواقع"
+  },
+  "tourFleetSitesText": {
+    "en": "Every installation of the fleet with its version and state.",
+    "text": "كل تثبيت في المجموعة مع إصداره وحالته."
+  },
+  "tourFleetRead": {
+    "en": "Mark as read",
+    "text": "وضع علامة مقروء"
+  },
+  "tourFleetReadText": {
+    "en": "Clears the warnings you have already seen.",
+    "text": "يمسح التحذيرات التي اطلعت عليها بالفعل."
+  },
+  "tourFleetMirrors": {
+    "en": "Mirrors",
+    "text": "المرايا"
+  },
+  "tourFleetMirrorsText": {
+    "en": "Repositories copied from another site are set up in Mirrors.",
+    "text": "تُعدّ المستودعات المنسوخة من موقع آخر في المرايا."
+  },
+  "tourBackupState": {
+    "en": "State",
+    "text": "الحالة"
+  },
+  "tourBackupStateText": {
+    "en": "Whether backups run on time and when the newest one was made.",
+    "text": "هل تعمل النسخ الاحتياطية في موعدها ومتى أُنشئت أحدث نسخة."
+  },
+  "tourBackupRun": {
+    "en": "Back up now",
+    "text": "نسخ احتياطي الآن"
+  },
+  "tourBackupRunText": {
+    "en": "Starts a backup outside the schedule, for example before an upgrade.",
+    "text": "يبدأ نسخة احتياطية خارج الجدول، مثلًا قبل الترقية."
+  },
+  "tourBackupAgent": {
+    "en": "Backup agent",
+    "text": "وكيل النسخ الاحتياطي"
+  },
+  "tourBackupAgentText": {
+    "en": "The service that makes the copies, and when it was last seen.",
+    "text": "الخدمة التي تصنع النسخ، ومتى شوهدت آخر مرة."
+  },
+  "tourBackupVault": {
+    "en": "Backup storage",
+    "text": "تخزين النسخ الاحتياطية"
+  },
+  "tourBackupVaultText": {
+    "en": "Where the copies are kept and whether they are encrypted.",
+    "text": "مكان حفظ النسخ وهل هي مشفّرة."
+  },
+  "tourBackupPoints": {
+    "en": "Restore points",
+    "text": "نقاط الاستعادة"
+  },
+  "tourBackupPointsText": {
+    "en": "Copies you can restore from, with their time and size.",
+    "text": "النسخ التي يمكنك الاستعادة منها، مع وقتها وحجمها."
+  },
+  "tourBackupJobs": {
+    "en": "Jobs",
+    "text": "المهام"
+  },
+  "tourBackupJobsText": {
+    "en": "Every backup and check that ran, with its result.",
+    "text": "كل نسخة احتياطية وفحص جرى، مع نتيجته."
+  },
+  "tourBackupPlan": {
+    "en": "Schedule and retention",
+    "text": "الجدول والاحتفاظ"
+  },
+  "tourBackupPlanText": {
+    "en": "When backups run and how many daily, weekly and monthly ones are kept.",
+    "text": "متى تعمل النسخ الاحتياطية وكم نسخة يومية وأسبوعية وشهرية يُحتفظ بها."
+  },
+  "tourModulesList": {
+    "en": "Installed modules",
+    "text": "الوحدات المثبّتة"
+  },
+  "tourModulesListText": {
+    "en": "Each module with its version, its source and whether it runs.",
+    "text": "كل وحدة مع إصدارها ومصدرها وهل هي قيد التشغيل."
+  },
+  "tourModulesApi": {
+    "en": "Extension API",
+    "text": "واجهة الامتدادات"
+  },
+  "tourModulesApiText": {
+    "en": "Modules must be built for this version of the extension API.",
+    "text": "يجب أن تُبنى الوحدات لهذا الإصدار من واجهة برمجة تطبيقات الامتدادات."
+  },
+  "tourModulesLicence": {
+    "en": "Licence",
+    "text": "الترخيص"
+  },
+  "tourModulesLicenceText": {
+    "en": "The state of each licence the server verified; the free core needs none.",
+    "text": "حالة كل ترخيص تحقق منه الخادم؛ والنواة المجانية لا تحتاج إلى ترخيص."
+  },
+  "tourModulesPro": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "tourModulesProText": {
+    "en": "What the paid modules add and how to get them.",
+    "text": "ما تضيفه الوحدات المدفوعة وكيفية الحصول عليها."
+  },
+  "tourModulesHost": {
+    "en": "On the host",
+    "text": "على المضيف"
+  },
+  "tourModulesHostText": {
+    "en": "Modules are installed on the server itself, so a console account cannot run code there.",
+    "text": "تُثبَّت الوحدات على الخادم نفسه، لذا لا يستطيع حساب في وحدة التحكم تشغيل شيفرة هناك."
+  },
+  "tourModulesGuides": {
+    "en": "Guides",
+    "text": "الأدلة"
+  },
+  "tourModulesGuidesText": {
+    "en": "Step by step: installing modules and activating a licence.",
+    "text": "خطوة بخطوة: تثبيت الوحدات وتفعيل الترخيص."
+  },
+  "tourSettingsLanguage": {
+    "en": "Language",
+    "text": "اللغة"
+  },
+  "tourSettingsLanguageText": {
+    "en": "The language of the console; Same as system follows the browser.",
+    "text": "لغة وحدة التحكم؛ ومثل النظام يتبع المتصفح."
+  },
+  "tourSettingsTheme": {
+    "en": "Theme",
+    "text": "السمة"
+  },
+  "tourSettingsThemeText": {
+    "en": "Light, dark or the same as the device.",
+    "text": "فاتحة أو داكنة أو مثل الجهاز."
+  },
+  "tourSettingsTours": {
+    "en": "Guided tours",
+    "text": "الجولات الإرشادية"
+  },
+  "tourSettingsToursText": {
+    "en": "Turns the tours off, or shows them all once more.",
+    "text": "يوقف الجولات، أو يعرضها كلها مرة أخرى."
+  },
+  "tourSettingsAccount": {
+    "en": "Account and licence",
+    "text": "الحساب والترخيص"
+  },
+  "tourSettingsAccountText": {
+    "en": "The licence state and what Arkvory Pro adds.",
+    "text": "حالة الترخيص وما يضيفه Arkvory Pro."
+  },
+  "tourSettingsPrivacy": {
+    "en": "Privacy",
+    "text": "الخصوصية"
+  },
+  "tourSettingsPrivacyText": {
+    "en": "What this browser keeps and whether statistics are sent.",
+    "text": "ما يحتفظ به هذا المتصفح وهل تُرسل الإحصاءات."
+  },
+  "tourSettingsAbout": {
+    "en": "About",
+    "text": "حول"
+  },
+  "tourSettingsAboutText": {
+    "en": "Version, links and Copy details to add to a feedback message.",
+    "text": "الإصدار والروابط ونسخ التفاصيل لإضافتها إلى رسالة ملاحظات."
+  },
+  "proName": {
+    "en": "Arkvory Pro",
+    "text": "Arkvory Pro"
+  },
+  "proOpen": {
+    "en": "What Pro adds",
+    "text": "ما يضيفه Pro"
+  },
+  "proCardText": {
+    "en": "Deduplication and delta transfers for large repositories, on top of the free core.",
+    "text": "إزالة التكرار والنقل بالفروقات للمستودعات الكبيرة، فوق النواة المجانية."
+  },
+  "paywallLead": {
+    "en": "Paid ProAnima Studio modules for the same server and the same data.",
+    "text": "وحدات ProAnima Studio المدفوعة لنفس الخادم ونفس البيانات."
+  },
+  "paywallDedup": {
+    "en": "Deduplication: parts shared by files are stored once.",
+    "text": "إزالة التكرار: تُخزَّن الأجزاء المشتركة بين الملفات مرة واحدة."
+  },
+  "paywallDelta": {
+    "en": "Delta transfers: a compatible client fetches only what it lacks.",
+    "text": "النقل بالفروقات: يجلب العميل المتوافق ما ينقصه فقط."
+  },
+  "paywallData": {
+    "en": "Without a licence your data stays readable, and backups and restores keep working.",
+    "text": "من دون ترخيص تبقى بياناتك قابلة للقراءة، وتستمر النسخ الاحتياطية والاستعادة في العمل."
+  },
+  "paywallNoSeller": {
+    "en": "Pro is not sold in the console yet. Write to ProAnima Studio to get a key and the modules.",
+    "text": "لا يُباع Pro في وحدة التحكم بعد. راسل ProAnima Studio للحصول على مفتاح والوحدات."
+  },
+  "paywallAsk": {
+    "en": "Write to ProAnima Studio",
+    "text": "راسل ProAnima Studio"
+  },
+  "paywallKeyText": {
+    "en": "A key is activated on the server host, not in the console: save it in a file only you can read and run",
+    "text": "يُفعَّل المفتاح على مضيف الخادم لا في وحدة التحكم: احفظه في ملف لا يقرؤه غيرك ثم شغّل"
+  },
+  "paywallKeyCommand": {
+    "en": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory",
+    "text": "sudo arkvory license activate --key-file /root/arkvory.key --root /opt/proanima-arkvory"
+  },
+  "paywallRestoreText": {
+    "en": "The key stays in the account where you received it. Activate it again with the same command; after a restore on another server, activate that server and deactivate the old one.",
+    "text": "يبقى المفتاح في الحساب الذي تلقيته فيه. فعّله مرة أخرى بالأمر نفسه؛ وبعد الاستعادة على خادم آخر، فعّل ذلك الخادم وألغِ تفعيل الخادم القديم."
+  },
+  "paywallClose": {
+    "en": "Close",
+    "text": "إغلاق"
+  },
+  "licenceHaveKey": {
+    "en": "I have a key",
+    "text": "لديّ مفتاح"
+  },
+  "licenceRestore": {
+    "en": "Restore purchase",
+    "text": "استعادة الشراء"
+  },
+  "notNow": {
+    "en": "Not now",
+    "text": "ليس الآن"
+  },
+  "licenseNoneState": {
+    "en": "No licence",
+    "text": "بلا ترخيص"
+  },
+  "proMark": {
+    "en": "PRO",
+    "text": "PRO"
   }
 }

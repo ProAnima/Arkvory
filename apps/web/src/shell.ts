@@ -3,7 +3,13 @@ import { initializeFileInputs } from './file-inputs.js';
 import { element } from './dom.js';
 import { message } from './i18n.js';
 import { installLanguageMenu } from './language-menu.js';
-import { themePreference, readPreference, savePreference, applyTheme } from './preferences.js';
+import {
+  themePreference,
+  readPreference,
+  savePreference,
+  applyTheme,
+  syncThemeColor,
+} from './preferences.js';
 import { initializeGuides } from './guides.js';
 import { initializeActionTooltips } from './action-tooltips.js';
 import { initializeAppearanceControls } from './appearance-controls.js';
@@ -34,6 +40,11 @@ export function showView(
   options: { readonly route?: string; readonly history?: HistoryMode } = {},
 ) {
   element('global-feedback', HTMLDivElement).hidden = true;
+  const root = document.documentElement;
+  root.dataset['screen'] = view;
+  // The sign-in page shows its card without the header that folds it: keep the card open.
+  if (root.dataset['session'] !== 'active' && view !== 'onboarding' && view !== 'help')
+    element('connection-card', HTMLDetailsElement).open = true;
   for (const panel of document.querySelectorAll<HTMLElement>('[data-view]'))
     panel.hidden = panel.dataset['view'] !== view;
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-nav]')) {
@@ -83,6 +94,7 @@ export function initializeShell() {
   installLanguageMenu();
   const theme = element('theme', HTMLSelectElement);
   theme.value = themePreference(readPreference('theme'));
+  syncThemeColor();
   theme.onchange = () => {
     const value = themePreference(theme.value);
     savePreference('theme', value);

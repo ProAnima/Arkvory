@@ -109,10 +109,10 @@ Ein Dienst, der ohne Ihre Anforderung stoppt, startet nach 10 Sekunden neu. Ein 
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. Lesen Sie den Wiederherstellungsschlüssel. Nur `root` kann ihn lesen.
+2. Holen Sie einen einmaligen Einrichtungscode. Der Befehl liest den Wiederherstellungsschlüssel, den nur `root` lesen kann, und gibt den Code mit einer Konsolenadresse aus, die ihn bereits enthält. Der Code gilt 24 Stunden, nur einmal und nur, solange es keine Konten gibt.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Öffnen Sie `http://127.0.0.1:8080/console/#onboarding`. Leiten Sie auf einem entfernten Server zuerst den Port weiter und öffnen Sie die Adresse auf Ihrem eigenen Computer:
@@ -121,8 +121,7 @@ Ein Dienst, der ohne Ihre Anforderung stoppt, startet nach 10 Sekunden neu. Ein 
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Fügen Sie den Schlüssel in [[ui:welcomeRecovery]] ein, geben Sie den Besitzernamen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich.
-5. Melden Sie sich mit dem neuen Namen und Passwort an.
+4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Geben Sie den Code in [[ui:welcomeSetupCode]], den Besitzernamen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Die Konsole meldet Sie als Besitzer an.
 
 Der Besitzer ist der erste Administrator. Der Wiederherstellungsschlüssel bleibt auf dem Server: Löschen Sie die Datei nicht und kopieren Sie sie nicht auf Clients oder CI-Systeme. Die Installationswerkzeuge lesen ihn. Erstellen Sie für die tägliche Arbeit Konten und Dienstschlüssel. Siehe [Konten und Zugriff](../use/accounts) und [Sicherheit](../operate/security).
 

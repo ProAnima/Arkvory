@@ -20,6 +20,10 @@
   padding-block: var(--space-3);
   border-top: var(--border-width) solid var(--color-border);
 }
+/* A line of text above a section's rule keeps its distance from the rule. */
+.hint + .disclosure {
+  margin-top: var(--space-3);
+}
 /* Every expandable section opens with the same chevron; the connection card has its own. */
 details:not(.connection) > summary {
   display: flex;
@@ -182,11 +186,23 @@ label:has(> input[type='checkbox']) {
 [aria-busy='true'] {
   cursor: progress;
 }
+/* The brand's banner: the tone is in the dot, the outline and the ground; the words stay ink. */
+.status-bar [data-tone] {
+  color: var(--color-text);
+}
 .status-bar:has([data-tone='error']) {
   border-color: var(--color-error);
+  background: var(--color-error-ground);
 }
 .status-bar:has([data-tone='error']) > .dot {
   background: var(--color-error);
+}
+.status-bar:has([data-tone='success']) {
+  border-color: var(--color-success);
+  background: var(--color-success-ground);
+}
+.status-bar:has([data-tone='success']) > .dot {
+  background: var(--color-success);
 }
 /* Retry hint and request ID under an error (ADR 0051); hidden with an empty message. */
 .error-ref {
@@ -453,21 +469,15 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
 /* One look for a mirror's state wherever it shows: the catalog badge and the Mirrors page. */
 :is(.mirror-state[data-state='synced'] > .badge, .mirror-badge[data-state='synced']) {
   color: var(--color-success);
-  background: var(--color-success-bg);
-  border-color: var(--color-success-border);
 }
 :is(
   .mirror-state:is([data-state='behind'], [data-state='pending'], [data-state='seeding']) > .badge,
   .mirror-badge:is([data-state='behind'], [data-state='pending'], [data-state='seeding'])
 ) {
   color: var(--color-warning);
-  background: var(--color-warning-bg);
-  border-color: var(--color-warning-border);
 }
 :is(.mirror-state[data-state='failing'] > .badge, .mirror-badge[data-state='failing']) {
   color: var(--color-error);
-  background: var(--color-error-bg);
-  border-color: var(--color-error-border);
 }
 /* Nobody uploads into a mirror; the server refuses it anyway (409 mirror_read_only). */
 :root[data-mirror='true'] #heading-upload,

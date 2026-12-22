@@ -47,6 +47,7 @@
     "test:db:up": "docker compose -f compose.test.yml up -d --wait",
     "test:db:stop": "docker compose -f compose.test.yml stop",
     "brand:generate": "node scripts/build-brand.mjs",
+    "brand:strings": "node scripts/brand-strings.mjs",
     "wiki": "node scripts/wiki.mjs"
   },
   "devDependencies": {

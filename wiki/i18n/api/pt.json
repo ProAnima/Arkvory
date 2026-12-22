@@ -955,18 +955,18 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "Obter o estado das atualizações",
-      "description": "Retorna o que o atualizador do host informa: a versão e o esquema instalados, a versão mais recente encontrada (`latest`), as configurações de atualização automática (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), a `phase` (`idle`, `checking`, `updating`, `failed`), o último `error`, o último heartbeat e a `revision` das configurações, além da solicitação que ainda aguarda na fila (mailbox) do atualizador (`pending`). `snapshot` é null quando nenhum atualizador do host está conectado. Passe `revision` para `requestSystemUpdate`."
+      "description": "Retorna o que o atualizador do host informa: a versão e o esquema instalados, a versão mais recente encontrada (`latest`), as configurações de atualização automática (`automatic`, `hourUTC`, `pin`, `channel`), a resposta sobre estatísticas (`statistics` e `statisticsAsked`, null enquanto nenhum administrador tiver respondido), a `phase` (`idle`, `checking`, `updating`, `failed`), o último `error`, o último heartbeat e a `revision` das configurações, além da solicitação que ainda aguarda na fila (mailbox) do atualizador (`pending`). `snapshot` é null quando nenhum atualizador do host está conectado. Passe `revision` para `requestSystemUpdate`."
     },
     "requestSystemUpdate": {
       "en": {
         "summary": "Request an update action",
-        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic`, `hourUTC` and optionally `statistics`. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
+        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic` and `hourUTC`, `statistics` records an administrator's answer about anonymous statistics with `enabled`; the older `configure` field `statistics` can only turn them off. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
       },
       "summary": "Solicitar uma ação de atualização",
-      "description": "Entrega um comando ao atualizador do host, que faz o trabalho: `kind` `check` procura uma nova versão, `apply` instala a `version` estável informada com seu `sha256`, `configure` define `automatic`, `hourUTC` e, opcionalmente, `statistics`. Envie um novo UUID como `id` e o `expectedRevision` de `getSystemUpdates`; 409 `revision_mismatch` significa que as configurações mudaram, 503 `busy` que há uma solicitação pendente ou o atualizador está trabalhando, 503 `unavailable` que nenhum atualizador está conectado ou que seu heartbeat tem mais de cinco minutos. A resposta 202 significa apenas que a solicitação foi enfileirada: acompanhe `phase`, `currentVersion` e `lastRequestId` em `getSystemUpdates`. Repetir o mesmo `id` e corpo é seguro."
+      "description": "Entrega um comando ao atualizador do host, que faz o trabalho: `kind` `check` procura uma nova versão, `apply` instala a `version` estável informada com seu `sha256`, `configure` define `automatic` e `hourUTC`, `statistics` registra com `enabled` a resposta de um administrador sobre as estatísticas anônimas; o campo antigo `statistics` de `configure` só pode desativá-las. Envie um novo UUID como `id` e o `expectedRevision` de `getSystemUpdates`; 409 `revision_mismatch` significa que as configurações mudaram, 503 `busy` que há uma solicitação pendente ou o atualizador está trabalhando, 503 `unavailable` que nenhum atualizador está conectado ou que seu heartbeat tem mais de cinco minutos. A resposta 202 significa apenas que a solicitação foi enfileirada: acompanhe `phase`, `currentVersion` e `lastRequestId` em `getSystemUpdates`. Repetir o mesmo `id` e corpo é seguro."
     },
     "sendFeedback": {
       "en": {
@@ -1167,6 +1167,22 @@
       },
       "summary": "Listar os tipos de eventos",
       "description": "Retorna cada tipo de evento que este servidor grava: nome, `schemaVersion`, escopo, a permissão de que um leitor precisa, a partição que mantém sua ordem e o JSON Schema de `data`. O `type` do CloudEvents é `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "Emitir um código de instalação do primeiro proprietário",
+      "description": "Responde 201 com `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 bits aleatórios) e `expiresAt`, 24 horas à frente. Somente a chave de recuperação da instalação pode chamá-la, e apenas enquanto não há contas: depois, 409 `owner_exists`. Um novo código substitui qualquer código anterior. O servidor guarda apenas um digest SHA-256; o código é exibido uma única vez. `arkvory owner-code` chama esta operação no servidor."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "Criar o primeiro proprietário com um código de instalação",
+      "description": "Recebe `code`, `name` (3–64 letras, dígitos ou `_.-`) e `password` (12–128 caracteres), cria um administrador que grava em `releases` por meio do grupo de acesso `arkvory-owners` e responde 201 com uma sessão de 12 horas, como `login`. O código é comparado em maiúsculas, sem separadores, e vale uma única vez. Um código desconhecido, usado ou expirado gera 401 `setup_code_invalid`; quando já existe uma conta, 409 `owner_exists`. As tentativas são limitadas por endereço de cliente e no total (429 `setup_attempts` com Retry-After). Não exige credencial."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "O cursor de eventos é anterior ao evento mais antigo que o servidor guarda; leia o estado atual e continue a partir de `oldest`.",
       "events_epoch_changed": "O servidor foi restaurado de um backup e seus eventos começaram uma nova época; leia o estado atual e continue na nova época.",
       "module_failed": "Falhou um módulo indispensável a este nó, por isso o nó não está pronto; `getSystemModules` o identifica.",
-      "module_plan_mismatch": "Este nó planeja módulos diferentes dos registrados pelo processo de gravação; reinicie-o com o `ARKVORY_MODULES_FILE` da instalação."
+      "module_plan_mismatch": "Este nó planeja módulos diferentes dos registrados pelo processo de gravação; reinicie-o com o `ARKVORY_MODULES_FILE` da instalação.",
+      "owner_exists": "Já existe uma conta; a criação do primeiro proprietário terminou.",
+      "setup_code_invalid": "O código de instalação é desconhecido, já foi usado ou expirou.",
+      "setup_attempts": "Tentativas demais com o código de instalação; aguarde."
     }
   },
   "fields": {

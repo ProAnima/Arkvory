@@ -75,22 +75,23 @@ Después abra `http://127.0.0.1:8080/console/` en su equipo. Para dar acceso a o
 
 Omita este paso si instaló con `Arkvory-Setup-x64.exe`: el instalador ya ha creado al propietario.
 
-Con los demás métodos de instalación, incluidos PowerShell en Windows, Linux y Docker, la primera cuenta se crea con la **clave de recuperación**. El instalador la escribe en `config/bootstrap-token.txt`, dentro de la raíz de la instalación. Solo un administrador puede leer el archivo.
+Con los demás métodos de instalación, incluidos PowerShell en Windows, Linux y Docker, la primera cuenta se crea con un **código de instalación** de un solo uso. Obténgalo en el servidor como administrador:
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. En la consola, abra [[ui:navStart]] y expanda [[ui:welcomeOwner]].
-2. Pegue la clave en [[ui:welcomeRecovery]].
-3. Introduzca el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]].
-4. Inicie sesión con el nuevo nombre y la nueva contraseña en la tarjeta [[ui:connection]].
+El comando muestra el código y una dirección de la consola que ya lo incluye. El código vale durante 24 horas, una sola vez y solo mientras la instalación no tenga cuentas.
 
-Mantenga en secreto la clave de recuperación y no elimine el archivo. Las herramientas de instalación y de actualización lo usan. Consulte [Seguridad](../operate/security).
+1. Abra la dirección mostrada, o abra [[ui:navStart]] en la consola y expanda [[ui:welcomeOwner]].
+2. Introduzca el código en [[ui:welcomeSetupCode]] si el campo está vacío.
+3. Introduzca el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión como propietario.
+
+El comando lee la **clave de recuperación** de `config/bootstrap-token.txt`, dentro de la raíz de la instalación. Mantenga ese archivo en secreto y no lo elimine: las herramientas de instalación y de actualización lo usan, y la clave nunca se introduce en el navegador. Consulte [Seguridad](../operate/security).
 
 El propietario es administrador y puede escribir en el repositorio `releases`. Para crear otro repositorio, abra [[ui:administration]], expanda [[ui:manageGrants]], conceda al grupo `arkvory-owners` el acceso [[ui:write]] a un nombre nuevo, como `builds`, y seleccione [[ui:saveGrant]]. El nombre de un repositorio usa letras latinas minúsculas, dígitos, `-` y `_`, y tiene como máximo 64 caracteres.
 

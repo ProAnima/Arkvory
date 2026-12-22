@@ -7,7 +7,9 @@ import { claim, missing, readClaimed, removeName } from './mailbox-claim.js';
 import { report } from './output.js';
 import { parseInstallation } from './model.js';
 import { selectRelease } from './staging.js';
-import { hubSettings, saveHubSettings } from './hub-settings.js';
+import { hubSettings, recordStatistics } from './hub-settings.js';
+import type { HubSettings } from './hub-settings.js';
+import type { HubView } from './update-monitor.js';
 import { monitorUpdates } from './update-monitor.js';
 import { update, save, checkJournal } from './operations.js';
 
@@ -38,6 +40,11 @@ async function acceptRequest(root: string): Promise<UpdateRequest | null | 'drop
   }
   throw new Error('Interrupted update request; inspect installation and use updates-reset');
 }
+const hubView = (hub: HubSettings): HubView => ({
+  statistics: hub.statistics.enabled,
+  statisticsAsked: hub.statistics.asked,
+  channel: hub.channel,
+});
 /** The API owns only the inbox. Accepted commands and installation files remain privileged. */
 export async function pollUpdates(root: string): Promise<void> {
   await checkJournal(root);
@@ -67,16 +74,16 @@ export async function pollUpdates(root: string): Promise<void> {
       resolve: async () =>
         (await selectRelease(root, null, state.current, AbortSignal.timeout(60000))).selected
           ?.release ?? state.current,
-      configure: async (automatic, statistics) => {
+      configure: async (automatic) => {
         await save(root, { ...state, automatic });
-        if (statistics !== undefined) await saveHubSettings(root, { ...hub, statistics });
       },
+      statistics: async (enabled) => hubView(await recordStatistics(root, enabled)),
       apply: async (version, digest) => {
         await update(root, new Map([['version', version]]), digest, beat);
         return parseInstallation(await jsonFile(join(root, 'installation.json')));
       },
     },
-    hub,
+    hubView(hub),
   );
   if (request) await unlink(join(root, 'update-request.json'));
 }

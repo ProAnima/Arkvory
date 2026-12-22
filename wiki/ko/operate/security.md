@@ -165,7 +165,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 | `updated` 이벤트 | 통계가 켜진 상태에서 업데이트 설치 후 | 버전과 설치 ID                                                                                                                                                                                                       |
 | 피드백           | 사용자가 콘솔에서 양식을 보낼 때만    | 텍스트, 답변용 선택적 이메일 주소, 최대 6개의 스크린샷, 브라우저 페이지의 로그. 관리자는 API 로그의 마지막 1.5 MiB와 시스템 요약을 추가할 수 있습니다. 양식은 보내기 전에 이 모든 것을 표시합니다([[ui:reportShow]]) |
 
-설치 ID는 `config/install-id`에 있는 임의의 UUID입니다. 이름, 주소, 콘텐츠를 담지 않습니다. 프로젝트는 허브가 IP 주소, 이름, 파일 콘텐츠를 저장하지 않는다고 밝히고 있습니다. 통계가 없으면 ID가 전송되지 않고, 허브는 모든 설치에 릴리스되었을 때만 버전을 제공합니다. 시스템 요약은 주소와 시크릿 없이 버전, 스키마 번호, 업데이트와 미러의 상태를 담습니다. API 로그에도 시크릿이 없습니다.
+통계는 관리자가 켤 때까지 꺼져 있습니다. 콘솔과 `arkvory configure`는 한 번 묻고, 질문 없는 설치는 꺼진 상태로 유지됩니다. [통계](../install/updates#statistics)를 참조하세요. 통계의 설치 ID는 `config/hub.json`에 있는 임의의 UUID입니다. 이름, 주소, 콘텐츠를 담지 않으며, 통계를 끌 때마다 삭제됩니다. 프로젝트는 허브가 IP 주소, 이름, 파일 콘텐츠를 저장하지 않는다고 밝히고 있습니다. 통계가 없으면 ID가 전송되지 않고, 허브는 모든 설치에 릴리스되었을 때만 버전을 제공합니다. 시스템 요약은 주소와 시크릿 없이 버전, 스키마 번호, 업데이트와 미러의 상태를 담습니다. API 로그에도 시크릿이 없습니다.
 
 끄는 방법:
 
@@ -174,7 +174,7 @@ sudo arkvory configure --root /opt/proanima-arkvory --statistics off
 sudo arkvory configure --root /opt/proanima-arkvory --hub-off
 ```
 
-- `--statistics off`는 설치 ID와 `updated` 이벤트를 중지합니다. 콘솔에도 같은 스위치가 있습니다: [[ui:updates]]의 [[ui:updateStatistics]].
+- `--statistics off`는 설치 ID와 `updated` 이벤트를 중지합니다. 콘솔에도 같은 스위치가 있습니다: [[ui:privacy]]의 [[ui:privacyStatistics]].
 - `--hub-off`는 허브와의 모든 접속을 중지합니다. 그러면 업데이트는 GitHub에서만 오고, 콘솔 피드백은 서비스가 다음에 다시 시작된 후 꺼집니다. 사용자에게는 대신 콘솔에 표시된 연락 주소가 제공됩니다.
 - `--hub-url https://hub.example`은 서버를 다른 허브로 지정합니다. HTTPS 또는 루프백의 HTTP만 허용됩니다.
 

@@ -39,6 +39,29 @@ export async function createOwner(root: string, path: string): Promise<void> {
   await unlink(path);
 }
 
+/**
+ * A one-time code for the first owner (ADR 0098), issued with the recovery key over the local
+ * API. The code and the console address that carries it in the fragment go to stdout only: the
+ * administrator who ran the command passes them on. The recovery key never leaves this host.
+ */
+export async function issueOwnerCode(root: string): Promise<{ code: string; url: string }> {
+  const runtime = runtimeEnvironment(await jsonFile(join(root, 'config/runtime.json')));
+  const target = localTarget(runtime);
+  const token = await readFile(join(root, 'config/bootstrap-token.txt'), 'utf8');
+  const response = await api(target, token.trim())('setup/owner-code', 'POST', {});
+  if (response.status === 409)
+    throw new Error('An account already exists; sign in or use account recovery');
+  if (response.status !== 201)
+    throw new Error(`Setup code was not issued (${String(response.status)})`);
+  const body = record(response.json());
+  const code = body['code'];
+  if (typeof code !== 'string' || !/^[0-9A-Z]{5}(-[0-9A-Z]{5}){3}$/.test(code))
+    throw new Error('Invalid setup code response');
+  const scheme = target.certificateFile ? 'https' : 'http';
+  const host = target.host.includes(':') ? `[${target.host}]` : target.host;
+  return { code, url: `${scheme}://${host}:${target.port}/console/#/setup/${code}` };
+}
+
 type ApiCall = (
   path: string,
   method: string,

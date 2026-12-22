@@ -1,6 +1,6 @@
+import { launchBrowser } from './launch.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
-import { chromium } from 'playwright';
 import { createRemoteWizard } from '../../apps/deploy/dist/remote-server.js';
 
 const job = {
@@ -28,10 +28,7 @@ const job = {
   },
 };
 const wizard = await createRemoteWizard({ factory: () => job });
-const browser = await chromium.launch({
-  headless: true,
-  ...(process.env.ARKVORY_BROWSER_CHANNEL ? { channel: process.env.ARKVORY_BROWSER_CHANNEL } : {}),
-});
+const browser = await launchBrowser();
 try {
   await mkdir('test-results', { recursive: true });
   const page = await browser.newPage();

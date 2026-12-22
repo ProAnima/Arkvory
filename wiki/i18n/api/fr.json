@@ -955,18 +955,18 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "Obtenir l’état des mises à jour",
-      "description": "Renvoie ce que signale le programme de mise à jour de l’hôte : la version et le schéma installés, la dernière version trouvée (`latest`), les paramètres de mise à jour automatique (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), la `phase` (`idle`, `checking`, `updating`, `failed`), la dernière `error`, le dernier signal de vie et la `revision` des paramètres, ainsi que la demande encore en attente dans la boîte de réception du programme de mise à jour (`pending`). `snapshot` vaut null lorsqu’aucun programme de mise à jour de l’hôte n’est connecté. Passez `revision` à `requestSystemUpdate`."
+      "description": "Renvoie ce que signale le programme de mise à jour de l’hôte : la version et le schéma installés, la dernière version trouvée (`latest`), les paramètres de mise à jour automatique (`automatic`, `hourUTC`, `pin`, `channel`), la réponse sur les statistiques (`statistics` et `statisticsAsked`, null tant qu’aucun administrateur n’a répondu), la `phase` (`idle`, `checking`, `updating`, `failed`), la dernière `error`, le dernier signal de vie et la `revision` des paramètres, ainsi que la demande encore en attente dans la boîte de réception du programme de mise à jour (`pending`). `snapshot` vaut null lorsqu’aucun programme de mise à jour de l’hôte n’est connecté. Passez `revision` à `requestSystemUpdate`."
     },
     "requestSystemUpdate": {
       "en": {
         "summary": "Request an update action",
-        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic`, `hourUTC` and optionally `statistics`. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
+        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic` and `hourUTC`, `statistics` records an administrator's answer about anonymous statistics with `enabled`; the older `configure` field `statistics` can only turn them off. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
       },
       "summary": "Demander une action de mise à jour",
-      "description": "Confie une commande au programme de mise à jour de l’hôte, qui effectue le travail : `kind` `check` cherche une nouvelle version, `apply` installe la `version` stable donnée avec son `sha256`, `configure` définit `automatic`, `hourUTC` et, facultativement, `statistics`. Envoyez un nouvel UUID comme `id` et l’`expectedRevision` obtenu par `getSystemUpdates` ; 409 `revision_mismatch` signifie que les paramètres ont changé, 503 `busy` qu’une demande est en attente ou que le programme de mise à jour travaille, 503 `unavailable` qu’aucun programme de mise à jour n’est connecté ou que son dernier signal de vie date de plus de cinq minutes. La réponse 202 signifie seulement que la demande a été mise en file : suivez `phase`, `currentVersion` et `lastRequestId` dans `getSystemUpdates`. Répéter le même `id` avec le même corps est sans risque."
+      "description": "Confie une commande au programme de mise à jour de l’hôte, qui effectue le travail : `kind` `check` cherche une nouvelle version, `apply` installe la `version` stable donnée avec son `sha256`, `configure` définit `automatic` et `hourUTC`, `statistics` enregistre avec `enabled` la réponse d’un administrateur sur les statistiques anonymes ; l’ancien champ `statistics` de `configure` ne peut que les désactiver. Envoyez un nouvel UUID comme `id` et l’`expectedRevision` obtenu par `getSystemUpdates` ; 409 `revision_mismatch` signifie que les paramètres ont changé, 503 `busy` qu’une demande est en attente ou que le programme de mise à jour travaille, 503 `unavailable` qu’aucun programme de mise à jour n’est connecté ou que son dernier signal de vie date de plus de cinq minutes. La réponse 202 signifie seulement que la demande a été mise en file : suivez `phase`, `currentVersion` et `lastRequestId` dans `getSystemUpdates`. Répéter le même `id` avec le même corps est sans risque."
     },
     "sendFeedback": {
       "en": {
@@ -1167,6 +1167,22 @@
       },
       "summary": "Lister les types d’événements",
       "description": "Renvoie chaque type d’événement que ce serveur écrit : nom, `schemaVersion`, portée, la permission dont un lecteur a besoin, la partition qui garde son ordre et le JSON Schema de `data`. Le `type` CloudEvents est `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "Émettre un code d’installation pour le premier propriétaire",
+      "description": "Répond 201 avec `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 bits aléatoires) et `expiresAt`, 24 heures plus tard. Seule la clé de récupération de l’installation peut l’appeler, et seulement tant qu’il n’existe aucun compte ; ensuite, 409 `owner_exists`. Un nouveau code remplace tout code précédent. Le serveur ne conserve qu’une empreinte SHA-256 ; le code n’est affiché qu’une fois. `arkvory owner-code` appelle cette opération sur le serveur."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "Créer le premier propriétaire avec un code d’installation",
+      "description": "Prend `code`, `name` (3–64 lettres, chiffres ou `_.-`) et `password` (12–128 caractères), crée un administrateur qui écrit dans `releases` par le groupe d’accès `arkvory-owners` et répond 201 avec une session de 12 heures comme `login`. Le code est comparé en majuscules sans séparateurs et ne vaut qu’une fois. Un code inconnu, utilisé ou expiré donne 401 `setup_code_invalid` ; dès qu’un compte existe, 409 `owner_exists`. Les tentatives sont limitées par adresse de client et au total (429 `setup_attempts` avec Retry-After). Ne demande aucun identifiant."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "Le curseur d’événements est plus ancien que le plus ancien événement conservé par le serveur ; lisez l’état actuel, puis continuez depuis `oldest`.",
       "events_epoch_changed": "Le serveur a été restauré depuis une sauvegarde et ses événements ont commencé une nouvelle époque ; lisez l’état actuel, puis continuez dans la nouvelle époque.",
       "module_failed": "Un module indispensable à ce nœud a échoué, le nœud n’est donc pas prêt ; `getSystemModules` le nomme.",
-      "module_plan_mismatch": "Ce nœud prévoit d’autres modules que ceux enregistrés par le processus d’écriture ; redémarrez-le avec le `ARKVORY_MODULES_FILE` de l’installation."
+      "module_plan_mismatch": "Ce nœud prévoit d’autres modules que ceux enregistrés par le processus d’écriture ; redémarrez-le avec le `ARKVORY_MODULES_FILE` de l’installation.",
+      "owner_exists": "Un compte existe déjà ; la création du premier propriétaire est terminée.",
+      "setup_code_invalid": "Le code d’installation est inconnu, déjà utilisé ou expiré.",
+      "setup_attempts": "Trop de tentatives avec le code d’installation ; patientez."
     }
   },
   "fields": {

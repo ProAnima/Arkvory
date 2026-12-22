@@ -1,0 +1,91 @@
+// The Settings page and About (brand rules set-order, about-content). Section names, theme
+// values, the reset button and the About links are shared strings of ProAnima Brand
+// (branding/l10n/shared-strings.json): copy them from there, do not reword them here.
+export const settingsEnglish = {
+  settings: 'Settings',
+  settingsGeneral: 'General',
+  settingsAppearance: 'Appearance',
+  themeMode: 'Theme',
+  settingsAccount: 'Account and licence',
+  settingsAdvanced: 'Advanced',
+  settingsAbout: 'About',
+  settingsManageLicence: 'Manage modules and licence',
+  settingsManageUpdates: 'Manage updates',
+  settingsManagePrivacy: 'Manage statistics',
+  settingsBrowserTitle: 'This browser',
+  settingsBrowser:
+    'Keeps only the language, the theme and the tours you have seen, nothing about your account or repositories.',
+  settingsStatisticsHint:
+    'Whether this installation sends anonymous statistics to ProAnima Studio.',
+  settingsLanguageHint: 'Same as system follows the language of the browser.',
+  settingsThemeHint: 'Same as system follows the light or dark mode of the device.',
+  settingsTours: 'Show guided tours',
+  settingsToursHint:
+    'Each key screen shows its tour once; Take the tour in the top bar opens it at any time.',
+  settingsToursSeen: 'Finished tours',
+  settingsToursSeenHint: 'Finished and skipped tours do not open by themselves.',
+  settingsToursForgotten: 'Tours will open again on each screen.',
+  settingsLicenceHint: 'Paid modules check it; the free core works without one.',
+  settingsModulesHint: 'Installed modules and the state of every licence.',
+  settingsUpdatesHint:
+    'The server checks for new versions every 6 hours; administrators choose the channel and when to install.',
+  settingsReset: 'Reset settings',
+  settingsResetHint:
+    'The language, the theme and the tours of this browser go back to their defaults. Repositories, files and accounts stay as they are.',
+  updateChannelBeta: 'Beta',
+  // The product's name and the endorsement are not translated (brand rule l10n-names).
+  aboutName: 'Arkvory',
+  aboutBy: 'by ProAnima',
+  aboutVersion: 'Version {version}',
+  aboutSite: 'Product website',
+  aboutWhatsNew: 'What is new',
+  aboutLicences: 'Third-party licences',
+  aboutLegal: 'Legal information',
+  aboutPrivacy: 'Privacy',
+  aboutCopy: 'Copy details',
+  aboutCopied: 'Details copied.',
+  aboutCopyFailed: 'Could not copy. Select the details below and copy them.',
+};
+export const settingsRussian: Record<keyof typeof settingsEnglish, string> = {
+  settings: 'Настройки',
+  settingsGeneral: 'Общие',
+  settingsAppearance: 'Внешний вид',
+  themeMode: 'Тема',
+  settingsAccount: 'Аккаунт и лицензия',
+  settingsAdvanced: 'Дополнительно',
+  settingsAbout: 'О программе',
+  settingsManageLicence: 'Управлять модулями и лицензией',
+  settingsManageUpdates: 'Управлять обновлениями',
+  settingsManagePrivacy: 'Управлять статистикой',
+  settingsBrowserTitle: 'Этот браузер',
+  settingsBrowser:
+    'Хранит только язык, тему и пройденные туры и ничего не хранит об учётной записи или репозиториях.',
+  settingsStatisticsHint: 'Отправляет ли эта установка анонимную статистику в ProAnima Studio.',
+  settingsLanguageHint: '«Как в системе» следует языку браузера.',
+  settingsThemeHint: '«Как в системе» следует светлому или тёмному режиму устройства.',
+  settingsTours: 'Показывать туры знакомства',
+  settingsToursHint:
+    'Каждый ключевой экран один раз показывает свой тур; «Показать тур» в шапке открывает его в любой момент.',
+  settingsToursSeen: 'Пройденные туры',
+  settingsToursSeenHint: 'Пройденные и пропущенные туры сами не открываются.',
+  settingsToursForgotten: 'Туры снова откроются на каждом экране.',
+  settingsLicenceHint: 'Её проверяют платные модули; бесплатное ядро работает без неё.',
+  settingsModulesHint: 'Установленные модули и состояние каждой лицензии.',
+  settingsUpdatesHint:
+    'Сервер проверяет новые версии каждые 6 часов; канал и время установки выбирают администраторы.',
+  settingsReset: 'Сбросить настройки',
+  settingsResetHint:
+    'Язык, тема и туры в этом браузере вернутся к значениям по умолчанию. Репозитории, файлы и учётные записи останутся как есть.',
+  updateChannelBeta: 'Бета',
+  aboutName: 'Arkvory',
+  aboutBy: 'by ProAnima',
+  aboutVersion: 'Версия {version}',
+  aboutSite: 'Сайт продукта',
+  aboutWhatsNew: 'Что нового',
+  aboutLicences: 'Лицензии третьих сторон',
+  aboutLegal: 'Правовая информация',
+  aboutPrivacy: 'Конфиденциальность',
+  aboutCopy: 'Скопировать сведения',
+  aboutCopied: 'Сведения скопированы.',
+  aboutCopyFailed: 'Не удалось скопировать. Выделите сведения ниже и скопируйте их.',
+};

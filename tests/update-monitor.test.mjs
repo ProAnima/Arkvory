@@ -203,18 +203,22 @@ test('update commands reject shell fields, prereleases and out-of-range policy v
   ])
     assert.throws(() => readUpdateRequest({ ...base, ...patch }));
 });
-test('the hub settings reach the snapshot and the console may turn statistics off', async () => {
+test('the hub settings reach the snapshot and an administrator answers the statistics question', async () => {
   const f = fixture();
-  const configured = [];
-  f.port.configure = async (automatic, statistics) => {
-    configured.push([automatic, statistics]);
+  const answers = [];
+  let hub = { statistics: false, statisticsAsked: null, channel: 'stable' };
+  f.port.statistics = async (enabled) => {
+    answers.push(enabled);
+    hub = { ...hub, statistics: enabled, statisticsAsked: now };
+    return hub;
   };
-  const hub = { statistics: true, channel: 'stable' };
   const first = await monitorUpdates(state, f.snapshot, null, now, f.port, hub);
-  assert.equal(first.statistics, true);
+  assert.equal(first.statistics, false);
+  assert.equal(first.statisticsAsked, null, 'the console asks while nobody has answered');
   assert.equal(first.channel, 'stable');
   // Learning the hub settings is not a change: a request queued before still applies.
   assert.equal(first.revision, f.snapshot.revision);
+  assert.deepEqual(readUpdateSnapshot(first), first);
   const queued = readUpdateRequest({
     kind: 'configure',
     id: randomUUID(),
@@ -226,29 +230,62 @@ test('the hub settings reach the snapshot and the console may turn statistics of
   const applied = await monitorUpdates(state, fresh.snapshot, queued, now, fresh.port, hub);
   assert.equal(applied.error, null);
   assert.equal(applied.hourUTC, 4);
-  const request = readUpdateRequest({
-    kind: 'configure',
+  const yes = readUpdateRequest({
+    kind: 'statistics',
     id: randomUUID(),
     expectedRevision: first.revision,
-    automatic: false,
-    hourUTC: 3,
-    statistics: false,
+    enabled: true,
   });
-  const next = await monitorUpdates(state, first, request, now, f.port, hub);
-  assert.deepEqual(configured, [[false, false]]);
-  assert.equal(next.statistics, false);
-  assert.deepEqual(readUpdateSnapshot(next), next);
-  assert.throws(() => readUpdateRequest({ ...request, statistics: 'off' }));
-  // Older consoles omit the field: statistics stay as they are.
-  const older = readUpdateRequest(
-    JSON.parse(JSON.stringify({ ...request, id: randomUUID(), statistics: undefined })),
+  const answered = await monitorUpdates(state, first, yes, now, f.port, hub);
+  assert.deepEqual(answers, [true]);
+  assert.equal(answered.statistics, true);
+  assert.equal(answered.statisticsAsked, now);
+  assert.equal(answered.error, null);
+  assert.deepEqual(readUpdateSnapshot(answered), answered);
+  assert.throws(() => readUpdateRequest({ ...yes, enabled: 'on' }));
+  assert.throws(() => readUpdateRequest({ ...yes, automatic: true }));
+  // A configure request from an older console: on is no answer, off turns statistics off.
+  const configure = (statistics, expectedRevision) =>
+    readUpdateRequest({
+      kind: 'configure',
+      id: randomUUID(),
+      expectedRevision,
+      automatic: false,
+      hourUTC: 3,
+      statistics,
+    });
+  const unasked = fixture();
+  unasked.port.statistics = f.port.statistics;
+  const echoed = await monitorUpdates(
+    state,
+    first,
+    configure(false, first.revision),
+    now,
+    unasked.port,
+    { statistics: false, statisticsAsked: null, channel: 'stable' },
   );
-  assert.equal('statistics' in older, false);
+  assert.deepEqual(answers, [true], 'an echoed off before any answer is no refusal');
+  assert.equal(echoed.statisticsAsked, null);
+  const off = await monitorUpdates(
+    state,
+    answered,
+    configure(false, answered.revision),
+    now,
+    f.port,
+    hub,
+  );
+  assert.deepEqual(answers, [true, false]);
+  assert.equal(off.statistics, false);
+  const on = await monitorUpdates(state, off, configure(true, off.revision), now, f.port, hub);
+  assert.deepEqual(answers, [true, false], 'a pre-checked switch is no consent');
+  assert.equal(on.statistics, false);
   // A change on the host invalidates a console form like any other setting.
-  const host = await monitorUpdates(state, next, null, now, f.port, {
+  const host = await monitorUpdates(state, on, null, now, f.port, {
     statistics: true,
+    statisticsAsked: now,
     channel: 'beta',
   });
-  assert.ok(host.revision > next.revision);
+  assert.ok(host.revision > on.revision);
   assert.equal(host.channel, 'beta');
+  assert.equal(host.statistics, true);
 });

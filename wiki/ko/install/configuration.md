@@ -22,8 +22,8 @@ Arkvory에는 두 종류의 설정이 있습니다:
 | `config/keys.json`                                                             | 복구 키와 준비 상태 키의 SHA-256 해시. 키 자체는 절대 포함하지 않습니다                          | [복구 키 교체](#replace-recovery-key) 시에만 |
 | `config/bootstrap-token.txt`                                                   | 복구 키                                                                                          | 교체할 때만                                  |
 | `config/health-token.txt`                                                      | 설치 도구가 준비 상태 확인에 사용하는 키                                                         | 변경하지 마세요                              |
-| `config/hub.json`                                                              | 허브 주소, 업데이트 채널, 통계 설정                                                              | `configure` 사용                             |
-| `config/install-id`                                                            | 무작위 설치 ID로, 통계가 켜져 있을 때만 허브로 전송됩니다                                        | 변경하지 마세요                              |
+| `config/hub.json`                                                              | 허브 주소, 업데이트 채널, 통계 답변, 통계가 켜져 있는 동안의 통계 설치 ID                        | `configure` 사용                             |
+| `config/install-id`                                                            | 유료 모듈 라이선스가 연결되는 무작위 ID입니다. 통계와 함께 전송되지 않습니다                     | 변경하지 마세요                              |
 | `config/mirrors/`                                                              | 미러 목록과 워커가 소스에 사용하는 키                                                            | `configure --mirror` 사용                    |
 | `config/webhooks/`                                                             | 구독 목록, 서명 시크릿, worker가 사용하는 수신자의 인증 기관(CA) 인증서                          | `configure --webhook` 사용                   |
 | `installation.json`                                                            | 모드, 엔진, 자동 업데이트 설정, 버전 고정, 설치된 릴리스                                         | 명령으로만                                   |

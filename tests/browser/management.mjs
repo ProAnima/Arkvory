@@ -1,8 +1,8 @@
+import { launchBrowser } from './launch.mjs';
 import { fillKey } from './session.mjs';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
-import { chromium } from 'playwright';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { setup } from '../integration/fixture.mjs';
 import { exerciseLostKeyResponse } from './management-failures.mjs';
@@ -10,10 +10,7 @@ import { chooseLanguage } from './language.mjs';
 
 const cleanup = [],
   secret = randomUUID() + randomUUID();
-const browser = await chromium.launch({
-  headless: true,
-  ...(process.env.ARKVORY_BROWSER_CHANNEL ? { channel: process.env.ARKVORY_BROWSER_CHANNEL } : {}),
-});
+const browser = await launchBrowser();
 try {
   const f = await setup(
     { after: (fn) => cleanup.push(fn) },

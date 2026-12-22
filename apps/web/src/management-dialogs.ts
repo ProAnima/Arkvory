@@ -3,6 +3,7 @@ import type { MessageKey } from './messages.js';
 import { clearMessage } from './i18n.js';
 import { feedback, showFailure } from './feedback.js';
 import { command, field, node } from './management-dom.js';
+import { guardUnsaved } from './unsaved-dialog.js';
 
 export class ManagementDialogs {
   private readonly secretDialog = node('dialog', undefined, 'management-dialog');
@@ -13,6 +14,8 @@ export class ManagementDialogs {
   private readonly saved = field('secret-saved', 'keySaved', 'checkbox');
   private controller = new AbortController();
   private confirmed: ((result: boolean) => void) | undefined;
+  /** The name typed into the open confirmation; Escape after typing asks before closing. */
+  private typedName: HTMLInputElement | undefined;
   private refresh: (() => void) | undefined;
   constructor(private readonly baseUrl: string) {
     this.secretDialog.id = 'key-secret-dialog';
@@ -62,6 +65,7 @@ export class ManagementDialogs {
       this.confirmed?.(false);
       this.confirmed = undefined;
     });
+    guardUnsaved(this.confirmation, () => !!this.typedName?.value);
     document.body.append(this.secretDialog, this.confirmation);
   }
   clear() {
@@ -131,6 +135,7 @@ export class ManagementDialogs {
     const target = node('strong');
     target.textContent = name;
     const typed = field('management-confirm-name', 'managementConfirmName');
+    this.typedName = typed.input;
     const accept = command(
       'managementConfirmSubmit',
       () => {

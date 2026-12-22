@@ -33,6 +33,9 @@ import { artifactRow } from './artifact-row.js';
 import { withFieldErrors } from './field-errors.js';
 import { installClientLog } from './client-log.js';
 import { installReportDialog } from './report-dialog.js';
+import { installSettings } from './settings-page.js';
+import { installTours } from './tour-controller.js';
+import { installPaywall } from './paywall.js';
 import { installDownloadLink } from './download-link.js';
 // First: failures while the console starts belong in a feedback report as well.
 installClientLog();
@@ -98,6 +101,9 @@ async function connectSigned(administrator: boolean) {
   ]);
 }
 const report = installReportDialog(client);
+installSettings(client);
+installPaywall();
+installTours();
 const downloadLink = installDownloadLink(client, () => selected);
 const downloads = installDownloads(apiBaseUrl, token);
 const annotationEditor = installAnnotationEditor();

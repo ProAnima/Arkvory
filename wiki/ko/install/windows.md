@@ -109,7 +109,7 @@ PowerShell이 스크립트를 차단하면 `powershell -ExecutionPolicy Bypass -
 
 `-Root`, `-Config`, `-Artifact`에는 `-Artifact $PWD.Path`처럼 절대 경로를 지정하세요.
 
-스크립트는 소유자 계정을 만들지 않습니다. 서버에서 `http://127.0.0.1:8080/console/`을 열고 **[[ui:welcomeOwner]]** 항목을 선택한 다음 `config\bootstrap-token.txt`의 복구 키를 입력하세요.
+스크립트는 소유자 계정을 만들지 않습니다. 관리자 권한 PowerShell에서 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`를 실행하세요. 일회용 설치 코드와 이 코드가 들어 있는 콘솔 주소가 출력됩니다. 서버에서 이 주소를 열고 소유자 이름과 비밀번호를 입력한 다음 **[[ui:welcomeCreate]]** 버튼을 선택하세요. 코드는 24시간 동안 한 번만 사용할 수 있으며, 계정이 하나도 없는 동안에만 작동합니다.
 
 ## 서비스 관리 {#manage-the-services}
 

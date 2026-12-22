@@ -1,0 +1,67 @@
+/* Signed out, a screen with data is the brand's sign-in page: one 360px card in the middle of
+   the canvas with the product lockup, and nothing of the workspace behind it. The two guides
+   (getting started, API & CLI) are readable without an account and keep the plain card. */
+.sign-in-lockup {
+  display: none;
+}
+:root[data-session='none']:not([data-screen='onboarding'], [data-screen='help']) {
+  & main > [data-view],
+  & #heading-upload,
+  & .connection > summary {
+    display: none;
+  }
+  & .connection {
+    width: 100%;
+    max-width: var(--sign-in-width);
+    margin: var(--sign-in-offset) auto var(--section-gap);
+    padding: var(--space-6);
+  }
+  & .connection-body {
+    gap: var(--space-4);
+    margin-top: 0;
+  }
+  & .sign-in-lockup {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  & .sign-in-lockup strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-brand);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+  }
+  & .sign-in-lockup small {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-tight);
+  }
+  /* One column: every field and every button takes the card's width. */
+  & :is(.sign-in-form, .connection-fields) > :is(label, .hint, .help-tooltip, button),
+  & .sign-in-actions,
+  & .sign-in-actions > button {
+    flex: 1 1 100%;
+  }
+  /* With a mouse the help of a field sits at the end of its label line instead of taking a row
+     of its own; touch keeps the row, where a 44px target does not cover the field. */
+  @media (pointer: fine) {
+    & #connection-fields,
+    & .key-login > form {
+      position: relative;
+    }
+    & :is(#connection-fields, .key-login > form) > :is(.hint, .help-tooltip) {
+      position: absolute;
+      inset-block-start: calc(var(--space-1) * -1);
+      inset-inline-end: 0;
+    }
+  }
+  /* A message about the sign-in stays with the card, not across the whole page. */
+  & .status-bar {
+    max-width: var(--sign-in-width);
+    margin-inline: auto;
+  }
+}

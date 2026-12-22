@@ -955,18 +955,18 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "Получить состояние обновлений",
-      "description": "Возвращает то, что сообщает служба обновления хоста: установленную версию и схему, новейший найденный релиз (`latest`), настройки автоматического обновления (`automatic`, `hourUTC`, `pin`, `channel`, `statistics`), фазу `phase` (`idle`, `checking`, `updating`, `failed`), последнюю ошибку `error`, последний heartbeat и `revision` настроек, а также запрос, всё ещё ожидающий в почтовом ящике службы обновления (`pending`). `snapshot` равен null, если служба обновления хоста не подключена. Передайте `revision` в `requestSystemUpdate`."
+      "description": "Возвращает то, что сообщает служба обновления хоста: установленную версию и схему, новейший найденный релиз (`latest`), настройки автоматического обновления (`automatic`, `hourUTC`, `pin`, `channel`), ответ о статистике (`statistics` и `statisticsAsked`, null, пока ни один администратор не ответил), фазу `phase` (`idle`, `checking`, `updating`, `failed`), последнюю ошибку `error`, последний heartbeat и `revision` настроек, а также запрос, всё ещё ожидающий в почтовом ящике службы обновления (`pending`). `snapshot` равен null, если служба обновления хоста не подключена. Передайте `revision` в `requestSystemUpdate`."
     },
     "requestSystemUpdate": {
       "en": {
         "summary": "Request an update action",
-        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic`, `hourUTC` and optionally `statistics`. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
+        "description": "Hands one command to the host updater, which does the work: `kind` `check` looks for a new release, `apply` installs the given stable `version` with its `sha256`, `configure` sets `automatic` and `hourUTC`, `statistics` records an administrator's answer about anonymous statistics with `enabled`; the older `configure` field `statistics` can only turn them off. Send a new UUID as `id` and the `expectedRevision` from `getSystemUpdates`; 409 `revision_mismatch` means the settings changed, 503 `busy` that a request is pending or the updater is working, 503 `unavailable` that no updater is connected or its heartbeat is older than five minutes. The answer 202 only means the request was queued: follow `phase`, `currentVersion` and `lastRequestId` in `getSystemUpdates`. Repeating the same `id` and body is safe."
       },
       "summary": "Запросить действие обновления",
-      "description": "Передаёт службе обновления хоста, которая и выполняет работу, одну команду: `kind` `check` ищет новый релиз, `apply` устанавливает указанную стабильную `version` с её `sha256`, `configure` задаёт `automatic`, `hourUTC` и при необходимости `statistics`. Передайте новый UUID как `id` и `expectedRevision` из `getSystemUpdates`; 409 `revision_mismatch` означает, что настройки изменились, 503 `busy` — что запрос уже ожидает или служба занята, 503 `unavailable` — что служба обновления не подключена или её heartbeat старше пяти минут. Ответ 202 означает лишь, что запрос поставлен в очередь: следите за `phase`, `currentVersion` и `lastRequestId` в `getSystemUpdates`. Повтор с тем же `id` и телом безопасен."
+      "description": "Передаёт службе обновления хоста, которая и выполняет работу, одну команду: `kind` `check` ищет новый релиз, `apply` устанавливает указанную стабильную `version` с её `sha256`, `configure` задаёт `automatic` и `hourUTC`, `statistics` записывает ответ администратора об анонимной статистике, переданный в `enabled`; старое поле `statistics` у `configure` может её только выключить. Передайте новый UUID как `id` и `expectedRevision` из `getSystemUpdates`; 409 `revision_mismatch` означает, что настройки изменились, 503 `busy` — что запрос уже ожидает или служба занята, 503 `unavailable` — что служба обновления не подключена или её heartbeat старше пяти минут. Ответ 202 означает лишь, что запрос поставлен в очередь: следите за `phase`, `currentVersion` и `lastRequestId` в `getSystemUpdates`. Повтор с тем же `id` и телом безопасен."
     },
     "sendFeedback": {
       "en": {
@@ -1167,6 +1167,22 @@
       },
       "summary": "Перечислить типы событий",
       "description": "Возвращает все типы событий, которые пишет этот сервер: имя, `schemaVersion`, область, право, нужное читателю, раздел, сохраняющий порядок, и JSON Schema поля `data`. `type` в CloudEvents — `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "Выдать код установки первого владельца",
+      "description": "Отвечает 201 с `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 случайных бит) и `expiresAt` через 24 часа. Вызывать может только ключ восстановления установки и только пока нет ни одной учётной записи, затем 409 `owner_exists`. Новый код заменяет прежний. Сервер хранит только дайджест SHA-256, код показывается один раз. Эту операцию вызывает `arkvory owner-code` на сервере."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "Создать первого владельца по коду установки",
+      "description": "Принимает `code`, `name` (3–64 буквы, цифры или `_.-`) и `password` (12–128 символов), создаёт администратора, который пишет в `releases` через группу доступа `arkvory-owners`, и отвечает 201 с сессией на 12 часов, как `login`. Код сравнивается в верхнем регистре без разделителей и действует один раз. Неизвестный, использованный или устаревший код — 401 `setup_code_invalid`; когда учётная запись уже есть — 409 `owner_exists`. Попытки ограничены по адресу клиента и в целом (429 `setup_attempts` с Retry-After). Учётные данные не нужны."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "Курсор событий старше самого старого события, которое хранит сервер; прочитайте текущее состояние и продолжите с `oldest`.",
       "events_epoch_changed": "Сервер восстановлен из резервной копии, и его события начали новую эпоху; прочитайте текущее состояние и продолжите в новой эпохе.",
       "module_failed": "Отказал модуль, без которого этот узел не работает, поэтому узел не готов; его называет `getSystemModules`.",
-      "module_plan_mismatch": "План модулей этого узла отличается от записанного процессом записи; перезапустите узел с `ARKVORY_MODULES_FILE` установки."
+      "module_plan_mismatch": "План модулей этого узла отличается от записанного процессом записи; перезапустите узел с `ARKVORY_MODULES_FILE` установки.",
+      "owner_exists": "Учётная запись уже есть; создание первого владельца закончено.",
+      "setup_code_invalid": "Код установки неизвестен, использован или устарел.",
+      "setup_attempts": "Слишком много попыток с кодом установки; подождите."
     }
   },
   "fields": {

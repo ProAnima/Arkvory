@@ -82,6 +82,8 @@ update         Update; a schema change first captures and verifies a backup in t
 upgrade        Schema change without the built-in vault; --backup-record required / Вручную
 recover        Finish an interrupted update: back before a migration, forward after it
                / Завершить прерванное обновление
+owner-code     One-time code for the first owner, valid 24 hours and only before any account
+               exists; prints the console address that carries it / Одноразовый код владельца
 ${clusterHelp}${moduleHelp}${storageHelp}${licenseHelp}volume-init    --directory <absolute dir> [--expect-mount | --no-expect-mount]
                Mark an empty directory as a new storage volume (file storage-id); the services
                never do it. --expect-mount (default on Linux): the directory must be a mount
@@ -91,7 +93,8 @@ configure      --cluster ha-2|ha-3 [--cluster-resource r]: on the primary of a r
 configure      --enable-updates | --disable-updates | --pin --version X.Y.Z | --unpin
                --hub-url <https://origin> | --hub-off, --update-channel stable|beta,
                --statistics on|off: updates approved in the ProAnimaStudio hub (GitHub when it
-               cannot be reached), anonymous statistics / Хаб обновлений, канал, статистика
+               cannot be reached), anonymous statistics (off until answered; asked in a
+               terminal) / Хаб обновлений, канал, статистика (выключена до ответа)
                --tls-cert <pem> --tls-key <pem> [--listen-host <addr>] | --tls-off
                Built-in HTTPS; restarts, verifies, rolls back on failure / HTTPS с откатом
                --backup-vault <absolute dir> [--vault-key-file <file>] | --backup-vault-off
@@ -127,6 +130,8 @@ Installation options:
   --database-bin <path>   Dedicated local database; cannot combine with external DB
   --owner-file <json>     Private {name,password}; deleted after creating first owner
   --automatic            Opt in to stable automatic updates
+  --statistics on|off     Answer about anonymous statistics (or ARKVORY_STATISTICS);
+                          without it nothing is sent until an administrator answers
 
 Examples:
   arkvory status --root /opt/proanima-arkvory
