@@ -2,7 +2,7 @@
 
 ProAnima Arkvory is free of charge, and its source code is open for reading. This is not an open-source license: it permits use and changes for your own needs, but not the distribution of copies or forks.
 
-Licensor: Ian Panaev (Ян Панаев), author and copyright holder of ProAnima Arkvory and owner of the ProAnimaStudio brand. Contact: info@proanima.net.
+Licensor: Ian Panaev (Ян Панаев), Individual Entrepreneur (Republic of Armenia), who publishes ProAnima Arkvory under the trade name ProAnima Studio and is its author and copyright holder. Contact: info@proanima.net.
 
 The software: ProAnima Arkvory, that is, its source code, builds, installers, container images, documentation and updates published by the licensor.
 
@@ -18,14 +18,14 @@ Free of charge, worldwide and non-exclusively, without the right to transfer the
 
 2. What you may not do
 
-- Distribute the software or changed versions of it, in whole or in part, in source or built form, to anyone outside your organization, or publish them. This includes forks, builds, container images and patches that contain code of the software. Copies are obtained only from official sources: <https://github.com/ProAnima/Arkvory>, the ProAnimaStudio update service and the container registries named in the official documentation. A fork that a hosting platform creates under its own terms gives no rights beyond this license.
+- Distribute the software or changed versions of it, in whole or in part, in source or built form, to anyone outside your organization, or publish them. This includes forks, builds, container images and patches that contain code of the software. Copies are obtained only from official sources: <https://github.com/ProAnima/Arkvory>, the ProAnima Studio update service and the container registries named in the official documentation. A fork that a hosting platform creates under its own terms gives no rights beyond this license.
 - Sell, rent or lend the software or access to it, or charge for it, or provide it to third parties as a hosted or managed service. Using your installation to store and deliver your own artifacts, including to your own customers, is permitted.
-- Remove, hide or change copyright notices, this license, NOTICE.md, or the names ProAnima Arkvory and ProAnimaStudio in the interface and documentation of the software.
+- Remove, hide or change copyright notices, this license, NOTICE.md, or the names ProAnima Arkvory and ProAnima Studio in the interface and documentation of the software.
 - Present a changed version as the original software or as released by the licensor.
 
 3. Attribution
 
-When you publicly describe a product, service or infrastructure that uses the software (on a website, in documentation, publications or presentations), name the source: "ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>".
+When you publicly describe a product, service or infrastructure that uses the software (on a website, in documentation, publications or presentations), name the source: "ProAnima Arkvory by ProAnima Studio, <https://github.com/ProAnima/Arkvory>".
 
 4. Third-party components
 
@@ -37,11 +37,11 @@ The licensor may use, change and publish bug reports, suggestions and code that 
 
 6. Names and brands
 
-This license grants no rights to the names and marks ProAnima, ProAnimaStudio and ProAnima Arkvory, except to name the source as section 3 requires.
+This license grants no rights to the names and marks ProAnima, ProAnima Studio (also written ProAnimaStudio) and ProAnima Arkvory, except to name the source as section 3 requires.
 
 7. Data
 
-Files and data you store with the software stay on your servers. To check for and install updates the software contacts the ProAnimaStudio update service, and GitHub when that service cannot be reached. With these checks and in anonymous statistics it sends a random installation identifier, the version, operating system, architecture, update channel and installed updates; names, addresses, content and IP addresses are not stored. Statistics can be turned off. Feedback is sent only when a user sends it and contains what the feedback form shows before sending. Paid modules are separate products under their own terms. When a paid module is activated, and periodically while it is installed, the software checks its licence with the ProAnimaStudio update service and sends the installation identifier, the licence identifier, the identifiers and versions of the installed modules and the version of the software; no content is sent. An installation without paid modules never makes such requests, and if the service cannot be reached the software keeps working and your data stays readable.
+Files and data you store with the software stay on your servers. To check for and install updates the software contacts the ProAnima Studio update service, and GitHub when that service cannot be reached. With these checks and in anonymous statistics it sends a random installation identifier, the version, operating system, architecture, update channel and installed updates; names, addresses, content and IP addresses are not stored. Statistics can be turned off. Feedback is sent only when a user sends it and contains what the feedback form shows before sending. Paid modules are separate products under their own terms. When a paid module is activated, and periodically while it is installed, the software checks its licence with the ProAnima Studio update service and sends the installation identifier, the licence identifier, the identifiers and versions of the installed modules and the version of the software; no content is sent. An installation without paid modules never makes such requests, and if the service cannot be reached the software keeps working and your data stays readable.
 
 8. No warranty
 
@@ -63,4 +63,4 @@ Rights beyond this license, for example to distribute a changed version, are giv
 
 This license exists in Russian and English. Both texts have the same meaning; if they differ, the Russian text prevails.
 
-Copyright © 2026 Ian Panaev (Ян Панаев), ProAnimaStudio. Rights not granted by this license are reserved.
+© 2026 ProAnima Studio. ProAnima Studio is a trade name of Ian Panaev, Individual Entrepreneur (Republic of Armenia). Rights not granted by this license are reserved.
