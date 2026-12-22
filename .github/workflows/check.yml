@@ -345,6 +345,24 @@ jobs:
         if: ${{ always() }}
         run: node scripts/ci-report.mjs
 
+  remote-openssh:
+    name: Remote Setup over real OpenSSH
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run gate -- remote-openssh
+      - name: Publish gate report
+        if: ${{ always() }}
+        run: node scripts/ci-report.mjs
+
   stand:
     name: Stands (two sites with mirror and failover, upgrade from the latest release)
     runs-on: ubuntu-24.04
@@ -599,6 +617,7 @@ jobs:
         docs,
         large,
         deployment-containers,
+        remote-openssh,
         native,
         stand,
         nas,

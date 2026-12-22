@@ -13,6 +13,7 @@
       "deployment",
       "deployment-services",
       "deployment-containers",
+      "remote-openssh",
       "native-install",
       "deployment-stand",
       "deployment-nas",
@@ -36,6 +37,7 @@
       "deployment",
       "deployment-services",
       "deployment-containers",
+      "remote-openssh",
       "native-install",
       "deployment-stand",
       "deployment-nas",
@@ -191,6 +193,12 @@
       "entries": ["tests/deployment/containers.mjs"],
       "kind": "scenario"
     },
+    "remote-openssh": {
+      "needs": ["build"],
+      "timeoutSeconds": 900,
+      "entries": ["tests/deployment/remote-openssh.mjs"],
+      "kind": "scenario"
+    },
     "native-package": {
       "needs": ["build"],
       "timeoutSeconds": 1800,
@@ -274,6 +282,7 @@
     "deployment",
     "deployment-services",
     "deployment-containers",
+    "remote-openssh",
     "native-package",
     "native-install",
     "deployment-stand",
