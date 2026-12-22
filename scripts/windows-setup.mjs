@@ -64,7 +64,18 @@ export async function setupSource() {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   const archive = join(cacheDir, `brand-${pin.commit.slice(0, 12)}.tar`);
-  git(['-C', brand, 'archive', '--format=tar', '-o', archive, pin.commit, 'setup']);
+  // The subtree, not `<commit> setup`: with a path filter git archive also reads files beside
+  // setup/, and the sparse, partial checkout in CI does not have them (nor a token to fetch them).
+  git([
+    '-C',
+    brand,
+    'archive',
+    '--format=tar',
+    '--prefix=setup/',
+    '-o',
+    archive,
+    `${pin.commit}:setup`,
+  ]);
   // Windows' own tar: Git's GNU tar would read "C:" in a path as a remote host.
   execFileSync(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'), [
     '-xf',
