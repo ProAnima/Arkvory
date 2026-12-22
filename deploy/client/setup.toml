@@ -109,6 +109,11 @@ where = "startmenu"
 name = "Arkvory Remote Setup"
 target = '{dir}\arkvory-remote.exe'
 
+# Files of the Inno Setup package that this one no longer has: an uninstall removes only what
+# Setup wrote in a folder taken over from it, so they would stay for good.
+[cleanup]
+files = ['{dir}\remote-setup.ps1', '{dir}\arkvory-cli.ico', '{dir}\arkvory-remote.ico']
+
 [uninstall]
 key = "Arkvory CLI"
 whole_dir = true

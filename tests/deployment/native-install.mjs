@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { verifyNativeFiles } from '../../scripts/native-files.mjs';
 import { exerciseRpm } from './native-rpm.mjs';
+import { exerciseWindowsUpgrade } from './windows-upgrade.mjs';
 import { exerciseClient } from './client-install.mjs';
 import { exerciseRemoteAccess } from './remote-access.mjs';
 import { exerciseUpdateControl } from './update-control.mjs';
@@ -284,7 +285,8 @@ await read(join(root, 'config/runtime.json'));
 // Uninstall leaves the vault and its points untouched.
 await committedPoint(vault, backupPoint.pointId);
 await removeGateVault(vault);
-if (!windows) await exerciseRpm(output);
+if (windows) await exerciseWindowsUpgrade();
+else await exerciseRpm(output);
 console.log(
   'Native installer, restricted database role, owner login and data-preserving uninstall passed',
 );

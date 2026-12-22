@@ -73,6 +73,14 @@ test('copies from the Inno Setup installers are taken over by their AppIds', () 
   assert.match(client, /^\[migrate\]\r?\ninno = \["\{7E91994D-B6CA-4DBA-9756-C074A1A83441\}"\]$/m);
 });
 
+test('files only the Inno Setup packages had are removed by both installers', () => {
+  const files = (manifest) => /^\[cleanup\]\r?\nfiles = \[(.+)\]$/m.exec(manifest)?.[1] ?? '';
+  for (const name of ['wizard.png', 'arkvory.ico', 'arkvory-cli.ico'])
+    assert.ok(files(server).includes(`'{dir}\\${name}'`), name);
+  for (const name of ['remote-setup.ps1', 'arkvory-cli.ico', 'arkvory-remote.ico'])
+    assert.ok(files(client).includes(`'{dir}\\${name}'`), name);
+});
+
 test('the installer asks nothing about the owner; a silent install takes the owner file', () => {
   // inst-choices: the window has no page for an account; the one value Setup takes for the
   // product is the owner file, and only in a silent install.

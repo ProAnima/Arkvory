@@ -113,25 +113,51 @@ export async function exerciseNativeRuntime({ root, token, read, reinstall, temp
   await ready();
   servicesRunInstalled();
 
-  if (!windows) await exerciseRollback({ arkvory, version, journal, shipped, temporary });
+  await exerciseRollback({ arkvory, version, journal, shipped, temporary });
   await ready();
   servicesRunInstalled();
   console.log(
-    `Node.js ${olderVersion} to ${shipped} by the installer and by runtime-update${windows ? '' : ', rollback of one the services cannot run on'} passed`,
+    `Node.js ${olderVersion} to ${shipped} by the installer and by runtime-update, rollback of one the services cannot run on passed`,
+  );
+}
+
+/** A program that answers `--version` like a newer Node.js and ends at once on anything else. */
+function brokenNode(path) {
+  const source =
+    'public static class Broken { public static int Main(string[] args) { if (args.Length != 1 || args[0] != "--version") return 1; System.Console.WriteLine("v24.999.0"); return 0; } }';
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => key.toLowerCase() !== 'psmodulepath'),
+  );
+  execFileSync(
+    'powershell.exe',
+    [
+      '-NoProfile',
+      '-NonInteractive',
+      '-Command',
+      'Add-Type -TypeDefinition $env:ARKVORY_GATE_SOURCE -OutputAssembly $env:ARKVORY_GATE_PROGRAM -OutputType ConsoleApplication',
+    ],
+    {
+      env: { ...env, ARKVORY_GATE_SOURCE: source, ARKVORY_GATE_PROGRAM: path },
+      windowsHide: true,
+    },
   );
 }
 
 /** An installer whose Node.js answers `--version` but runs nothing: the services never start. */
 async function exerciseRollback({ arkvory, version, journal, shipped, temporary }) {
-  const payload = '/usr/lib/proanima-arkvory';
+  const payload = windows
+    ? join(process.env.ProgramW6432 ?? process.env.ProgramFiles, 'Arkvory')
+    : '/usr/lib/proanima-arkvory';
   const artifact = join(temporary, 'broken-installer');
-  await mkdir(artifact);
+  await mkdir(join(artifact, 'runtime'), { recursive: true });
   await copyFile(join(payload, 'arkvory-release.json'), join(artifact, 'arkvory-release.json'));
-  await writeFile(
-    join(artifact, 'node'),
-    '#!/bin/sh\n[ "$1" = --version ] && { echo v24.999.0; exit 0; }\nexit 1\n',
-    { mode: 0o755 },
-  );
+  if (windows) brokenNode(join(artifact, 'runtime/node.exe'));
+  else
+    await writeFile(
+      join(artifact, 'node'),
+      '#!/bin/sh\n[ "$1" = --version ] && { echo v24.999.0; exit 0; }\nexit 1\n',
+      { mode: 0o755 },
+    );
   const failed = arkvory(join(payload, 'arkvory-setup.mjs'), [
     'apply-installer',
     '--artifact',

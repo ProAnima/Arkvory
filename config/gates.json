@@ -207,7 +207,7 @@
     },
     "native-install": {
       "needs": ["native-package"],
-      "timeoutSeconds": 1500,
+      "timeoutSeconds": 1800,
       "entries": ["tests/deployment/native-install.mjs"],
       "kind": "scenario"
     },

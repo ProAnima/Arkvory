@@ -94,6 +94,8 @@ node <release>/arkvory-setup.mjs upgrade --root <root> --artifact <release> --ba
 
 Предыдущий релиз берётся из `ARKVORY_PREVIOUS_RELEASE` (каталог его файлов) или с GitHub.
 
+На Windows тот же путь проходит гейт `native-install` (`tests/deployment/windows-upgrade.mjs`): с 0.8.0, последнего выпуска на Inno Setup, на новый установщик ([ADR 0099](adr/0099-proanima-setup-windows-installers.md)).
+
 ## Установка и подключение
 
 Новые установки автоматически создают защищённый mailbox и подключают планировщик. Linux/systemd и Windows Task Scheduler запускают `updates-poll` раз в минуту. Включение расписания проверки не включает автоматическую установку. Вывод на Linux собирает journald (`journalctl -u arkvory-update`); на Windows запуск без консоли перезапускает себя с выводом в `logs/updater.log` установки (ротация 20 MiB × 5, как у WinSW), аргументы задачи не меняются.
