@@ -201,7 +201,7 @@ Un serveur sans accès à internet ne peut pas vérifier les versions. La page [
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 Le programme de mise à jour vérifie le SHA-256 de l’archive par rapport au manifeste. Il ne vérifie la signature que lorsque `arkvory-release.json.sig` se trouve à côté du manifeste. Un répertoire local relève de votre choix : la mise à jour n’exige donc pas la signature. Sans elle, la comparaison du kit avec `release-checksums.json` à l’étape 1 est votre seule preuve d’origine. Les mêmes règles s’appliquent en cas de modification du schéma : vous avez d’abord besoin d’une sauvegarde vérifiée.
@@ -212,7 +212,7 @@ Un paquet natif ou `Arkvory-Setup-x64.exe` embarque sa version et ne nécessite 
 
 ### Windows {#platform-windows}
 
-Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et ne redemande pas le propriétaire. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Le programme d’installation n’existe qu’en anglais et en russe. Vous pouvez aussi mettre à jour depuis la console ou avec la commande.
+Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et conserve les comptes. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Vous pouvez aussi mettre à jour depuis la console ou avec la commande.
 
 ### Paquets Linux {#platform-linux}
 

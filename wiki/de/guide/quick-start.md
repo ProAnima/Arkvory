@@ -6,7 +6,7 @@ title: Schnellstart
 
 Diese Seite zeigt den kürzesten Weg von null bis zu einem laufenden Arkvory-Server mit einer hochgeladenen Datei. Wählen Sie in Schritt 1 eine Installationsmethode und folgen Sie dann den übrigen Schritten der Reihe nach.
 
-Laden Sie Installer nur von der [Releases-Seite](https://github.com/ProAnima/Arkvory/releases) des Projekts herunter und vergleichen Sie ihren SHA-256-Wert mit den Prüfsummendateien des Releases.
+Laden Sie Installer nur von der [Releases-Seite](https://github.com/ProAnima/Arkvory/releases) des Projekts herunter und vergleichen Sie ihren SHA-256-Wert mit `native-win32.json` oder `native-linux.json` desselben Releases. Die Installer und Pakete sind nicht mit einem Herausgeberzertifikat signiert.
 
 ## Schritt 1: Server installieren {#step-1-install-the-server}
 
@@ -14,12 +14,12 @@ Laden Sie Installer nur von der [Releases-Seite](https://github.com/ProAnima/Ark
 
 Sie benötigen Windows 10 Version 1809 oder neuer bzw. Windows Server 2019 oder neuer auf x64 sowie Administratorrechte. Eine Internetverbindung ist nicht nötig.
 
-1. Führen Sie `Arkvory-Setup-x64.exe` aus und bestätigen Sie die Administratorabfrage.
-2. Wählen Sie die Sprache und akzeptieren Sie die Lizenz.
-3. Geben Sie auf der Seite für den Besitzer einen Namen (3–64 lateinische Buchstaben, Ziffern, `.`, `-` oder `_`) und ein Passwort mit mindestens 12 Zeichen ein. Das ist das erste Administratorkonto.
-4. Beenden Sie den Assistenten. Er kann die Konsole für Sie öffnen.
+1. Führen Sie `Arkvory-Setup-x64.exe` aus. Windows SmartScreen warnt möglicherweise vor einem unbekannten Herausgeber.
+2. Klicken Sie auf **Installieren** und bestätigen Sie die Administratorabfrage. Mit der Installation akzeptieren Sie die Lizenzbedingungen.
+3. Wenn das Setup fertig ist, klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem ein einmaliger Einrichtungscode bereits eingetragen ist.
+4. Geben Sie einen Namen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Das ist das erste Administratorkonto; Schritt 3 unten können Sie daher überspringen.
 
-Das Setup installiert das Programm in `C:\Program Files\ProAnima\Arkvory` und die Daten in `C:\ProgramData\ProAnima\Arkvory`. Es erstellt vier Windows-Dienste: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` und `Arkvorybackup`. Sie laufen ohne angemeldeten Benutzer. Siehe [Windows](../install/windows).
+Das Setup installiert das Programm in `C:\Program Files\Arkvory` und die Daten in `C:\ProgramData\ProAnima\Arkvory`. Es erstellt vier Windows-Dienste: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` und `Arkvorybackup`. Sie laufen ohne angemeldeten Benutzer. Siehe [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -73,16 +73,16 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 ## Schritt 3: Besitzer erstellen {#step-3-create-the-owner}
 
-Überspringen Sie diesen Schritt, wenn Sie mit `Arkvory-Setup-x64.exe` installiert haben: Das Setup hat den Besitzer bereits erstellt.
+Überspringen Sie diesen Schritt, wenn Sie den Besitzer direkt nach `Arkvory-Setup-x64.exe` erstellt haben. Andernfalls öffnen Sie innerhalb von 24 Stunden **Arkvory** im Startmenü: Das Formular enthält den Einrichtungscode noch.
 
-Bei anderen Installationsmethoden, einschließlich PowerShell unter Windows, Linux und Docker, wird das erste Konto mit einem einmaligen **Einrichtungscode** erstellt. Holen Sie ihn als Administrator auf dem Server:
+Bei einer Installation mit dem PowerShell-Skript unter Windows, unter Linux oder mit Docker, oder wenn dieser Code abgelaufen ist, erstellen Sie das erste Konto mit einem einmaligen **Einrichtungscode**. Holen Sie ihn als Administrator auf dem Server:
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 Der Befehl gibt den Code und eine Konsolenadresse aus, die ihn bereits enthält. Der Code gilt 24 Stunden, nur einmal und nur, solange die Installation keine Konten hat.

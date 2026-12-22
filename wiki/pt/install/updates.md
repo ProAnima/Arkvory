@@ -201,7 +201,7 @@ Um servidor sem acesso à internet não pode verificar releases. A página [[ui:
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 O atualizador verifica o SHA-256 do arquivo em relação ao manifesto. Ele verifica a assinatura somente quando `arkvory-release.json.sig` está ao lado do manifesto. Um diretório local é escolha sua, então a atualização não exige a assinatura. Sem ela, a comparação do kit com `release-checksums.json` na etapa 1 é sua única prova de origem. As mesmas regras para uma alteração de esquema se aplicam: você precisa de um backup verificado primeiro.
@@ -212,7 +212,7 @@ Um pacote nativo ou `Arkvory-Setup-x64.exe` carrega seu release e não precisa d
 
 ### Windows {#platform-windows}
 
-Execute um `Arkvory-Setup-x64.exe` mais recente sobre o instalado. O Setup encontra os dados e não pede o proprietário novamente. Ele atualiza os programas, os serviços e o release do banco de dados da mesma forma que uma atualização pelo console. Um Setup de uma versão mais antiga é recusado, e um Setup da mesma versão repara os serviços. Não inicie o Setup enquanto uma atualização está em execução. O instalador está disponível somente em inglês e russo. Você também pode atualizar pelo console ou com o comando.
+Execute um `Arkvory-Setup-x64.exe` mais recente sobre o instalado. O Setup encontra os dados e mantém as contas. Ele atualiza os programas, os serviços e o release do banco de dados da mesma forma que uma atualização pelo console. Um Setup de uma versão mais antiga é recusado, e um Setup da mesma versão repara os serviços. Não inicie o Setup enquanto uma atualização está em execução. Você também pode atualizar pelo console ou com o comando.
 
 ### Pacotes Linux {#platform-linux}
 

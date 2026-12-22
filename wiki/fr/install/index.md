@@ -114,7 +114,7 @@ Les anciennes versions de `releases/` ne sont pas supprimées automatiquement. A
 
 Le programme d’installation crée `config/bootstrap-token.txt`. Ce fichier contient la **clé de récupération** : une clé dotée de droits d’administrateur. Seuls root ou le groupe Administrateurs peuvent le lire.
 
-- Utilisez-la une seule fois pour créer le premier compte propriétaire, si le programme d’installation n’en a pas créé. La console la demande au premier démarrage.
+- Vous ne la saisissez jamais dans le navigateur. Le premier propriétaire est créé avec un code d’installation à usage unique, émis par le programme d’installation ou par la commande `arkvory owner-code`.
 - Les outils d’installation la lisent sur le serveur : création du propriétaire, `arkvory configure --backup-vault`, vérification de la sauvegarde après une mise à jour et sauvegarde avant une modification du schéma de la base de données. **Ne supprimez pas ce fichier.**
 - Ne la copiez pas sur des clients, des systèmes de CI ou des scripts. Pour le travail quotidien, créez des comptes utilisateur et des clés de service aux droits limités. Voir [Comptes et accès](../use/accounts).
 

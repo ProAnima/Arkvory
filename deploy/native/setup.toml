@@ -1,0 +1,262 @@
+# Arkvory server for Windows: the product manifest of ProAnima Setup, the studio's shared
+# installer (proanima-brand/setup at the commit in deploy/proanima-setup.json; its README
+# describes every field). scripts/package-native.mjs bakes this file into the installer and
+# packs the payload (Node.js, PostgreSQL, WinSW, the release, the scripts below) into it.
+# ADR 0099; tests/windows-setup.test.mjs holds this file to it.
+#
+# Schema 2: the id gives the name, palette, publisher and copyright (inst-brand). Nothing is
+# asked besides the first page (inst-choices): the first owner gets a one-time code from the
+# owner-code step, and arkvory.exe opens the console with it for the person who installed.
+
+schema = 2
+id = "arkvory"
+# Windows services and a machine-wide database: for everyone, with administrator rights.
+scope = "machine"
+main_exe = "arkvory.exe"
+dir_name = "Arkvory"
+# The services and the protected data root do not depend on this folder, but the scripts and
+# the documentation name C:\Program Files\Arkvory; a copy from Inno Setup keeps its folder.
+choose_dir = false
+# The console's languages, in the brand's order.
+languages = ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"]
+icon = "../../branding/icons/arkvory.ico"
+tile = "../../branding/icons/arkvory.png"
+# Every step's command line and output; the owner code is never printed (owner-code.ps1).
+log = '{temp}\arkvory-setup.log'
+
+[theme]
+mode = "system"
+
+[tagline]
+ru = "Ваше хранилище релизов и файлов на вашем сервере."
+en = "Your storage for releases and files, on your own server."
+de = "Ihr Speicher für Releases und Dateien auf Ihrem eigenen Server."
+fr = "Votre stockage de versions et de fichiers, sur votre propre serveur."
+es = "Su almacenamiento de versiones y archivos, en su propio servidor."
+pt-BR = "Seu armazenamento de versões e arquivos, no seu próprio servidor."
+zh-Hans = "在您自己的服务器上存储版本和文件。"
+ja = "リリースとファイルを、ご自身のサーバーに保管します。"
+ko = "릴리스와 파일을 자체 서버에 보관합니다."
+hi = "रिलीज़ और फ़ाइलों का भंडार, आपके अपने सर्वर पर।"
+ar = "مخزن للإصدارات والملفات على خادمك الخاص."
+
+[[point]]
+icon = "database"
+[point.text]
+ru = "В комплекте PostgreSQL, Node.js и службы, интернет не нужен"
+en = "PostgreSQL, Node.js and services included, no internet needed"
+de = "PostgreSQL, Node.js und Dienste enthalten, kein Internet nötig"
+fr = "PostgreSQL, Node.js et services inclus, sans internet"
+es = "Incluye PostgreSQL, Node.js y servicios, sin internet"
+pt-BR = "PostgreSQL, Node.js e serviços incluídos, sem internet"
+zh-Hans = "内含 PostgreSQL、Node.js 和服务，无需联网"
+ja = "PostgreSQL、Node.js、サービスを同梱。インターネット不要"
+ko = "PostgreSQL, Node.js, 서비스 포함. 인터넷 불필요"
+hi = "PostgreSQL, Node.js और सेवाएँ शामिल, इंटरनेट की ज़रूरत नहीं"
+ar = "يتضمن PostgreSQL وNode.js والخدمات، دون حاجة إلى الإنترنت"
+
+[[point]]
+icon = "server-cog"
+[point.text]
+ru = "Работает как службы Windows, без входа в систему"
+en = "Runs as Windows services, no sign-in needed"
+de = "Läuft als Windows-Dienste, ohne Anmeldung"
+fr = "Fonctionne en services Windows, sans ouverture de session"
+es = "Funciona como servicios de Windows, sin iniciar sesión"
+pt-BR = "Funciona como serviços do Windows, sem login"
+zh-Hans = "作为 Windows 服务运行，无需登录"
+ja = "Windows サービスとして動作し、サインイン不要"
+ko = "Windows 서비스로 실행되어 로그인이 필요 없습니다"
+hi = "Windows सेवाओं के रूप में चलता है, साइन-इन की ज़रूरत नहीं"
+ar = "يعمل كخدمات Windows دون تسجيل الدخول"
+
+[[point]]
+icon = "shield-check"
+[point.text]
+ru = "Файлы, база и ключ восстановления остаются на этом компьютере"
+en = "Files, database and recovery key stay on this computer"
+de = "Dateien, Datenbank und Wiederherstellungsschlüssel bleiben auf diesem Computer"
+fr = "Fichiers, base et clé de récupération restent sur cet ordinateur"
+es = "Archivos, base de datos y clave de recuperación quedan en este equipo"
+pt-BR = "Arquivos, banco de dados e chave de recuperação ficam neste computador"
+zh-Hans = "文件、数据库和恢复密钥保留在这台电脑上"
+ja = "ファイル、データベース、回復キーはこのコンピューターに残ります"
+ko = "파일, 데이터베이스, 복구 키는 이 컴퓨터에 남습니다"
+hi = "फ़ाइलें, डेटाबेस और रिकवरी कुंजी इसी कंप्यूटर पर रहती हैं"
+ar = "تبقى الملفات وقاعدة البيانات ومفتاح الاسترداد على هذا الكمبيوتر"
+
+[[point]]
+icon = "refresh-cw"
+[point.text]
+ru = "Автообновления выключены, пока вы их не включите"
+en = "Automatic updates stay off until you turn them on"
+de = "Automatische Updates bleiben aus, bis Sie sie einschalten"
+fr = "Les mises à jour automatiques restent désactivées tant que vous ne les activez pas"
+es = "Las actualizaciones automáticas siguen desactivadas hasta que las active"
+pt-BR = "As atualizações automáticas ficam desligadas até você ligá-las"
+zh-Hans = "自动更新保持关闭，直到您将其开启"
+ja = "自動更新は有効にするまでオフのままです"
+ko = "자동 업데이트는 직접 켤 때까지 꺼져 있습니다"
+hi = "स्वचालित अपडेट तब तक बंद रहते हैं जब तक आप उन्हें चालू न करें"
+ar = "تبقى التحديثات التلقائية متوقفة حتى تشغّلها"
+
+[finish]
+ru = "Откройте Arkvory: консоль предложит создать владельца, код установки уже подставлен."
+en = "Open Arkvory: the console offers to create the owner, with the setup code filled in."
+de = "Öffnen Sie Arkvory: Die Konsole bietet an, den Eigentümer anzulegen, der Einrichtungscode ist bereits eingetragen."
+fr = "Ouvrez Arkvory : la console propose de créer le propriétaire, le code d’installation est déjà saisi."
+es = "Abra Arkvory: la consola le ofrece crear el propietario con el código de instalación ya escrito."
+pt-BR = "Abra o Arkvory: o console oferece criar o proprietário, com o código de instalação já preenchido."
+zh-Hans = "打开 Arkvory：控制台会提示创建所有者，安装代码已自动填入。"
+ja = "Arkvory を開くと、コンソールが所有者の作成を案内します。セットアップコードは入力済みです。"
+ko = "Arkvory를 열면 콘솔에서 소유자를 만들 수 있으며 설치 코드는 이미 입력되어 있습니다."
+hi = "Arkvory खोलें: कंसोल मालिक बनाने का विकल्प देगा, सेटअप कोड पहले से भरा होगा।"
+ar = "افتح Arkvory: ستعرض الوحدة إنشاء المالك، ورمز الإعداد مكتوب مسبقًا."
+
+[finish_update]
+ru = "Службы снова работают, файлы, база и настройки на месте."
+en = "The services are running again with your files, database and settings."
+de = "Die Dienste laufen wieder, Dateien, Datenbank und Einstellungen sind erhalten."
+fr = "Les services fonctionnent de nouveau, avec vos fichiers, votre base et vos réglages."
+es = "Los servicios vuelven a funcionar con sus archivos, base de datos y ajustes."
+pt-BR = "Os serviços voltaram a funcionar com seus arquivos, banco de dados e configurações."
+zh-Hans = "服务已重新运行，文件、数据库和设置保持不变。"
+ja = "サービスが再び動作しています。ファイル、データベース、設定はそのままです。"
+ko = "서비스가 다시 실행 중이며 파일, 데이터베이스, 설정은 그대로입니다."
+hi = "सेवाएँ फिर से चल रही हैं, फ़ाइलें, डेटाबेस और सेटिंग्स सुरक्षित हैं।"
+ar = "عادت الخدمات إلى العمل مع ملفاتك وقاعدة البيانات والإعدادات."
+
+# A deployment hands the first owner account to a silent install (ADR 0099): a JSON file
+# {"name", "password"} that only SYSTEM and Administrators can read; deleted once used.
+[[option]]
+id = "owner-file"
+[option.hint]
+en = "JSON file with the first owner's name and password, readable only by SYSTEM and Administrators; deleted after use"
+ru = "JSON-файл с именем и паролем первого владельца, читают только SYSTEM и администраторы; удаляется после использования"
+
+# 1. The protected data root, the runtime of a new installation and the Microsoft runtime.
+[[step]]
+run = ['{sys}\WindowsPowerShell\v1.0\powershell.exe', "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", '{dir}\prepare.ps1', "-Root", '{commonappdata}\ProAnima\Arkvory', "-Payload", '{dir}']
+timeout_seconds = 900
+[step.label]
+ru = "Готовим папку данных и компонент Microsoft…"
+en = "Preparing the data folder and the Microsoft runtime…"
+de = "Datenordner und Microsoft-Laufzeit werden vorbereitet…"
+fr = "Préparation du dossier de données et du runtime Microsoft…"
+es = "Preparando la carpeta de datos y el runtime de Microsoft…"
+pt-BR = "Preparando a pasta de dados e o runtime da Microsoft…"
+zh-Hans = "正在准备数据文件夹和 Microsoft 运行库…"
+ja = "データフォルダーと Microsoft ランタイムを準備しています…"
+ko = "데이터 폴더와 Microsoft 런타임을 준비하는 중…"
+hi = "डेटा फ़ोल्डर और Microsoft रनटाइम तैयार हो रहे हैं…"
+ar = "جارٍ تجهيز مجلد البيانات ووقت تشغيل Microsoft…"
+[step.error]
+ru = "Настройка Arkvory не завершена, данные сохранены. Если компонент Microsoft попросил перезагрузку, перезагрузите Windows и запустите установщик снова; иначе смотрите журнал установки."
+en = "Arkvory configuration did not finish. Your data has been kept. If the Microsoft runtime asked for a restart, restart Windows and run Setup again; otherwise read the Setup log."
+de = "Die Einrichtung von Arkvory wurde nicht abgeschlossen, Ihre Daten sind erhalten. Wenn die Microsoft-Laufzeit einen Neustart verlangt, starten Sie Windows neu und führen Sie Setup erneut aus; sonst lesen Sie das Setup-Protokoll."
+fr = "La configuration d’Arkvory n’est pas terminée, vos données sont conservées. Si le runtime Microsoft demande un redémarrage, redémarrez Windows puis relancez l’installation ; sinon consultez le journal d’installation."
+es = "La configuración de Arkvory no terminó; sus datos se conservan. Si el runtime de Microsoft pidió reiniciar, reinicie Windows y vuelva a ejecutar el instalador; si no, lea el registro de instalación."
+pt-BR = "A configuração do Arkvory não terminou; seus dados foram mantidos. Se o runtime da Microsoft pediu reinício, reinicie o Windows e execute o instalador de novo; caso contrário, leia o log de instalação."
+zh-Hans = "Arkvory 配置未完成，数据已保留。如果 Microsoft 运行库要求重启，请重启 Windows 后再次运行安装程序；否则请查看安装日志。"
+ja = "Arkvory の構成は完了していません。データは保持されています。Microsoft ランタイムが再起動を求めた場合は Windows を再起動してセットアップを再実行し、それ以外はセットアップのログを確認してください。"
+ko = "Arkvory 구성이 완료되지 않았습니다. 데이터는 보존되었습니다. Microsoft 런타임이 다시 시작을 요청했다면 Windows를 다시 시작하고 설치 프로그램을 다시 실행하세요. 그렇지 않으면 설치 로그를 확인하세요."
+hi = "Arkvory का कॉन्फ़िगरेशन पूरा नहीं हुआ, आपका डेटा सुरक्षित है। अगर Microsoft रनटाइम ने रीस्टार्ट माँगा है, तो Windows रीस्टार्ट करके सेटअप फिर चलाएँ; नहीं तो सेटअप लॉग देखें।"
+ar = "لم تكتمل تهيئة Arkvory، وبياناتك محفوظة. إذا طلب وقت تشغيل Microsoft إعادة التشغيل، فأعد تشغيل Windows وشغّل المثبّت مجددًا؛ وإلا فاطّلع على سجل التثبيت."
+
+# 2. A new installation (database, services, the owner from --owner-file) or a repair and
+#    update of the one in the root, under its operation lock.
+[[step]]
+run = ['{sys}\WindowsPowerShell\v1.0\powershell.exe', "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", '{dir}\apply.ps1', "-Root", '{commonappdata}\ProAnima\Arkvory', "-Payload", '{dir}', "-OwnerFile", '{option:owner-file}']
+timeout_seconds = 3600
+[step.label]
+ru = "Готовим базу и службы…"
+en = "Preparing the database and the services…"
+de = "Datenbank und Dienste werden vorbereitet…"
+fr = "Préparation de la base de données et des services…"
+es = "Preparando la base de datos y los servicios…"
+pt-BR = "Preparando o banco de dados e os serviços…"
+zh-Hans = "正在准备数据库和服务…"
+ja = "データベースとサービスを準備しています…"
+ko = "데이터베이스와 서비스를 준비하는 중…"
+hi = "डेटाबेस और सेवाएँ तैयार हो रही हैं…"
+ar = "جارٍ تجهيز قاعدة البيانات والخدمات…"
+[step.error]
+ru = "Настройка Arkvory не завершена, данные сохранены. Перед повтором прочитайте bootstrap.log в C:\\ProgramData\\ProAnima\\Arkvory, журнал установки и журналы службы базы."
+en = "Arkvory configuration did not finish. Your data has been kept. Before you try again, read bootstrap.log in C:\\ProgramData\\ProAnima\\Arkvory, the Setup log and the database logs."
+de = "Die Einrichtung von Arkvory wurde nicht abgeschlossen, Ihre Daten sind erhalten. Lesen Sie vor einem neuen Versuch bootstrap.log in C:\\ProgramData\\ProAnima\\Arkvory, das Setup-Protokoll und die Datenbankprotokolle."
+fr = "La configuration d’Arkvory n’est pas terminée, vos données sont conservées. Avant de réessayer, lisez bootstrap.log dans C:\\ProgramData\\ProAnima\\Arkvory, le journal d’installation et les journaux de la base."
+es = "La configuración de Arkvory no terminó; sus datos se conservan. Antes de reintentar, lea bootstrap.log en C:\\ProgramData\\ProAnima\\Arkvory, el registro de instalación y los registros de la base de datos."
+pt-BR = "A configuração do Arkvory não terminou; seus dados foram mantidos. Antes de tentar de novo, leia bootstrap.log em C:\\ProgramData\\ProAnima\\Arkvory, o log de instalação e os logs do banco de dados."
+zh-Hans = "Arkvory 配置未完成，数据已保留。重试前请查看 C:\\ProgramData\\ProAnima\\Arkvory 中的 bootstrap.log、安装日志和数据库日志。"
+ja = "Arkvory の構成は完了していません。データは保持されています。再試行の前に C:\\ProgramData\\ProAnima\\Arkvory の bootstrap.log、セットアップのログ、データベースのログを確認してください。"
+ko = "Arkvory 구성이 완료되지 않았습니다. 데이터는 보존되었습니다. 다시 시도하기 전에 C:\\ProgramData\\ProAnima\\Arkvory의 bootstrap.log, 설치 로그, 데이터베이스 로그를 확인하세요."
+hi = "Arkvory का कॉन्फ़िगरेशन पूरा नहीं हुआ, आपका डेटा सुरक्षित है। दोबारा कोशिश से पहले C:\\ProgramData\\ProAnima\\Arkvory में bootstrap.log, सेटअप लॉग और डेटाबेस लॉग पढ़ें।"
+ar = "لم تكتمل تهيئة Arkvory، وبياناتك محفوظة. قبل المحاولة مجددًا، اقرأ bootstrap.log في C:\\ProgramData\\ProAnima\\Arkvory وسجل التثبيت وسجلات قاعدة البيانات."
+
+# 3. While no account exists: the first owner's one-time code (ADR 0098) in a file only the
+#    person who installed can read ({user_sid}). Without it the console asks for a code that
+#    `arkvory owner-code` gives; so a failure here is only logged.
+[[step]]
+run = ['{sys}\WindowsPowerShell\v1.0\powershell.exe', "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", '{dir}\owner-code.ps1', "-Root", '{commonappdata}\ProAnima\Arkvory', "-Sid", '{user_sid}', "-Out", '{dir}\owner-setup.url']
+optional = true
+[step.label]
+ru = "Выдаём код установки для владельца…"
+en = "Issuing the setup code for the owner…"
+de = "Einrichtungscode für den Eigentümer wird ausgestellt…"
+fr = "Émission du code d’installation du propriétaire…"
+es = "Emitiendo el código de instalación del propietario…"
+pt-BR = "Emitindo o código de instalação do proprietário…"
+zh-Hans = "正在为所有者签发安装代码…"
+ja = "所有者用のセットアップコードを発行しています…"
+ko = "소유자용 설치 코드를 발급하는 중…"
+hi = "मालिक के लिए सेटअप कोड जारी हो रहा है…"
+ar = "جارٍ إصدار رمز الإعداد للمالك…"
+
+[[shortcut]]
+where = "startmenu"
+name = "Arkvory"
+target = '{dir}\arkvory.exe'
+
+[[shortcut]]
+where = "startmenu"
+name = "Arkvory API and CLI"
+target = '{dir}\arkvory.exe'
+args = "help"
+
+# What the Inno Setup installer left: its URL shortcuts (prepare.ps1 removes their emptied
+# Start menu folder) and the picture of its wizard.
+[cleanup]
+files = ['{startmenu}\ProAnima Arkvory\Arkvory.url', '{startmenu}\ProAnima Arkvory\API and CLI.url', '{dir}\wizard.png']
+
+[uninstall]
+key = "Arkvory"
+whole_dir = true
+
+# Services, the update task and the database port exclusion go first; data, database and
+# the recovery key in C:\ProgramData\ProAnima\Arkvory stay (ADR 0033). A failure stops the
+# uninstall, as it did under Inno Setup.
+[[uninstall.before]]
+run = ['{sys}\WindowsPowerShell\v1.0\powershell.exe', "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", '{dir}\remove.ps1', "-Root", '{commonappdata}\ProAnima\Arkvory']
+if_exists = '{dir}\remove.ps1'
+timeout_seconds = 600
+[uninstall.before.error]
+ru = "Службы Arkvory не удалось удалить, программа осталась на месте. Подробности в журнале установки."
+en = "The Arkvory services could not be removed, so nothing was uninstalled. Details are in the Setup log."
+de = "Die Arkvory-Dienste konnten nicht entfernt werden, daher wurde nichts deinstalliert. Details stehen im Setup-Protokoll."
+fr = "Les services Arkvory n’ont pas pu être supprimés, rien n’a été désinstallé. Les détails sont dans le journal d’installation."
+es = "No se pudieron quitar los servicios de Arkvory, así que no se desinstaló nada. Los detalles están en el registro de instalación."
+pt-BR = "Não foi possível remover os serviços do Arkvory, então nada foi desinstalado. Os detalhes estão no log de instalação."
+zh-Hans = "无法删除 Arkvory 服务，因此未卸载任何内容。详细信息见安装日志。"
+ja = "Arkvory のサービスを削除できなかったため、何もアンインストールされていません。詳細はセットアップのログにあります。"
+ko = "Arkvory 서비스를 제거하지 못해 아무것도 제거되지 않았습니다. 자세한 내용은 설치 로그에 있습니다."
+hi = "Arkvory सेवाएँ हटाई नहीं जा सकीं, इसलिए कुछ भी अनइंस्टॉल नहीं हुआ। विवरण सेटअप लॉग में है।"
+ar = "تعذّر حذف خدمات Arkvory، لذلك لم يُزل أي شيء. التفاصيل في سجل التثبيت."
+
+[licence.files]
+en = "../legal/EULA.en.txt"
+ru = "../legal/EULA.ru.txt"
+
+# The Inno Setup installer of earlier releases (ADR 0033). Its uninstaller is not run: it would
+# remove the services this install repairs; its entry and unins* files go.
+[migrate]
+inno = ["{CF8CBDDB-177C-493F-A223-C433AA84EFB6}"]

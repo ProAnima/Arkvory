@@ -241,7 +241,7 @@ Docker Desktopは、ワークステーションでの評価にのみ使ってく
 
    パラメーター`-Root`、`-Version`、`-Engine`、`-Artifact`、`-AutomaticUpdates`、`-Pin`は、[Windows](./windows#install-with-powershell-and-an-existing-postgresql)に記載しています。`-Root`と`-Artifact`には絶対パスを指定してください。
 
-4. `http://127.0.0.1:8080/console/#onboarding`を開き、`C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt`から回復キーを読み取り、[初回起動と初期セットアップ](#first-start)の手順で所有者を作成します。
+4. `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`で1回限りのセットアップコードを取得します。`$root`は`C:\ProgramData\ProAnima\Arkvory`です。コマンドが表示するコンソールのアドレスを開き、[初回起動と初期セットアップ](#first-start)の手順で所有者を作成します。
 
 インストールルート`C:\ProgramData\ProAnima\Arkvory`は、SYSTEM、Administrators、インストールを実行するユーザーに、継承なしでアクセスを許可します。Docker Desktopがこのユーザーのトークンでバインドマウントを読み取るためです。Compose用のインストーラーを昇格して実行しないでください。
 

@@ -6,7 +6,7 @@ title: Démarrage rapide
 
 Cette page montre le chemin le plus court pour passer de rien à un serveur Arkvory en marche avec un fichier téléversé. Choisissez une méthode d’installation à l’étape 1, puis suivez les autres étapes dans l’ordre.
 
-Téléchargez les programmes d’installation uniquement depuis la [page des versions](https://github.com/ProAnima/Arkvory/releases) du projet, et comparez leur SHA-256 avec les fichiers de sommes de contrôle de la version.
+Téléchargez les programmes d’installation uniquement depuis la [page des versions](https://github.com/ProAnima/Arkvory/releases) du projet, et comparez leur SHA-256 avec `native-win32.json` ou `native-linux.json` de la même version. Les programmes d’installation et les paquets ne sont pas signés avec un certificat d’éditeur.
 
 ## Étape 1. Installer le serveur {#step-1-install-the-server}
 
@@ -14,12 +14,12 @@ Téléchargez les programmes d’installation uniquement depuis la [page des ver
 
 Il vous faut Windows 10 version 1809 ou ultérieure, ou Windows Server 2019 ou ultérieur, en x64, ainsi que des droits d’administrateur. Aucun accès à internet n’est nécessaire.
 
-1. Exécutez `Arkvory-Setup-x64.exe` et confirmez l’invite d’administrateur.
-2. Choisissez la langue et acceptez la licence.
-3. Sur la page du propriétaire, saisissez un nom (3 à 64 lettres latines, chiffres, `.`, `-` ou `_`) et un mot de passe d’au moins 12 caractères. C’est le premier compte administrateur.
-4. Terminez l’assistant. Il peut ouvrir la console pour vous.
+1. Exécutez `Arkvory-Setup-x64.exe`. Windows SmartScreen peut avertir d’un éditeur inconnu.
+2. Cliquez sur **Installer** et confirmez l’invite d’administrateur. En installant, vous acceptez les conditions de licence.
+3. Une fois l’installation terminée, cliquez sur **Lancer Arkvory**. La console s’ouvre sur le formulaire du propriétaire, avec un code d’installation à usage unique déjà rempli.
+4. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. C’est le premier compte administrateur : vous pouvez donc ignorer l’étape 3 ci-dessous.
 
-Le programme d’installation place le programme dans `C:\Program Files\ProAnima\Arkvory` et les données dans `C:\ProgramData\ProAnima\Arkvory`. Il crée quatre services Windows : `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` et `Arkvorybackup`. Ils s’exécutent sans utilisateur connecté. Voir [Windows](../install/windows).
+Le programme d’installation place le programme dans `C:\Program Files\Arkvory` et les données dans `C:\ProgramData\ProAnima\Arkvory`. Il crée quatre services Windows : `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` et `Arkvorybackup`. Ils s’exécutent sans utilisateur connecté. Voir [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -73,16 +73,16 @@ Ouvrez ensuite `http://127.0.0.1:8080/console/` sur votre ordinateur. Pour donne
 
 ## Étape 3. Créer le propriétaire {#step-3-create-the-owner}
 
-Ignorez cette étape si vous avez installé Arkvory avec `Arkvory-Setup-x64.exe` : le programme d’installation a déjà créé le propriétaire.
+Ignorez cette étape si vous avez créé le propriétaire juste après `Arkvory-Setup-x64.exe`. Sinon, ouvrez **Arkvory** dans le menu Démarrer dans les 24 heures : le formulaire contient encore le code d’installation.
 
-Avec les autres méthodes d’installation, notamment PowerShell sous Windows, Linux et Docker, le premier compte se crée avec un **code d’installation** à usage unique. Obtenez-le sur le serveur en tant qu’administrateur :
+Pour une installation par script Windows PowerShell, sous Linux ou avec Docker, ou si ce code a expiré, créez le premier compte avec un **code d’installation** à usage unique. Obtenez-le sur le serveur en tant qu’administrateur :
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 La commande affiche le code et une adresse de la console qui le contient déjà. Le code est valable 24 heures, une seule fois, et seulement tant que l’installation n’a aucun compte.

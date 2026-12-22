@@ -178,7 +178,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/activate-key" -H "Authorization: Bea
 
 할 수 없는 일: `releases` 이외의 리포지토리에 액세스할 수 없고, 아티팩트를 삭제하거나 스토리지 정책을 관리할 수 없으며(이러한 작업은 서비스 키에만 있음), 세션이 아니므로 개인용 토큰을 만들거나 비밀번호를 변경할 수 없습니다. 서버에 보관하세요. 설치 도구가 거기서 읽습니다. CI에 넣지 말고 도구에 붙여 넣지 마세요. 대신 서비스 키를 만드세요. 교체하려면 [구성](../install/configuration)을 참조하세요.
 
-콘솔의 [[ui:welcomeOwner]] 양식([[ui:navStart]] 아래)은 복구 키를 사용하여 첫 소유자를 만듭니다. 계정이 하나도 없을 때만 동작합니다. 세션 없이 기존 계정의 비밀번호를 재설정하려면 `GET /api/v1/users`로 ID를 찾고, 새 비밀번호(12~128자)를 비공개 파일에 넣어 복구 키와 함께 보내세요. 재설정은 해당 계정의 모든 세션과 토큰을 종료합니다.
+콘솔의 [[ui:welcomeOwner]] 양식([[ui:navStart]] 아래)은 일회용 설치 코드로 첫 소유자를 만듭니다. 이 코드는 서버에서 `arkvory owner-code` 명령이 복구 키를 사용해 받습니다. 이 양식은 계정이 하나도 없을 때만 동작합니다. 세션 없이 기존 계정의 비밀번호를 재설정하려면 `GET /api/v1/users`로 ID를 찾고, 새 비밀번호(12~128자)를 비공개 파일에 넣어 복구 키와 함께 보내세요. 재설정은 해당 계정의 모든 세션과 토큰을 종료합니다.
 
 ```bash
 echo '{"password": "a new password of 12 to 128 characters"}' > reset.json

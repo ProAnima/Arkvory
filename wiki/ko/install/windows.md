@@ -20,13 +20,18 @@ Windows에서 Arkvory를 실행하는 방법은 세 가지입니다.
 ## 그래픽 설치 프로그램으로 설치 {#install-with-the-graphical-installer}
 
 1. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)에서 `Arkvory-Setup-x64.exe`를 다운로드하세요.
-2. 파일을 실행하고 사용자 계정 컨트롤(UAC) 메시지를 승인하세요.
-3. 영어 또는 러시아어를 선택하고 라이선스에 동의하세요.
-4. 소유자 계정을 입력하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다. 비밀번호는 12~128자입니다.
-5. Setup이 데이터베이스, 서비스, 소유자 계정을 준비하는 동안 기다리세요.
-6. 마지막 페이지에서 **Open Arkvory and finish onboarding**을 선택한 상태로 두고 **Finish**를 클릭하세요. 콘솔이 `http://127.0.0.1:8080/console/#onboarding`에서 열립니다.
+2. 파일을 실행하세요. Setup은 Windows 언어로 열립니다. 첫 페이지에서 언어와 테마를 바꿀 수 있으며, 그 밖에는 아무것도 묻지 않습니다. 이 페이지의 링크를 누르면 라이선스 조건이 열리며, 설치하면 이 조건에 동의하는 것입니다.
+3. **설치**를 클릭하고 사용자 계정 컨트롤(UAC) 메시지를 승인하세요.
+4. Setup이 데이터베이스와 서비스를 준비하는 동안 기다리세요. 마지막 단계에서 소유자 계정용 일회용 설치 코드가 발급됩니다.
+5. **Arkvory 실행**을 클릭하세요. 설치 코드가 미리 입력된 소유자 양식에서 콘솔이 열립니다. 소유자 이름과 비밀번호를 입력한 다음 **[[ui:welcomeCreate]]** 버튼을 선택하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다. 비밀번호는 12~128자입니다.
 
-Setup은 시작 메뉴 바로 가기도 두 개 만듭니다. **Arkvory**(콘솔)와 **API and CLI**(콘솔의 도움말 페이지)입니다.
+설치 프로그램은 게시자 인증서로 서명되어 있지 않습니다. Windows는 게시자를 알 수 없음으로 표시하며, Setup이 시작되기 전에 SmartScreen이 경고할 수 있습니다. 파일을 실행하기 전에 SHA-256을 같은 릴리스의 `native-win32.json`에 있는 값과 비교하세요.
+
+Setup을 실행한 Windows 계정만 설치 코드를 읽을 수 있습니다. 코드는 24시간 동안 한 번만 사용할 수 있으며, 계정이 하나도 없는 동안에만 작동합니다. 그때까지는 시작 메뉴의 **Arkvory**도 코드가 입력된 소유자 양식을 엽니다. 24시간이 지나면 `owner-code` 명령으로 새 코드를 발급하세요([PowerShell로 설치](#install-with-powershell-and-an-existing-postgresql) 참조).
+
+Setup은 시작 메뉴 바로 가기도 두 개 만듭니다. **Arkvory**(콘솔)와 **Arkvory API and CLI**(콘솔의 도움말 페이지)입니다.
+
+이전 릴리스의 Setup으로 만든 설치는 그 자리에서 업데이트됩니다. 폴더 `C:\Program Files\ProAnima\Arkvory`, 서비스, 데이터, 설정은 그대로 유지되고 새 제거 프로그램이 설치됩니다.
 
 Microsoft 런타임 때문에 다시 시작해야 한다고 Setup이 알려 주면 Windows를 다시 시작한 뒤 Setup을 다시 실행하세요. 기존 Arkvory 데이터는 유지됩니다.
 
@@ -41,16 +46,18 @@ Microsoft 런타임 때문에 다시 시작해야 한다고 Setup이 알려 주�
 ```
 
 ```powershell
-.\Arkvory-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"
+.\Arkvory-Setup-x64.exe --silent --owner-file C:\secure\owner.json
 ```
 
-설치 프로그램은 계정을 만든 뒤 소유자 파일을 삭제합니다. 비밀번호를 명령 인수로 전달하지 마세요. `/OWNERFILE`을 사용하지 않았다면 나중에 콘솔에서 복구 키로 소유자를 만드세요. 구성이 끝나지 않으면 Setup은 0이 아닌 코드로 종료됩니다. 업데이트가 실행 중일 때는 Setup을 실행하지 마세요.
+설치 프로그램은 계정을 만든 뒤 소유자 파일을 삭제합니다. 비밀번호를 명령 인수로 전달하지 마세요. `--owner-file`을 사용하지 않았다면 나중에 `owner-code` 명령으로 받은 설치 코드로 소유자를 만드세요. 구성이 끝나지 않으면 Setup은 0이 아닌 코드로 종료되며, 그 이유는 Setup 로그에 기록됩니다. 업데이트가 실행 중일 때는 Setup을 실행하지 마세요.
+
+이전 릴리스용으로 작성한 스크립트는 `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`를 그대로 사용해도 됩니다. `/OWNERFILE=` 스위치는 더 이상 작동하지 않으므로 `--owner-file`을 사용하세요.
 
 ## 그래픽 설치 프로그램이 만드는 항목 {#what-the-graphical-installer-creates}
 
 | 항목               | 위치 또는 값                                                                                                                        |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 프로그램 파일      | `C:\Program Files\ProAnima\Arkvory`                                                                                                 |
+| 프로그램 파일      | `C:\Program Files\Arkvory`(이전 릴리스에서 업데이트한 경우 `C:\Program Files\ProAnima\Arkvory` 유지)                                |
 | 데이터, 구성, 로그 | `C:\ProgramData\ProAnima\Arkvory`(설치 루트)                                                                                        |
 | 데이터베이스       | 루트의 `database\`에 있는 PostgreSQL 18.7, `127.0.0.1`의 45329-45348 중 첫 번째 빈 포트, Windows가 부팅 시 예약하는 포트에서 제외됨 |
 | 콘솔               | `http://127.0.0.1:8080/console/`                                                                                                    |
@@ -109,7 +116,7 @@ PowerShell이 스크립트를 차단하면 `powershell -ExecutionPolicy Bypass -
 
 `-Root`, `-Config`, `-Artifact`에는 `-Artifact $PWD.Path`처럼 절대 경로를 지정하세요.
 
-스크립트는 소유자 계정을 만들지 않습니다. 관리자 권한 PowerShell에서 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`를 실행하세요. 일회용 설치 코드와 이 코드가 들어 있는 콘솔 주소가 출력됩니다. 서버에서 이 주소를 열고 소유자 이름과 비밀번호를 입력한 다음 **[[ui:welcomeCreate]]** 버튼을 선택하세요. 코드는 24시간 동안 한 번만 사용할 수 있으며, 계정이 하나도 없는 동안에만 작동합니다.
+스크립트는 소유자 계정을 만들지 않습니다. 관리자 권한 PowerShell에서 `& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`를 실행하세요. 일회용 설치 코드와 이 코드가 들어 있는 콘솔 주소가 출력됩니다. 서버에서 이 주소를 열고 소유자 이름과 비밀번호를 입력한 다음 **[[ui:welcomeCreate]]** 버튼을 선택하세요. 코드는 24시간 동안 한 번만 사용할 수 있으며, 계정이 하나도 없는 동안에만 작동합니다.
 
 ## 서비스 관리 {#manage-the-services}
 
@@ -124,7 +131,7 @@ sc.exe qfailure Arkvoryapi
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
 # 그래픽 설치 프로그램
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root $root
+& 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # 스크립트로 설치한 경우
 & "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
@@ -149,11 +156,11 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 | `database\`        | 데이터베이스 서비스의 로그(`arkvory-database*.log`)                                    |
 | `bootstrap.log`    | 그래픽 설치 프로그램의 구성 단계 출력                                                  |
 
-Setup은 자체 로그도 실행한 사용자의 임시 폴더에 기록합니다. API와 워커는 한 줄에 JSON 레코드 하나를 기록합니다. [모니터링](../operate/monitoring)을 참조하세요.
+Setup은 자체 로그를 실행한 사용자의 `%TEMP%\arkvory-setup.log`에 기록합니다. 설치 코드는 이 로그에 기록되지 않습니다. API와 워커는 한 줄에 JSON 레코드 하나를 기록합니다. [모니터링](../operate/monitoring)을 참조하세요.
 
 ## 제거 {#uninstall}
 
-**설정 > 앱**을 열고 **ProAnima Arkvory**를 선택한 다음 **제거**를 클릭하세요. 제거 프로그램은 다음을 수행합니다.
+**설정 > 앱**을 열고 **Arkvory**를 선택한 다음 **제거**를 클릭하세요. 제거 프로그램은 다음을 수행합니다.
 
 1. `ProAnimaArkvoryUpdate` 작업을 제거합니다.
 2. `Arkvorybackup`, `Arkvoryworker`, `Arkvoryapi`, `Arkvorydatabase`를 중지하고 제거합니다.
@@ -161,6 +168,8 @@ Setup은 자체 로그도 실행한 사용자의 임시 폴더에 기록합니�
 4. 프로그램 파일을 제거합니다.
 
 `C:\ProgramData\ProAnima\Arkvory`는 의도적으로 **남겨 둡니다**. 데이터베이스, 모든 파일, 구성, 복구 키가 들어 있기 때문입니다. 백업 보관소는 절대 건드리지 않습니다. 나중에 같은 버전 또는 더 새로운 버전의 Setup을 실행하면 남아 있는 데이터로 이어서 진행합니다. 데이터를 제거하려면 먼저 백업을 만든 다음 폴더를 직접 삭제하세요.
+
+창 없이 제거하려면 관리자 권한으로 실행한 PowerShell에서 `& 'C:\Program Files\Arkvory\uninstall.exe' --uninstall --silent`를 실행하세요.
 
 스크립트로 설치한 경우에는 제거 프로그램이 없습니다. 서비스를 제거하려면 관리자 권한으로 실행한 PowerShell에서 다음을 실행하세요.
 
@@ -192,7 +201,7 @@ Docker Desktop은 사용자 한 명의 애플리케이션입니다. 컨테이너
 데이터를 삭제하지 않고 중단된 설치를 마무리하려면 다음을 실행하세요.
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 더 많은 도움말은 [문제 해결](../operate/troubleshooting)에 있습니다.

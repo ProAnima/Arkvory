@@ -15,7 +15,7 @@ title: Kommandozeile (arkvoryctl)
 | Fedora, RHEL-kompatibel (x64)                            | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                                                                                          |
 | Jedes System mit Node.js 24 (zum Beispiel ein CI-Runner) | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                                                                                       |
 
-Die nativen Pakete enthalten ihr eigenes Node.js. Die Einzeldatei `arkvoryctl.mjs` hat keine npm-Abhängigkeiten. Nehmen Sie die Dateien aus einem vertrauenswürdigen Release von `ProAnima/Arkvory` und vergleichen Sie ihren SHA-256-Wert mit `release-checksums.json`. ARM64-Pakete gibt es noch nicht. Zum Aktualisieren installieren Sie ein neueres stabiles Release. Beim Deinstallieren bleiben Ihre Profile, Schlüsseldateien und Checkpoints erhalten.
+Die nativen Pakete enthalten ihr eigenes Node.js. Die Einzeldatei `arkvoryctl.mjs` hat keine npm-Abhängigkeiten. Nehmen Sie die Dateien aus einem vertrauenswürdigen Release von `ProAnima/Arkvory` und vergleichen Sie den SHA-256-Wert eines Pakets mit `native-win32.json` oder `native-linux.json` und den von `arkvoryctl.mjs` mit `release-checksums.json`. Die Pakete sind nicht mit einem Herausgeberzertifikat signiert, und unter Windows kann SmartScreen warnen. ARM64-Pakete gibt es noch nicht. Zum Aktualisieren installieren Sie ein neueres stabiles Release. Beim Deinstallieren bleiben Ihre Profile, Schlüsseldateien und Checkpoints erhalten.
 
 ## Mit einem Server verbinden {#connect-to-a-server}
 

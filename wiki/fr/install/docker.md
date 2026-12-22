@@ -241,7 +241,7 @@ N’utilisez Docker Desktop pour l’évaluation que sur un poste de travail. Do
 
    Les paramètres `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` et `-Pin` sont décrits dans [Windows](./windows#install-with-powershell-and-an-existing-postgresql). Indiquez `-Root` et `-Artifact` sous forme de chemins absolus.
 
-4. Ouvrez `http://127.0.0.1:8080/console/#onboarding`, lisez la clé de récupération dans `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` et créez le propriétaire comme décrit dans [Premier démarrage et premiers pas](#first-start).
+4. Obtenez un code d’installation à usage unique avec `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, où `$root` vaut `C:\ProgramData\ProAnima\Arkvory`. Ouvrez l’adresse de la console affichée par la commande et créez le propriétaire comme décrit dans [Premier démarrage et premiers pas](#first-start).
 
 La racine d’installation `C:\ProgramData\ProAnima\Arkvory` accorde l’accès à SYSTEM, aux administrateurs et à l’utilisateur qui installe, sans héritage, car Docker Desktop lit les montages de liaison avec le jeton de cet utilisateur. N’exécutez pas l’installateur avec élévation pour Compose.
 

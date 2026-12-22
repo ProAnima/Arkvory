@@ -98,7 +98,7 @@ description: '설치와 리포지토리부터 액세스, 보존, 백업, 미러�
 
 ## 소유자와 복구 키 {#owner-and-recovery-key}
 
-**소유자**는 첫 번째 계정입니다. 관리자이며 `releases`에 대한 `write` 액세스를 가진 그룹 `arkvory-owners`의 구성원입니다. 소유자는 Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`로 설치할 때만 자동으로 만들어집니다. PowerShell 스크립트, Linux 또는 Docker(Windows의 Docker 포함)로 설치하면 콘솔에서 복구 키로 만듭니다.
+**소유자**는 첫 번째 계정입니다. 관리자이며 `releases`에 대한 `write` 액세스를 가진 그룹 `arkvory-owners`의 구성원입니다. 소유자는 일회용 설치 코드로 콘솔에서 만듭니다. Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`는 이 코드를 발급하고 코드가 들어 있는 콘솔을 엽니다. Windows PowerShell 스크립트, Linux 또는 Docker에서는 `arkvory owner-code` 명령이 코드를 출력합니다.
 
 **복구 키**는 설치 프로그램이 설치 루트의 `config/bootstrap-token.txt`에 기록하는 비밀입니다. 첫 소유자와 계정을 만들고, 서비스 계정과 그 위임을 관리하고, 백업을 실행하고, 업데이트를 요청할 수 있습니다. 설치 도구가 서버에서 이 키를 읽습니다. CI나 일상 작업용이 아닙니다: 서버에 보관하고 복사하지 마세요. [설치 선택](../install/index#recovery-key)과 [보안](../operate/security)을 참조하세요.
 

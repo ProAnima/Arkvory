@@ -41,7 +41,7 @@ PostgreSQL, по одной базе данных на установку. Ус�
 
 ### Как узнать, какая версия установлена? {#version}
 
-В консоли откройте [[ui:updates]]: версию показывает [[ui:updateCurrent]]. На сервере выполните `arkvory status --root <корень установки>` и прочитайте `current`; в Windows с графическим установщиком выполните `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` в PowerShell с повышенными правами. Администратор также может вызвать `GET /api/v1/system/updates`, который возвращает `currentVersion`. Команда `arkvoryctl --version` показывает версию клиента, а не сервера.
+В консоли откройте [[ui:updates]]: версию показывает [[ui:updateCurrent]]. На сервере выполните `arkvory status --root <корень установки>` и прочитайте `current`; в Windows с графическим установщиком выполните `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` в PowerShell с повышенными правами. Администратор также может вызвать `GET /api/v1/system/updates`, который возвращает `currentVersion`. Команда `arkvoryctl --version` показывает версию клиента, а не сервера.
 
 ### Как включить автоматические обновления? {#automatic-updates}
 

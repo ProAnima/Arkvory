@@ -1,0 +1,123 @@
+# Arkvory CLI for Windows: the product manifest of ProAnima Setup (proanima-brand/setup at the
+# commit in deploy/proanima-setup.json). scripts/package-client.mjs bakes it into the installer
+# and packs arkvoryctl, Remote Setup, Node.js and the agent skill into it. ADR 0099;
+# tests/windows-setup.test.mjs holds this file to it.
+#
+# The second installer of the product: "Arkvory CLI" (part). For the current user, no
+# administrator rights, arkvoryctl in the user's PATH.
+
+schema = 2
+id = "arkvory"
+part = "CLI"
+scope = "user"
+main_exe = "arkvory-remote.exe"
+dir_name = "Arkvory CLI"
+choose_dir = true
+languages = ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"]
+icon = "../../branding/icons/arkvory-cli.ico"
+tile = "../../branding/icons/arkvory-cli.png"
+# Every step's command line and output.
+log = '{temp}\arkvory-cli-setup.log'
+
+[theme]
+mode = "system"
+
+[tagline]
+ru = "Ваше хранилище в вашем терминале."
+en = "Your storage, from your terminal."
+de = "Ihr Speicher in Ihrem Terminal."
+fr = "Votre stockage, depuis votre terminal."
+es = "Su almacenamiento, desde su terminal."
+pt-BR = "Seu armazenamento, no seu terminal."
+zh-Hans = "在终端中使用您的存储。"
+ja = "ターミナルからストレージを操作します。"
+ko = "터미널에서 저장소를 다룹니다."
+hi = "आपका भंडार, आपके टर्मिनल से।"
+ar = "مخزنك من الطرفية."
+
+[[point]]
+icon = "upload"
+[point.text]
+ru = "Докачиваемые проверенные загрузки и скачивания: arkvoryctl"
+en = "Resumable, verified uploads and downloads with arkvoryctl"
+de = "Fortsetzbare, geprüfte Uploads und Downloads mit arkvoryctl"
+fr = "Envois et téléchargements reprenables et vérifiés avec arkvoryctl"
+es = "Subidas y descargas reanudables y verificadas con arkvoryctl"
+pt-BR = "Envios e downloads retomáveis e verificados com o arkvoryctl"
+zh-Hans = "使用 arkvoryctl 进行可续传、经校验的上传和下载"
+ja = "arkvoryctl で再開可能・検証済みのアップロードとダウンロード"
+ko = "arkvoryctl로 이어받기와 검증이 되는 업로드와 다운로드"
+hi = "arkvoryctl से फिर से शुरू होने वाले, जाँचे गए अपलोड और डाउनलोड"
+ar = "رفع وتنزيل قابلان للاستئناف ومتحقق منهما عبر arkvoryctl"
+
+[[point]]
+icon = "server-cog"
+[point.text]
+ru = "Remote Setup ставит сервер Arkvory на удалённую машину"
+en = "Remote Setup installs an Arkvory server on a remote machine"
+de = "Remote Setup installiert einen Arkvory-Server auf einem entfernten Rechner"
+fr = "Remote Setup installe un serveur Arkvory sur une machine distante"
+es = "Remote Setup instala un servidor Arkvory en una máquina remota"
+pt-BR = "O Remote Setup instala um servidor Arkvory em uma máquina remota"
+zh-Hans = "Remote Setup 可在远程计算机上安装 Arkvory 服务器"
+ja = "Remote Setup がリモートマシンに Arkvory サーバーをインストールします"
+ko = "Remote Setup이 원격 컴퓨터에 Arkvory 서버를 설치합니다"
+hi = "Remote Setup दूर की मशीन पर Arkvory सर्वर इंस्टॉल करता है"
+ar = "يثبّت Remote Setup خادم Arkvory على جهاز بعيد"
+
+[[point]]
+icon = "shield-check"
+[point.text]
+ru = "Node.js в комплекте, права администратора не нужны"
+en = "Node.js included, no administrator rights needed"
+de = "Node.js enthalten, keine Administratorrechte nötig"
+fr = "Node.js inclus, sans droits d’administrateur"
+es = "Incluye Node.js, no necesita permisos de administrador"
+pt-BR = "Node.js incluído, sem precisar de direitos de administrador"
+zh-Hans = "内含 Node.js，无需管理员权限"
+ja = "Node.js 同梱、管理者権限は不要"
+ko = "Node.js 포함, 관리자 권한 불필요"
+hi = "Node.js शामिल, एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं"
+ar = "يتضمن Node.js ولا يحتاج إلى صلاحيات المسؤول"
+
+[finish]
+ru = "Откройте новый терминал и выполните arkvoryctl --help."
+en = "Open a new terminal and run arkvoryctl --help."
+de = "Öffnen Sie ein neues Terminal und führen Sie arkvoryctl --help aus."
+fr = "Ouvrez un nouveau terminal et lancez arkvoryctl --help."
+es = "Abra una terminal nueva y ejecute arkvoryctl --help."
+pt-BR = "Abra um novo terminal e execute arkvoryctl --help."
+zh-Hans = "打开新的终端并运行 arkvoryctl --help。"
+ja = "新しいターミナルを開き、arkvoryctl --help を実行してください。"
+ko = "새 터미널을 열고 arkvoryctl --help를 실행하세요."
+hi = "नया टर्मिनल खोलें और arkvoryctl --help चलाएँ।"
+ar = "افتح طرفية جديدة وشغّل arkvoryctl --help."
+
+# arkvoryctl.cmd is in the install folder.
+[path]
+
+# An update replaces the packaged agent skill as a whole: a file a newer skill no longer has
+# must not stay behind for `arkvoryctl skill install` to copy (ADR 0081). The bundled Node.js
+# removes the folder before the new files come; no shell reads the path.
+[[stop]]
+type = "run"
+run = ['{dir}\node.exe', "-e", "require('fs').rmSync(process.argv[1], Object.fromEntries([['recursive', true], ['force', true]]))", '{dir}\agent-skills']
+if_exists = '{dir}\node.exe'
+
+[[shortcut]]
+where = "startmenu"
+name = "Arkvory Remote Setup"
+target = '{dir}\arkvory-remote.exe'
+
+[uninstall]
+key = "Arkvory CLI"
+whole_dir = true
+
+[licence.files]
+en = "../legal/EULA.en.txt"
+ru = "../legal/EULA.ru.txt"
+
+# The Inno Setup installer of earlier releases. Its uninstaller is not run; the folder in PATH
+# is kept as it was (the path switch reads it first).
+[migrate]
+inno = ["{7E91994D-B6CA-4DBA-9756-C074A1A83441}"]

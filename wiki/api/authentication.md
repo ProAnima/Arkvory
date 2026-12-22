@@ -178,7 +178,7 @@ What the recovery key may do:
 
 What it cannot do: it has no access to repositories other than `releases`, cannot delete artifacts or manage storage policies (those actions exist only for service keys), and is not a session, so it cannot create personal tokens or change a password. Keep it on the server. Installation tools read it there. Do not put it in CI, and do not paste it into tools; create a service key instead. To replace it, see [Configuration](../install/configuration).
 
-The console's [[ui:welcomeOwner]] form (under [[ui:navStart]]) uses the recovery key to create the first owner. It works only while no account exists. To reset the password of an existing account without a session, find its ID with `GET /api/v1/users`, put the new password (12 to 128 characters) in a private file and send it with the recovery key. The reset ends all sessions and tokens of that account.
+The console's [[ui:welcomeOwner]] form (under [[ui:navStart]]) creates the first owner with a one-time setup code. The command `arkvory owner-code` gets the code with the recovery key on the server. The form works only while no account exists. To reset the password of an existing account without a session, find its ID with `GET /api/v1/users`, put the new password (12 to 128 characters) in a private file and send it with the recovery key. The reset ends all sessions and tokens of that account.
 
 ```bash
 echo '{"password": "a new password of 12 to 128 characters"}' > reset.json

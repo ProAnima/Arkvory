@@ -57,11 +57,11 @@ Arkvory 运行在一台服务器上。它使用 PostgreSQL 保存目录，使用
 
 有三种安装方式：
 
-| 平台                          | 安装程序                                  | 说明                                                                                                                   |
-| ----------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Windows 10/11、Windows Server | `Arkvory-Setup-x64.exe`                   | 安装向导。内置 Node.js 和 PostgreSQL，无需联网即可安装。服务无需用户登录即可运行。参见 [Windows](../install/windows)。 |
-| Linux                         | `Arkvory-amd64.deb`、`Arkvory-x86_64.rpm` | 适用于 apt 和 dnf 的软件包，带 systemd 服务。参见 [Linux](../install/linux)。                                          |
-| Docker                        | Docker Compose                            | API、worker、备份代理和 PostgreSQL 都运行在容器中。参见 [Docker](../install/docker)。                                  |
+| 平台                          | 安装程序                                  | 说明                                                                                                                                             |
+| ----------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Windows 10/11、Windows Server | `Arkvory-Setup-x64.exe`                   | 提供控制台全部 11 种语言的安装程序。内置 Node.js 和 PostgreSQL，无需联网即可安装。服务无需用户登录即可运行。参见 [Windows](../install/windows)。 |
+| Linux                         | `Arkvory-amd64.deb`、`Arkvory-x86_64.rpm` | 适用于 apt 和 dnf 的软件包，带 systemd 服务。参见 [Linux](../install/linux)。                                                                    |
+| Docker                        | Docker Compose                            | API、worker、备份代理和 PostgreSQL 都运行在容器中。参见 [Docker](../install/docker)。                                                            |
 
 默认情况下，服务器只监听 `127.0.0.1:8080`。在其他机器连接之前，请先设置 [HTTPS](../install/https)。
 

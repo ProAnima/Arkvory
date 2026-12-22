@@ -178,7 +178,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/activate-key" -H "Authorization: Bea
 
 它不能做什么：它无法访问 `releases` 以外的仓库，不能删除制品或管理存储策略（这些操作仅对服务密钥存在），并且它不是会话，因此不能创建个人令牌或更改密码。请将其保存在服务器上。安装工具会在那里读取它。不要将其放入 CI，也不要将其粘贴到工具中；请改为创建服务密钥。要替换它，参见[配置](../install/configuration)。
 
-控制台的 [[ui:welcomeOwner]] 表单（位于 [[ui:navStart]] 下）使用恢复密钥创建第一个所有者。它仅在不存在任何账户时有效。要在没有会话的情况下重置现有账户的密码，请用 `GET /api/v1/users` 找到其 ID，将新密码（12 到 128 个字符）放入私有文件，并使用恢复密钥发送。重置会结束该账户的所有会话和令牌。
+控制台的 [[ui:welcomeOwner]] 表单（位于 [[ui:navStart]] 下）使用一次性安装代码创建第一个所有者。`arkvory owner-code` 命令在服务器上用恢复密钥获取该代码。该表单仅在不存在任何账户时有效。要在没有会话的情况下重置现有账户的密码，请用 `GET /api/v1/users` 找到其 ID，将新密码（12 到 128 个字符）放入私有文件，并使用恢复密钥发送。重置会结束该账户的所有会话和令牌。
 
 ```bash
 echo '{"password": "a new password of 12 to 128 characters"}' > reset.json

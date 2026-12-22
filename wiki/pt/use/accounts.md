@@ -24,7 +24,7 @@ Três coisas são fáceis de esquecer:
 
 ## O proprietário e a chave de recuperação {#owner}
 
-A primeira conta é o proprietário. É um administrador. O assistente de configuração do Windows a cria. No Linux e no Docker, você a cria no console com um código de instalação de uso único obtido com `arkvory owner-code`, como descreve [O console web](../guide/console#the-first-owner).
+A primeira conta é o proprietário. É um administrador. Você a cria no console com um código de instalação de uso único. O instalador gráfico do Windows emite o código e abre o console com ele; nos demais casos, o comando `arkvory owner-code` o exibe, como descreve [O console web](../guide/console#the-first-owner).
 
 O proprietário é membro do grupo `arkvory-owners`, que tem acesso de escrita ao repositório `releases`. Para qualquer outro repositório, conceda acesso a um grupo você mesmo. Consulte [Grupos e acesso a repositórios](#groups).
 

@@ -241,7 +241,7 @@ sudo rm -rf /opt/proanima-arkvory
 
    Параметры `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` и `-Pin` описаны на странице [Windows](./windows#install-with-powershell-and-an-existing-postgresql). Передавайте `-Root` и `-Artifact` абсолютными путями.
 
-4. Откройте `http://127.0.0.1:8080/console/#onboarding`, прочитайте ключ восстановления из `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` и создайте владельца, как описано в разделе [Первый запуск и первые шаги](#first-start).
+4. Получите одноразовый код установки командой `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, где `$root` это `C:\ProgramData\ProAnima\Arkvory`. Откройте адрес консоли, который напечатает команда, и создайте владельца, как описано в разделе [Первый запуск и первые шаги](#first-start).
 
 Корень установки `C:\ProgramData\ProAnima\Arkvory` даёт доступ SYSTEM, группе «Администраторы» и устанавливающему пользователю, без наследования, потому что Docker Desktop читает подключённые каталоги с токеном этого пользователя. Не запускайте установщик Compose с повышенными правами.
 

@@ -50,6 +50,31 @@ jobs:
           SEGMENT_DOWNLOAD_TIMEOUT_MINS: '2'
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get -o DPkg::Lock::Timeout=600 install -y rpm postgresql
+      # ADR 0099: the Windows installers are ProAnima Setup from the private proanima-brand, at
+      # the commit deploy/proanima-setup.json pins. PROANIMA_BRAND_TOKEN reads that repository
+      # only; without it the job fails, since an installer that was not built is not tested.
+      - name: Pinned ProAnima Setup commit
+        id: brand
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.PROANIMA_BRAND_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "PROANIMA_BRAND_TOKEN is not set: the Windows installers need proanima-brand/setup." >&2
+            exit 1
+          fi
+          echo "commit=$(node -p "require('./deploy/proanima-setup.json').commit")" >> "$GITHUB_OUTPUT"
+      - name: ProAnima Setup
+        if: runner.os == 'Windows'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ProAnima/proanima-brand
+          ref: ${{ steps.brand.outputs.commit }}
+          token: ${{ secrets.PROANIMA_BRAND_TOKEN }}
+          path: proanima-brand
+          persist-credentials: false
+          sparse-checkout: setup
       - run: npm run gate -- native-install
       - name: Publish gate report
         if: ${{ always() }}

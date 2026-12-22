@@ -39,7 +39,7 @@ Arkvoryには2種類の設定があります。
 | インストール                        | コマンドの実行方法                                                                                                                                              |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linuxパッケージ                     | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                           |
-| Windows、グラフィカルインストーラー | 昇格したPowerShellで実行：`& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                  |
+| Windows、グラフィカルインストーラー | 昇格したPowerShellで実行：`& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                           |
 | スクリプトインストール、Compose     | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`。Windowsでは`runtime\node-v24.22.3-win-x64\node.exe`を使います |
 
 `arkvory help`は特別な権限なしでコマンドを一覧表示します。このサイトの例では、短い形式`arkvory <command>`を使います。

@@ -239,7 +239,7 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' recover --root C:\ProgramData\ProAnima\Arkvory
+   & 'C:\Program Files\Arkvory\arkvory.ps1' recover --root C:\ProgramData\ProAnima\Arkvory
    ```
 
    마이그레이션이 시작되기 전이면 이전 버전을 복원합니다. 마이그레이션이 시작된 후면 마이그레이션을 반복하고 새 버전을 시작합니다.

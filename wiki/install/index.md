@@ -114,7 +114,7 @@ Old versions in `releases/` are not deleted automatically. After a successful up
 
 The installer creates `config/bootstrap-token.txt`. This file holds the **recovery key**: a key with administrator rights. Only root or the Administrators group can read it.
 
-- Use it once to create the first owner account if the installer did not create one. The console asks for it on the first start.
+- You never enter it in the browser. The first owner is created with a one-time setup code that the installer or the command `arkvory owner-code` issues.
 - Installation tools read it on the server: owner creation, `arkvory configure --backup-vault`, the backup check after an update, and the backup before a database schema change. **Do not delete this file.**
 - Do not copy it to clients, CI systems or scripts. For daily work, create user accounts and service keys with limited rights. See [Accounts and access](../use/accounts).
 

@@ -39,7 +39,7 @@ Arkvory에는 두 종류의 설정이 있습니다:
 | 설치                          | 명령 실행 방법                                                                                                                                                        |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux 패키지                  | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                                 |
-| Windows, 그래픽 설치 프로그램 | 관리자 권한 PowerShell에서: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                      |
+| Windows, 그래픽 설치 프로그램 | 관리자 권한 PowerShell에서: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                               |
 | 스크립트 설치, Compose        | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows에서는 `runtime\node-v24.22.3-win-x64\node.exe`를 사용하세요 |
 
 `arkvory help`는 특별한 권한 없이 명령을 나열합니다. 이 사이트의 예제에서는 짧은 형식 `arkvory <command>`를 사용합니다.

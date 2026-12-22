@@ -241,7 +241,7 @@ Docker Desktop को केवल वर्कस्टेशन पर मू�
 
    पैरामीटर `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` और `-Pin` [Windows](./windows#install-with-powershell-and-an-existing-postgresql) में वर्णित हैं। `-Root` और `-Artifact` निरपेक्ष पथ के रूप में दें।
 
-4. `http://127.0.0.1:8080/console/#onboarding` खोलें, `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` से पुनर्प्राप्ति कुंजी पढ़ें और [पहला शुरू और शुरुआती चरण](#first-start) में वर्णित अनुसार स्वामी बनाएँ।
+4. `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root` से एक बार उपयोग होने वाला सेटअप कोड प्राप्त करें, जहाँ `$root` का मान `C:\ProgramData\ProAnima\Arkvory` है। कमांड जो कंसोल पता दिखाता है उसे खोलें और [पहला शुरू और शुरुआती चरण](#first-start) में वर्णित अनुसार स्वामी बनाएँ।
 
 इंस्टॉलेशन रूट `C:\ProgramData\ProAnima\Arkvory` SYSTEM, Administrators और इंस्टॉल करने वाले उपयोगकर्ता को बिना विरासत के पहुँच देता है, क्योंकि Docker Desktop इस उपयोगकर्ता के टोकन से बाइंड माउंट पढ़ता है। Compose के लिए इंस्टॉलर को उन्नत (elevated) न चलाएँ।
 

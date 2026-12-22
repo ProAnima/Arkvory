@@ -114,7 +114,7 @@ Alte Versionen in `releases/` werden nicht automatisch gelöscht. Nach einem erf
 
 Der Installer erstellt `config/bootstrap-token.txt`. Diese Datei enthält den **Wiederherstellungsschlüssel**: einen Schlüssel mit Administratorrechten. Nur root oder die Gruppe Administratoren kann sie lesen.
 
-- Verwenden Sie ihn einmal, um das erste Besitzerkonto zu erstellen, falls der Installer keines erstellt hat. Die Konsole fragt beim ersten Start danach.
+- Sie geben ihn nie im Browser ein. Der erste Besitzer wird mit einem einmaligen Einrichtungscode erstellt, den der Installer oder der Befehl `arkvory owner-code` ausstellt.
 - Installationstools lesen ihn auf dem Server: das Erstellen des Besitzers, `arkvory configure --backup-vault`, die Backup-Prüfung nach einem Update und das Backup vor einer Änderung des Datenbankschemas. **Löschen Sie diese Datei nicht.**
 - Kopieren Sie ihn nicht auf Clients, CI-Systeme oder in Skripte. Legen Sie für die tägliche Arbeit Benutzerkonten und Dienstschlüssel mit eingeschränkten Rechten an. Siehe [Konten und Zugriff](../use/accounts).
 

@@ -239,7 +239,7 @@ After an interrupted updater:
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' recover --root C:\ProgramData\ProAnima\Arkvory
+   & 'C:\Program Files\Arkvory\arkvory.ps1' recover --root C:\ProgramData\ProAnima\Arkvory
    ```
 
    Before the migration began, it restores the previous version. After the migration began, it repeats the migration and starts the new version.

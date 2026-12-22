@@ -201,7 +201,7 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 업데이터는 아카이브의 SHA-256을 매니페스트와 비교하여 확인합니다. 서명은 `arkvory-release.json.sig`가 매니페스트 옆에 있을 때만 확인합니다. 로컬 디렉터리는 직접 선택한 것이므로 업데이트에 서명이 필요하지 않습니다. 서명이 없으면 1단계에서 키트를 `release-checksums.json`과 비교한 것이 출처를 증명하는 유일한 방법입니다. 스키마 변경에 대한 규칙도 같습니다. 먼저 검증된 백업이 필요합니다.
@@ -212,7 +212,7 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
 
 ### Windows {#platform-windows}
 
-설치된 버전 위에 더 새로운 `Arkvory-Setup-x64.exe`를 실행하세요. Setup은 데이터를 찾고 소유자를 다시 묻지 않습니다. 콘솔에서 업데이트하는 것과 같은 방식으로 프로그램, 서비스, 데이터베이스 릴리스를 업데이트합니다. 오래된 버전의 Setup은 거부되고, 같은 버전의 Setup은 서비스를 복구합니다. 업데이트가 실행 중일 때는 Setup을 시작하지 마세요. 설치 프로그램은 영어와 러시아어로만 제공됩니다. 콘솔이나 명령으로 업데이트할 수도 있습니다.
+설치된 버전 위에 더 새로운 `Arkvory-Setup-x64.exe`를 실행하세요. Setup은 데이터를 찾고 계정을 유지합니다. 콘솔에서 업데이트하는 것과 같은 방식으로 프로그램, 서비스, 데이터베이스 릴리스를 업데이트합니다. 오래된 버전의 Setup은 거부되고, 같은 버전의 Setup은 서비스를 복구합니다. 업데이트가 실행 중일 때는 Setup을 시작하지 마세요. 콘솔이나 명령으로 업데이트할 수도 있습니다.
 
 ### Linux 패키지 {#platform-linux}
 

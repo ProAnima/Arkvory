@@ -39,7 +39,7 @@ Arkvory में दो तरह की सेटिंग्स होती 
 | इंस्टॉलेशन                 | कमांड कैसे चलाएँ                                                                                                                                                    |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux पैकेज               | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                           |
-| Windows, ग्राफ़िकल इंस्टॉलर | उन्नत PowerShell में: `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                         |
+| Windows, ग्राफ़िकल इंस्टॉलर | उन्नत PowerShell में: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                                  |
 | स्क्रिप्ट इंस्टॉलेशन, Compose | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows पर `runtime\node-v24.22.3-win-x64\node.exe` इस्तेमाल करें |
 
 `arkvory help` बिना विशेष अधिकार के कमांड की सूची दिखाता है। इस साइट के उदाहरण छोटा रूप `arkvory <command>` इस्तेमाल करते हैं।

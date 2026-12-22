@@ -24,7 +24,7 @@ Drei Dinge werden leicht übersehen:
 
 ## Der Besitzer und der Wiederherstellungsschlüssel {#owner}
 
-Das erste Konto ist der Besitzer. Es ist ein Administrator. Der Windows-Setup-Assistent erstellt es. Unter Linux und Docker erstellen Sie es in der Konsole mit einem einmaligen Einrichtungscode aus `arkvory owner-code`, wie [Die Webkonsole](../guide/console#the-first-owner) beschreibt.
+Das erste Konto ist der Besitzer. Es ist ein Administrator. Sie erstellen es in der Konsole mit einem einmaligen Einrichtungscode. Der grafische Windows-Installer stellt den Code aus und öffnet die Konsole damit; sonst gibt ihn der Befehl `arkvory owner-code` aus, wie [Die Webkonsole](../guide/console#the-first-owner) beschreibt.
 
 Der Besitzer ist Mitglied der Gruppe `arkvory-owners`, die Schreibzugriff auf das Repository `releases` hat. Für jedes andere Repository geben Sie selbst einer Gruppe Zugriff. Siehe [Gruppen und Repository-Zugriff](#groups).
 

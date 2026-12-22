@@ -15,7 +15,7 @@ title: سطر الأوامر (arkvoryctl)
 | Fedora والتوزيعات المتوافقة مع RHEL (x64) | `Arkvory-CLI-x86_64.rpm`    | `sudo dnf install ./Arkvory-CLI-x86_64.rpm`                                                                            |
 | أي نظام فيه Node.js 24 (مثل مُشغِّل CI)      | `arkvoryctl.mjs`            | `node ./arkvoryctl.mjs --help`                                                                                         |
 
-تتضمن الحزم الأصلية Node.js الخاص بها. ولا يعتمد الملف المفرد `arkvoryctl.mjs` على أي تبعيات npm. خذ الملفات من إصدار موثوق لـ `ProAnima/Arkvory` وقارن SHA-256 الخاص بها بـ `release-checksums.json`. حزم ARM64 غير متوفرة بعد. وللتحديث، ثبّت إصدارًا مستقرًا أحدث. ولا يحذف إلغاء التثبيت ملفات التعريف (profiles) وملفات المفاتيح ونقاط التحقق (checkpoints) الخاصة بك.
+تتضمن الحزم الأصلية Node.js الخاص بها. ولا يعتمد الملف المفرد `arkvoryctl.mjs` على أي تبعيات npm. خذ الملفات من إصدار موثوق لـ `ProAnima/Arkvory`، وقارن SHA-256 الخاص بالحزمة بـ `native-win32.json` أو `native-linux.json`، وSHA-256 الخاص بـ `arkvoryctl.mjs` بـ `release-checksums.json`. الحزم غير موقّعة بشهادة ناشر، وقد يعرض SmartScreen تحذيرًا على Windows. حزم ARM64 غير متوفرة بعد. وللتحديث، ثبّت إصدارًا مستقرًا أحدث. ولا يحذف إلغاء التثبيت ملفات التعريف (profiles) وملفات المفاتيح ونقاط التحقق (checkpoints) الخاصة بك.
 
 ## الاتصال بخادم {#connect-to-a-server}
 

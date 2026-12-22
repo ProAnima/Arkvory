@@ -41,7 +41,7 @@ PostgreSQLで、インストールごとに1つのデータベースを使用し
 
 ### インストール済みバージョンを確認するには？ {#version}
 
-コンソールで[[ui:updates]]を開くと、[[ui:updateCurrent]]に表示します。サーバーでは`arkvory status --root <installation root>`を実行し、`current`を確認します。グラフィカルインストーラーを使うWindowsでは、管理者権限のPowerShellで`& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`を実行します。管理者は`GET /api/v1/system/updates`の`currentVersion`でも確認できます。`arkvoryctl --version`が表示するのはサーバーではなく、クライアントのバージョンです。
+コンソールで[[ui:updates]]を開くと、[[ui:updateCurrent]]に表示します。サーバーでは`arkvory status --root <installation root>`を実行し、`current`を確認します。グラフィカルインストーラーを使うWindowsでは、管理者権限のPowerShellで`& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'`を実行します。管理者は`GET /api/v1/system/updates`の`currentVersion`でも確認できます。`arkvoryctl --version`が表示するのはサーバーではなく、クライアントのバージョンです。
 
 ### 自動更新を有効にするには？ {#automatic-updates}
 

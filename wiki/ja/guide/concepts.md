@@ -98,7 +98,7 @@ description: インストールとリポジトリからアクセス、保持、�
 
 ## 所有者と回復キー {#owner-and-recovery-key}
 
-**所有者**は最初のアカウントです。管理者であり、`releases` に `write` アクセスを持つ `arkvory-owners` グループに属します。Windows のグラフィカルインストーラー `Arkvory-Setup-x64.exe` が作成します。Windows PowerShell スクリプト、Linux、Docker では、回復キーを使ってコンソールで作成します。
+**所有者**は最初のアカウントです。管理者であり、`releases` に `write` アクセスを持つ `arkvory-owners` グループに属します。所有者は、1回限りのセットアップコードを使ってコンソールで作成します。Windows のグラフィカルインストーラー `Arkvory-Setup-x64.exe` はコードを発行し、そのコードでコンソールを開きます。Windows PowerShell スクリプト、Linux、Docker では、`arkvory owner-code` コマンドがコードを表示します。
 
 **回復キー**は、インストーラーがインストールルートの `config/bootstrap-token.txt` に保存する秘密情報です。最初の所有者やアカウントの作成、サービスアカウントとその委任の管理、バックアップの実行、更新の要求に使えます。インストールツールはサーバー上でこれを読み取ります。CI や日常作業用ではありません。サーバーに保管し、コピーしないでください。[インストール方式の選択](../install/index#recovery-key)と[セキュリティ](../operate/security)を参照してください。
 

@@ -6,7 +6,7 @@ title: البدء السريع
 
 تعرض هذه الصفحة أقصر طريق من لا شيء إلى خادم Arkvory يعمل مع ملف مرفوع واحد. اختر طريقة تثبيت واحدة في الخطوة 1، ثم اتبع الخطوات الأخرى بالترتيب.
 
-نزّل برامج التثبيت من [صفحة الإصدارات](https://github.com/ProAnima/Arkvory/releases) الخاصة بالمشروع فقط، وقارن SHA-256 الخاص بها بملفات المجاميع الاختبارية المرفقة بالإصدار.
+نزّل برامج التثبيت من [صفحة الإصدارات](https://github.com/ProAnima/Arkvory/releases) الخاصة بالمشروع فقط، وقارن SHA-256 الخاص بها بـ `native-win32.json` أو `native-linux.json` من الإصدار نفسه. برامج التثبيت والحزم غير موقّعة بشهادة ناشر.
 
 ## الخطوة 1. ثبّت الخادم {#step-1-install-the-server}
 
@@ -14,12 +14,12 @@ title: البدء السريع
 
 تحتاج إلى Windows 10 الإصدار 1809 أو أحدث، أو Windows Server 2019 أو أحدث، على معمارية x64، وإلى صلاحيات المسؤول. ولا حاجة إلى اتصال بالإنترنت.
 
-1. شغّل `Arkvory-Setup-x64.exe` وأكّد مطالبة المسؤول.
-2. اختر اللغة ووافق على الترخيص.
-3. في صفحة المالك، أدخل اسمًا (من 3 إلى 64 حرفًا لاتينيًا أو رقمًا أو `.` أو `-` أو `_`) وكلمة مرور لا تقل عن 12 حرفًا. هذا هو أول حساب مسؤول.
-4. أنهِ المعالج. ويمكنه أن يفتح وحدة التحكم لك.
+1. شغّل `Arkvory-Setup-x64.exe`. قد يحذّر Windows SmartScreen من ناشر غير معروف.
+2. انقر **تثبيت** وأكّد مطالبة المسؤول. وبالتثبيت توافق على شروط الترخيص.
+3. عندما ينتهي برنامج التثبيت، انقر **تشغيل Arkvory**. تُفتح وحدة التحكم على نموذج المالك وقد مُلئ فيه رمز إعداد لمرة واحدة.
+4. أدخل اسمًا وكلمة مرور لا تقل عن 12 حرفًا، ثم اختر [[ui:welcomeCreate]]. هذا هو أول حساب مسؤول، لذا يمكنك تخطي الخطوة 3 أدناه.
 
-يثبّت برنامج التثبيت البرنامج في `C:\Program Files\ProAnima\Arkvory` والبيانات في `C:\ProgramData\ProAnima\Arkvory`. وينشئ أربع خدمات Windows: `Arkvorydatabase` و`Arkvoryapi` و`Arkvoryworker` و`Arkvorybackup`. تعمل هذه الخدمات دون مستخدم مسجّل الدخول. راجع [Windows](../install/windows).
+يثبّت برنامج التثبيت البرنامج في `C:\Program Files\Arkvory` والبيانات في `C:\ProgramData\ProAnima\Arkvory`. وينشئ أربع خدمات Windows: `Arkvorydatabase` و`Arkvoryapi` و`Arkvoryworker` و`Arkvorybackup`. تعمل هذه الخدمات دون مستخدم مسجّل الدخول. راجع [Windows](../install/windows).
 
 ### Linux {#linux}
 
@@ -73,16 +73,16 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 ## الخطوة 3. أنشئ المالك {#step-3-create-the-owner}
 
-تخطَّ هذه الخطوة إذا ثبّتَّ باستخدام `Arkvory-Setup-x64.exe`: فقد أنشأ برنامج التثبيت المالك بالفعل.
+تخطَّ هذه الخطوة إذا أنشأت المالك مباشرة بعد `Arkvory-Setup-x64.exe`. وإن لم تفعل، فافتح **Arkvory** في قائمة ابدأ (Start) خلال 24 ساعة: فالنموذج لا يزال يحمل رمز الإعداد.
 
-عند التثبيت بنص PowerShell البرمجي على Windows، أو على Linux، أو باستخدام Docker، أنشئ الحساب الأول باستخدام **رمز إعداد** لمرة واحدة. احصل عليه على الخادم بصفتك مسؤولًا:
+عند التثبيت بنص PowerShell البرمجي على Windows، أو على Linux، أو باستخدام Docker، أو عندما تنتهي صلاحية ذلك الرمز، أنشئ الحساب الأول باستخدام **رمز إعداد** لمرة واحدة. احصل عليه على الخادم بصفتك مسؤولًا:
 
 ```bash
 sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 يطبع الأمر الرمز وعنوانًا لوحدة التحكم يتضمنه. يعمل الرمز لمدة 24 ساعة، ومرة واحدة، وفقط ما دام التثبيت بلا حسابات.

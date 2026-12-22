@@ -114,7 +114,7 @@ Compose 安装把数据保存在 Docker 卷 `proanima-arkvory_storage`（文件�
 
 安装程序会创建 `config/bootstrap-token.txt`。该文件保存**恢复密钥**，这是一把具有管理员权限的密钥。只有 root 或 Administrators 组可以读取它。
 
-- 如果安装程序没有创建第一个所有者账户，请用它创建一次。控制台在首次启动时会要求提供它。
+- 您永远不需要在浏览器中输入它。第一个所有者使用一次性安装代码创建，该代码由安装程序或 `arkvory owner-code` 命令签发。
 - 安装工具会在服务器上读取它：创建所有者、`arkvory configure --backup-vault`、更新后的备份检查，以及数据库架构变更之前的备份。**请勿删除此文件。**
 - 不要把它复制到客户端、CI 系统或脚本中。日常工作请创建权限受限的用户账户和服务密钥。参见[账户与访问](../use/accounts)。
 

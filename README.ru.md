@@ -44,18 +44,18 @@ Arkvory поддерживает подписанные модули ProAnima St
 
 ## Установка
 
-| Платформа                                  | Пакет                                                                                      | Руководство                                                      |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Windows 10/11, Windows Server 2019+ (x64)  | `Arkvory-Setup-x64.exe` — мастер, Node.js и PostgreSQL в комплекте; работает без интернета | [Windows](https://proanima.github.io/Arkvory/ru/install/windows) |
-| Debian, Ubuntu, Fedora, совместимые с RHEL | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` со службами systemd                              | [Linux](https://proanima.github.io/Arkvory/ru/install/linux)     |
-| Любой хост с Docker                        | Docker Compose: API, worker, агент резервных копий и PostgreSQL                            | [Docker](https://proanima.github.io/Arkvory/ru/install/docker)   |
+| Платформа                                  | Пакет                                                                                          | Руководство                                                      |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Windows 10/11, Windows Server 2019+ (x64)  | `Arkvory-Setup-x64.exe` — установщик, Node.js и PostgreSQL в комплекте; работает без интернета | [Windows](https://proanima.github.io/Arkvory/ru/install/windows) |
+| Debian, Ubuntu, Fedora, совместимые с RHEL | `Arkvory-amd64.deb`, `Arkvory-x86_64.rpm` со службами systemd                                  | [Linux](https://proanima.github.io/Arkvory/ru/install/linux)     |
+| Любой хост с Docker                        | Docker Compose: API, worker, агент резервных копий и PostgreSQL                                | [Docker](https://proanima.github.io/Arkvory/ru/install/docker)   |
 
 Скачивайте только с [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) и сверяйте контрольные суммы SHA-256. Сервер слушает `127.0.0.1:8080`, пока вы не настроите [HTTPS](https://proanima.github.io/Arkvory/ru/install/https). Консоль — по адресу `/console/`.
 
 ## Первые шаги
 
 1. Установите сервер и откройте `http://127.0.0.1:8080/console/`.
-2. Создайте учётную запись владельца (мастер Windows делает это сам).
+2. Создайте учётную запись владельца по одноразовому коду установки (на Windows установщик сам открывает консоль с подставленным кодом).
 3. Создайте персональный токен доступа или ключ сервисной учётной записи.
 4. Загрузите файл и скачайте его:
 

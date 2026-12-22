@@ -297,7 +297,8 @@ test('remote inputs and command boundaries reject unsafe controls and preserve l
   assert.throws(() => installCommand(exe, 'C:/ProgramData/a.exe', hash), { code: 'target' });
   assert.throws(() => installCommand(exe, stage + '/other.exe', hash), { code: 'target' });
   const windows = decoded(installCommand(exe, stage + '/Arkvory-Setup-x64.exe', hash));
-  assert.match(windows, /-WindowStyle Hidden/);
+  // ProAnima Setup (ADR 0099): a silent install; the owner is created afterwards by ownerScript.
+  assert.match(windows, /-ArgumentList '--silent' -WindowStyle Hidden/);
   // The stage is checked, the installer copied into a new file there, hashed through the handle
   // that stays open, and only that copy runs; the copy is removed on every path.
   const order = [

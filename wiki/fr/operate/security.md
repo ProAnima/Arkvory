@@ -144,7 +144,7 @@ Chaque version possède un manifeste `arkvory-release.json` avec le SHA-256 de s
 - Une version venant du hub ou de GitHub ne s’installe que lorsque sa signature correspond à une clé intégrée et que les valeurs SHA-256 correspondent au manifeste. Une signature erronée est une erreur, et le programme de mise à jour ne cherche pas une autre source.
 - La clé de signature privée reste chez le mainteneur et n’est jamais sur votre serveur. Une version peut porter une ancienne et une nouvelle clé publique pour renouveler les clés.
 - Un dossier local que vous passez avec `--artifact` relève de votre propre choix. Un fichier de signature qu’il contient est vérifié lorsqu’il est présent.
-- Le programme d’installation graphique et les paquets `.deb` et `.rpm` ne sont pas encore signés avec un certificat d’éditeur. Windows affiche l’éditeur comme inconnu. Téléchargez-les uniquement depuis [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) et comparez les valeurs SHA-256 avec `release-checksums.json`.
+- Les programmes d’installation Windows et les paquets `.deb` et `.rpm` ne sont pas signés avec un certificat d’éditeur. Windows affiche l’éditeur comme inconnu, et SmartScreen peut afficher un avertissement avant le démarrage d’un programme d’installation. Téléchargez-les uniquement depuis [GitHub Releases](https://github.com/ProAnima/Arkvory/releases) et comparez les valeurs SHA-256 avec `native-win32.json` ou `native-linux.json` de la même version.
 - Une version qui modifie le schéma de la base de données ne s’installe qu’après que le serveur a réalisé et vérifié une sauvegarde récente. Voir [Mises à jour](../install/updates).
 
 ## Code chargé par Arkvory {#code-loading}

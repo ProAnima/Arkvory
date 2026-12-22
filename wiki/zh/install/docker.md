@@ -241,7 +241,7 @@ sudo rm -rf /opt/proanima-arkvory
 
    参数 `-Root`、`-Version`、`-Engine`、`-Artifact`、`-AutomaticUpdates` 和 `-Pin` 在 [Windows](./windows#install-with-powershell-and-an-existing-postgresql) 中描述。`-Root` 和 `-Artifact` 请提供绝对路径。
 
-4. 打开 `http://127.0.0.1:8080/console/#onboarding`，从 `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt` 读取恢复密钥，并如[首次启动和入门](#first-start)所述创建所有者。
+4. 用 `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root` 获取一次性安装代码，其中 `$root` 为 `C:\ProgramData\ProAnima\Arkvory`。打开该命令输出的控制台地址，并如[首次启动和入门](#first-start)所述创建所有者。
 
 安装根目录 `C:\ProgramData\ProAnima\Arkvory` 在无继承的情况下向 SYSTEM、Administrators 和安装用户授予访问权限，因为 Docker Desktop 使用此用户的令牌读取绑定挂载。对于 Compose，请勿以提升权限运行安装程序。
 

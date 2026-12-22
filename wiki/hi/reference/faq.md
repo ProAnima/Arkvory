@@ -41,7 +41,7 @@ PostgreSQL, हर इंस्टॉलेशन के लिए एक डे
 
 ### मैं कैसे देखूँ कि कौन-सा संस्करण इंस्टॉल है? {#version}
 
-कंसोल में [[ui:updates]] खोलें: [[ui:updateCurrent]] इसे दिखाता है। सर्वर पर `arkvory status --root <installation root>` चलाएँ और `current` पढ़ें; Windows पर ग्राफ़िकल इंस्टॉलर के साथ, elevated PowerShell में `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` चलाएँ। व्यवस्थापक `GET /api/v1/system/updates` भी कॉल कर सकता है, जो `currentVersion` लौटाता है। `arkvoryctl --version` कमांड क्लाइंट का संस्करण दिखाता है, सर्वर का नहीं।
+कंसोल में [[ui:updates]] खोलें: [[ui:updateCurrent]] इसे दिखाता है। सर्वर पर `arkvory status --root <installation root>` चलाएँ और `current` पढ़ें; Windows पर ग्राफ़िकल इंस्टॉलर के साथ, elevated PowerShell में `& 'C:\Program Files\Arkvory\arkvory.ps1' status --root 'C:\ProgramData\ProAnima\Arkvory'` चलाएँ। व्यवस्थापक `GET /api/v1/system/updates` भी कॉल कर सकता है, जो `currentVersion` लौटाता है। `arkvoryctl --version` कमांड क्लाइंट का संस्करण दिखाता है, सर्वर का नहीं।
 
 ### मैं स्वचालित अपडेट कैसे चालू करूँ? {#automatic-updates}
 

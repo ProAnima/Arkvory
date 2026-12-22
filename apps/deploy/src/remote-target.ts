@@ -100,7 +100,8 @@ ${protectedStage}`),
 /**
  * Windows: the uploaded installer is copied into a new file of the protected stage, hashed there
  * and run from there while this script holds it open for reading only; the copy is removed on
- * every path (removeRemoteStage removes what an interrupted connection leaves).
+ * every path (removeRemoteStage removes what an interrupted connection leaves). ProAnima Setup
+ * (ADR 0099) installs with `--silent`; the owner comes afterwards from ownerScript.
  */
 export function installCommand(target: RemoteTarget, path: string, hash: string) {
   if (!/^[a-f0-9]{64}$/.test(hash)) throw new RemoteError('checksum');
@@ -122,7 +123,7 @@ $held=[IO.File]::Open($verified,'Open','Read','Read')
 try {
 $digest=-join ([Security.Cryptography.SHA256]::Create().ComputeHash($held) | ForEach-Object { $_.ToString('x2') })
 if ($digest -eq ${ps(hash)}) {
-$p=Start-Process -FilePath $verified -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -WindowStyle Hidden -Wait -PassThru
+$p=Start-Process -FilePath $verified -ArgumentList '--silent' -WindowStyle Hidden -Wait -PassThru
 $code=$p.ExitCode
 }
 } finally { $held.Dispose() }

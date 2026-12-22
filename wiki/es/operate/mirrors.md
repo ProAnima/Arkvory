@@ -57,7 +57,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' configure --root $root `
+& 'C:\Program Files\Arkvory\arkvory.ps1' configure --root $root `
   --mirror releases --mirror-upstream https://arkvory.example `
   --mirror-token-file C:\secure\mirror-releases.key
 ```

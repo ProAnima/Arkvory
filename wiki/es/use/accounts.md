@@ -24,7 +24,7 @@ Hay tres cosas que es fácil pasar por alto:
 
 ## El propietario y la clave de recuperación {#owner}
 
-La primera cuenta es la del propietario, que es administrador. La crea el asistente de instalación de Windows. En Linux y Docker se crea en la consola con un código de instalación de un solo uso de `arkvory owner-code`, como describe [La consola web](../guide/console#the-first-owner).
+La primera cuenta es la del propietario, que es administrador. Usted la crea en la consola con un código de instalación de un solo uso. El instalador gráfico de Windows emite el código y abre la consola con él; en los demás casos lo muestra el comando `arkvory owner-code`, como describe [La consola web](../guide/console#the-first-owner).
 
 El propietario es miembro del grupo `arkvory-owners`, que tiene acceso de escritura al repositorio `releases`. Para cualquier otro repositorio, conceda usted mismo el acceso a un grupo. Consulte [Grupos y acceso a los repositorios](#groups).
 

@@ -241,7 +241,7 @@ Docker Desktop은 워크스테이션에서 평가용으로만 사용하세요. D
 
    매개변수 `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates`, `-Pin`은 [Windows](./windows#install-with-powershell-and-an-existing-postgresql)에 설명되어 있습니다. `-Root`와 `-Artifact`는 절대 경로로 지정하세요.
 
-4. `http://127.0.0.1:8080/console/#onboarding`을 열고, `C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt`에서 복구 키를 읽은 다음, [최초 시작과 시작하기](#first-start)에 설명된 대로 소유자를 만드세요.
+4. `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`로 일회용 설치 코드를 받으세요. 여기서 `$root`는 `C:\ProgramData\ProAnima\Arkvory`입니다. 명령이 출력하는 콘솔 주소를 열고 [최초 시작과 시작하기](#first-start)에 설명된 대로 소유자를 만드세요.
 
 설치 루트 `C:\ProgramData\ProAnima\Arkvory`는 상속 없이 SYSTEM, Administrators, 설치한 사용자에게 접근 권한을 부여합니다. Docker Desktop이 이 사용자의 토큰으로 바인드 마운트를 읽기 때문입니다. Compose에서는 설치 프로그램을 관리자 권한으로 실행하지 마세요.
 

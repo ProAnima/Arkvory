@@ -144,7 +144,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - 허브나 GitHub의 릴리스는 서명이 내장 키와 일치하고 SHA-256 값이 매니페스트와 일치할 때만 설치됩니다. 잘못된 서명은 오류이며, 업데이터는 다른 출처를 찾지 않습니다.
 - 개인 서명 키는 유지 관리자에게 남아 있으며 서버에 절대 있지 않습니다. 릴리스는 키 교체를 위해 이전 공개 키와 새 공개 키를 함께 담을 수 있습니다.
 - `--artifact`로 전달하는 로컬 폴더는 직접 선택한 것입니다. 그 안의 서명 파일은 있을 때 확인됩니다.
-- 그래픽 설치 프로그램과 `.deb` 및 `.rpm` 패키지는 아직 게시자 인증서로 서명되지 않았습니다. Windows는 게시자를 알 수 없음으로 표시합니다. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)에서만 다운로드하고 SHA-256 값을 `release-checksums.json`과 비교하세요.
+- Windows 설치 프로그램과 `.deb` 및 `.rpm` 패키지는 게시자 인증서로 서명되어 있지 않습니다. Windows는 게시자를 알 수 없음으로 표시하며, 설치 프로그램이 시작되기 전에 SmartScreen이 경고할 수 있습니다. [GitHub Releases](https://github.com/ProAnima/Arkvory/releases)에서만 다운로드하고 SHA-256 값을 같은 릴리스의 `native-win32.json` 또는 `native-linux.json`과 비교하세요.
 - 데이터베이스 스키마를 변경하는 릴리스는 서버가 새 백업을 만들고 검증한 후에만 설치됩니다. [업데이트](../install/updates)를 참조하세요.
 
 ## Arkvory가 불러오는 코드 {#code-loading}

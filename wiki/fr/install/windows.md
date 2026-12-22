@@ -20,13 +20,18 @@ Il existe trois façons d’exécuter Arkvory sous Windows :
 ## Installer avec le programme d’installation graphique {#install-with-the-graphical-installer}
 
 1. Téléchargez `Arkvory-Setup-x64.exe` depuis [GitHub Releases](https://github.com/ProAnima/Arkvory/releases).
-2. Exécutez le fichier et confirmez l’invite du contrôle de compte d’utilisateur (UAC).
-3. Sélectionnez l’anglais ou le russe, les deux langues du programme d’installation, et acceptez la licence.
-4. Saisissez le compte propriétaire. Le nom compte de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou tiret bas. Le mot de passe compte de 12 à 128 caractères.
-5. Patientez pendant que le programme prépare la base de données, les services et le compte propriétaire.
-6. Sur la dernière page, laissez cochée l’option **Open Arkvory and finish onboarding** et cliquez sur **Finish**. La console s’ouvre à l’adresse `http://127.0.0.1:8080/console/#onboarding`.
+2. Exécutez le fichier. Le programme d’installation s’ouvre dans la langue de Windows. Sur sa première page, vous pouvez changer la langue et le thème ; il ne demande rien d’autre. Le lien de cette page ouvre les conditions de licence, que vous acceptez en installant.
+3. Cliquez sur **Installer** et confirmez l’invite du contrôle de compte d’utilisateur (UAC).
+4. Patientez pendant que le programme prépare la base de données et les services. Sa dernière étape émet un code d’installation à usage unique pour le compte propriétaire.
+5. Cliquez sur **Lancer Arkvory**. La console s’ouvre sur le formulaire du propriétaire, avec le code d’installation déjà rempli. Saisissez le nom et le mot de passe du propriétaire, puis sélectionnez **[[ui:welcomeCreate]]**. Le nom compte de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou tiret bas. Le mot de passe compte de 12 à 128 caractères.
 
-Le programme d’installation crée aussi deux raccourcis dans le menu Démarrer : **Arkvory** (la console) et **API and CLI** (la page d’aide de la console).
+Le programme d’installation n’est pas signé avec un certificat d’éditeur. Windows affiche l’éditeur comme inconnu, et SmartScreen peut afficher un avertissement avant le démarrage du programme. Avant d’exécuter le fichier, comparez son SHA-256 avec la valeur de `native-win32.json` de la même version.
+
+Seul le compte Windows qui a exécuté le programme d’installation peut lire le code d’installation. Le code est valable 24 heures, une seule fois, et seulement tant qu’il n’existe aucun compte. D’ici là, **Arkvory** dans le menu Démarrer ouvre aussi le formulaire du propriétaire avec le code. Après 24 heures, émettez un nouveau code avec la commande `owner-code` (voir [Installer avec PowerShell](#install-with-powershell-and-an-existing-postgresql)).
+
+Le programme d’installation crée aussi deux raccourcis dans le menu Démarrer : **Arkvory** (la console) et **Arkvory API and CLI** (la page d’aide de la console).
+
+Une installation faite par le programme d’installation d’une version antérieure est mise à jour sur place. Elle conserve son dossier `C:\Program Files\ProAnima\Arkvory`, ses services, ses données et ses paramètres, et reçoit le nouveau programme de désinstallation.
 
 Si le programme d’installation signale que l’environnement d’exécution Microsoft nécessite un redémarrage, redémarrez Windows et relancez-le. Les données Arkvory existantes sont conservées.
 
@@ -41,16 +46,18 @@ Pour un déploiement automatisé, placez le compte propriétaire dans un fichier
 ```
 
 ```powershell
-.\Arkvory-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /OWNERFILE="C:\secure\owner.json"
+.\Arkvory-Setup-x64.exe --silent --owner-file C:\secure\owner.json
 ```
 
-Le programme d’installation supprime le fichier du propriétaire après avoir créé le compte. Ne transmettez jamais un mot de passe comme argument de commande. Sans `/OWNERFILE`, créez le propriétaire plus tard dans la console avec la clé de récupération. Le programme se termine avec un code non nul si la configuration n’a pas abouti. N’exécutez pas le programme d’installation pendant qu’une mise à jour est en cours.
+Le programme d’installation supprime le fichier du propriétaire après avoir créé le compte. Ne transmettez jamais un mot de passe comme argument de commande. Sans `--owner-file`, créez le propriétaire plus tard avec un code d’installation obtenu par la commande `owner-code`. Le programme se termine avec un code non nul si la configuration n’a pas abouti ; la raison figure dans son journal. N’exécutez pas le programme d’installation pendant qu’une mise à jour est en cours.
+
+Les scripts écrits pour des versions antérieures peuvent conserver `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. Le commutateur `/OWNERFILE=` ne fonctionne plus : utilisez `--owner-file`.
 
 ## Ce que crée le programme d’installation graphique {#what-the-graphical-installer-creates}
 
 | Élément                            | Emplacement ou valeur                                                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Fichiers du programme              | `C:\Program Files\ProAnima\Arkvory`                                                                                                                    |
+| Fichiers du programme              | `C:\Program Files\Arkvory` (une mise à jour d’une version antérieure conserve `C:\Program Files\ProAnima\Arkvory`)                                     |
 | Données, configuration et journaux | `C:\ProgramData\ProAnima\Arkvory` (la racine d’installation)                                                                                           |
 | Base de données                    | PostgreSQL 18.7 dans `database\` de la racine, sur `127.0.0.1`, au premier port libre de 45329-45348, exclu des ports que Windows réserve au démarrage |
 | Console                            | `http://127.0.0.1:8080/console/`                                                                                                                       |
@@ -109,7 +116,7 @@ Si PowerShell bloque les scripts, exécutez `powershell -ExecutionPolicy Bypass 
 
 Indiquez `-Root`, `-Config` et `-Artifact` sous forme de chemins absolus, par exemple `-Artifact $PWD.Path`.
 
-Le script ne crée pas de compte propriétaire. Dans un PowerShell administrateur, exécutez `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. La commande affiche un code d’installation à usage unique et une adresse de la console qui le contient déjà. Ouvrez l’adresse sur le serveur, saisissez le nom et le mot de passe du propriétaire, puis sélectionnez **[[ui:welcomeCreate]]**. Le code est valable 24 heures, une seule fois, et seulement tant qu’il n’existe aucun compte.
+Le script ne crée pas de compte propriétaire. Dans un PowerShell administrateur, exécutez `& 'C:\Program Files\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`. La commande affiche un code d’installation à usage unique et une adresse de la console qui le contient déjà. Ouvrez l’adresse sur le serveur, saisissez le nom et le mot de passe du propriétaire, puis sélectionnez **[[ui:welcomeCreate]]**. Le code est valable 24 heures, une seule fois, et seulement tant qu’il n’existe aucun compte.
 
 ## Gérer les services {#manage-the-services}
 
@@ -124,7 +131,7 @@ La commande de gestion nécessite un PowerShell avec élévation de privilèges,
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
 # Programme d’installation graphique
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' status --root $root
+& 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # Installation par script
 & "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
@@ -149,11 +156,11 @@ Relancer le programme d’installation graphique rétablit le type de démarrage
 | `database\`                | Journaux du service de base de données (`arkvory-database*.log`)                                                                            |
 | `bootstrap.log`            | Sortie de l’étape de configuration du programme d’installation graphique                                                                    |
 
-Le programme d’installation écrit aussi son propre journal dans le dossier temporaire de l’utilisateur qui l’a exécuté. L’API et le processus de traitement écrivent un enregistrement JSON par ligne. Voir [Supervision](../operate/monitoring).
+Le programme d’installation écrit son propre journal dans `%TEMP%\arkvory-setup.log` de l’utilisateur qui l’a exécuté. Le code d’installation n’y est jamais écrit. L’API et le processus de traitement écrivent un enregistrement JSON par ligne. Voir [Supervision](../operate/monitoring).
 
 ## Désinstallation {#uninstall}
 
-Ouvrez **Paramètres > Applications**, sélectionnez **ProAnima Arkvory** et cliquez sur **Désinstaller**. Le programme de désinstallation :
+Ouvrez **Paramètres > Applications**, sélectionnez **Arkvory** et cliquez sur **Désinstaller**. Le programme de désinstallation :
 
 1. Supprime la tâche `ProAnimaArkvoryUpdate`.
 2. Arrête et supprime `Arkvorybackup`, `Arkvoryworker`, `Arkvoryapi` et `Arkvorydatabase`.
@@ -161,6 +168,8 @@ Ouvrez **Paramètres > Applications**, sélectionnez **ProAnima Arkvory** et cli
 4. Supprime les fichiers du programme.
 
 Il **conserve** volontairement `C:\ProgramData\ProAnima\Arkvory` : la base de données, tous les fichiers, la configuration et la clé de récupération. Il ne touche jamais au stockage des sauvegardes. Si vous exécutez plus tard le programme d’installation de la même version ou d’une version plus récente, il reprend avec les données conservées. Pour supprimer les données, faites d’abord une sauvegarde, puis supprimez vous-même le dossier.
+
+Pour désinstaller sans fenêtre, exécutez `& 'C:\Program Files\Arkvory\uninstall.exe' --uninstall --silent` dans un PowerShell avec élévation de privilèges.
 
 Une installation par script n’a pas de programme de désinstallation. Pour supprimer ses services, exécutez ceci dans un PowerShell avec élévation de privilèges :
 
@@ -192,7 +201,7 @@ Docker Desktop est l’application d’un utilisateur donné. Ses conteneurs ne 
 Pour terminer une installation interrompue sans supprimer de données :
 
 ```powershell
-& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
+& 'C:\Program Files\Arkvory\arkvory.ps1' finish-install --root C:\ProgramData\ProAnima\Arkvory
 ```
 
 D’autres conseils figurent dans [Dépannage](../operate/troubleshooting).

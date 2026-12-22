@@ -114,7 +114,7 @@ Las versiones antiguas de `releases/` no se eliminan automáticamente. Tras una 
 
 El instalador crea `config/bootstrap-token.txt`. Este archivo contiene la **clave de recuperación**: una clave con derechos de administrador. Solo root o el grupo Administradores pueden leerlo.
 
-- Úsela una vez para crear la primera cuenta de propietario si el instalador no la creó. La consola la solicita en el primer inicio.
+- Nunca la introduce en el navegador. El primer propietario se crea con un código de instalación de un solo uso que emite el instalador o el comando `arkvory owner-code`.
 - Las herramientas de instalación la leen en el servidor: la creación del propietario, `arkvory configure --backup-vault`, la comprobación de la copia de seguridad tras una actualización y la copia de seguridad previa a un cambio del esquema de la base de datos. **No elimine este archivo.**
 - No la copie en clientes, sistemas de CI ni scripts. Para el trabajo diario, cree cuentas de usuario y claves de servicio con derechos limitados. Consulte [Cuentas y acceso](../use/accounts).
 

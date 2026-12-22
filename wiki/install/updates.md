@@ -201,7 +201,7 @@ A server without internet access cannot check for releases. The page [[ui:update
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 The updater checks the SHA-256 of the archive against the manifest. It checks the signature only when `arkvory-release.json.sig` is next to the manifest. A local directory is your own choice, so the update does not require the signature. Without it, the comparison of the kit with `release-checksums.json` in step 1 is your only proof of origin. The same rules for a schema change apply: you need a verified backup first.
@@ -212,7 +212,7 @@ A native package or `Arkvory-Setup-x64.exe` carries its release and needs no int
 
 ### Windows {#platform-windows}
 
-Run a newer `Arkvory-Setup-x64.exe` over the installed one. Setup finds the data and does not ask for the owner again. It updates the programs, the services and the database release in the same way as an update from the console. Setup of an older version is refused, and Setup of the same version repairs the services. Do not start Setup while an update is running. The installer is available in English and Russian only. You can also update from the console or with the command.
+Run a newer `Arkvory-Setup-x64.exe` over the installed one. Setup finds the data and keeps the accounts. It updates the programs, the services and the database release in the same way as an update from the console. Setup of an older version is refused, and Setup of the same version repairs the services. Do not start Setup while an update is running. You can also update from the console or with the command.
 
 ### Linux packages {#platform-linux}
 

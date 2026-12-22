@@ -201,7 +201,7 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
    ```
 
    ```powershell
-   & 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
+   & 'C:\Program Files\Arkvory\arkvory.ps1' update --root C:\ProgramData\ProAnima\Arkvory --artifact D:\release
    ```
 
 更新程序根据清单检查归档的 SHA-256。只有当 `arkvory-release.json.sig` 位于清单旁边时，它才检查签名。本地目录是您自己的选择，因此更新不要求签名。没有签名时，第 1 步中将套件与 `release-checksums.json` 比较是您对来源的唯一证明。架构更改的规则同样适用：您需要先有一份经过验证的备份。
@@ -212,7 +212,7 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
 
 ### Windows {#platform-windows}
 
-在已安装的版本之上运行较新的 `Arkvory-Setup-x64.exe`。安装程序会找到数据，不会再次询问所有者。它以与从控制台更新相同的方式更新程序、服务和数据库发行版。较旧版本的安装程序会被拒绝，相同版本的安装程序会修复服务。更新运行时不要启动安装程序。安装程序仅提供英语和俄语版本。您也可以从控制台或使用命令更新。
+在已安装的版本之上运行较新的 `Arkvory-Setup-x64.exe`。安装程序会找到数据并保留账户。它以与从控制台更新相同的方式更新程序、服务和数据库发行版。较旧版本的安装程序会被拒绝，相同版本的安装程序会修复服务。更新运行时不要启动安装程序。您也可以从控制台或使用命令更新。
 
 ### Linux 软件包 {#platform-linux}
 
