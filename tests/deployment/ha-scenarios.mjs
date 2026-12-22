@@ -483,6 +483,50 @@ export const fencingFailure = {
   },
 };
 
+/**
+ * Holds the worker down for 20 s when it starts, behind a unit of the stand, so that a Pacemaker
+ * monitor (every 15 s) sees it stopped during the update. By chance one update in a dozen was
+ * caught that way: Pacemaker then restarted a healthy group while the installer was finishing,
+ * and the node ended fenced (ADR 0072, addendum 2026-12-22). The files are under /run: they are
+ * never copied to the volume and do not outlive a restart. Returns what removes them.
+ */
+async function holdWorker(node) {
+  const units = '/run/systemd/system';
+  const dropIn = `${units}/arkvory-worker.service.d`;
+  await node.shell.exec(
+    `mkdir -p ${dropIn} && ` +
+      `printf '[Service]\\nType=oneshot\\nExecStart=/bin/sleep 20\\n' > ${units}/stand-hold.service && ` +
+      `printf '[Unit]\\nWants=stand-hold.service\\nAfter=stand-hold.service\\n' > ${dropIn}/90-stand.conf && ` +
+      'systemctl daemon-reload',
+  );
+  return () =>
+    node.shell.exec(
+      `rm -f ${units}/stand-hold.service ${dropIn}/90-stand.conf && systemctl daemon-reload`,
+    );
+}
+
+/** An update that a monitor caught midway leaves the group running: Pacemaker restarts nothing. */
+async function updateUnderMonitor(primary) {
+  const since = (await primary.shell.exec('date +%s')).trim();
+  const release = await holdWorker(primary);
+  try {
+    await dpkg(primary, '-i /stand/next.deb');
+  } finally {
+    await release();
+  }
+  await primary.shell.exec('crm_resource --wait --timeout 120s');
+  const events = await primary.shell.exec(
+    `journalctl -u pacemaker --since @${since} --no-pager -o short-precise | grep -E 'not running|stop operation' || true`,
+  );
+  step(`Pacemaker during the update:\n${events}`);
+  assert.ok(
+    /monitor operation for arkvory-worker on \S+: not running/.test(events),
+    'a monitor saw the worker stopped during the update',
+  );
+  assert.ok(!/stop operation/.test(events), 'Pacemaker stops nothing after an update');
+  await primary.shell.exec('systemctl is-active arkvory-update.timer');
+}
+
 export const updateAndSwitchover = {
   name: 'release update in the cluster, then a planned switchover',
   async run({ cluster, api, next }) {
@@ -493,7 +537,7 @@ export const updateAndSwitchover = {
     for (const node of cluster.data) await node.shell.copy(next.path, '/stand/next.deb');
     // Standby nodes only take the package files: the release lives on the volume.
     for (const node of await standbys(cluster)) await dpkg(node, '-i /stand/next.deb');
-    await dpkg(primary, '-i /stand/next.deb');
+    await updateUnderMonitor(primary);
     const installation = JSON.parse(await primary.shell.exec(`cat ${ROOT}/installation.json`));
     assert.equal(installation.current.version, next.version);
     const managed = await primary.shell.tryExec(
@@ -501,8 +545,10 @@ export const updateAndSwitchover = {
     );
     assert.ok(!managed.ok || !managed.output.includes('false'), 'Pacemaker manages Arkvory again');
     const [target] = await standbys(cluster);
+    const boot = await bootId(primary);
     await primary.shell.exec(`arkvory cluster-switchover --root ${ROOT} --to ${target.name}`);
     assert.equal((await active(cluster)).name, target.name);
+    assert.equal(await bootId(primary), boot, 'a planned switchover restarts no server');
     await writes(api, 201);
     await settle(api, kept);
   },

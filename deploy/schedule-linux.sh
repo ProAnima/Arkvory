@@ -31,5 +31,6 @@ Persistent=true
 WantedBy=timers.target
 EOF
 systemctl daemon-reload
-# On an HA node Pacemaker owns autostart (ADR 0072): start only.
-if [ -f /etc/proanima-arkvory/cluster.json ]; then systemctl start arkvory-update.timer; else systemctl enable --now arkvory-update.timer; fi
+# On an HA node only Pacemaker starts and stops the timer (ADR 0072). A start from here while it
+# stops the timer keeps that stop waiting until it times out, and the node is fenced.
+if [ ! -f /etc/proanima-arkvory/cluster.json ]; then systemctl enable --now arkvory-update.timer; fi

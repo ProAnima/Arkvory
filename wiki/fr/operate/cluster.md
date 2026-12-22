@@ -179,7 +179,7 @@ Lorsque les écritures s’arrêtent, une bannière l’indique sur chaque écra
 
 ### Mises à jour {#updates}
 
-Installez un nouveau paquet sur chaque serveur de données. Sur les serveurs de secours, le paquet ne remplace que les fichiers du programme, car la version se trouve sur le volume. Sur le serveur actif, le paquet applique la version : Arkvory dit à Pacemaker de laisser le groupe tranquille, arrête les services, migre, les démarre, attend qu’ils soient prêts et rend le groupe. Les mises à jour automatiques fonctionnent de la même façon sur le serveur actif. Si la mise à jour et son retour arrière échouent tous deux, le groupe reste non géré et Pacemaker ne bascule pas : corrigez la cause, puis exécutez `pcs resource cleanup arkvory` et `pcs resource manage arkvory`.
+Installez un nouveau paquet sur chaque serveur de données. Sur les serveurs de secours, le paquet ne remplace que les fichiers du programme, car la version se trouve sur le volume. Sur le serveur actif, le paquet applique la version : Arkvory dit à Pacemaker de laisser le groupe tranquille, arrête les services, migre, les démarre, attend qu’ils soient prêts et rend le groupe. Les mises à jour automatiques fonctionnent de la même façon sur le serveur actif. Si la mise à jour et son retour arrière échouent tous deux, le groupe reste non géré et Pacemaker ne bascule pas : corrigez la cause, puis exécutez `pcs resource refresh arkvory && crm_resource --wait` et `pcs resource manage arkvory`.
 
 Ne démarrez pas et n’arrêtez pas les services Arkvory avec `systemctl` sur un serveur du cluster. Pacemaker y verrait une panne. Utilisez `pcs resource disable arkvory` et `pcs resource enable arkvory` pour un arrêt planifié de tout le service.
 

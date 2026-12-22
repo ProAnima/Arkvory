@@ -179,7 +179,7 @@ Arkvory 集群在站点中的某台服务器故障时仍能继续工作。两到
 
 ### 更新 {#updates}
 
-在每台数据服务器上安装新软件包。在备用服务器上，软件包只替换程序文件，因为发布版本位于卷上。在活动服务器上，软件包会应用该发布版本：Arkvory 通知 Pacemaker 不要动这个组，停止服务，迁移，启动服务，等待它们就绪，然后把组交还。自动更新在活动服务器上的工作方式相同。如果更新及其回滚都失败，该组会保持非托管状态，Pacemaker 不会进行故障切换：请先排除原因，然后运行 `pcs resource cleanup arkvory` 和 `pcs resource manage arkvory`。
+在每台数据服务器上安装新软件包。在备用服务器上，软件包只替换程序文件，因为发布版本位于卷上。在活动服务器上，软件包会应用该发布版本：Arkvory 通知 Pacemaker 不要动这个组，停止服务，迁移，启动服务，等待它们就绪，然后把组交还。自动更新在活动服务器上的工作方式相同。如果更新及其回滚都失败，该组会保持非托管状态，Pacemaker 不会进行故障切换：请先排除原因，然后运行 `pcs resource refresh arkvory && crm_resource --wait` 和 `pcs resource manage arkvory`。
 
 不要在集群服务器上用 `systemctl` 启动或停止 Arkvory 服务。Pacemaker 会把这当作故障。需要有计划地停止整个服务时，请使用 `pcs resource disable arkvory` 和 `pcs resource enable arkvory`。
 
