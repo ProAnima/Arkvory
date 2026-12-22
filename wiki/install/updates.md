@@ -123,6 +123,7 @@ When no update was in progress (the journal is complete or missing) and the proc
 4. Run `arkvory recover --root <root>`. It moves in the direction the journal allows:
    - For the same schema, before migration or when the journal records a rollback in progress, it restores the previous release.
    - For a schema change with migration under way or complete, it repeats the migration and starts the new release.
+   - For a [Node.js update](#node-runtime), it restores the previous Node.js.
 5. Check that the services are ready and that a test download works. Start the timer again: `sudo systemctl start arkvory-update.timer`, or `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 If the console request that started the update is still stored, `arkvory updates-reset --root <root>` removes it. Run it only after you have checked the state. It does not remove the lock.
@@ -214,11 +215,11 @@ A native package or `Arkvory-Setup-x64.exe` carries its release and needs no int
 
 ### Windows {#platform-windows}
 
-Run a newer `Arkvory-Setup-x64.exe` over the installed one. Setup finds the data and keeps the accounts. It updates the programs, the services and the database release in the same way as an update from the console. Setup of an older version is refused, and Setup of the same version repairs the services. Do not start Setup while an update is running. You can also update from the console or with the command.
+Run a newer `Arkvory-Setup-x64.exe` over the installed one. Setup finds the data and keeps the accounts. It updates the programs, the services and the database release in the same way as an update from the console. Setup of an older version is refused, and Setup of the same version repairs the services. Do not start Setup while an update is running. You can also update from the console or with the command. A newer Setup also brings its [Node.js](#node-runtime).
 
 ### Linux packages {#platform-linux}
 
-Download the newer package from the release page and install it like the first one: `sudo apt install ./Arkvory-amd64.deb` or `sudo dnf install ./Arkvory-x86_64.rpm`. There is no apt or dnf repository, so `apt upgrade` and `dnf upgrade` do not find new versions. The configuration step of the package runs the same update as the command, with the release inside the package. The running services keep serving until the switch.
+Download the newer package from the release page and install it like the first one: `sudo apt install ./Arkvory-amd64.deb` or `sudo dnf install ./Arkvory-x86_64.rpm`. There is no apt or dnf repository, so `apt upgrade` and `dnf upgrade` do not find new versions. The configuration step of the package runs the same update as the command, with the release inside the package. The running services keep serving until the switch. A newer package also brings its [Node.js](#node-runtime).
 
 If the update is refused, for example because a schema change needs a backup that does not exist, the old version keeps running and the configuration step fails. Fix the cause, then repeat the step with `sudo dpkg --configure -a` on Debian and Ubuntu, or by installing the same package again on RPM systems.
 
@@ -226,17 +227,65 @@ After an update from the console, the version shown by the package manager can b
 
 ### Script installation {#platform-script}
 
-A script installation has no `arkvory` command. Update from the console, or run `manage.mjs update` with the Node.js of the installation. See [Configuration](./configuration#lifecycle-commands).
+A script installation has no `arkvory` command. Update from the console, or run `manage.mjs update` with the Node.js of the installation. See [Configuration](./configuration#lifecycle-commands). An update does not replace the Node.js of the installation: run [`runtime-update`](#node-runtime) after it.
 
 ### Docker Compose {#platform-compose}
 
 Update from the console or with `manage.mjs update`. The updater builds the image of the new version, replaces the `backup`, `worker` and `api` containers and keeps the volumes. A Compose installation without `root` needs a scheduled `updates-poll`. See [Docker Compose](./docker#updates-compose).
 
+## Node.js of an installation {#node-runtime}
+
+Arkvory runs on its own copy of Node.js inside the installation. Security fixes of Node.js reach your server only when this copy is replaced. How that happens depends on the installation:
+
+| Installation                                                     | How it gets a new Node.js                                                                                                                       |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linux package                                                    | A newer package replaces it by itself, right after it has installed the release                                                                 |
+| Windows, graphical installer                                     | A newer Setup does the same                                                                                                                     |
+| Either of them after an update from the console or with `update` | Run `runtime-update`, or install the package or Setup of the running version once more                                                          |
+| Script installation                                              | Run `runtime-update` after the update                                                                                                           |
+| Docker Compose                                                   | The containers get it with the new image. The updater on the host has its own Node.js: run `runtime-update` for it. The containers keep running |
+| [Cluster](../operate/cluster)                                    | As with the Linux package, on the active server. The copy lives on the volume, so the standby servers need nothing more                         |
+
+`arkvory status --root <root>` and the log of an update warn you while the installed Node.js is older than the one the release ships.
+
+### Run the command {#runtime-update}
+
+The command stops the services for a short time. Run it in a maintenance window:
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory
+```
+
+```powershell
+& 'C:\Program Files\Arkvory\arkvory.ps1' runtime-update --root C:\ProgramData\ProAnima\Arkvory
+```
+
+It downloads the version that the installed release names from `nodejs.org` and checks the SHA-256. This is the only time Arkvory contacts `nodejs.org` after the installation. In a script installation and in Compose, run it as `manage.mjs runtime-update`: see [Configuration](./configuration#lifecycle-commands).
+
+On a server without internet access the download fails and the command prints the address of the file. Download that file on another computer, copy it to the server and pass its absolute path. A file with another SHA-256 is refused:
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory --archive /media/node-v24.24.0-linux-x64.tar.xz
+```
+
+### What it does and how it fails {#runtime-steps}
+
+1. While the services keep running, it checks the new file and starts it once on this server. If that fails, nothing has changed.
+2. It stops the backup agent, the worker and the API, replaces the file, starts the services and waits until they are ready.
+3. If they do not become ready, it puts the previous Node.js back, starts the services on it and reports `Node.js update failed; previous Node.js restored`.
+
+A package and Setup do the same, so with a newer Node.js the services stop a second time after the release. If this step fails, the new release stays and runs on the previous Node.js, and the package or Setup reports an error. Fix the cause and install the same package or Setup again: the release stays as it is, and this step runs again.
+
+- The file keeps its place, so services and scheduled commands need no change. The directory `runtime/node-v…` of a script installation therefore keeps the version of the first installation in its name. `node --version` shows the real one.
+- On Linux the database service of a package, and `arkvory-replica` in a cluster, restart in the same stop. On Windows the database service takes the new Node.js at its next start, for example when the server restarts.
+- An older version is never installed, and a move to another major version is refused.
+- If the services run on a Node.js outside the `runtime` directory, the command refuses, and a package or Setup leaves it alone with a warning. Update it yourself.
+
 ## After the update {#after}
 
 - Check `arkvory status --root <root>` and sign in to the console.
 - Delete versions you no longer need from `releases/`. Keep the current version and the previous one named in `journal.json`. Old versions, download files and staging are never deleted by the updater.
-- An update does not upgrade the Node.js of a script installation, the PostgreSQL programs, the operating system or the container engine. Update them separately. A change of the PostgreSQL major version is a migration of its own: back up first.
+- An update does not upgrade the PostgreSQL programs, the operating system or the container engine. Update them separately. Whether it brings a new Node.js depends on the installation: see [Node.js of an installation](#node-runtime). A change of the PostgreSQL major version is a migration of its own: back up first.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -249,6 +298,8 @@ Update from the console or with `manage.mjs update`. The updater builds the imag
 | The update failed                                                        | Read `journal.json`, the updater log and the service logs before you try again                                                                                                                                                       |
 | Manual recovery is required                                              | Follow [Recover an interrupted update](#recover-update)                                                                                                                                                                              |
 | The settings changed while the request was waiting                       | Refresh the page and send the request again                                                                                                                                                                                          |
+| `Node.js … is older than …`                                              | Run `runtime-update` in a maintenance window. See [Node.js of an installation](#node-runtime)                                                                                                                                        |
+| `Node.js update failed; previous Node.js restored`                       | The services run on the previous Node.js. Read the service logs, then try again. See [Node.js of an installation](#node-runtime)                                                                                                     |
 | `Installation is locked`                                                 | Another operation runs, or one crashed. See [Recover an interrupted update](#recover-update)                                                                                                                                         |
 | `Interrupted deployment; use recover after inspecting journal.json`      | An earlier update did not finish. Recover first                                                                                                                                                                                      |
 | `Downgrades are forbidden`                                               | The version is not newer than the installed one                                                                                                                                                                                      |

@@ -42,6 +42,8 @@ Bei einer nativen Linux-Installation gehören `runtime.json` und `keys.json` `ro
 | Windows, grafischer Installer | In einer PowerShell mit erhöhten Rechten: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                  |
 | Skriptinstallation, Compose   | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Unter Windows verwenden Sie `runtime\node-v24.24.0-win-x64\node.exe` |
 
+In einer Skriptinstallation ist das Verzeichnis `runtime/node-v…` nach der Version der ersten Installation benannt und behält diesen Namen nach einem [Node.js-Update](./updates#node-runtime).
+
 `arkvory help` listet die Befehle ohne besondere Rechte auf. Die Beispiele auf dieser Seite verwenden die Kurzform `arkvory <command>`.
 
 | Befehl                                           | Verwendung                                                                                                                            |
@@ -50,6 +52,7 @@ Bei einer nativen Linux-Installation gehören `runtime.json` und `keys.json` `ro
 | `configure`                                      | Ändert eine Richtlinie. Siehe [Der Befehl configure](#configure-command)                                                              |
 | `update`                                         | Installiert jetzt ein neueres stabiles Release. Siehe [Updates](./updates)                                                            |
 | `upgrade`                                        | Installiert ein Release, das das Datenbankschema ändert, mit einem eigenen Backup-Nachweis. Siehe [Updates](./updates#manual-upgrade) |
+| `runtime-update`                                 | Ersetzt das Node.js der Installation durch die Version des Release. Siehe [Updates](./updates#node-runtime)                           |
 | `recover`                                        | Schließt ein unterbrochenes Update ab. Siehe [Updates](./updates#recover-update)                                                      |
 | `finish-install`                                 | Setzt eine unterbrochene Erstinstallation fort                                                                                        |
 | `updates-connect`                                | Verbindet die Konsole und den Update-Timer und registriert Dienste, die einer alten Installation fehlen                               |

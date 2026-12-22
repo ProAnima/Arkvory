@@ -23,6 +23,7 @@ const JOURNALED = new Set([
   'changes-reset',
   'updates-connect',
   'update',
+  'runtime-update',
   'recover',
   'upgrade',
   'apply-installer',

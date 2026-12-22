@@ -33,7 +33,7 @@ import {
 } from './module-store.js';
 import type { InstalledModule, ModuleSet } from './module-store.js';
 import { compareVersions } from './module-version.js';
-import { checkJournal } from './operations.js';
+import { checkJournal } from './journal.js';
 
 export async function installation(root: string): Promise<Installation> {
   return parseInstallation(await jsonFile(join(root, 'installation.json')));

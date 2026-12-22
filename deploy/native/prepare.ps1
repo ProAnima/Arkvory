@@ -7,7 +7,8 @@ $fresh = -not (Test-Path -LiteralPath (Join-Path $Root 'installation.json'))
 $protect = @{ Root = $Root }
 if ($fresh) { $protect.Create = @('runtime') }
 & (Join-Path $PSScriptRoot 'protect-windows.ps1') @protect
-# Existing installations keep their runtime and database major. Updates use the journalled updater.
+# Existing installations keep their database major. The journalled updater of apply.ps1 replaces
+# their Node.js once the new release runs (ADR 0101); nothing here touches a running one.
 if ($fresh) {
   # The Inno Setup installer of earlier releases wrote the owner's credentials to bootstrap.owner
   # (ADR 0033); ProAnima Setup never does (ADR 0099). A file of that name from before is removed

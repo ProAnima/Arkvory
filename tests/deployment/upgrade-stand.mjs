@@ -141,6 +141,9 @@ try {
     host.exec(['systemctl', 'show', 'arkvory-update.service', '-p', 'TimeoutStartUSec']),
     'TimeoutStartUSec=14h',
   );
+  // The package also brings its Node.js to the existing installation (ADR 0101).
+  const node = (path) => host.exec([path, '--version']);
+  assert.equal(node(`${root}/runtime/node`), node('/usr/lib/proanima-arkvory/node'));
   host.probe('ready', on);
   for (const item of kept)
     assert.equal(host.probe('content', { ...on, id: item.id }).sha256, item.sha256);

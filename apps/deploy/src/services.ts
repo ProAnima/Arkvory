@@ -132,6 +132,21 @@ export class Services implements BackupServiceControl {
         await command(join(this.root, `service/arkvory-${role}.exe`), ['stopwait']);
     }
   }
+  /**
+   * The services `stop` leaves running, the managed database and the replica state of a cluster
+   * node, run on the installation's Node.js too. After a switch they would keep the replaced file
+   * open, and needrestart (Ubuntu) would restart the database under a ready API as soon as the
+   * package is done. So a Node.js switch restarts them while API and worker are stopped (ADR 0101).
+   * Not on Windows: nothing restarts the database there, and it takes the new file at its next start.
+   */
+  async restartSupport(): Promise<void> {
+    if (this.state.mode !== 'systemd') return;
+    if (await databaseSettings(this.root))
+      await command('systemctl', ['restart', 'arkvory-database']);
+    // Only a cluster node has this unit; one the operator stopped stays stopped.
+    if (await exists('/etc/systemd/system/arkvory-replica.service'))
+      await command('systemctl', ['try-restart', 'arkvory-replica']);
+  }
   /** API and worker decide readiness; the agent starts afterwards and may fail on its own. */
   async start(release: Release): Promise<void> {
     if (this.state.mode === 'compose') {

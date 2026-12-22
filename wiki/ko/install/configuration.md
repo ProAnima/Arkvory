@@ -42,6 +42,8 @@ Arkvory에는 두 종류의 설정이 있습니다:
 | Windows, 그래픽 설치 프로그램 | 관리자 권한 PowerShell에서: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                               |
 | 스크립트 설치, Compose        | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows에서는 `runtime\node-v24.24.0-win-x64\node.exe`를 사용하세요 |
 
+스크립트 설치의 디렉터리 `runtime/node-v…`에는 처음 설치한 버전의 이름이 붙으며, [Node.js 업데이트](./updates#node-runtime) 후에도 그 이름이 유지됩니다.
+
 `arkvory help`는 특별한 권한 없이 명령을 나열합니다. 이 사이트의 예제에서는 짧은 형식 `arkvory <command>`를 사용합니다.
 
 | 명령                                             | 용도                                                                                                                             |
@@ -50,6 +52,7 @@ Arkvory에는 두 종류의 설정이 있습니다:
 | `configure`                                      | 정책을 변경합니다. [configure 명령](#configure-command)을 참조하세요                                                             |
 | `update`                                         | 더 새로운 안정 릴리스를 지금 설치합니다. [업데이트](./updates)를 참조하세요                                                      |
 | `upgrade`                                        | 데이터베이스 스키마를 변경하는 릴리스를 직접 만든 백업 기록과 함께 설치합니다. [업데이트](./updates#manual-upgrade)를 참조하세요 |
+| `runtime-update`                                 | 설치의 Node.js를 릴리스의 버전으로 교체합니다. [업데이트](./updates#node-runtime)를 참조하세요                                   |
 | `recover`                                        | 중단된 업데이트를 완료합니다. [업데이트](./updates#recover-update)를 참조하세요                                                  |
 | `finish-install`                                 | 중단된 최초 설치를 계속합니다                                                                                                    |
 | `updates-connect`                                | 콘솔과 업데이트 타이머를 연결하고, 오래된 설치에 없는 서비스를 등록합니다                                                        |

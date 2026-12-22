@@ -42,6 +42,8 @@ For commands that manage an existing installation, pass `--root` with its instal
 | Windows, graphical installer | In an elevated PowerShell: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                    |
 | Script installation, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. On Windows use `runtime\node-v24.24.0-win-x64\node.exe` |
 
+In a script installation the directory `runtime/node-v…` is named after the version of the first installation, and keeps that name after a [Node.js update](./updates#node-runtime).
+
 `arkvory help` lists the commands without special rights. The examples on this site use the short form `arkvory <command>`.
 
 | Command                                          | Use                                                                                                                           |
@@ -50,6 +52,7 @@ For commands that manage an existing installation, pass `--root` with its instal
 | `configure`                                      | Changes a policy. See [The configure command](#configure-command)                                                             |
 | `update`                                         | Installs a newer stable release now. See [Updates](./updates)                                                                 |
 | `upgrade`                                        | Installs a release that changes the database schema with a backup record of your own. See [Updates](./updates#manual-upgrade) |
+| `runtime-update`                                 | Replaces the Node.js of the installation with the version of the release. See [Updates](./updates#node-runtime)               |
 | `recover`                                        | Finishes an interrupted update. See [Updates](./updates#recover-update)                                                       |
 | `finish-install`                                 | Continues an interrupted first installation                                                                                   |
 | `updates-connect`                                | Connects the console and the update timer, and registers services that an old installation lacks                              |

@@ -69,12 +69,12 @@ Arkvory does not define fixed processor or memory minimums. Plan disk space for 
 
 The graphical installer works without internet access. Other options download files over HTTPS:
 
-| Host                                                     | Used by                                                                             |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `nodejs.org`                                             | `install.sh` and `install.ps1` download Node.js 24.24.0 and check its SHA-256       |
-| `api.github.com`, `github.com` and GitHub download hosts | Script installers, and updates when the update hub cannot be reached                |
-| `hub.proanima.net`                                       | Update checks and downloads. See [Updates](./updates)                               |
-| Docker Hub                                               | Compose builds its image from `node:24.24.0-bookworm-slim` and runs `postgres:18.7` |
+| Host                                                     | Used by                                                                                                             |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `nodejs.org`                                             | `install.sh` and `install.ps1` download Node.js 24.24.0 and check its SHA-256; `runtime-update` does the same later |
+| `api.github.com`, `github.com` and GitHub download hosts | Script installers, and updates when the update hub cannot be reached                                                |
+| `hub.proanima.net`                                       | Update checks and downloads. See [Updates](./updates)                                                               |
+| Docker Hub                                               | Compose builds its image from `node:24.24.0-bookworm-slim` and runs `postgres:18.7`                                 |
 
 Without internet access, install and update from a local copy of a release. See [Updates](./updates).
 

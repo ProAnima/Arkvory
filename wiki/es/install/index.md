@@ -69,12 +69,12 @@ Arkvory no define mínimos fijos de procesador ni de memoria. Planifique el espa
 
 El instalador gráfico funciona sin acceso a internet. Las demás opciones descargan archivos por HTTPS:
 
-| Host                                                             | Lo usan                                                                                                |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `nodejs.org`                                                     | `install.sh` e `install.ps1` descargan Node.js 24.24.0 y comprueban su SHA-256                         |
-| `api.github.com`, `github.com` y los hosts de descarga de GitHub | Los instaladores por script y las actualizaciones cuando no se puede acceder al hub de actualizaciones |
-| `hub.proanima.net`                                               | Comprobaciones y descargas de actualizaciones. Consulte [Actualizaciones](./updates)                   |
-| Docker Hub                                                       | Compose crea su imagen a partir de `node:24.24.0-bookworm-slim` y ejecuta `postgres:18.7`              |
+| Host                                                             | Lo usan                                                                                                                  |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `nodejs.org`                                                     | `install.sh` e `install.ps1` descargan Node.js 24.24.0 y comprueban su SHA-256; más tarde `runtime-update` hace lo mismo |
+| `api.github.com`, `github.com` y los hosts de descarga de GitHub | Los instaladores por script y las actualizaciones cuando no se puede acceder al hub de actualizaciones                   |
+| `hub.proanima.net`                                               | Comprobaciones y descargas de actualizaciones. Consulte [Actualizaciones](./updates)                                     |
+| Docker Hub                                                       | Compose crea su imagen a partir de `node:24.24.0-bookworm-slim` y ejecuta `postgres:18.7`                                |
 
 Sin acceso a internet, instale y actualice desde una copia local de una versión. Consulte [Actualizaciones](./updates).
 

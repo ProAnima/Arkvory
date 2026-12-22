@@ -42,6 +42,8 @@ Arkvory में दो तरह की सेटिंग्स होती 
 | Windows, ग्राफ़िकल इंस्टॉलर | उन्नत PowerShell में: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                                  |
 | स्क्रिप्ट इंस्टॉलेशन, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows पर `runtime\node-v24.24.0-win-x64\node.exe` इस्तेमाल करें |
 
+स्क्रिप्ट इंस्टॉलेशन में डायरेक्टरी `runtime/node-v…` का नाम पहले इंस्टॉलेशन के संस्करण पर होता है और [Node.js अपडेट](./updates#node-runtime) के बाद भी वही रहता है।
+
 `arkvory help` बिना विशेष अधिकार के कमांड की सूची दिखाता है। इस साइट के उदाहरण छोटा रूप `arkvory <command>` इस्तेमाल करते हैं।
 
 | कमांड                                             | उपयोग                                                                                                                    |
@@ -50,6 +52,7 @@ Arkvory में दो तरह की सेटिंग्स होती 
 | `configure`                                      | कोई नीति बदलता है। [configure कमांड](#configure-command) देखें                                                                |
 | `update`                                         | अभी कोई नया स्थिर रिलीज़ इंस्टॉल करता है। [अपडेट](./updates) देखें                                                                |
 | `upgrade`                                        | डेटाबेस स्कीमा बदलने वाला रिलीज़ आपके अपने बैकअप रिकॉर्ड के साथ इंस्टॉल करता है। [अपडेट](./updates#manual-upgrade) देखें                  |
+| `runtime-update`                                 | इंस्टॉलेशन के Node.js को रिलीज़ के संस्करण से बदलता है। [अपडेट](./updates#node-runtime) देखें                                          |
 | `recover`                                        | बाधित अपडेट पूरा करता है। [अपडेट](./updates#recover-update) देखें                                                               |
 | `finish-install`                                 | बाधित पहला इंस्टॉलेशन जारी रखता है                                                                                           |
 | `updates-connect`                                | कंसोल और अपडेट टाइमर को जोड़ता है, और वे सेवाएँ पंजीकृत करता है जो पुराने इंस्टॉलेशन में नहीं हैं                                            |

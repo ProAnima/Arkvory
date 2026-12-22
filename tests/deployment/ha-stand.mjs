@@ -5,6 +5,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { requireDisposableHost } from './disposable-host.mjs';
+import { olderNode } from './older-node.mjs';
 import { baseImage, fencingAccount, keys, removeGuests } from './ha-vms.mjs';
 import { buildCluster, diagnostics, ROOT, until } from './ha-cluster.mjs';
 import { client } from './ha-load.mjs';
@@ -50,7 +51,8 @@ async function nextRelease(work) {
   execFileSync(process.execPath, ['scripts/package-native.mjs', base, output], {
     stdio: 'inherit',
   });
-  return { version: next, path: join(output, 'Arkvory-amd64.deb') };
+  const older = await olderNode(work);
+  return { version: next, path: join(output, 'Arkvory-amd64.deb'), olderNode: older.executable };
 }
 
 // Each suite fits the 30-minute gate limit with its own cluster build (about 5 minutes).

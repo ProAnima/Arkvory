@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { requireDisposableHost } from './disposable-host.mjs';
+import { olderNode, olderVersion } from './older-node.mjs';
 
 export async function exerciseRpm(output) {
   requireDisposableHost('RPM installation');
@@ -77,7 +78,15 @@ export async function exerciseRpm(output) {
       '-e',
       "import {readFile} from 'node:fs/promises'; const token=await readFile('/opt/proanima-arkvory/config/health-token.txt','utf8'); const r=await fetch('http://127.0.0.1:8080/health/ready',{headers:{Authorization:'Bearer '+token}}); if(r.status!==200)process.exit(1);",
     ]);
+    // The Node.js of an earlier installer: the package replaces it in %post (ADR 0101).
+    const installed = '/opt/proanima-arkvory/runtime/node';
+    const node = (path) => run(['exec', name, path, '--version']);
+    run(['cp', (await olderNode(directory)).executable, `${name}:${installed}.gate`]);
+    run(['exec', name, 'mv', '-f', `${installed}.gate`, installed]);
+    assert.equal(node(installed), `v${olderVersion}`);
     run(['exec', name, 'dnf', 'reinstall', '-y', '/candidate/Arkvory-x86_64.rpm']);
+    assert.equal(node(installed), node('/usr/lib/proanima-arkvory/node'));
+    run(['exec', name, 'systemctl', 'is-active', '--quiet', 'arkvory-api', 'arkvory-worker']);
     run(['exec', name, 'dnf', 'remove', '-y', 'proanima-arkvory']);
     assert.equal(
       run([
@@ -90,7 +99,7 @@ export async function exerciseRpm(output) {
       before,
     );
     console.log(
-      'Fedora 44 RPM: dependency installation, readiness, reinstall and retained data passed',
+      'Fedora 44 RPM: dependency installation, readiness, reinstall with a Node.js update and retained data passed',
     );
   } catch (error) {
     if (created) {

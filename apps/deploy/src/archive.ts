@@ -29,10 +29,16 @@ export function archivePath(root: string, name: string, attributes: number): str
     throw new Error('Unsafe archive path');
   return inside(root, name);
 }
-async function extractEntry(zip: ZipFile, entry: Entry, root: string): Promise<void> {
+async function extractEntry(
+  zip: ZipFile,
+  entry: Entry,
+  root: string,
+  wanted: (name: string) => boolean,
+): Promise<void> {
   const directory = entry.fileName.endsWith('/');
   const name = directory ? entry.fileName.slice(0, -1) : entry.fileName;
   const path = archivePath(root, name, entry.externalFileAttributes);
+  if (!wanted(name)) return;
   if (directory) {
     await mkdir(path, { recursive: true });
     return;
@@ -63,7 +69,12 @@ async function extractEntry(zip: ZipFile, entry: Entry, root: string): Promise<v
     await file.close();
   }
 }
-export async function extractArchive(path: string, destination: string): Promise<void> {
+/** `wanted` picks entries by name; every entry is checked and counted either way. */
+export async function extractArchive(
+  path: string,
+  destination: string,
+  wanted: (name: string) => boolean = () => true,
+): Promise<void> {
   // Destination must be new and private: pre-existing links can otherwise escape lexical containment.
   await mkdir(destination, { mode: 0o700 });
   const zip = await new Promise<ZipFile>((resolve, reject) => {
@@ -88,7 +99,7 @@ export async function extractArchive(path: string, destination: string): Promise
         fail(new Error('Release expansion limit exceeded'));
         return;
       }
-      void extractEntry(zip, entry, destination).then(() => {
+      void extractEntry(zip, entry, destination, wanted).then(() => {
         zip.readEntry();
       }, fail);
     });

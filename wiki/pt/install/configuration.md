@@ -42,6 +42,8 @@ Nos comandos que gerenciam uma instalação existente, informe sua raiz com `--r
 | Windows, instalador gráfico    | Em um PowerShell elevado: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                      |
 | Instalação por script, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. No Windows, use `runtime\node-v24.24.0-win-x64\node.exe` |
 
+Em uma instalação por script, o diretório `runtime/node-v…` tem o nome da versão da primeira instalação e o mantém após uma [atualização do Node.js](./updates#node-runtime).
+
 `arkvory help` lista os comandos sem direitos especiais. Os exemplos neste site usam a forma curta `arkvory <command>`.
 
 | Comando                                          | Uso                                                                                                                                            |
@@ -50,6 +52,7 @@ Nos comandos que gerenciam uma instalação existente, informe sua raiz com `--r
 | `configure`                                      | Altera uma política. Consulte [O comando configure](#configure-command)                                                                        |
 | `update`                                         | Instala agora uma versão estável mais recente. Consulte [Atualizações](./updates)                                                              |
 | `upgrade`                                        | Instala uma versão que altera o esquema do banco de dados com um registro de backup próprio. Consulte [Atualizações](./updates#manual-upgrade) |
+| `runtime-update`                                 | Substitui o Node.js da instalação pela versão do release. Consulte [Atualizações](./updates#node-runtime)                                      |
 | `recover`                                        | Conclui uma atualização interrompida. Consulte [Atualizações](./updates#recover-update)                                                        |
 | `finish-install`                                 | Continua uma primeira instalação interrompida                                                                                                  |
 | `updates-connect`                                | Conecta o console e o temporizador de atualizações, e registra serviços que faltam em uma instalação antiga                                    |

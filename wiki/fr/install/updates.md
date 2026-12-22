@@ -123,6 +123,7 @@ Si aucune mise à jour n’était en cours (le journal est terminé ou absent) e
 4. Exécutez `arkvory recover --root <root>`. Il avance dans la direction que permet le journal :
    - À schéma identique, avant la migration ou si le journal signale un retour en arrière en cours, la commande rétablit la version précédente.
    - Si le schéma change et que la migration est en cours ou terminée, la commande relance la migration et démarre la nouvelle version.
+   - Pour une [mise à jour de Node.js](#node-runtime), la commande rétablit le Node.js précédent.
 5. Vérifiez que les services sont prêts et qu’un téléchargement de test fonctionne. Redémarrez le minuteur : `sudo systemctl start arkvory-update.timer`, ou `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 Si la demande de la console qui a lancé la mise à jour est encore enregistrée, `arkvory updates-reset --root <root>` la supprime. Ne l’exécutez qu’après avoir vérifié l’état. Il ne supprime pas le verrou.
@@ -214,11 +215,11 @@ Un paquet natif ou `Arkvory-Setup-x64.exe` embarque sa version et ne nécessite 
 
 ### Windows {#platform-windows}
 
-Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et conserve les comptes. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Vous pouvez aussi mettre à jour depuis la console ou avec la commande.
+Exécutez un `Arkvory-Setup-x64.exe` plus récent par-dessus celui installé. Le programme d’installation retrouve les données et conserve les comptes. Il met à jour les programmes, les services et la version de la base de données de la même manière qu’une mise à jour depuis la console. Le programme d’installation d’une version plus ancienne est refusé, et celui de la même version répare les services. Ne lancez pas le programme d’installation pendant qu’une mise à jour est en cours. Vous pouvez aussi mettre à jour depuis la console ou avec la commande. Un programme d’installation plus récent apporte aussi son [Node.js](#node-runtime).
 
 ### Paquets Linux {#platform-linux}
 
-Téléchargez le paquet plus récent depuis la page de version et installez-le comme le premier : `sudo apt install ./Arkvory-amd64.deb` ou `sudo dnf install ./Arkvory-x86_64.rpm`. Il n’y a pas de dépôt apt ou dnf, donc `apt upgrade` et `dnf upgrade` ne trouvent pas les nouvelles versions. L’étape de configuration du paquet exécute la même mise à jour que la commande, avec la version à l’intérieur du paquet. Les services en cours continuent de répondre jusqu’à la bascule.
+Téléchargez le paquet plus récent depuis la page de version et installez-le comme le premier : `sudo apt install ./Arkvory-amd64.deb` ou `sudo dnf install ./Arkvory-x86_64.rpm`. Il n’y a pas de dépôt apt ou dnf, donc `apt upgrade` et `dnf upgrade` ne trouvent pas les nouvelles versions. L’étape de configuration du paquet exécute la même mise à jour que la commande, avec la version à l’intérieur du paquet. Les services en cours continuent de répondre jusqu’à la bascule. Un paquet plus récent apporte aussi son [Node.js](#node-runtime).
 
 Si la mise à jour est refusée, par exemple parce qu’une modification du schéma nécessite une sauvegarde qui n’existe pas, l’ancienne version continue de fonctionner et l’étape de configuration échoue. Corrigez la cause, puis répétez l’étape avec `sudo dpkg --configure -a` sous Debian et Ubuntu, ou en réinstallant le même paquet sur les systèmes RPM.
 
@@ -226,17 +227,65 @@ Après une mise à jour depuis la console, la version affichée par le gestionna
 
 ### Installation par script {#platform-script}
 
-Une installation par script n’a pas de commande `arkvory`. Mettez à jour depuis la console, ou exécutez `manage.mjs update` avec le Node.js de l’installation. Voir [Configuration](./configuration#lifecycle-commands).
+Une installation par script n’a pas de commande `arkvory`. Mettez à jour depuis la console, ou exécutez `manage.mjs update` avec le Node.js de l’installation. Voir [Configuration](./configuration#lifecycle-commands). Une mise à jour ne remplace pas le Node.js de l’installation : exécutez ensuite [`runtime-update`](#node-runtime).
 
 ### Docker Compose {#platform-compose}
 
 Mettez à jour depuis la console ou avec `manage.mjs update`. Le programme de mise à jour construit l’image de la nouvelle version, remplace les conteneurs `backup`, `worker` et `api` et conserve les volumes. Une installation Compose sans `root` nécessite un `updates-poll` planifié. Voir [Docker Compose](./docker#updates-compose).
 
+## Node.js d’une installation {#node-runtime}
+
+Arkvory fonctionne sur sa propre copie de Node.js, à l’intérieur de l’installation. Les correctifs de sécurité de Node.js n’atteignent votre serveur que lorsque cette copie est remplacée. La façon dépend de l’installation :
+
+| Installation                                                              | Comment elle reçoit un nouveau Node.js                                                                                                                                                        |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paquet Linux                                                              | Un paquet plus récent le remplace de lui-même, juste après avoir installé la version                                                                                                          |
+| Windows, programme d’installation graphique                               | Un programme d’installation plus récent fait de même                                                                                                                                          |
+| L’une ou l’autre après une mise à jour depuis la console ou avec `update` | Exécutez `runtime-update`, ou réinstallez le paquet ou le programme d’installation de la version en cours                                                                                     |
+| Installation par script                                                   | Exécutez `runtime-update` après la mise à jour                                                                                                                                                |
+| Docker Compose                                                            | Les conteneurs le reçoivent avec la nouvelle image. Le programme de mise à jour de l’hôte a son propre Node.js : exécutez `runtime-update` pour lui. Les conteneurs continuent de fonctionner |
+| [Cluster](../operate/cluster)                                             | Comme avec le paquet Linux, sur le serveur actif. La copie se trouve sur le volume, les serveurs de secours n’ont donc besoin de rien de plus                                                 |
+
+`arkvory status --root <root>` et le journal d’une mise à jour vous avertissent tant que le Node.js installé est plus ancien que celui fourni avec la version.
+
+### Exécuter la commande {#runtime-update}
+
+La commande arrête les services pendant un court moment. Exécutez-la dans une fenêtre de maintenance :
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory
+```
+
+```powershell
+& 'C:\Program Files\Arkvory\arkvory.ps1' runtime-update --root C:\ProgramData\ProAnima\Arkvory
+```
+
+Elle télécharge depuis `nodejs.org` la version de Node.js qu’indique la version installée d’Arkvory et vérifie le SHA-256. C’est le seul cas où Arkvory contacte `nodejs.org` après l’installation. Dans une installation par script et dans Compose, exécutez-la sous la forme `manage.mjs runtime-update` : voir [Configuration](./configuration#lifecycle-commands).
+
+Sur un serveur sans accès à internet, le téléchargement échoue et la commande affiche l’adresse du fichier. Téléchargez ce fichier sur un autre ordinateur, copiez-le sur le serveur et indiquez son chemin absolu. Un fichier dont le SHA-256 diffère est refusé :
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory --archive /media/node-v24.24.0-linux-x64.tar.xz
+```
+
+### Ce qu’elle fait et ce qui se passe en cas d’échec {#runtime-steps}
+
+1. Pendant que les services continuent de fonctionner, elle vérifie le nouveau fichier et le démarre une fois sur ce serveur. Si cela échoue, rien n’a changé.
+2. Elle arrête l’agent de sauvegarde, le worker et l’API, remplace le fichier, démarre les services et attend qu’ils soient prêts.
+3. S’ils ne deviennent pas prêts, elle remet le Node.js précédent, démarre les services avec lui et signale `Node.js update failed; previous Node.js restored`.
+
+Un paquet et le programme d’installation font de même : avec un Node.js plus récent, les services s’arrêtent donc une deuxième fois après la version. Si cette étape échoue, la nouvelle version reste en place et fonctionne sur le Node.js précédent, et le paquet ou le programme d’installation signale une erreur. Corrigez la cause et réinstallez le même paquet ou programme d’installation : la version reste telle quelle et cette étape est exécutée de nouveau.
+
+- Le fichier garde sa place : ni les services ni les commandes planifiées ne sont à modifier. Le répertoire `runtime/node-v…` d’une installation par script garde donc dans son nom la version de la première installation. `node --version` affiche la vraie.
+- Sous Linux, le service de base de données d’un paquet, et `arkvory-replica` dans un cluster, redémarrent pendant le même arrêt. Sous Windows, le service de base de données prend le nouveau Node.js à son prochain démarrage, par exemple au redémarrage du serveur.
+- Une version plus ancienne n’est jamais installée, et le passage à une autre version majeure est refusé.
+- Si les services fonctionnent sur un Node.js situé hors du répertoire `runtime`, la commande refuse, et un paquet ou le programme d’installation le laisse tel quel avec un avertissement. Mettez-le à jour vous-même.
+
 ## Après la mise à jour {#after}
 
 - Vérifiez `arkvory status --root <root>` et connectez-vous à la console.
 - Supprimez de `releases/` les versions dont vous n’avez plus besoin. Conservez la version actuelle et la précédente indiquée dans `journal.json`. Les anciennes versions, les fichiers téléchargés et les fichiers de préparation ne sont jamais supprimés par le programme de mise à jour.
-- Une mise à jour ne met pas à niveau le Node.js d’une installation par script, les programmes PostgreSQL, le système d’exploitation ni le moteur de conteneurs. Mettez-les à jour séparément. Un changement de version majeure de PostgreSQL est une migration à part : sauvegardez d’abord.
+- Une mise à jour ne met pas à niveau les programmes PostgreSQL, le système d’exploitation ni le moteur de conteneurs. Mettez-les à jour séparément. Qu’elle apporte ou non un nouveau Node.js dépend de l’installation : voir [Node.js d’une installation](#node-runtime). Un changement de version majeure de PostgreSQL est une migration à part : sauvegardez d’abord.
 
 ## Dépannage {#troubleshooting}
 
@@ -249,6 +298,8 @@ Mettez à jour depuis la console ou avec `manage.mjs update`. Le programme de mi
 | La mise à jour a échoué                                                      | Lisez `journal.json`, le journal du programme de mise à jour et les journaux des services avant de réessayer                                                                                                                                             |
 | Une récupération manuelle est nécessaire                                     | Suivez [Récupérer une mise à jour interrompue](#recover-update)                                                                                                                                                                                          |
 | Les réglages ont changé pendant l’attente de la demande                      | Actualisez la page et envoyez à nouveau la demande                                                                                                                                                                                                       |
+| `Node.js … is older than …`                                                  | Exécutez `runtime-update` dans une fenêtre de maintenance. Voir [Node.js d’une installation](#node-runtime)                                                                                                                                              |
+| `Node.js update failed; previous Node.js restored`                           | Les services fonctionnent sur le Node.js précédent. Lisez les journaux des services, puis réessayez. Voir [Node.js d’une installation](#node-runtime)                                                                                                    |
 | `Installation is locked`                                                     | Une autre opération est en cours, ou a planté. Voir [Récupérer une mise à jour interrompue](#recover-update)                                                                                                                                             |
 | `Interrupted deployment; use recover after inspecting journal.json`          | Une mise à jour précédente ne s’est pas terminée. Récupérez d’abord                                                                                                                                                                                      |
 | `Downgrades are forbidden`                                                   | La version n’est pas plus récente que la version installée                                                                                                                                                                                               |

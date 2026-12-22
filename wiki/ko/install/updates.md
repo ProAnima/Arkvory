@@ -123,6 +123,7 @@ Arkvory에는 다운그레이드 명령이 없습니다. 이 명령은 오래된
 4. `arkvory recover --root <root>`를 실행하세요. 저널이 허용하는 방향으로 진행합니다.
    - 스키마가 같거나 마이그레이션 시작 전이거나 저널에 롤백 중이라고 기록되어 있으면 이전 버전을 복원합니다.
    - 스키마 변경을 위한 마이그레이션이 진행 중이거나 완료되었으면 마이그레이션을 다시 실행하고 새 버전을 시작합니다.
+   - [Node.js 업데이트](#node-runtime)의 경우 이전 Node.js를 복원합니다.
 5. 서비스가 준비되었는지 확인하고 테스트 다운로드가 작동하는지 확인하세요. 타이머를 다시 시작하세요. `sudo systemctl start arkvory-update.timer` 또는 `Enable-ScheduledTask -TaskName ProAnimaArkvoryUpdate`.
 
 업데이트를 시작한 콘솔 요청이 아직 저장되어 있으면 `arkvory updates-reset --root <root>`가 이를 제거합니다. 상태를 확인한 뒤에만 실행하세요. 잠금은 제거하지 않습니다.
@@ -214,11 +215,11 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
 
 ### Windows {#platform-windows}
 
-설치된 버전 위에 더 새로운 `Arkvory-Setup-x64.exe`를 실행하세요. Setup은 데이터를 찾고 계정을 유지합니다. 콘솔에서 업데이트하는 것과 같은 방식으로 프로그램, 서비스, 데이터베이스 릴리스를 업데이트합니다. 오래된 버전의 Setup은 거부되고, 같은 버전의 Setup은 서비스를 복구합니다. 업데이트가 실행 중일 때는 Setup을 시작하지 마세요. 콘솔이나 명령으로 업데이트할 수도 있습니다.
+설치된 버전 위에 더 새로운 `Arkvory-Setup-x64.exe`를 실행하세요. Setup은 데이터를 찾고 계정을 유지합니다. 콘솔에서 업데이트하는 것과 같은 방식으로 프로그램, 서비스, 데이터베이스 릴리스를 업데이트합니다. 오래된 버전의 Setup은 거부되고, 같은 버전의 Setup은 서비스를 복구합니다. 업데이트가 실행 중일 때는 Setup을 시작하지 마세요. 콘솔이나 명령으로 업데이트할 수도 있습니다. 더 새로운 Setup은 포함된 [Node.js](#node-runtime)도 설치합니다.
 
 ### Linux 패키지 {#platform-linux}
 
-릴리스 페이지에서 더 새로운 패키지를 다운로드하고 첫 번째와 같은 방식으로 설치하세요. `sudo apt install ./Arkvory-amd64.deb` 또는 `sudo dnf install ./Arkvory-x86_64.rpm`. apt 또는 dnf 리포지토리는 없으므로 `apt upgrade`와 `dnf upgrade`는 새 버전을 찾지 못합니다. 패키지의 구성 단계는 패키지 안의 릴리스로 명령과 같은 업데이트를 실행합니다. 실행 중인 서비스는 전환될 때까지 계속 응답합니다.
+릴리스 페이지에서 더 새로운 패키지를 다운로드하고 첫 번째와 같은 방식으로 설치하세요. `sudo apt install ./Arkvory-amd64.deb` 또는 `sudo dnf install ./Arkvory-x86_64.rpm`. apt 또는 dnf 리포지토리는 없으므로 `apt upgrade`와 `dnf upgrade`는 새 버전을 찾지 못합니다. 패키지의 구성 단계는 패키지 안의 릴리스로 명령과 같은 업데이트를 실행합니다. 실행 중인 서비스는 전환될 때까지 계속 응답합니다. 더 새로운 패키지는 포함된 [Node.js](#node-runtime)도 설치합니다.
 
 업데이트가 거부되면(예: 스키마 변경에 필요한 백업이 없는 경우) 이전 버전이 계속 실행되고 구성 단계가 실패합니다. 원인을 해결한 다음 Debian과 Ubuntu에서는 `sudo dpkg --configure -a`로, RPM 시스템에서는 같은 패키지를 다시 설치하여 단계를 반복하세요.
 
@@ -226,17 +227,65 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
 
 ### 스크립트 설치 {#platform-script}
 
-스크립트 설치에는 `arkvory` 명령이 없습니다. 콘솔에서 업데이트하거나 설치의 Node.js로 `manage.mjs update`를 실행하세요. [구성](./configuration#lifecycle-commands)을 참조하세요.
+스크립트 설치에는 `arkvory` 명령이 없습니다. 콘솔에서 업데이트하거나 설치의 Node.js로 `manage.mjs update`를 실행하세요. [구성](./configuration#lifecycle-commands)을 참조하세요. 업데이트는 설치의 Node.js를 교체하지 않습니다. 업데이트 후 [`runtime-update`](#node-runtime)를 실행하세요.
 
 ### Docker Compose {#platform-compose}
 
 콘솔에서 또는 `manage.mjs update`로 업데이트하세요. 업데이터는 새 버전의 이미지를 빌드하고 `backup`, `worker`, `api` 컨테이너를 교체하며 볼륨은 유지합니다. `root`가 없는 Compose 설치에는 예약된 `updates-poll`이 필요합니다. [Docker Compose](./docker#updates-compose)를 참조하세요.
 
+## 설치의 Node.js {#node-runtime}
+
+Arkvory는 설치 안에 있는 자체 Node.js 사본으로 실행됩니다. Node.js의 보안 수정은 이 사본을 교체할 때만 서버에 적용됩니다. 교체 방법은 설치 유형에 따라 다릅니다.
+
+| 설치                                                | 새 Node.js를 받는 방법                                                                                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linux 패키지                                        | 더 새로운 패키지가 릴리스를 설치한 직후 스스로 교체합니다                                                                                               |
+| Windows, 그래픽 설치 프로그램                       | 더 새로운 Setup이 같은 작업을 합니다                                                                                                                    |
+| 위의 둘 중 하나를 콘솔이나 `update`로 업데이트한 후 | `runtime-update`를 실행하거나, 실행 중인 버전의 패키지 또는 Setup을 한 번 더 설치하세요                                                                 |
+| 스크립트 설치                                       | 업데이트 후 `runtime-update`를 실행하세요                                                                                                               |
+| Docker Compose                                      | 컨테이너는 새 이미지와 함께 받습니다. 호스트의 업데이터는 자체 Node.js를 사용하므로 이를 위해 `runtime-update`를 실행하세요. 컨테이너는 계속 실행됩니다 |
+| [클러스터](../operate/cluster)                      | Linux 패키지와 같으며 활성 서버에서 합니다. 사본이 볼륨에 있으므로 대기 서버에서는 더 할 일이 없습니다                                                  |
+
+설치된 Node.js가 릴리스에 포함된 것보다 오래된 동안에는 `arkvory status --root <root>`와 업데이트 로그가 경고합니다.
+
+### 명령 실행 {#runtime-update}
+
+이 명령은 서비스를 잠시 중지합니다. 유지 관리 시간에 실행하세요.
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory
+```
+
+```powershell
+& 'C:\Program Files\Arkvory\arkvory.ps1' runtime-update --root C:\ProgramData\ProAnima\Arkvory
+```
+
+설치된 릴리스가 지정한 버전을 `nodejs.org`에서 다운로드하고 SHA-256을 확인합니다. 설치 후 Arkvory가 `nodejs.org`에 접속하는 것은 이때뿐입니다. 스크립트 설치와 Compose에서는 `manage.mjs runtime-update`로 실행하세요. [구성](./configuration#lifecycle-commands)을 참조하세요.
+
+인터넷에 연결되지 않은 서버에서는 다운로드가 실패하고 명령이 파일의 주소를 표시합니다. 다른 컴퓨터에서 그 파일을 다운로드하여 서버에 복사하고 절대 경로를 지정하세요. SHA-256이 다른 파일은 거부됩니다.
+
+```bash
+sudo arkvory runtime-update --root /opt/proanima-arkvory --archive /media/node-v24.24.0-linux-x64.tar.xz
+```
+
+### 하는 일과 실패할 때의 동작 {#runtime-steps}
+
+1. 서비스가 계속 실행되는 동안 새 파일을 확인하고 이 서버에서 한 번 시작해 봅니다. 여기서 실패하면 아무것도 바뀌지 않습니다.
+2. 백업 에이전트, worker, API를 중지하고, 파일을 교체하고, 서비스를 시작한 다음 준비될 때까지 기다립니다.
+3. 서비스가 준비되지 않으면 이전 Node.js로 되돌려 서비스를 시작하고 `Node.js update failed; previous Node.js restored`를 보고합니다.
+
+패키지와 Setup도 같은 일을 하므로, Node.js가 더 새로우면 릴리스 다음에 서비스가 한 번 더 중지됩니다. 이 단계가 실패하면 새 릴리스는 그대로 남아 이전 Node.js로 실행되고, 패키지 또는 Setup이 오류를 보고합니다. 원인을 해결하고 같은 패키지 또는 Setup을 다시 설치하세요. 릴리스는 그대로 유지되고 이 단계가 다시 실행됩니다.
+
+- 파일의 위치가 그대로이므로 서비스와 예약된 명령을 바꿀 필요가 없습니다. 그래서 스크립트 설치의 디렉터리 `runtime/node-v…` 이름에는 처음 설치한 버전이 남습니다. 실제 버전은 `node --version`이 보여 줍니다.
+- Linux에서는 패키지의 데이터베이스 서비스와 클러스터의 `arkvory-replica`가 같은 중단 시간에 다시 시작됩니다. Windows에서는 데이터베이스 서비스가 서버를 다시 시작할 때처럼 다음에 시작할 때 새 Node.js를 사용합니다.
+- 더 오래된 버전은 설치되지 않으며, 다른 메이저 버전으로의 전환은 거부됩니다.
+- 서비스가 `runtime` 디렉터리 밖의 Node.js로 실행되면 명령은 거부하고, 패키지 또는 Setup은 경고와 함께 그대로 둡니다. 직접 업데이트하세요.
+
 ## 업데이트 후 {#after}
 
 - `arkvory status --root <root>`를 확인하고 콘솔에 로그인하세요.
 - 더 이상 필요 없는 버전은 `releases/`에서 삭제하세요. 현재 버전과 `journal.json`에 명시된 이전 버전은 유지하세요. 오래된 버전, 다운로드 파일, 스테이징은 업데이터가 삭제하지 않습니다.
-- 업데이트는 스크립트 설치의 Node.js, PostgreSQL 프로그램, 운영 체제, 컨테이너 엔진을 업그레이드하지 않습니다. 이들은 별도로 업데이트하세요. PostgreSQL 메이저 버전 변경은 그 자체로 마이그레이션이므로 먼저 백업하세요.
+- 업데이트는 PostgreSQL 프로그램, 운영 체제, 컨테이너 엔진을 업그레이드하지 않습니다. 이들은 별도로 업데이트하세요. 새 Node.js가 함께 오는지는 설치 유형에 따라 다릅니다. [설치의 Node.js](#node-runtime)를 참조하세요. PostgreSQL 메이저 버전 변경은 그 자체로 마이그레이션이므로 먼저 백업하세요.
 
 ## 문제 해결 {#troubleshooting}
 
@@ -249,6 +298,8 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
 | 업데이트가 실패했습니다                                                  | 다시 시도하기 전에 `journal.json`, 업데이터 로그, 서비스 로그를 읽어 보세요                                                                                                                                                       |
 | 수동 복구가 필요합니다                                                   | [중단된 업데이트 복구](#recover-update)를 따르세요                                                                                                                                                                                |
 | 요청이 대기하는 동안 설정이 변경되었습니다                               | 페이지를 새로 고치고 요청을 다시 보내세요                                                                                                                                                                                         |
+| `Node.js … is older than …`                                              | 유지 관리 시간에 `runtime-update`를 실행하세요. [설치의 Node.js](#node-runtime)를 참조하세요                                                                                                                                      |
+| `Node.js update failed; previous Node.js restored`                       | 서비스는 이전 Node.js로 실행 중입니다. 서비스 로그를 읽은 다음 다시 시도하세요. [설치의 Node.js](#node-runtime)를 참조하세요                                                                                                      |
 | `Installation is locked`                                                 | 다른 작업이 실행 중이거나 하나가 중단되었습니다. [중단된 업데이트 복구](#recover-update)를 참조하세요                                                                                                                             |
 | `Interrupted deployment; use recover after inspecting journal.json`      | 이전 업데이트가 끝나지 않았습니다. 먼저 복구하세요                                                                                                                                                                                |
 | `Downgrades are forbidden`                                               | 버전이 설치된 버전보다 새롭지 않습니다                                                                                                                                                                                            |

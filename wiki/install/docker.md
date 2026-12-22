@@ -181,6 +181,8 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 
 The update downloads and checks the release, builds the new image, then stops `backup`, `worker` and `api` and starts them with the new image. The `database` container keeps running. The volumes stay as they are. A release that changes the database schema is installed only after a verified backup. See [Updates](./updates).
 
+The containers get a new Node.js with the image. The updater on the host keeps its own until you run `manage.mjs runtime-update`. See [Node.js of an installation](./updates#node-runtime).
+
 The host updater runs once a minute. Installed as `root` on a systemd host, the installer registers it as `arkvory-update.timer`. Without `root`, the installer prints a warning. Schedule this command every minute as the user that owns the installation and has access to the container engine, for example with cron:
 
 ```text

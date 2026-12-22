@@ -181,6 +181,8 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 
 更新会下载并检查发行版，构建新的容器镜像，然后停止 `backup`、`worker` 和 `api` 并用新镜像启动它们。`database` 容器继续运行。卷保持不变。更改数据库架构的发行版仅在经过验证的备份之后才会安装。参见[更新](./updates)。
 
+容器随镜像获得新的 Node.js。主机上的更新程序保留自己的 Node.js，直到您运行 `manage.mjs runtime-update`。参见[安装所用的 Node.js](./updates#node-runtime)。
+
 主机更新程序每分钟运行一次。在 systemd 主机上以 `root` 安装时，安装程序将它注册为 `arkvory-update.timer`。不使用 `root` 时，安装程序会打印警告。请以拥有该安装并有权访问容器引擎的用户身份每分钟安排此命令，例如使用 cron：
 
 ```text

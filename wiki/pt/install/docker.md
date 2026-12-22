@@ -181,6 +181,8 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 
 A atualização baixa e verifica a versão, cria a nova imagem e então para `backup`, `worker` e `api` e os inicia com a nova imagem. O contêiner `database` continua em execução. Os volumes permanecem como estão. Uma versão que altera o esquema do banco de dados é instalada somente após um backup verificado. Consulte [Atualizações](./updates).
 
+Os contêineres recebem um novo Node.js com a imagem. O atualizador no host mantém o seu até você executar `manage.mjs runtime-update`. Consulte [Node.js de uma instalação](./updates#node-runtime).
+
 O atualizador do host é executado uma vez por minuto. Instalado como `root` em um host systemd, o instalador o registra como `arkvory-update.timer`. Sem `root`, o instalador imprime um aviso. Agende este comando a cada minuto como o usuário que possui a instalação e tem acesso ao motor de contêineres, por exemplo com cron:
 
 ```text

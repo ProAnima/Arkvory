@@ -110,3 +110,4 @@ ADR нужен для изменения границ, публичных кон
 - [0098 — Первый владелец по одноразовому коду установки](0098-first-owner-setup-code.md)
 - [0099 — Установщики Windows на ProAnima Setup](0099-proanima-setup-windows-installers.md)
 - [0100 — Независимая установка Drive, Media и Artifacts (проект)](0100-drive-media-profiles.md)
+- [0101 — Обновление Node.js у нативных установок](0101-node-runtime-updates.md)
