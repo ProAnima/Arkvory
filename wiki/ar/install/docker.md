@@ -122,14 +122,14 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    "${compose[@]}" ps
    ```
 
-2. اقرأ مفتاح الاسترداد:
+2. احصل على رمز إعداد لمرة واحدة. يعمل الرمز لمدة 24 ساعة، ومرة واحدة، وفقط ما دامت لا توجد حسابات. يقرأ الأمر مفتاح الاسترداد على الخادم ويطبع الرمز مع عنوان لوحدة التحكم يتضمنه.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. افتح `http://127.0.0.1:8080/console/#onboarding` على الخادم. من حاسوبك، مرّر المنفذ: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. في وحدة التحكم، افتح [[ui:navStart]] ووسّع [[ui:welcomeOwner]]. ألصق المفتاح في [[ui:welcomeRecovery]]، وأدخل اسم المالك وكلمة مرور لا تقل عن 12 حرفًا، واختر [[ui:welcomeCreate]].
+4. في وحدة التحكم، افتح [[ui:navStart]] ووسّع [[ui:welcomeOwner]]. أدخل الرمز في [[ui:welcomeSetupCode]]، واسم المالك وكلمة مرور لا تقل عن 12 حرفًا، واختر [[ui:welcomeCreate]]. تسجّل وحدة التحكم دخولك بصفتك المالك.
 
 احتفظ بمفتاح الاسترداد على الخادم. راجع [الأمان](../operate/security).
 

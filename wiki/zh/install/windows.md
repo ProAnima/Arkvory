@@ -111,7 +111,7 @@ title: Windows
 
 `-Root`、`-Config` 和 `-Artifact` 请使用绝对路径，例如 `-Artifact $PWD.Path`。
 
-脚本不会创建所有者账户。在服务器上打开 `http://127.0.0.1:8080/console/`，选择 [[ui:welcomeOwner]]，并输入 `config\bootstrap-token.txt` 中的恢复密钥。
+脚本不会创建所有者账户。在以管理员身份运行的 PowerShell 中执行 `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory`。它会输出一次性安装代码以及包含该代码的控制台地址。在服务器上打开该地址，输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。代码在 24 小时内有效，只能使用一次，并且仅在尚无任何账户时可用。
 
 ## 管理服务 {#manage-the-services}
 

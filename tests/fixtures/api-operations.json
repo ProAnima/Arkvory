@@ -203,6 +203,8 @@
   "POST /api/v1/repositories/{repository}/uploads/{id}/complete-async enqueueCompletion",
   "POST /api/v1/service-accounts createServiceAccount",
   "POST /api/v1/service-accounts/{id}/keys issueServiceKey",
+  "POST /api/v1/setup/owner claimOwnerSetup",
+  "POST /api/v1/setup/owner-code issueOwnerSetupCode",
   "POST /api/v1/system/changes requestSiteChange",
   "POST /api/v1/system/fleet/enrollment enrollFleetController",
   "POST /api/v1/system/fleet/pairings createFleetPairing",

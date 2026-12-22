@@ -173,6 +173,8 @@ export function registerRequestSecurity(app: FastifyInstance, dependencies: Secu
     if (
       request.routeOptions.url === '/api/v1/auth/login' ||
       request.routeOptions.url === '/api/v1/auth/register' ||
+      // The one-time code is the credential of the first owner (ADR 0098).
+      request.routeOptions.url === '/api/v1/setup/owner' ||
       // The pairing code is the credential of a fleet enrollment (ADR 0077).
       request.routeOptions.url === '/api/v1/system/fleet/enrollment'
     ) {

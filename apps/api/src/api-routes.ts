@@ -67,6 +67,7 @@ export function registerApiRoutes(app: FastifyInstance, dependencies: Compositio
     anonymousGate: transfers.loginGate,
     accountGate: transfers.accountGate,
     throttle: s.authThrottle,
+    ownerSetup: s.ownerSetup,
   });
   registerServiceRoutes(app, s.access, principal, role, {
     maxObjectBytes: s.service.maxObjectBytes,

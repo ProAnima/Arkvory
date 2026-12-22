@@ -1167,6 +1167,22 @@
       },
       "summary": "سرد أنواع الأحداث",
       "description": "يعيد كل نوع حدث يكتبه هذا الخادم: الاسم، و`schemaVersion`، والنطاق، والإذن الذي يحتاجه القارئ، والقسم الذي يحافظ على ترتيبه، ومخطط JSON Schema للحقل `data`. قيمة `type` في CloudEvents هي `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "إصدار رمز إعداد للمالك الأول",
+      "description": "يردّ بـ 201 مع `code` (`XXXXX-XXXXX-XXXXX-XXXXX`، بترميز Crockford base32، و100 بت عشوائية) و`expiresAt` بعد 24 ساعة. لا يستطيع استدعاءه إلا مفتاح الاسترداد الخاص بالتثبيت، وفقط ما دامت لا توجد حسابات: بعد ذلك 409 `owner_exists`. يحل الرمز الجديد محل أي رمز سابق. لا يحتفظ الخادم إلا بملخص SHA-256، ويُعرض الرمز مرة واحدة. يستدعي `arkvory owner-code` هذه العملية على الخادم."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "إنشاء المالك الأول باستخدام رمز إعداد",
+      "description": "يأخذ `code` و`name` (من 3 إلى 64 حرفًا من الأحرف والأرقام أو `_.-`) و`password` (من 12 إلى 128 حرفًا)، وينشئ مسؤولًا يكتب في `releases` عبر مجموعة الوصول `arkvory-owners`، ويردّ بـ 201 مع جلسة مدتها 12 ساعة كما في `login`. يُقارَن الرمز بأحرف كبيرة ومن دون فواصل، ويعمل مرة واحدة. الرمز غير المعروف أو المستخدم أو المنتهي هو 401 `setup_code_invalid`؛ وعند وجود حساب بالفعل، 409 `owner_exists`. تُقيَّد المحاولات لكل عنوان عميل وفي المجموع (429 `setup_attempts` مع Retry-After). لا يحتاج إلى بيانات اعتماد."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "مؤشر الأحداث أقدم من أقدم حدث يحتفظ به الخادم؛ اقرأ الحالة الحالية ثم تابع من `oldest`.",
       "events_epoch_changed": "استُعيد الخادم من نسخة احتياطية، فبدأت أحداثه حقبة جديدة؛ اقرأ الحالة الحالية ثم تابع في الحقبة الجديدة.",
       "module_failed": "تعطّلت وحدة لا تعمل هذه العقدة من دونها، لذلك العقدة غير جاهزة؛ ويذكر اسمها `getSystemModules`.",
-      "module_plan_mismatch": "تخطط هذه العقدة لوحدات تختلف عمّا سجّلته عملية الكتابة؛ أعد تشغيلها باستخدام `ARKVORY_MODULES_FILE` الخاص بالتثبيت."
+      "module_plan_mismatch": "تخطط هذه العقدة لوحدات تختلف عمّا سجّلته عملية الكتابة؛ أعد تشغيلها باستخدام `ARKVORY_MODULES_FILE` الخاص بالتثبيت.",
+      "owner_exists": "يوجد حساب بالفعل؛ انتهى إعداد المالك الأول.",
+      "setup_code_invalid": "رمز الإعداد غير معروف أو مستخدم أو منتهي الصلاحية.",
+      "setup_attempts": "محاولات كثيرة جدًا برمز الإعداد؛ انتظر."
     }
   },
   "fields": {

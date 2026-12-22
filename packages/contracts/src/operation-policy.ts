@@ -185,6 +185,11 @@ add(
 add('/api/v1/auth/login', 'post', 'login', 'Identity', { kind: 'public' });
 add('/api/v1/auth/register', 'post', 'registerAccount', 'Identity', { kind: 'public' });
 add('/api/v1/auth/options', 'get', 'getAuthOptions', 'Identity', { kind: 'public' }, 'read');
+// ADR 0098: the recovery key issues a one-time code; the code is the credential of the claim.
+add('/api/v1/setup/owner-code', 'post', 'issueOwnerSetupCode', 'Identity', {
+  kind: 'service-bootstrap',
+});
+add('/api/v1/setup/owner', 'post', 'claimOwnerSetup', 'Identity', { kind: 'public' });
 add(
   '/api/v1/auth/tokens',
   'get',

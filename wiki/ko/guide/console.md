@@ -48,14 +48,13 @@ title: 웹 콘솔
 
 ### 첫 번째 소유자 {#the-first-owner}
 
-새로 설치한 환경에는 계정이 없습니다. 소유자는 Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`로 설치할 때만 자동으로 만들어집니다. PowerShell 스크립트, Linux 또는 Docker(Windows의 Docker 포함)로 설치하면 복구 키를 사용해 콘솔에서 소유자를 만드세요.
+새로 설치한 환경에는 계정이 없습니다. 소유자는 Windows 그래픽 설치 프로그램 `Arkvory-Setup-x64.exe`로 설치할 때만 자동으로 만들어집니다. PowerShell 스크립트, Linux 또는 Docker(Windows의 Docker 포함)로 설치하면 콘솔에서 소유자를 만드세요.
 
-1. [[ui:navStart]] 섹션을 열고 [[ui:welcomeOwner]] 항목을 펼치세요.
-2. 설치 디렉터리의 `config/bootstrap-token.txt`에 있는 복구 키를 붙여 넣으세요.
-3. 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]] 버튼을 선택하세요.
-4. 새 이름과 비밀번호로 로그인하세요.
+1. 서버에서 관리자 권한으로 `arkvory owner-code`를 실행하세요. 일회용 설치 코드와 이 코드가 들어 있는 콘솔 주소가 출력됩니다.
+2. 이 주소를 열거나, [[ui:navStart]] 섹션을 열고 [[ui:welcomeOwner]] 항목을 펼친 다음 [[ui:welcomeSetupCode]]에 코드를 입력하세요.
+3. 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]] 버튼을 선택하세요. 콘솔에서 자동으로 로그인됩니다.
 
-이 양식은 계정이 하나도 없는 동안에만 작동합니다. 소유자는 관리자입니다. 또한 소유자는 `arkvory-owners` 그룹을 통해 `releases` 리포지토리에 대한 쓰기 액세스를 얻습니다.
+코드는 24시간 동안 한 번만 사용할 수 있으며, 새 코드를 받으면 이전 코드는 대체됩니다. 이 양식은 계정이 하나도 없는 동안에만 작동합니다. 복구 키는 브라우저에 입력하지 않습니다. 소유자는 관리자입니다. 또한 소유자는 `arkvory-owners` 그룹을 통해 `releases` 리포지토리에 대한 쓰기 액세스를 얻습니다.
 
 ## 라이브러리 {#library}
 

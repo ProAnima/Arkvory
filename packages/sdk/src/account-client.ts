@@ -25,6 +25,12 @@ export class AccountClient {
   register(...args: Parameters<IdentityApi['register']>) {
     return this.authentication.register(...args);
   }
+  issueOwnerSetupCode(...args: Parameters<IdentityApi['issueOwnerSetupCode']>) {
+    return this.authentication.issueOwnerSetupCode(...args);
+  }
+  claimOwner(...args: Parameters<IdentityApi['claimOwner']>) {
+    return this.authentication.claimOwner(...args);
+  }
   permissions(...args: Parameters<IdentityApi['permissions']>) {
     return this.authentication.permissions(...args);
   }

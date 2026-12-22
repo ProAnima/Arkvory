@@ -109,10 +109,10 @@ sudo dnf install ./Arkvory-x86_64.rpm
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. 복구 키를 읽으세요. `root`만 읽을 수 있습니다.
+2. 일회용 설치 코드를 받으세요. 명령은 `root`만 읽을 수 있는 복구 키를 읽고, 코드와 이 코드가 들어 있는 콘솔 주소를 출력합니다. 코드는 24시간 동안 한 번만 사용할 수 있으며, 계정이 하나도 없는 동안에만 작동합니다.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. `http://127.0.0.1:8080/console/#onboarding`을 여세요. 원격 서버에서는 먼저 포트를 전달한 다음 자신의 컴퓨터에서 주소를 여세요.
@@ -121,8 +121,7 @@ sudo dnf install ./Arkvory-x86_64.rpm
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. 키를 [[ui:welcomeRecovery]]에 붙여넣고, 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다.
-5. 새 이름과 비밀번호로 로그인하세요.
+4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. [[ui:welcomeSetupCode]]에 코드를 입력하고, 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다. 콘솔에서 소유자로 자동 로그인됩니다.
 
 소유자는 첫 번째 관리자입니다. 복구 키는 서버에 남아 있습니다. 파일을 삭제하지 말고 클라이언트나 CI 시스템에 복사하지 마세요. 설치 도구가 이 파일을 읽습니다. 일상적인 작업에는 계정과 서비스 키를 만드세요. [계정 및 액세스](../use/accounts)와 [보안](../operate/security)을 참조하세요.
 

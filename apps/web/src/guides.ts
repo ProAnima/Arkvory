@@ -2,7 +2,7 @@ import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { OperationDescriptor } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, message } from './i18n.js';
-import { feedback, UiError, showFailure } from './feedback.js';
+import { feedback, showFailure } from './feedback.js';
 
 function labelledValue(label: 'helpRetry' | 'helpActions', value: string) {
   const line = document.createElement('p');
@@ -120,44 +120,5 @@ export function initializeGuides() {
     element('register', HTMLFormElement).hidden = true;
     element('login', HTMLFormElement).hidden = false;
     element('login-name', HTMLInputElement).focus();
-  };
-  installOwnerForm(base);
-}
-
-function installOwnerForm(base: string) {
-  const form = element('welcome-owner-form', HTMLFormElement);
-  const status = element('welcome-status', HTMLOutputElement);
-  form.onsubmit = (event) => {
-    event.preventDefault();
-    const secret = element('welcome-key', HTMLInputElement);
-    const password = element('welcome-password', HTMLInputElement);
-    const name = element('welcome-name', HTMLInputElement);
-    const submit = element('welcome-create', HTMLButtonElement);
-    const credential = secret.value;
-    const desiredPassword = password.value;
-    const desiredName = name.value;
-    secret.value = '';
-    password.value = '';
-    submit.disabled = true;
-    const client = new ArkvoryClient(base, () => credential);
-    void (async () => {
-      if ((await client.users()).length > 0) throw new UiError('errorConflict');
-      const owner = await client.createUser(desiredName, desiredPassword, true);
-      try {
-        const group = await client.createAccessGroup('arkvory-owners');
-        await client.setGroupGrant(group.id, 'releases', 'write');
-        await client.setGroupMember(group.id, owner.id, true);
-      } catch {
-        throw new UiError('welcomePartial');
-      }
-      feedback(status, 'welcomeCreated', {}, 'success');
-      element('login-name', HTMLInputElement).value = desiredName;
-    })()
-      .catch((error: unknown) => {
-        showFailure(status, error);
-      })
-      .finally(() => {
-        submit.disabled = false;
-      });
   };
 }

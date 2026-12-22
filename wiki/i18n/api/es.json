@@ -1167,6 +1167,22 @@
       },
       "summary": "Listar los tipos de eventos",
       "description": "Devuelve cada tipo de evento que escribe este servidor: nombre, `schemaVersion`, ámbito, el permiso que necesita un lector, la partición que conserva su orden y el JSON Schema de `data`. El `type` de CloudEvents es `arkvory.<name>.v<schemaVersion>`."
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "Emitir un código de instalación para el primer propietario",
+      "description": "Responde 201 con `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 bits aleatorios) y `expiresAt`, 24 horas después. Solo la clave de recuperación de la instalación puede llamarla, y solo mientras no existan cuentas; después, 409 `owner_exists`. Un código nuevo sustituye a cualquier código anterior. El servidor guarda solo un resumen SHA-256; el código se muestra una vez. `arkvory owner-code` llama a esta operación en el servidor."
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "Crear el primer propietario con un código de instalación",
+      "description": "Recibe `code`, `name` (3–64 letras, dígitos o `_.-`) y `password` (12–128 caracteres), crea un administrador que escribe en `releases` mediante el grupo de acceso `arkvory-owners` y responde 201 con una sesión de 12 horas como `login`. El código se compara en mayúsculas sin separadores y vale una sola vez. Un código desconocido, usado o caducado produce un 401 `setup_code_invalid`; cuando ya existe una cuenta, 409 `owner_exists`. Los intentos se limitan por dirección de cliente y en total (429 `setup_attempts` con Retry-After). No necesita credenciales."
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "El cursor de eventos es anterior al evento más antiguo que conserva el servidor; lea el estado actual y continúe desde `oldest`.",
       "events_epoch_changed": "El servidor se restauró desde una copia de seguridad y sus eventos empezaron una nueva época; lea el estado actual y continúe en la nueva época.",
       "module_failed": "Falló un módulo imprescindible para este nodo, así que el nodo no está listo; `getSystemModules` lo nombra.",
-      "module_plan_mismatch": "Este nodo planifica otros módulos que los que registró el proceso de escritura; reinícielo con el `ARKVORY_MODULES_FILE` de la instalación."
+      "module_plan_mismatch": "Este nodo planifica otros módulos que los que registró el proceso de escritura; reinícielo con el `ARKVORY_MODULES_FILE` de la instalación.",
+      "owner_exists": "Ya existe una cuenta; la creación del primer propietario ha terminado.",
+      "setup_code_invalid": "El código de instalación es desconocido, ya se usó o ha caducado.",
+      "setup_attempts": "Demasiados intentos con el código de instalación; espere."
     }
   },
   "fields": {

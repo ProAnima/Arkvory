@@ -98,6 +98,9 @@ export type UnchangedKeys = Assert<
       // ADR 0083 (N8): verified ranges of one artifact and the table of contents of an archive.
       | 'downloadRangeVerified'
       | 'artifactTree'
+      // ADR 0098: the first owner by a one-time setup code.
+      | 'issueOwnerSetupCode'
+      | 'claimOwner'
     >,
     keyof LegacyClient
   >
