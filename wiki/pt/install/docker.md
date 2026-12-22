@@ -19,13 +19,13 @@ O Compose não tem HTTPS integrado. Coloque um proxy reverso na frente dele ante
 | Host                    | Uma instalação do Arkvory por host de contêiner. O nome do projeto e a porta são fixos                                                                                                   |
 | Porta livre             | 8080 em `127.0.0.1`                                                                                                                                                                      |
 | Contêineres             | Somente contêineres Linux. Contêineres Windows não são suportados                                                                                                                        |
-| Internet                | `nodejs.org` (o instalador baixa o Node.js 24.22.3 e verifica seu SHA-256), o hub de atualizações ou o GitHub (a versão) e o Docker Hub (`node:24.22.3-bookworm-slim` e `postgres:18.7`) |
+| Internet                | `nodejs.org` (o instalador baixa o Node.js 24.24.0 e verifica seu SHA-256), o hub de atualizações ou o GitHub (a versão) e o Docker Hub (`node:24.24.0-bookworm-slim` e `postgres:18.7`) |
 
 O instalador não instala nem altera o motor de contêineres, o hipervisor ou o WSL.
 
 ## O pacote {#bundle}
 
-O instalador pega uma versão verificada e a descompacta em `releases/<version>/` na raiz da instalação. O arquivo Compose é `releases/<version>/deploy/compose.yml` e o arquivo de build é `releases/<version>/deploy/Dockerfile`. A imagem `proanima-arkvory:<version>` é criada no seu host a partir de `node:24.22.3-bookworm-slim`. Nada é baixado de um registro do Arkvory.
+O instalador pega uma versão verificada e a descompacta em `releases/<version>/` na raiz da instalação. O arquivo Compose é `releases/<version>/deploy/compose.yml` e o arquivo de build é `releases/<version>/deploy/Dockerfile`. A imagem `proanima-arkvory:<version>` é criada no seu host a partir de `node:24.24.0-bookworm-slim`. Nada é baixado de um registro do Arkvory.
 
 A raiz da instalação é `/opt/proanima-arkvory` no Linux. Seu layout é descrito em [Escolher uma instalação](./#installation-directory). Em uma instalação Compose, os dados não estão em `data/`: estão nos volumes descritos abaixo.
 
@@ -139,7 +139,7 @@ Abra um shell de root (`sudo -i`) e defina o comando `compose` uma vez. O Compos
 
 ```bash
 root=/opt/proanima-arkvory
-node="$root/runtime/node-v24.22.3-linux-x64/bin/node"   # linux-arm64 on arm64
+node="$root/runtime/node-v24.24.0-linux-x64/bin/node"   # linux-arm64 on arm64
 version=$("$node" -p "require('$root/installation.json').current.version")
 compose=(docker compose --project-name proanima-arkvory --project-directory "$root"
   --env-file "$root/config/compose.env" -f "$root/releases/$version/deploy/compose.yml")
@@ -184,7 +184,7 @@ A atualização baixa e verifica a versão, cria a nova imagem e então para `ba
 O atualizador do host é executado uma vez por minuto. Instalado como `root` em um host systemd, o instalador o registra como `arkvory-update.timer`. Sem `root`, o instalador imprime um aviso. Agende este comando a cada minuto como o usuário que possui a instalação e tem acesso ao motor de contêineres, por exemplo com cron:
 
 ```text
-* * * * * /home/admin/arkvory/runtime/node-v24.22.3-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
+* * * * * /home/admin/arkvory/runtime/node-v24.24.0-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
 ```
 
 Nunca dê o socket do Docker aos contêineres do Arkvory.
@@ -241,7 +241,7 @@ Use o Docker Desktop para avaliação apenas em uma estação de trabalho. O Doc
 
    Os parâmetros `-Root`, `-Version`, `-Engine`, `-Artifact`, `-AutomaticUpdates` e `-Pin` são descritos em [Windows](./windows#install-with-powershell-and-an-existing-postgresql). Informe `-Root` e `-Artifact` como caminhos absolutos.
 
-4. Obtenha um código de instalação de uso único com `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, em que `$root` é `C:\ProgramData\ProAnima\Arkvory`. Abra o endereço do console que o comando exibe e crie o proprietário conforme descrito em [Primeira inicialização e primeiros passos](#first-start).
+4. Obtenha um código de instalação de uso único com `& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`, em que `$root` é `C:\ProgramData\ProAnima\Arkvory`. Abra o endereço do console que o comando exibe e crie o proprietário conforme descrito em [Primeira inicialização e primeiros passos](#first-start).
 
 A raiz da instalação `C:\ProgramData\ProAnima\Arkvory` concede acesso a SYSTEM, Administradores e ao usuário instalador, sem herança, porque o Docker Desktop lê as montagens de vínculo com o token desse usuário. Não execute o instalador elevado para o Compose.
 
@@ -249,7 +249,7 @@ O instalador registra a tarefa de atualização `ProAnimaArkvoryUpdate` somente 
 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
-$node = "$root\runtime\node-v24.22.3-win-x64\node.exe"
+$node = "$root\runtime\node-v24.24.0-win-x64\node.exe"
 $action = New-ScheduledTaskAction -Execute $node -Argument "`"$root\manage.mjs`" updates-poll --root `"$root`"" -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 14)
@@ -267,7 +267,7 @@ foreach ($file in 'compose.vault.yml', 'compose.mirrors.yml') {
   if (Test-Path "$root\config\$file") { $compose += @('-f', "$root\config\$file") }
 }
 docker @compose ps
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 Um armazenamento de backups (vault) no Windows deve ser um volume local ou iSCSI. Caminhos UNC e SMB são recusados. Para remover a instalação, execute `docker @compose down --volumes`, cancele o registro da tarefa com `Unregister-ScheduledTask -TaskName ProAnimaArkvoryUpdate -Confirm:$false` e exclua a raiz. Faça um backup primeiro.

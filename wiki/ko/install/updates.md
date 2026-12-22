@@ -208,7 +208,7 @@ GitHub의 릴리스에 인증이 필요하면 리포지토리 콘텐츠를 읽�
 
 서버 명령에 `--require-signature`를 지정하면 `arkvory-release.json.sig`가 없는 로컬 `--artifact`를 거부합니다. 이 옵션을 생략하면 서명은 선택 사항입니다. 제공된 서명은 항상 검증하고 아카이브의 SHA-256을 매니페스트와 비교합니다. 스키마를 변경하려면 여전히 검증된 백업이 필요합니다.
 
-네이티브 패키지나 `Arkvory-Setup-x64.exe`는 자체 릴리스를 포함하므로 인터넷 액세스가 필요하지 않습니다. Compose 업데이트는 호스트에서 이미지를 빌드합니다. 기본 이미지 `node:24.22.3-bookworm-slim`이 아직 호스트에 없을 때만 Docker Hub가 필요합니다.
+네이티브 패키지나 `Arkvory-Setup-x64.exe`는 자체 릴리스를 포함하므로 인터넷 액세스가 필요하지 않습니다. Compose 업데이트는 호스트에서 이미지를 빌드합니다. 기본 이미지 `node:24.24.0-bookworm-slim`이 아직 호스트에 없을 때만 Docker Hub가 필요합니다.
 
 ## 플랫폼별 업데이트 {#platforms}
 

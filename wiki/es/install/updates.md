@@ -208,7 +208,7 @@ Un servidor sin acceso a internet no puede comprobar si hay versiones. La págin
 
 Con `--require-signature`, el comando del servidor rechaza un `--artifact` local si falta `arkvory-release.json.sig`. Sin esa opción la firma es opcional. Se comprueba toda firma incluida y se coteja el SHA-256 del archivo con el manifiesto. Un cambio de esquema sigue requiriendo una copia de seguridad verificada.
 
-Un paquete nativo o `Arkvory-Setup-x64.exe` lleva su versión y no necesita acceso a internet. Una actualización de Compose compila la imagen en el host. Solo necesita Docker Hub cuando la imagen base `node:24.22.3-bookworm-slim` todavía no está en el host.
+Un paquete nativo o `Arkvory-Setup-x64.exe` lleva su versión y no necesita acceso a internet. Una actualización de Compose compila la imagen en el host. Solo necesita Docker Hub cuando la imagen base `node:24.24.0-bookworm-slim` todavía no está en el host.
 
 ## Actualizar por plataforma {#platforms}
 

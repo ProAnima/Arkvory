@@ -71,10 +71,10 @@ O instalador gráfico funciona sem acesso à internet. As outras opções baixam
 
 | Host                                                         | Usado por                                                                                   |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `nodejs.org`                                                 | `install.sh` e `install.ps1` baixam o Node.js 24.22.3 e verificam o SHA-256 dele            |
+| `nodejs.org`                                                 | `install.sh` e `install.ps1` baixam o Node.js 24.24.0 e verificam o SHA-256 dele            |
 | `api.github.com`, `github.com` e hosts de download do GitHub | Instaladores por script e atualizações, quando não é possível acessar o hub de atualizações |
 | `hub.proanima.net`                                           | Verificações e downloads de atualizações. Consulte [Atualizações](./updates)                |
-| Docker Hub                                                   | O Compose cria a imagem a partir de `node:24.22.3-bookworm-slim` e executa `postgres:18.7`  |
+| Docker Hub                                                   | O Compose cria a imagem a partir de `node:24.24.0-bookworm-slim` e executa `postgres:18.7`  |
 
 Sem acesso à internet, instale e atualize a partir de uma cópia local de um release. Consulte [Atualizações](./updates).
 

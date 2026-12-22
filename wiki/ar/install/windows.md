@@ -99,7 +99,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 .\install.ps1 -AutomaticUpdates
 ```
 
-يطلب النص البرمجي عنوان اتصال PostgreSQL. ويكون الإدخال مخفيًا. ثم ينزّل Node.js 24.22.3 من `nodejs.org`، ويتحقق من SHA-256 الخاص به، ويثبّت أحدث إصدار مستقر. وإذا كان Node.js موجودًا في الجذر، فلا يستخدمه النص البرمجي إلا إذا كان SHA-256 للملف `node.exe` مطابقًا للقيمة المتوقعة ولم يكن في المجلد شيء آخر. وإلا فإنه ينزّل Node.js من جديد وينقل المجلد القديم إلى `runtime\unverified-…`.
+يطلب النص البرمجي عنوان اتصال PostgreSQL. ويكون الإدخال مخفيًا. ثم ينزّل Node.js 24.24.0 من `nodejs.org`، ويتحقق من SHA-256 الخاص به، ويثبّت أحدث إصدار مستقر. وإذا كان Node.js موجودًا في الجذر، فلا يستخدمه النص البرمجي إلا إذا كان SHA-256 للملف `node.exe` مطابقًا للقيمة المتوقعة ولم يكن في المجلد شيء آخر. وإلا فإنه ينزّل Node.js من جديد وينقل المجلد القديم إلى `runtime\unverified-…`.
 
 بدلًا من الطلب التفاعلي، يمكنك تمرير ملف JSON محمي:
 
@@ -143,7 +143,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # برنامج التثبيت الرسومي
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # التثبيت بالنص البرمجي
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 شغّل `arkvory.ps1 help` لعرض كل الأوامر. وتوصف الأوامر في [الإعداد](./configuration) و[التحديثات](./updates).

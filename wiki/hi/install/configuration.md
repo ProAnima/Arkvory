@@ -40,7 +40,7 @@ Arkvory में दो तरह की सेटिंग्स होती 
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux पैकेज               | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                           |
 | Windows, ग्राफ़िकल इंस्टॉलर | उन्नत PowerShell में: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                                  |
-| स्क्रिप्ट इंस्टॉलेशन, Compose | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows पर `runtime\node-v24.22.3-win-x64\node.exe` इस्तेमाल करें |
+| स्क्रिप्ट इंस्टॉलेशन, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows पर `runtime\node-v24.24.0-win-x64\node.exe` इस्तेमाल करें |
 
 `arkvory help` बिना विशेष अधिकार के कमांड की सूची दिखाता है। इस साइट के उदाहरण छोटा रूप `arkvory <command>` इस्तेमाल करते हैं।
 
@@ -223,7 +223,7 @@ API के सामने वाले प्रॉक्सी को कम �
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   स्क्रिप्ट इंस्टॉलेशन के बाद, इसके बजाय `runtime\node-v24.22.3-…` के अंतर्गत Node.js इस्तेमाल करें।
+   स्क्रिप्ट इंस्टॉलेशन के बाद, इसके बजाय `runtime\node-v24.24.0-…` के अंतर्गत Node.js इस्तेमाल करें।
 
 4. [बदलाव लागू करें](#apply-change) में दिखाए अनुसार सेवाएँ रीस्टार्ट करें।
 5. `config/bootstrap-token.txt` से नई कुंजी पढ़ें, और स्क्रिप्ट तथा `keys.json` की प्रति हटाएँ।

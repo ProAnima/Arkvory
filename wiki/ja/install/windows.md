@@ -99,7 +99,7 @@ Microsoftランタイムのために再起動が必要だと表示された場�
 .\install.ps1 -AutomaticUpdates
 ```
 
-スクリプトは、PostgreSQLの接続URLを尋ねます。入力した内容は表示されません。その後、`nodejs.org`からNode.js 24.22.3をダウンロードし、SHA-256を確認して、最新の安定版リリースをインストールします。ルートにNode.jsがすでにある場合、スクリプトがそれを使うのは、`node.exe`のSHA-256が想定どおりで、フォルダーにほかのものがないときだけです。そうでない場合は、Node.jsをダウンロードし直し、以前のフォルダーを`runtime\unverified-…`に移動します。
+スクリプトは、PostgreSQLの接続URLを尋ねます。入力した内容は表示されません。その後、`nodejs.org`からNode.js 24.24.0をダウンロードし、SHA-256を確認して、最新の安定版リリースをインストールします。ルートにNode.jsがすでにある場合、スクリプトがそれを使うのは、`node.exe`のSHA-256が想定どおりで、フォルダーにほかのものがないときだけです。そうでない場合は、Node.jsをダウンロードし直し、以前のフォルダーを`runtime\unverified-…`に移動します。
 
 プロンプトの代わりに、保護されたJSONファイルを渡すこともできます。
 
@@ -143,7 +143,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # グラフィカルインストーラー
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # スクリプトによるインストール
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 `arkvory.ps1 help`を実行すると、すべてのコマンドを確認できます。コマンドについては、[設定](./configuration)と[更新](./updates)で説明しています。

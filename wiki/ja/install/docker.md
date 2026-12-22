@@ -19,13 +19,13 @@ Composeには内蔵HTTPSがありません。他のコンピューターから�
 | ホスト           | コンテナーホスト1台につきArkvoryを1つインストールできます。プロジェクト名とポートは固定です                                                                                         |
 | 空いているポート | `127.0.0.1`上の8080                                                                                                                                                                 |
 | コンテナー       | Linuxコンテナーのみ。Windowsコンテナーには対応していません                                                                                                                          |
-| インターネット   | `nodejs.org`（インストーラーがNode.js 24.22.3をダウンロードし、SHA-256を確認します）、更新ハブまたはGitHub（リリース）、Docker Hub（`node:24.22.3-bookworm-slim`と`postgres:18.7`） |
+| インターネット   | `nodejs.org`（インストーラーがNode.js 24.24.0をダウンロードし、SHA-256を確認します）、更新ハブまたはGitHub（リリース）、Docker Hub（`node:24.24.0-bookworm-slim`と`postgres:18.7`） |
 
 インストーラーは、コンテナーエンジン、ハイパーバイザー、WSLをインストールしたり変更したりしません。
 
 ## バンドル {#bundle}
 
-インストーラーは、検証済みのリリースをインストールルート内の`releases/<version>/`に展開します。Composeファイルは`releases/<version>/deploy/compose.yml`、ビルドファイルは`releases/<version>/deploy/Dockerfile`です。イメージ`proanima-arkvory:<version>`は、ホスト上で`node:24.22.3-bookworm-slim`を基にビルドします。Arkvoryのレジストリから取得するものはありません。
+インストーラーは、検証済みのリリースをインストールルート内の`releases/<version>/`に展開します。Composeファイルは`releases/<version>/deploy/compose.yml`、ビルドファイルは`releases/<version>/deploy/Dockerfile`です。イメージ`proanima-arkvory:<version>`は、ホスト上で`node:24.24.0-bookworm-slim`を基にビルドします。Arkvoryのレジストリから取得するものはありません。
 
 Linuxのインストールルートは`/opt/proanima-arkvory`です。構成は[インストール方法を選ぶ](./#installation-directory)に記載しています。Composeのインストールでは、データは`data/`ではなく、以下のボリュームに保存します。
 
@@ -139,7 +139,7 @@ rootシェル（`sudo -i`）を開き、`compose`コマンドを一度定義し�
 
 ```bash
 root=/opt/proanima-arkvory
-node="$root/runtime/node-v24.22.3-linux-x64/bin/node"   # arm64ではlinux-arm64
+node="$root/runtime/node-v24.24.0-linux-x64/bin/node"   # arm64ではlinux-arm64
 version=$("$node" -p "require('$root/installation.json').current.version")
 compose=(docker compose --project-name proanima-arkvory --project-directory "$root"
   --env-file "$root/config/compose.env" -f "$root/releases/$version/deploy/compose.yml")
@@ -184,7 +184,7 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 ホストの更新ツールは毎分実行されます。systemdホストに`root`としてインストールした場合、インストーラーは`arkvory-update.timer`として登録します。`root`を使わない場合、インストーラーは警告を表示します。インストールを所有し、コンテナーエンジンにアクセスできるユーザーとして、次のコマンドを毎分実行するようにスケジュールしてください。たとえばcronを使えます。
 
 ```text
-* * * * * /home/admin/arkvory/runtime/node-v24.22.3-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
+* * * * * /home/admin/arkvory/runtime/node-v24.24.0-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
 ```
 
 ArkvoryのコンテナーにDockerソケットを渡さないでください。
@@ -241,7 +241,7 @@ Docker Desktopは、ワークステーションでの評価にのみ使ってく
 
    パラメーター`-Root`、`-Version`、`-Engine`、`-Artifact`、`-AutomaticUpdates`、`-Pin`は、[Windows](./windows#install-with-powershell-and-an-existing-postgresql)に記載しています。`-Root`と`-Artifact`には絶対パスを指定してください。
 
-4. `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`で1回限りのセットアップコードを取得します。`$root`は`C:\ProgramData\ProAnima\Arkvory`です。コマンドが表示するコンソールのアドレスを開き、[初回起動と初期セットアップ](#first-start)の手順で所有者を作成します。
+4. `& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`で1回限りのセットアップコードを取得します。`$root`は`C:\ProgramData\ProAnima\Arkvory`です。コマンドが表示するコンソールのアドレスを開き、[初回起動と初期セットアップ](#first-start)の手順で所有者を作成します。
 
 インストールルート`C:\ProgramData\ProAnima\Arkvory`は、SYSTEM、Administrators、インストールを実行するユーザーに、継承なしでアクセスを許可します。Docker Desktopがこのユーザーのトークンでバインドマウントを読み取るためです。Compose用のインストーラーを昇格して実行しないでください。
 
@@ -249,7 +249,7 @@ Docker Desktopは、ワークステーションでの評価にのみ使ってく
 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
-$node = "$root\runtime\node-v24.22.3-win-x64\node.exe"
+$node = "$root\runtime\node-v24.24.0-win-x64\node.exe"
 $action = New-ScheduledTaskAction -Execute $node -Argument "`"$root\manage.mjs`" updates-poll --root `"$root`"" -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 14)
@@ -267,7 +267,7 @@ foreach ($file in 'compose.vault.yml', 'compose.mirrors.yml') {
   if (Test-Path "$root\config\$file") { $compose += @('-f', "$root\config\$file") }
 }
 docker @compose ps
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 Windowsのバックアップの保管庫は、ローカルまたはiSCSIボリュームである必要があります。UNCとSMBのパスは拒否します。インストールを削除するには、`docker @compose down --volumes`を実行し、`Unregister-ScheduledTask -TaskName ProAnimaArkvoryUpdate -Confirm:$false`でタスクを登録解除して、ルートを削除します。先にバックアップしてください。

@@ -243,7 +243,7 @@ PostgreSQLのバージョン16～19を使ってください。Arkvoryの1つの�
 4. インストールが完了したら、一時作業ディレクトリ`/opt/proanima-arkvory/bootstrap.*`を削除します。プロンプトでURLを入力した場合、このディレクトリの`native.json`に保存されています。
 5. [初回起動と初期セットアップ](#first-start)の手順で所有者を作成します。
 
-スクリプトは`nodejs.org`からNode.js 24.22.3をダウンロードし、SHA-256を確認して、最新の安定版リリースをインストールします。自動更新を無効のままにするには、`--automatic`を省いてください。環境変数で既定値を変更できます。
+スクリプトは`nodejs.org`からNode.js 24.24.0をダウンロードし、SHA-256を確認して、最新の安定版リリースをインストールします。自動更新を無効のままにするには、`--automatic`を省いてください。環境変数で既定値を変更できます。
 
 | 変数                      | 意味                                                                          | 既定値                  |
 | ------------------------- | ----------------------------------------------------------------------------- | ----------------------- |
@@ -257,7 +257,7 @@ PostgreSQLのバージョン16～19を使ってください。Arkvoryの1つの�
 
 ```bash
 root=/opt/proanima-arkvory
-sudo "$root/runtime/node-v24.22.3-linux-x64/bin/node" "$root/manage.mjs" status --root "$root"
+sudo "$root/runtime/node-v24.24.0-linux-x64/bin/node" "$root/manage.mjs" status --root "$root"
 ```
 
 PostgreSQLサーバーのバックアップと保守は自身で行います。Arkvoryのバックアップエージェントは、接続URLを使ってデータベースの内容を保管庫にコピーします。[バックアップ](../operate/backups)を参照してください。

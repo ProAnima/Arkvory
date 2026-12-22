@@ -19,13 +19,13 @@ description: شغّل Arkvory كمشروع Docker Compose، وتعرّف على 
 | المضيف            | تثبيت Arkvory واحد لكل مضيف حاويات. اسم المشروع والمنفذ ثابتان                                                                                                                 |
 | المنفذ المتاح     | 8080 على `127.0.0.1`                                                                                                                                                           |
 | الحاويات          | حاويات Linux فقط. حاويات Windows غير مدعومة                                                                                                                                    |
-| الإنترنت          | `nodejs.org` (ينزّل برنامج التثبيت Node.js 24.22.3 ويتحقق من SHA-256 الخاص به)، ومركز التحديث أو GitHub (الإصدار)، وDocker Hub ‏(`node:24.22.3-bookworm-slim` و`postgres:18.7`) |
+| الإنترنت          | `nodejs.org` (ينزّل برنامج التثبيت Node.js 24.24.0 ويتحقق من SHA-256 الخاص به)، ومركز التحديث أو GitHub (الإصدار)، وDocker Hub ‏(`node:24.24.0-bookworm-slim` و`postgres:18.7`) |
 
 لا يثبّت برنامج التثبيت محرّك الحاويات أو مراقب الأجهزة الافتراضية أو WSL ولا يغيّرها.
 
 ## حزمة النشر {#bundle}
 
-يأخذ برنامج التثبيت إصدارًا تم التحقق منه ويفكّه في `releases/<version>/` ضمن جذر التثبيت. ملف Compose هو `releases/<version>/deploy/compose.yml` وملف البناء هو `releases/<version>/deploy/Dockerfile`. تُبنى الصورة `proanima-arkvory:<version>` على مضيفك انطلاقًا من `node:24.22.3-bookworm-slim`. لا تُسحب أي صورة من سجل حاويات خاص بـArkvory.
+يأخذ برنامج التثبيت إصدارًا تم التحقق منه ويفكّه في `releases/<version>/` ضمن جذر التثبيت. ملف Compose هو `releases/<version>/deploy/compose.yml` وملف البناء هو `releases/<version>/deploy/Dockerfile`. تُبنى الصورة `proanima-arkvory:<version>` على مضيفك انطلاقًا من `node:24.24.0-bookworm-slim`. لا تُسحب أي صورة من سجل حاويات خاص بـArkvory.
 
 جذر التثبيت هو `/opt/proanima-arkvory` على Linux. يُشرح تنظيمه في [اختيار طريقة التثبيت](./#installation-directory). في تثبيت Compose لا تكون البيانات في `data/`، بل في وحدات التخزين الموضحة أدناه.
 
@@ -139,7 +139,7 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
 
 ```bash
 root=/opt/proanima-arkvory
-node="$root/runtime/node-v24.22.3-linux-x64/bin/node"   # linux-arm64 على arm64
+node="$root/runtime/node-v24.24.0-linux-x64/bin/node"   # linux-arm64 على arm64
 version=$("$node" -p "require('$root/installation.json').current.version")
 compose=(docker compose --project-name proanima-arkvory --project-directory "$root"
   --env-file "$root/config/compose.env" -f "$root/releases/$version/deploy/compose.yml")
@@ -184,7 +184,7 @@ sudo "$node" "$root/manage.mjs" update --root "$root"
 يعمل محدّث المضيف مرة كل دقيقة. عند التثبيت بحساب `root` على مضيف systemd، يسجّله برنامج التثبيت باسم `arkvory-update.timer`. من دون `root`، يطبع برنامج التثبيت تحذيرًا. جدْوِل هذا الأمر كل دقيقة بحساب المستخدم الذي يملك التثبيت ويستطيع الوصول إلى محرّك الحاويات، مثلًا باستخدام cron:
 
 ```text
-* * * * * /home/admin/arkvory/runtime/node-v24.22.3-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
+* * * * * /home/admin/arkvory/runtime/node-v24.24.0-linux-x64/bin/node /home/admin/arkvory/manage.mjs updates-poll --root /home/admin/arkvory
 ```
 
 لا تمنح حاويات Arkvory مقبس Docker أبدًا.
@@ -241,7 +241,7 @@ sudo rm -rf /opt/proanima-arkvory
 
    تُشرح المعاملات `-Root` و`-Version` و`-Engine` و`-Artifact` و`-AutomaticUpdates` و`-Pin` في [Windows](./windows#install-with-powershell-and-an-existing-postgresql). مرّر `-Root` و`-Artifact` كمسارات مطلقة.
 
-4. احصل على رمز إعداد لمرة واحدة باستخدام `& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`، حيث `$root` هو `C:\ProgramData\ProAnima\Arkvory`. افتح عنوان وحدة التحكم الذي يطبعه الأمر، وأنشئ المالك كما هو موضح في [التشغيل الأول والخطوات الأولى](#first-start).
+4. احصل على رمز إعداد لمرة واحدة باستخدام `& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" owner-code --root $root`، حيث `$root` هو `C:\ProgramData\ProAnima\Arkvory`. افتح عنوان وحدة التحكم الذي يطبعه الأمر، وأنشئ المالك كما هو موضح في [التشغيل الأول والخطوات الأولى](#first-start).
 
 يمنح جذر التثبيت `C:\ProgramData\ProAnima\Arkvory` حق الوصول إلى SYSTEM وAdministrators ومستخدم التثبيت من دون توريث، لأن Docker Desktop يقرأ الأدلة المرتبطة باستخدام رمز وصول هذا المستخدم. لا تشغّل برنامج التثبيت بحقوق مرتفعة عند استخدام Compose.
 
@@ -249,7 +249,7 @@ sudo rm -rf /opt/proanima-arkvory
 
 ```powershell
 $root = 'C:\ProgramData\ProAnima\Arkvory'
-$node = "$root\runtime\node-v24.22.3-win-x64\node.exe"
+$node = "$root\runtime\node-v24.24.0-win-x64\node.exe"
 $action = New-ScheduledTaskAction -Execute $node -Argument "`"$root\manage.mjs`" updates-poll --root `"$root`"" -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 14)
@@ -267,7 +267,7 @@ foreach ($file in 'compose.vault.yml', 'compose.mirrors.yml') {
   if (Test-Path "$root\config\$file") { $compose += @('-f', "$root\config\$file") }
 }
 docker @compose ps
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 يجب أن يكون مخزن النسخ الاحتياطية على Windows وحدة تخزين محلية أو iSCSI. تُرفض مسارات UNC وSMB. لإزالة التثبيت، شغّل `docker @compose down --volumes`، وألغِ تسجيل المهمة بواسطة `Unregister-ScheduledTask -TaskName ProAnimaArkvoryUpdate -Confirm:$false`، واحذف الجذر. أنشئ نسخة احتياطية أولًا.

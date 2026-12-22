@@ -40,7 +40,7 @@ Pour les commandes qui gèrent une installation existante, indiquez sa racine av
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Paquet Linux                                | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                             |
 | Windows, programme d’installation graphique | Dans un PowerShell élevé : `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                            |
-| Installation par script, Compose            | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Sous Windows, utilisez `runtime\node-v24.22.3-win-x64\node.exe` |
+| Installation par script, Compose            | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Sous Windows, utilisez `runtime\node-v24.24.0-win-x64\node.exe` |
 
 `arkvory help` liste les commandes sans droits particuliers. Les exemples de ce site utilisent la forme courte `arkvory <command>`.
 
@@ -223,7 +223,7 @@ Remplacez la clé de récupération si vous soupçonnez que quelqu’un a lu `co
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   Après une installation par script, utilisez plutôt le Node.js sous `runtime\node-v24.22.3-…`.
+   Après une installation par script, utilisez plutôt le Node.js sous `runtime\node-v24.24.0-…`.
 
 4. Redémarrez les services comme indiqué dans [Appliquer une modification](#apply-change).
 5. Lisez la nouvelle clé dans `config/bootstrap-token.txt`, puis supprimez le script et la copie de `keys.json`.

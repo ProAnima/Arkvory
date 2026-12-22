@@ -99,7 +99,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 .\install.ps1 -AutomaticUpdates
 ```
 
-脚本会询问 PostgreSQL 连接 URL，输入内容不会显示。然后它从 `nodejs.org` 下载 Node.js 24.22.3，检查其 SHA-256，并安装最新的稳定版。如果根目录中已有 Node.js，只有当 `node.exe` 的 SHA-256 与预期一致且该目录中没有其他内容时，脚本才会使用它。否则脚本会重新下载 Node.js，并把旧目录移到 `runtime\unverified-…`。
+脚本会询问 PostgreSQL 连接 URL，输入内容不会显示。然后它从 `nodejs.org` 下载 Node.js 24.24.0，检查其 SHA-256，并安装最新的稳定版。如果根目录中已有 Node.js，只有当 `node.exe` 的 SHA-256 与预期一致且该目录中没有其他内容时，脚本才会使用它。否则脚本会重新下载 Node.js，并把旧目录移到 `runtime\unverified-…`。
 
 也可以不使用提示，而是传入一个受保护的 JSON 文件：
 
@@ -143,7 +143,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 # 图形安装程序
 & 'C:\Program Files\Arkvory\arkvory.ps1' status --root $root
 # 脚本安装
-& "$root\runtime\node-v24.22.3-win-x64\node.exe" "$root\manage.mjs" status --root $root
+& "$root\runtime\node-v24.24.0-win-x64\node.exe" "$root\manage.mjs" status --root $root
 ```
 
 运行 `arkvory.ps1 help` 查看所有命令。这些命令在[配置](./configuration)和[更新](./updates)中有说明。

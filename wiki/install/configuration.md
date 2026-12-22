@@ -40,7 +40,7 @@ For commands that manage an existing installation, pass `--root` with its instal
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux package                | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                     |
 | Windows, graphical installer | In an elevated PowerShell: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                    |
-| Script installation, Compose | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. On Windows use `runtime\node-v24.22.3-win-x64\node.exe` |
+| Script installation, Compose | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. On Windows use `runtime\node-v24.24.0-win-x64\node.exe` |
 
 `arkvory help` lists the commands without special rights. The examples on this site use the short form `arkvory <command>`.
 
@@ -223,7 +223,7 @@ Replace the recovery key if you suspect that someone has read `config/bootstrap-
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   After a script installation, use the Node.js under `runtime\node-v24.22.3-…` instead.
+   After a script installation, use the Node.js under `runtime\node-v24.24.0-…` instead.
 
 4. Restart the services as shown in [Apply a change](#apply-change).
 5. Read the new key from `config/bootstrap-token.txt`, and delete the script and the copy of `keys.json`.

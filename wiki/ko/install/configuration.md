@@ -40,7 +40,7 @@ Arkvory에는 두 종류의 설정이 있습니다:
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux 패키지                  | `sudo arkvory <command> --root /opt/proanima-arkvory`                                                                                                                 |
 | Windows, 그래픽 설치 프로그램 | 관리자 권한 PowerShell에서: `& 'C:\Program Files\Arkvory\arkvory.ps1' <command> --root C:\ProgramData\ProAnima\Arkvory`                                               |
-| 스크립트 설치, Compose        | `sudo <root>/runtime/node-v24.22.3-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows에서는 `runtime\node-v24.22.3-win-x64\node.exe`를 사용하세요 |
+| 스크립트 설치, Compose        | `sudo <root>/runtime/node-v24.24.0-linux-x64/bin/node <root>/manage.mjs <command> --root <root>`. Windows에서는 `runtime\node-v24.24.0-win-x64\node.exe`를 사용하세요 |
 
 `arkvory help`는 특별한 권한 없이 명령을 나열합니다. 이 사이트의 예제에서는 짧은 형식 `arkvory <command>`를 사용합니다.
 
@@ -223,7 +223,7 @@ API 앞의 프록시는 최소한 `ARKVORY_UPLOAD_DEADLINE_MS`만큼 긴 요청�
    & 'C:\ProgramData\ProAnima\Arkvory\runtime\node.exe' .\replace-recovery-key.mjs 'C:\ProgramData\ProAnima\Arkvory\config'
    ```
 
-   스크립트 설치 후에는 대신 `runtime\node-v24.22.3-…` 아래의 Node.js를 사용하세요.
+   스크립트 설치 후에는 대신 `runtime\node-v24.24.0-…` 아래의 Node.js를 사용하세요.
 
 4. [변경 적용](#apply-change)에 표시된 대로 서비스를 다시 시작하세요.
 5. `config/bootstrap-token.txt`에서 새 키를 읽고, 스크립트와 `keys.json`의 사본을 삭제하세요.

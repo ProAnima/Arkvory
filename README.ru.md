@@ -91,7 +91,7 @@ curl -fL -H "Authorization: Bearer $ARKVORY_KEY" -o Setup.exe \
 
 ## Для разработчиков
 
-Нужны Node.js 24.22.3 LTS, npm 11 и PostgreSQL 18 (Docker — по желанию).
+Нужны Node.js 24.24.0 LTS, npm 11 и PostgreSQL 18 (Docker — по желанию).
 
 ```bash
 git clone https://github.com/ProAnima/Arkvory.git

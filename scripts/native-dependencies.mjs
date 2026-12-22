@@ -8,12 +8,12 @@ import { sha256 } from './release-files.mjs';
 
 export const dependencies = {
   nodeWindows: [
-    'https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip',
-    'e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f',
+    'https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip',
+    '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc',
   ],
   nodeLinux: [
-    'https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz',
-    '4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb',
+    'https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz',
+    'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17',
   ],
   postgres: [
     'https://get.enterprisedb.com/postgresql/postgresql-18.7-1-windows-x64-binaries.zip',
