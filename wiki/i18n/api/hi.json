@@ -1167,6 +1167,22 @@
       },
       "summary": "इवेंट टाइप सूचीबद्ध करें",
       "description": "यह सर्वर जो भी इवेंट टाइप लिखता है, सब लौटाता है: नाम, `schemaVersion`, दायरा, पाठक को चाहिए अनुमति, क्रम बनाए रखने वाला पार्टिशन और `data` का JSON Schema। CloudEvents का `type` `arkvory.<name>.v<schemaVersion>` है।"
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "पहले स्वामी के लिए सेटअप कोड जारी करें",
+      "description": "`code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 यादृच्छिक बिट) और 24 घंटे आगे के `expiresAt` के साथ 201 लौटाता है। इसे केवल इंस्टॉलेशन की पुनर्प्राप्ति कुंजी कॉल कर सकती है, और केवल तब तक जब तक कोई खाता नहीं है: उसके बाद 409 `owner_exists`। नया कोड किसी भी पिछले कोड की जगह ले लेता है। सर्वर केवल SHA-256 डाइजेस्ट रखता है; कोड एक ही बार दिखाया जाता है। `arkvory owner-code` सर्वर पर इस ऑपरेशन को कॉल करता है।"
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "सेटअप कोड से पहला स्वामी बनाएँ",
+      "description": "`code`, `name` (3–64 अक्षर, अंक या `_.-`) और `password` (12–128 वर्ण) लेता है, एक व्यवस्थापक बनाता है जो एक्सेस समूह `arkvory-owners` के ज़रिए `releases` में लिखता है, और `login` की तरह 12 घंटे के सत्र के साथ 201 लौटाता है। कोड की तुलना बड़े अक्षरों में, विभाजकों के बिना की जाती है, और यह एक ही बार काम करता है। अज्ञात, उपयोग हो चुका या समाप्त कोड 401 `setup_code_invalid` है; कोई खाता होने पर 409 `owner_exists`। प्रयास प्रति क्लाइंट पता और कुल मिलाकर थ्रॉटल होते हैं (Retry-After के साथ 429 `setup_attempts`)। किसी क्रेडेंशियल की आवश्यकता नहीं।"
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "इवेंट कर्सर सर्वर द्वारा रखे गए सबसे पुराने इवेंट से पुराना है; वर्तमान स्थिति पढ़ें, फिर `oldest` से जारी रखें।",
       "events_epoch_changed": "सर्वर को बैकअप से पुनर्स्थापित किया गया, इसलिए उसके इवेंट ने नया युग (epoch) शुरू किया; वर्तमान स्थिति पढ़ें, फिर नए युग में जारी रखें।",
       "module_failed": "इस नोड के लिए अनिवार्य एक मॉड्यूल विफल हो गया है, इसलिए नोड तैयार नहीं है; `getSystemModules` उसका नाम बताता है।",
-      "module_plan_mismatch": "इस नोड की मॉड्यूल योजना लेखन प्रोसेस द्वारा दर्ज योजना से अलग है; इंस्टॉलेशन की `ARKVORY_MODULES_FILE` के साथ इसे पुनः आरंभ करें।"
+      "module_plan_mismatch": "इस नोड की मॉड्यूल योजना लेखन प्रोसेस द्वारा दर्ज योजना से अलग है; इंस्टॉलेशन की `ARKVORY_MODULES_FILE` के साथ इसे पुनः आरंभ करें।",
+      "owner_exists": "एक खाता पहले से मौजूद है; पहले स्वामी का सेटअप पूरा हो चुका है।",
+      "setup_code_invalid": "सेटअप कोड अज्ञात है, उपयोग हो चुका है या समाप्त हो गया है।",
+      "setup_attempts": "सेटअप कोड के बहुत अधिक प्रयास; प्रतीक्षा करें।"
     }
   },
   "fields": {

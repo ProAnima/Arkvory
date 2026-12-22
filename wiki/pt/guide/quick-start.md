@@ -75,22 +75,23 @@ Depois, abra `http://127.0.0.1:8080/console/` no seu computador. Para dar acesso
 
 Pule este passo se instalou com `Arkvory-Setup-x64.exe`: o instalador já criou o proprietário.
 
-Nos demais métodos de instalação, incluindo PowerShell no Windows, Linux e Docker, a primeira conta é criada com a **chave de recuperação**. O instalador grava a chave em `config/bootstrap-token.txt`, na raiz da instalação. Somente um administrador pode ler o arquivo.
+Nos demais métodos de instalação, incluindo PowerShell no Windows, Linux e Docker, a primeira conta é criada com um **código de instalação** de uso único. Obtenha-o no servidor como administrador:
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]].
-2. Cole a chave no campo [[ui:welcomeRecovery]].
-3. Informe o nome do proprietário e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]].
-4. Entre com o novo nome e a nova senha no cartão [[ui:connection]].
+O comando exibe o código e um endereço do console que já o contém. O código vale por 24 horas, uma única vez e apenas enquanto a instalação não tem contas.
 
-Mantenha a chave de recuperação em segredo e não exclua o arquivo. As ferramentas de instalação e atualização a usam. Consulte [Segurança](../operate/security).
+1. Abra o endereço exibido ou, no console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]].
+2. Informe o código em [[ui:welcomeSetupCode]] se o campo estiver vazio.
+3. Informe o nome do proprietário e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]]. O console faz o login como proprietário.
+
+O comando lê a **chave de recuperação** em `config/bootstrap-token.txt`, na raiz da instalação. Mantenha esse arquivo em segredo e não o exclua: as ferramentas de instalação e atualização o usam, e você nunca informa a chave no navegador. Consulte [Segurança](../operate/security).
 
 O proprietário é um administrador e pode gravar no repositório `releases`. Para criar outro repositório, abra [[ui:administration]], expanda [[ui:manageGrants]], dê ao grupo `arkvory-owners` o acesso [[ui:write]] a um novo nome, como `builds`, e selecione [[ui:saveGrant]]. O nome de um repositório usa letras latinas minúsculas, dígitos, `-` e `_`, e tem no máximo 64 caracteres.
 

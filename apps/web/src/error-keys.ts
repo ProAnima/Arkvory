@@ -46,6 +46,7 @@ const byReason: Readonly<Record<string, Readonly<Record<string, MessageKey>>>> =
     already_exists: 'errorAlreadyExists',
     stage_limit: 'errorStageLimit',
     mirror_read_only: 'errorMirrorReadOnly',
+    owner_exists: 'errorOwnerExists',
   },
   forbidden: {
     read_only_token: 'errorReadOnlyToken',
@@ -74,6 +75,7 @@ const byReason: Readonly<Record<string, Readonly<Record<string, MessageKey>>>> =
     registration_attempts: 'errorRegistrationLimited',
     password_attempts: 'errorPasswordLimited',
     feedback_attempts: 'errorFeedbackLimited',
+    setup_attempts: 'errorSetupLimited',
   },
   unavailable: {
     feedback_disabled: 'errorFeedbackDisabled',
@@ -136,6 +138,7 @@ const clientKeys: Readonly<Record<ClientErrorCode, MessageKey>> = {
 function unauthorizedKey(error: ArkvoryHttpError, credential: Credential): MessageKey {
   if (error.reason === 'invalid_credentials') return 'signInFailed';
   if (error.reason === 'current_password_invalid') return 'currentPasswordWrong';
+  if (error.reason === 'setup_code_invalid') return 'errorSetupCode';
   if (credential === 'none' || error.reason === 'credential_missing') return 'errorSignInRequired';
   if (error.reason === 'token_expired') return 'errorTokenExpired';
   if (credential === 'session')

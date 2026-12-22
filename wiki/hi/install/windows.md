@@ -109,7 +109,7 @@ Windows पर Arkvory चलाने के तीन तरीके है�
 
 `-Root`, `-Config` और `-Artifact` को पूर्ण पथ के रूप में दें, उदाहरण के लिए `-Artifact $PWD.Path`।
 
-स्क्रिप्ट स्वामी खाता नहीं बनाती। सर्वर पर `http://127.0.0.1:8080/console/` खोलें, **[[ui:welcomeOwner]]** चुनें और `config\bootstrap-token.txt` से पुनर्प्राप्ति कुंजी दर्ज करें।
+स्क्रिप्ट स्वामी खाता नहीं बनाती। व्यवस्थापक PowerShell में `& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory` चलाएँ। यह एक बार उपयोग होने वाला सेटअप कोड और कंसोल का एक पता दिखाता है जिसमें कोड पहले से शामिल है। सर्वर पर वह पता खोलें, स्वामी का नाम और पासवर्ड दर्ज करें और **[[ui:welcomeCreate]]** चुनें। कोड 24 घंटे तक, केवल एक बार और केवल तब तक काम करता है जब तक कोई खाता नहीं है।
 
 ## सेवाएँ प्रबंधित करें {#manage-the-services}
 

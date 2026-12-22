@@ -122,14 +122,14 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    "${compose[@]}" ps
    ```
 
-2. पुनर्प्राप्ति कुंजी पढ़ें:
+2. एक बार उपयोग होने वाला सेटअप कोड प्राप्त करें। यह 24 घंटे तक, केवल एक बार और केवल तब तक काम करता है जब तक कोई खाता नहीं है। कमांड सर्वर पर पुनर्प्राप्ति कुंजी पढ़ती है और कोड के साथ कंसोल का एक पता दिखाती है जिसमें कोड पहले से शामिल है।
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. सर्वर पर `http://127.0.0.1:8080/console/#onboarding` खोलें। अपने कंप्यूटर से पोर्ट अग्रेषित करें: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`।
-4. कंसोल में [[ui:navStart]] खोलें और [[ui:welcomeOwner]] का विस्तार करें। कुंजी को [[ui:welcomeRecovery]] में चिपकाएँ, स्वामी का नाम और कम से कम 12 अक्षरों का पासवर्ड दर्ज करें, और [[ui:welcomeCreate]] चुनें।
+4. कंसोल में [[ui:navStart]] खोलें और [[ui:welcomeOwner]] का विस्तार करें। [[ui:welcomeSetupCode]] में कोड, स्वामी का नाम और कम से कम 12 अक्षरों का पासवर्ड दर्ज करें, और [[ui:welcomeCreate]] चुनें। कंसोल आपको स्वामी के रूप में साइन इन कर देता है।
 
 पुनर्प्राप्ति कुंजी सर्वर पर रखें। [सुरक्षा](../operate/security) देखें।
 

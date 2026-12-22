@@ -1167,6 +1167,22 @@
       },
       "summary": "イベントタイプを一覧する",
       "description": "このサーバーが書き込むすべてのイベントタイプを返します。名前、`schemaVersion`、スコープ、読み手に必要な権限、順序を保つパーティション、`data` の JSON Schema です。CloudEvents の `type` は `arkvory.<name>.v<schemaVersion>` です。"
+    },
+    "issueOwnerSetupCode": {
+      "en": {
+        "summary": "Issue a first-owner setup code",
+        "description": "Answers 201 with `code` (`XXXXX-XXXXX-XXXXX-XXXXX`, Crockford base32, 100 random bits) and `expiresAt`, 24 hours ahead. Only the installation's recovery key may call it, and only while there are no accounts: afterwards 409 `owner_exists`. A new code replaces any earlier one. The server keeps only a SHA-256 digest; the code is shown once. `arkvory owner-code` calls this operation on the server."
+      },
+      "summary": "最初の所有者のセットアップコードの発行",
+      "description": "`code`（`XXXXX-XXXXX-XXXXX-XXXXX`、Crockford base32、100ビットのランダム値）と24時間後の`expiresAt`を付けて201で応答します。呼び出せるのはインストールの回復キーだけで、アカウントが1つもない間に限られます。それ以降は409 `owner_exists`になります。新しいコードは以前のコードを置き換えます。サーバーはSHA-256ダイジェストだけを保持し、コードは1回だけ表示されます。`arkvory owner-code`がサーバー上でこの操作を呼び出します。"
+    },
+    "claimOwnerSetup": {
+      "en": {
+        "summary": "Create the first owner with a setup code",
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      },
+      "summary": "セットアップコードによる最初の所有者の作成",
+      "description": "`code`、`name`（英字、数字、`_.-`からなる3〜64文字）、`password`（12〜128文字）を受け取り、アクセスグループ`arkvory-owners`を通じて`releases`に書き込める管理者を作成し、`login`と同様に12時間のセッションを付けて201で応答します。コードは区切り文字を除いた大文字で比較され、1回だけ使えます。不明なコード、使用済みのコード、期限切れのコードは401 `setup_code_invalid`、アカウントがすでにある場合は409 `owner_exists`です。試行はクライアントアドレスごとと全体で制限されます（Retry-After付きの429 `setup_attempts`）。認証情報は不要です。"
     }
   },
   "errors": {
@@ -1243,7 +1259,10 @@
       "events_cursor_expired": "イベントカーソルが、サーバーが保持する最も古いイベントより古くなっています。現在の状態を読み込み、`oldest` から続けてください。",
       "events_epoch_changed": "サーバーがバックアップから復元され、イベントが新しいエポックで始まりました。現在の状態を読み込み、新しいエポックで続けてください。",
       "module_failed": "このノードに欠かせないモジュールが失敗したため、ノードは準備ができていません。`getSystemModules`でモジュールを確認できます。",
-      "module_plan_mismatch": "このノードのモジュール計画が書き込みプロセスの記録と異なります。インストールの`ARKVORY_MODULES_FILE`でノードを再起動してください。"
+      "module_plan_mismatch": "このノードのモジュール計画が書き込みプロセスの記録と異なります。インストールの`ARKVORY_MODULES_FILE`でノードを再起動してください。",
+      "owner_exists": "アカウントがすでにあります。最初の所有者のセットアップは終了しています。",
+      "setup_code_invalid": "セットアップコードが不明、使用済み、または期限切れです。",
+      "setup_attempts": "セットアップコードの試行が多すぎます。しばらく待ってください。"
     }
   },
   "fields": {

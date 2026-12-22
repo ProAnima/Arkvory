@@ -71,6 +71,18 @@
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "Demasiados intentos de registro desde esta red. Espere y vuelva a intentarlo."
   },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "Demasiados intentos con el código de instalación. Espere un minuto y vuelva a intentarlo."
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "Este código de instalación es desconocido, ya se usó o caducó. Para obtener uno nuevo, ejecute arkvory owner-code en el servidor como administrador."
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "El propietario ya existe. Inicie sesión con su nombre y contraseña."
+  },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
     "text": "Demasiados intentos fallidos con la contraseña actual. Espere y vuelva a intentarlo."
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "Leer auditoría de servicios"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "La cuenta del propietario ya existe. Inicie sesión y termine de asignar los permisos de repositorio en los grupos de acceso; no repita la creación de la cuenta."
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "Le damos la bienvenida a Arkvory"
@@ -652,8 +660,8 @@
     "text": "01 · Iniciar sesión"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "En Windows, use la cuenta de propietario que creó en el instalador. En una instalación sin interfaz gráfica, cree un propietario con la clave de recuperación privada que está en el servidor."
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "El instalador abre esta página con un código de un solo uso: elija abajo el nombre y la contraseña del propietario. En un servidor sin ventana, ejecute arkvory owner-code como administrador e introduzca el código que muestra."
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "Crear el primer propietario"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "Clave de recuperación"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "Código de instalación"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "Crear propietario"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "Propietario creado. Inicie sesión con su nueva contraseña. Guarde la clave de recuperación sin conexión."
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "Propietario creado; ya ha iniciado sesión. Guarde la clave de recuperación sin conexión."
   },
   "welcomePublish": {
     "en": "02 · Publish a file",

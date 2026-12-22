@@ -2232,17 +2232,20 @@
                 class="primary"
                 data-i18n="welcomeSignIn"
               ></button>
-              <details>
+              <details id="welcome-owner">
                 <summary data-i18n="welcomeOwner"></summary>
                 <form id="welcome-owner-form" class="guide-form">
                   <label
-                    ><span data-i18n="welcomeRecovery"></span
+                    ><span data-i18n="welcomeSetupCode"></span
                     ><input
-                      id="welcome-key"
-                      type="password"
+                      id="welcome-code"
                       required
-                      minlength="32"
-                      autocomplete="off"
+                      minlength="20"
+                      maxlength="32"
+                      pattern="[0-9A-Za-z\- ]{20,32}"
+                      autocomplete="one-time-code"
+                      autocapitalize="characters"
+                      spellcheck="false"
                   /></label>
                   <label
                     ><span data-i18n="welcomeName"></span
@@ -3248,7 +3251,7 @@ GET /api/v1/operations?repository=releases</code></pre>
                     <a
                       id="about-site"
                       data-i18n="aboutSite"
-                      href="https://proanima.net/en/products/arkvory/"
+                      href="https://arkvory.proanima.net/en/"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Product website</a
@@ -3279,8 +3282,9 @@ GET /api/v1/operations?repository=releases</code></pre>
                   </li>
                   <li>
                     <a
+                      id="about-legal"
                       data-i18n="aboutLegal"
-                      href="https://github.com/ProAnima/Arkvory/blob/main/LICENSE.md"
+                      href="https://proanima.net/en/terms/"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Legal information</a
@@ -3288,9 +3292,9 @@ GET /api/v1/operations?repository=releases</code></pre>
                   </li>
                   <li>
                     <a
+                      id="about-privacy"
                       data-i18n="aboutPrivacy"
-                      data-docs="install/updates#statistics"
-                      href="https://proanima.github.io/Arkvory/install/updates#statistics"
+                      href="https://proanima.net/en/privacy/"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Privacy</a

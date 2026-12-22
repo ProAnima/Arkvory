@@ -10,6 +10,7 @@ import { SCHEMA_VERSION } from './schema-version.js';
 import { migrateModuleState } from './module-state-schema.js';
 import { migrateBackendBytes } from './storage-logical-bytes.js';
 import { migrateResourceCatalog } from './resource-catalog-schema.js';
+import { migrateOwnerSetup } from './owner-setup.js';
 
 const packagePageIndexes = [
   {
@@ -230,6 +231,7 @@ export async function migrate(pool: Pool, options: MigrateOptions = {}): Promise
     if (upTo >= 50) await migrateModuleState(client);
     if (upTo >= 51) await migrateBackendBytes(client);
     if (upTo >= 52) await migrateResourceCatalog(client);
+    if (upTo >= 53) await migrateOwnerSetup(client);
     await client.query('COMMIT');
   } catch (error) {
     try {

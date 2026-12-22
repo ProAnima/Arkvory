@@ -31,6 +31,7 @@ export const errorReasons = {
     'mirror_read_only',
     'events_epoch_changed',
     'backend_read_only',
+    'owner_exists',
   ],
   forbidden: [
     'permission_missing',
@@ -48,6 +49,7 @@ export const errorReasons = {
     'credential_invalid',
     'session_expired',
     'token_expired',
+    'setup_code_invalid',
   ],
   capacity_exceeded: [
     'storage_quota',
@@ -77,6 +79,7 @@ export const errorReasons = {
     'registration_attempts',
     'password_attempts',
     'feedback_attempts',
+    'setup_attempts',
   ],
   read_only: [],
   internal: [],

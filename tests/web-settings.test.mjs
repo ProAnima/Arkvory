@@ -1,14 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { aboutDetails, productSiteUrl } from '../apps/web/dist/about.js';
+import { aboutDetails, legalUrl, privacyUrl, productSiteUrl } from '../apps/web/dist/about.js';
 import { views } from '../apps/web/dist/routes.js';
 
-test('the product website opens in the language of the console where the site has it', () => {
-  assert.equal(productSiteUrl('ru'), 'https://proanima.net/ru/products/arkvory/');
-  // The site names Chinese `zh` (brand cross_promo.link.langs).
-  assert.equal(productSiteUrl('zh-Hans'), 'https://proanima.net/zh/products/arkvory/');
-  assert.equal(productSiteUrl('de'), 'https://proanima.net/en/products/arkvory/');
+test('the product website, terms and privacy open in the language of the console', () => {
+  assert.equal(productSiteUrl('ru'), 'https://arkvory.proanima.net/ru/');
+  assert.equal(productSiteUrl('de'), 'https://arkvory.proanima.net/de/');
+  // The sites keep the addresses Brazilian Portuguese and Chinese were published under.
+  assert.equal(productSiteUrl('pt-BR'), 'https://arkvory.proanima.net/pt-br/');
+  assert.equal(productSiteUrl('zh-Hans'), 'https://arkvory.proanima.net/zh/');
+  assert.equal(productSiteUrl('xx'), 'https://arkvory.proanima.net/en/');
+  assert.equal(legalUrl('ar'), 'https://proanima.net/ar/terms/');
+  assert.equal(privacyUrl('zh-Hans'), 'https://proanima.net/zh/privacy/');
 });
 
 test('copied details name the version, a channel other than stable, the language and the browser', () => {

@@ -71,6 +71,18 @@
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "来自此网络的注册尝试过多。请稍后重试。"
   },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "安装代码的尝试次数过多。请等待一分钟后重试。"
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "此安装代码未知、已使用或已过期。要获取新代码，请在服务器上以管理员身份运行 arkvory owner-code。"
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "所有者已存在。请使用所有者名称和密码登录。"
+  },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
     "text": "当前密码尝试错误次数过多。请稍后重试。"
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "查看服务审计"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "所有者账户已存在。请登录，并在“访问组”中完成仓库权限设置；请勿重复创建账户。"
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "欢迎使用 Arkvory"
@@ -652,8 +660,8 @@
     "text": "01 · 登录"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "在 Windows 上，请使用安装程序中创建的所有者账户。对于无图形界面的安装，请在服务器上使用私有恢复密钥创建所有者。"
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "安装程序会带着一次性代码打开此页面：请在下方设置所有者名称和密码。在没有窗口的服务器上，以管理员身份运行 arkvory owner-code，然后输入它显示的代码。"
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "创建第一个所有者"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "恢复密钥"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "安装代码"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "创建所有者"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "所有者已创建。请使用新密码登录。请离线保管恢复密钥。"
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "所有者已创建，您已登录。请离线保管恢复密钥。"
   },
   "welcomePublish": {
     "en": "02 · Publish a file",

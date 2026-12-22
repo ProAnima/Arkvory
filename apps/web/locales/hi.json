@@ -71,6 +71,18 @@
     "en": "Too many sign-up attempts from this network. Wait and try again.",
     "text": "इस नेटवर्क से साइन अप के बहुत अधिक प्रयास हुए हैं। थोड़ा रुककर फिर से प्रयास करें।"
   },
+  "errorSetupLimited": {
+    "en": "Too many setup code attempts. Wait a minute and try again.",
+    "text": "सेटअप कोड के बहुत अधिक प्रयास हुए हैं। एक मिनट रुककर फिर से प्रयास करें।"
+  },
+  "errorSetupCode": {
+    "en": "This setup code is unknown, used or expired. Run arkvory owner-code on the server as an administrator for a new one.",
+    "text": "यह सेटअप कोड अज्ञात, पहले से इस्तेमाल हुआ या समाप्त है। नया कोड पाने के लिए सर्वर पर व्यवस्थापक के रूप में arkvory owner-code चलाएँ।"
+  },
+  "errorOwnerExists": {
+    "en": "The owner already exists. Sign in with the owner name and password.",
+    "text": "स्वामी पहले से मौजूद है। स्वामी के नाम और पासवर्ड से साइन इन करें।"
+  },
   "errorPasswordLimited": {
     "en": "Too many wrong attempts at the current password. Wait and try again.",
     "text": "वर्तमान पासवर्ड के बहुत अधिक गलत प्रयास हुए हैं। थोड़ा रुककर फिर से प्रयास करें।"
@@ -635,10 +647,6 @@
     "en": "Read service audit",
     "text": "सेवा ऑडिट पढ़ना"
   },
-  "welcomePartial": {
-    "en": "The owner account exists. Sign in and finish repository permissions in Access groups; account creation must not be repeated.",
-    "text": "स्वामी खाता मौजूद है। साइन इन करें और एक्सेस समूहों में रिपॉज़िटरी अनुमतियाँ देने का काम पूरा करें; खाता दोबारा नहीं बनाना है।"
-  },
   "onboarding": {
     "en": "Welcome to Arkvory",
     "text": "Arkvory में आपका स्वागत है"
@@ -652,8 +660,8 @@
     "text": "01 · साइन इन करें"
   },
   "welcomeAccessBody": {
-    "en": "On Windows, use the owner account you created in Setup. For a headless installation, create an owner using the private recovery key on the server.",
-    "text": "Windows पर, सेटअप में बनाए गए स्वामी खाते का उपयोग करें। हेडलेस इंस्टॉलेशन में, सर्वर पर रखी निजी पुनर्प्राप्ति कुंजी से स्वामी बनाएँ।"
+    "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
+    "text": "सेटअप इस पेज को एक बार इस्तेमाल होने वाले कोड के साथ खोलता है: नीचे स्वामी का नाम और पासवर्ड चुनें। बिना विंडो वाले सर्वर पर व्यवस्थापक के रूप में arkvory owner-code चलाएँ और दिखाया गया कोड दर्ज करें।"
   },
   "welcomeSignIn": {
     "en": "Open sign in",
@@ -663,9 +671,9 @@
     "en": "Create the first owner",
     "text": "पहला स्वामी बनाएँ"
   },
-  "welcomeRecovery": {
-    "en": "Recovery key",
-    "text": "पुनर्प्राप्ति कुंजी"
+  "welcomeSetupCode": {
+    "en": "Setup code",
+    "text": "सेटअप कोड"
   },
   "welcomeName": {
     "en": "Owner name · 3–64 Latin letters, digits, dot, dash or underscore",
@@ -680,8 +688,8 @@
     "text": "स्वामी बनाएँ"
   },
   "welcomeCreated": {
-    "en": "Owner created. Sign in with your new password. Keep the recovery key offline.",
-    "text": "स्वामी बन गया। अपने नए पासवर्ड से साइन इन करें। पुनर्प्राप्ति कुंजी को ऑफ़लाइन रखें।"
+    "en": "Owner created, and you are signed in. Keep the recovery key offline.",
+    "text": "स्वामी बन गया और आप साइन इन हैं। पुनर्प्राप्ति कुंजी को ऑफ़लाइन रखें।"
   },
   "welcomePublish": {
     "en": "02 · Publish a file",

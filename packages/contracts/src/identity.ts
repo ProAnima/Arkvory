@@ -100,6 +100,18 @@ export function readLogin(value: unknown): LoginResponse {
   };
 }
 
+/** A first-owner code as `POST /api/v1/setup/owner-code` shows it once (ADR 0098). */
+export interface OwnerSetupCodeResponse {
+  code: string;
+  expiresAt: string;
+}
+export function readOwnerSetupCode(value: unknown): OwnerSetupCodeResponse {
+  const row = record(value);
+  const code = text(row['code']);
+  if (!/^[0-9A-Z]{5}(-[0-9A-Z]{5}){3}$/.test(code)) throw new Error('Invalid setup code');
+  return { code, expiresAt: text(row['expiresAt']) };
+}
+
 export interface UserTokenResponse {
   id: string;
   name: string;

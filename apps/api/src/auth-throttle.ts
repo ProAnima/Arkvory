@@ -9,6 +9,9 @@ export interface AuthThrottlePolicy {
   readonly login: BucketPolicy;
   readonly registration: BucketPolicy;
   readonly registrationTotal: BucketPolicy;
+  /** First-owner codes (ADR 0098): a code has 100 bits, the buckets keep floods away. */
+  readonly setup: BucketPolicy;
+  readonly setupTotal: BucketPolicy;
   readonly maxAddresses: number;
 }
 /**
@@ -19,6 +22,8 @@ export const AUTH_THROTTLE: AuthThrottlePolicy = {
   login: { capacity: 10, refillMs: 15_000 },
   registration: { capacity: 3, refillMs: 20 * 60_000 },
   registrationTotal: { capacity: 20, refillMs: 3 * 60_000 },
+  setup: { capacity: 5, refillMs: 60_000 },
+  setupTotal: { capacity: 20, refillMs: 15_000 },
   maxAddresses: 10_000,
 };
 
@@ -99,10 +104,14 @@ export class AuthThrottle {
   private readonly login: TokenBuckets;
   private readonly registration: TokenBuckets;
   private readonly registrationTotal: TokenBuckets;
+  private readonly setup: TokenBuckets;
+  private readonly setupTotal: TokenBuckets;
   constructor(now: () => number, policy: AuthThrottlePolicy = AUTH_THROTTLE) {
     this.login = new TokenBuckets(policy.login, now, policy.maxAddresses);
     this.registration = new TokenBuckets(policy.registration, now, policy.maxAddresses);
     this.registrationTotal = new TokenBuckets(policy.registrationTotal, now, 1);
+    this.setup = new TokenBuckets(policy.setup, now, policy.maxAddresses);
+    this.setupTotal = new TokenBuckets(policy.setupTotal, now, 1);
   }
   admitLogin(key: string): number {
     return this.login.take(key);
@@ -116,6 +125,14 @@ export class AuthThrottle {
     if (wait) return wait;
     const total = this.registrationTotal.take('all');
     if (total) this.registration.refund(key);
+    return total;
+  }
+  /** Every first-owner attempt counts, right or wrong: a right one ends the codes anyway. */
+  admitSetup(key: string): number {
+    const wait = this.setup.take(key);
+    if (wait) return wait;
+    const total = this.setupTotal.take('all');
+    if (total) this.setup.refund(key);
     return total;
   }
 }

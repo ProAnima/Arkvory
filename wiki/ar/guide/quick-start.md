@@ -75,22 +75,23 @@ ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
 
 تخطَّ هذه الخطوة إذا ثبّتَّ باستخدام `Arkvory-Setup-x64.exe`: فقد أنشأ برنامج التثبيت المالك بالفعل.
 
-عند التثبيت بنص PowerShell البرمجي على Windows، أو على Linux، أو باستخدام Docker، أنشئ الحساب الأول باستخدام **مفتاح الاسترداد**. يكتبه برنامج التثبيت في `config/bootstrap-token.txt` ضمن جذر التثبيت. ولا يستطيع قراءة الملف إلا المسؤول.
+عند التثبيت بنص PowerShell البرمجي على Windows، أو على Linux، أو باستخدام Docker، أنشئ الحساب الأول باستخدام **رمز إعداد** لمرة واحدة. احصل عليه على الخادم بصفتك مسؤولًا:
 
 ```bash
-sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+sudo arkvory owner-code --root /opt/proanima-arkvory
 ```
 
 ```powershell
-Get-Content C:\ProgramData\ProAnima\Arkvory\config\bootstrap-token.txt
+& 'C:\Program Files\ProAnima\Arkvory\arkvory.ps1' owner-code --root C:\ProgramData\ProAnima\Arkvory
 ```
 
-1. في وحدة التحكم، افتح [[ui:navStart]] ووسّع [[ui:welcomeOwner]].
-2. الصق المفتاح في [[ui:welcomeRecovery]].
-3. أدخل اسم المالك وكلمة مرور لا تقل عن 12 حرفًا، ثم اختر [[ui:welcomeCreate]].
-4. سجّل الدخول بالاسم وكلمة المرور الجديدين في بطاقة [[ui:connection]].
+يطبع الأمر الرمز وعنوانًا لوحدة التحكم يتضمنه. يعمل الرمز لمدة 24 ساعة، ومرة واحدة، وفقط ما دام التثبيت بلا حسابات.
 
-أبقِ مفتاح الاسترداد سريًا ولا تحذف الملف. فأدوات التثبيت والتحديث تستخدمه. راجع [الأمان](../operate/security).
+1. افتح العنوان المطبوع، أو افتح [[ui:navStart]] في وحدة التحكم ووسّع [[ui:welcomeOwner]].
+2. أدخل الرمز في [[ui:welcomeSetupCode]] إذا كان الحقل فارغًا.
+3. أدخل اسم المالك وكلمة مرور لا تقل عن 12 حرفًا، ثم اختر [[ui:welcomeCreate]]. تسجّل وحدة التحكم دخولك بصفتك المالك.
+
+يقرأ الأمر **مفتاح الاسترداد** من `config/bootstrap-token.txt` في جذر التثبيت. أبقِ هذا الملف سريًا ولا تحذفه: فأدوات التثبيت والتحديث تستخدمه، ولا تُدخله أبدًا في المتصفح. راجع [الأمان](../operate/security).
 
 المالك مسؤول، ويمكنه الكتابة في المستودع `releases`. ولإنشاء مستودع آخر، افتح [[ui:administration]]، ووسّع [[ui:manageGrants]]، وامنح المجموعة `arkvory-owners` الإذن [[ui:write]] على اسم جديد، مثل `builds`، ثم اختر [[ui:saveGrant]]. يتألف اسم المستودع من أحرف لاتينية صغيرة وأرقام و`-` و`_`، ولا يزيد على 64 حرفًا.
 

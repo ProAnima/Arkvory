@@ -140,6 +140,10 @@ export const excludedTables: readonly ExcludedTable[] = [
   { name: 'arkvory_gateway_leases', reason: 'runtime ownership of gateway slots' },
   { name: 'arkvory_fleet_pairings', reason: 'pairing codes live ten minutes; never restored' },
   {
+    name: 'arkvory_owner_setup_codes',
+    reason: 'first-owner codes live a day and end with the first account; never restored',
+  },
+  {
     name: 'arkvory_fleet_controllers',
     reason: 'fleet trust of the source; a restored site is paired again',
   },

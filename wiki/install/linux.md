@@ -109,10 +109,10 @@ A service that stops without your request starts again after 10 seconds. A proce
    systemctl status arkvory-database arkvory-api arkvory-worker arkvory-backup
    ```
 
-2. Read the recovery key. Only `root` can read it.
+2. Get a one-time setup code. The command reads the recovery key, which only `root` can read, and prints the code with a console address that carries it. The code works for 24 hours, once, and only while there are no accounts.
 
    ```bash
-   sudo cat /opt/proanima-arkvory/config/bootstrap-token.txt
+   sudo arkvory owner-code --root /opt/proanima-arkvory
    ```
 
 3. Open `http://127.0.0.1:8080/console/#onboarding`. On a remote server, forward the port first and open the address on your own computer:
@@ -121,8 +121,7 @@ A service that stops without your request starts again after 10 seconds. A proce
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Paste the key into [[ui:welcomeRecovery]], enter the owner name and a password of at least 12 characters, and select [[ui:welcomeCreate]]. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore.
-5. Sign in with the new name and password.
+4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Enter the code in [[ui:welcomeSetupCode]], the owner name and a password of at least 12 characters, and select [[ui:welcomeCreate]]. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The console signs you in as the owner.
 
 The owner is the first administrator. The recovery key stays on the server: do not delete the file, and do not copy it to clients or CI systems. The installation tools read it. For daily work, create accounts and service keys. See [Accounts and access](../use/accounts) and [Security](../operate/security).
 
