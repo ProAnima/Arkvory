@@ -16,7 +16,7 @@
     "url": "git+https://github.com/ProAnima/Arkvory.git"
   },
   "dependencies": {
-    "@noble/hashes": "2.4.0",
+    "@noble/hashes": "2.5.1",
     "@proanima/arkvory-contracts": "0.0.0",
     "@proanima/arkvory-extension-api": "0.13.0"
   }
