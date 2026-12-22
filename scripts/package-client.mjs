@@ -65,7 +65,7 @@ export async function linuxClient(source, stage, output, release) {
   await mkdir(join(tree, 'DEBIAN'));
   await writeFile(
     join(tree, 'DEBIAN/control'),
-    `Package: proanima-arkvory-cli\nVersion: ${release.version}\nArchitecture: amd64\nMaintainer: Ian Panaev\nSection: net\nPriority: optional\nDepends: ca-certificates, xdg-utils, libc6 (>= 2.28), libstdc++6, libgcc-s1, libatomic1\nDescription: ProAnima Arkvory remote client\n Resumable verified transfers, remote setup and repository management.\n`,
+    `Package: proanima-arkvory-cli\nVersion: ${release.version}\nArchitecture: amd64\nMaintainer: ProAnima Studio <info@proanima.net>\nSection: net\nPriority: optional\nDepends: ca-certificates, xdg-utils, libc6 (>= 2.28), libstdc++6, libgcc-s1, libatomic1\nDescription: ProAnima Arkvory remote client\n Resumable verified transfers, remote setup and repository management.\n`,
   );
   execFileSync(
     'dpkg-deb',

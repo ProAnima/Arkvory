@@ -11,7 +11,7 @@ description: 호스트에 서명된 모듈 패키지를 설치하고 활성화�
 
 ## Arkvory Pro {#pro}
 
-Arkvory Pro는 무료 Arkvory 코어에 추가하는 선택적 유료 모듈 모음이며 ProAnimaStudio가 서명합니다. Pro 0.1.1은 Windows/Linux x64에서 Arkvory 0.6.3부터 0.7.0까지(확장 API 0.13) 함께 작동합니다. 모듈 패키지와 라이선스는 ProAnimaStudio에서 받으며 코어와 별도로 설치합니다. [설치](#install)와 [라이선스](licenses)를 참고하세요.
+Arkvory Pro는 무료 Arkvory 코어에 추가하는 선택적 유료 모듈 모음이며 ProAnima Studio가 서명합니다. Pro 0.1.1은 Windows/Linux x64에서 Arkvory 0.6.3부터 0.7.0까지(확장 API 0.13) 함께 작동합니다. 모듈 패키지와 라이선스는 ProAnima Studio에서 받으며 코어와 별도로 설치합니다. [설치](#install)와 [라이선스](licenses)를 참고하세요.
 
 - **중복 제거:** 공유 청크를 한 번 저장하고 여러 객체에서 재사용합니다. 공유 카탈로그가 게시, 읽기, 백업과 가비지 수집을 조정합니다.
 - **델타 전송:** 호환 클라이언트에 이미 있는 내용을 재사용하고 없는 데이터나 패치를 전송합니다. 모음에는 서버 저장소·전송 모듈과 델타 클라이언트 모듈이 포함됩니다. 절감량은 데이터와 클라이언트에 따라 다르며 일반 HTTP 다운로드가 자동으로 델타 전송이 되지는 않습니다.
@@ -23,7 +23,7 @@ Arkvory Pro는 무료 Arkvory 코어에 추가하는 선택적 유료 모듈 모
 
 ## 모듈 기능과 타사 플러그인 {#module-capabilities}
 
-서명된 ProAnimaStudio 모듈은 저장소, 전송 프로토콜, HTTP 경로를 추가하며 역할에 따라 백그라운드 작업, 제한된 계산, 조정된 데이터 정리 서비스를 받습니다. 무료 모듈에는 유료 기능 라이선스가 필요하지 않으며 유료 모듈은 요구 사항을 선언합니다. 각 패키지는 코어 extension API와 호환되어야 하며 서명 및 무결성 검사를 통과해야 합니다.
+서명된 ProAnima Studio 모듈은 저장소, 전송 프로토콜, HTTP 경로를 추가하며 역할에 따라 백그라운드 작업, 제한된 계산, 조정된 데이터 정리 서비스를 받습니다. 무료 모듈에는 유료 기능 라이선스가 필요하지 않으며 유료 모듈은 요구 사항을 선언합니다. 각 패키지는 코어 extension API와 호환되어야 하며 서명 및 무결성 검사를 통과해야 합니다.
 
 이 버전에서는 타사 플러그인 설치와 실행을 지원하지 않습니다. [신뢰하는 작성자 키](#trust)를 관리할 수 있지만 키 추가가 플러그인 설치를 활성화하지는 않습니다. 모듈 인터페이스를 임의 코드의 샌드박스로 취급하지 마세요.
 
@@ -46,15 +46,15 @@ Arkvory Pro는 무료 Arkvory 코어에 추가하는 선택적 유료 모듈 모
 
 Arkvory는 다음 경우 패키지를 거부합니다.
 
-| 이유                                                                   | 메시지의 코드                                                  |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 서명이 ProAnimaStudio 모듈 키로 만든 것이 아니거나 매니페스트가 변경됨 | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
-| 파일이 없거나 변경되었거나 매니페스트에 없음                           | `file_missing`, `file_mismatch`, `file_unlisted`               |
-| 아카이브에 링크, 장치, 패키지 밖 경로 또는 대소문자만 다른 이름이 있음 | `link_entry`, `special_entry`, `unsafe_path`, `case_collision` |
-| 아카이브에 네이티브 애드온(`.node`)이 있음                             | `native_addon`                                                 |
-| 모듈에 다른 버전의 Arkvory가 필요함                                    | `module_incompatible`                                          |
-| ProAnimaStudio가 이 버전을 폐기함                                      | `module_revoked`, 대체 버전과 함께                             |
-| 현재 유효한 폐기 목록이 없음(아래 참조)                                | `stale_revocations`                                            |
+| 이유                                                                    | 메시지의 코드                                                  |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 서명이 ProAnima Studio 모듈 키로 만든 것이 아니거나 매니페스트가 변경됨 | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
+| 파일이 없거나 변경되었거나 매니페스트에 없음                            | `file_missing`, `file_mismatch`, `file_unlisted`               |
+| 아카이브에 링크, 장치, 패키지 밖 경로 또는 대소문자만 다른 이름이 있음  | `link_entry`, `special_entry`, `unsafe_path`, `case_collision` |
+| 아카이브에 네이티브 애드온(`.node`)이 있음                              | `native_addon`                                                 |
+| 모듈에 다른 버전의 Arkvory가 필요함                                     | `module_incompatible`                                          |
+| ProAnima Studio가 이 버전을 폐기함                                      | `module_revoked`, 대체 버전과 함께                             |
+| 현재 유효한 폐기 목록이 없음(아래 참조)                                 | `stale_revocations`                                            |
 
 제한: 패키지당 1 GiB, 파일당 256 MiB, 파일 4096개. 더 큰 패키지는 데이터를 읽기 전에 거부됩니다.
 
@@ -89,7 +89,7 @@ Arkvory는 다음 경우 패키지를 거부합니다.
 | `health.status` | 의미                                                       | 코드                                                                                                        |
 | --------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `failed`        | 패키지가 거부되었거나 코드가 로드 또는 시작되지 않았습니다 | `file_mismatch`, `unknown_key`, `module_incompatible`, `access_unsafe`, `config_invalid`, `start_failed` 등 |
-| `revoked`       | ProAnimaStudio가 이 버전을 폐기했습니다                    | 폐기 목록의 사유                                                                                            |
+| `revoked`       | ProAnima Studio가 이 버전을 폐기했습니다                   | 폐기 목록의 사유                                                                                            |
 | `unavailable`   | 호스트에 패키지 디렉터리가 없습니다                        | `module_unavailable`                                                                                        |
 
 실패한 모듈은 다른 활성 모듈이 그 모듈을 필요로 할 때만 Arkvory를 준비되지 않은 상태로 만듭니다(`/health/ready`가 `module_failed`와 함께 503으로 응답). 게시된 파일의 바이트를 저장하는 모듈(데이터 `layout`)은 절대 그렇게 하지 않습니다. Arkvory는 그 데이터를 계속 제공하고 새 업로드를 모듈의 저장소 대신 자체 저장소에 기록합니다. 로그에는 `module.refused`와 `module.failed`가 `errorCode`의 코드와 함께 기록됩니다.
@@ -159,7 +159,7 @@ sudo arkvory module list --root /opt/proanima-arkvory
 | -------------------- | ----------------------------------------------------------------------------------------------- |
 | `ok`                 | 패키지가 온전함                                                                                 |
 | `refused: <code>`    | 파일이 변경되었거나 추가되었거나 링크로 바뀜(`file_mismatch`, `file_unlisted`, `link_entry` 등) |
-| `revoked (<reason>)` | ProAnimaStudio가 이 버전을 폐기함. `read path only`는 해당 데이터를 계속 읽을 수 있다는 뜻      |
+| `revoked (<reason>)` | ProAnima Studio가 이 버전을 폐기함. `read path only`는 해당 데이터를 계속 읽을 수 있다는 뜻     |
 
 거부된 패키지는 절대 사용되지 않습니다. 복구하려면 패키지 파일을 다시 설치하십시오.
 
@@ -177,7 +177,7 @@ sudo arkvory module remove sample --root /opt/proanima-arkvory
 
 ## 폐기 목록 {#revocations}
 
-ProAnimaStudio는 폐기된 모듈 버전의 서명된 목록을 게시합니다. 각 목록에는 번호가 있으며, Arkvory는 가지고 있는 목록보다 번호가 낮은 목록을 절대 받아들이지 않습니다. 모듈 패키지가 더 새로운 목록을 포함할 수 있으며, 패키지를 설치하면 Arkvory가 그 목록을 보관합니다. 허브에 접근할 수 없는 호스트에서는 목록 파일을 직접 저장합니다.
+ProAnima Studio는 폐기된 모듈 버전의 서명된 목록을 게시합니다. 각 목록에는 번호가 있으며, Arkvory는 가지고 있는 목록보다 번호가 낮은 목록을 절대 받아들이지 않습니다. 모듈 패키지가 더 새로운 목록을 포함할 수 있으며, 패키지를 설치하면 Arkvory가 그 목록을 보관합니다. 허브에 접근할 수 없는 호스트에서는 목록 파일을 직접 저장합니다.
 
 ```bash
 sudo arkvory module revocations /root/module-revocations.json --root /opt/proanima-arkvory
@@ -185,7 +185,7 @@ sudo arkvory module revocations /root/module-revocations.json --root /opt/proani
 
 각 목록은 만료 시각과 함께 서명됩니다. 기본 90일이며 180일을 넘지 않습니다. `module install`과 `module pin <id> <version>`에는 현재 유효한 목록이 필요하며, 만료된 목록이거나 목록이 없으면 `stale_revocations`로 거부됩니다. 현재 유효한 목록을 담은 패키지도 인정됩니다. 그래도 진행하려면 `--allow-stale-revocations`를 추가하십시오. Arkvory는 경고를 출력하고 결정을 `modules/audit.jsonl`에 기록합니다. 만료된 목록은 설치된 모듈을 멈추지 않습니다. 모듈은 계속 실행되고 데이터도 읽을 수 있으며, 버전을 멈추는 것은 폐기 항목뿐입니다. 번호가 더 큰 목록은 만료되었더라도 항상 저장된 목록을 대체합니다.
 
-ProAnimaStudio가 모듈 서명 키를 교체할 때는 한 릴리스가 두 키를 모두 포함하고 다음 목록은 새 키로 서명됩니다. 이전 키는 그 이후 릴리스에서만 제거됩니다. 호스트가 이전 키로 서명된 목록을 아직 저장하고 있으면 그 릴리스로의 업데이트는 거부됩니다. 먼저 현재 유효한 목록을 저장하십시오. `sudo arkvory module check-revocations --root …`는 이 릴리스가 저장된 목록의 키를 신뢰하는지 보여 줍니다.
+ProAnima Studio가 모듈 서명 키를 교체할 때는 한 릴리스가 두 키를 모두 포함하고 다음 목록은 새 키로 서명됩니다. 이전 키는 그 이후 릴리스에서만 제거됩니다. 호스트가 이전 키로 서명된 목록을 아직 저장하고 있으면 그 릴리스로의 업데이트는 거부됩니다. 먼저 현재 유효한 목록을 저장하십시오. `sudo arkvory module check-revocations --root …`는 이 릴리스가 저장된 목록의 키를 신뢰하는지 보여 줍니다.
 
 ## 플러그인 작성자 신뢰 {#trust}
 
@@ -207,7 +207,7 @@ ProAnimaStudio가 모듈 서명 키를 교체할 때는 한 릴리스가 두 키
 | `--expires`          | `2027-01-31T00:00:00Z` 같은 UTC 시간. 이후에는 키로 새 설치를 받아들이지 않음                  |
 | `--allow-in-process` | 키의 플러그인이 Arkvory 프로세스 안에서 실행되도록 허용. 이런 코드는 서비스의 모든 권한을 가짐 |
 
-플러그인 id는 항상 `op-`로 시작합니다. 플러그인 키는 ProAnimaStudio 모듈에 서명하지 않으며, ProAnimaStudio 키는 `op-` 플러그인에 서명하지 않습니다. 호스트가 이미 다른 id 또는 다른 종류의 키로 알고 있는 키는 거부됩니다(`duplicate_key`). 서명은 현재 minisign 버전의 기본값인 prehash 방식이어야 하며, 레거시 서명은 `signature_algorithm`으로 거부됩니다.
+플러그인 id는 항상 `op-`로 시작합니다. 플러그인 키는 ProAnima Studio 모듈에 서명하지 않으며, ProAnima Studio 키는 `op-` 플러그인에 서명하지 않습니다. 호스트가 이미 다른 id 또는 다른 종류의 키로 알고 있는 키는 거부됩니다(`duplicate_key`). 서명은 현재 minisign 버전의 기본값인 prehash 방식이어야 하며, 레거시 서명은 `signature_algorithm`으로 거부됩니다.
 
 `sudo arkvory module trust list --root …`는 신뢰하는 키를 보여 줍니다. `sudo arkvory module trust remove <key id> --root …`는 키 하나를 제거합니다.
 

@@ -5,7 +5,7 @@ description: 'Wie Arkvory neue Releases findet, verifiziert und installiert, mit
 
 # Updates
 
-ProAnimaStudio kündigt jedes stabile Release von Arkvory über einen Hub an. Ihr Server fragt den Hub, welche Version er installieren darf, lädt das Release herunter, prüft dessen Signatur und installiert es. Nichts wird installiert, sofern Sie es nicht starten oder automatische Updates einschalten. Automatische Updates sind standardmäßig ausgeschaltet.
+ProAnima Studio kündigt jedes stabile Release von Arkvory über einen Hub an. Ihr Server fragt den Hub, welche Version er installieren darf, lädt das Release herunter, prüft dessen Signatur und installiert es. Nichts wird installiert, sofern Sie es nicht starten oder automatische Updates einschalten. Automatische Updates sind standardmäßig ausgeschaltet.
 
 Ein Update ist kein Rolling Update. Die Dienste stoppen für kurze Zeit, und laufende Übertragungen werden unterbrochen. Clients, die fortsetzen können, setzen ihre Übertragungen fort. Aktualisieren Sie in einem Wartungsfenster.
 
@@ -13,7 +13,7 @@ Ein Update ist kein Rolling Update. Die Dienste stoppen für kurze Zeit, und lau
 
 - **Releases.** Nur veröffentlichte, stabile Releases mit einer Version `x.y.z` werden installiert. Vorabversionen, Branches, beliebige Adressen und ältere Versionen werden abgelehnt.
 - **Der Hub entscheidet.** Alle 6 Stunden fragt der Server den Hub nach der für ihn freigegebenen Version. Der Hub hält eine neue Version zurück oder gibt sie schrittweise frei. Die Dateien selbst kommen von GitHub über kurzlebige Links, die der Hub ausstellt. Der Server braucht dafür kein GitHub-Token.
-- **Signatur.** Jedes Release-Manifest ist von ProAnimaStudio signiert. Der Server prüft die Signatur mit einem öffentlichen Schlüssel, der in das installierte Programm eingebaut ist, und danach den SHA-256 des Archivs. Ein Release, das unsigniert oder verändert ist, wird nicht installiert, ob es vom Hub oder von GitHub kommt. Dem Hub wird nicht für die Integrität vertraut.
+- **Signatur.** Jedes Release-Manifest ist von ProAnima Studio signiert. Der Server prüft die Signatur mit einem öffentlichen Schlüssel, der in das installierte Programm eingebaut ist, und danach den SHA-256 des Archivs. Ein Release, das unsigniert oder verändert ist, wird nicht installiert, ob es vom Hub oder von GitHub kommt. Dem Hub wird nicht für die Integrität vertraut.
 - **Der Host-Updater.** Ein Timer auf dem Server (`arkvory-update.timer` unter Linux, die Aufgabe `ProAnimaArkvoryUpdate` unter Windows) führt den Updater jede Minute aus. Er nimmt Anfragen aus der Konsole auf, prüft auf Releases, wenn seit der letzten Prüfung 6 Stunden vergangen sind, und startet das automatische Update in seiner Stunde. Prüfungen laufen auch, wenn die automatische Installation ausgeschaltet ist.
 
 ### Was ein Update tut {#what-an-update-does}
@@ -172,11 +172,11 @@ In Version 0.7 und früher waren Statistiken standardmäßig eingeschaltet. Solc
 
 ### Optionen {#hub-options}
 
-| Einstellung | Standard                             | Ändern mit                                                                                                                          |
-| ----------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Statistiken | aus, bis ein Administrator antwortet | Konsole: [[ui:privacyStatistics]] auf [[ui:privacy]]. Befehl: `--statistics off` oder `--statistics on`                             |
-| Kanal       | `stable`                             | `--update-channel beta`, um Versionen zu erhalten, die ProAnimaStudio früher anbietet, `--update-channel stable`, um zurückzukehren |
-| Hub-Adresse | `https://hub.proanima.net`           | `--hub-url https://hub.example` für einen eigenen Hub, `--hub-off`, um nur GitHub zu verwenden. Die Adresse muss HTTPS verwenden    |
+| Einstellung | Standard                             | Ändern mit                                                                                                                           |
+| ----------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Statistiken | aus, bis ein Administrator antwortet | Konsole: [[ui:privacyStatistics]] auf [[ui:privacy]]. Befehl: `--statistics off` oder `--statistics on`                              |
+| Kanal       | `stable`                             | `--update-channel beta`, um Versionen zu erhalten, die ProAnima Studio früher anbietet, `--update-channel stable`, um zurückzukehren |
+| Hub-Adresse | `https://hub.proanima.net`           | `--hub-url https://hub.example` für einen eigenen Hub, `--hub-off`, um nur GitHub zu verwenden. Die Adresse muss HTTPS verwenden     |
 
 Sie alle sind Optionen von `arkvory configure --root <root>` und wirken ohne Neustart. Die Einstellungen werden in `config/hub.json` gespeichert. Eine Änderung der Hub-Adresse ändert auch, wohin die Konsole Feedback sendet, nach dem nächsten Neustart der Dienste.
 

@@ -42,7 +42,7 @@ Cada arquivo armazenado é um **artefato** imutável com uma soma de verificaç�
 - **Espelhos.** Uma segunda instalação pode manter uma cópia somente leitura de um repositório e servi-la quando o servidor principal não está disponível.
 - **Gateways de leitura.** Processos de download extras no mesmo armazenamento compartilhado dividem um único limite de taxa de download.
 - **Autorrecuperação.** Os serviços reiniciam depois de uma falha ou de um travamento. Transferências longas podem continuar após a reinicialização.
-- **Atualizações.** O servidor procura versões estáveis assinadas que a ProAnimaStudio aprova no hub dela. A instalação é manual ou automática, na hora de manutenção, e é possível voltar à versão anterior.
+- **Atualizações.** O servidor procura versões estáveis assinadas que a ProAnima Studio aprova no hub dela. A instalação é manual ou automática, na hora de manutenção, e é possível voltar à versão anterior.
 - **Console web.** Temas claro e escuro, em onze idiomas: inglês, russo, espanhol, francês, alemão, português, chinês, japonês, coreano, hindi e árabe (da direita para a esquerda). Esta documentação está nos mesmos idiomas. Consulte [O console web](./console).
 
 ## Como ele funciona {#how-it-runs}

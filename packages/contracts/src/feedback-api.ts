@@ -152,7 +152,7 @@ export const feedbackPaths = {
   '/api/v1/feedback': {
     post: {
       summary:
-        'Send feedback with screenshots and logs to ProAnimaStudio through the hub; the server log needs an administrator',
+        'Send feedback with screenshots and logs to ProAnima Studio through the hub; the server log needs an administrator',
       requestBody: {
         required: true,
         content: {

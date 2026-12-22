@@ -2872,8 +2872,8 @@
     "text": "समूह और अनुमतियाँ"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "परिणाम तालिका — और कॉलम देखने के लिए क्षैतिज रूप से स्क्रॉल करें"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "परिणाम तालिका, और कॉलम देखने के लिए क्षैतिज रूप से स्क्रॉल करें"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

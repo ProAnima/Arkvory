@@ -11,7 +11,7 @@ Os serviços verificam de novo os módulos instalados e os carregam sempre que i
 
 ## Arkvory Pro {#pro}
 
-Arkvory Pro é um conjunto opcional de módulos pagos e assinados da ProAnimaStudio para o núcleo gratuito do Arkvory. Pro 0.1.1 funciona com Arkvory 0.6.3 a 0.7.0 (API de extensões 0.13) em Windows/Linux x64. Obtenha os pacotes e a licença com a ProAnimaStudio; os módulos são instalados separadamente do núcleo. Veja [Instalação](#install) e [Licenças](licenses).
+Arkvory Pro é um conjunto opcional de módulos pagos e assinados da ProAnima Studio para o núcleo gratuito do Arkvory. Pro 0.1.1 funciona com Arkvory 0.6.3 a 0.7.0 (API de extensões 0.13) em Windows/Linux x64. Obtenha os pacotes e a licença com a ProAnima Studio; os módulos são instalados separadamente do núcleo. Veja [Instalação](#install) e [Licenças](licenses).
 
 - **Deduplicação:** armazena os chunks compartilhados uma vez e os reutiliza entre objetos. O catálogo compartilhado coordena a coleta de lixo com publicação, leitores e backups.
 - **Transferências delta:** reutilizam conteúdo disponível em um cliente compatível e transferem os dados ausentes ou patches. O conjunto inclui módulos de armazenamento e transferência do servidor e um módulo cliente delta. A economia depende dos dados e do cliente; downloads HTTP comuns não viram transferências delta automaticamente.
@@ -23,7 +23,7 @@ Recuperar um catálogo grande pode demorar: no ambiente de aceitação, 4 milhõ
 
 ## Recursos dos módulos e plugins de terceiros {#module-capabilities}
 
-Módulos assinados da ProAnimaStudio podem adicionar armazenamento, protocolos de transferência e rotas HTTP, com serviços de trabalho em segundo plano, computação limitada e limpeza coordenada conforme seus papéis. Módulos gratuitos não precisam de licença de recursos pagos; os pagos declaram seus requisitos. Cada pacote deve corresponder à extension API do núcleo e passar pelas verificações de assinatura e integridade.
+Módulos assinados da ProAnima Studio podem adicionar armazenamento, protocolos de transferência e rotas HTTP, com serviços de trabalho em segundo plano, computação limitada e limpeza coordenada conforme seus papéis. Módulos gratuitos não precisam de licença de recursos pagos; os pagos declaram seus requisitos. Cada pacote deve corresponder à extension API do núcleo e passar pelas verificações de assinatura e integridade.
 
 Esta versão não permite instalar nem executar plugins de terceiros. Você pode manter as [chaves de autores confiáveis](#trust), mas adicionar uma chave não habilita a instalação de plugins. A interface de módulos não é uma sandbox para código arbitrário.
 
@@ -48,12 +48,12 @@ O Arkvory recusa um pacote quando:
 
 | Motivo                                                                                                         | Código na mensagem                                             |
 | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| A assinatura não é de uma chave de módulos da ProAnimaStudio, ou o manifesto mudou                             | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
+| A assinatura não é de uma chave de módulos da ProAnima Studio, ou o manifesto mudou                            | `unknown_key`, `wrong_key_class`, `signature_invalid`          |
 | Um arquivo falta, mudou ou não consta no manifesto                                                             | `file_missing`, `file_mismatch`, `file_unlisted`               |
 | O arquivo compactado contém links, dispositivos, caminhos fora do pacote ou nomes que diferem só em maiúsculas | `link_entry`, `special_entry`, `unsafe_path`, `case_collision` |
 | O arquivo compactado contém um complemento nativo (`.node`)                                                    | `native_addon`                                                 |
 | O módulo precisa de outra versão do Arkvory                                                                    | `module_incompatible`                                          |
-| A ProAnimaStudio revogou esta versão                                                                           | `module_revoked`, com a versão substituta                      |
+| A ProAnima Studio revogou esta versão                                                                          | `module_revoked`, com a versão substituta                      |
 | Não há lista de revogação vigente (veja abaixo)                                                                | `stale_revocations`                                            |
 
 Limites: 1 GiB por pacote, 256 MiB por arquivo, 4096 arquivos. Um pacote maior é recusado antes de seus dados serem lidos.
@@ -89,7 +89,7 @@ Um módulo que falha numa verificação não é carregado; os outros módulos e 
 | `health.status` | Significado                                                      | Códigos                                                                                                           |
 | --------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `failed`        | O pacote foi recusado, ou seu código não carregou ou não iniciou | `file_mismatch`, `unknown_key`, `module_incompatible`, `access_unsafe`, `config_invalid`, `start_failed` e outros |
-| `revoked`       | A ProAnimaStudio revogou esta versão                             | o motivo da lista de revogação                                                                                    |
+| `revoked`       | A ProAnima Studio revogou esta versão                            | o motivo da lista de revogação                                                                                    |
 | `unavailable`   | O diretório do pacote não existe no host                         | `module_unavailable`                                                                                              |
 
 Um módulo com falha tira o Arkvory da prontidão (`/health/ready` responde 503 com `module_failed`) somente quando outro módulo ativado precisa dele. Um módulo que guarda os bytes dos arquivos publicados (dados `layout`) nunca faz isso: o Arkvory continua servindo os dados dele e grava os novos uploads no próprio armazenamento em vez do armazenamento do módulo. O log registra `module.refused` e `module.failed` com o código em `errorCode`.
@@ -159,7 +159,7 @@ O comando verifica de novo cada pacote instalado, como os serviços fazem antes 
 | -------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `ok`                 | O pacote está íntegro                                                                                                |
 | `refused: <code>`    | Um arquivo foi alterado, adicionado ou trocado por um link (`file_mismatch`, `file_unlisted`, `link_entry` e outros) |
-| `revoked (<reason>)` | A ProAnimaStudio revogou esta versão. `read path only` significa que seus dados continuam legíveis                   |
+| `revoked (<reason>)` | A ProAnima Studio revogou esta versão. `read path only` significa que seus dados continuam legíveis                  |
 
 Um pacote recusado nunca é usado. Para repará-lo, instale o arquivo do pacote de novo.
 
@@ -177,7 +177,7 @@ O módulo sai da instalação, e seu pacote fica no host até a próxima mudanç
 
 ## Lista de revogação {#revocations}
 
-A ProAnimaStudio publica uma lista assinada de versões de módulos revogadas. Cada lista tem um número, e o Arkvory nunca aceita uma lista com número menor que o da lista que já tem. Um pacote de módulo pode trazer uma lista mais nova: o Arkvory a guarda quando você instala o pacote. Em um host sem acesso ao hub, guarde você mesmo um arquivo de lista:
+A ProAnima Studio publica uma lista assinada de versões de módulos revogadas. Cada lista tem um número, e o Arkvory nunca aceita uma lista com número menor que o da lista que já tem. Um pacote de módulo pode trazer uma lista mais nova: o Arkvory a guarda quando você instala o pacote. Em um host sem acesso ao hub, guarde você mesmo um arquivo de lista:
 
 ```bash
 sudo arkvory module revocations /root/module-revocations.json --root /opt/proanima-arkvory
@@ -185,7 +185,7 @@ sudo arkvory module revocations /root/module-revocations.json --root /opt/proani
 
 Cada lista é assinada com uma data de expiração: 90 dias por padrão, nunca mais de 180. `module install` e `module pin <id> <version>` precisam de uma lista vigente; com uma lista expirada ou sem lista, recusam com `stale_revocations`. Um pacote que traz uma lista vigente conta. Para continuar mesmo assim, adicione `--allow-stale-revocations`: o Arkvory mostra um aviso e registra a decisão em `modules/audit.jsonl`. Uma lista expirada nunca para os módulos instalados: eles continuam funcionando e seus dados continuam legíveis; só uma entrada de revogação para uma versão. Uma lista com número maior sempre substitui a armazenada, mesmo que tenha expirado.
 
-Quando a ProAnimaStudio substitui sua chave de assinatura de módulos, uma versão traz as duas chaves e a lista seguinte é assinada com a chave nova; só uma versão posterior remove a chave antiga. A atualização para essa versão é recusada enquanto o host ainda armazenar uma lista assinada com a chave antiga: armazene antes uma lista vigente. `sudo arkvory module check-revocations --root …` mostra se esta versão confia na chave da lista armazenada.
+Quando a ProAnima Studio substitui sua chave de assinatura de módulos, uma versão traz as duas chaves e a lista seguinte é assinada com a chave nova; só uma versão posterior remove a chave antiga. A atualização para essa versão é recusada enquanto o host ainda armazenar uma lista assinada com a chave antiga: armazene antes uma lista vigente. `sudo arkvory module check-revocations --root …` mostra se esta versão confia na chave da lista armazenada.
 
 ## Confiar em um autor de plugins {#trust}
 
@@ -207,7 +207,7 @@ Plugins da sua equipe ou de outro autor são assinados com a chave do autor. Adi
 | `--expires`          | Hora UTC como `2027-01-31T00:00:00Z`. Depois dela, a chave não aceita novas instalações                              |
 | `--allow-in-process` | Permite que os plugins da chave rodem dentro do processo do Arkvory. Esse código recebe todos os direitos do serviço |
 
-Ids de plugins sempre começam com `op-`. Uma chave de plugins nunca assina módulos da ProAnimaStudio, e as chaves da ProAnimaStudio nunca assinam plugins `op-`. Uma chave que o host já conhece com outro id ou como chave de outro tipo é recusada (`duplicate_key`). As assinaturas devem ser prehash, o padrão das versões atuais do minisign; assinaturas legadas são recusadas com `signature_algorithm`.
+Ids de plugins sempre começam com `op-`. Uma chave de plugins nunca assina módulos da ProAnima Studio, e as chaves da ProAnima Studio nunca assinam plugins `op-`. Uma chave que o host já conhece com outro id ou como chave de outro tipo é recusada (`duplicate_key`). As assinaturas devem ser prehash, o padrão das versões atuais do minisign; assinaturas legadas são recusadas com `signature_algorithm`.
 
 `sudo arkvory module trust list --root …` mostra as chaves confiáveis. `sudo arkvory module trust remove <key id> --root …` remove uma.
 

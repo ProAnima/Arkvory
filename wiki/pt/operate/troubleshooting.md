@@ -299,7 +299,7 @@ Execute o instalador gráfico novamente para restaurar os tipos de inicializaç�
 3. Se você for administrador, ative [[ui:reportServerLog]]. Isso anexa as linhas de log mais recentes da API (cerca de 1,5 MiB) e um resumo do sistema sem endereços e segredos.
 4. Selecione [[ui:reportShow]] para ver exatamente o que será enviado, depois [[ui:reportSend]].
 
-O servidor envia o relatório ao hub da ProAnimaStudio. Se o hub não puder ser alcançado ou o feedback estiver desativado, o console mostra o endereço `info@proanima.net` para escrever. Consulte [Segurança](./security#hub) para saber o que é enviado.
+O servidor envia o relatório ao hub da ProAnima Studio. Se o hub não puder ser alcançado ou o feedback estiver desativado, o console mostra o endereço `info@proanima.net` para escrever. Consulte [Segurança](./security#hub) para saber o que é enviado.
 
 ## Páginas relacionadas {#related-pages}
 

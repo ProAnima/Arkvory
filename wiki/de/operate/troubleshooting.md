@@ -299,7 +299,7 @@ Führen Sie den grafischen Installer erneut aus, um die Starttypen und die Wiede
 3. Wenn Sie Administrator sind, schalten Sie [[ui:reportServerLog]] ein. Dies hängt die neuesten Logzeilen der API (etwa 1,5 MiB) und eine Zusammenfassung des Systems ohne Adressen und Geheimnisse an.
 4. Wählen Sie [[ui:reportShow]], um genau zu sehen, was gesendet wird, dann [[ui:reportSend]].
 
-Der Server sendet den Bericht an den Hub von ProAnimaStudio. Wenn der Hub nicht erreichbar ist oder Feedback aus ist, zeigt die Konsole die Adresse `info@proanima.net` zum Schreiben. Siehe [Sicherheit](./security#hub), was gesendet wird.
+Der Server sendet den Bericht an den Hub von ProAnima Studio. Wenn der Hub nicht erreichbar ist oder Feedback aus ist, zeigt die Konsole die Adresse `info@proanima.net` zum Schreiben. Siehe [Sicherheit](./security#hub), was gesendet wird.
 
 ## Verwandte Seiten {#related-pages}
 

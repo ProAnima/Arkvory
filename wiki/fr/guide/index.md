@@ -42,7 +42,7 @@ Chaque fichier stocké est un **artefact** immuable, doté d’une somme de cont
 - **Miroirs.** Une seconde installation peut conserver une copie en lecture seule d’un dépôt et la servir lorsque le serveur principal est indisponible.
 - **Passerelles de lecture.** Des processus de téléchargement supplémentaires, sur le même stockage partagé, se répartissent un même budget de téléchargement.
 - **Autoréparation.** Les services redémarrent après un plantage ou un blocage. Les longs transferts peuvent reprendre après le redémarrage.
-- **Mises à jour.** Le serveur recherche les versions stables signées que ProAnimaStudio approuve dans son hub. Il les installe manuellement, ou automatiquement pendant une heure de maintenance, et peut revenir à la version précédente.
+- **Mises à jour.** Le serveur recherche les versions stables signées que ProAnima Studio approuve dans son hub. Il les installe manuellement, ou automatiquement pendant une heure de maintenance, et peut revenir à la version précédente.
 - **Console web.** Thèmes clair et sombre, en onze langues : anglais, russe, espagnol, français, allemand, portugais, chinois, japonais, coréen, hindi et arabe (de droite à gauche). Cette documentation existe dans les mêmes langues. Voir [La console web](./console).
 
 ## Fonctionnement {#how-it-runs}

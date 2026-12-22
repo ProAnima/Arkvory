@@ -125,7 +125,7 @@ Arkvory 的 Web 界面，位于 `/console/`。参见 [Web 控制台](../guide/co
 
 ### 反馈 {#feedback}
 
-已登录用户从控制台向 ProAnimaStudio 发送的带截图和日志的报告。控制台会在发送任何内容之前显示将要附加的内容。参见 [Web 控制台](../guide/console#feedback)。
+已登录用户从控制台向 ProAnima Studio 发送的带截图和日志的报告。控制台会在发送任何内容之前显示将要附加的内容。参见 [Web 控制台](../guide/console#feedback)。
 
 ### 路径文件 {#file-by-path}
 
@@ -153,7 +153,7 @@ Arkvory 的 Web 界面，位于 `/console/`。参见 [Web 控制台](../guide/co
 
 ### 中心（hub） {#hub}
 
-位于 `https://hub.proanima.net` 的 ProAnimaStudio 服务，用于发布稳定版并接收反馈。参见[更新](../install/updates)。
+位于 `https://hub.proanima.net` 的 ProAnima Studio 服务，用于发布稳定版并接收反馈。参见[更新](../install/updates)。
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ Arkvory 用于制品、分片和发布的哈希函数。它写作 64 个小写�
 
 ### 稳定版 {#stable-release}
 
-ProAnimaStudio 已批准用于稳定通道上安装的版本。参见[更新](../install/updates)。
+ProAnima Studio 已批准用于稳定通道上安装的版本。参见[更新](../install/updates)。
 
 ### 阶段 {#stage}
 

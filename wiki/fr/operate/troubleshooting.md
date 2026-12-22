@@ -299,7 +299,7 @@ Relancez le programme d’installation graphique pour restaurer les types de dé
 3. Si vous êtes administrateur, activez [[ui:reportServerLog]]. Cela joint les dernières lignes de journal de l’API (environ 1,5 MiB) et un résumé du système sans adresses ni secrets.
 4. Sélectionnez [[ui:reportShow]] pour voir exactement ce qui sera envoyé, puis [[ui:reportSend]].
 
-Le serveur envoie le rapport au hub ProAnimaStudio. Si le hub est injoignable ou si les commentaires sont désactivés, la console affiche l’adresse `info@proanima.net` à qui écrire. Voir [Sécurité](./security#hub) pour ce qui est envoyé.
+Le serveur envoie le rapport au hub ProAnima Studio. Si le hub est injoignable ou si les commentaires sont désactivés, la console affiche l’adresse `info@proanima.net` à qui écrire. Voir [Sécurité](./security#hub) pour ce qui est envoyé.
 
 ## Pages associées {#related-pages}
 

@@ -299,7 +299,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 3. 관리자인 경우 [[ui:reportServerLog]]를 켭니다. 그러면 API의 최신 로그 줄(약 1.5 MiB)과 주소와 시크릿이 없는 시스템 요약이 첨부됩니다.
 4. 전송될 내용을 정확히 확인하려면 [[ui:reportShow]]를 선택한 다음 [[ui:reportSend]]를 선택합니다.
 
-서버는 보고서를 ProAnimaStudio 허브로 보냅니다. 허브에 도달할 수 없거나 피드백이 꺼져 있으면 콘솔이 문의할 주소 `info@proanima.net`을 표시합니다. 전송되는 내용은 [보안](./security#hub)을 참조하세요.
+서버는 보고서를 ProAnima Studio 허브로 보냅니다. 허브에 도달할 수 없거나 피드백이 꺼져 있으면 콘솔이 문의할 주소 `info@proanima.net`을 표시합니다. 전송되는 내용은 [보안](./security#hub)을 참조하세요.
 
 ## 관련 페이지 {#related-pages}
 

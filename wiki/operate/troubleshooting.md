@@ -299,7 +299,7 @@ Run the graphical installer again to restore the start types and the recovery ac
 3. If you are an administrator, turn on [[ui:reportServerLog]]. This attaches the newest log lines of the API (about 1.5 MiB) and a summary of the system without addresses and secrets.
 4. Select [[ui:reportShow]] to see exactly what will be sent, then [[ui:reportSend]].
 
-The server sends the report to the ProAnimaStudio hub. If the hub cannot be reached or feedback is off, the console shows the address `info@proanima.net` to write to. See [Security](./security#hub) for what is sent.
+The server sends the report to the ProAnima Studio hub. If the hub cannot be reached or feedback is off, the console shows the address `info@proanima.net` to write to. See [Security](./security#hub) for what is sent.
 
 ## Related pages {#related-pages}
 

@@ -36,7 +36,12 @@ test('agreements are UTF-8 without BOM, CRLF, and name the rights holder', async
     assert.notDeepEqual([...bytes.subarray(0, 3)], [0xef, 0xbb, 0xbf], `${path}: no BOM`);
     const text = bytes.toString('utf8');
     assert.doesNotMatch(text.replace(/\r\n/g, ''), /\n/, `${path}: CRLF only`);
-    for (const required of ['Ian Panaev', 'Ян Панаев', 'ProAnimaStudio', 'info@proanima.net'])
+    for (const required of [
+      '© 2026 ProAnima Studio',
+      'Ian Panaev',
+      'Ян Панаев',
+      'info@proanima.net',
+    ])
       assert.ok(text.includes(required), `${path} (${language}) names ${required}`);
   }
 });

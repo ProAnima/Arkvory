@@ -2872,8 +2872,8 @@
     "text": "Groupes et autorisations"
   },
   "tableRegion": {
-    "en": "Results table — scroll horizontally for more columns",
-    "text": "Tableau des résultats — faites défiler horizontalement pour voir plus de colonnes"
+    "en": "Results table, scroll horizontally for more columns",
+    "text": "Tableau des résultats, faites défiler horizontalement pour voir plus de colonnes"
   },
   "searchEmpty": {
     "en": "This repository has no artifacts yet.",

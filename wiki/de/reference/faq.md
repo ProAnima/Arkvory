@@ -49,9 +49,9 @@ Nein. Konten, Gruppen und Passwörter gehören zu Arkvory. Automatisierung melde
 
 Der Server sucht alle 6 Stunden nach einem Release, auch wenn die automatische Installation ausgeschaltet ist. Ist sie eingeschaltet, wird ein stabiles Release einmal täglich während der Wartungsstunde installiert (standardmäßig 03:00 UTC), sofern die Version nicht angeheftet ist. Ein Release, das das Datenbankschema ändert, wird erst installiert, nachdem der Server ein frisches Backup erstellt und geprüft hat. Siehe [Updates](../install/updates).
 
-### Was sendet Arkvory an ProAnimaStudio? {#hub-traffic}
+### Was sendet Arkvory an ProAnima Studio? {#hub-traffic}
 
-Gespeicherte Inhalte bleiben auf Ihrem Server. Die Installation kontaktiert den ProAnimaStudio-Hub (`hub.proanima.net`) für die folgenden Zwecke. GitHub ist eine Alternative zur Releasesuche, nicht zur Lizenzaktivierung:
+Gespeicherte Inhalte bleiben auf Ihrem Server. Die Installation kontaktiert den ProAnima-Studio-Hub (`hub.proanima.net`) für die folgenden Zwecke. GitHub ist eine Alternative zur Releasesuche, nicht zur Lizenzaktivierung:
 
 - **Update-Prüfungen.** Die Anfrage enthält den Projektnamen, das Betriebssystem, die Prozessorarchitektur, die installierte Version und den Update-Kanal. Ist die Statistik eingeschaltet, enthält sie außerdem eine zufällige Installations-ID.
 - **Anonyme Statistiken.** Ein Ereignis nach jedem installierten Update mit der Installations-ID, der Version, dem System, der Architektur und dem Kanal. Es werden keine Namen, Adressen, Inhalte oder IP-Adressen gespeichert. Statistiken sind ausgeschaltet, bis ein Administrator die Frage in der Konsole oder in `arkvory configure` beantwortet; ändern Sie die Antwort mit [[ui:privacyStatistics]] auf [[ui:privacy]] oder mit `arkvory configure --statistics on` oder `off`. Ohne Statistiken erreicht Sie eine neue Version erst, wenn sie für alle ausgerollt wird.
@@ -116,7 +116,7 @@ Sie dürfen beliebig viele Kopien für jeden Zweck installieren und verwenden, a
 
 ### Was ist nicht erlaubt? {#license-forbidden}
 
-Sie dürfen die Software oder geänderte Versionen nicht an Personen außerhalb Ihrer Organisation verbreiten, keine Forks, Builds, Container-Images oder Patches veröffentlichen, die ihren Code enthalten, sie oder den Zugriff darauf nicht verkaufen, vermieten oder verleihen, keine Gebühren dafür verlangen und sie Dritten nicht als gehosteten oder verwalteten Dienst anbieten. Sie dürfen die Urheberrechtshinweise, die Lizenz oder die Namen ProAnima Arkvory und ProAnimaStudio nicht entfernen und eine geänderte Version nicht als Original darstellen. Wenn Sie öffentlich ein System beschreiben, das auf Arkvory aufbaut, nennen Sie die Quelle: „ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>“. Beziehen Sie Kopien nur aus den offiziellen Quellen. Für andere Genehmigungen schreiben Sie an info@proanima.net.
+Sie dürfen die Software oder geänderte Versionen nicht an Personen außerhalb Ihrer Organisation verbreiten, keine Forks, Builds, Container-Images oder Patches veröffentlichen, die ihren Code enthalten, sie oder den Zugriff darauf nicht verkaufen, vermieten oder verleihen, keine Gebühren dafür verlangen und sie Dritten nicht als gehosteten oder verwalteten Dienst anbieten. Sie dürfen die Urheberrechtshinweise, die Lizenz oder die Namen ProAnima Arkvory und ProAnima Studio nicht entfernen und eine geänderte Version nicht als Original darstellen. Wenn Sie öffentlich ein System beschreiben, das auf Arkvory aufbaut, nennen Sie die Quelle: „ProAnima Arkvory by ProAnima Studio (Ian Panaev), <https://github.com/ProAnima/Arkvory>“. Beziehen Sie Kopien nur aus den offiziellen Quellen. Für andere Genehmigungen schreiben Sie an info@proanima.net.
 
 ### Wo melde ich ein Problem oder eine Sicherheitslücke? {#report}
 

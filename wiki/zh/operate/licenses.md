@@ -5,13 +5,13 @@ description: 在线或离线激活付费模块的许可证，检查其状态，�
 
 # 许可证
 
-免费的 Arkvory 核心无需付费模块许可证即可运行。许可证启用 ProAnimaStudio 的付费功能，包括 [Arkvory Pro](modules#pro)。过期不会导致已有 Pro 数据无法读取；付费功能不可用时，新上传使用核心存储和普通传输。在您激活许可证之前，Arkvory 不会发送任何许可证相关信息。
+免费的 Arkvory 核心无需付费模块许可证即可运行。许可证启用 ProAnima Studio 的付费功能，包括 [Arkvory Pro](modules#pro)。过期不会导致已有 Pro 数据无法读取；付费功能不可用时，新上传使用核心存储和普通传输。在您激活许可证之前，Arkvory 不会发送任何许可证相关信息。
 
 本页命令在安装所在的主机上运行：Linux 上以 root 身份，Windows 上以管理员身份。Docker Compose 安装不加载模块，因此会拒绝这些命令。
 
 ## 在线激活 {#activate}
 
-1. 把从 ProAnimaStudio 网站得到的许可证密钥保存到只有您能读取的文件中，例如 `/root/arkvory.key`。
+1. 把从 ProAnima Studio 网站得到的许可证密钥保存到只有您能读取的文件中，例如 `/root/arkvory.key`。
 2. 激活：
 
    ```bash
@@ -20,7 +20,7 @@ description: 在线或离线激活付费模块的许可证，检查其状态，�
 
 3. 激活后删除本地密钥文件。请保留在账户中获取许可证密钥的权限：恢复激活时可能再次需要它。
 
-Arkvory 通过校验证书的 HTTPS 把请求发送到安装的中心（hub）（`config/hub.json` 中的地址，与更新使用的相同）。只有当答复由 ProAnimaStudio 的许可证密钥签名、且针对本安装和本次请求时，才会被接受。有拼写错误的密钥在发送任何内容之前就会被拒绝。用同一密钥再次激活同一安装不会占用许可证的新名额。
+Arkvory 通过校验证书的 HTTPS 把请求发送到安装的中心（hub）（`config/hub.json` 中的地址，与更新使用的相同）。只有当答复由 ProAnima Studio 的许可证密钥签名、且针对本安装和本次请求时，才会被接受。有拼写错误的密钥在发送任何内容之前就会被拒绝。用同一密钥再次激活同一安装不会占用许可证的新名额。
 
 ### 发送的内容 {#sent}
 
@@ -43,7 +43,7 @@ Arkvory 通过校验证书的 HTTPS 把请求发送到安装的中心（hub）�
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-脚本可加 `--json`。全局管理员在 `GET /api/v1/system/license` 中看到相同内容（[参考](../api/reference/system#getSystemLicense)）。Arkvory 每次都会重新验证每个已保存的文档；没有 ProAnimaStudio 签名的文档为 `invalid`，不启用任何功能。
+脚本可加 `--json`。全局管理员在 `GET /api/v1/system/license` 中看到相同内容（[参考](../api/reference/system#getSystemLicense)）。Arkvory 每次都会重新验证每个已保存的文档；没有 ProAnima Studio 签名的文档为 `invalid`，不启用任何功能。
 
 | 状态            | 含义                                                                   | 付费写入             |
 | --------------- | ---------------------------------------------------------------------- | -------------------- |
@@ -99,7 +99,7 @@ sudo arkvory license deactivate lic_0123456789ABCDEFGHJKMNPQRS --root /opt/proan
 
    文件中是密钥的 SHA-256，而不是密钥本身。Arkvory 为此不访问任何网络。
 
-2. 在您的 ProAnimaStudio 账户中上传该文件并下载答复。
+2. 在您的 ProAnima Studio 账户中上传该文件并下载答复。
 3. 安装答复：
 
    ```bash
@@ -110,12 +110,12 @@ sudo arkvory license deactivate lic_0123456789ABCDEFGHJKMNPQRS --root /opt/proan
 
 ## 错误 {#errors}
 
-| 代码                                                | 含义                                                                   |
-| --------------------------------------------------- | ---------------------------------------------------------------------- |
-| `licence_key_invalid`                               | 中心（hub）不认识该密钥                                                |
-| `activation_limit_reached`                          | 许可证的所有名额都已占用；请停用另一个安装                             |
-| `answer_invalid`                                    | 答复不是 ProAnimaStudio 签名的，或属于另一个安装或请求；不保存任何内容 |
-| `installation_mismatch`, `nonce_unknown`            | 离线答复属于另一个安装，或不对应任何等待中的请求                       |
-| `seq_replayed`                                      | 比已保存文档更旧的文档；已拒绝                                         |
-| `revocation_rollback`                               | 比已保存列表更旧的吊销列表                                             |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | 无法连接中心（hub）；工作进程（worker）会重试                          |
+| 代码                                                | 含义                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| `licence_key_invalid`                               | 中心（hub）不认识该密钥                                                 |
+| `activation_limit_reached`                          | 许可证的所有名额都已占用；请停用另一个安装                              |
+| `answer_invalid`                                    | 答复不是 ProAnima Studio 签名的，或属于另一个安装或请求；不保存任何内容 |
+| `installation_mismatch`, `nonce_unknown`            | 离线答复属于另一个安装，或不对应任何等待中的请求                        |
+| `seq_replayed`                                      | 比已保存文档更旧的文档；已拒绝                                          |
+| `revocation_rollback`                               | 比已保存列表更旧的吊销列表                                              |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | 无法连接中心（hub）；工作进程（worker）会重试                           |

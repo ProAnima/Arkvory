@@ -174,11 +174,11 @@ Restart-Service Arkvoryapi, Arkvoryworker, Arkvorybackup
 
 ## 更新与中心（hub） {#updates-and-the-hub}
 
-| 变量                         | 读取方 | 默认值                     | 含义                                                                                                                                                                 |
-| ---------------------------- | ------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ARKVORY_HUB_URL`            | API    | `https://hub.proanima.net` | ProAnimaStudio 中心的地址，仅供控制台反馈使用（更新中心保存在 `config/hub.json` 中，用 `arkvory configure` 修改）。空值会关闭反馈。仅限 HTTPS，或回环地址上的 HTTP。 |
-| `ARKVORY_HUB_PROJECT`        | API    | `arkvory`                  | 中心上的项目名称。                                                                                                                                                   |
-| `ARKVORY_UPDATE_CONTROL_DIR` | API    | 未设置                     | API 与主机更新程序共享的目录。由安装程序设置。没有它，控制台无法请求更新。                                                                                           |
+| 变量                         | 读取方 | 默认值                     | 含义                                                                                                                                                                  |
+| ---------------------------- | ------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ARKVORY_HUB_URL`            | API    | `https://hub.proanima.net` | ProAnima Studio 中心的地址，仅供控制台反馈使用（更新中心保存在 `config/hub.json` 中，用 `arkvory configure` 修改）。空值会关闭反馈。仅限 HTTPS，或回环地址上的 HTTP。 |
+| `ARKVORY_HUB_PROJECT`        | API    | `arkvory`                  | 中心上的项目名称。                                                                                                                                                    |
+| `ARKVORY_UPDATE_CONTROL_DIR` | API    | 未设置                     | API 与主机更新程序共享的目录。由安装程序设置。没有它，控制台无法请求更新。                                                                                            |
 
 参见[更新](../install/updates)。
 

@@ -299,7 +299,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 3. 如果你是管理员，请开启 [[ui:reportServerLog]]。这会附上 API 的最新日志行（约 1.5 MiB）和一份不含地址与密钥的系统摘要。
 4. 选择 [[ui:reportShow]] 查看将发送的确切内容，然后选择 [[ui:reportSend]]。
 
-服务器会把报告发送到 ProAnimaStudio 中心。如果中心不可达或反馈已关闭，控制台会显示可写入的地址 `info@proanima.net`。有关发送的内容，请参见[安全](./security#hub)。
+服务器会把报告发送到 ProAnima Studio 中心。如果中心不可达或反馈已关闭，控制台会显示可写入的地址 `info@proanima.net`。有关发送的内容，请参见[安全](./security#hub)。
 
 ## 相关页面 {#related-pages}
 

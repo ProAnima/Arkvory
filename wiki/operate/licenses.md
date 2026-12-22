@@ -5,13 +5,13 @@ description: Activate the licence of a paid module online or offline, check its 
 
 # Licences
 
-The free Arkvory core works without a paid-module licence. A licence enables paid ProAnimaStudio features, including [Arkvory Pro](modules#pro). Expiry does not make existing Pro data unreadable; new uploads use core storage and ordinary transfers when paid features are unavailable. Until you activate a licence, Arkvory sends nothing about licences anywhere.
+The free Arkvory core works without a paid-module licence. A licence enables paid ProAnima Studio features, including [Arkvory Pro](modules#pro). Expiry does not make existing Pro data unreadable; new uploads use core storage and ordinary transfers when paid features are unavailable. Until you activate a licence, Arkvory sends nothing about licences anywhere.
 
 The commands of this page run on the host of the installation, as root on Linux or as an administrator on Windows. Docker Compose installations do not load modules, so they refuse these commands.
 
 ## Activate online {#activate}
 
-1. Save the licence key from the ProAnimaStudio site in a file that only you can read, for example `/root/arkvory.key`.
+1. Save the licence key from the ProAnima Studio site in a file that only you can read, for example `/root/arkvory.key`.
 2. Activate:
 
    ```bash
@@ -20,7 +20,7 @@ The commands of this page run on the host of the installation, as root on Linux 
 
 3. Delete the local key file after activation. Keep access to the licence key in your account: recovery may require it again.
 
-Arkvory sends the request to the hub of the installation (the address in `config/hub.json`, the same as for updates) over HTTPS with certificate verification. It accepts the answer only when ProAnimaStudio's licence key signed it, for this installation and for this request. A key with a typo is refused before anything is sent. Activating the same installation with the same key again takes no new place of the licence.
+Arkvory sends the request to the hub of the installation (the address in `config/hub.json`, the same as for updates) over HTTPS with certificate verification. It accepts the answer only when ProAnima Studio's licence key signed it, for this installation and for this request. A key with a typo is refused before anything is sent. Activating the same installation with the same key again takes no new place of the licence.
 
 ### What is sent {#sent}
 
@@ -43,7 +43,7 @@ The name of the licensee, names of people, addresses, details of the machine, am
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-Add `--json` for scripts. A global administrator sees the same in `GET /api/v1/system/license` ([reference](../api/reference/system#getSystemLicense)). Arkvory verifies each stored document again every time; a document that ProAnimaStudio did not sign is `invalid` and enables nothing.
+Add `--json` for scripts. A global administrator sees the same in `GET /api/v1/system/license` ([reference](../api/reference/system#getSystemLicense)). Arkvory verifies each stored document again every time; a document that ProAnima Studio did not sign is `invalid` and enables nothing.
 
 | State           | Meaning                                                                                   | Paid writes                     |
 | --------------- | ----------------------------------------------------------------------------------------- | ------------------------------- |
@@ -99,7 +99,7 @@ For hosts without access to the hub:
 
    The file holds the SHA-256 of the key, never the key. Arkvory goes to no network for it.
 
-2. Upload the file in your ProAnimaStudio account and download the answer.
+2. Upload the file in your ProAnima Studio account and download the answer.
 3. Install the answer:
 
    ```bash
@@ -110,12 +110,12 @@ The answer must belong to a request of this installation. An offline activation 
 
 ## Errors {#errors}
 
-| Code                                                | Meaning                                                                                                |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `licence_key_invalid`                               | The hub does not know the key                                                                          |
-| `activation_limit_reached`                          | Every place of the licence is taken; deactivate another installation                                   |
-| `answer_invalid`                                    | The answer is not signed by ProAnimaStudio, or is for another installation or request; nothing is kept |
-| `installation_mismatch`, `nonce_unknown`            | The offline answer belongs to another installation or to no waiting request                            |
-| `seq_replayed`                                      | An older document than the one kept; refused                                                           |
-| `revocation_rollback`                               | A revocation list older than the one kept                                                              |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | The hub could not be reached; the worker tries again                                                   |
+| Code                                                | Meaning                                                                                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `licence_key_invalid`                               | The hub does not know the key                                                                           |
+| `activation_limit_reached`                          | Every place of the licence is taken; deactivate another installation                                    |
+| `answer_invalid`                                    | The answer is not signed by ProAnima Studio, or is for another installation or request; nothing is kept |
+| `installation_mismatch`, `nonce_unknown`            | The offline answer belongs to another installation or to no waiting request                             |
+| `seq_replayed`                                      | An older document than the one kept; refused                                                            |
+| `revocation_rollback`                               | A revocation list older than the one kept                                                               |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | The hub could not be reached; the worker tries again                                                    |

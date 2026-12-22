@@ -1,0 +1,45 @@
+# Dependency updates (ProAnima Brand sec-dep-bot). The audit gate in CI finds known
+# vulnerabilities; this opens the pull requests that fix them. Every pull request goes through
+# the same gates as any other change and is merged only by the owner.
+#
+# Not here: Node.js, PostgreSQL, WinSW and the other runtimes inside the native installers.
+# Their URLs and digests are pinned in scripts/native-dependencies.mjs and change by hand.
+version: 2
+updates:
+  # npm workspaces share one lock file at the root. Minor and patch updates come as one
+  # pull request a week; majors and security updates come on their own.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: Dependencies
+
+  # Actions stay pinned to commit SHAs; Dependabot changes the SHA and the version comment
+  # together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: CI
+
+  # Base images of the server image and of the Linux CI lane.
+  - package-ecosystem: docker
+    directories:
+      - /deploy
+      - /scripts/ci
+    schedule:
+      interval: weekly
+    groups:
+      images:
+        patterns: ['*']
+    commit-message:
+      prefix: Images

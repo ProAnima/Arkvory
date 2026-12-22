@@ -5,13 +5,13 @@ description: Ative a licença de um módulo pago online ou offline, verifique o 
 
 # Licenças
 
-O núcleo gratuito do Arkvory funciona sem licença de módulos pagos. Uma licença habilita recursos pagos da ProAnimaStudio, incluindo [Arkvory Pro](modules#pro). A expiração não torna os dados Pro existentes ilegíveis; quando os recursos pagos estão indisponíveis, novos uploads usam o armazenamento do núcleo e transferências comuns. Até você ativar uma licença, o Arkvory não envia nada sobre licenças.
+O núcleo gratuito do Arkvory funciona sem licença de módulos pagos. Uma licença habilita recursos pagos da ProAnima Studio, incluindo [Arkvory Pro](modules#pro). A expiração não torna os dados Pro existentes ilegíveis; quando os recursos pagos estão indisponíveis, novos uploads usam o armazenamento do núcleo e transferências comuns. Até você ativar uma licença, o Arkvory não envia nada sobre licenças.
 
 Os comandos desta página rodam no host da instalação, como root no Linux ou como administrador no Windows. Instalações com Docker Compose não carregam módulos e por isso recusam esses comandos.
 
 ## Ativar online {#activate}
 
-1. Salve a chave de licença do site da ProAnimaStudio num arquivo que só você pode ler, por exemplo `/root/arkvory.key`.
+1. Salve a chave de licença do site da ProAnima Studio num arquivo que só você pode ler, por exemplo `/root/arkvory.key`.
 2. Ative:
 
    ```bash
@@ -20,7 +20,7 @@ Os comandos desta página rodam no host da instalação, como root no Linux ou c
 
 3. Apague o arquivo local da chave após a ativação. Mantenha acesso à chave na sua conta: a recuperação pode exigir a chave novamente.
 
-O Arkvory envia o pedido ao hub da instalação (o endereço de `config/hub.json`, o mesmo das atualizações) por HTTPS com verificação do certificado. Ele aceita a resposta só se a chave de licenças da ProAnimaStudio a assinou, para esta instalação e para este pedido. Uma chave com erro de digitação é recusada antes de qualquer envio. Ativar de novo a mesma instalação com a mesma chave não ocupa uma vaga nova da licença.
+O Arkvory envia o pedido ao hub da instalação (o endereço de `config/hub.json`, o mesmo das atualizações) por HTTPS com verificação do certificado. Ele aceita a resposta só se a chave de licenças da ProAnima Studio a assinou, para esta instalação e para este pedido. Uma chave com erro de digitação é recusada antes de qualquer envio. Ativar de novo a mesma instalação com a mesma chave não ocupa uma vaga nova da licença.
 
 ### O que é enviado {#sent}
 
@@ -43,7 +43,7 @@ O nome do titular da licença, nomes de pessoas, endereços, detalhes da máquin
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-Acrescente `--json` para scripts. Um administrador global vê o mesmo em `GET /api/v1/system/license` ([referência](../api/reference/system#getSystemLicense)). O Arkvory verifica de novo cada documento guardado toda vez; um documento que a ProAnimaStudio não assinou é `invalid` e não habilita nada.
+Acrescente `--json` para scripts. Um administrador global vê o mesmo em `GET /api/v1/system/license` ([referência](../api/reference/system#getSystemLicense)). O Arkvory verifica de novo cada documento guardado toda vez; um documento que a ProAnima Studio não assinou é `invalid` e não habilita nada.
 
 | Estado          | Significado                                                                                     | Escritas pagas           |
 | --------------- | ----------------------------------------------------------------------------------------------- | ------------------------ |
@@ -99,7 +99,7 @@ Para hosts sem acesso ao hub:
 
    O arquivo contém o SHA-256 da chave, nunca a chave. O Arkvory não usa nenhuma rede para isso.
 
-2. Envie o arquivo na sua conta da ProAnimaStudio e baixe a resposta.
+2. Envie o arquivo na sua conta da ProAnima Studio e baixe a resposta.
 3. Instale a resposta:
 
    ```bash
@@ -110,12 +110,12 @@ A resposta deve pertencer a um pedido desta instalação. Uma ativação offline
 
 ## Erros {#errors}
 
-| Código                                              | Significado                                                                                         |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `licence_key_invalid`                               | O hub não conhece a chave                                                                           |
-| `activation_limit_reached`                          | Todas as vagas da licença estão ocupadas; desative outra instalação                                 |
-| `answer_invalid`                                    | A resposta não foi assinada pela ProAnimaStudio ou é de outra instalação ou pedido; nada é guardado |
-| `installation_mismatch`, `nonce_unknown`            | A resposta offline pertence a outra instalação ou a nenhum pedido pendente                          |
-| `seq_replayed`                                      | Um documento mais antigo que o guardado; recusado                                                   |
-| `revocation_rollback`                               | Uma lista de revogação mais antiga que a guardada                                                   |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | O hub não pôde ser alcançado; o worker tentará de novo                                              |
+| Código                                              | Significado                                                                                          |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `licence_key_invalid`                               | O hub não conhece a chave                                                                            |
+| `activation_limit_reached`                          | Todas as vagas da licença estão ocupadas; desative outra instalação                                  |
+| `answer_invalid`                                    | A resposta não foi assinada pela ProAnima Studio ou é de outra instalação ou pedido; nada é guardado |
+| `installation_mismatch`, `nonce_unknown`            | A resposta offline pertence a outra instalação ou a nenhum pedido pendente                           |
+| `seq_replayed`                                      | Um documento mais antigo que o guardado; recusado                                                    |
+| `revocation_rollback`                               | Uma lista de revogação mais antiga que a guardada                                                    |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | O hub não pôde ser alcançado; o worker tentará de novo                                               |

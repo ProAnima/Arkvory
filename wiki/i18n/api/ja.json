@@ -970,11 +970,11 @@
     },
     "sendFeedback": {
       "en": {
-        "summary": "Send feedback to ProAnimaStudio",
-        "description": "Forwards a message through this server to the ProAnimaStudio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
+        "summary": "Send feedback to ProAnima Studio",
+        "description": "Forwards a message through this server to the ProAnima Studio hub and answers 202 with the hub's `id`. Send `message` (up to 20 000 characters), `lang` (`ru` or `en`), `serverLog` (true attaches this server's log and a system summary, administrators only), and optionally `email` for a reply, `screen`, up to 6 base64 `screenshots` (PNG, JPEG, WebP or GIF, 8 MiB each) and the console's `clientLog`; the total is limited to 15 MiB. Nothing is retried, so a second call is a second message. 503 `feedback_disabled` when the operator turned it off, 503 `hub_unreachable` when the hub does not answer, 429 `feedback_attempts` when this server sent too much."
       },
-      "summary": "ProAnimaStudioへのフィードバックの送信",
-      "description": "このサーバーを経由して、ProAnimaStudioハブへメッセージを転送し、ハブの`id`とともに202を返します。`message`（最大20,000文字）、`lang`（`ru`または`en`）、`serverLog`（trueにするとこのサーバーのログとシステムの概要を添付。管理者のみ）を送り、必要に応じて、返信用の`email`、`screen`、Base64の`screenshots`（PNG、JPEG、WebP、GIF。最大6枚、各8MiB）、コンソールの`clientLog`を送ります。合計の上限は15MiBです。再試行は行われないため、2回目の呼び出しは2通目のメッセージになります。運用者が無効にしている場合は503 `feedback_disabled`、ハブが応答しない場合は503 `hub_unreachable`、このサーバーが送りすぎた場合は429 `feedback_attempts`です。"
+      "summary": "ProAnima Studioへのフィードバックの送信",
+      "description": "このサーバーを経由して、ProAnima Studioハブへメッセージを転送し、ハブの`id`とともに202を返します。`message`（最大20,000文字）、`lang`（`ru`または`en`）、`serverLog`（trueにするとこのサーバーのログとシステムの概要を添付。管理者のみ）を送り、必要に応じて、返信用の`email`、`screen`、Base64の`screenshots`（PNG、JPEG、WebP、GIF。最大6枚、各8MiB）、コンソールの`clientLog`を送ります。合計の上限は15MiBです。再試行は行われないため、2回目の呼び出しは2通目のメッセージになります。運用者が無効にしている場合は503 `feedback_disabled`、ハブが応答しない場合は503 `hub_unreachable`、このサーバーが送りすぎた場合は429 `feedback_attempts`です。"
     },
     "getFeedbackAttachments": {
       "en": {

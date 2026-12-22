@@ -1,6 +1,6 @@
 ---
 title: 安全
-description: '如何加固 Arkvory 服务器、其机密存放位置、哪些限制保护登录、记录和审计什么，以及向 ProAnimaStudio 中心（hub）发送什么。'
+description: '如何加固 Arkvory 服务器、其机密存放位置、哪些限制保护登录、记录和审计什么，以及向 ProAnima Studio 中心（hub）发送什么。'
 ---
 
 # 安全
@@ -155,9 +155,9 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "https://arkvory.example/api/v
 - 在 Windows 上，只有管理员可以更改默认根目录之上的 `%ProgramData%\ProAnima`。在 `%ProgramData%` 本身中，任何用户都可以创建文件夹。安装程序在安装 Arkvory 或修复服务时更改权限。放在其他位置的根目录保留其上级文件夹的权限：请选择上级文件夹只有管理员才能更改的位置。
 - 被拒绝的库会以 `Cannot find module '…': module resolution is confined to the release directory` 和该文件的路径结束。Arkvory 不需要这个文件。请查明是谁把它放在那里的。
 
-## 向 ProAnimaStudio 中心（hub）发送什么 {#hub}
+## 向 ProAnima Studio 中心（hub）发送什么 {#hub}
 
-更新在 ProAnimaStudio 的中心（hub）（`https://hub.proanima.net`）中批准。服务器在以下情况下会与其联系：
+更新在 ProAnima Studio 的中心（hub）（`https://hub.proanima.net`）中批准。服务器在以下情况下会与其联系：
 
 | 数据           | 时机                         | 内容                                                                                                                                                                         |
 | -------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
