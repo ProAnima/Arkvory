@@ -107,7 +107,12 @@ assert.throws(() =>
 // Service scripts run unattended as root/Administrator: they must at least parse.
 const bash =
   process.platform === 'win32' ? join(process.env.ProgramFiles, 'Git/bin/bash.exe') : 'bash';
-for (const name of ['register-linux.sh', 'backup-vault-linux.sh', 'database-linux.sh'])
+for (const name of [
+  'register-linux.sh',
+  'schedule-linux.sh',
+  'backup-vault-linux.sh',
+  'database-linux.sh',
+])
   execFileSync(bash, ['-n', join(runtime, 'deploy', name)], { stdio: 'inherit' });
 const powershellEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(([key]) => key.toLowerCase() !== 'psmodulepath'),

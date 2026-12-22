@@ -179,7 +179,7 @@ Quando as gravações param, um aviso em todas as telas informa isso; os adminis
 
 ### Atualizações {#updates}
 
-Instale um novo pacote em cada servidor de dados. Nos servidores em espera, o pacote apenas substitui os arquivos do programa, porque a versão fica no volume. No servidor ativo, o pacote aplica a versão: o Arkvory diz ao Pacemaker para deixar o grupo em paz, para os serviços, migra, inicia-os, espera até ficarem prontos e devolve o grupo. As atualizações automáticas funcionam do mesmo modo no servidor ativo. Se tanto a atualização quanto o seu rollback falharem, o grupo fica sem gerenciamento e o Pacemaker não faz failover: corrija a causa e então execute `pcs resource cleanup arkvory` e `pcs resource manage arkvory`.
+Instale um novo pacote em cada servidor de dados. Nos servidores em espera, o pacote apenas substitui os arquivos do programa, porque a versão fica no volume. No servidor ativo, o pacote aplica a versão: o Arkvory diz ao Pacemaker para deixar o grupo em paz, para os serviços, migra, inicia-os, espera até ficarem prontos e devolve o grupo. As atualizações automáticas funcionam do mesmo modo no servidor ativo. Se tanto a atualização quanto o seu rollback falharem, o grupo fica sem gerenciamento e o Pacemaker não faz failover: corrija a causa e então execute `pcs resource refresh arkvory && crm_resource --wait` e `pcs resource manage arkvory`.
 
 Não inicie nem pare os serviços do Arkvory com `systemctl` em um servidor do cluster. O Pacemaker entenderia isso como uma falha. Use `pcs resource disable arkvory` e `pcs resource enable arkvory` para uma parada planejada de todo o serviço.
 

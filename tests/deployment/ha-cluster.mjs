@@ -303,6 +303,15 @@ export async function buildCluster({ profile, base, keys, artifact }) {
       ),
     ),
   );
+  // A fenced guest loses what journald has not written yet, 5 minutes of it by default: the
+  // diagnostics of a failed run need the seconds before the fence.
+  await Promise.all(
+    cluster.all.map((node) =>
+      node.shell.exec(
+        "mkdir -p /etc/systemd/journald.conf.d && printf '[Journal]\\nSyncIntervalSec=1s\\n' > /etc/systemd/journald.conf.d/stand.conf && systemctl restart systemd-journald",
+      ),
+    ),
+  );
   const work = await mkdtemp(join(tmpdir(), 'arkvory-ha-plan-'));
   await unpack(cluster, artifact);
   const files = await plan(cluster, work);
@@ -328,12 +337,18 @@ export async function buildCluster({ profile, base, keys, artifact }) {
   return cluster;
 }
 
-/** What an operator reads after a failure: Pacemaker, DRBD and the Arkvory journal per node. */
+/**
+ * What an operator reads after a failure: Pacemaker, DRBD and the Arkvory journal per node. Then
+ * every unit of the group with systemd's own lines about it: a stop that Pacemaker waits for
+ * shows there who started the unit again, or what holds it.
+ */
 export async function diagnostics(cluster) {
   for (const node of cluster?.all ?? []) {
     if (!node.shell) continue;
     const report = await node.shell.tryExec(
-      'pcs status --full; drbdsetup status --verbose --statistics; dmesg | grep -i drbd | tail -n 40; journalctl -n 80 --no-pager -u arkvory-api -u arkvory-replica -u pacemaker -u corosync',
+      'pcs status --full; drbdsetup status --verbose --statistics; dmesg | grep -i drbd | tail -n 40; journalctl -n 80 --no-pager -u arkvory-api -u arkvory-replica -u pacemaker -u corosync; ' +
+        "systemctl list-jobs --no-pager; systemctl list-units --all --no-pager 'arkvory-*'; " +
+        'journalctl -n 80 --no-pager -o short-precise -u arkvory-update.timer -u arkvory-update.service -u arkvory-units -u arkvory-database -u arkvory-worker -u arkvory-backup',
     );
     console.error(`--- ${node.name}\n${report.output}`);
   }

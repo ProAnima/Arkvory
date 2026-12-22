@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { atomicJson, atomicText, exists, jsonFile } from './files.js';
-import { command, commandOutput } from './process.js';
+import { command, commandOutput, isUnconfirmedTermination } from './process.js';
 import { report } from './output.js';
 import { installKitUnits, readKitFile } from './cluster-kit.js';
 import { JOIN_WITH_KIT, mounted, ownMount, releaseVolume, takeVolume } from './cluster-volume.js';
@@ -45,20 +45,47 @@ export async function writeNodeMarker(marker: NodeMarker): Promise<void> {
   await atomicJson(NODE_MARKER, marker);
 }
 
+/** The cluster tools the group is handed over with; tests pass their own. */
+export interface GroupHost {
+  /** The group Pacemaker manages on this node, or null when there is none. */
+  readonly group: () => Promise<string | null>;
+  readonly run: (executable: string, args: string[]) => Promise<void>;
+}
+const systemGroup: GroupHost = {
+  group: () => managedResource(),
+  run: (executable, args) => command(executable, args),
+};
+
 /**
  * Pacemaker must not see Arkvory stop during an update: it would count a failure and may fence or
  * move the node. The group is unmanaged around the change and handed back after readiness.
  */
-export async function pacemakerHandsOff(): Promise<void> {
-  const resource = await managedResource();
-  if (resource) await command('pcs', ['resource', 'unmanage', resource]);
+export async function pacemakerHandsOff(host: GroupHost = systemGroup): Promise<void> {
+  const group = await host.group();
+  if (group) await host.run('pcs', ['resource', 'unmanage', group]);
 }
 
-export async function pacemakerTakesBack(): Promise<void> {
-  const resource = await managedResource();
-  if (!resource) return;
-  await command('pcs', ['resource', 'cleanup', resource]);
-  await command('pcs', ['resource', 'manage', resource]);
+/**
+ * The group goes back with the state it has now. Monitors keep running while it is unmanaged, so
+ * one may have recorded a service as stopped during the restart. For an unmanaged resource that is
+ * no failure, and `pcs resource cleanup`, which erases failures only, keeps the record; once the
+ * group is managed the same record is a failure, and Pacemaker restarts a healthy group from that
+ * service on, the address included. `refresh` erases the whole history: the probes that follow
+ * find what runs, and Pacemaker manages the group only after them. It must be unmanaged meanwhile,
+ * or a member not probed yet would count as stopped.
+ */
+export async function pacemakerTakesBack(host: GroupHost = systemGroup): Promise<void> {
+  const group = await host.group();
+  if (!group) return;
+  await host.run('pcs', ['resource', 'unmanage', group]);
+  await host.run('pcs', ['resource', 'refresh', group]);
+  // The wait covers the whole cluster. Another node that does not settle (a fence that keeps
+  // failing) must not leave Arkvory unmanaged: without the probes a restart is the worst case.
+  await host.run('crm_resource', ['--wait', '--timeout', '60s']).catch((error: unknown) => {
+    if (isUnconfirmedTermination(error)) throw error;
+    report('warning', 'The cluster did not settle in 60 s; Pacemaker may restart Arkvory once');
+  });
+  await host.run('pcs', ['resource', 'manage', group]);
 }
 
 /**

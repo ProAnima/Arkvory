@@ -179,7 +179,7 @@ Wenn Schreibvorgänge stoppen, weist ein Banner auf jeder Seite darauf hin; Admi
 
 ### Updates {#updates}
 
-Installieren Sie ein neues Paket auf jedem Datenserver. Auf Standby-Servern ersetzt das Paket nur die Programmdateien, weil das Release auf dem Volume liegt. Auf dem aktiven Server wendet das Paket das Release an: Arkvory weist Pacemaker an, die Gruppe in Ruhe zu lassen, stoppt die Dienste, migriert, startet sie, wartet, bis sie bereit sind, und gibt die Gruppe zurück. Automatische Updates funktionieren auf dem aktiven Server genauso. Schlagen sowohl das Update als auch sein Rollback fehl, bleibt die Gruppe unverwaltet und Pacemaker führt kein Failover aus: Beheben Sie die Ursache und führen Sie dann `pcs resource cleanup arkvory` und `pcs resource manage arkvory` aus.
+Installieren Sie ein neues Paket auf jedem Datenserver. Auf Standby-Servern ersetzt das Paket nur die Programmdateien, weil das Release auf dem Volume liegt. Auf dem aktiven Server wendet das Paket das Release an: Arkvory weist Pacemaker an, die Gruppe in Ruhe zu lassen, stoppt die Dienste, migriert, startet sie, wartet, bis sie bereit sind, und gibt die Gruppe zurück. Automatische Updates funktionieren auf dem aktiven Server genauso. Schlagen sowohl das Update als auch sein Rollback fehl, bleibt die Gruppe unverwaltet und Pacemaker führt kein Failover aus: Beheben Sie die Ursache und führen Sie dann `pcs resource refresh arkvory && crm_resource --wait` und `pcs resource manage arkvory` aus.
 
 Starten oder stoppen Sie die Arkvory-Dienste auf einem Cluster-Server nicht mit `systemctl`. Pacemaker würde das als Ausfall werten. Verwenden Sie `pcs resource disable arkvory` und `pcs resource enable arkvory` für einen geplanten Stopp des gesamten Dienstes.
 

@@ -179,7 +179,7 @@ Cuando las escrituras se detienen, un aviso en todas las pantallas lo indica; lo
 
 ### Actualizaciones {#updates}
 
-Instale un paquete nuevo en cada servidor de datos. En los servidores en espera, el paquete solo reemplaza los archivos del programa, porque la versión vive en el volumen. En el servidor activo, el paquete aplica la versión: Arkvory indica a Pacemaker que deje el grupo en paz, detiene los servicios, migra, los inicia, espera a que estén listos y devuelve el grupo. Las actualizaciones automáticas funcionan del mismo modo en el servidor activo. Si fallan tanto la actualización como su reversión, el grupo queda sin gestionar y Pacemaker no conmuta: corrija la causa y después ejecute `pcs resource cleanup arkvory` y `pcs resource manage arkvory`.
+Instale un paquete nuevo en cada servidor de datos. En los servidores en espera, el paquete solo reemplaza los archivos del programa, porque la versión vive en el volumen. En el servidor activo, el paquete aplica la versión: Arkvory indica a Pacemaker que deje el grupo en paz, detiene los servicios, migra, los inicia, espera a que estén listos y devuelve el grupo. Las actualizaciones automáticas funcionan del mismo modo en el servidor activo. Si fallan tanto la actualización como su reversión, el grupo queda sin gestionar y Pacemaker no conmuta: corrija la causa y después ejecute `pcs resource refresh arkvory && crm_resource --wait` y `pcs resource manage arkvory`.
 
 No inicie ni detenga los servicios de Arkvory con `systemctl` en un servidor del clúster. Pacemaker lo tomaría como un fallo. Use `pcs resource disable arkvory` y `pcs resource enable arkvory` para una parada planificada de todo el servicio.
 
