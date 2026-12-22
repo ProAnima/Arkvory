@@ -100,9 +100,9 @@ const keys = {
 
 /**
  * The password, the passphrase and the keys exist only in this process and in the container.
- * They travel over standard input and output of `docker exec`: not in arguments or environment
- * variables, which `docker inspect` and process lists show. OpenSSH itself makes the keys, so the
- * client reads the format administrators have.
+ * They travel over standard input and output of `docker exec`: not in the arguments or environment
+ * of docker, which `docker inspect` keeps. OpenSSH itself makes the keys, so the client reads the
+ * format administrators have.
  */
 async function provision(container) {
   // Not only ASCII, and with characters a shell would interpret.
