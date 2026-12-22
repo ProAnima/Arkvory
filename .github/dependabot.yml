@@ -16,6 +16,14 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    # Planned changes, not weekly updates: @types/node follows the Node.js that Arkvory ships
+    # (engines in package.json), and a new TypeScript major waits for typescript-eslint.
+    # The audit gate in CI still reports known vulnerabilities of the versions in use.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: Dependencies
 
@@ -53,5 +61,13 @@ updates:
     groups:
       images:
         patterns: ['*']
+    # Arkvory is built, shipped and tested on Node.js 24 and Ubuntu LTS. A move to the next one
+    # is a planned change; patches and new digests of the current ones still come. An Ubuntu
+    # minor (24.10) is an interim release, not an update of the LTS.
+    ignore:
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+      - dependency-name: ubuntu
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     commit-message:
       prefix: Images
