@@ -56,7 +56,7 @@ function decode(row: StateRow): MirrorState {
   };
 }
 
-/** Synchronization state of mirrored repositories (schemas 28, 37 and 53, ADR 0058 and 0094). */
+/** Synchronization state of mirrored repositories (schemas 28, 37 and 54, ADR 0058 and 0094). */
 export class PostgresMirrorState implements MirrorStateStore {
   constructor(private readonly pool: Pool) {}
 
