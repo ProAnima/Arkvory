@@ -152,7 +152,7 @@ export const en = {
   manageGrants: 'Manage repository access',
   accountsHeading: 'Accounts',
   groupsHeading: 'Groups and permissions',
-  tableRegion: 'Results table — scroll horizontally for more columns',
+  tableRegion: 'Results table, scroll horizontally for more columns',
   searchEmpty: 'This repository has no artifacts yet.',
   searchEmptyTitle: 'No artifacts',
   downloadCleanupFailed: 'Saved. Temporary cleanup failed; use Remove finished to retry.',

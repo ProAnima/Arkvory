@@ -120,8 +120,7 @@ export const managementRussian: Record<keyof typeof managementEnglish, string> =
   keyExpires: 'Действует до',
   keyName: 'Имя ключа',
   keyExpiry: 'Срок действия (местное время, необязательно)',
-  keyExpiryHint:
-    'По умолчанию — до 90 дней. Максимум — 365 дней, но не дольше срока ключа оператора.',
+  keyExpiryHint: 'По умолчанию до 90 дней. Максимум 365 дней, но не дольше срока ключа оператора.',
   keyRotate: 'Ротировать',
   keyRevoke: 'Отозвать',
   keyPending: 'Ожидает активации',

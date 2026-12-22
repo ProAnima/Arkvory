@@ -44,6 +44,7 @@
   "settings.theme.light": "Light",
   "settings.theme.mode.label": "Theme",
   "settings.theme.system": "Same as system",
+  "settings.title": "Settings",
   "settings.tours.label": "Show guided tours",
   "settings.updates.beta": "Beta",
   "settings.updates.check": "Check for updates",

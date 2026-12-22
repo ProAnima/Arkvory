@@ -125,7 +125,7 @@ Le transfert du service vers un autre serveur après la défaillance du serveur 
 
 ### Commentaires {#feedback}
 
-Un rapport avec captures d’écran et journaux qu’un utilisateur connecté envoie à ProAnimaStudio depuis la console. La console montre ce qui est joint avant d’envoyer quoi que ce soit. Voir [La console web](../guide/console#feedback).
+Un rapport avec captures d’écran et journaux qu’un utilisateur connecté envoie à ProAnima Studio depuis la console. La console montre ce qui est joint avant d’envoyer quoi que ce soit. Voir [La console web](../guide/console#feedback).
 
 ### Fichier par chemin {#file-by-path}
 
@@ -153,7 +153,7 @@ Les révisions précédentes d’un fichier par chemin, ou d’un ensemble de pi
 
 ### Hub {#hub}
 
-Le service ProAnimaStudio à `https://hub.proanima.net` qui annonce les versions stables et reçoit les commentaires. Voir [Mises à jour](../install/updates).
+Le service ProAnima Studio à `https://hub.proanima.net` qui annonce les versions stables et reçoit les commentaires. Voir [Mises à jour](../install/updates).
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ La fonction de hachage qu’Arkvory utilise pour les artefacts, les parties et l
 
 ### Version stable {#stable-release}
 
-Une version que ProAnimaStudio a approuvée pour les installations sur le canal stable. Voir [Mises à jour](../install/updates).
+Une version que ProAnima Studio a approuvée pour les installations sur le canal stable. Voir [Mises à jour](../install/updates).
 
 ### Étape {#stage}
 

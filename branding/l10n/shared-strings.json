@@ -1,4 +1,5 @@
 {
+  "settings": "settings.title",
   "language": "settings.language.label",
   "languageSystem": "settings.language.system",
   "privacy": "settings.section.privacy",

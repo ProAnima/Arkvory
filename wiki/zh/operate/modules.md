@@ -11,7 +11,7 @@ description: 在主机上安装、启用、检查和移除已签名的模块包�
 
 ## Arkvory Pro {#pro}
 
-Arkvory Pro 是用于免费 Arkvory 核心的可选付费模块集，由 ProAnimaStudio 签名。Pro 0.1.1 可配合 Arkvory 0.6.3 至 0.7.0（扩展 API 0.13）在 Windows/Linux x64 上使用。请向 ProAnimaStudio 获取模块包和许可证；模块与核心分别安装。参见[安装](#install)和[许可证](licenses)。
+Arkvory Pro 是用于免费 Arkvory 核心的可选付费模块集，由 ProAnima Studio 签名。Pro 0.1.1 可配合 Arkvory 0.6.3 至 0.7.0（扩展 API 0.13）在 Windows/Linux x64 上使用。请向 ProAnima Studio 获取模块包和许可证；模块与核心分别安装。参见[安装](#install)和[许可证](licenses)。
 
 - **去重：**共享数据块只存储一次，并在多个对象间复用。共享目录协调垃圾回收与发布、读取和备份。
 - **增量传输：**复用兼容客户端已有的内容，只传输缺少的数据或补丁。模块集包含服务端存储和传输模块以及增量客户端模块。节省量取决于数据和客户端；普通 HTTP 下载不会自动变成增量传输。
@@ -23,7 +23,7 @@ Arkvory Pro 是用于免费 Arkvory 核心的可选付费模块集，由 ProAnim
 
 ## 模块能力与第三方插件 {#module-capabilities}
 
-ProAnimaStudio 签名模块可以增加存储、传输协议和 HTTP 路由，并按角色获得后台任务、受限计算和协调数据清理服务。免费模块不需要付费功能许可证；付费模块声明各自的许可要求。每个包必须兼容核心的 extension API，并通过签名和完整性检查。
+ProAnima Studio 签名模块可以增加存储、传输协议和 HTTP 路由，并按角色获得后台任务、受限计算和协调数据清理服务。免费模块不需要付费功能许可证；付费模块声明各自的许可要求。每个包必须兼容核心的 extension API，并通过签名和完整性检查。
 
 此版本尚不支持安装和运行第三方插件。您可以维护[受信任的作者密钥](#trust)，但添加密钥不会启用插件安装。不要将模块接口视为任意代码的沙箱。
 
@@ -46,15 +46,15 @@ ProAnimaStudio 签名模块可以增加存储、传输协议和 HTTP 路由，�
 
 在以下情况下，Arkvory 会拒绝包：
 
-| 原因                                                   | 消息中的代码                                                   |
-| ------------------------------------------------------ | -------------------------------------------------------------- |
-| 签名不是来自 ProAnimaStudio 的模块密钥，或清单已被更改 | `unknown_key`、`wrong_key_class`、`signature_invalid`          |
-| 文件缺失、被更改或未列在清单中                         | `file_missing`、`file_mismatch`、`file_unlisted`               |
-| 归档包含链接、设备、包外的路径或仅大小写不同的名称     | `link_entry`、`special_entry`、`unsafe_path`、`case_collision` |
-| 归档包含原生插件（`.node`）                            | `native_addon`                                                 |
-| 模块需要另一个版本的 Arkvory                           | `module_incompatible`                                          |
-| ProAnimaStudio 已撤销此版本                            | `module_revoked`，并给出替代版本                               |
-| 没有有效的撤销列表（见下文）                           | `stale_revocations`                                            |
+| 原因                                                    | 消息中的代码                                                   |
+| ------------------------------------------------------- | -------------------------------------------------------------- |
+| 签名不是来自 ProAnima Studio 的模块密钥，或清单已被更改 | `unknown_key`、`wrong_key_class`、`signature_invalid`          |
+| 文件缺失、被更改或未列在清单中                          | `file_missing`、`file_mismatch`、`file_unlisted`               |
+| 归档包含链接、设备、包外的路径或仅大小写不同的名称      | `link_entry`、`special_entry`、`unsafe_path`、`case_collision` |
+| 归档包含原生插件（`.node`）                             | `native_addon`                                                 |
+| 模块需要另一个版本的 Arkvory                            | `module_incompatible`                                          |
+| ProAnima Studio 已撤销此版本                            | `module_revoked`，并给出替代版本                               |
+| 没有有效的撤销列表（见下文）                            | `stale_revocations`                                            |
 
 限制：每个包 1 GiB，每个文件 256 MiB，最多 4096 个文件。更大的包会在读取其数据之前被拒绝。
 
@@ -89,7 +89,7 @@ ProAnimaStudio 签名模块可以增加存储、传输协议和 HTTP 路由，�
 | `health.status` | 含义                             | 代码                                                                                                        |
 | --------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `failed`        | 包被拒绝，或其代码未能加载或启动 | `file_mismatch`、`unknown_key`、`module_incompatible`、`access_unsafe`、`config_invalid`、`start_failed` 等 |
-| `revoked`       | ProAnimaStudio 吊销了此版本      | 吊销列表中的原因                                                                                            |
+| `revoked`       | ProAnima Studio 吊销了此版本     | 吊销列表中的原因                                                                                            |
 | `unavailable`   | 主机上缺少包目录                 | `module_unavailable`                                                                                        |
 
 只有当另一个已启用的模块需要失败的模块时，它才会使 Arkvory 退出就绪状态（`/health/ready` 返回 503 和 `module_failed`）。保存已发布文件字节的模块（数据 `layout`）永远不会这样：Arkvory 继续提供其数据，并把新的上传写入自己的存储而不是模块的存储。日志会记录 `module.refused` 和 `module.failed`，代码在 `errorCode` 中。
@@ -159,7 +159,7 @@ sudo arkvory module list --root /opt/proanima-arkvory
 | -------------------- | ------------------------------------------------------------------------------------- |
 | `ok`                 | 包完好无损                                                                            |
 | `refused: <code>`    | 某个文件被更改、添加或替换为链接（`file_mismatch`、`file_unlisted`、`link_entry` 等） |
-| `revoked (<reason>)` | ProAnimaStudio 已撤销此版本。`read path only` 表示其数据仍可读取                      |
+| `revoked (<reason>)` | ProAnima Studio 已撤销此版本。`read path only` 表示其数据仍可读取                     |
 
 被拒绝的包永远不会被使用。要修复它，请重新安装该包文件。
 
@@ -177,7 +177,7 @@ sudo arkvory module remove sample --root /opt/proanima-arkvory
 
 ## 撤销列表 {#revocations}
 
-ProAnimaStudio 发布已撤销模块版本的签名列表。每个列表都有一个编号，Arkvory 绝不接受编号小于其已有列表的列表。模块包可以附带更新的列表：安装该包时，Arkvory 会保存它。在无法访问中心的主机上，请自行保存列表文件：
+ProAnima Studio 发布已撤销模块版本的签名列表。每个列表都有一个编号，Arkvory 绝不接受编号小于其已有列表的列表。模块包可以附带更新的列表：安装该包时，Arkvory 会保存它。在无法访问中心的主机上，请自行保存列表文件：
 
 ```bash
 sudo arkvory module revocations /root/module-revocations.json --root /opt/proanima-arkvory
@@ -185,7 +185,7 @@ sudo arkvory module revocations /root/module-revocations.json --root /opt/proani
 
 每个列表都带有签名的到期时间：默认 90 天，最长 180 天。`module install` 和 `module pin <id> <version>` 需要有效的列表；列表已过期或没有列表时，会以 `stale_revocations` 拒绝。携带有效列表的软件包也算数。若仍要继续，请添加 `--allow-stale-revocations`：Arkvory 会显示警告，并把该决定记录到 `modules/audit.jsonl`。过期的列表从不停止已安装的模块：它们继续运行，数据仍可读取；只有撤销条目才会停止某个版本。编号更大的列表总会替换已存储的列表，即使它已经过期。
 
-当 ProAnimaStudio 更换模块签名密钥时，会有一个版本同时携带两把密钥，下一个列表用新密钥签名；只有之后的版本才移除旧密钥。只要主机仍存储着用旧密钥签名的列表，升级到该版本就会被拒绝：请先存储有效的列表。`sudo arkvory module check-revocations --root …` 会显示此版本是否信任已存储列表的密钥。
+当 ProAnima Studio 更换模块签名密钥时，会有一个版本同时携带两把密钥，下一个列表用新密钥签名；只有之后的版本才移除旧密钥。只要主机仍存储着用旧密钥签名的列表，升级到该版本就会被拒绝：请先存储有效的列表。`sudo arkvory module check-revocations --root …` 会显示此版本是否信任已存储列表的密钥。
 
 ## 信任插件作者 {#trust}
 
@@ -207,7 +207,7 @@ sudo arkvory module revocations /root/module-revocations.json --root /opt/proani
 | `--expires`          | UTC 时间，例如 `2027-01-31T00:00:00Z`。此后该密钥不再接受新的安装           |
 | `--allow-in-process` | 允许该密钥的插件在 Arkvory 进程内运行。此类代码获得服务的全部权限           |
 
-插件 id 始终以 `op-` 开头。插件密钥从不签名 ProAnimaStudio 模块，ProAnimaStudio 的密钥也从不签名 `op-` 插件。 主机已经以其他 id 或其他类型的密钥知道的密钥会被拒绝（`duplicate_key`）。签名必须是预哈希签名，即当前 minisign 版本的默认方式；旧式签名会以 `signature_algorithm` 拒绝。
+插件 id 始终以 `op-` 开头。插件密钥从不签名 ProAnima Studio 模块，ProAnima Studio 的密钥也从不签名 `op-` 插件。 主机已经以其他 id 或其他类型的密钥知道的密钥会被拒绝（`duplicate_key`）。签名必须是预哈希签名，即当前 minisign 版本的默认方式；旧式签名会以 `signature_algorithm` 拒绝。
 
 `sudo arkvory module trust list --root …` 显示受信任的密钥。`sudo arkvory module trust remove <key id> --root …` 移除一个密钥。
 

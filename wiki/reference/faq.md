@@ -49,9 +49,9 @@ In the console, open [[ui:updates]], select [[ui:updateAutomatic]], choose the [
 
 The server checks for a release every 6 hours even when automatic installation is off. With it on, a stable release installs once a day during the maintenance hour (03:00 UTC by default), unless the version is pinned. A release that changes the database schema installs only after the server has made and verified a fresh backup. See [Updates](../install/updates).
 
-### What does Arkvory send to ProAnimaStudio? {#hub-traffic}
+### What does Arkvory send to ProAnima Studio? {#hub-traffic}
 
-Your stored content stays on your server. The installation contacts the ProAnimaStudio hub (`hub.proanima.net`) for the purposes below. GitHub is a fallback for release discovery, not for licence activation:
+Your stored content stays on your server. The installation contacts the ProAnima Studio hub (`hub.proanima.net`) for the purposes below. GitHub is a fallback for release discovery, not for licence activation:
 
 - **Update checks.** The request carries the project name, the operating system, the processor architecture, the installed version and the update channel. With statistics on, it also carries a random installation ID.
 - **Anonymous statistics.** One event after each installed update, with the installation ID, the version, the system, the architecture and the channel. No names, addresses, content or IP addresses are stored. Statistics are off until an administrator answers the question in the console or in `arkvory configure`; change the answer with [[ui:privacyStatistics]] on [[ui:privacy]] or with `arkvory configure --statistics on` or `off`. Without statistics, a new version reaches you only when it is rolled out to everyone.
@@ -116,7 +116,7 @@ You may install and use any number of copies for any purpose, including in a com
 
 ### What is not allowed? {#license-forbidden}
 
-You may not distribute the software or changed versions to anyone outside your organization, publish forks, builds, container images or patches that contain its code, sell, rent or lend it or access to it, charge for it, or offer it to third parties as a hosted or managed service. You may not remove the copyright notices, the license or the names ProAnima Arkvory and ProAnimaStudio, or present a changed version as the original. When you describe a system built on Arkvory in public, name the source: "ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". Get copies only from the official sources. For other permissions, write to info@proanima.net.
+You may not distribute the software or changed versions to anyone outside your organization, publish forks, builds, container images or patches that contain its code, sell, rent or lend it or access to it, charge for it, or offer it to third parties as a hosted or managed service. You may not remove the copyright notices, the license or the names ProAnima Arkvory and ProAnima Studio, or present a changed version as the original. When you describe a system built on Arkvory in public, name the source: "ProAnima Arkvory by ProAnima Studio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". Get copies only from the official sources. For other permissions, write to info@proanima.net.
 
 ### Where do I report a problem or a vulnerability? {#report}
 

@@ -49,9 +49,9 @@ No console, abra [[ui:updates]], selecione [[ui:updateAutomatic]], escolha a [[u
 
 O servidor procura uma versão a cada 6 horas mesmo quando a instalação automática está desativada. Com ela ativada, uma versão estável é instalada uma vez por dia durante a hora de manutenção (03:00 UTC por padrão), a menos que a versão esteja fixada. Uma versão que altera o esquema do banco de dados só é instalada depois que o servidor faz e verifica um backup novo. Consulte [Atualizações](../install/updates).
 
-### O que o Arkvory envia para a ProAnimaStudio? {#hub-traffic}
+### O que o Arkvory envia para a ProAnima Studio? {#hub-traffic}
 
-O conteúdo armazenado fica no seu servidor. A instalação contata o hub ProAnimaStudio (`hub.proanima.net`) para os fins abaixo. GitHub é uma alternativa para buscar versões, não para ativar licenças:
+O conteúdo armazenado fica no seu servidor. A instalação contata o hub ProAnima Studio (`hub.proanima.net`) para os fins abaixo. GitHub é uma alternativa para buscar versões, não para ativar licenças:
 
 - **Verificações de atualização.** A solicitação carrega o nome do projeto, o sistema operacional, a arquitetura do processador, a versão instalada e o canal de atualização. Com as estatísticas ativadas, ela também carrega um ID de instalação aleatório.
 - **Estatísticas anônimas.** Um evento após cada atualização instalada, com o ID de instalação, a versão, o sistema, a arquitetura e o canal. Nenhum nome, endereço, conteúdo ou endereço IP é armazenado. As estatísticas ficam desativadas até que um administrador responda à pergunta no console ou em `arkvory configure`; altere a resposta com [[ui:privacyStatistics]] em [[ui:privacy]] ou com `arkvory configure --statistics on` ou `off`. Sem estatísticas, uma nova versão chega até você somente quando é distribuída para todos.
@@ -116,7 +116,7 @@ Você pode instalar e usar qualquer número de cópias para qualquer finalidade,
 
 ### O que não é permitido? {#license-forbidden}
 
-Você não pode distribuir o software ou versões alteradas a ninguém fora da sua organização, publicar forks, builds, imagens de contêiner ou patches que contenham seu código, vender, alugar ou emprestar o software ou o acesso a ele, cobrar por ele, nem oferecê-lo a terceiros como serviço hospedado ou gerenciado. Você não pode remover os avisos de direitos autorais, a licença ou os nomes ProAnima Arkvory e ProAnimaStudio, nem apresentar uma versão alterada como o original. Ao descrever publicamente um sistema construído sobre o Arkvory, cite a fonte: "ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". Obtenha cópias somente das fontes oficiais. Para outras permissões, escreva para info@proanima.net.
+Você não pode distribuir o software ou versões alteradas a ninguém fora da sua organização, publicar forks, builds, imagens de contêiner ou patches que contenham seu código, vender, alugar ou emprestar o software ou o acesso a ele, cobrar por ele, nem oferecê-lo a terceiros como serviço hospedado ou gerenciado. Você não pode remover os avisos de direitos autorais, a licença ou os nomes ProAnima Arkvory e ProAnima Studio, nem apresentar uma versão alterada como o original. Ao descrever publicamente um sistema construído sobre o Arkvory, cite a fonte: "ProAnima Arkvory by ProAnima Studio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". Obtenha cópias somente das fontes oficiais. Para outras permissões, escreva para info@proanima.net.
 
 ### Onde relato um problema ou uma vulnerabilidade? {#report}
 

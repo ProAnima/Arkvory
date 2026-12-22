@@ -130,7 +130,7 @@ To issue a key, open [[ui:serviceKeys]] and select [[ui:keyIssue]]. The secret i
 
 ## Feedback {#feedback}
 
-After you sign in, [[ui:reportOpen]] sends a message to ProAnimaStudio through the hub. You can add up to 6 images and an email address for a reply. Administrators can attach the server log. Select [[ui:reportShow]] to see exactly what is sent.
+After you sign in, [[ui:reportOpen]] sends a message to ProAnima Studio through the hub. You can add up to 6 images and an email address for a reply. Administrators can attach the server log. Select [[ui:reportShow]] to see exactly what is sent.
 
 ## Appearance and language {#appearance-and-language}
 

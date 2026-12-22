@@ -49,9 +49,9 @@ PostgreSQL이며, 설치마다 데이터베이스 하나를 사용합니다. Win
 
 서버는 자동 설치가 꺼져 있어도 6시간마다 릴리스를 확인합니다. 켜져 있으면 안정 릴리스가 유지 관리 시간(기본 03:00 UTC)에 하루에 한 번 설치됩니다. 단, 버전이 고정된 경우는 설치되지 않습니다. 데이터베이스 스키마를 변경하는 릴리스는 서버가 새 백업을 만들고 검증한 후에만 설치됩니다. [업데이트](../install/updates)를 참조하세요.
 
-### Arkvory는 ProAnimaStudio로 무엇을 전송하나요? {#hub-traffic}
+### Arkvory는 ProAnima Studio로 무엇을 전송하나요? {#hub-traffic}
 
-저장된 콘텐츠는 서버에 남습니다. 설치는 아래 목적으로 ProAnimaStudio 허브(`hub.proanima.net`)에 연결합니다. GitHub는 릴리스 검색의 대체 경로이며 라이선스 활성화용이 아닙니다.
+저장된 콘텐츠는 서버에 남습니다. 설치는 아래 목적으로 ProAnima Studio 허브(`hub.proanima.net`)에 연결합니다. GitHub는 릴리스 검색의 대체 경로이며 라이선스 활성화용이 아닙니다.
 
 - **업데이트 확인.** 요청에는 프로젝트 이름, 운영 체제, 프로세서 아키텍처, 설치된 버전, 업데이트 채널이 포함됩니다. 통계가 켜져 있으면 무작위 설치 ID도 포함됩니다.
 - **익명 통계.** 업데이트가 설치된 후 한 번 이벤트를 보내며, 여기에는 설치 ID, 버전, 시스템, 아키텍처, 채널이 포함됩니다. 이름, 주소, 콘텐츠, IP 주소는 저장되지 않습니다. 통계는 관리자가 콘솔이나 `arkvory configure`에서 질문에 답할 때까지 꺼져 있으며, [[ui:privacy]]의 [[ui:privacyStatistics]] 또는 `arkvory configure --statistics on`이나 `off`로 답변을 바꿀 수 있습니다. 통계가 없으면 새 버전은 모든 사용자에게 배포될 때만 도달합니다.
@@ -116,7 +116,7 @@ PostgreSQL이며, 설치마다 데이터베이스 하나를 사용합니다. Win
 
 ### 무엇이 허용되지 않나요? {#license-forbidden}
 
-조직 외부의 누구에게도 소프트웨어나 변경된 버전을 배포할 수 없으며, 해당 코드를 포함하는 포크, 빌드, 컨테이너 이미지, 패치를 게시할 수 없고, 판매, 대여 또는 대출하거나 이에 대한 액세스를 제공하거나 요금을 부과하거나, 호스팅 또는 관리형 서비스로 제3자에게 제공할 수 없습니다. 저작권 고지, 라이선스, ProAnima Arkvory 및 ProAnimaStudio 이름을 제거하거나 변경된 버전을 원본으로 제시할 수 없습니다. Arkvory를 기반으로 구축한 시스템을 공개적으로 설명할 때는 출처를 밝히세요: "ProAnima Arkvory by ProAnimaStudio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". 사본은 공식 출처에서만 받으세요. 그 밖의 권한은 info@proanima.net으로 문의하세요.
+조직 외부의 누구에게도 소프트웨어나 변경된 버전을 배포할 수 없으며, 해당 코드를 포함하는 포크, 빌드, 컨테이너 이미지, 패치를 게시할 수 없고, 판매, 대여 또는 대출하거나 이에 대한 액세스를 제공하거나 요금을 부과하거나, 호스팅 또는 관리형 서비스로 제3자에게 제공할 수 없습니다. 저작권 고지, 라이선스, ProAnima Arkvory 및 ProAnima Studio 이름을 제거하거나 변경된 버전을 원본으로 제시할 수 없습니다. Arkvory를 기반으로 구축한 시스템을 공개적으로 설명할 때는 출처를 밝히세요: "ProAnima Arkvory by ProAnima Studio (Ian Panaev), <https://github.com/ProAnima/Arkvory>". 사본은 공식 출처에서만 받으세요. 그 밖의 권한은 info@proanima.net으로 문의하세요.
 
 ### 문제나 취약점은 어디에 보고하나요? {#report}
 

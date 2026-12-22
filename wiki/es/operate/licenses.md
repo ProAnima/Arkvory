@@ -5,13 +5,13 @@ description: Active la licencia de un módulo de pago en línea o sin conexión,
 
 # Licencias
 
-El núcleo gratuito de Arkvory funciona sin licencia de módulos de pago. Una licencia habilita funciones de pago de ProAnimaStudio, incluido [Arkvory Pro](modules#pro). Su caducidad no impide leer los datos Pro existentes; si las funciones de pago no están disponibles, las nuevas cargas usan el almacenamiento del núcleo y las transferencias normales. Hasta que active una licencia, Arkvory no envía nada sobre licencias a ninguna parte.
+El núcleo gratuito de Arkvory funciona sin licencia de módulos de pago. Una licencia habilita funciones de pago de ProAnima Studio, incluido [Arkvory Pro](modules#pro). Su caducidad no impide leer los datos Pro existentes; si las funciones de pago no están disponibles, las nuevas cargas usan el almacenamiento del núcleo y las transferencias normales. Hasta que active una licencia, Arkvory no envía nada sobre licencias a ninguna parte.
 
 Los comandos de esta página se ejecutan en el host de la instalación, como root en Linux o como administrador en Windows. Las instalaciones con Docker Compose no cargan módulos, así que rechazan estos comandos.
 
 ## Activar en línea {#activate}
 
-1. Guarde la clave de licencia del sitio de ProAnimaStudio en un archivo que solo usted pueda leer, por ejemplo `/root/arkvory.key`.
+1. Guarde la clave de licencia del sitio de ProAnima Studio en un archivo que solo usted pueda leer, por ejemplo `/root/arkvory.key`.
 2. Active:
 
    ```bash
@@ -20,7 +20,7 @@ Los comandos de esta página se ejecutan en el host de la instalación, como roo
 
 3. Borre el archivo local de la clave después de activar. Conserve el acceso a la clave en su cuenta: puede necesitarla para recuperar la activación.
 
-Arkvory envía la solicitud al hub de la instalación (la dirección de `config/hub.json`, la misma que para las actualizaciones) por HTTPS con verificación del certificado. Acepta la respuesta solo si la firmó la clave de licencias de ProAnimaStudio, para esta instalación y para esta solicitud. Una clave con una errata se rechaza antes de enviar nada. Activar de nuevo la misma instalación con la misma clave no ocupa una plaza nueva de la licencia.
+Arkvory envía la solicitud al hub de la instalación (la dirección de `config/hub.json`, la misma que para las actualizaciones) por HTTPS con verificación del certificado. Acepta la respuesta solo si la firmó la clave de licencias de ProAnima Studio, para esta instalación y para esta solicitud. Una clave con una errata se rechaza antes de enviar nada. Activar de nuevo la misma instalación con la misma clave no ocupa una plaza nueva de la licencia.
 
 ### Qué se envía {#sent}
 
@@ -43,7 +43,7 @@ Nunca se envían el nombre del titular de la licencia, nombres de personas, dire
 sudo arkvory license status --root /opt/proanima-arkvory
 ```
 
-Añada `--json` para scripts. Un administrador global ve lo mismo en `GET /api/v1/system/license` ([referencia](../api/reference/system#getSystemLicense)). Arkvory vuelve a verificar cada documento guardado cada vez; un documento que ProAnimaStudio no firmó es `invalid` y no habilita nada.
+Añada `--json` para scripts. Un administrador global ve lo mismo en `GET /api/v1/system/license` ([referencia](../api/reference/system#getSystemLicense)). Arkvory vuelve a verificar cada documento guardado cada vez; un documento que ProAnima Studio no firmó es `invalid` y no habilita nada.
 
 | Estado          | Significado                                                                                       | Escrituras de pago                   |
 | --------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------ |
@@ -99,7 +99,7 @@ Para hosts sin acceso al hub:
 
    El archivo contiene el SHA-256 de la clave, nunca la clave. Arkvory no usa ninguna red para ello.
 
-2. Suba el archivo en su cuenta de ProAnimaStudio y descargue la respuesta.
+2. Suba el archivo en su cuenta de ProAnima Studio y descargue la respuesta.
 3. Instale la respuesta:
 
    ```bash
@@ -110,12 +110,12 @@ La respuesta debe corresponder a una solicitud de esta instalación. Una activac
 
 ## Errores {#errors}
 
-| Código                                              | Significado                                                                                               |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `licence_key_invalid`                               | El hub no conoce la clave                                                                                 |
-| `activation_limit_reached`                          | Todas las plazas de la licencia están ocupadas; desactive otra instalación                                |
-| `answer_invalid`                                    | La respuesta no está firmada por ProAnimaStudio o es para otra instalación o solicitud; no se guarda nada |
-| `installation_mismatch`, `nonce_unknown`            | La respuesta sin conexión es de otra instalación o de ninguna solicitud pendiente                         |
-| `seq_replayed`                                      | Un documento más antiguo que el guardado; rechazado                                                       |
-| `revocation_rollback`                               | Una lista de revocación más antigua que la guardada                                                       |
-| `unreachable`, `timeout`, `tls_failed`, `hub_error` | No se pudo llegar al hub; el worker lo intentará de nuevo                                                 |
+| Código                                              | Significado                                                                                                |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `licence_key_invalid`                               | El hub no conoce la clave                                                                                  |
+| `activation_limit_reached`                          | Todas las plazas de la licencia están ocupadas; desactive otra instalación                                 |
+| `answer_invalid`                                    | La respuesta no está firmada por ProAnima Studio o es para otra instalación o solicitud; no se guarda nada |
+| `installation_mismatch`, `nonce_unknown`            | La respuesta sin conexión es de otra instalación o de ninguna solicitud pendiente                          |
+| `seq_replayed`                                      | Un documento más antiguo que el guardado; rechazado                                                        |
+| `revocation_rollback`                               | Una lista de revocación más antigua que la guardada                                                        |
+| `unreachable`, `timeout`, `tls_failed`, `hub_error` | No se pudo llegar al hub; el worker lo intentará de nuevo                                                  |

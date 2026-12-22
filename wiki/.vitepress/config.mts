@@ -182,7 +182,7 @@ export default defineConfig({
     logo: { src: '/arkvory.svg', alt: '' },
     siteTitle: 'Arkvory',
     socialLinks: [{ icon: 'github', link: REPOSITORY }],
-    footer: { message: `Arkvory ${version === '0.0.0' ? '' : version} · ProAnimaStudio` },
+    footer: { message: `Arkvory ${version === '0.0.0' ? '' : version} · ProAnima Studio` },
     search: {
       provider: 'local',
       options: {

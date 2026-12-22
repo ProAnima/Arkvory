@@ -125,7 +125,7 @@ Moving service to another server after the active server fails. A high-availabil
 
 ### Feedback {#feedback}
 
-A report with screenshots and logs that a signed-in user sends to ProAnimaStudio from the console. The console shows what is attached before it sends anything. See [The web console](../guide/console#feedback).
+A report with screenshots and logs that a signed-in user sends to ProAnima Studio from the console. The console shows what is attached before it sends anything. See [The web console](../guide/console#feedback).
 
 ### File by path {#file-by-path}
 
@@ -153,7 +153,7 @@ The earlier revisions of a file by path, or of an attachment set. See [Files and
 
 ### Hub {#hub}
 
-The ProAnimaStudio service at `https://hub.proanima.net` that announces stable releases and receives feedback. See [Updates](../install/updates).
+The ProAnima Studio service at `https://hub.proanima.net` that announces stable releases and receives feedback. See [Updates](../install/updates).
 
 ## I {#letter-i}
 
@@ -377,7 +377,7 @@ The hash function that Arkvory uses for artifacts, parts and releases. It is wri
 
 ### Stable release {#stable-release}
 
-A release that ProAnimaStudio has approved for installations on the stable channel. See [Updates](../install/updates).
+A release that ProAnima Studio has approved for installations on the stable channel. See [Updates](../install/updates).
 
 ### Stage {#stage}
 

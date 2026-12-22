@@ -1,6 +1,6 @@
 ---
 title: Seguridad
-description: 'Cómo proteger un servidor Arkvory, dónde viven sus secretos, qué límites protegen el inicio de sesión, qué se registra y se audita, y qué se envía al hub de ProAnimaStudio.'
+description: 'Cómo proteger un servidor Arkvory, dónde viven sus secretos, qué límites protegen el inicio de sesión, qué se registra y se audita, y qué se envía al hub de ProAnima Studio.'
 ---
 
 # Seguridad
@@ -155,9 +155,9 @@ Cada proceso de Arkvory carga JavaScript solo desde su propio directorio de vers
 - En Windows solo los administradores pueden cambiar `%ProgramData%\ProAnima`, encima de la raíz predeterminada. En el propio `%ProgramData%` cualquier usuario puede crear carpetas. El instalador cambia los permisos cuando instala Arkvory o repara los servicios. Una raíz en otro lugar conserva los permisos de sus carpetas superiores: elija una cuyas carpetas superiores solo puedan cambiar los administradores.
 - Una biblioteca rechazada termina con `Cannot find module '…': module resolution is confined to the release directory` y la ruta del archivo. Arkvory no necesita ese archivo. Averigüe quién lo puso allí.
 
-## Qué se envía al hub de ProAnimaStudio {#hub}
+## Qué se envía al hub de ProAnima Studio {#hub}
 
-Las actualizaciones se aprueban en el hub de ProAnimaStudio (`https://hub.proanima.net`). El servidor lo contacta en estos casos:
+Las actualizaciones se aprueban en el hub de ProAnima Studio (`https://hub.proanima.net`). El servidor lo contacta en estos casos:
 
 | Datos                         | Cuándo                                                           | Contenido                                                                                                                                                                                                                                                                                     |
 | ----------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
