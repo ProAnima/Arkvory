@@ -5,6 +5,7 @@
 - `npm run gate -- browser`: оба браузерных сценария, настоящие API/БД, pinned Playwright Chromium; обязательный CI-гейт.
 - `npm run test:large`: оба сценария 5 GiB, настоящий HTTP, отдельный серверный процесс, restart, Range, SHA-256 и RSS, multipart kill/resume с managed credential и traffic limits. Требует ту же тестовую БД и не менее 11 GiB свободного места в системном temp.
 - `npm run gate -- quick|verify|release`: единые профили; имена передаются отдельно, например `npm run gate -- verify`. Реестр, добавление проверок и отчёты: [ENGINEERING_GATES](../docs/ENGINEERING_GATES.md).
+- `npm run gate -- remote-openssh`: SSH-адаптер Remote Setup против настоящего OpenSSH в двух одноразовых контейнерах (`deployment/remote-openssh.mjs`, стенд — `deployment/openssh-host.mjs`); нужен Docker с Linux-контейнерами.
 
 SDK fault tests входят в `npm test`: настоящие HTTP-сокеты без БД, неполные ответы, неправильные validators/Range, ограниченные повторы/тайм-ауты/отмена. Integration suite дополнительно теряет ответы после записи create/part/complete в настоящей БД и обрывает multipart upload.
 

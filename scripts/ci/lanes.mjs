@@ -17,6 +17,7 @@ export const lanes = {
       'docs',
       'deployment',
       'deployment-containers',
+      'remote-openssh',
       'native-package',
     ],
     release: ['large-full', 'large-multipart'],
@@ -140,6 +141,14 @@ export const notExecuted = [
     kind: 'gap',
     reason:
       'Linux-host Compose (bind-mount ownership) runs only on GitHub Actions; the Windows lane covers Docker Desktop',
+  },
+  {
+    // The hosts publish SSH on the loopback of the engine's machine, which a lane container that
+    // shares the engine socket cannot reach.
+    gate: 'remote-openssh',
+    platform: 'linux',
+    kind: 'covered',
+    reason: 'The SSH client is the same JavaScript; the Windows lane runs it against Linux hosts',
   },
   {
     gate: 'docs',

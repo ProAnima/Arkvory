@@ -4,18 +4,18 @@
 
 Node.js 24, npm 11. Установка: npm ci --ignore-scripts.
 
-| Команда                     | Состав                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| npm run gate:list           | Доступные профили и отдельные гейты                                                   |
-| npm run gate -- quick       | Политики, форматирование, TS, lint, границы, сборка, unit + governance                |
-| npm run gate -- verify      | quick + audit + PostgreSQL/HTTP + браузер + упаковка/службы/контейнеры/native install |
-| npm run gate -- release     | verify + full и multipart передача 5 GiB с отказами                                   |
-| npm run gate -- integration | Политики, сборка, PostgreSQL/HTTP                                                     |
-| npm run gate -- browser     | Политики, сборка, консоль, скачивания, обновления и Remote Setup                      |
-| npm run gate -- large       | Политики, сборка, оба сценария 5 GiB                                                  |
-| npm run gate -- security    | npm audit, high/critical блокируют                                                    |
+| Команда                     | Состав                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| npm run gate:list           | Доступные профили и отдельные гейты                                                           |
+| npm run gate -- quick       | Политики, форматирование, TS, lint, границы, сборка, unit + governance                        |
+| npm run gate -- verify      | quick + audit + PostgreSQL/HTTP + браузер + упаковка/службы/контейнеры/OpenSSH/native install |
+| npm run gate -- release     | verify + full и multipart передача 5 GiB с отказами                                           |
+| npm run gate -- integration | Политики, сборка, PostgreSQL/HTTP                                                             |
+| npm run gate -- browser     | Политики, сборка, консоль, скачивания, обновления и Remote Setup                              |
+| npm run gate -- large       | Политики, сборка, оба сценария 5 GiB                                                          |
+| npm run gate -- security    | npm audit, high/critical блокируют                                                            |
 
-Отдельные гейты поставки: `deployment`, `deployment-services`, `deployment-containers`, `native-package`, `native-install`, `deployment-stand`, `deployment-nas`, `deployment-ha`, `deployment-ha-power`, `deployment-ha-operations`, `deployment-ha-three`, `large-full`, `large-multipart` (требования к хосту — в таблице ниже). Можно передать несколько имён: npm run gate -- unit integration. Зависимости выполняются один раз, задания — последовательно. Старые npm test, test:integration, test:browser, test:large и check вызывают тот же runner. npm run build остаётся командой сборки для разработки, без заявления о прохождении тестов.
+Отдельные гейты поставки: `deployment`, `deployment-services`, `deployment-containers`, `remote-openssh`, `native-package`, `native-install`, `deployment-stand`, `deployment-nas`, `deployment-ha`, `deployment-ha-power`, `deployment-ha-operations`, `deployment-ha-three`, `large-full`, `large-multipart` (требования к хосту — в таблице ниже). Можно передать несколько имён: npm run gate -- unit integration. Зависимости выполняются один раз, задания — последовательно. Старые npm test, test:integration, test:browser, test:large и check вызывают тот же runner. npm run build остаётся командой сборки для разработки, без заявления о прохождении тестов.
 
 ### Быстрый цикл разработки
 
@@ -31,7 +31,17 @@ Native jobs в check/release кэшируют только `.cache/native-downlo
 
 Для локальной БД: npm run test:db:up, скопировать .env.test.example в .env.test, затем npm run test:browser:install и npm run gate -- verify. Docker Compose открывает отдельную БД только на 127.0.0.1:45432: порт ниже динамического диапазона Windows (49152–65535), где порты занимают исходящие соединения других программ и резервирование Hyper-V/WinNAT, и вне диапазона 45329–45348 установленных баз Arkvory. После смены порта обновите `.env.test` и пересоздайте контейнер (`npm run test:db:up`). Остановка: npm run test:db:stop; том сохраняется. Никогда не направлять тесты на production. Гейты читают .env.test, существующие переменные окружения имеют приоритет. ARKVORY_BROWSER_CHANNEL=msedge допускается для явной локальной проверки Edge; CI использует Chromium из зафиксированной версии Playwright.
 
-Мастер Remote Setup проверяется существующими unit/browser/deployment/native-install gates. В browser добавлен отдельный сценарий форм и обеих тем; native-install проверяет реальный shell/stdin, готовность служб и консоль через loopback SSH на одноразовых Windows/Linux runner’ах. Это не заменяет приёмку с настоящим OpenSSH и сетевой инфраструктурой площадки.
+Мастер Remote Setup проверяется существующими unit/browser/deployment/native-install gates. В browser добавлен отдельный сценарий форм и обеих тем; native-install проверяет реальный shell/stdin, готовность служб и консоль через loopback SSH на одноразовых Windows/Linux runner’ах. SSH-адаптер с настоящим сервером OpenSSH проверяет отдельный гейт `remote-openssh`; сетевую инфраструктуру площадки не заменяет ни один из них.
+
+### Remote Setup и настоящий OpenSSH
+
+`npm run gate -- remote-openssh` запускает собранный `RemoteSsh` против `sshd` двух дистрибутивов: Ubuntu 24.04 (OpenSSH 9.6, deb) и Fedora 44 (OpenSSH 10.2, rpm). Остальные тесты адаптера используют `ssh2` и как клиент, и как сервер, поэтому несовместимость библиотеки с OpenSSH в них не видна.
+
+- Проверяются: отпечаток и отказ при чужом ключе хоста до аутентификации, неверный пароль и посторонний ключ, вход по паролю и по ключам ed25519/rsa, в том числе с парольной фразой, `inspectTarget` от root и через `sudo -n`, stdin 5 МБ, код возврата и сигнал, предел вывода 64 КиБ, загрузка с правами 600 и без перезаписи, туннель к 127.0.0.1:8080 и его предел в 32 соединения, тайм-аут, обрыв со стороны сервера во время команды, туннеля и загрузки файла.
+- Отдельные `sshd` меняют по одной настройке: только `chacha20-poly1305@openssh.com`; `RekeyLimit 1M`; только `mlkem768x25519-sha256` (Fedora). Подключение к такому серверу доказывает, что клиент работает именно с этим алгоритмом. ML-KEM нужен Node.js 24.7 или новее; закреплённая версия проекта подходит.
+- Пароль, парольная фраза и ключи создаются при запуске и передаются через stdin/stdout `docker exec`: их нет в репозитории, образе, аргументах и окружении docker и в журналах. Порты публикуются только на 127.0.0.1. Контейнеры удаляются и после ошибки; если процесс гейта убит, контейнер завершается сам через 15 минут. Образы `arkvory-openssh:*` остаются как кэш сборки.
+- Базовые образы закреплены по digest, пакеты ставятся из текущих репозиториев дистрибутива. С готовыми образами тест идёт 15–20 секунд, первая сборка образов добавляет около 25.
+- Не проверяется: Windows OpenSSH Server, потери и задержки сети.
 
 ### Локальный запуск на Windows и Linux
 
@@ -46,6 +56,7 @@ Native jobs в check/release кэшируют только `.cache/native-downlo
 | `deployment`            | Windows PowerShell 5, Git for Windows (`%ProgramFiles%\Git\bin\bash.exe` для `bash -n`), `%SystemRoot%\System32\tar.exe`       | tar, bash, pwsh                                                                                                                                                                |
 | `deployment-services`   | PowerShell от администратора, доступ к nodejs.org                                                                              | systemd и passwordless sudo                                                                                                                                                    |
 | `deployment-containers` | Docker Desktop в режиме Linux containers, запуск от пользователя Docker Desktop (повышение прав не нужно), свободный порт 8080 | Docker Engine + Compose v2, пользователь группы docker, curl, python3, свободный порт 8080                                                                                     |
+| `remote-openssh`        | Docker Desktop в режиме Linux containers; при первой сборке — доступ к Docker Hub и репозиториям Ubuntu и Fedora               | Docker Engine, пользователь группы docker; доступ к сети тот же                                                                                                                |
 | `native-package`        | загрузка закреплённых зависимостей в `.cache/native-downloads`                                                                 | то же + dpkg-deb, rpmbuild                                                                                                                                                     |
 | `native-install`        | только одноразовый runner: ставит службы и пакеты                                                                              | то же                                                                                                                                                                          |
 | `deployment-stand`      | не выполняется (Linux-контейнеры с systemd)                                                                                    | Docker Engine, привилегированные контейнеры с systemd, сеть до GitHub (последний релиз для обновления)                                                                         |
@@ -77,7 +88,7 @@ Native jobs в check/release кэшируют только `.cache/native-downlo
 
 ## CI и merge
 
-Required check для main: Arkvory merge gate. Он проверяет quality на Ubuntu 22.04/24.04 и Windows Server 2022/2025, native install на Ubuntu 24.04/Windows Server 2022, integration, browser, security и deployment-containers. Missing/failed/cancelled/skipped любого обязательного задания блокирует итог, включая отсутствие контейнерной lane. Все jobs работают на образах с явной версией; `*-latest` запрещён policy. Состав lanes и текущее состояние биллинга Actions: [CI](CI.md). Большие передачи обязательны для main push, v-тегов, merge queue и еженедельной проверки (понедельник 02:20 UTC); ручной запуск поддерживает large_transfers. Обычный PR может пропустить только large. Публикация v-тега не является публикацией релиза/артефакта. Настройки branch protection живут в GitHub и проверяются отдельно от YAML.
+Required check для main: Arkvory merge gate. Он проверяет quality на Ubuntu 22.04/24.04 и Windows Server 2022/2025, native install на Ubuntu 24.04/Windows Server 2022, integration, browser, security, deployment-containers и remote-openssh. Missing/failed/cancelled/skipped любого обязательного задания блокирует итог, включая отсутствие контейнерной lane. Все jobs работают на образах с явной версией; `*-latest` запрещён policy. Состав lanes и текущее состояние биллинга Actions: [CI](CI.md). Большие передачи обязательны для main push, v-тегов, merge queue и еженедельной проверки (понедельник 02:20 UTC); ручной запуск поддерживает large_transfers. Обычный PR может пропустить только large. Публикация v-тега не является публикацией релиза/артефакта. Настройки branch protection живут в GitHub и проверяются отдельно от YAML.
 
 На 2026-09-25 API GitHub для закрытого ProAnima/Arkvory возвращает 403 на branch protection и rulesets с требованием GitHub Pro. Поэтому запрет merge через настройки сервера пока недоступен; зелёный Arkvory merge gate — обязательное правило процесса. После включения подходящего тарифа назначить его required status для main и требовать актуальную ветку. Публичность проприетарного репозитория ради обхода ограничения менять нельзя.
 
