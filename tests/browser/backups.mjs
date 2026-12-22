@@ -378,7 +378,9 @@ export async function exerciseBackups(browser, origin, f) {
     await queuedRun(page, f);
     await agentWithoutVault(page, f);
     const { path: vault } = await newVault({ after: (fn) => cleanup.push(fn) });
-    await savePlan(f, { timezone: middayZone() });
+    // The hour chosen in planForm is far away in Moscow only: in this zone it could be right now,
+    // and a scheduled capture would change what retention removes. Midnight is far from noon.
+    await savePlan(f, { timezone: middayZone(), hour: 0 });
     const points = await captures(page, f, vault);
     agent = points.agent;
     await retention(page, f, points);
