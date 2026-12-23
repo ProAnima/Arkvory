@@ -161,6 +161,7 @@
 - [0071](0071-s3-backup-vault.md) S3-совместимый vault резервных копий (B3)
 - [0100](0100-drive-media-profiles.md) Независимая установка Drive, Media и Registry
 - [0104](0104-media-thumbnails.md) Миниатюры Arkvory Media: библиотека, изоляция и пределы
+- [0106](0106-application-contract.md) Контракт приложений app-api 0.1.0, состав установки и реестр схем
 
 ## Заменены
 
