@@ -1,0 +1,315 @@
+/* Shared look of both mockups. Values are the brand's --pa-*; components come from the brand. */
+@import '../../../../apps/web/brand/proanima.css';
+@import '../../../../apps/web/brand/proanima-components.css';
+@import './shell.css';
+@import './lists.css';
+@import './demo.css';
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/mono.woff2') format('woff2');
+  font-weight: 100 800;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--pa-canvas);
+  -webkit-text-size-adjust: 100%;
+  /* The strip of the mockup and the top bar stay: focus must not hide under them. */
+  scroll-padding: 104px 0 24px;
+}
+body {
+  margin: 0;
+  color: var(--pa-ink);
+  font: 400 14px/1.45 var(--pa-font-body);
+}
+b {
+  font-weight: 600;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.muted {
+  color: var(--pa-muted);
+}
+.mono {
+  font: 400 12px/1.4 var(--pa-font-mono);
+}
+.grow {
+  flex: 1;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pa-space-2);
+}
+.stack {
+  display: grid;
+  gap: var(--pa-space-3);
+  min-width: 0;
+}
+
+/* Buttons of a dense console; the brand's own height stays for dialogs and empty pages. */
+.pa-btn {
+  text-decoration: none;
+}
+.pa-btn.is-small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.pa-console-top .pa-btn,
+.toolbar .pa-btn,
+.pa-page-head .pa-btn {
+  height: 32px;
+  padding: 0 12px;
+}
+.pa-icon-btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.pa-icon-btn[aria-pressed='true'] {
+  color: var(--pa-ink);
+  background: color-mix(in srgb, var(--pa-ink) 10%, transparent);
+}
+.pa-icon-btn:disabled {
+  color: var(--pa-dim);
+  cursor: not-allowed;
+}
+.pa-select {
+  min-width: 0;
+  max-width: 100%;
+}
+.pa-seg {
+  flex-wrap: wrap;
+}
+
+/* A closed menu keeps its place at the button and would widen the page. */
+.pa-menu[popover]:not(:popover-open) {
+  display: none;
+}
+
+/* Dialogs */
+dialog.pa-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  gap: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+dialog.pa-dialog.is-wide {
+  width: min(760px, calc(100vw - 32px));
+}
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pa-space-3);
+  padding: 20px 20px 8px;
+}
+.dialog-head h3 {
+  flex: 1;
+}
+.dialog-head .pa-close {
+  display: grid;
+  place-items: center;
+  margin: -4px -6px 0 0;
+}
+.dialog-body {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 4px 20px 16px;
+  overflow: auto;
+}
+.pa-dialog > .pa-dialog-actions {
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 12px 20px 20px;
+}
+.pa-dialog p.dialog-ask {
+  padding: 12px 20px 0;
+  border-top: 1px solid var(--pa-line);
+  color: var(--pa-ink);
+}
+.pa-dialog .pa-input,
+.pa-dialog .pa-select {
+  width: 100%;
+  height: 38px;
+}
+.pa-dialog textarea.pa-input {
+  height: auto;
+  min-height: 76px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.pa-choice.is-block {
+  display: flex;
+  align-items: flex-start;
+}
+.pa-choice.is-block > input {
+  margin-top: 2px;
+}
+.pa-choice small {
+  display: block;
+  color: var(--pa-muted);
+  font-size: 12px;
+}
+
+/* Lists of facts, persons, notes */
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+}
+.facts dt {
+  color: var(--pa-muted);
+  font-size: 13px;
+}
+.facts dd {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.person {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pa-surface-4);
+  color: var(--pa-ink);
+  font: 600 11px/1 var(--pa-font-body);
+}
+.note {
+  margin: 0;
+  color: var(--pa-muted);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.pa-usage-track {
+  --tone: var(--pa-accent);
+}
+/* The brand marks 80% of a quota here; a transfer has no such threshold. */
+.pa-usage-track::after {
+  display: none;
+}
+.pa-usage-track > i {
+  transition-duration: var(--pa-dur-slow);
+}
+
+/* Empty page, no access, failure */
+.pa-empty.is-page {
+  align-content: center;
+  min-height: min(56vh, 480px);
+}
+.pa-empty h4 {
+  text-wrap: balance;
+}
+.pa-empty.is-page p {
+  max-width: 400px;
+  font-size: 14px;
+}
+.empty-sign {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--pa-line);
+  border-radius: 50%;
+  color: var(--pa-muted);
+}
+.empty-sign.is-error {
+  border-color: color-mix(in srgb, var(--pa-critical) 45%, transparent);
+  color: var(--pa-critical);
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pa-space-2);
+  margin-top: var(--pa-space-2);
+}
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + var(--pa-safe-bottom));
+  z-index: 40;
+  display: grid;
+  gap: var(--pa-space-2);
+}
+.mockup[data-panel] .toasts {
+  right: 360px;
+}
+.pa-toast {
+  width: min(360px, calc(100vw - 32px));
+  align-items: center;
+}
+.toast-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pa-toast::before {
+  align-self: flex-start;
+}
+@media (max-width: 760px) {
+  .toasts,
+  .mockup[data-panel] .toasts {
+    right: 16px;
+    bottom: calc(76px + var(--pa-safe-bottom));
+  }
+  .facts > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+}
+
+/* A finger needs 44 px. */
+@media (pointer: coarse) {
+  .pa-btn,
+  .pa-btn.is-small,
+  .pa-console-top .pa-btn,
+  .toolbar .pa-btn,
+  .pa-page-head .pa-btn,
+  .pa-select,
+  .pa-search input,
+  .pa-seg button,
+  .pa-menu-item {
+    min-height: 44px;
+  }
+  .pa-icon-btn,
+  .pa-close {
+    width: 44px;
+    height: 44px;
+  }
+  .pa-search::before {
+    top: 16px;
+  }
+  .pa-search::after {
+    top: 26px;
+  }
+}
