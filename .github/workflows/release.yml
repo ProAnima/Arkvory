@@ -92,10 +92,11 @@ jobs:
       - name: Publish gate report
         if: ${{ always() }}
         run: node scripts/ci-report.mjs
+  # The same lane takes up to 26 minutes on windows-2022 in check.yml, which allows 40 as well.
   native:
     needs: build
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
