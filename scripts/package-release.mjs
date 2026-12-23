@@ -20,6 +20,7 @@ import { build } from 'esbuild';
 import { ZipFile } from 'yazl';
 import { SCHEMA_VERSION } from '@proanima/arkvory-infrastructure';
 import { packageInstallers } from './package-installers.mjs';
+import { copyReleaseDocs } from './release-docs.mjs';
 
 const version = process.argv[2];
 if (!/^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$/.test(version ?? ''))
@@ -47,7 +48,7 @@ for (const unit of units) {
 }
 await cp('apps/web/public', join(staging, 'apps/web/public'), { recursive: true });
 await cp('deploy', join(staging, 'deploy'), { recursive: true });
-await cp('docs', join(staging, 'docs'), { recursive: true });
+await copyReleaseDocs(staging);
 for (const name of ['README.md', 'README.ru.md']) await copyFile(name, join(staging, name));
 const npm = process.env.npm_execpath;
 if (!npm) throw new Error('Run packager through npm');
