@@ -1,3 +1,20 @@
+---
+id: '0041'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0041: Восстановление клиентской очереди, поиск metadata и публикация UPack
 
 Статус: accepted. Дата: 2026-09-26.

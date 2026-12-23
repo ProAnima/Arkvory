@@ -1,3 +1,15 @@
+---
+id: '0055'
+status: accepted
+date: 2026-10-02
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0055. Встроенный HTTPS с перезагрузкой сертификата
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-02. Дополняет [ADR 0048](0048-operability.md) и [ADR 0052](0052-structured-observability.md).

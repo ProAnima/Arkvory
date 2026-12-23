@@ -1,3 +1,25 @@
+---
+id: '0098'
+status: accepted
+date: 2026-12-21
+owner: unknown
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - deploy/launcher
+  - deploy/native
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes:
+  - id: '0033'
+    part: создание первого владельца
+implemented: full
+---
+
 # 0098. Первый владелец по одноразовому коду установки
 
 Статус: принято. Дата: 2026-12-21. Меняет создание первого владельца из [ADR 0033](0033-native-installers-and-guided-setup.md) и консоли; ключ восстановления из [ADR 0003](0003-brand-ownership-and-distribution.md) и `config/bootstrap-token.txt` остаётся.

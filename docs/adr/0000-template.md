@@ -1,3 +1,13 @@
+---
+id: 'NNNN'
+status: proposed
+date: YYYY-MM-DD
+owner: Имя
+affects: []
+supersedes: []
+implemented: none
+---
+
 # NNNN. Название решения
 
 Статус: proposed. Дата: YYYY-MM-DD.

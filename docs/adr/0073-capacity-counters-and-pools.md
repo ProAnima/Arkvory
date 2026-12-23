@@ -1,3 +1,19 @@
+---
+id: '0073'
+status: accepted
+date: 2026-10-11
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/worker
+  - deploy
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0073. Счётчики занятого объёма, пулы соединений и лимиты загрузок
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-11.

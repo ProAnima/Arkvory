@@ -1,3 +1,22 @@
+---
+id: '0040'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/deploy
+  - apps/web
+  - apps/worker
+  - branding
+  - deploy
+  - packages/contracts
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0040: Единая идентичность Arkvory
 
 Статус: принято; уточнено по подтверждению владельца, что действующих установок нет. Правообладатель и держатель бренда: Ian Panaev; ProAnimaStudio — студия.

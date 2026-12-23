@@ -1,6 +1,27 @@
+---
+id: '0077'
+status: accepted
+date: 2026-10-14
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - deploy/monitoring
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0077. Единая консоль площадок
 
 Статус: proposed (этапы F1–F4 реализованы). Owner: Ian Panaev. Дата: 2026-10-14.
+
+> Примечание о статусе (2026-12-23): владелец принял решение, код полностью готов. Строка выше сохранена как запись.
 
 ## Контекст
 

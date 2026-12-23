@@ -1,3 +1,17 @@
+---
+id: '0101'
+status: accepted
+date: 2026-12-22
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - deploy
+supersedes:
+  - id: '0033'
+    part: отдельное обслуживание Node.js
+implemented: full
+---
+
 # 0101. Обновление Node.js у нативных установок
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-12-22. Из трёх вариантов владелец выбрал первый. Меняет пункт [ADR 0033](0033-native-installers-and-guided-setup.md) об отдельном обслуживании Node.js. Дополняет [ADR 0031](0031-release-installation-and-supervision.md) (каталоги кода, журнал, откат) и [ADR 0072](0072-single-site-ha.md) (узлы кластера).

@@ -1,3 +1,16 @@
+---
+id: '0002'
+status: superseded
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - packages/infrastructure
+supersedes: []
+superseded_by:
+  - '0072'
+implemented: partial
+---
+
 # 0002. Профили хранения и отказоустойчивости
 
 Статус: proposed. Дата: 2026-09-22.

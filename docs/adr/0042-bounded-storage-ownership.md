@@ -1,3 +1,14 @@
+---
+id: '0042'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0042: ограниченное подтверждение владения storage
 
 Статус: принято для текущего runtime. Репликация и автоматическое переключение между независимыми серверами этим решением не вводятся.

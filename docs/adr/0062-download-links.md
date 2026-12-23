@@ -1,3 +1,21 @@
+---
+id: '0062'
+status: accepted
+date: 2026-10-03
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0062. Короткоживущие ссылки на скачивание
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-03. Частное исключение из единой схемы аутентификации [ADR 0045](0045-native-only-api.md); реализует пункт «короткоживущий transfer token» из [PROJECT_PLAN](../PROJECT_PLAN.md).

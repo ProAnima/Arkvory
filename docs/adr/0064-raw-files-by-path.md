@@ -1,3 +1,19 @@
+---
+id: '0064'
+status: accepted
+date: 2026-10-04
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0064. Raw-файлы по пути одним запросом
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-04. Аддитивное расширение `/api/v1`, SDK и CLI поверх истории путей (assets).

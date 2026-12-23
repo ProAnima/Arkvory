@@ -1,3 +1,19 @@
+---
+id: '0012'
+status: accepted
+date: 2026-09-23
+owner: unknown
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0012: самостоятельная смена пароля учётной записи
 
 Статус: accepted. Дата: 2026-09-23.

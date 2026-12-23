@@ -1,3 +1,14 @@
+---
+id: '0039'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/api
+supersedes: []
+implemented: full
+---
+
 # ADR 0039: восстановление процесса после потери владения
 
 Статус: принято.

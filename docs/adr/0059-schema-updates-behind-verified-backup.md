@@ -1,3 +1,17 @@
+---
+id: '0059'
+status: accepted
+date: 2026-10-03
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - apps/web
+supersedes:
+  - id: '0038'
+    part: запрет смены схемы
+implemented: full
+---
+
 # 0059. Обновление со сменой схемы — после проверенной резервной копии
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-03. Изменяет запрет смены схемы в [ADR 0038](0038-update-notifications-and-control.md): раньше единственным путём был ручной `upgrade --backup-record`. Опирается на агент резервных копий из [ADR 0056](0056-unattended-backups.md) и [ADR 0057](0057-backup-agent-service.md).

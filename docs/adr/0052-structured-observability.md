@@ -1,3 +1,21 @@
+---
+id: '0052'
+status: accepted
+date: 2026-10-01
+owner: unknown
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/worker
+  - deploy
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0052. Структурированные журналы, корреляция запросов и метрики процесса
 
 Статус: accepted. Дата: 2026-10-01.

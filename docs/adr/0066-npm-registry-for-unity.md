@@ -1,3 +1,18 @@
+---
+id: '0066'
+status: accepted
+date: 2026-10-04
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/worker
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0066. npm-реестр для Unity Package Manager
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-04. Третий протокол рядом с `/api/v1` после реестра образов ([ADR 0063](0063-oci-registry.md)) и Git LFS ([ADR 0065](0065-git-lfs.md)); хранение и права — прежние.

@@ -1,3 +1,17 @@
+---
+id: '0103'
+status: proposed
+date: 2026-12-23
+owner: Ian Panaev
+affects:
+  - AGENTS.md
+  - config
+  - docs/adr
+  - scripts
+supersedes: []
+implemented: partial
+---
+
 # 0103. Разработка и поддержка силами LLM
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-12-23. Дополняет [ADR 0027](0027-executable-engineering-gates.md) (гейты), [ADR 0081](0081-mcp-and-agent-skill.md) (MCP и навык) и [ADR 0102](0102-platform-apps-repositories-versions.md) (репозитории и версии). Кода по этому решению ещё нет.

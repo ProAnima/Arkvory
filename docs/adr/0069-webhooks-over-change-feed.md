@@ -1,3 +1,19 @@
+---
+id: '0069'
+status: accepted
+date: 2026-10-07
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/worker
+  - deploy/monitoring
+  - packages/application
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0069. Вебхуки поверх ленты изменений
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-07. Решение добавляет исходящую границу доверия ([AGENTS.md](../../AGENTS.md), «Обязательные границы»; [SECURITY.md](../../SECURITY.md): защита от SSRF обязательна). Владелец поручил реализовать вебхуки с предложенными значениями («на прод уровне»); открытые вопросы черновика закрыты ниже.

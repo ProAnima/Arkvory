@@ -1,3 +1,16 @@
+---
+id: '0085'
+status: accepted
+date: 2026-10-20
+owner: unknown
+affects:
+  - apps/backup
+  - packages/application
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0085: восстановление логической копии в основное хранилище
 
 Статус: принято к реализации.

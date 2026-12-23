@@ -1,3 +1,21 @@
+---
+id: '0081'
+status: proposed
+date: 2026-10-17
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - deploy/client
+  - integrations/agent-skills
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: partial
+---
+
 # 0081. MCP-сервер в arkvoryctl и навык для агентов
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-10-17. MCP-сервер, навык и расширения API этого ADR входят в бесплатное ядро ([ADR 0078](0078-open-core-modules-and-licenses.md)) и не зависят от лицензии. Решение добавляет стороннюю зависимость в клиентский пакет, новую поверхность для ИИ-агентов и аддитивные расширения `/api/v1`. До решения владельца код не пишется. Связано с [ADR 0034](0034-remote-client-cli.md), [ADR 0017](0017-managed-service-keys.md), [ADR 0051](0051-error-contract.md), [ADR 0079](0079-extension-modules.md), [ADR 0080](0080-event-integrations.md).

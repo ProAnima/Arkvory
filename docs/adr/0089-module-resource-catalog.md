@@ -1,6 +1,21 @@
+---
+id: '0089'
+status: accepted
+date: 2026-10-21
+owner: unknown
+affects:
+  - packages/extension-api
+  - packages/extension-testkit
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0089: общий каталог ссылок на ресурсы модулей
 
 Статус: в реализации. Дата: 2026-10-21.
+
+> Примечание о статусе (2026-12-23): владелец принял решение, код полностью готов. Строка выше сохранена как запись.
 
 ## Контекст
 

@@ -1,3 +1,14 @@
+---
+id: '0028'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0028 — Композиция SDK с сохранением публичного API
 
 Статус: принято. Дата: 2026-09-25.

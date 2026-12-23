@@ -1,3 +1,17 @@
+---
+id: '0007'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/web
+  - packages/sdk
+supersedes: []
+superseded_by:
+  - '0076'
+implemented: full
+---
+
 # ADR 0007: восстановление сетевых передач в SDK
 
 Статус: принято, 2026-09-22.

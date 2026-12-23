@@ -1,3 +1,28 @@
+---
+id: '0078'
+status: proposed
+date: 2026-10-17
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/deploy
+  - apps/web
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/extension-api
+  - packages/infrastructure
+  - packages/sdk
+  - packages/signing
+  - scripts
+supersedes: []
+superseded_by:
+  - '0082'
+implemented: partial
+---
+
 # 0078. Открытое ядро: бесплатное ядро, подписанные модули и лицензии
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-10-17. Решение меняет модель поставки (появляются отдельно устанавливаемые модули), границу доверия (загрузка подписанного кода во время работы), долговечность (данные модуля) и публичный контракт (`/api/v1/system/modules`, `/api/v1/system/license`). Условия [LICENSE.md](../../LICENSE.md) и [ADR 0061](0061-free-source-available-license.md) не меняются. До решения владельца код не пишется. Решения владельца 2026-10-17 (в конце ADR) заменяют I3 для платных модулей, таблицу состояний п. 2 и часть п. 6. Связано с [ADR 0009](0009-leased-read-gateways.md), [ADR 0054](0054-built-in-backup-vault.md), [ADR 0059](0059-schema-updates-behind-verified-backup.md), [ADR 0060](0060-proanima-hub.md), [ADR 0072](0072-single-site-ha.md), [ADR 0079](0079-extension-modules.md), [ADR 0080](0080-event-integrations.md), [ADR 0081](0081-mcp-and-agent-skill.md).

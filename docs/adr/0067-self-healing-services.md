@@ -1,3 +1,18 @@
+---
+id: '0067'
+status: accepted
+date: 2026-10-04
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/backup
+  - apps/deploy
+  - apps/worker
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0067. Самовосстановление служб: падение, потеря владения и зависание
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-04.

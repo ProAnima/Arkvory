@@ -1,3 +1,19 @@
+---
+id: '0003'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - LICENSE.md
+  - NOTICE.md
+  - branding
+supersedes: []
+superseded_by:
+  - '0061'
+  - '0097'
+implemented: full
+---
+
 # 0003. Бренд, правообладатель и распространение
 
 Статус: accepted; модель лицензирования заменена [ADR 0061](0061-free-source-available-license.md) (2026-10-03), бренд и правообладатель действуют; как назван правообладатель, уточняет [ADR 0097](0097-studio-copyright-and-legal-line.md) (2026-12-21). Дата: 2026-09-22.

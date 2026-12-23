@@ -1,3 +1,20 @@
+---
+id: '0070'
+status: accepted
+date: 2026-10-07
+owner: Ian Panaev
+affects:
+  - apps/backup
+  - apps/deploy
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0070. Шифрование vault резервных копий и recovery kit (B3)
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-07. Дополняет [ADR 0054](0054-built-in-backup-vault.md) и [ADR 0056](0056-unattended-backups.md); сужает отказ [ADR 0037](0037-consistent-backup-and-recovery.md) от «собственного шифрованного хранилища чанков»: решение не вводит chunk store, дедупликацию или собственную криптографию, а добавляет аутентифицированное шифрование поверх существующих файлов vault стандартными примитивами `node:crypto`.

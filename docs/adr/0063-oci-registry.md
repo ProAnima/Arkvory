@@ -1,3 +1,18 @@
+---
+id: '0063'
+status: accepted
+date: 2026-10-03
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/worker
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0063. Реестр образов OCI поверх артефактов
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-03. Расширяет публичный HTTP-контракт вторым протоколом рядом с `/api/v1` ([ADR 0045](0045-native-only-api.md)); хранение и права — прежние.

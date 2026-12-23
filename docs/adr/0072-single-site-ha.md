@@ -1,3 +1,25 @@
+---
+id: '0072'
+status: accepted
+date: 2026-10-10
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - deploy
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes:
+  - '0002'
+  - id: '0044'
+    part: синхронный HA-профиль
+implemented: full
+---
+
 # 0072. HA на одной площадке: active/passive на синхронной реплике тома
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-10.

@@ -1,3 +1,15 @@
+---
+id: '0057'
+status: accepted
+date: 2026-10-02
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - deploy
+supersedes: []
+implemented: full
+---
+
 # 0057. Служба агента резервных копий в установщиках и настройка vault
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-02. Продолжает [ADR 0056](0056-unattended-backups.md) (агент B2) и дополняет [ADR 0031](0031-release-installation-and-supervision.md), [ADR 0050](0050-windows-compose-engine-user.md), [ADR 0055](0055-built-in-tls.md).

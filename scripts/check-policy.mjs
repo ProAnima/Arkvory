@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { analyzeSource, inspectExceptions } from './policy/source.mjs';
 import { inspectBlobPaths } from './policy/blob-paths.mjs';
+import { checkDecisions } from './policy/decisions.mjs';
 import {
   filesUnder,
   planGates,
@@ -50,6 +51,7 @@ for (const e of exceptions)
     }
   }
 problems.push(
+  ...(await checkDecisions(root)),
   ...(await inspectWorkspaces(root, policy)),
   ...testInventory(gates, analyses),
   ...inspectTestFileTypes(await filesUnder(root, 'tests')),

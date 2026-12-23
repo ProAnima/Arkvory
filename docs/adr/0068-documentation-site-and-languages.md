@@ -1,3 +1,17 @@
+---
+id: '0068'
+status: accepted
+date: 2026-10-05
+owner: Ian Panaev
+affects:
+  - .github/workflows
+  - apps/web
+  - scripts
+  - wiki
+supersedes: []
+implemented: full
+---
+
 # 0068. Сайт документации и одиннадцать языков консоли
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-05.

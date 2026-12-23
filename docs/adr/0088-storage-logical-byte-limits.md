@@ -1,4 +1,20 @@
+---
+id: '0088'
+status: accepted
+date: 2026-10-21
+owner: unknown
+affects:
+  - apps/api
+  - apps/worker
+  - packages/extension-api
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0088. Лимит логических байтов хранилища
+
+> Примечание о статусе (2026-12-23): владелец принял решение, код полностью готов.
 
 Хранилище может задать `logicalByteLimit(): string | null`: канонический uint64
 или отсутствие предела. Это общая политика приёма, не механизм лицензирования.

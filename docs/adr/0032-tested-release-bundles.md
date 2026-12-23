@@ -1,3 +1,16 @@
+---
+id: '0032'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - .github/workflows
+  - deploy/click
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # ADR 0032: проверяемая поставка и запускные комплекты
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-09-25.

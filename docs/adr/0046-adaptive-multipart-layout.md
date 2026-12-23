@@ -1,3 +1,21 @@
+---
+id: '0046'
+status: accepted
+date: 2026-09-30
+owner: unknown
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0046. Размер объекта без фиксированного предела и адаптивные части multipart
 
 Статус: accepted. Дата: 2026-09-30. Развивает [ADR 0007](0007-client-transfer-recovery.md) и [ADR 0029](0029-upload-lifetime-and-exact-reads.md).

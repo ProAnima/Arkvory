@@ -1,3 +1,22 @@
+---
+id: '0097'
+status: accepted
+date: 2026-12-21
+owner: unknown
+affects:
+  - LICENSE.md
+  - LICENSE.ru.md
+  - NOTICE.md
+  - apps/web
+  - branding
+  - deploy/legal
+  - deploy/native
+supersedes:
+  - id: '0003'
+    part: как назван правообладатель
+implemented: full
+---
+
 # 0097. Копирайт ProAnima Studio и юридическая строка
 
 Статус: принято. Дата: 2026-12-21. Меняет раздел «Решение» [ADR 0003](0003-brand-ownership-and-distribution.md) в части того, как назван правообладатель. Условия [ADR 0061](0061-free-source-available-license.md) не меняются.

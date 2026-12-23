@@ -1,3 +1,21 @@
+---
+id: '0093'
+status: accepted
+date: 2026-12-16
+owner: unknown
+affects:
+  - apps/api
+  - apps/backup
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0093. Удаление точек после проверки и подтверждения списка
 
 Принято 16 декабря 2026 года. Дополняет [ADR 0056](0056-unattended-backups.md). На границах API и хранилища применяются `sec-input-boundary`, `sec-auth-object`, `sec-data-backup` и `sec-secret-log`.

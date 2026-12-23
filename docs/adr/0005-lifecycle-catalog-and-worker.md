@@ -1,3 +1,21 @@
+---
+id: '0005'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0005. Multipart, каталог, worker и offline обслуживание
 
 Статус: accepted для standalone-профиля. Дата: 2026-09-22.

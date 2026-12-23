@@ -1,3 +1,16 @@
+---
+id: '0015'
+status: accepted
+date: 2026-09-23
+owner: unknown
+affects:
+  - apps/api
+  - apps/web
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0015: браузерный UI на отдельном origin
 
 Статус: accepted. Дата: 2026-09-23.

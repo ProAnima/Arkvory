@@ -1,3 +1,17 @@
+---
+id: '0045'
+status: accepted
+date: 2026-09-30
+owner: unknown
+affects:
+  - apps/api
+  - packages/application
+  - packages/contracts
+supersedes:
+  - '0010'
+implemented: full
+---
+
 # 0045. Только нативный API без совместимости с внешними протоколами
 
 Статус: accepted. Дата: 2026-09-30. Заменяет [ADR 0010](0010-common-package-download.md).

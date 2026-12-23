@@ -1,3 +1,16 @@
+---
+id: '0095'
+status: accepted
+date: 2026-12-16
+owner: unknown
+affects:
+  - apps/cli
+  - apps/web
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0095. Проверка файла при продолжении загрузки и завершение после доставки модулем
 
 Принято 16 декабря 2026 года. Дополняет [ADR 0007](0007-client-transfer-recovery.md) и [ADR 0079](0079-extension-modules.md). На границе SDK, файла и сервера применяются `sec-input-boundary`, `sec-net-limits` и `sec-data-crypto`.

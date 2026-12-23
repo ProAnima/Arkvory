@@ -1,3 +1,22 @@
+---
+id: '0051'
+status: accepted
+date: 2026-10-01
+owner: unknown
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/extension-api
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0051. Контракт ошибок: причины, поля и обратная связь от сервера до CLI
 
 Статус: accepted. Дата: 2026-10-01.

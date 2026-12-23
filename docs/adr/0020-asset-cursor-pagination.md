@@ -1,3 +1,18 @@
+---
+id: '0020'
+status: accepted
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0020: Отдельный API страниц файлового каталога
 
 Статус: accepted. Дата: 2026-09-24.

@@ -1,3 +1,18 @@
+---
+id: '0092'
+status: accepted
+date: 2026-12-10
+owner: unknown
+affects:
+  - apps/deploy
+  - apps/web
+  - packages/contracts
+supersedes:
+  - id: '0060'
+    part: раздел «Статистика»
+implemented: full
+---
+
 # 0092. Согласие администратора на статистику
 
 Статус: принято. Дата: 2026-12-10. Меняет раздел «Статистика» [ADR 0060](0060-proanima-hub.md).

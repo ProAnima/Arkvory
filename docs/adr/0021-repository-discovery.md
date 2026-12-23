@@ -1,3 +1,18 @@
+---
+id: '0021'
+status: accepted
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0021: Discovery логических репозиториев из текущих прав
 
 Статус: accepted. Дата: 2026-09-24.

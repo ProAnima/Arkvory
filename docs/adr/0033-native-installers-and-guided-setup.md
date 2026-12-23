@@ -1,3 +1,22 @@
+---
+id: '0033'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - apps/web
+  - deploy/click
+  - deploy/native
+  - scripts
+supersedes: []
+superseded_by:
+  - '0098'
+  - '0099'
+  - '0101'
+implemented: full
+---
+
 # ADR 0033 — Нативные установщики и знакомство с Arkvory
 
 Статус: принято для реализации; допуск выпуска — по нативным гейтам.

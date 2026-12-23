@@ -1,3 +1,18 @@
+---
+id: '0022'
+status: accepted
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0022: Управляемая очередь проверяемых скачиваний
 
 Статус: accepted. Дата: 2026-09-24.

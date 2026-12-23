@@ -1,3 +1,17 @@
+---
+id: '0001'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - .dependency-cruiser.cjs
+  - apps
+  - packages
+  - tsconfig.base.json
+supersedes: []
+implemented: full
+---
+
 # 0001. TypeScript strict и модульные границы
 
 Статус: accepted. Дата: 2026-09-22.

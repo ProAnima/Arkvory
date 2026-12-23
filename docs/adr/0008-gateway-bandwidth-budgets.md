@@ -1,3 +1,16 @@
+---
+id: '0008'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/contracts
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0008: общие бюджеты полосы и допуск по принципалам на шлюзе
 
 Статус: принято, 2026-09-22.

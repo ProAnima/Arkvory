@@ -1,3 +1,15 @@
+---
+id: '0010'
+status: superseded
+date: 2026-09-23
+owner: unknown
+affects: []
+supersedes: []
+superseded_by:
+  - '0045'
+implemented: none
+---
+
 # ADR 0010: чтение исходного UPack по group/name/version через маршрут внешнего протокола
 
 Статус: Заменено [ADR 0045](0045-native-only-api.md). Дата: 2026-09-23.

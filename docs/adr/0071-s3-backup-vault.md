@@ -1,3 +1,18 @@
+---
+id: '0071'
+status: proposed
+date: 2026-10-07
+owner: Ian Panaev
+affects:
+  - apps/backup
+  - apps/deploy
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: none
+---
+
 # 0071. S3-совместимый vault резервных копий (B3)
 
 Статус: **proposed**: решение вводит внешнего провайдера и исходящую границу доверия, до решения Ian Panaev код не пишется ([AGENTS.md](../../AGENTS.md), «Обязательные границы»). Дата: 2026-10-07. Дополняет [ADR 0054](0054-built-in-backup-vault.md), [ADR 0056](0056-unattended-backups.md) и [ADR 0070](0070-encrypted-backup-vault.md); закрывает остаток этапа B3 плана [BACKUP_RECOVERY](../BACKUP_RECOVERY.md) («S3-compatible contract suite»). Не решает Object Lock и неизменяемость (этап B4) и не касается основного хранилища blob ([ADR 0002](0002-storage-and-ha-profiles.md)).
