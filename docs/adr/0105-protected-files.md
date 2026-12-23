@@ -1,6 +1,6 @@
 ---
 id: '0105'
-status: proposed
+status: accepted
 date: 2026-12-23
 owner: Ian Panaev
 affects:
@@ -14,7 +14,7 @@ implemented: full
 
 # 0105. Защищённые файлы: код и его проверка меняются в разных коммитах
 
-Статус: proposed. Owner: Ian Panaev. Дата: 2026-12-23. Это шаг L2 из [ADR 0103](0103-llm-development.md), раздел «Автор не судит себя». Дополняет [ADR 0027](0027-executable-engineering-gates.md).
+Статус: accepted, владелец принял решение 24 декабря 2026 года. Owner: Ian Panaev. Дата: 2026-12-23. Это шаг L2 из [ADR 0103](0103-llm-development.md), раздел «Автор не судит себя». Дополняет [ADR 0027](0027-executable-engineering-gates.md).
 
 ## Контекст
 
