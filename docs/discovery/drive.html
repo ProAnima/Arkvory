@@ -7061,6 +7061,8 @@
           };
         }
         var timers = /* @__PURE__ */ new Set();
+        var IN_DIALOG =
+          'dialog[open] .dialog-body :is(textarea, input, select), dialog[open] .pa-dialog-actions button';
         function createApp({ root, start, view: view2, onRoute }) {
           const begin = () => structuredClone(start());
           const state = begin();
@@ -7076,13 +7078,17 @@
             tree = mount(root, tree, view2(app2));
             settle();
           };
+          const lost = () =>
+            document.activeElement === document.body || document.activeElement.disabled === true;
           const settle = () => {
             const element = wish && document.querySelector(wish);
             if (element) {
               wish = null;
               element.focus();
-            } else if (arrived && document.activeElement === document.body)
-              document.getElementById('main').focus({ preventScroll: true });
+            } else if (arrived && lost())
+              (document.querySelector(IN_DIALOG) ?? document.getElementById('main')).focus({
+                preventScroll: true,
+              });
             arrived = false;
           };
           app2.update = (change) => {

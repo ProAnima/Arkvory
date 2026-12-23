@@ -11,6 +11,10 @@ function readRoute() {
 
 const timers = new Set();
 
+/** Under an open dialog the page cannot take the focus: a field or an answer of it does. */
+const IN_DIALOG =
+  'dialog[open] .dialog-body :is(textarea, input, select), dialog[open] .pa-dialog-actions button';
+
 export function createApp({ root, start, view, onRoute }) {
   // A copy: a restart must not find changes in the constants the state is made of.
   const begin = () => structuredClone(start());
@@ -29,14 +33,20 @@ export function createApp({ root, start, view, onRoute }) {
     settle();
   };
 
+  /** A redraw removed the focused element or switched it off. */
+  const lost = () =>
+    document.activeElement === document.body || document.activeElement.disabled === true;
+
   /** The wished element takes the focus once it is drawn; the page takes what a redraw lost. */
   const settle = () => {
     const element = wish && document.querySelector(wish);
     if (element) {
       wish = null;
       element.focus();
-    } else if (arrived && document.activeElement === document.body)
-      document.getElementById('main').focus({ preventScroll: true });
+    } else if (arrived && lost())
+      (document.querySelector(IN_DIALOG) ?? document.getElementById('main')).focus({
+        preventScroll: true,
+      });
     arrived = false;
   };
 
