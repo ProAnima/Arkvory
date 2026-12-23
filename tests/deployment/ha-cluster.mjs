@@ -348,6 +348,8 @@ export async function diagnostics(cluster) {
     const report = await node.shell.tryExec(
       'pcs status --full; drbdsetup status --verbose --statistics; dmesg | grep -i drbd | tail -n 40; journalctl -n 80 --no-pager -u arkvory-api -u arkvory-replica -u pacemaker -u corosync; ' +
         "systemctl list-jobs --no-pager; systemctl list-units --all --no-pager 'arkvory-*'; " +
+        // The load floods the API journal: its refusals and faults apart from the access lines.
+        "journalctl -u arkvory-api --since '-5min' -o short-precise --no-pager | grep -vE '\"status\":20|replication_degraded' | tail -n 60; " +
         'journalctl -n 80 --no-pager -o short-precise -u arkvory-update.timer -u arkvory-update.service -u arkvory-units -u arkvory-database -u arkvory-worker -u arkvory-backup',
     );
     console.error(`--- ${node.name}\n${report.output}`);

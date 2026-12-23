@@ -211,7 +211,8 @@ export const standbyFailure = {
       await writes(api, 503);
       const done = load.items.filter((item) => item.acknowledged);
       assert.ok(done.length > 0);
-      assert.equal((await api.read(done[0])).status, 200, 'reads continue');
+      const read = await api.read(done[0]);
+      assert.equal(read.status, 200, `reads continue: ${JSON.stringify(read)}`);
     } else {
       // ha-3: two copies remain, writes go on through the loss.
       await new Promise((resolve) => setTimeout(resolve, 20000));

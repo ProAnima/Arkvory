@@ -33,14 +33,14 @@ async function digest(stream) {
   return hash.digest('hex');
 }
 
-export function client({ host, ca, token }) {
+export function client({ host, port = 8080, ca, token }) {
   /** One HTTPS exchange; network failures resolve as status 0 so callers can count them. */
   function exchange(method, path, { body, headers = {}, timeoutMs = 30000, sink, fresh } = {}) {
     return new Promise((done) => {
       const call = request(
         {
           host,
-          port: 8080,
+          port,
           method,
           path,
           ca,
@@ -53,6 +53,9 @@ export function client({ host, ca, token }) {
         (response) => {
           const chunks = [];
           const consume = sink ? sink(response) : null;
+          // A response cut short rejects the sink as well; the 'error' event below settles the
+          // exchange. Unhandled, that rejection ended the stand before its diagnostics.
+          consume?.catch(() => {});
           if (!consume) response.on('data', (chunk) => chunks.push(chunk));
           const finish = async () => {
             const text = Buffer.concat(chunks).toString('utf8');
@@ -153,13 +156,18 @@ export function client({ host, ca, token }) {
       const response = await create(probe);
       return { status: response.status, reason: response.json?.reason ?? response.error ?? null };
     },
-    /** The artifact's bytes hash as they come back from the active node. */
+    /**
+     * The artifact's bytes hash as they come back from the active node; a connection that broke,
+     * before or in the middle of the body, is status 0 with its error.
+     */
     async read(item) {
       const response = await exchange('GET', `${repository}/artifacts/${item.id}/content`, {
         timeoutMs: 15 * 60000,
         sink: (stream) => digest(stream),
       });
-      return { status: response.status, sha256: response.value };
+      return response.error === undefined
+        ? { status: response.status, sha256: response.value }
+        : { status: response.status, error: response.error };
     },
     metrics: () => exchange('GET', '/health/metrics', { timeoutMs: 5000 }),
   };
