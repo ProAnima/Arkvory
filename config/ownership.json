@@ -355,6 +355,7 @@
     "packages/domain": "core",
     "packages/domain/src": {
       "core": [
+        "access.ts",
         "administrator.ts",
         "backup*",
         "blob-*",
@@ -364,8 +365,10 @@
         "errors.ts",
         "events.ts",
         "fleet-*",
+        "identifiers.ts",
         "identity.ts",
         "index.ts",
+        "input-values.ts",
         "licence-*",
         "lifecycle.ts",
         "login-*",
@@ -567,28 +570,6 @@
     }
   ],
   "names": [
-    {
-      "file": "packages/domain/src/artifact.ts",
-      "owner": "core",
-      "names": [
-        "Principal",
-        "MutationAccess",
-        "authorize",
-        "requireWritable",
-        "requireRepositoryGrant",
-        "requireRepository",
-        "repositoryPattern",
-        "requireId",
-        "idPattern"
-      ],
-      "reason": "Кто обращается, что ему можно, вид идентификаторов. Права ядро выдаёт на репозиторий, поэтому и имя репозитория проверяет оно"
-    },
-    {
-      "file": "packages/domain/src/retention.ts",
-      "owner": "core",
-      "names": ["retentionObject", "annotationRevision"],
-      "reason": "Разбор объекта с известными полями и номера ревизии. К срокам хранения сборок не относится"
-    },
     {
       "file": "packages/application/src/catalog-read.ts",
       "owner": "core",

@@ -1,11 +1,6 @@
 {
-  "ceiling": { "types": 137, "wiring": 147, "logic": 66, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 10, "wiring": 147, "logic": 66, "tables": 40, "migrations": 12 },
   "links": {
-    "apps/api/src/access-log.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/account-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireId"
-    ],
     "apps/api/src/api-routes.ts": [
       "apps/api/src/artifact-routes.ts#registerArtifactRoutes",
       "apps/api/src/attachment-routes.ts#registerAttachmentRoutes",
@@ -51,65 +46,22 @@
       "packages/infrastructure/src/upack.ts#ZipManifestReader",
       "packages/infrastructure/src/webhook-state.ts#PostgresWebhookState"
     ],
-    "apps/api/src/backup-routes.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/cleanup-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
     "apps/api/src/config.ts": [
       "packages/application/src/mirror-status.ts#MirrorConfiguration",
       "packages/infrastructure/src/mirror-config.ts#readMirrorSettings"
     ],
-    "apps/api/src/download-admission.ts": ["packages/domain/src/artifact.ts#Principal"],
     "apps/api/src/download-routes.ts": [
       "packages/application/src/catalog.ts#ArtifactCatalog",
       "packages/application/src/package-resolution.ts#PackageResolver"
     ],
-    "apps/api/src/download-settings-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/extension-documents.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
     "apps/api/src/extension-request-scope.ts": [
-      "packages/domain/src/artifact.ts#Principal",
       "packages/infrastructure/src/module-catalog.ts#AccessScopes"
     ],
-    "apps/api/src/extension-responses.ts": ["packages/domain/src/artifact.ts#Principal"],
     "apps/api/src/extension-routes.ts": [
       "apps/api/src/protocol-transfers.ts#ProtocolTransfers",
-      "packages/domain/src/artifact.ts#Principal",
       "packages/infrastructure/src/module-catalog.ts#AccessScopes"
     ],
-    "apps/api/src/feedback-routes.ts": [
-      "packages/application/src/mirror-status.ts#MirrorStatus",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/fleet-actor.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/fleet-control-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/fleet-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/health-routes.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/identity-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireId"
-    ],
-    "apps/api/src/license-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/module-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
+    "apps/api/src/feedback-routes.ts": ["packages/application/src/mirror-status.ts#MirrorStatus"],
     "apps/api/src/module-services.ts": [
       "packages/application/src/catalog-read.ts#ScopedCatalog",
       "packages/application/src/catalog.ts#ArtifactCatalog",
@@ -118,17 +70,7 @@
       "packages/infrastructure/src/global-search.ts#PostgresGlobalSearch",
       "packages/infrastructure/src/upack.ts#ZipManifestReader"
     ],
-    "apps/api/src/operation-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireRepository"
-    ],
-    "apps/api/src/owner-setup-routes.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/placement-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
     "apps/api/src/replica-guard.ts": ["apps/api/src/lfs-errors.ts#lfsPrefix"],
-    "apps/api/src/request-context.ts": ["packages/domain/src/artifact.ts#Principal"],
     "apps/api/src/request-security.ts": [
       "apps/api/src/lfs-errors.ts#isLfs",
       "apps/api/src/lfs-errors.ts#lfsPrefix",
@@ -138,30 +80,14 @@
       "apps/api/src/oci-errors.ts#isRegistry",
       "apps/api/src/oci-errors.ts#registryCredential",
       "apps/api/src/oci-errors.ts#sendOciFailure",
-      "packages/application/src/download-links.ts#DownloadLinks",
-      "packages/domain/src/artifact.ts#Principal"
+      "packages/application/src/download-links.ts#DownloadLinks"
     ],
     "apps/api/src/response-diagnostics.ts": [
       "packages/infrastructure/src/storage-policy.ts#PostgresStoragePolicy"
     ],
     "apps/api/src/server.ts": ["apps/api/src/storage-maintenance.ts#maintainStorage"],
-    "apps/api/src/service-routes.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/api/src/site-change-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/topology-routes.ts": [
-      "packages/application/src/mirror-status.ts#MirrorStatus",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "apps/api/src/update-routes.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
+    "apps/api/src/topology-routes.ts": ["packages/application/src/mirror-status.ts#MirrorStatus"],
     "apps/api/src/upload-response.ts": ["packages/domain/src/artifact.ts#Upload"],
-    "apps/api/src/upload-routes.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "apps/backup/src/arguments.ts": ["packages/domain/src/artifact.ts#requireId"],
     "apps/cli/src/commands.ts": [
       "apps/cli/src/download.ts#download",
       "apps/cli/src/path-transfer.ts#getFromPath",
@@ -229,7 +155,6 @@
       "apps/web/src/mirror-messages.ts#mirrorRussian",
       "apps/web/src/promotion-messages.ts#promotionRussian"
     ],
-    "apps/worker/src/completion.ts": ["packages/domain/src/artifact.ts#Principal"],
     "apps/worker/src/main.ts": [
       "apps/worker/src/mirror-loop.ts#runMirrors",
       "apps/worker/src/tree-loop.ts#runTreeIndexing",
@@ -243,65 +168,24 @@
       "packages/infrastructure/src/webhook-egress.ts#createEgressPolicy"
     ],
     "packages/application/src/api-visibility.ts": [
-      "packages/application/src/repositories.ts#repositoryCard",
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/application/src/backup-control.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireId"
+      "packages/application/src/repositories.ts#repositoryCard"
     ],
     "packages/application/src/blob-moves.ts": [
       "packages/application/src/catalog-read.ts#ContentPinning",
-      "packages/domain/src/artifact.ts#ArtifactDescriptor",
-      "packages/domain/src/artifact.ts#requireRepository"
+      "packages/domain/src/artifact.ts#ArtifactDescriptor"
     ],
-    "packages/application/src/cleanup.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/retention.ts#annotationRevision",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "packages/application/src/effective-permissions.ts": [
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/application/src/events.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireRepository"
-    ],
-    "packages/application/src/identity.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "packages/application/src/operations.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireId"
-    ],
-    "packages/application/src/owner-setup.ts": ["packages/domain/src/artifact.ts#Principal"],
     "packages/application/src/ports.ts": [
       "packages/domain/src/artifact.ts#ArtifactDescriptor",
-      "packages/domain/src/artifact.ts#MutationAccess",
       "packages/domain/src/artifact.ts#Upload"
     ],
-    "packages/application/src/security-audit.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "packages/application/src/service-access.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireId"
-    ],
     "packages/application/src/staged-completion.ts": ["packages/domain/src/artifact.ts#Upload"],
-    "packages/application/src/storage-placement.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
-      "packages/domain/src/artifact.ts#Principal"
-    ],
     "packages/application/src/storage.ts": [
-      "packages/domain/src/artifact.ts#Principal",
       "packages/domain/src/artifact.ts#Upload",
-      "packages/domain/src/artifact.ts#parseDescriptor",
-      "packages/domain/src/artifact.ts#requireId"
+      "packages/domain/src/artifact.ts#parseDescriptor"
     ],
     "packages/application/src/upload-read.ts": [
       "packages/application/src/catalog-read.ts#ContentPinning",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#Upload",
-      "packages/domain/src/artifact.ts#requireId",
-      "packages/domain/src/artifact.ts#requireRepository"
+      "packages/domain/src/artifact.ts#Upload"
     ],
     "packages/contracts/src/http-contract.ts": [
       "packages/contracts/src/promotion-api.ts#packageQueryParameters"
@@ -336,46 +220,14 @@
     "packages/contracts/src/service-api.ts": [
       "packages/contracts/src/tree-api.ts#treeCapabilitySchema"
     ],
-    "packages/domain/src/administrator.ts": ["packages/domain/src/artifact.ts#Principal"],
-    "packages/domain/src/backup-manifest.ts": ["packages/domain/src/artifact.ts#requireId"],
-    "packages/domain/src/backup-plan.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/domain/src/blob-moves.ts": ["packages/domain/src/artifact.ts#ArkvoryError"],
-    "packages/domain/src/cleanup.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
-      "packages/domain/src/retention.ts#retentionObject"
-    ],
-    "packages/domain/src/download-policy.ts": ["packages/domain/src/artifact.ts#ArkvoryError"],
-    "packages/domain/src/download-sessions.ts": ["packages/domain/src/artifact.ts#ArkvoryError"],
     "packages/domain/src/events.ts": [
       "packages/domain/src/lfs.ts#lfsObjectAction",
       "packages/domain/src/npm.ts#npmFeedActions",
       "packages/domain/src/oci.ts#ociFeedActions",
       "packages/domain/src/oci.ts#parseOciDetail"
     ],
-    "packages/domain/src/identity.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
-      "packages/domain/src/artifact.ts#requireRepository"
-    ],
     "packages/domain/src/lifecycle.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
       "packages/domain/src/manifest-values.ts#validateManifestValues"
-    ],
-    "packages/domain/src/service-access.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#authorize",
-      "packages/domain/src/artifact.ts#requireRepository",
-      "packages/domain/src/artifact.ts#requireRepositoryGrant",
-      "packages/domain/src/artifact.ts#requireWritable"
-    ],
-    "packages/domain/src/service-delegation.ts": ["packages/domain/src/artifact.ts#ArkvoryError"],
-    "packages/domain/src/storage-placement.ts": [
-      "packages/domain/src/artifact.ts#ArkvoryError",
-      "packages/domain/src/retention.ts#annotationRevision",
-      "packages/domain/src/retention.ts#retentionObject"
     ],
     "packages/extension-api/src/routes.ts": [
       "packages/extension-api/src/catalog-read.ts#AccessScope"
@@ -391,21 +243,9 @@
     "packages/extension-testkit/src/upload-read.ts": [
       "packages/extension-api/src/catalog-read.ts#AccessScope"
     ],
-    "packages/infrastructure/src/backup-agent-lease.ts": [
-      "packages/domain/src/artifact.ts#requireId"
-    ],
-    "packages/infrastructure/src/backup-catalog.ts": ["packages/domain/src/artifact.ts#requireId"],
-    "packages/infrastructure/src/backup-cursor.ts": ["packages/domain/src/artifact.ts#requireId"],
-    "packages/infrastructure/src/backup-jobs.ts": ["packages/domain/src/artifact.ts#requireId"],
     "packages/infrastructure/src/backup-normalize.ts": [
       "arkvory_promotions",
       "arkvory_storage_policies"
-    ],
-    "packages/infrastructure/src/backup-plan-store.ts": [
-      "packages/domain/src/artifact.ts#requireId"
-    ],
-    "packages/infrastructure/src/backup-request-store.ts": [
-      "packages/domain/src/artifact.ts#requireId"
     ],
     "packages/infrastructure/src/backup-tables.ts": [
       "arkvory_annotations",
@@ -450,28 +290,14 @@
     "packages/infrastructure/src/blob-files.ts": [
       "packages/domain/src/artifact.ts#ArtifactDescriptor"
     ],
-    "packages/infrastructure/src/blob-moves-steps.ts": [
-      "packages/domain/src/artifact.ts#requireId"
-    ],
     "packages/infrastructure/src/cleanup-settings.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
       "packages/infrastructure/src/catalog-mutation.ts#lockCatalogMutation",
       "packages/infrastructure/src/storage-events.ts#recordStorageEvent"
     ],
-    "packages/infrastructure/src/content-pins.ts": ["packages/domain/src/artifact.ts#requireId"],
     "packages/infrastructure/src/correlation-schema.ts": ["arkvory_audit"],
-    "packages/infrastructure/src/delegation-authorization.ts": [
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/infrastructure/src/file-vault.ts": ["packages/domain/src/artifact.ts#requireId"],
-    "packages/infrastructure/src/fleet-trust.ts": [
-      "arkvory_audit",
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/infrastructure/src/identity.ts": ["packages/domain/src/artifact.ts#Principal"],
+    "packages/infrastructure/src/fleet-trust.ts": ["arkvory_audit"],
     "packages/infrastructure/src/local-blobs.ts": [
-      "packages/domain/src/artifact.ts#ArtifactDescriptor",
-      "packages/domain/src/artifact.ts#requireId"
+      "packages/domain/src/artifact.ts#ArtifactDescriptor"
     ],
     "packages/infrastructure/src/migrations.ts": [
       "arkvory_asset_revisions",
@@ -500,35 +326,12 @@
       "arkvory_tree_indexes",
       "packages/infrastructure/src/storage-events.ts#recordStorageEvent"
     ],
-    "packages/infrastructure/src/operations.ts": [
-      "arkvory_tree_indexes",
-      "packages/domain/src/artifact.ts#MutationAccess"
-    ],
+    "packages/infrastructure/src/operations.ts": ["arkvory_tree_indexes"],
     "packages/infrastructure/src/postgres-catalog.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
       "packages/domain/src/artifact.ts#Upload",
       "packages/domain/src/artifact.ts#descriptorWire",
       "packages/domain/src/artifact.ts#parseDescriptor",
-      "packages/domain/src/artifact.ts#requireId",
-      "packages/domain/src/artifact.ts#requireRepository",
       "packages/domain/src/artifact.ts#sameDescriptor"
-    ],
-    "packages/infrastructure/src/request-correlation.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess"
-    ],
-    "packages/infrastructure/src/service-accounts.ts": [
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/infrastructure/src/service-authorization.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/infrastructure/src/service-key-issue.ts": [
-      "packages/domain/src/artifact.ts#Principal"
-    ],
-    "packages/infrastructure/src/service-keys.ts": [
-      "packages/domain/src/artifact.ts#Principal",
-      "packages/domain/src/artifact.ts#requireRepository"
     ],
     "packages/infrastructure/src/staged-composer.ts": [
       "packages/domain/src/artifact.ts#ArtifactDescriptor"
@@ -536,7 +339,6 @@
     "packages/infrastructure/src/storage-backends.ts": [
       "packages/domain/src/artifact.ts#ArtifactDescriptor"
     ],
-    "packages/infrastructure/src/storage-claim.ts": ["packages/domain/src/artifact.ts#requireId"],
     "packages/infrastructure/src/storage-migrations.ts": [
       "packages/infrastructure/src/catalog-feed-schema.ts#migrateCatalogFeed",
       "packages/infrastructure/src/lfs-schema.ts#migrateGitLfs",
@@ -552,26 +354,13 @@
       "packages/infrastructure/src/webhook-schema.ts#migrateWebhookState"
     ],
     "packages/infrastructure/src/storage-placement-store.ts": [
-      "packages/domain/src/artifact.ts#MutationAccess",
-      "packages/domain/src/artifact.ts#requireId",
       "packages/infrastructure/src/catalog-mutation.ts#lockCatalogMutation",
       "packages/infrastructure/src/storage-events.ts#recordStorageEvent"
-    ],
-    "packages/infrastructure/src/unlink-admission.ts": [
-      "packages/domain/src/artifact.ts#requireId"
     ],
     "packages/infrastructure/src/upload-bytes.ts": ["arkvory_storage_policies"],
     "packages/infrastructure/src/upload-transition.ts": [
       "packages/infrastructure/src/catalog-audit.ts#appendCatalogAudit",
       "packages/infrastructure/src/catalog-mutation.ts#lockCatalogMutation"
-    ],
-    "packages/infrastructure/src/vault-blobs.ts": ["packages/domain/src/artifact.ts#idPattern"],
-    "packages/infrastructure/src/vault-maintenance.ts": [
-      "packages/domain/src/artifact.ts#idPattern",
-      "packages/domain/src/artifact.ts#requireId"
-    ],
-    "packages/infrastructure/src/vault-point-reader.ts": [
-      "packages/domain/src/artifact.ts#requireId"
     ],
     "packages/sdk/src/client.ts": [
       "packages/sdk/src/assets-api.ts#AssetsApi",

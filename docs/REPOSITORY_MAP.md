@@ -41,8 +41,6 @@
 
 **Имена, у которых владелец не тот, что у файла.** Их место — в файле своего владельца:
 
-- `packages/domain/src/artifact.ts`, core: `Principal`, `MutationAccess`, `authorize`, `requireWritable`, `requireRepositoryGrant`, `requireRepository`, `repositoryPattern`, `requireId`, `idPattern`. Кто обращается, что ему можно, вид идентификаторов. Права ядро выдаёт на репозиторий, поэтому и имя репозитория проверяет оно
-- `packages/domain/src/retention.ts`, core: `retentionObject`, `annotationRevision`. Разбор объекта с известными полями и номера ревизии. К срокам хранения сборок не относится
 - `packages/application/src/catalog-read.ts`, core: `ContentPin`, `ContentPinning`. Защита содержимого от удаления, пока его читают. Нужна любому файлу
 - `packages/extension-api/src/catalog-read.ts`, core: `AccessScope`. Права вызывающего, которые модуль передаёт любой службе ядра
 - `packages/infrastructure/src/module-catalog.ts`, core: `AccessScopes`. Хранит права вызывающих для модулей. Каталог сборок лишь один из потребителей
@@ -57,11 +55,11 @@
 
 ## Связи ядра с Registry
 
-Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 402, файлов с ними 137. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
+Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 275, файлов с ними 70. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
 
 | Вид          | Что это                                                                      | Связей |
 | ------------ | ---------------------------------------------------------------------------- | -----: |
-| `types`      | Имена ядра, которые лежат в файлах Registry или берутся через них            |    137 |
+| `types`      | Имена ядра, которые лежат в файлах Registry или берутся через них            |     10 |
 | `wiring`     | Подключение маршрутов, служб, команд, страниц и миграций                     |    147 |
 | `logic`      | Логика: остальной код ядра пользуется кодом Registry                         |     66 |
 | `tables`     | Таблицы Registry в запросах и списках ядра                                   |     40 |
@@ -78,8 +76,8 @@
 | `packages/contracts/src/native.ts`                  |     13 |
 | `packages/infrastructure/src/storage-migrations.ts` |     12 |
 | `apps/cli/src/commands.ts`                          |     11 |
-| `apps/api/src/request-security.ts`                  |     10 |
 | `apps/worker/src/main.ts`                           |     10 |
+| `apps/api/src/request-security.ts`                  |      9 |
 | `packages/sdk/src/client.ts`                        |      8 |
 | `packages/contracts/src/operation-policy.ts`        |      7 |
 | `packages/infrastructure/src/migrations.ts`         |      7 |
@@ -88,15 +86,15 @@
 
 | Имя или таблица                                              | Файлов ядра |
 | ------------------------------------------------------------ | ----------: |
-| `packages/domain/src/artifact.ts#Principal`                  |          52 |
-| `packages/domain/src/artifact.ts#requireId`                  |          25 |
-| `packages/domain/src/retention.ts#retentionObject`           |          15 |
-| `packages/domain/src/artifact.ts#ArkvoryError`               |          10 |
-| `packages/domain/src/artifact.ts#MutationAccess`             |          10 |
-| `packages/domain/src/artifact.ts#requireRepository`          |           8 |
 | `packages/domain/src/artifact.ts#ArtifactDescriptor`         |           6 |
 | `packages/domain/src/artifact.ts#Upload`                     |           6 |
 | `packages/infrastructure/src/module-catalog.ts#AccessScopes` |           5 |
 | `arkvory_asset_revisions`                                    |           4 |
 | `arkvory_assets`                                             |           4 |
 | `arkvory_audit`                                              |           4 |
+| `arkvory_references`                                         |           4 |
+| `arkvory_packages`                                           |           3 |
+| `arkvory_storage_policies`                                   |           3 |
+| `arkvory_tree_indexes`                                       |           3 |
+| `packages/application/src/catalog.ts#ArtifactCatalog`        |           3 |
+| `packages/application/src/mirror-status.ts#MirrorStatus`     |           3 |
