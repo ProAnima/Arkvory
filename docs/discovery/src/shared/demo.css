@@ -1,0 +1,196 @@
+/* The mockup's own layer. Hatching at the angle of the brand mark sets it apart from the product. */
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--demo-height);
+  padding: 0 12px 0 0;
+  background: var(--pa-surface-4);
+  border-bottom: 1px solid var(--pa-line);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.demo-word {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 14px 0 52px;
+  background: repeating-linear-gradient(
+      var(--pa-slant-grad),
+      var(--pa-accent) 0 3px,
+      transparent 3px 8px
+    )
+    left / 42px 100% no-repeat;
+  font: 600 11px/1 var(--pa-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.demo-note {
+  overflow: hidden;
+  color: var(--pa-muted);
+  text-overflow: ellipsis;
+}
+.demo-role {
+  margin-left: auto;
+  color: var(--pa-muted);
+}
+.demo-role b {
+  color: var(--pa-ink);
+}
+.demo-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--pa-line-strong);
+  border-radius: var(--pa-radius-md);
+  background: none;
+  color: var(--pa-ink);
+  font: 500 12px/1 var(--pa-font-body);
+  cursor: pointer;
+}
+.demo-open:hover {
+  background: color-mix(in srgb, var(--pa-ink) 6%, transparent);
+}
+.demo-open:focus-visible,
+.demo-role-pick:focus-visible {
+  outline: 2px solid var(--pa-accent);
+  outline-offset: 2px;
+}
+
+.demo-panel {
+  position: fixed;
+  inset: var(--demo-height) 0 0 auto;
+  z-index: 25;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  width: 340px;
+  padding: 16px 20px 24px;
+  overflow-y: auto;
+  background: var(--pa-surface-1);
+  border-left: 1px solid var(--pa-line);
+}
+.mockup[data-panel] .pa-console {
+  margin-right: 340px;
+}
+.demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.demo-panel h2 {
+  margin: 0;
+  font: 600 16px/1.3 var(--pa-font-display);
+}
+.demo-panel h3 {
+  margin: 10px 0 0;
+  color: var(--pa-muted);
+  font: 500 12px/1.3 var(--pa-font-body);
+}
+.demo-roles {
+  display: grid;
+  gap: 4px;
+}
+.demo-role-pick {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--pa-line);
+  border-radius: var(--pa-radius-md);
+  background: none;
+  color: var(--pa-ink);
+  font: 400 13px/1.35 var(--pa-font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.demo-role-pick:hover {
+  border-color: var(--pa-line-strong);
+}
+.demo-role-pick[aria-pressed='true'] {
+  border-color: var(--pa-accent);
+  background: color-mix(in srgb, var(--pa-accent) 8%, transparent);
+}
+.demo-role-pick span {
+  color: var(--pa-muted);
+  font-size: 12px;
+}
+.demo-steps {
+  display: grid;
+  gap: 16px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.demo-step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+}
+.demo-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--pa-line-strong);
+  border-radius: 50%;
+  font: 500 11px/1 var(--pa-font-mono);
+}
+.demo-step[data-done] .demo-mark {
+  border-color: transparent;
+  background: var(--pa-accent);
+  color: var(--pa-on-accent);
+}
+.demo-step p {
+  margin: 2px 0 8px;
+  color: var(--pa-muted);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+/* A remark of the mockup inside the product: what the first version does not do, and controls
+   that only a presenter needs. */
+.demo-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 20px;
+  border-radius: var(--pa-radius-md);
+  background:
+    repeating-linear-gradient(var(--pa-slant-grad), var(--pa-accent) 0 2px, transparent 2px 5px)
+      left / 8px 100% no-repeat,
+    var(--pa-surface-4);
+  color: var(--pa-ink);
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .mockup[data-panel] .pa-console {
+    margin-right: 0;
+  }
+  .demo-panel {
+    box-shadow: var(--pa-elevation-3);
+  }
+}
+@media (max-width: 760px) {
+  .demo-note,
+  .demo-role {
+    display: none;
+  }
+  .demo-open {
+    margin-left: auto;
+  }
+  .demo-word::after {
+    content: ', данные выдуманы';
+    white-space: pre;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .demo-panel {
+    width: 100%;
+    border-left: 0;
+  }
+}
