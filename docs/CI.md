@@ -29,6 +29,8 @@
 | `large`                                                | ubuntu-24.04 + PostgreSQL 18.7, ×2         | `npm run gate -- large-full` / `large-multipart`                                                                     | push в main, `v*`, merge queue, schedule, ручной `large_transfers=true` |
 | `verdict`                                              | ubuntu-24.04                               | `node scripts/ci-verdict.mjs`                                                                                        | всегда                                                                  |
 
+Задания `check` и `verdict` забирают полную историю с тегами: гейт `commits` судит каждый коммит ([ADR 0105](adr/0105-protected-files.md)). `verdict` запускает его напрямую через Node.js, чтобы подмена команды в `package.json` его не отключила.
+
 Обязательны все lanes, кроме `large`. Итоговый `Arkvory merge gate` (verdict) запускается всегда и блокирует результат при missing/failed/cancelled/skipped любого обязательного job. Для push в main, `v*`, merge queue, расписания и ручного запуска с `large_transfers` он требует также оба сценария 5 GiB. Обычный pull request может пропустить только `large`.
 
 Сценарии 5 GiB: `large-full` (полная передача) и `large-multipart` (`--multipart --verified --traffic --managed`, убийство сервера на середине загрузки, resume, Range, SHA-256, RSS клиента/сервера). В check workflow они идут на двух независимых runner’ах. Release workflow их не повторяет: допуск требует успешных обоих заданий в запуске check.yml для того же коммита.
@@ -51,11 +53,11 @@ npm run release:local -- 1.2.3 --dry-run
 npm run release:local -- 1.2.3  # черновик релиза на GitHub
 ```
 
-| Lane           | Где                                                       | Гейты (verify)                                                                                                                      |
-| -------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `windows`      | хост, рабочее дерево; БД `npm run test:db:up`             | static, unit, security, integration, browser, deployment, deployment-containers, remote-openssh, native-package (+ 5 GiB в release) |
-| `linux`        | контейнер `scripts/ci/linux.Dockerfile` + PostgreSQL 18.7 | static, unit, integration, browser, deployment                                                                                      |
-| `linux-system` | одноразовый контейнер с systemd                           | native-package, deployment-services, native-install, deployment-stand                                                               |
+| Lane           | Где                                                       | Гейты (verify)                                                                                                                               |
+| -------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `windows`      | хост, рабочее дерево; БД `npm run test:db:up`             | commits, static, unit, security, integration, browser, deployment, deployment-containers, remote-openssh, native-package (+ 5 GiB в release) |
+| `linux`        | контейнер `scripts/ci/linux.Dockerfile` + PostgreSQL 18.7 | static, unit, integration, browser, deployment                                                                                               |
+| `linux-system` | одноразовый контейнер с systemd                           | native-package, deployment-services, native-install, deployment-stand                                                                        |
 
 Не выполняются локально (gap): Windows `deployment-services`, `native-install` и `windows-upgrade` — они ставят службы и пакет на машину; `deployment-nas` и `deployment-ha*` на обеих платформах (HA — гостевые ВМ KVM со своим ядром для DRBD) — монтирование SMB и NFS требует модулей ядра `cifs`, `nfs`, `nfsd` на хосте Docker, а гейты не загружают модули ядра на машине разработчика; Linux `deployment-containers` — Docker Desktop отдаёт файлы Windows без владельцев POSIX, поэтому bind mount с uid 1000 (vault Compose) на Linux-хосте ведёт себя иначе и проверяется только в GitHub Actions. Покрыты другим lane: Linux `security`, `remote-openssh`, оба сценария 5 GiB. Полнота плана проверяется `tests/local-ci.test.mjs`: новый гейт в config/gates.json без lane или явного объявления роняет unit-гейт.
 
