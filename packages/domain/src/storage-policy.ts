@@ -1,6 +1,5 @@
-import { ArkvoryError } from './artifact.js';
-import { fieldError, nestedFields, withField } from './errors.js';
-import { retentionObject, annotationRevision } from './retention.js';
+import { ArkvoryError, fieldError, nestedFields, withField } from './errors.js';
+import { retentionObject, annotationRevision } from './input-values.js';
 
 export interface StoragePolicy {
   enabled: boolean;

@@ -1,4 +1,4 @@
-import { idPattern, repositoryPattern as repositorySource } from './artifact.js';
+import { idPattern, repositoryPattern as repositorySource } from './identifiers.js';
 
 /**
  * OCI Distribution rules (ADR 0063), free of HTTP and storage. A registry name is

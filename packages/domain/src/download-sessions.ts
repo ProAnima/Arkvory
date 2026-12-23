@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 import type { DownloadSchedulePolicy } from './download-policy.js';
 import {
   downloadNoShowAfter,

@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 
 /** Priority classes, highest first (ADR 0076). */
 export const downloadClasses = ['interactive', 'release', 'bulk', 'background'] as const;

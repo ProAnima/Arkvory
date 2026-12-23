@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 import { validateManifestValues } from './manifest-values.js';
 import { MAX_OBJECT_BYTES, MAX_PART_BYTES, MAX_PARTS, PART_BYTES } from './object-size.js';
 

@@ -1,5 +1,5 @@
 import { ArkvoryError } from './errors.js';
-import type { Principal } from './artifact.js';
+import type { Principal } from './access.js';
 
 /**
  * The global administrator of this installation, by an account or a file key with the flag; a

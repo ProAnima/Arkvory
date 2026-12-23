@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 
 export interface SemVer {
   readonly core: readonly [bigint, bigint, bigint];

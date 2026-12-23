@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 import type { ServiceBinding } from './service-policy.js';
 export const administrationActions = [
   'service-account.read',

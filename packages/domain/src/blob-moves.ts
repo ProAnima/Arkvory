@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 import { STORAGE_BACKEND_ID } from './storage-placement.js';
 import type { BackendWriteState } from './storage-placement.js';
 

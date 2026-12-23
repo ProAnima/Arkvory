@@ -1,6 +1,7 @@
-import { ArkvoryError, requireRepository } from './artifact.js';
 import type { TokenScope } from './credentials.js';
+import { ArkvoryError } from './errors.js';
 import type { ErrorReasonOf } from './errors.js';
+import { requireRepository } from './identifiers.js';
 
 export function requireAccountName(value: unknown): string {
   if (typeof value !== 'string' || !/^[a-zA-Z0-9_.-]{3,64}$/.test(value))

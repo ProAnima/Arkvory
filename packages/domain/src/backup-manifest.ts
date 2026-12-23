@@ -1,4 +1,4 @@
-import { requireId } from './artifact.js';
+import { requireId } from './identifiers.js';
 import { MAX_OBJECT_BYTES } from './object-size.js';
 import { BackupFailure } from './backup.js';
 

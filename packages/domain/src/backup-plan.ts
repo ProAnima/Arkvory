@@ -1,6 +1,5 @@
-import { ArkvoryError } from './artifact.js';
-import type { Principal } from './artifact.js';
-import { MAX_ERROR_DETAILS } from './errors.js';
+import type { Principal } from './access.js';
+import { ArkvoryError, MAX_ERROR_DETAILS } from './errors.js';
 import type { DetailProblem, ErrorDetail } from './errors.js';
 import { validTimeZone } from './backup-schedule.js';
 import type { BackupSchedule } from './backup-schedule.js';

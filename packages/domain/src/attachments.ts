@@ -1,4 +1,6 @@
-import { ArkvoryError, parseDescriptor, requireId } from './artifact.js';
+import { parseDescriptor } from './artifact.js';
+import { ArkvoryError } from './errors.js';
+import { requireId } from './identifiers.js';
 
 export const attachmentKinds = ['manifest', 'sbom', 'signature', 'report', 'file'] as const;
 export interface BuildAttachment {

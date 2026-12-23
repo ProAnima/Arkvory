@@ -1,4 +1,4 @@
-import { ArkvoryError } from './artifact.js';
+import { ArkvoryError } from './errors.js';
 
 /** Validate persisted JSON without recursion or silently repairing the original manifest. */
 export function validateManifestValues(value: unknown): void {

@@ -1,5 +1,5 @@
-import { ArkvoryError } from './artifact.js';
-import { retentionObject } from './retention.js';
+import { ArkvoryError } from './errors.js';
+import { retentionObject } from './input-values.js';
 
 export interface CleanupPolicy {
   enabled: boolean;

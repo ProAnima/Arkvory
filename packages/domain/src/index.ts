@@ -1,5 +1,8 @@
 // Architecture scaffold. Public exports are added with the first use case.
+export * from './access.js';
 export * from './artifact.js';
+export * from './identifiers.js';
+export * from './input-values.js';
 export * from './lifecycle.js';
 export * from './object-size.js';
 export * from './promotion.js';
@@ -38,6 +41,7 @@ export * from './download-schedule.js';
 export * from './download-coverage.js';
 export * from './download-sessions.js';
 export {
+  ArkvoryError,
   errorCodes,
   errorReasons,
   detailProblems,
@@ -48,6 +52,7 @@ export {
   nestedFields,
 } from './errors.js';
 export type {
+  ErrorCode,
   ErrorReason,
   ErrorReasonOf,
   ErrorDetail,

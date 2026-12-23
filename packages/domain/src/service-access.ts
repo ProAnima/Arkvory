@@ -1,11 +1,7 @@
-import {
-  authorize,
-  ArkvoryError,
-  requireRepositoryGrant,
-  requireRepository,
-  requireWritable,
-} from './artifact.js';
-import type { Principal } from './artifact.js';
+import { authorize, requireRepositoryGrant, requireWritable } from './access.js';
+import type { Principal } from './access.js';
+import { ArkvoryError } from './errors.js';
+import { requireRepository } from './identifiers.js';
 
 import { serviceActions } from './service-policy.js';
 import type { ServiceAction, ServiceBinding } from './service-policy.js';

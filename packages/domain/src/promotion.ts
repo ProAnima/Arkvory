@@ -1,5 +1,5 @@
-import { ArkvoryError, requireRepository } from './artifact.js';
-import { fieldError, withField } from './errors.js';
+import { ArkvoryError, fieldError, withField } from './errors.js';
+import { requireRepository } from './identifiers.js';
 
 export const MAX_STAGES = 16;
 export type PromotionMode = 'copy' | 'move';

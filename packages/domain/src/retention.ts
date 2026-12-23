@@ -1,4 +1,6 @@
-import { ArkvoryError, requireId } from './artifact.js';
+import { ArkvoryError } from './errors.js';
+import { requireId } from './identifiers.js';
+import { annotationRevision, retentionObject } from './input-values.js';
 
 export interface RetentionCriteria {
   publishedBefore: string;
@@ -7,14 +9,6 @@ export interface RetentionCriteria {
 export interface DeletionSelection {
   id: string;
   expectedAnnotationRevision: number;
-}
-export function retentionObject(value: unknown, keys: readonly string[]): Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value))
-    throw new ArkvoryError('invalid_input', 'Object required');
-  const row = Object.fromEntries(Object.entries(value));
-  if (Object.keys(row).some((key) => !keys.includes(key)))
-    throw new ArkvoryError('invalid_input', 'Unknown retention property');
-  return row;
 }
 export function parseRetentionCriteria(value: unknown, now: string): RetentionCriteria {
   const row = retentionObject(value, ['publishedBefore', 'protectedLabels']);
@@ -44,11 +38,6 @@ export function parseRetentionCriteria(value: unknown, now: string): RetentionCr
   if (new Set(checked).size !== checked.length)
     throw new ArkvoryError('invalid_input', 'Duplicate protected label');
   return { publishedBefore: before, protectedLabels: checked };
-}
-export function annotationRevision(value: unknown): number {
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0 || value > 2147483647)
-    throw new ArkvoryError('invalid_input', 'Expected annotation revision required');
-  return value;
 }
 export function parseDeletionSelection(value: unknown): readonly DeletionSelection[] {
   if (!Array.isArray(value) || value.length < 1 || value.length > 100)

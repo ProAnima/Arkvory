@@ -1,9 +1,5 @@
-import type { ManagedCredential, ServiceAction } from './service-policy.js';
-import { MAX_OBJECT_BYTES } from './object-size.js';
-import type { CredentialKind, TokenScope } from './credentials.js';
 import { ArkvoryError } from './errors.js';
-export { ArkvoryError } from './errors.js';
-export type { ErrorCode } from './errors.js';
+import { MAX_OBJECT_BYTES } from './object-size.js';
 
 export interface ArtifactDescriptor {
   readonly name: string;
@@ -30,21 +26,6 @@ export interface Upload {
   readonly partsBackend?: string;
   /** Multipart segment size chosen at creation; whole-file uploads ignore it. */
   readonly partBytes?: number;
-}
-
-export const repositoryPattern = '^[a-z0-9][a-z0-9_-]{0,63}$';
-export const idPattern = '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$';
-
-export function requireRepository(value: string): string {
-  if (!new RegExp(repositoryPattern).test(value))
-    throw new ArkvoryError('invalid_input', 'Invalid repository');
-  return value;
-}
-
-export function requireId(value: string): string {
-  if (!new RegExp(idPattern).test(value))
-    throw new ArkvoryError('invalid_input', 'Invalid upload identifier');
-  return value;
 }
 
 function record(value: unknown): Record<string, unknown> {
@@ -125,76 +106,4 @@ export function descriptorWire(descriptor: ArtifactDescriptor): Record<string, u
 
 export function sameDescriptor(left: ArtifactDescriptor, right: ArtifactDescriptor): boolean {
   return JSON.stringify(descriptorWire(left)) === JSON.stringify(descriptorWire(right));
-}
-
-export interface Principal {
-  /** Every producer declares how the caller authenticated; policies must not guess from IDs. */
-  readonly credential: CredentialKind;
-  /** Present only for personal tokens; grants are already narrowed to this scope. */
-  readonly tokenScope?: TokenScope;
-  readonly managed?: ManagedCredential;
-  readonly serviceAdministrator?: boolean;
-  readonly id: string;
-  readonly repositories: readonly string[];
-  readonly permissions: readonly ('read' | 'write')[];
-  readonly grants?: readonly {
-    readonly repository: string;
-    readonly permissions: readonly ('read' | 'write')[];
-  }[];
-  readonly administrator?: boolean;
-  /**
-   * Correlation ID of the request (or job) this principal was resolved for. Set only by a
-   * composition root; authorization never reads it. Audit and job adapters persist it.
-   */
-  readonly requestId?: string;
-  /**
-   * Mirrored repositories of this installation (ADR 0058), set by the API composition root for
-   * every request: changes there come only from synchronization, whatever the grants say.
-   */
-  readonly readOnlyRepositories?: readonly string[];
-}
-
-/** A mirrored repository refuses changes with a distinct reason instead of a missing grant. */
-export function requireWritable(principal: Principal, repository: string): void {
-  if (principal.readOnlyRepositories?.includes(repository))
-    throw new ArkvoryError('conflict', 'This repository is a read-only mirror', {
-      reason: 'mirror_read_only',
-    });
-}
-
-export function authorize(
-  principal: Principal,
-  repository: string,
-  permission: 'read' | 'write',
-): void {
-  if (principal.managed)
-    throw new ArkvoryError('forbidden', 'Explicit service action required', {
-      reason: 'permission_missing',
-    });
-  requireRepositoryGrant(principal, repository, permission);
-  if (permission === 'write') requireWritable(principal, repository);
-}
-
-/** The repository grant alone, for a reading action that legacy credentials hold by `write`. */
-export function requireRepositoryGrant(
-  principal: Principal,
-  repository: string,
-  permission: 'read' | 'write',
-): void {
-  requireRepository(repository);
-  const allowed = principal.grants
-    ? principal.grants.some(
-        (grant) => grant.repository === repository && grant.permissions.includes(permission),
-      )
-    : principal.repositories.includes(repository) && principal.permissions.includes(permission);
-  if (!allowed)
-    throw new ArkvoryError('forbidden', 'Repository access denied', {
-      reason: 'permission_missing',
-    });
-}
-
-export interface MutationAccess {
-  readonly principal: Principal;
-  readonly repository: string;
-  readonly actions: readonly ServiceAction[];
 }
