@@ -140,6 +140,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # The gate `commits` reads every commit since the start of its rules, and the release tags.
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
@@ -683,6 +685,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # The gate `commits` reads every commit since the start of its rules, and the release tags.
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
@@ -691,3 +695,8 @@ jobs:
           ARKVORY_CI_NEEDS: ${{ toJSON(needs) }}
           ARKVORY_RELEASE_REQUIRED: ${{ github.event_name == 'push' || github.event_name == 'merge_group' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.large_transfers) }}
         run: node scripts/ci-verdict.mjs
+      # Started directly: package.json defines what `npm run gate` means, and a commit that changes
+      # it could switch off every gate above.
+      - name: Judge the commits without npm
+        if: ${{ always() }}
+        run: node scripts/check-commits.mjs

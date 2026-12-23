@@ -1,7 +1,8 @@
 {
   "profiles": {
-    "quick": ["static", "unit"],
+    "quick": ["commits", "static", "unit"],
     "verify": [
+      "commits",
       "static",
       "unit",
       "security",
@@ -25,6 +26,7 @@
       "module-data-scan"
     ],
     "release": [
+      "commits",
       "static",
       "unit",
       "security",
@@ -52,6 +54,16 @@
     "large": ["large-full", "large-multipart"]
   },
   "tasks": {
+    "commits": {
+      "needs": [],
+      "timeoutSeconds": 120,
+      "commands": [
+        {
+          "script": "scripts/check-commits.mjs",
+          "args": []
+        }
+      ]
+    },
     "static": {
       "needs": ["policy"],
       "timeoutSeconds": 600,
@@ -281,6 +293,7 @@
     "tests/watchdog-child.mjs"
   ],
   "mergeTasks": [
+    "commits",
     "static",
     "unit",
     "security",

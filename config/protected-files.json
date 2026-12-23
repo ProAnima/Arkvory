@@ -1,0 +1,144 @@
+{
+  "since": "67d5104735ab02ee43abe540f39d32fa0cce1af9",
+  "separate": [
+    {
+      "name": "gates",
+      "what": "gates, their limits, policies and the tests of both",
+      "paths": [
+        "config/**",
+        "scripts/gates.mjs",
+        "scripts/gates/**",
+        "scripts/policy/**",
+        "scripts/check-*.mjs",
+        "scripts/ci-report.mjs",
+        "scripts/ci-verdict.mjs",
+        "scripts/ci/*.mjs",
+        ".dependency-cruiser.cjs",
+        "eslint.config.mjs",
+        "prettier.config.mjs",
+        ".prettierignore",
+        "tsconfig.base.json",
+        "tsconfig.json",
+        "package.json#scripts",
+        ".npmrc",
+        "tests/governance.test.mjs",
+        "tests/gate-coverage.test.mjs",
+        "tests/protected-files.test.mjs",
+        "tests/decisions.test.mjs",
+        "tests/blob-path-policy.test.mjs",
+        "tests/pages-policy.test.mjs",
+        "tests/release-policy.test.mjs",
+        "tests/ci-native-lanes.test.mjs",
+        "tests/ci-performance.test.mjs",
+        "tests/local-ci.test.mjs"
+      ]
+    },
+    {
+      "name": "ci",
+      "what": "CI workflows",
+      "paths": [".github/workflows/**"]
+    },
+    {
+      "name": "delivery",
+      "what": "admission, signature and content checks of a release and of modules",
+      "paths": [
+        "scripts/release-admission.mjs",
+        "scripts/release-signing.mjs",
+        "scripts/release-inventory.mjs",
+        "scripts/release-files.mjs",
+        "scripts/native-files.mjs",
+        "scripts/verify-installers.mjs",
+        "scripts/publish-release.mjs",
+        "scripts/module-signing.mjs",
+        "packages/signing/src/**",
+        "apps/deploy/src/release-signature.ts",
+        "apps/deploy/src/release-keys.ts",
+        "tests/release-admission.test.mjs",
+        "tests/release-signing.test.mjs",
+        "tests/signing.test.mjs",
+        "tests/module-signing-reproducible.test.mjs"
+      ]
+    },
+    {
+      "name": "licence",
+      "what": "licence terms and the copies the installers show",
+      "paths": [
+        "LICENSE.md",
+        "LICENSE.ru.md",
+        "NOTICE.md",
+        "deploy/legal/**",
+        "tests/installer-license.test.mjs"
+      ]
+    }
+  ],
+  "explained": [
+    {
+      "name": "snapshots",
+      "what": "recorded behaviour of the product and the tests that compare with it",
+      "paths": [
+        "tests/fixtures/**",
+        "tests/baseline.mjs",
+        "tests/command-baseline.test.mjs",
+        "tests/module-baseline.test.mjs",
+        "tests/first-start.test.mjs",
+        "tests/integration/first-start.test.mjs",
+        "tests/migration-baseline.test.mjs",
+        "tests/integration/server-baseline.test.mjs",
+        "tests/integration/server-rights.test.mjs",
+        "packages/extension-api/api-report.d.ts",
+        "scripts/extension-api-report.mjs",
+        "tests/extension-api-report.test.mjs"
+      ]
+    },
+    {
+      "name": "contracts",
+      "what": "contract tests: public API, SDK, errors, ports, extensions, migrations",
+      "paths": [
+        "tests/contracts/**",
+        "packages/extension-testkit/src/**",
+        "tests/api-contract.test.mjs",
+        "tests/integration/api-contract.test.mjs",
+        "tests/sdk-compatibility.test.mjs",
+        "tests/error-contract.test.mjs",
+        "tests/integration/error-contract.test.mjs",
+        "tests/integration/licence-contract.test.mjs",
+        "tests/integration/migration-upgrade.test.mjs"
+      ]
+    },
+    {
+      "name": "pins",
+      "what": "addresses and digests of foreign programs inside the installers",
+      "paths": [
+        "scripts/native-dependencies.mjs",
+        "deploy/node-runtime.json",
+        "deploy/proanima-setup.json"
+      ]
+    }
+  ],
+  "frozen": ["tests/fixtures/migrations.json"],
+  "neutral": [
+    "**/*.md",
+    "docs/**",
+    "wiki/**",
+    "branding/**",
+    "tests/**",
+    ".github/**",
+    ".editorconfig",
+    ".env.example",
+    ".env.test.example",
+    ".gitattributes",
+    ".gitignore",
+    ".nvmrc",
+    "compose.test.yml",
+    "package.json",
+    "package-lock.json",
+    "scripts/adr.mjs",
+    "scripts/brand-*.mjs",
+    "scripts/build-brand.mjs",
+    "scripts/render-brand.ps1",
+    "scripts/ci/linux.Dockerfile",
+    "scripts/wiki.mjs",
+    "scripts/wiki/**"
+  ],
+  "accepted": []
+}

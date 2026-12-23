@@ -9,6 +9,7 @@ export const lanes = {
     environment: 'windows-host',
     platform: 'win32',
     verify: [
+      'commits',
       'static',
       'unit',
       'security',
@@ -161,6 +162,13 @@ export const notExecuted = [
     platform: 'linux',
     kind: 'covered',
     reason: 'The SSH client is the same JavaScript; the Windows lane runs it against Linux hosts',
+  },
+  {
+    // With --allow-dirty this lane tests a snapshot commit, which mixes whatever is in progress.
+    gate: 'commits',
+    platform: 'linux',
+    kind: 'covered',
+    reason: 'The history does not depend on the platform; the Windows lane checks its commits',
   },
   {
     gate: 'docs',

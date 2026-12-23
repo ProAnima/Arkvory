@@ -88,6 +88,7 @@ export function inspectWorkflow(text, registry) {
       errors.push('Required workflows must not silently skip changed paths');
   errors.push(...inspectRunnerImages(jobs));
   errors.push(...inspectVerdictWiring(jobs));
+  errors.push(...inspectHistoryCheck(jobs));
   errors.push(...inspectLargeMatrix(jobs.large));
   if (registry) errors.push(...inspectCoverage(jobs, registry));
   return errors;
@@ -144,6 +145,25 @@ function inspectLargeMatrix(job) {
   )
     return ['Large transfer matrix must execute both scenarios on independent runners'];
   return [];
+}
+
+/** The gate `commits` needs the whole history, and one start that package.json cannot redirect. */
+function inspectHistoryCheck(jobs) {
+  const errors = [];
+  for (const name of ['check', 'verdict'])
+    if (
+      !jobs[name]?.steps?.some(
+        (s) => s.uses?.startsWith('actions/checkout@') && s.with?.['fetch-depth'] === 0,
+      )
+    )
+      errors.push(`CI ${name} must check out the whole history (fetch-depth: 0)`);
+  if (
+    !jobs.verdict?.steps?.some(
+      (s) => s.run === 'node scripts/check-commits.mjs' && s.if === '${{ always() }}',
+    )
+  )
+    errors.push('CI verdict must judge the commits directly with node scripts/check-commits.mjs');
+  return errors;
 }
 
 function inspectVerdictWiring(jobs) {
