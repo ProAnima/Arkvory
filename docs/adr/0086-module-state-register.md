@@ -1,3 +1,17 @@
+---
+id: '0086'
+status: proposed
+date: 2026-10-20
+owner: Ian Panaev
+affects:
+  - apps/backup
+  - packages/extension-api
+  - packages/extension-testkit
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0086. Атомарное служебное состояние модулей
 
 Статус: proposed, реализация в отдельном PR. Дата: 2026-10-20. Owner: Ian Panaev.

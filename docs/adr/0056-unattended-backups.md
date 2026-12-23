@@ -1,3 +1,23 @@
+---
+id: '0056'
+status: accepted
+date: 2026-10-02
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/backup
+  - apps/cli
+  - apps/web
+  - deploy/monitoring
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0056. Резервные копии без участия оператора: агент, расписание, retention и API (B2)
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-02. Продолжает [ADR 0054](0054-built-in-backup-vault.md) (vault, capture, verify, restore B1) и протокол [ADR 0037](0037-consistent-backup-and-recovery.md). Интерфейс консоли и регистрация службы установщиками — следующие инкременты на этом контракте.

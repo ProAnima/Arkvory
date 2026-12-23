@@ -1,3 +1,19 @@
+---
+id: '0006'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0006 — История файлов и восстановление
 
 Статус: accepted. Дата: 2026-09-22.

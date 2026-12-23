@@ -1,3 +1,15 @@
+---
+id: '0043'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/worker
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0043: подтверждение объектных сессий и completion lease
 
 Статус: принято. Дополняет ADR 0042; не вводит кластерную репликацию.

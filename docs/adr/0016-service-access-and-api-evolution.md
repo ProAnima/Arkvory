@@ -1,3 +1,19 @@
+---
+id: '0016'
+status: proposed
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: partial
+---
+
 # ADR 0016: права сервисных ключей и развитие API
 
 Статус: proposed. Дата: 2026-09-24.

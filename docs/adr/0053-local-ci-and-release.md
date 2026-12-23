@@ -1,3 +1,14 @@
+---
+id: '0053'
+status: accepted
+date: 2026-10-01
+owner: Ian Panaev
+affects:
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # 0053. Локальный конвейер проверок и выпуск черновика релиза с машины сопровождающего
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-01. Дополняет [ADR 0027](0027-executable-engineering-gates.md), [ADR 0031](0031-release-installation-and-supervision.md) и [ADR 0050](0050-windows-compose-engine-user.md).

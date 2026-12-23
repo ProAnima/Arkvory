@@ -1,3 +1,23 @@
+---
+id: '0076'
+status: proposed
+date: 2026-10-14
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes:
+  - id: '0007'
+    part: отказ при долгом Retry-After
+implemented: partial
+---
+
 # 0076. Планировщик скачиваний: сессии, очередь, приоритеты и окна
 
 Статус: proposed (этапы 1, 2а, 2б и часть этапа 3 реализованы). Owner: Ian Panaev. Дата: 2026-10-14.

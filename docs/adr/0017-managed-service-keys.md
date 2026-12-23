@@ -1,3 +1,20 @@
+---
+id: '0017'
+status: accepted
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0017: первый профиль управляемых сервисных ключей
 
 Статус: accepted. Дата: 2026-09-24.

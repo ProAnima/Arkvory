@@ -1,3 +1,22 @@
+---
+id: '0026'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # ADR 0026: политики последних N, квоты и диагностика
 
 Статус: принято. Дата: 2026-09-25.

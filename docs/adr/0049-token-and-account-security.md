@@ -1,3 +1,22 @@
+---
+id: '0049'
+status: accepted
+date: 2026-10-01
+owner: unknown
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes:
+  - id: '0011'
+    part: блокировка входа и общий допуск проверки паролей
+implemented: full
+---
+
 # 0049. Безопасность персональных токенов, входа и журнал identity-событий
 
 Статус: accepted. Дата: 2026-10-01.

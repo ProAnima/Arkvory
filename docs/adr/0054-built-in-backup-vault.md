@@ -1,3 +1,20 @@
+---
+id: '0054'
+status: accepted
+date: 2026-10-02
+owner: Ian Panaev
+affects:
+  - apps/backup
+  - apps/worker
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes:
+  - id: '0037'
+    part: выбор движка
+implemented: full
+---
+
 # 0054. Встроенный vault резервных копий и восстановление в пустую цель (B1)
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-02. Принимает протокол [ADR 0037](0037-consistent-backup-and-recovery.md) для этапа B1 и заменяет его выбор движка. Дополняет [ADR 0035](0035-online-cleanup.md) и [ADR 0043](0043-operation-session-protection.md).

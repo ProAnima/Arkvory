@@ -1,3 +1,17 @@
+---
+id: '0023'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/application
+  - packages/contracts
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0023: области API и каталог применимых операций
 
 Статус: принято, 2026-09-25.

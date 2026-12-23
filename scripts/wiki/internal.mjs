@@ -2,6 +2,7 @@
 // shows a copy of them for search and reading, with links between them kept working.
 import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, posix } from 'node:path';
+import { splitHeader } from '../policy/decisions.mjs';
 import { root, wiki, write, REPOSITORY, INTERNAL_ID } from './site.mjs';
 
 /** Dated audits and reviews are records of a moment, not documents to read on the site. */
@@ -22,6 +23,20 @@ function rewriteLink(target, from, copied) {
 
 const titleOf = (text, fallback) => /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? fallback;
 
+/**
+ * A document as a page of the site. The header of an ADR stays in the repository: under the
+ * page's own front matter VitePress would show its fields as one large heading.
+ */
+export function internalPage(source, text, copied) {
+  const { body } = splitHeader(text);
+  const linked = body.replace(
+    /\]\(([^)\s]+)\)/g,
+    (_, link) => `](${rewriteLink(link, source, copied)})`,
+  );
+  const title = titleOf(body, posix.basename(source, '.md'));
+  return `---\ntitle: ${JSON.stringify(title)}\n---\n\n${linked}`;
+}
+
 /** Copies docs/ into wiki/internal/ and writes its index; returns the number of documents. */
 export function internalSection() {
   const target = join(wiki, INTERNAL_ID);
@@ -41,15 +56,8 @@ export function internalSection() {
       source.replace(/^docs\//, `${INTERNAL_ID}/`).replace(/\/README\.md$/, '/index.md'),
     ]),
   );
-  for (const [source, page] of copied) {
-    const text = readFileSync(join(root, source), 'utf8');
-    const body = text.replace(
-      /\]\(([^)\s]+)\)/g,
-      (_, link) => `](${rewriteLink(link, source, copied)})`,
-    );
-    const title = titleOf(text, posix.basename(source, '.md'));
-    write(join(wiki, page), `---\ntitle: ${JSON.stringify(title)}\n---\n\n${body}`);
-  }
+  for (const [source, page] of copied)
+    write(join(wiki, page), internalPage(source, readFileSync(join(root, source), 'utf8'), copied));
   const listed = [...copied]
     .filter(([source]) => !source.startsWith('docs/adr/') || source.endsWith('README.md'))
     .map(([source, page]) => {

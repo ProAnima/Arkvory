@@ -1,3 +1,20 @@
+---
+id: '0048'
+status: accepted
+date: 2026-10-01
+owner: unknown
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/worker
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0048. Эксплуатационная наблюдаемость, классы ошибок и graceful drain
 
 Статус: accepted. Дата: 2026-10-01.

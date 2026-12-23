@@ -1,3 +1,15 @@
+---
+id: '0029'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0029 — Время жизни upload и точное завершение чтения
 
 Статус: принято. Дата: 2026-09-25.

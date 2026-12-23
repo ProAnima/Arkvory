@@ -1,3 +1,17 @@
+---
+id: '0088'
+status: proposed
+date: 2026-10-21
+owner: unknown
+affects:
+  - apps/api
+  - apps/worker
+  - packages/extension-api
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0088. Лимит логических байтов хранилища
 
 Хранилище может задать `logicalByteLimit(): string | null`: канонический uint64

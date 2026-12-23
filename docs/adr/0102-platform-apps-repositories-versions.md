@@ -1,3 +1,16 @@
+---
+id: '0102'
+status: proposed
+date: 2026-12-23
+owner: Ian Panaev
+affects:
+  - apps
+  - config
+  - packages
+supersedes: []
+implemented: none
+---
+
 # 0102. Платформа Arkvory: приложения, репозитории и версии
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-12-23. Дополняет [ADR 0100](0100-drive-media-profiles.md) (состав установки) и опирается на [ADR 0079](0079-extension-modules.md) и [0083](0083-core-extension-points.md) (контракт модулей), [ADR 0096](0096-installation-integrity.md) (проверка поставки). Кода по этому решению ещё нет.

@@ -1,3 +1,14 @@
+---
+id: '0030'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+supersedes: []
+implemented: full
+---
+
 # ADR 0030 — Завершение декомпозиции сборки API
 
 Статус: принято. Дата: 2026-09-25.

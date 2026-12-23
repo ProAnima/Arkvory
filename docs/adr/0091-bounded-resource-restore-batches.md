@@ -1,3 +1,14 @@
+---
+id: '0091'
+status: proposed
+date: 2026-10-23
+owner: unknown
+affects:
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0091. Ограниченные группы восстановления каталога ресурсов
 
 Статус: реализация и приёмка. Дата: 2026-10-23.

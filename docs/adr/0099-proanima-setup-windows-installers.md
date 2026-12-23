@@ -1,3 +1,22 @@
+---
+id: '0099'
+status: accepted
+date: 2026-12-21
+owner: unknown
+affects:
+  - .github/workflows
+  - apps/deploy
+  - deploy/client
+  - deploy/launcher
+  - deploy/legal
+  - deploy/native
+  - scripts
+supersedes:
+  - id: '0033'
+    part: Inno Setup и мастер Windows
+implemented: full
+---
+
 # 0099. Установщики Windows на ProAnima Setup
 
 Статус: принято. Дата: 2026-12-21. Заменяет часть [ADR 0033](0033-native-installers-and-guided-setup.md) про Inno Setup и мастер Windows. Продолжает [ADR 0098](0098-first-owner-setup-code.md): код установки владельцу выдаёт шаг установщика.

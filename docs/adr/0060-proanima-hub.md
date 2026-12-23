@@ -1,3 +1,22 @@
+---
+id: '0060'
+status: accepted
+date: 2026-10-03
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - packages/contracts
+  - packages/sdk
+  - packages/signing
+  - scripts
+supersedes: []
+superseded_by:
+  - '0092'
+implemented: full
+---
+
 # 0060. Хаб ProAnimaStudio: одобрение обновлений, подпись релизов, статистика и обратная связь
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-03. Дополняет [ADR 0038](0038-update-notifications-and-control.md) (источник обновлений) и [ADR 0059](0059-schema-updates-behind-verified-backup.md).

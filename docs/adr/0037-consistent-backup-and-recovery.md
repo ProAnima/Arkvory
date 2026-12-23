@@ -1,3 +1,19 @@
+---
+id: '0037'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/backup
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+superseded_by:
+  - '0054'
+implemented: partial
+---
+
 # 0037 — Согласованные копии и независимое восстановление
 
 Дата: 2026-09-26. Статус: **протокол принят для B1** (2026-10-02); выбор движка заменён [ADR 0054](0054-built-in-backup-vault.md): встроенный файловый vault, логический экспорт вместо pg_dump, без шифрования в B1. Агент, расписание, retention и backup API приняты в [ADR 0056](0056-unattended-backups.md) (B2). Остальные части (шифрование, recovery kit, S3, cutover) остаются проектом. Владелец: Ian Panaev.

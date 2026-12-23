@@ -1,3 +1,22 @@
+---
+id: '0011'
+status: accepted
+date: 2026-09-23
+owner: unknown
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+superseded_by:
+  - '0049'
+implemented: full
+---
+
 # ADR 0011: учётные записи, группы доступа и каталог пакетов
 
 Статус: accepted. Дата: 2026-09-23.

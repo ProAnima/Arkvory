@@ -1,3 +1,22 @@
+---
+id: '0061'
+status: accepted
+date: 2026-10-03
+owner: Ian Panaev
+affects:
+  - LICENSE.md
+  - LICENSE.ru.md
+  - NOTICE.md
+  - deploy/client
+  - deploy/legal
+  - deploy/native
+  - scripts
+supersedes:
+  - id: '0003'
+    part: модель лицензирования
+implemented: full
+---
+
 # 0061. Бесплатная лицензия с открытым для чтения кодом
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-03. Заменяет модель лицензирования [ADR 0003](0003-brand-ownership-and-distribution.md) (проприетарный код, права только по договору); бренд и правообладатель из ADR 0003 не меняются.

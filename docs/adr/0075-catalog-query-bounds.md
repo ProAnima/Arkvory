@@ -1,3 +1,16 @@
+---
+id: '0075'
+status: accepted
+date: 2026-10-11
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0075. Границы запросов каталога
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-11.

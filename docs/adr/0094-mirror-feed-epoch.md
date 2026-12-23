@@ -1,3 +1,21 @@
+---
+id: '0094'
+status: accepted
+date: 2026-12-16
+owner: unknown
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0094. Поколение ленты зеркала и достоверность состояния
 
 Принято 16 декабря 2026 года. Дополняет [ADR 0058](0058-pull-mirrors.md) и использует поколение установки из [ADR 0080](0080-event-integrations.md).

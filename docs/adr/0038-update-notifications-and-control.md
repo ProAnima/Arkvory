@@ -1,3 +1,21 @@
+---
+id: '0038'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - deploy
+  - packages/contracts
+  - packages/sdk
+supersedes: []
+superseded_by:
+  - '0059'
+implemented: full
+---
+
 # ADR 0038: уведомления и ограниченное управление обновлением
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-09-26.

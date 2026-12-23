@@ -1,3 +1,20 @@
+---
+id: '0035'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0035: физическая очистка при работающем сервисе
 
 Статус: принят. Дата: 2026-09-25. Owner: Ian Panaev.

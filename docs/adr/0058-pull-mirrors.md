@@ -1,3 +1,25 @@
+---
+id: '0058'
+status: accepted
+date: 2026-10-02
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - apps/web
+  - apps/worker
+  - deploy/monitoring
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes:
+  - id: '0044'
+    part: mirror-профиль
+implemented: full
+---
+
 # 0058. Зеркала репозиториев: свой каталог, забор по публичному API
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-02. Заменяет mirror-профиль [ADR 0044](0044-replication-profiles-and-control.md) (синхронный HA-профиль ADR 0044 остаётся отдельной темой).

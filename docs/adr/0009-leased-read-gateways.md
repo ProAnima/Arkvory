@@ -1,3 +1,16 @@
+---
+id: '0009'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/contracts
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0009: шлюзы чтения и конечные leases фиксированных долей
 
 Статус: accepted. Дата: 2026-09-22.

@@ -1,3 +1,15 @@
+---
+id: '0018'
+status: accepted
+date: 2026-09-24
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/contracts
+supersedes: []
+implemented: full
+---
+
 # ADR 0018: проверяемая инвентаризация API
 
 Статус: accepted. Дата: 2026-09-24.

@@ -1,3 +1,14 @@
+---
+id: '0014'
+status: accepted
+date: 2026-09-23
+owner: unknown
+affects:
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # ADR 0014: индексы страниц каталога без длительной блокировки записи
 
 Статус: accepted. Дата: 2026-09-23.

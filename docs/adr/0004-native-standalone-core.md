@@ -1,3 +1,18 @@
+---
+id: '0004'
+status: accepted
+date: 2026-09-22
+owner: Ian Panaev
+affects:
+  - apps/api
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0004 — Первое исполняемое ядро и границы standalone
 
 Статус: accepted. Дата: 2026-09-22.

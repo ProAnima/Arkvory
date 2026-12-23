@@ -1,3 +1,20 @@
+---
+id: '0025'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # ADR 0025: явное удаление и проверяемый retention
 
 Статус: принято.

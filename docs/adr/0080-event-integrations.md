@@ -1,3 +1,22 @@
+---
+id: '0080'
+status: proposed
+date: 2026-10-17
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - apps/worker
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: partial
+---
+
 # 0080. События для внешних систем
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-10-17. Входит в бесплатное ядро ([ADR 0078](0078-open-core-modules-and-licenses.md)): чтение событий, подписки и вебхуки не зависят от лицензии и модулей. Решение меняет публичный контракт (`/api/v1`, OpenAPI, SDK, CLI), добавляет таблицу событий с собственной политикой хранения и расширяет исходящую границу доверия [ADR 0069](0069-webhooks-over-change-feed.md). До решения владельца код не пишется. Связано с [ADR 0058](0058-pull-mirrors.md), [ADR 0077](0077-fleet-console.md), [ADR 0079](0079-extension-modules.md), планом этапа D [API_EVOLUTION](../API_EVOLUTION.md).

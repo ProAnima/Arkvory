@@ -1,3 +1,21 @@
+---
+id: '0031'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/backup
+  - apps/cli
+  - apps/deploy
+  - apps/worker
+  - deploy
+  - packages/resolution
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # ADR 0031: автономная установка и обновление стабильными релизами
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-09-25.

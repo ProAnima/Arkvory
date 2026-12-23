@@ -1,3 +1,26 @@
+---
+id: '0079'
+status: proposed
+date: 2026-10-17
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/backup
+  - apps/cli
+  - apps/deploy
+  - apps/web
+  - apps/worker
+  - packages/contracts
+  - packages/extension-api
+  - packages/extension-testkit
+  - packages/infrastructure
+  - packages/resolution
+  - packages/sdk
+  - packages/signing
+supersedes: []
+implemented: partial
+---
+
 # 0079. API расширений и модули
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-10-17. Решение меняет границы пакетов ([AGENTS.md](../../AGENTS.md), «Обязательные границы», п. 8), способ сборки composition roots ([ADR 0030](0030-api-server-composition.md)) и вводит публичный semver-контракт для модулей вне репозитория. Модель поставки, подписи и лицензии задаёт [ADR 0078](0078-open-core-modules-and-licenses.md). До решения владельца код не пишется. Связано с [ADR 0018](0018-executable-api-inventory.md), [ADR 0027](0027-executable-engineering-gates.md), [ADR 0035](0035-online-cleanup.md), [ADR 0054](0054-built-in-backup-vault.md), [ADR 0058](0058-pull-mirrors.md), [ADR 0059](0059-schema-updates-behind-verified-backup.md), [ADR 0071](0071-s3-backup-vault.md), [ADR 0080](0080-event-integrations.md), [ADR 0081](0081-mcp-and-agent-skill.md).

@@ -1,3 +1,21 @@
+---
+id: '0047'
+status: accepted
+date: 2026-09-30
+owner: unknown
+affects:
+  - apps/api
+  - apps/cli
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0047. Продвижение артефактов: стадии и перенос между репозиториями
 
 Статус: accepted. Дата: 2026-09-30.

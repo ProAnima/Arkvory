@@ -1,3 +1,18 @@
+---
+id: '0027'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - .dependency-cruiser.cjs
+  - .github/workflows
+  - config
+  - eslint.config.mjs
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # ADR 0027: исполняемые архитектурные правила и тестовые гейты
 
 Дата: 2026-09-25. Статус: принято.

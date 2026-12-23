@@ -1,3 +1,18 @@
+---
+id: '0065'
+status: accepted
+date: 2026-10-04
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/worker
+  - packages/application
+  - packages/domain
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0065. Git LFS с блокировками поверх артефактов
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-04. Второй протокол рядом с `/api/v1` после реестра образов ([ADR 0063](0063-oci-registry.md)); хранение и права — прежние.

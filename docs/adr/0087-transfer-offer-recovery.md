@@ -1,3 +1,15 @@
+---
+id: '0087'
+status: accepted
+date: 2026-10-21
+owner: unknown
+affects:
+  - apps/api
+  - packages/extension-api
+supersedes: []
+implemented: full
+---
+
 # ADR 0087 — Восстановление предложения передачи
 
 Статус: принято. Дата: 2026-10-21.

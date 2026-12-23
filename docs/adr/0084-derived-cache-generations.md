@@ -1,3 +1,15 @@
+---
+id: '0084'
+status: proposed
+date: 2026-10-19
+owner: Ian Panaev
+affects:
+  - packages/extension-api
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0084. Поколения производного кеша модулей
 
 Статус: proposed; реализация в отдельном PR, принятие и результаты проверок

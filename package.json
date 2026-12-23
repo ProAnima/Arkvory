@@ -44,6 +44,7 @@
     "test:browser": "node --env-file-if-exists=.env.test scripts/gates.mjs browser",
     "test:browser:install": "node node_modules/playwright/cli.js install --with-deps chromium",
     "policy:check": "node scripts/check-policy.mjs",
+    "adr": "node scripts/adr.mjs",
     "test:db:up": "docker compose -f compose.test.yml up -d --wait",
     "test:db:stop": "docker compose -f compose.test.yml stop",
     "brand:generate": "node scripts/build-brand.mjs",

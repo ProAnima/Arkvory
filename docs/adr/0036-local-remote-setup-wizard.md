@@ -1,3 +1,16 @@
+---
+id: '0036'
+status: accepted
+date: 2026-09-26
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - deploy/client
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # 0036 — Локальный мастер удалённой установки
 
 Статус: принято. Дата: 2026-09-26. Владелец: Ian Panaev.

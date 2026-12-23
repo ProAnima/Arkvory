@@ -1,3 +1,14 @@
+---
+id: '0090'
+status: accepted
+date: 2026-10-22
+owner: unknown
+affects:
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0090. Чтение файлов модуля во время восстановления учёта
 
 Статус: принято для реализации. Дата: 2026-10-22.

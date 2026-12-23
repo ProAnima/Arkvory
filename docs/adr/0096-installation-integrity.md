@@ -1,3 +1,16 @@
+---
+id: '0096'
+status: accepted
+date: 2026-12-16
+owner: unknown
+affects:
+  - .github/workflows
+  - apps/deploy
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # 0096. Установка, обновление и проверка поставки
 
 Принято 16 декабря 2026 года, уточнено 22 декабря. Дополняет ADR 0059, 0060, 0072 и 0083.

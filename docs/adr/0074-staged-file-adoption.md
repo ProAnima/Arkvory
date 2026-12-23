@@ -1,3 +1,15 @@
+---
+id: '0074'
+status: accepted
+date: 2026-10-11
+owner: Ian Panaev
+affects:
+  - apps/worker
+  - packages/infrastructure
+supersedes: []
+implemented: full
+---
+
 # 0074. Хранилище принимает готовый файл вместо копии
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-11.

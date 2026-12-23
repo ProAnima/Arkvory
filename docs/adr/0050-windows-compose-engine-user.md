@@ -1,3 +1,16 @@
+---
+id: '0050'
+status: accepted
+date: 2026-10-01
+owner: Ian Panaev
+affects:
+  - apps/deploy
+  - deploy
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # 0050. Compose на Windows от пользователя контейнерного движка
 
 Статус: accepted. Owner: Ian Panaev. Дата: 2026-10-01. Уточняет [ADR 0031](0031-release-installation-and-supervision.md) и [ADR 0027](0027-executable-engineering-gates.md).

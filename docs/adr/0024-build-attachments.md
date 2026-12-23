@@ -1,3 +1,20 @@
+---
+id: '0024'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/web
+  - packages/application
+  - packages/contracts
+  - packages/domain
+  - packages/infrastructure
+  - packages/sdk
+supersedes: []
+implemented: full
+---
+
 # 0024 — Именованные вложения к опубликованной сборке
 
 Статус: accepted. Дата: 2026-09-25.

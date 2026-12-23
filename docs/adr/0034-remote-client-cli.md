@@ -1,3 +1,17 @@
+---
+id: '0034'
+status: accepted
+date: 2026-09-25
+owner: Ian Panaev
+affects:
+  - apps/cli
+  - deploy/client
+  - packages/sdk
+  - scripts
+supersedes: []
+implemented: full
+---
+
 # ADR 0034: отдельный удалённый клиент arkvoryctl
 
 Статус: принят. Дата: 2026-09-25. Owner: Ian Panaev.

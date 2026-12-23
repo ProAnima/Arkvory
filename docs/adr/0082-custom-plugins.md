@@ -1,3 +1,20 @@
+---
+id: '0082'
+status: proposed
+date: 2026-10-17
+owner: Ian Panaev
+affects:
+  - apps/api
+  - apps/deploy
+  - packages/extension-api
+  - packages/infrastructure
+  - packages/signing
+supersedes:
+  - id: '0078'
+    part: загрузка только кода, подписанного студией
+implemented: partial
+---
+
 # 0082. Самописные плагины: уровни доверия, изоляция и SDK
 
 Статус: proposed. Owner: Ian Panaev. Дата: 2026-10-17. Решение **заменяет часть [ADR 0078](0078-open-core-modules-and-licenses.md)**: п. 7 («загружается только код, подписанный ProAnimaStudio; модули третьих сторон не поддерживаются») и п. 3.2 в части «доверяются только встроенные ключи» — для уровня 3 этого ADR. Альтернатива ADR 0078 «загрузка модулей без подписи» остаётся отклонённой для рабочих установок и разрешается только в режиме разработки (уровень 4). Уточняет [ADR 0079](0079-extension-modules.md) (п. 1 «источники модулей», `ModuleSource`) и [ADR 0081](0081-mcp-and-agent-skill.md) (п. 3.1). Остальное в ADR 0078 и 0079 не меняется: уровень 2, инварианты I1–I4, лицензии. Решение меняет границу доверия, модель прав, долговечность (данные плагинов в резервных копиях) и публичный контракт (аддитивно). До решения владельца код не пишется. Решения владельца 2026-10-17 (в конце ADR) разрешают экосистему сторонних плагинов, уточняют обработку ответов хуков и вводят пределы ресурсов на Windows. Связано с [ADR 0008](0008-gateway-bandwidth-budgets.md), [ADR 0009](0009-leased-read-gateways.md), [ADR 0017](0017-managed-service-keys.md), [ADR 0054](0054-built-in-backup-vault.md), [ADR 0059](0059-schema-updates-behind-verified-backup.md), [ADR 0060](0060-proanima-hub.md), [ADR 0061](0061-free-source-available-license.md), [ADR 0067](0067-self-healing-services.md), [ADR 0069](0069-webhooks-over-change-feed.md), [ADR 0072](0072-single-site-ha.md), [ADR 0077](0077-fleet-console.md), [ADR 0080](0080-event-integrations.md).
