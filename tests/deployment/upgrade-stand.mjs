@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { SCHEMA_VERSION } from '@proanima/arkvory-infrastructure';
 import { standImage, standNetwork, step } from './stand-hosts.mjs';
+import { newer, upgradeCandidate } from './upgrade-candidate.mjs';
 
 /*
  * Upgrade stand (docs/UPDATES.md): a Linux host with systemd installs the latest published
@@ -18,7 +18,6 @@ import { standImage, standNetwork, step } from './stand-hosts.mjs';
  * against that release's native-linux.json.
  */
 if (process.platform !== 'linux') throw new Error('The upgrade stand needs a Linux Docker host');
-const candidate = resolve(process.env.ARKVORY_NATIVE_ARTIFACT ?? 'test-results/native-candidate');
 const latest = 'https://github.com/ProAnima/Arkvory/releases/latest/download/';
 const root = '/opt/proanima-arkvory';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -41,34 +40,6 @@ async function previousRelease(work) {
   return { version: listing.version, path, schema: manifest.schema };
 }
 
-const newer = (version, than) => {
-  const [a, b] = [version, than].map((text) => text.split('.').map(Number));
-  for (let index = 0; index < 3; index++)
-    if ((a[index] ?? 0) !== (b[index] ?? 0)) return (a[index] ?? 0) > (b[index] ?? 0);
-  return false;
-};
-
-/**
- * The candidate's .deb when it is newer than the previous release (a release run). A verify run
- * packages 0.0.1, which the updater refuses as a downgrade: the same code is packaged again as
- * the next minor version, as the native-package gate does.
- */
-async function upgradeCandidate(previousVersion, work) {
-  const listing = JSON.parse(await readFile(join(candidate, 'native-linux.json'), 'utf8'));
-  if (newer(listing.version, previousVersion))
-    return { version: listing.version, path: join(candidate, 'Arkvory-amd64.deb') };
-  const [major, minor] = previousVersion.split('.').map(Number);
-  const version = `${String(major)}.${String(minor + 1)}.0`;
-  const base = join(work, 'base');
-  const output = join(work, 'native');
-  assert.ok(process.env.npm_execpath, 'Run through npm gate');
-  const npm = [process.env.npm_execpath, 'run', 'release:package', '--', version, base];
-  execFileSync(process.execPath, npm, { stdio: 'inherit' });
-  execFileSync(process.execPath, ['scripts/package-native.mjs', base, output], {
-    stdio: 'inherit',
-  });
-  return { version, path: join(output, 'Arkvory-amd64.deb') };
-}
 /** The failure output of a command expected to fail; null when it succeeded. */
 function failureOf(action) {
   try {
@@ -91,7 +62,7 @@ try {
   await host.booted();
   host.exec(['mkdir', '-p', '/stand']);
   host.copy(previous.path, '/stand/previous.deb');
-  host.copy(release.path, '/stand/candidate.deb');
+  host.copy(join(release.directory, 'Arkvory-amd64.deb'), '/stand/candidate.deb');
   host.copy(resolve('tests/deployment/stand-probe.mjs'), '/stand/stand-probe.mjs');
   const version = () => host.exec(['dpkg-query', '-W', '-f=${Version}', 'proanima-arkvory']);
   step(`installing ${previous.version}`);

@@ -58,6 +58,18 @@ export const notExecuted = [
     reason: 'Installs the Windows package machine-wide; runs only on a disposable runner',
   },
   {
+    gate: 'windows-upgrade',
+    platform: 'win32',
+    kind: 'gap',
+    reason: 'Installs 0.8.0 and updates it machine-wide; runs only on a disposable runner',
+  },
+  {
+    gate: 'windows-upgrade',
+    platform: 'linux',
+    kind: 'covered',
+    reason: 'Windows only; deployment-stand updates the published .deb in the linux-system lane',
+  },
+  {
     // SMB and NFS mounts need the cifs, nfs and nfsd modules of the Docker host's kernel. A gate
     // never loads kernel modules on a workstation, so only a disposable runner runs this one.
     gate: 'deployment-nas',

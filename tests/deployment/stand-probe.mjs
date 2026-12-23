@@ -11,8 +11,8 @@ const [command = '', raw = '{}'] = process.argv.slice(2);
 const args = JSON.parse(raw);
 if (args.ca)
   setDefaultCACertificates([...getCACertificates('default'), await readFile(args.ca, 'utf8')]);
-const token =
-  args.token ?? (await readFile('/opt/proanima-arkvory/config/bootstrap-token.txt', 'utf8')).trim();
+const tokenFile = args.tokenFile ?? '/opt/proanima-arkvory/config/bootstrap-token.txt';
+const token = args.token ?? (await readFile(tokenFile, 'utf8')).trim();
 const repository = '/api/v1/repositories/releases';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const out = (value) => process.stdout.write(JSON.stringify(value) + '\n');

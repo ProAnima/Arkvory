@@ -79,6 +79,55 @@ jobs:
       - name: Publish gate report
         if: ${{ always() }}
         run: node scripts/ci-report.mjs
+  # A lane of its own: packaging and the whole life of two installations do not fit into native.
+  windows-upgrade:
+    name: Windows upgrade from 0.8.0 (Inno Setup)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Cache verified native dependency archives
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/native-downloads
+          key: native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/native-dependencies.mjs') }}
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: '2'
+      # ProAnima Setup, as in the native lane (ADR 0099).
+      - name: Pinned ProAnima Setup commit
+        id: brand
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.PROANIMA_BRAND_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "PROANIMA_BRAND_TOKEN is not set: the Windows installers need proanima-brand/setup." >&2
+            exit 1
+          fi
+          echo "commit=$(node -p "require('./deploy/proanima-setup.json').commit")" >> "$GITHUB_OUTPUT"
+      - name: ProAnima Setup
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ProAnima/proanima-brand
+          ref: ${{ steps.brand.outputs.commit }}
+          token: ${{ secrets.PROANIMA_BRAND_TOKEN }}
+          path: proanima-brand
+          persist-credentials: false
+          sparse-checkout: setup
+      - run: npm run gate -- windows-upgrade
+        env:
+          # Packaged once, already newer than the release it updates.
+          ARKVORY_CANDIDATE_VERSION: 0.9.0
+      - name: Publish gate report
+        if: ${{ always() }}
+        run: node scripts/ci-report.mjs
   check:
     name: Quality (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -619,6 +668,7 @@ jobs:
         deployment-containers,
         remote-openssh,
         native,
+        windows-upgrade,
         stand,
         nas,
         ha-base,

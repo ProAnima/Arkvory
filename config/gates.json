@@ -15,6 +15,7 @@
       "deployment-containers",
       "remote-openssh",
       "native-install",
+      "windows-upgrade",
       "deployment-stand",
       "deployment-nas",
       "deployment-ha",
@@ -39,6 +40,7 @@
       "deployment-containers",
       "remote-openssh",
       "native-install",
+      "windows-upgrade",
       "deployment-stand",
       "deployment-nas",
       "deployment-ha",
@@ -211,6 +213,12 @@
       "entries": ["tests/deployment/native-install.mjs"],
       "kind": "scenario"
     },
+    "windows-upgrade": {
+      "needs": ["native-package"],
+      "timeoutSeconds": 1800,
+      "entries": ["tests/deployment/windows-upgrade.mjs"],
+      "kind": "scenario"
+    },
     "deployment-stand": {
       "needs": ["native-package"],
       "timeoutSeconds": 1800,
@@ -285,6 +293,7 @@
     "remote-openssh",
     "native-package",
     "native-install",
+    "windows-upgrade",
     "deployment-stand",
     "deployment-nas",
     "deployment-ha",

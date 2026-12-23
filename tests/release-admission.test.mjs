@@ -48,6 +48,7 @@ test('every local gap is executed by a check.yml job on its CI platform', () => 
     'Deployment services (windows-2025)',
   ]);
   assert.deepEqual(find('native-install', 'win32'), ['Native installer (windows-2022)']);
+  assert.deepEqual(find('windows-upgrade', 'win32'), ['Windows upgrade from 0.8.0 (Inno Setup)']);
   assert.deepEqual(find('deployment-containers', 'linux'), ['Container deployment and update']);
   assert.ok(jobs.some((job) => job.name === mergeGateJob));
   for (const name of largeJobs) assert.ok(jobs.some((job) => job.name === name));

@@ -41,6 +41,7 @@ test('every required gate runs in a local lane or is declared not executed', () 
     [
       'deployment-services:win32',
       'native-install:win32',
+      'windows-upgrade:win32',
       'deployment-nas:win32',
       'deployment-nas:linux',
       'deployment-ha:win32',

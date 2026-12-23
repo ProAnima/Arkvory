@@ -224,9 +224,10 @@ target = '{dir}\arkvory.exe'
 args = "help"
 
 # What the Inno Setup installer left: its URL shortcuts (prepare.ps1 removes their emptied
-# Start menu folder) and the picture of its wizard.
+# Start menu folder), the picture of its wizard and icons this package no longer has. In a folder
+# taken over from it an uninstall removes only what Setup wrote, so these would stay for good.
 [cleanup]
-files = ['{startmenu}\ProAnima Arkvory\Arkvory.url', '{startmenu}\ProAnima Arkvory\API and CLI.url', '{dir}\wizard.png']
+files = ['{startmenu}\ProAnima Arkvory\Arkvory.url', '{startmenu}\ProAnima Arkvory\API and CLI.url', '{dir}\wizard.png', '{dir}\arkvory.ico', '{dir}\arkvory-cli.ico']
 
 [uninstall]
 key = "Arkvory"
