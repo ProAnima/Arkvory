@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { analyzeSource, inspectExceptions } from './policy/source.mjs';
 import { inspectBlobPaths } from './policy/blob-paths.mjs';
 import { checkDecisions } from './policy/decisions.mjs';
+import { checkOwnership } from './policy/product.mjs';
 import {
   filesUnder,
   planGates,
@@ -50,7 +51,9 @@ for (const e of exceptions)
       problems.push(`${e.id}: missing evidence ${file}`);
     }
   }
+const ownership = await checkOwnership(root);
 problems.push(
+  ...ownership.problems,
   ...(await checkDecisions(root)),
   ...(await inspectWorkspaces(root, policy)),
   ...testInventory(gates, analyses),
@@ -81,6 +84,7 @@ await writeFile(
       limits: policy.limits,
       exceptions,
       problems,
+      ownership: { ...ownership.report, refusals: ownership.coupling },
       metrics: [...production.values()].flatMap((a) => a.metrics),
     },
     null,
