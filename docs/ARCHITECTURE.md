@@ -1,6 +1,6 @@
 # Архитектура
 
-Проект независимых профилей установки представлен в [ADR 0100](adr/0100-drive-media-profiles.md) и [архитектуре Drive и Media](DRIVE_MEDIA_ARCHITECTURE.md). Он ещё не меняет описанное ниже устройство работающего сервера.
+Проект независимых профилей установки представлен в [ADR 0100](adr/0100-drive-media-profiles.md) и [архитектуре Drive и Media](DRIVE_MEDIA_ARCHITECTURE.md), разделение на приложения и репозитории — в [ADR 0102](adr/0102-platform-apps-repositories-versions.md), общий обзор — в [PLATFORM](PLATFORM.md). Он ещё не меняет описанное ниже устройство работающего сервера.
 
 ## Подход
 
