@@ -4,6 +4,7 @@ import {
   databasePlaintextExposed,
   failureCause,
   installCrashHandlers,
+  keepProgramResident,
   parseLogLevel,
   processIdentity,
   startEventLoopWatchdog,
@@ -61,6 +62,8 @@ try {
     },
   });
   const config = await loadConfig(process.env);
+  // The worker and the agents run the same file, so one process keeps it for all of them.
+  if (config.replicaSocket) keepProgramResident();
   const drain = new RequestDrain();
   let shutdown: (request: ShutdownRequest) => void = () => undefined;
   const app = await createServer(config, {

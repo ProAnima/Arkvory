@@ -90,6 +90,7 @@ export {
   watchdogSeconds,
 } from './event-loop-watchdog.js';
 export type { EventLoopWatchdog } from './event-loop-watchdog.js';
+export { keepProgramResident } from './resident-program.js';
 export * from './metrics.js';
 export { PostgresCleanupSettings } from './cleanup-settings.js';
 export { PostgresOnlineCleanup } from './online-cleanup.js';

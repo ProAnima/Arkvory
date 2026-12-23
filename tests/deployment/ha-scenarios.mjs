@@ -186,6 +186,39 @@ async function preferredStandby(cluster) {
   assert.equal((await active(cluster)).name, other.name);
 }
 
+/**
+ * The first download since the volume was mounted here, started while DRBD holds the I/O of the
+ * lost peer. It may wait for the fence, but it must end intact, and the API must be the same
+ * process afterwards: code that first ran at that moment used to be loaded from the held volume
+ * and stopped the whole process until its storage ownership had expired.
+ */
+async function readWhileHeld(primary, api, item) {
+  const invocation = () =>
+    primary.shell.exec('systemctl show arkvory-api -p InvocationID,MainPID --value');
+  const before = await invocation();
+  await until(
+    async () => (await primary.shell.exec('drbdsetup status arkvory')).includes('suspended:'),
+    'DRBD to hold the I/O of the active node',
+    60000,
+    300,
+  );
+  step('I/O is held; the first download starts');
+  const started = Date.now();
+  let refused = 0;
+  let read = await api.read(item);
+  // 503 comes before any byte and clients repeat it: a new database session may wait for the
+  // volume as well. A connection cut in the middle is what must not happen.
+  while (read.status === 503 && Date.now() - started < 120000) {
+    refused++;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    read = await api.read(item);
+  }
+  step(`downloaded in ${String(Date.now() - started)} ms, answered 503 ${String(refused)} times`);
+  assert.deepEqual(read, { status: 200, sha256: item.sha256 }, 'a read outlasts the held I/O');
+  return async () =>
+    assert.equal(await invocation(), before, 'the API of the active node was not restarted');
+}
+
 /** After the fence the surviving primary's DRBD must not stay suspended (a broken handler). */
 async function ioResumed(primary) {
   await until(
@@ -207,12 +240,15 @@ export const standbyFailure = {
     const [standby] = await standbys(cluster);
     await powerOff(standby);
     if (cluster.profile === 'ha-2') {
-      await ioResumed(await active(cluster));
-      await writes(api, 503);
+      const primary = await active(cluster);
       const done = load.items.filter((item) => item.acknowledged);
       assert.ok(done.length > 0);
+      const sameProcess = await readWhileHeld(primary, api, done[0]);
+      await ioResumed(primary);
+      await writes(api, 503);
       const read = await api.read(done[0]);
       assert.equal(read.status, 200, `reads continue: ${JSON.stringify(read)}`);
+      await sameProcess();
     } else {
       // ha-3: two copies remain, writes go on through the loss.
       await new Promise((resolve) => setTimeout(resolve, 20000));
