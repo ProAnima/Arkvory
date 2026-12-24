@@ -161,6 +161,8 @@
         "admin-*",
         "administration.ts",
         "appearance-*",
+        "application.ts",
+        "applications.ts",
         "auth-*",
         "backup-*",
         "backups.ts",
@@ -240,6 +242,7 @@
         "package*",
         "promotion-*",
         "readable-repositories.ts",
+        "registry-*",
         "repository-*",
         "storage-*",
         "upload-*"

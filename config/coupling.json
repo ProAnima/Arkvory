@@ -1,5 +1,5 @@
 {
-  "ceiling": { "types": 9, "wiring": 74, "logic": 57, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 9, "wiring": 59, "logic": 57, "tables": 40, "migrations": 12 },
   "links": {
     "apps/api/src/config.ts": [
       "packages/application/src/mirror-status.ts#MirrorConfiguration",
@@ -41,23 +41,6 @@
     "apps/web/src/auth-console.ts": [
       "apps/web/src/readable-repositories.ts#readableRepositories",
       "apps/web/src/repository-options.ts#offerRepositoryOptions"
-    ],
-    "apps/web/src/console.ts": [
-      "apps/web/src/annotation-editor.ts#installAnnotationEditor",
-      "apps/web/src/artifact-deletion.ts#installArtifactDeletion",
-      "apps/web/src/artifact-row.ts#artifactRow",
-      "apps/web/src/artifact-summary.ts#installArtifactSummary",
-      "apps/web/src/asset-history.ts#installAssetHistory",
-      "apps/web/src/build-attachments.ts#installBuildAttachments",
-      "apps/web/src/capacity-page.ts#CapacityPage",
-      "apps/web/src/catalog-filter.ts#catalogFilter",
-      "apps/web/src/catalog-filter.ts#installCatalogFilter",
-      "apps/web/src/download-link.ts#installDownloadLink",
-      "apps/web/src/mirrors-page.ts#MirrorsPage",
-      "apps/web/src/packages.ts#installPackageView",
-      "apps/web/src/promotion-panel.ts#installPromotionPanel",
-      "apps/web/src/repository-storage.ts#installRepositoryStorage",
-      "apps/web/src/upload-form.ts#installUploadForm"
     ],
     "apps/web/src/fleet-agent.ts": ["apps/web/src/fleet-mirror-changes.ts#MirrorChanges"],
     "apps/web/src/fleet-page.ts": ["apps/web/src/fleet-content.ts#FleetContent"],
