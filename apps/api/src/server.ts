@@ -53,6 +53,7 @@ import { registerAccessLog } from './access-log.js';
 import { RequestDrain } from './drain.js';
 import { ApiMetrics, registerMetrics } from './api-metrics.js';
 import type { MetricSources } from './api-metrics.js';
+import { createRegistryAccess } from './registry-access.js';
 import { registerReplicaGuard, replicaGuardFor } from './replica-guard.js';
 import type { ReplicaGuard } from './replica-guard.js';
 
@@ -443,7 +444,7 @@ export async function createServer(config: ServerConfig, lifecycle: ServerLifecy
       available: runtime.available,
       identity: services.identity,
       serviceAccounts: services.serviceAccounts,
-      links: services.links,
+      applications: [createRegistryAccess(services.links)],
       fleet: fleetTrust,
       registerOwner: runtime.transfers.registerOwner,
       drain,

@@ -2,13 +2,10 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { ArkvoryError } from '@proanima/arkvory-domain';
 import type { Principal } from '@proanima/arkvory-domain';
-import type {
-  CredentialRejection,
-  DownloadLinks,
-  IdentityService,
-} from '@proanima/arkvory-application';
+import type { CredentialRejection, IdentityService } from '@proanima/arkvory-application';
 import { FLEET_KEY_PREFIX } from '@proanima/arkvory-infrastructure';
 import type { PostgresFleetTrust, PostgresServices } from '@proanima/arkvory-infrastructure';
+import type { ApplicationAccess, ProtocolAccess } from './application.js';
 import { fleetKeyRoutes } from './fleet-routes.js';
 import type { ServerConfig } from './config.js';
 import type { RequestContext } from './request-context.js';
@@ -16,9 +13,6 @@ import { LoginAdmission } from './login-admission.js';
 import type { RequestDrain } from './drain.js';
 import { sendFailure } from './http-errors.js';
 import type { HttpFailure } from './http-failure.js';
-import { isRegistry, registryCredential, sendOciFailure } from './oci-errors.js';
-import { isLfs, lfsPrefix, sendLfsFailure } from './lfs-errors.js';
-import { isNpm, sendNpmFailure } from './npm-errors.js';
 
 interface Security {
   config: Pick<ServerConfig, 'keys'>;
@@ -27,7 +21,8 @@ interface Security {
   identity: Pick<IdentityService, 'resolve' | 'rejection'>;
   serviceAccounts: Pick<PostgresServices, 'resolve' | 'rejection'>;
   fleet: Pick<PostgresFleetTrust, 'resolve'>;
-  links: Pick<DownloadLinks, 'principal' | 'rejection'>;
+  /** What differs on the paths of the applications, in the order of their list. */
+  applications: readonly ApplicationAccess[];
   context: Pick<RequestContext, 'signal' | 'countRequest' | 'authenticate'>;
   registerOwner: (id: string) => void;
   drain: Pick<RequestDrain, 'isDraining' | 'track'>;
@@ -42,28 +37,6 @@ async function rejection(
   return token.startsWith('arkvory_')
     ? serviceAccounts.rejection(token)
     : identity.rejection(token);
-}
-const contentRoute = '/api/v1/repositories/:repository/artifacts/:id/content';
-/**
- * A download link (ADR 0062): `?token=` on GET/HEAD of an artifact's content, without an
- * Authorization header. Anywhere else the parameter is not a credential.
- */
-function linkOf(request: FastifyRequest): string | undefined {
-  if (request.routeOptions.url !== contentRoute || request.headers.authorization) return undefined;
-  if (request.method !== 'GET' && request.method !== 'HEAD') return undefined;
-  const query: unknown = request.query;
-  const token = query && typeof query === 'object' && 'token' in query ? query.token : undefined;
-  return typeof token === 'string' ? token : undefined;
-}
-function pathOf(request: FastifyRequest): { repository: string; id: string } {
-  const params: unknown = request.params;
-  if (!params || typeof params !== 'object' || !('repository' in params) || !('id' in params))
-    return { repository: '', id: '' };
-  const { repository, id } = params;
-  return {
-    repository: typeof repository === 'string' ? repository : '',
-    id: typeof id === 'string' ? id : '',
-  };
 }
 /** Service key, fleet key, file key, session or personal token from the Authorization header. */
 async function bearerPrincipal(
@@ -88,52 +61,69 @@ async function bearerPrincipal(
   if (token.startsWith(FLEET_KEY_PREFIX)) return fleet.resolve(token);
   return key ? { ...key.principal, credential: 'file-key' } : identity.resolve(token);
 }
-/** A download link authenticates its own artifact's content (ADR 0062); true when handled. */
-async function linkRequest(
+/** A credential of an application's own, beside the Authorization header; true when handled. */
+async function identified(
   request: FastifyRequest,
   reply: FastifyReply,
-  { links, context, registerOwner }: Pick<Security, 'links' | 'context' | 'registerOwner'>,
+  {
+    applications,
+    context,
+    registerOwner,
+  }: Pick<Security, 'applications' | 'context' | 'registerOwner'>,
 ): Promise<boolean> {
-  const link = linkOf(request);
-  if (link === undefined) return false;
-  const { repository, id } = pathOf(request);
-  const holder = await links.principal(link, repository, id);
-  if (!holder) {
-    await sendFailure(request, reply, {
-      code: 'unauthorized',
-      message: 'Valid download link required',
-      reason: await links.rejection(link),
-    });
+  for (const application of applications) {
+    const found = await application.identify?.(request);
+    if (!found) continue;
+    if ('failure' in found) await sendFailure(request, reply, found.failure);
+    else {
+      context.authenticate(request, found.principal);
+      registerOwner(found.principal.id);
+    }
     return true;
   }
-  context.authenticate(request, holder);
-  registerOwner(holder.id);
-  return true;
+  return false;
 }
-/** Protocols answer in their own envelopes (ADR 0063, 0065, 0066); /api/v1 in Arkvory's. */
-function refuse(request: FastifyRequest, reply: FastifyReply, failure: HttpFailure) {
-  if (isLfs(request)) return sendLfsFailure(request, reply, failure);
-  if (isNpm(request)) return sendNpmFailure(request, reply, failure);
-  return isRegistry(request)
-    ? sendOciFailure(request, reply, failure)
-    : sendFailure(request, reply, failure);
+/** The protocol the request belongs to; none on /api/v1 and the other routes of the server. */
+function protocolOf(
+  request: FastifyRequest,
+  applications: readonly ApplicationAccess[],
+): ProtocolAccess | undefined {
+  for (const { protocols } of applications) {
+    const found = protocols.find((protocol) => protocol.serves(request));
+    if (found) return found;
+  }
+  return undefined;
 }
-/** Bearer everywhere; the registry also takes the key as a Basic password (docker login). */
-function credentialOf(request: FastifyRequest): string {
+/** A protocol answers in its own envelope, everything else in Arkvory's. */
+function refuse(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  failure: HttpFailure,
+  protocol: ProtocolAccess | undefined,
+) {
+  return protocol ? protocol.refuse(request, reply, failure) : sendFailure(request, reply, failure);
+}
+/** Bearer everywhere; a protocol may take the key in the way its clients send it too. */
+function credentialOf(request: FastifyRequest, protocol: ProtocolAccess | undefined): string {
   const auth = request.headers.authorization;
-  // docker login, git's credential helper and npm's `_auth` send the key as a Basic password.
-  if (isRegistry(request) || isLfs(request) || isNpm(request)) return registryCredential(auth);
+  if (protocol) return protocol.credential(auth);
   return auth?.startsWith('Bearer ') ? auth.slice(7) : '';
 }
 /** A fleet key (ADR 0077) reaches only its listed routes; true when it was refused. */
-async function outsideFleetRoutes(request: FastifyRequest, reply: FastifyReply, actor: Principal) {
+async function outsideFleetRoutes(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  actor: Principal,
+  protocol: ProtocolAccess | undefined,
+) {
   if (actor.credential !== 'fleet-key') return false;
   if (fleetKeyRoutes.has(`${request.method} ${request.routeOptions.url ?? ''}`)) return false;
-  await refuse(request, reply, {
+  const failure: HttpFailure = {
     code: 'forbidden',
     message: 'A fleet key may not call this route',
     reason: 'permission_missing',
-  });
+  };
+  await refuse(request, reply, failure, protocol);
   return true;
 }
 // Public probes manage their own availability answer and never touch credentials.
@@ -190,50 +180,47 @@ export function registerRequestSecurity(app: FastifyInstance, dependencies: Secu
     // Public login cannot consume the protected budget; session lookup remains bounded.
     // Health probes stay outside it so transfer load cannot flap a node out of the balancer.
     if (!health) context.countRequest(reply);
-    if (await linkRequest(request, reply, dependencies)) return;
-    const token = credentialOf(request);
+    if (await identified(request, reply, dependencies)) return;
+    const protocol = protocolOf(request, dependencies.applications);
+    const token = credentialOf(request, protocol);
     const authenticated = await bearerPrincipal(
       dependencies,
       token,
       request.routeOptions.url === '/api/v1/auth/activate-key',
     );
     if (!authenticated) {
-      if (!isRegistry(request) && !isLfs(request) && !isNpm(request))
-        reply.header('WWW-Authenticate', 'Bearer');
-      await refuse(request, reply, {
-        code: 'unauthorized',
-        message: 'Valid service key required',
-        reason: await rejection(dependencies, token),
-      });
+      if (!protocol) reply.header('WWW-Authenticate', 'Bearer');
+      const reason = await rejection(dependencies, token);
+      const message = 'Valid service key required';
+      await refuse(request, reply, { code: 'unauthorized', message, reason }, protocol);
       return;
     }
     context.authenticate(request, authenticated);
-    if (await outsideFleetRoutes(request, reply, authenticated)) return;
+    if (await outsideFleetRoutes(request, reply, authenticated, protocol)) return;
     if (authenticated.id.startsWith('user:') || authenticated.managed) {
       registerOwner(authenticated.id);
     }
     if (role === 'reader' && request.method !== 'GET' && request.method !== 'HEAD') {
       reply.header('Allow', 'GET, HEAD');
-      await refuse(request, reply, {
-        code: 'read_only',
-        message: 'Read gateway does not accept mutations',
-      });
+      const message = 'Read gateway does not accept mutations';
+      await refuse(request, reply, { code: 'read_only', message }, protocol);
       return;
     }
     // Defence in depth: a read token has no write grants, and no mutation route accepts it.
-    // A Git LFS batch is a POST for downloads too; its upload operation still needs write grants.
+    // A protocol names the routes that read by another method; they check the grants themselves.
     if (
       authenticated.tokenScope === 'read' &&
       request.method !== 'GET' &&
       request.method !== 'HEAD' &&
       request.routeOptions.url !== '/api/v1/auth/logout' &&
-      request.routeOptions.url !== `${lfsPrefix}objects/batch`
+      !protocol?.reads?.has(route)
     ) {
-      await refuse(request, reply, {
+      const failure: HttpFailure = {
         code: 'forbidden',
         message: 'Read-only personal access token',
         reason: 'read_only_token',
-      });
+      };
+      await refuse(request, reply, failure, protocol);
       return;
     }
   });
