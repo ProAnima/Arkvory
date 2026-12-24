@@ -169,6 +169,15 @@ test('routes, hooks and metrics are registered in one order, every time', async 
         'metrics',
       ]);
     });
+    await t.test('mirrors in the report of the installation', async () => {
+      const url = '/api/v1/system/topology';
+      const report = await app.inject({ url, headers: f.headers });
+      assert.equal(report.statusCode, 200, report.body);
+      assert.deepEqual(
+        report.json().mirrors.map(({ repository }) => repository),
+        ['copies', 'images'],
+      );
+    });
   } finally {
     await app.close();
   }
@@ -300,6 +309,35 @@ test('a round of maintenance keeps its order, and a failed policy does not stop 
   }
 });
 
+test('a stop waits for the round of maintenance that runs', async (t) => {
+  const f = await setup(t);
+  await f.app.close();
+  const steps = [];
+  let finish;
+  const { prune } = FileRawStaging.prototype;
+  t.after(() => {
+    FileRawStaging.prototype.prune = prune;
+  });
+  // The last step of the round, held until the stop had every chance to go on without it.
+  FileRawStaging.prototype.prune = async () => {
+    steps.push('round');
+    await new Promise((resolve) => {
+      finish = resolve;
+    });
+    steps.push('round ends');
+  };
+  before(t, ModuleRuntime, 'shutdown', () => steps.push('modules'));
+  before(t, PostgresCatalog, 'close', () => steps.push('catalog'));
+  const { app, rounds } = await withTimers(() => createServer(f.config));
+  rounds.find(({ every }) => every === 60000).run();
+  await eventually(() => steps.length > 0, 'the round runs');
+  const closed = app.close();
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  finish();
+  await closed;
+  assert.deepEqual(steps, ['round', 'round ends', 'modules', 'catalog']);
+});
+
 test('the parts of the API share one storage service, one set of pins and one staging place', async (t) => {
   const seen = { storage: new Set(), pins: new Set(), closed: [], staged: new Set() };
   const f = await setup(t);
@@ -334,6 +372,7 @@ test('the parts of the API share one storage service, one set of pins and one st
       assert.ok(response.statusCode < 500, `${url}: ${response.body}`);
       return response;
     };
+    assert.equal((await ask(`${base}/artifacts/${artifact.id}`)).statusCode, 200);
     assert.equal((await ask(`${base}/artifacts/${artifact.id}/content`)).statusCode, 200);
     assert.equal(seen.pins.size, 1, 'a download pins its content');
     // The inspection of a package reads the content through the catalogue.

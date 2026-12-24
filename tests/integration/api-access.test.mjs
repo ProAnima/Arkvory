@@ -368,6 +368,32 @@ test('a download link is asked for before the key and answers in its own words',
   }
 });
 
+test('a mirrored repository refuses every change, whatever the key may do there', async (t) => {
+  const mirror = {
+    repository: 'elsewhere',
+    upstream: 'http://127.0.0.1:9',
+    sourceRepository: 'releases',
+    tokenFile: 'unused',
+  };
+  const { f, admin } = await fixture(t, { mirrors: [mirror] });
+  // The key has the same rights in both repositories.
+  const writer = await managedKey(f.app, admin, 'writer', serviceActions);
+  const changes = (repository) => ({
+    raw: { method: 'PUT', url: `/api/v1/repositories/${repository}/raw/a.txt`, payload: 'a' },
+    oci: { method: 'POST', url: `/v2/${repository}/tool/blobs/uploads/` },
+  });
+  for (const [name, change] of Object.entries(changes('releases'))) {
+    const response = await send(f.app, change, { ...writer, 'content-type': 'text/plain' });
+    assert.ok(response.statusCode < 300, `${name}: ${response.body}`);
+  }
+  for (const [name, change] of Object.entries(changes('elsewhere'))) {
+    const response = await send(f.app, change, { ...writer, 'content-type': 'text/plain' });
+    assert.equal(response.statusCode, 409, `${name}: ${response.body}`);
+  }
+  const looked = await send(f.app, { url: '/api/v1/repositories/elsewhere' }, writer);
+  assert.equal(looked.statusCode, 200, looked.body);
+});
+
 test('a refused request is written down for the people of the repository it named', async (t) => {
   const { f, admin } = await fixture(t);
   const reader = await managedKey(f.app, admin, 'reader', serviceActions);
