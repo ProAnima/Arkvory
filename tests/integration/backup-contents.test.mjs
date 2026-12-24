@@ -3,6 +3,8 @@
 // by tests/backup-tables.test.mjs, their agreement with the newest schema by backup-schema.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -20,6 +22,7 @@ import {
   presentTablesQuery,
   tablesAt,
 } from '@proanima/arkvory-infrastructure';
+import { api, eventually, requests } from './backup-agent-fixture.mjs';
 import { setup } from './fixture.mjs';
 import { emptySchema } from './schema-fingerprint.mjs';
 import {
@@ -123,6 +126,10 @@ async function seed(pool) {
     );
   return { published: cancelled[0] };
 }
+
+/** The description of a point as it lies in the vault. */
+const readManifest = async (vault, pointId) =>
+  JSON.parse(await readFile(join(vault, 'points', pointId, 'manifest.json'), 'utf8'));
 
 /** The rows a restore changes, as it has to leave them. */
 async function assertNormalized(pool, { published }, { pointId, storageId }) {
@@ -301,9 +308,7 @@ test('a point written by arkvory-backup describes its tables, and its restore re
   const captured = await runBackup(['capture', '--vault', vault], sourceEnv(f));
   assert.equal(captured.code, 0, captured.stdout + captured.stderr);
   const { pointId } = record(captured, 'backup.capture.completed');
-  const manifest = JSON.parse(
-    await readFile(join(vault, 'points', pointId, 'manifest.json'), 'utf8'),
-  );
+  const manifest = await readManifest(vault, pointId);
   assert.equal(manifest.schemaVersion, SCHEMA_VERSION);
   assert.deepEqual(names(manifest.tables), names(exportedTables));
   assert.deepEqual(manifest.excludedTables, excludedTables);
@@ -336,4 +341,37 @@ test('a point written by arkvory-backup describes its tables, and its restore re
   const pool = new Pool({ connectionString: database.url, max: 1 });
   database.release(() => pool.end());
   await assertNormalized(pool, seeded, { pointId });
+});
+
+test('the service that makes the copies of an installation writes the same tables', async (t) => {
+  const f = await setup(t);
+  await publish(f);
+  const { path: vault } = await newVault(t);
+  assert.equal((await api(f, 'POST', '/runs', { key: 'service' })).status, 202);
+  const service = spawn(process.execPath, ['apps/backup/dist/main.js', 'agent'], {
+    env: {
+      ...process.env,
+      ...sourceEnv(f, { ARKVORY_BACKUP_VAULT: vault, ARKVORY_BACKUP_POLL_SECONDS: '1' }),
+    },
+    windowsHide: true,
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const closed = once(service, 'close');
+  let log = '';
+  service.stdout.on('data', (chunk) => (log += chunk));
+  try {
+    const run = await eventually(async () => {
+      assert.equal(service.exitCode, null, log);
+      const [request] = await requests(f, "kind='capture' AND state IN ('done','failed')");
+      return request;
+    }, 'the point of the service');
+    assert.equal(run.state, 'done', log);
+    const manifest = await readManifest(vault, run.point_id);
+    assert.deepEqual(names(manifest.tables), names(exportedTables));
+    assert.deepEqual(manifest.excludedTables, excludedTables);
+  } finally {
+    // The schema of the fixture must outlive every session of the service.
+    service.kill();
+    await closed;
+  }
 });
