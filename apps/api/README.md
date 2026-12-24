@@ -2,6 +2,8 @@
 
 Работающий Fastify composition root: конфигурация, сервисные ключи, нативные HTTP routes, Range/ETag, допуски передач, health и lifecycle. Запуск через npm run build, npm run migrate, npm start. См. CORE_RUNBOOK.
 
+Приложения процесса перечисляет `src/applications.ts`, это [файл сборки](../../docs/ENGINEERING_GATES.md#файл-сборки). Что сервер ждёт от приложения, описано в `src/application.ts`. Службы, маршруты, протоколы, метрики и каталог Registry входят одним объектом из `src/registry-application.ts`; `server.ts` и разбор доступа имён Registry не знают.
+
 Помимо чтения по ID артефакта, API выдаёт UPack по group/name/version либо старшей стабильной SemVer, диапазону и стадии (`GET|HEAD /api/v1/repositories/{repository}/packages/content`) и текущую ревизию файла по пути (`.../asset/content`) с теми же ACL, admission и Range/ETag. [Карта API](../../docs/API_MAP.md).
 
 [Запуск и API](../../docs/CORE_RUNBOOK.md), [границы](../../docs/ARCHITECTURE.md), [ADR](../../docs/adr/0004-native-standalone-core.md). Публичный вход — src/index.ts; runtime exports — dist/index.js и declarations.
