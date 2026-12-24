@@ -78,11 +78,11 @@
         },
         {
           "script": "node_modules/eslint/bin/eslint.js",
-          "args": ["apps", "packages", "--max-warnings=0"]
+          "args": ["{apps,packages,products}/**", "--max-warnings=0"]
         },
         {
           "script": "node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
-          "args": ["--config", ".dependency-cruiser.cjs", "apps", "packages"]
+          "args": ["--config", ".dependency-cruiser.cjs", "{apps,packages,products}"]
         }
       ]
     },

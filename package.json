@@ -6,7 +6,8 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "products/*/*"
   ],
   "engines": {
     "node": ">=24.24.0 <25",
@@ -20,8 +21,8 @@
     "deploy:compose": "node scripts/compose-install.mjs",
     "check": "node scripts/gates.mjs static",
     "typecheck": "node scripts/check-types.mjs",
-    "lint": "eslint apps packages --max-warnings=0",
-    "architecture:check": "depcruise --config .dependency-cruiser.cjs apps packages",
+    "lint": "eslint \"{apps,packages,products}/**\" --max-warnings=0",
+    "architecture:check": "depcruise --config .dependency-cruiser.cjs \"{apps,packages,products}\"",
     "format:check": "prettier . --check",
     "format": "prettier . --write",
     "build": "node scripts/build.mjs",

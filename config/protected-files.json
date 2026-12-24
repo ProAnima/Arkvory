@@ -27,6 +27,7 @@
         "tests/protected-files.test.mjs",
         "tests/decisions.test.mjs",
         "tests/ownership.test.mjs",
+        "tests/product-boundaries.test.mjs",
         "tests/blob-path-policy.test.mjs",
         "tests/pages-policy.test.mjs",
         "tests/release-policy.test.mjs",

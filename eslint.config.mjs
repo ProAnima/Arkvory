@@ -1,7 +1,7 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
-const sourceFiles = ['apps/**/*.ts', 'packages/**/*.ts'];
+const sourceFiles = ['apps/**/*.ts', 'packages/**/*.ts', 'products/**/*.ts'];
 
 export default [
   {
@@ -50,7 +50,11 @@ export default [
       'packages/application/**/*.ts',
       'packages/contracts/**/*.ts',
       'packages/extension-api/**/*.ts',
+      'packages/app-api/**/*.ts',
       'packages/sdk/**/*.ts',
+      'products/*/contracts/**/*.ts',
+      'products/*/sdk/**/*.ts',
+      'products/*/web/**/*.ts',
       'apps/web/**/*.ts',
     ],
     rules: {

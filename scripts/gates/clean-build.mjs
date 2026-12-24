@@ -1,11 +1,11 @@
 import { lstat, realpath, rm } from 'node:fs/promises';
 import { resolve, relative, isAbsolute, sep } from 'node:path';
+import { isWorkspace } from '../policy/boundaries.mjs';
 
 export async function cleanBuild(root, units) {
   const workspace = await realpath(root);
   const paths = units.map((unit) => {
-    if (!/^(apps|packages)\/[a-z][a-z0-9-]*$/.test(unit.path))
-      throw new Error('Invalid build workspace path');
+    if (!isWorkspace(unit.path)) throw new Error('Invalid build workspace path');
     return unit.path + '/dist';
   });
   paths.push('apps/web/public');

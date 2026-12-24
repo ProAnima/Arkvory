@@ -44,7 +44,11 @@ function commandsFor(name, task, files) {
         '--test-reporter-destination=stdout',
         `--test-reporter-destination=test-results/gates/${name}${groups.length > 1 ? `-${index + 1}` : ''}.xml`,
         ...(name === 'unit'
-          ? ['--experimental-test-coverage', '--test-coverage-include=packages/*/dist/**/*.js']
+          ? [
+              '--experimental-test-coverage',
+              '--test-coverage-include=packages/*/dist/**/*.js',
+              '--test-coverage-include=products/*/*/dist/**/*.js',
+            ]
           : []),
         ...group.entries,
       ],

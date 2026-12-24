@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve, relative, dirname, matchesGlob } from 'node:path';
 import ts from 'typescript';
+import { inspectBoundaries, workspaceFolders } from './boundaries.mjs';
 import { inspectCompilerOptions } from './compiler.mjs';
 
 export async function filesUnder(root, folder) {
@@ -111,14 +112,16 @@ export function inspectTestFileTypes(files) {
     )
     .map((file) => `Test file type outside every gate: ${file}`);
 }
+/** Workspaces without globals of Node.js or a browser; packages/app-api comes with ADR 0106, V2.2. */
+const PURE =
+  /^(?:packages\/(?:domain|application|contracts|extension-api|app-api)|products\/[^/]+\/contracts)$/;
+
 export async function inspectWorkspaces(root, architecture) {
-  const problems = [],
+  const problems = inspectBoundaries(architecture),
     registered = new Set(architecture.units.map((u) => u.path)),
     names = new Map();
-  for (const group of ['apps', 'packages'])
-    for (const entry of await readdir(resolve(root, group), { withFileTypes: true }))
-      if (entry.isDirectory() && !registered.has(group + '/' + entry.name))
-        problems.push(`Unregistered workspace: ${group}/${entry.name}`);
+  for (const folder of await workspaceFolders(root))
+    if (!registered.has(folder)) problems.push(`Unregistered workspace: ${folder}`);
   const preceding = new Set();
   for (const unit of architecture.units) {
     if (preceding.has(unit.path) || unit.allowed.some((a) => !preceding.has(a)))
@@ -143,11 +146,7 @@ export async function inspectWorkspaces(root, architecture) {
         },
       );
       problems.push(
-        ...inspectCompilerOptions(
-          parsed?.options,
-          unit.path + '/' + config,
-          /^packages\/(domain|application|contracts|extension-api)$/.test(unit.path),
-        ),
+        ...inspectCompilerOptions(parsed?.options, unit.path + '/' + config, PURE.test(unit.path)),
       );
       if (parsed?.errors.length) problems.push(`${unit.path}: tsconfig errors`);
     }

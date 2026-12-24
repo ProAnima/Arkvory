@@ -5,6 +5,13 @@
     "function": 100
   },
   "maxExceptionDays": 90,
+  "products": {
+    "contracts": ["packages/app-api"],
+    "server": ["contracts", "packages/app-api"],
+    "sdk": ["contracts", "packages/sdk"],
+    "cli": ["contracts", "sdk", "packages/app-api"],
+    "web": ["contracts", "sdk", "packages/app-api"]
+  },
   "units": [
     {
       "path": "packages/domain",

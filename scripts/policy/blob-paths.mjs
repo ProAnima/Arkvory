@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { isWorkspaceSource } from './boundaries.mjs';
 
 /**
  * Product files that may build paths of stored content (ADR 0083, N9): the local storage
@@ -122,7 +123,7 @@ function calls(node, aliases, report, instancePort = false) {
  * any build, so a port passed under another name than `blobs` or its aliases is not seen.
  */
 export function inspectBlobPaths(file, text) {
-  if (!/^(apps|packages)\/[^/]+\/src\//.test(file) || blobPathOwners.has(file)) return [];
+  if (!isWorkspaceSource(file) || blobPathOwners.has(file)) return [];
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   const aliases = portAliases(source);
   const isStorage = (name) => storageNames.test(name) || aliases.has(name);

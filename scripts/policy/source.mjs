@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { isWorkspaceSource } from './boundaries.mjs';
 
 function symbol(node, source) {
   if (node.name) return node.name.getText(source);
@@ -70,7 +71,7 @@ function computedLoad(node) {
 }
 
 function computedImport(file, node) {
-  return /^(apps|packages)\/[^/]+\/src\//.test(file) && !Object.hasOwn(COMPUTED_IMPORTS, file)
+  return isWorkspaceSource(file) && !Object.hasOwn(COMPUTED_IMPORTS, file)
     ? computedLoad(node)
     : null;
 }
@@ -129,7 +130,7 @@ export function analyzeSource(file, text) {
       problems.push(`${file}: ${load}; reserved for the loaders of COMPUTED_IMPORTS (ADR 0078)`);
     if (ts.isClassDeclaration(node) || ts.isClassExpression(node)) measure(node, 'class');
     if (ts.isFunctionLike(node) && node.body) measure(node, 'function');
-    if (/^packages\/(domain|application|extension-api)\//.test(file)) {
+    if (/^packages\/(domain|application|extension-api|app-api)\//.test(file)) {
       const impureCall =
         ts.isCallExpression(node) &&
         ['Date.now', 'Math.random', 'performance.now'].includes(node.expression.getText(source));
