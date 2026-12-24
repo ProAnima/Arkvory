@@ -10,7 +10,7 @@
 
 ## Что проверяется автоматически
 
-`packages/contracts/src/operation-policy.ts` описывает operationId, tag, авторизацию, ресурс/ownership и правило повтора. Wire-схемы остаются в native/catalog/identity/service modules. `openapi-compose.ts` объединяет их, отклоняет отсутствие policy, дубли operationId и policy без схемы, а также дополняет HEAD, ошибки и транспортные заголовки.
+`packages/contracts/src/operation-policy.ts` описывает operationId, tag, авторизацию, ресурс/ownership и правило повтора. Операции Registry он берёт из `registry-operations.ts`, а `native.ts` берёт адреса Registry из `registry-paths.ts`. Wire-схемы остаются в native/catalog/identity/service modules. `openapi-compose.ts` объединяет их, отклоняет отсутствие policy, дубли operationId и policy без схемы, а также дополняет HEAD, ошибки и транспортные заголовки.
 
 `apps/api/src/contract-guard.ts` собирает реальный Fastify `onRoute` inventory до регистрации handlers. Перед готовностью сервера сверяются обе стороны: любой неописанный маршрут либо отсутствующий handler вызывают `API route drift`. Guard включён для writer и reader. Маршруты рядом с `/api/v1` (`/v2/`, `/lfs/`, `/npm/`) исключаются по префиксам включённых модулей процесса ([ADR 0079](adr/0079-extension-modules.md), п. 5.7), а не ручным списком: маршрут выключенного протокола был бы неописанным, а префикс включённого модуля без маршрутов — тоже `API route drift`. Маршруты модулей со службой `routes` под `/api/ext/<id>/v<major>/` сверяются с объявленными модулем в обе стороны (неописанный и незарегистрированный маршрут — `API route drift: module routes`), сводный документ `GET /api/ext/openapi.json` — точное исключение; учитываются только модули, работающие в процессе ([ADR 0083](adr/0083-core-extension-points.md), N12, «Y6»). Сбой не открывает частично зарегистрированный сервер для listen; стартующий процесс закрывает ресурсы через обычный startup cleanup.
 
@@ -19,6 +19,7 @@
 Тесты проверяют:
 
 - Снимок method/path/operationId в `tests/fixtures/api-operations.json`: переименование не проходит незаметно. Изменение снимка требует обычного review совместимости.
+- Снимок `tests/fixtures/api-description.json`: права и место каждой операции, отпечаток всего, что о ней сказано, и отпечатки описания, поверхностей и таблицы прав целиком. Он держит и порядок.
 - Все path parameters, ссылки на auth schemes, metadata доступа, компилируемость request/response JSON schemas, отсутствие тела у HEAD/204/304/416 и идентичность экспортированного JSON.
 - Через настоящие HTTP-сокеты — границы аутентификации всех операций, в том числе HEAD с ранним отказом.
 - Все изменяющие операции на reader возвращают 405/read_only до application work.
