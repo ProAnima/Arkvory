@@ -419,12 +419,13 @@ export const registry = { id: 'registry', routes: [registerOciRoutes] };`,
     [FILE]: HONEST,
     [START]: `import { applications } from './applications.js';\n${start}`,
   };
-  const before = examineProduct(product).links;
+  const before = examineProduct(product);
   const { problems, assembled, links, found } = inspect(honest);
   assert.deepEqual(problems, []);
   assert.deepEqual(found, [], 'the entrance itself is no new link');
-  assert.deepEqual(assembled, [`${FILE} ${entrance}#registry`]);
-  assert.equal(links.length, before.length);
+  // Beside the entrances the product has already, such as the one of the worker, only this one.
+  assert.deepEqual(assembled, [...before.assembled, `${FILE} ${entrance}#registry`]);
+  assert.equal(links.length, before.links.length);
   // The same entrance taken by any other file of Core is a new link.
   const direct = inspect({
     ...honest,
