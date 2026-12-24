@@ -1,9 +1,3 @@
-import { storageOperations, attachmentOperations } from './storage-operation-policies.js';
-import { catalogOperations } from './catalog-operation-policies.js';
-import { promotionOperations } from './promotion-api.js';
-import { mirrorOperations } from './mirror-api.js';
-import { downloadLinkOperationPolicies } from './download-link-api.js';
-import { rawOperationPolicies } from './raw-api.js';
 import { accountAdministrationOperations } from './account-operation-policies.js';
 import { backupOperations } from './backup-api.js';
 import { feedbackOperations } from './feedback-api.js';
@@ -14,68 +8,11 @@ import { siteChangeOperations } from './site-changes-api.js';
 import { eventOperations } from './events/feed.js';
 import { moduleOperations } from './modules-api.js';
 import { licenseOperations } from './license-api.js';
-import type { BackupPermissionName } from './backup-wire.js';
-import type { servicePermissionNames } from './service-api.js';
+import { registryOperations } from './registry-operations.js';
 import type { AdministrationPermission } from './delegation-api.js';
-type ServicePermission = (typeof servicePermissionNames)[number];
+import type { ApiMethod, OperationPolicy } from './operation-types.js';
+export type { ApiMethod, OperationPolicy } from './operation-types.js';
 
-export type ApiMethod = 'get' | 'head' | 'post' | 'put' | 'patch' | 'delete';
-export interface OperationPolicy {
-  operationId: string;
-  tag: string;
-  access:
-    | {
-        kind:
-          | 'public'
-          | 'authenticated'
-          | 'account-session'
-          | 'administrator'
-          | 'service-bootstrap'
-          | 'bootstrap-or-own-key'
-          | 'pending-or-active-key';
-      }
-    | {
-        kind: 'repository-discovery';
-        action: 'repository.read';
-        resource: 'visible-repositories' | 'path.repository';
-        legacy: 'own-nonempty-grants';
-        invisible: 'omit' | 'not_found';
-      }
-    | { kind: 'system'; action: BackupPermissionName }
-    | {
-        kind: 'service-administration';
-        action: AdministrationPermission;
-        resource: 'visible-accounts' | 'path.id' | 'key.accountId';
-        bootstrapAlternative: true;
-      }
-    | {
-        kind: 'repository';
-        resource: 'path.repository' | 'job.repository';
-        actions: readonly ServicePermission[];
-        legacy: readonly ('read' | 'write')[] | null;
-        owner?: 'upload' | 'job' | 'reference';
-      };
-  retry:
-    | 'read'
-    | 'never-automatic'
-    | 'idempotent'
-    | 'idempotency-key'
-    | 'compare-and-swap'
-    | 'reconcile-upload'
-    | 'reconcile-job';
-}
-const repo = (
-  actions: readonly ServicePermission[],
-  legacy: readonly ('read' | 'write')[] | null,
-  owner?: 'upload' | 'job' | 'reference',
-): OperationPolicy['access'] => ({
-  kind: 'repository',
-  resource: owner === 'job' ? 'job.repository' : 'path.repository',
-  actions,
-  legacy,
-  ...(owner ? { owner } : {}),
-});
-const root = '/api/v1/repositories/{repository}';
 const policies: Record<string, Partial<Record<ApiMethod, OperationPolicy>>> = {};
 function add(
   path: string,
@@ -90,18 +27,6 @@ function add(
   entry[method] = { operationId, tag, access, retry };
   policies[path] = entry;
 }
-function data(
-  path: string,
-  method: ApiMethod,
-  id: string,
-  tag: string,
-  actions: readonly ServicePermission[],
-  legacy: readonly ('read' | 'write')[] | null,
-  retry: OperationPolicy['retry'],
-  owner?: 'upload' | 'job' | 'reference',
-) {
-  add(path, method, id, tag, repo(actions, legacy, owner), retry);
-}
 add('/health/live', 'get', 'getLiveness', 'System', { kind: 'public' }, 'read');
 add('/health/status', 'get', 'getReadinessStatus', 'System', { kind: 'public' }, 'read');
 for (const [tag, operations] of [
@@ -115,50 +40,7 @@ for (const [tag, operations] of [
 ] as const)
   for (const [path, method, id, kind, retry] of operations)
     add(`/api/v1${path}`, method, id, tag, { kind }, retry);
-add(
-  '/api/v1/repositories',
-  'get',
-  'listRepositories',
-  'Repositories',
-  {
-    kind: 'repository-discovery',
-    action: 'repository.read',
-    resource: 'visible-repositories',
-    legacy: 'own-nonempty-grants',
-    invisible: 'omit',
-  },
-  'read',
-);
-// ADR 0081 (A1): the handler filters repositories by artifact.list; unreadable ones are skipped.
-add('/api/v1/search', 'get', 'searchAllRepositories', 'Catalog', { kind: 'authenticated' }, 'read');
-add(
-  '/api/v1/mirrors',
-  'get',
-  'listMirrors',
-  'Catalog',
-  {
-    kind: 'repository-discovery',
-    action: 'repository.read',
-    resource: 'visible-repositories',
-    legacy: 'own-nonempty-grants',
-    invisible: 'omit',
-  },
-  'read',
-);
-add(
-  root,
-  'get',
-  'getRepository',
-  'Repositories',
-  {
-    kind: 'repository-discovery',
-    action: 'repository.read',
-    resource: 'path.repository',
-    legacy: 'own-nonempty-grants',
-    invisible: 'not_found',
-  },
-  'read',
-);
+for (const operation of registryOperations.beforeEvents) add(...operation);
 // ADR 0080: every caller may read; each event is filtered by the caller's permissions.
 for (const [path, method, id, retry] of eventOperations)
   add(`/api/v1${path}`, method, id, 'Events', { kind: 'authenticated' }, retry);
@@ -304,47 +186,7 @@ add(
   { kind: 'pending-or-active-key' },
   'idempotent',
 );
-for (const [path, method, id, tag, actions, legacy, retry, owner] of catalogOperations)
-  data(path, method, id, tag, actions, legacy, retry, owner ?? undefined);
-for (const [method, id] of [
-  ['post', 'addReference'],
-  ['delete', 'removeReference'],
-] as const)
-  data(
-    `${root}/artifacts/{id}/references`,
-    method,
-    id,
-    'Catalog',
-    ['reference.write', 'artifact.read'],
-    ['read', 'write'],
-    'idempotent',
-    'reference',
-  );
-for (const [path, id] of [
-  [`${root}/packages/content`, 'downloadPackageContent'],
-  [`${root}/asset/content`, 'downloadAssetContent'],
-] as const)
-  data(path, 'get', id, 'Content', ['content.read'], ['read'], 'read');
-
-for (const [suffix, method, id, actions, legacy, retry] of attachmentOperations)
-  data(
-    root + '/artifacts/{id}/attachments' + suffix,
-    method,
-    id,
-    'Catalog',
-    actions,
-    legacy,
-    retry,
-  );
-for (const [suffix, method, id, actions, legacy, retry] of [
-  ...promotionOperations,
-  ...mirrorOperations,
-  ...downloadLinkOperationPolicies,
-  ...rawOperationPolicies,
-])
-  data(root + suffix, method, id, 'Catalog', actions, legacy, retry);
-for (const [path, method, id, actions, retry] of storageOperations)
-  data(root + path, method, id, 'Catalog', actions, null, retry);
+for (const operation of registryOperations.beforeBackups) add(...operation);
 for (const [path, method, id, action, retry] of backupOperations)
   add(`/api/v1${path}`, method, id, 'Backups', { kind: 'system', action }, retry);
 export const operationPolicies: Readonly<typeof policies> = policies;

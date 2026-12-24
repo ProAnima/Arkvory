@@ -1,16 +1,11 @@
-import { storagePolicyPaths } from './storage-policy.js';
 import { cleanupPaths } from './cleanup.js';
 import { storagePlacementPaths } from './storage-placement.js';
-import { artifactTreePaths } from './tree-api.js';
 import { updatePaths } from './updates-api.js';
 import { fleetPaths } from './fleet-api.js';
 import { downloadSettingsPaths } from './download-settings-api.js';
 import { modulePaths } from './modules-api.js';
 import { licensePaths } from './license-api.js';
 import { siteChangePaths } from './site-changes-api.js';
-import { retentionPaths, deletionOperation } from './retention.js';
-import { attachmentPaths } from './attachments.js';
-import { catalogPaths } from './catalog-api.js';
 import { identityPaths } from './identity-api.js';
 import { securityAuditPaths } from './security-audit.js';
 import { readinessSchema } from './health.js';
@@ -23,15 +18,10 @@ import {
 } from './http-contract.js';
 import { composeApiPaths } from './openapi-compose.js';
 import { delegationPaths } from './delegation-api.js';
-import { repositoryPaths } from './repositories.js';
-import { globalSearchPaths } from './global-search.js';
 import { operationPaths } from './operations.js';
-import { promotionPaths } from './promotion-api.js';
 import { metricsPaths } from './metrics.js';
 import { backupPaths } from './backup-api.js';
-import { mirrorPaths } from './mirror-api.js';
-import { downloadLinkParameter, downloadLinkPaths } from './download-link-api.js';
-import { rawPaths } from './raw-paths.js';
+import { registryPaths } from './registry-paths.js';
 import { feedbackPaths } from './feedback-api.js';
 import { eventPaths } from './events/feed.js';
 import { eventDataSchemas } from './events/catalog.js';
@@ -153,7 +143,7 @@ const baseDocument = {
         },
       },
     },
-    ...catalogPaths,
+    ...registryPaths.afterReadiness,
     ...identityPaths,
     ...securityAuditPaths,
     ...servicePaths,
@@ -245,13 +235,13 @@ const baseDocument = {
             schema: { type: 'string' },
           })),
           ...queueRequestHeaders(),
-          downloadLinkParameter,
+          ...registryPaths.contentParameters,
         ],
         responses: byteResponses,
       },
       head: {
         summary: 'Read content headers without bytes; Range is ignored',
-        parameters: [downloadLinkParameter],
+        parameters: registryPaths.contentParameters,
         responses: byteResponses,
       },
     },
@@ -262,16 +252,12 @@ const composed = composeApiPaths({
   ...supplementalPaths,
   ...metricsPaths,
   ...delegationPaths,
-  ...repositoryPaths,
-  ...globalSearchPaths,
+  ...registryPaths.afterDelegation,
   ...operationPaths,
-  ...attachmentPaths,
-  ...promotionPaths,
-  ...retentionPaths,
-  ...storagePolicyPaths,
+  ...registryPaths.afterOperations,
   ...cleanupPaths,
   ...storagePlacementPaths,
-  ...artifactTreePaths,
+  ...registryPaths.afterPlacement,
   ...updatePaths,
   ...fleetPaths,
   ...downloadSettingsPaths,
@@ -279,14 +265,12 @@ const composed = composeApiPaths({
   ...licensePaths,
   ...siteChangePaths,
   ...backupPaths,
-  ...mirrorPaths,
-  ...downloadLinkPaths,
-  ...rawPaths,
+  ...registryPaths.afterBackups,
   ...feedbackPaths,
   ...eventPaths,
   ['/api/v1/repositories/{repository}/artifacts/{id}']: {
     ...baseDocument.paths['/api/v1/repositories/{repository}/artifacts/{id}'],
-    delete: deletionOperation,
+    ...registryPaths.publishedFile,
   },
 });
 export const apiOperations = composed.operations;
