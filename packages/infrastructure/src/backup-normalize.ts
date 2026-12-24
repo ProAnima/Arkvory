@@ -1,6 +1,8 @@
 import type { PoolClient } from 'pg';
-import { recountUploadBytes } from './upload-bytes.js';
 import type { RestoreNormalization } from '@proanima/arkvory-application';
+import type { PartNormalization } from './backup-parts.js';
+import { quoteIdentifier } from './backup-tables.js';
+import { recountUploadBytes } from './upload-bytes.js';
 
 /** Version of the transformation below; recorded in the security journal of the target. */
 export const RESTORE_NORMALIZATION_VERSION = 2;
@@ -15,6 +17,7 @@ export const RESTORE_NORMALIZATION_VERSION = 2;
  *  - personal tokens are revoked and service keys become `revoked`: credentials are re-issued;
  *  - cleanup and retention policies are disabled until an operator enables them again;
  *  - sessions, gateway leases, the download topology and backup state were never exported.
+ * Copies and policies of applications are theirs to name: `parts` says which.
  */
 export async function normalizeRestore(
   client: PoolClient,
@@ -24,6 +27,7 @@ export async function normalizeRestore(
     readonly restoredAt: string;
     readonly toDefaultStorage?: boolean;
   },
+  parts: readonly PartNormalization[],
 ): Promise<RestoreNormalization> {
   const at = input.restoredAt;
   // Content has already been verified in core storage. Rebind all rows atomically with
@@ -62,7 +66,8 @@ export async function normalizeRestore(
     `UPDATE arkvory_jobs SET status='failed', error_code='conflict', lease_until=NULL
      WHERE status IN ('queued','running')`,
   );
-  const droppedPromotions = await count(`DELETE FROM arkvory_promotions WHERE state='pending'`);
+  let droppedPromotions = 0;
+  for (const part of parts) droppedPromotions += await part.dropUnfinished(client);
   const revokedTokens = await count(
     'UPDATE arkvory_user_tokens SET revoked_at=$1 WHERE revoked_at IS NULL',
     [at],
@@ -71,9 +76,9 @@ export async function normalizeRestore(
     `UPDATE arkvory_api_keys SET state='revoked' WHERE state<>'revoked'`,
   );
   let disabledPolicies = 0;
-  for (const table of ['arkvory_cleanup_settings', 'arkvory_storage_policies'])
+  for (const table of ['arkvory_cleanup_settings', ...parts.flatMap((part) => part.policyTables)])
     disabledPolicies += await count(
-      `UPDATE ${table} SET policy=jsonb_set(policy,'{enabled}','false'::jsonb),
+      `UPDATE ${quoteIdentifier(table)} SET policy=jsonb_set(policy,'{enabled}','false'::jsonb),
         revision=revision+1 WHERE policy->>'enabled'='true'`,
     );
   await client.query(

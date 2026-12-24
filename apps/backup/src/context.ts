@@ -1,5 +1,5 @@
 import type { Cancellation } from '@proanima/arkvory-application';
-import type { DiagnosticLogger } from '@proanima/arkvory-infrastructure';
+import type { BackupTables, DiagnosticLogger } from '@proanima/arkvory-infrastructure';
 
 /** What a command receives from the CLI entry; configuration is read only through env. */
 export interface CliContext {
@@ -9,5 +9,7 @@ export interface CliContext {
   readonly cancellation: Cancellation;
   /** Aborted by SIGINT/SIGTERM; the agent stops waiting on it. */
   readonly signal: AbortSignal;
+  /** The tables of Core and of the applications of this process. */
+  readonly tables: BackupTables;
   readonly release: { readonly version: string; readonly commit: string | null };
 }

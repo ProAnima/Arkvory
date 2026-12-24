@@ -17,6 +17,7 @@
 - core: `apps/api`, `apps/backup`, `apps/cli`, `apps/cli/src/modules`, `apps/deploy`, `apps/scheduler`, `apps/web`, `apps/worker`, `packages/application`, `packages/contracts`, `packages/contracts/src/events`, `packages/domain`, `packages/extension-api`, `packages/extension-testkit`, `packages/infrastructure`, `packages/resolution`, `packages/sdk`, `packages/signing`
 - registry: `apps/cli/src/tree`
 - `apps/api/src`: registry — `artifact-*`, `attachment-*`, `catalog-*`, `lfs-*`, `link-*`, `mirror-*`, `npm-*`, `oci-*`, `promotion-*`, `protocol-*`, `raw-*`, `registry-*`, `repository-*`, `retention-*`, `search-*`, `storage-maintenance.ts`, `storage-policy-*`, `tree-*`, `webhook-*`; остальное core
+- `apps/backup/src`: registry — `registry-*`; остальное core
 - `apps/cli/src`: registry — `download.ts`, `path-transfer.ts`, `promotion-*`, `publish-package.ts`, `registry-*`, `tree-*`, `upload.ts`; остальное core
 - `apps/cli/src/mcp`: registry — `catalog-*`, `download-tool.ts`, `stage-*`, `write-tools.ts`; остальное core
 - `apps/web/src`: registry — `annotation-*`, `artifact-*`, `asset-*`, `attachment-*`, `build-attachments.ts`, `capacity-page.ts`, `catalog-*`, `download-link.ts`, `fleet-content.ts`, `fleet-mirror-*`, `mirror*`, `package*`, `promotion-*`, `readable-repositories.ts`, `repository-*`, `storage-*`, `upload-*`; остальное core
@@ -24,7 +25,7 @@
 - `packages/application/src`: registry — `artifact-*`, `asset-*`, `attachments.ts`, `catalog*`, `download-links.ts`, `git-lfs.ts`, `global-search.ts`, `mirror-*`, `npm-*`, `oci-*`, `package-*`, `promotion.ts`, `raw-*`, `repositories.ts`, `retention.ts`, `storage-policy.ts`, `upload-reuse.ts`, `webhook-*`; остальное core
 - `packages/contracts/src`: registry — `artifact-*`, `assets.ts`, `attachments.ts`, `catalog-*`, `download-link-*`, `global-search.ts`, `mirror-*`, `promotion*`, `raw-*`, `repositories.ts`, `retention.ts`, `storage-operation-*`, `storage-policy.ts`, `tree-*`; остальное core
 - `packages/domain/src`: registry — `archive-*`, `artifact.ts`, `attachments.ts`, `lfs.ts`, `manifest-values.ts`, `npm.ts`, `oci.ts`, `promotion.ts`, `retention.ts`, `storage-policy.ts`, `version-range.ts`; остальное core
-- `packages/infrastructure/src`: registry — `archive-*`, `artifact-*`, `asset-*`, `attachment*`, `browse.ts`, `catalog-*`, `global-search.ts`, `lfs-*`, `mirror-*`, `npm-*`, `oci-*`, `package-*`, `promotion-*`, `raw-*`, `retention*`, `stage-*`, `storage-events.ts`, `storage-policy*`, `storage-usage.ts`, `transfer-link*`, `tree-*`, `upack.ts`, `webhook-*`; остальное core
+- `packages/infrastructure/src`: registry — `archive-*`, `artifact-*`, `asset-*`, `attachment*`, `browse.ts`, `catalog-*`, `global-search.ts`, `lfs-*`, `mirror-*`, `npm-*`, `oci-*`, `package-*`, `promotion-*`, `raw-*`, `registry-*`, `retention*`, `stage-*`, `storage-events.ts`, `storage-policy*`, `storage-usage.ts`, `transfer-link*`, `tree-*`, `upack.ts`, `webhook-*`; остальное core
 - `packages/sdk/src`: registry — `assets-*`, `catalog-*`, `promotions-*`, `raw-*`, `repository-*`, `storage-*`, `tree-*`; остальное core
 
 **Исключения из правила каталога:**
@@ -65,21 +66,20 @@
 
 ## Связи ядра с Registry
 
-Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 192, файлов с ними 62. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
+Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 160, файлов с ними 60. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
 
 | Вид          | Что это                                                                      | Связей |
 | ------------ | ---------------------------------------------------------------------------- | -----: |
 | `types`      | Имена ядра, которые лежат в файлах Registry или берутся через них            |      9 |
 | `wiring`     | Подключение маршрутов, служб, команд, страниц и миграций                     |     74 |
 | `logic`      | Логика: остальной код ядра пользуется кодом Registry                         |     57 |
-| `tables`     | Таблицы Registry в запросах и списках ядра                                   |     40 |
+| `tables`     | Таблицы Registry в запросах и списках ядра                                   |      8 |
 | `migrations` | Таблицы Registry в выпущенных миграциях. Не уменьшится: миграции не меняются |     12 |
 
 **Больше всего связей у файлов:**
 
 | Файл                                                  | Связей |
 | ----------------------------------------------------- | -----: |
-| `packages/infrastructure/src/backup-tables.ts`        |     30 |
 | `apps/web/src/console.ts`                             |     15 |
 | `packages/contracts/src/native.ts`                    |     13 |
 | `packages/infrastructure/src/storage-migrations.ts`   |     12 |
@@ -91,6 +91,7 @@
 | `packages/infrastructure/src/module-host-services.ts` |      5 |
 | `packages/domain/src/events.ts`                       |      4 |
 | `packages/infrastructure/src/postgres-catalog.ts`     |      4 |
+| `apps/deploy/src/site-changes.ts`                     |      3 |
 
 **Чаще всего ядру нужны:**
 
@@ -98,13 +99,13 @@
 | --------------------------------------------------------------------- | ----------: |
 | `packages/domain/src/artifact.ts#ArtifactDescriptor`                  |           6 |
 | `packages/domain/src/artifact.ts#Upload`                              |           6 |
-| `arkvory_asset_revisions`                                             |           4 |
-| `arkvory_assets`                                                      |           4 |
-| `arkvory_audit`                                                       |           4 |
-| `arkvory_references`                                                  |           4 |
 | `packages/infrastructure/src/module-catalog.ts#AccessScopes`          |           4 |
-| `arkvory_packages`                                                    |           3 |
-| `arkvory_storage_policies`                                            |           3 |
-| `arkvory_tree_indexes`                                                |           3 |
+| `arkvory_asset_revisions`                                             |           3 |
+| `arkvory_assets`                                                      |           3 |
+| `arkvory_audit`                                                       |           3 |
+| `arkvory_references`                                                  |           3 |
 | `packages/extension-api/src/catalog-read.ts#AccessScope`              |           3 |
 | `packages/infrastructure/src/catalog-mutation.ts#lockCatalogMutation` |           3 |
+| `packages/infrastructure/src/storage-events.ts#recordStorageEvent`    |           3 |
+| `packages/sdk/src/catalog-api.ts#CatalogApi`                          |           3 |
+| `apps/deploy/src/mirror-setup.ts#configureMirror`                     |           2 |

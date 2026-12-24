@@ -355,7 +355,7 @@ test('a staged point is invisible until one atomic publication and never alters 
 });
 
 test('every table the release excludes from a backup has a reason the manifest accepts', async () => {
-  const { excludedTables } = await import('../packages/infrastructure/dist/backup-tables.js');
+  const { excludedTables } = await import('@proanima/arkvory-infrastructure');
   const document = manifestDocument(manifest({ excludedTables: [...excludedTables] }));
   // A reason the manifest refuses would fail every capture at its last step.
   assert.deepEqual(

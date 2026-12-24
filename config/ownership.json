@@ -105,6 +105,26 @@
       ]
     },
     "apps/backup": "core",
+    "apps/backup/src": {
+      "core": [
+        "agent*",
+        "application.ts",
+        "applications.ts",
+        "arguments.ts",
+        "capture-*",
+        "cli.ts",
+        "config.ts",
+        "confine.ts",
+        "context.ts",
+        "index.ts",
+        "main.ts",
+        "restore-*",
+        "source.ts",
+        "storage-*",
+        "vault-*"
+      ],
+      "registry": ["registry-*"]
+    },
     "apps/cli": "core",
     "apps/cli/src": {
       "core": [
@@ -479,6 +499,7 @@
         "package-*",
         "promotion-*",
         "raw-*",
+        "registry-*",
         "retention*",
         "stage-*",
         "storage-events.ts",

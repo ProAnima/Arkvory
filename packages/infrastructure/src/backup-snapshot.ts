@@ -3,14 +3,8 @@ import { BackupFailure, parseInventoryEntry } from '@proanima/arkvory-domain';
 import type { ExcludedTable, InventoryEntry } from '@proanima/arkvory-domain';
 import type { CaptureLease, SnapshotSession, SnapshotSource } from '@proanima/arkvory-application';
 import { SCHEMA_VERSION } from './schema-version.js';
-import {
-  excludedTables,
-  exportedTable,
-  exportedTables,
-  presentTablesQuery,
-  quoteIdentifier,
-  unregisteredTables,
-} from './backup-tables.js';
+import type { BackupTables } from './backup-parts.js';
+import { presentTablesQuery, quoteIdentifier } from './backup-tables.js';
 
 export interface SnapshotOptions {
   /** Waiting for a conflicting DDL lock before T is refused after this time. */
@@ -41,9 +35,10 @@ function sqlState(error: unknown): string | undefined {
  * DDL can rewrite an exported table until the export ends. pg_export_snapshot() records the
  * snapshot identity in the manifest; inventory and every table are read from this snapshot.
  */
-export class PostgresSnapshotSource implements SnapshotSource {
+export class PostgresTableSnapshots implements SnapshotSource {
   constructor(
     private readonly pool: Pool,
+    private readonly tables: BackupTables,
     private readonly options: SnapshotOptions = defaultSnapshotOptions,
   ) {
     const values = Object.values(options);
@@ -70,7 +65,7 @@ export class PostgresSnapshotSource implements SnapshotSource {
       );
       await client.query(`SET LOCAL statement_timeout = ${String(statementTimeoutMs)}`);
       await client.query(
-        `LOCK TABLE ${exportedTables.map((table) => quoteIdentifier(table.name)).join(', ')} IN ACCESS SHARE MODE`,
+        `LOCK TABLE ${this.tables.exportedTables.map((table) => quoteIdentifier(table.name)).join(', ')} IN ACCESS SHARE MODE`,
       );
       const head = await client.query<{
         exported: string;
@@ -89,10 +84,10 @@ export class PostgresSnapshotSource implements SnapshotSource {
         throw new BackupFailure('schema_mismatch', 'Database schema differs from this release');
       if (!row.storage) throw new BackupFailure('storage_mismatch', 'Database has no storage id');
       const present = await client.query<{ name: string }>(presentTablesQuery);
-      const unknown = unregisteredTables(present.rows.map((table) => table.name));
+      const unknown = this.tables.unregisteredTables(present.rows.map((table) => table.name));
       if (unknown.length)
         throw new BackupFailure('unknown_table', `Unregistered table: ${unknown.join(', ')}`);
-      return new PostgresSnapshot(client, this.options, lost, {
+      return new PostgresSnapshot(client, this.tables, this.options, lost, {
         takenAt: row.taken_at.toISOString(),
         exportedId: row.exported,
         schemaVersion: row.schema,
@@ -129,17 +124,20 @@ class PostgresSnapshot implements SnapshotSession {
   readonly postgresMajor: number;
   readonly sourceInstanceId: string;
   readonly pendingUploads: number;
-  readonly tables = exportedTables.map((table) => table.name);
-  readonly excludedTables: readonly ExcludedTable[] = excludedTables;
+  readonly tables: readonly string[];
+  readonly excludedTables: readonly ExcludedTable[];
   private finished = false;
   private broken = false;
 
   constructor(
     private readonly client: PoolClient,
+    private readonly contents: BackupTables,
     private readonly options: SnapshotOptions,
     private readonly lost: { readonly value: boolean },
     facts: SnapshotFacts,
   ) {
+    this.tables = contents.exportedTables.map((table) => table.name);
+    this.excludedTables = contents.excludedTables;
     this.takenAt = facts.takenAt;
     this.exportedId = facts.exportedId;
     this.schemaVersion = facts.schemaVersion;
@@ -186,7 +184,7 @@ class PostgresSnapshot implements SnapshotSession {
   }
 
   async *rows(name: string): AsyncIterable<string> {
-    const table = exportedTable(name);
+    const table = this.contents.exportedTable(name);
     const order = table.key.map(quoteIdentifier).join(', ');
     await this.query(
       `DECLARE arkvory_backup_rows NO SCROLL CURSOR FOR

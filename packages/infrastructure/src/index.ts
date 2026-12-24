@@ -102,21 +102,25 @@ export { admitUnlink, finishUnlink } from './unlink-admission.js';
 export { FileVault, defaultFileVaultOptions } from './file-vault.js';
 export type { FileVaultOptions } from './file-vault.js';
 export { canonicalPath, containsPath, requireSeparateTrees } from './vault-paths.js';
+export { MINIMUM_RESTORE_SCHEMA, presentTablesQuery } from './backup-tables.js';
+export { BackupTables } from './backup-parts.js';
+export type { BackupPart } from './backup-parts.js';
+export { registryBackup } from './registry-backup.js';
 export {
-  MINIMUM_RESTORE_SCHEMA,
+  PostgresRestoreDatabase,
+  PostgresSnapshotSource,
   exportedTables,
   excludedTables,
   unregisteredTables,
-  presentTablesQuery,
   tablesAt,
-} from './backup-tables.js';
-export { PostgresSnapshotSource, defaultSnapshotOptions } from './backup-snapshot.js';
+} from './registry-backup-database.js';
+export { PostgresTableSnapshots, defaultSnapshotOptions } from './backup-snapshot.js';
 export type { SnapshotOptions } from './backup-snapshot.js';
 export { PostgresBackupJobs, MAX_CAPTURE_ATTEMPTS, recordCaptureProgress } from './backup-jobs.js';
 export { PostgresUnlinkBarrier, PostgresCapturePins } from './backup-protection.js';
 export { backupPool, claimBackupSource, LocalContentSource } from './backup-source.js';
 export type { BackupPool } from './backup-source.js';
-export { PostgresRestoreDatabase } from './backup-restore-db.js';
+export { PostgresTableRestore } from './backup-restore-db.js';
 export { RESTORE_NORMALIZATION_VERSION } from './backup-normalize.js';
 export { LocalRestoreStorage } from './restore-storage.js';
 export type { StorageLifecycle } from './storage-lifecycle.js';

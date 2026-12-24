@@ -31,6 +31,7 @@ import {
 } from '@proanima/arkvory-infrastructure';
 import type {
   BackupPool,
+  BackupTables,
   DiagnosticLogger,
   DiagnosticRecord,
 } from '@proanima/arkvory-infrastructure';
@@ -47,17 +48,15 @@ export interface AgentOptions {
   readonly logger: Logger;
   /** Aborted by SIGTERM/SIGINT: the current phase stops per B1 rules, the lease is released. */
   readonly signal: AbortSignal;
+  /** The tables of a point. */
+  readonly tables: BackupTables;
   /** Wall clock of the schedule; tests move it. */
   readonly clock?: () => number;
   readonly owner?: string;
 }
 
-function captureRunner(
-  config: AgentConfig,
-  vault: FileVault,
-  release: AgentOptions['release'],
-  logger: Logger,
-): CaptureRunner {
+function captureRunner(vault: FileVault, options: AgentOptions): CaptureRunner {
+  const { config, release, logger, tables } = options;
   return {
     async run(key, started, cancellation) {
       // A source session per capture: offline maintenance may run between backups.
@@ -68,6 +67,7 @@ function captureRunner(
           captureDependencies(source, vault, {
             config: config.source,
             release,
+            tables,
             bytesPerSecond: config.bytesPerSecond,
             progress: (event) => {
               observer.record(event);
@@ -232,7 +232,7 @@ function createAgent(
   options: AgentOptions,
   probe: VaultProbe,
 ): BackupAgent {
-  const { config, logger, release } = options;
+  const { logger } = options;
   return new BackupAgent({
     queue: new PostgresBackupRequests(pool),
     plan: new PostgresBackupPlan(pool),
@@ -240,7 +240,7 @@ function createAgent(
     vault,
     lock: new PostgresVaultLock(pool),
     capture: vault
-      ? captureRunner(config, vault, release, logger)
+      ? captureRunner(vault, options)
       : {
           run: () => Promise.reject(new BackupFailure('vault_missing', 'No vault is configured')),
         },
