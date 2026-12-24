@@ -1,6 +1,7 @@
 import { realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import type { CliApplication } from './application.js';
 import { cliHome, connection, repositoryName } from './profiles.js';
 import { numericOption, validateCommand } from './arguments.js';
 import type { Arguments } from './arguments.js';
@@ -34,7 +35,11 @@ function writeRepositories(args: Arguments): ReadonlySet<string> | null {
  * SDK to the API, which checks the key's rights as for any client. Stdout carries only the
  * protocol; failures before the server starts go to stderr like every command's.
  */
-export async function runMcp(args: Arguments, signal: AbortSignal): Promise<void> {
+export async function runMcp(
+  args: Arguments,
+  signal: AbortSignal,
+  applications: readonly CliApplication[],
+): Promise<void> {
   validateCommand(args, 1, ['root', 'max-output-bytes', 'write', 'write-repositories']);
   const repositories = writeRepositories(args);
   let maxOutputBytes;
@@ -80,6 +85,7 @@ export async function runMcp(args: Arguments, signal: AbortSignal): Promise<void
     },
     actions,
     version(),
+    applications,
   );
   const closed = new Promise<void>((resolve) => {
     server.server.onclose = resolve;

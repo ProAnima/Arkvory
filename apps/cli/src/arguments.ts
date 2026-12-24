@@ -155,3 +155,19 @@ export function numericOption(
     throw new CliError('invalid_' + key.replaceAll('-', '_'));
   return Number(value);
 }
+/** The deadline of a command that is not a transfer: `--timeout` for all its requests together. */
+export function timed(args: Arguments, signal: AbortSignal): AbortSignal {
+  return AbortSignal.any([
+    signal,
+    AbortSignal.timeout(numericOption(args, 'timeout', 60000, 1, 3600000)),
+  ]);
+}
+/** The given ones of the options `names`, as the query of a request. */
+export function query(args: Arguments, names: readonly string[]): Record<string, string> {
+  return Object.fromEntries(
+    names.flatMap((name) => {
+      const value = args.options.get(name);
+      return value === undefined ? [] : [[name, value]];
+    }),
+  );
+}

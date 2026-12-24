@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import './confine.js';
+import { applications } from './applications.js';
 import { parseArguments } from './arguments.js';
-import { execute } from './commands.js';
+import { runCommand } from './commands.js';
 import { failure, failureText } from './errors.js';
 import { help } from './help.js';
 import { runMcp } from './mcp-command.js';
@@ -25,19 +26,20 @@ try {
     );
   } else if (args.words[0] === 'mcp' && !args.options.has('help')) {
     // The MCP server owns stdout for the protocol until the client closes stdin.
-    await runMcp(args, controller.signal);
+    await runMcp(args, controller.signal, applications);
   } else if (args.options.has('help') || args.words.length === 0) {
     const content = help(args.language);
     console.log(json ? JSON.stringify({ help: content }) : content);
   } else {
     let lastProgress = 0;
-    const result = await execute(args, controller.signal, (bytes, total) => {
+    const progress = (bytes: number, total: number) => {
       if (!process.stderr.isTTY || json || Date.now() - lastProgress < 1000) return;
       lastProgress = Date.now();
       process.stderr.write(
         `${args.language === 'ru' ? 'Передано' : 'Transferred'}: ${String(bytes)} / ${String(total)} B\n`,
       );
-    });
+    };
+    const result = await runCommand(args, controller.signal, progress, applications);
     if (result instanceof Rendered) {
       console.log(json ? JSON.stringify(result.json) : result.text(args.language));
       process.exitCode = result.exitCode;
