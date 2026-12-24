@@ -11,7 +11,7 @@ Os termos estão em ordem alfabética. Para conhecer as ideias por trás deles, 
 
 ### Conta {#account}
 
-O acesso de uma pessoa ao servidor: um nome de 3 a 64 caracteres e uma senha de 12 a 128 caracteres. As concessões de grupo dão a uma conta acesso aos repositórios. Consulte [Contas e acesso](../use/accounts).
+O acesso de uma pessoa ao servidor: um nome de 3 a 64 caracteres e uma senha de 10 a 128 caracteres. As concessões de grupo dão a uma conta acesso aos repositórios. Consulte [Contas e acesso](../use/accounts).
 
 ### Ação {#action}
 

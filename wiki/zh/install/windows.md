@@ -33,7 +33,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 2. 运行该文件。安装程序以 Windows 的语言打开。在第一页上可以更改语言和主题，除此之外不会询问任何内容。该页上的链接会打开许可条款，进行安装即表示接受这些条款。
 3. 点击 **安装**，并确认用户账户控制（UAC）提示。
 4. 等待安装程序准备数据库和服务。最后一步会为所有者账户签发一次性安装代码。
-5. 点击 **启动 Arkvory**。控制台会打开所有者表单，安装代码已自动填好。输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。名称为 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。密码为 12 到 128 个字符。
+5. 点击 **启动 Arkvory**。控制台会打开所有者表单，安装代码已自动填好。输入所有者名称和密码，然后选择 [[ui:welcomeCreate]]。名称为 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。密码为 10 到 128 个字符。
 
 安装程序没有使用发布者证书签名。Windows 会显示发布者未知，SmartScreen 可能会在安装程序启动前发出警告。运行该文件之前，请把它的 SHA-256 与同一版本 `native-win32.json` 中的值进行比对。
 
@@ -52,7 +52,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 用于自动化部署时，请把所有者账户写入一个 JSON 文件，并保护该文件，使只有 SYSTEM 和 Administrators 可以读取。
 
 ```json
-{ "name": "admin", "password": "<至少 12 个字符>" }
+{ "name": "admin", "password": "<至少 10 个字符>" }
 ```
 
 ```powershell

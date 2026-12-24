@@ -52,7 +52,7 @@ Une nouvelle installation n’a aucun compte. Le programme d’installation grap
 
 1. Sur le serveur, exécutez `arkvory owner-code` en tant qu’administrateur. La commande affiche un code d’installation à usage unique et une adresse de la console qui le contient déjà.
 2. Ouvrez l’adresse, ou ouvrez [[ui:navStart]], développez [[ui:welcomeOwner]] et saisissez le code dans [[ui:welcomeSetupCode]].
-3. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte.
+3. Saisissez un nom et un mot de passe d’au moins 10 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte.
 
 Un code est valable 24 heures et une seule fois ; un nouveau code remplace le précédent. Le formulaire ne fonctionne que tant qu’il n’existe aucun compte. Vous ne saisissez jamais la clé de récupération dans le navigateur. Le propriétaire est un administrateur. Il obtient aussi l’accès en écriture au dépôt `releases` par l’intermédiaire du groupe `arkvory-owners`.
 

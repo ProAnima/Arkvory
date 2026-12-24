@@ -48,7 +48,7 @@ A person signs in with a name and a password and receives a session. The console
 1. Put the name and the password in a private file, `login.json`, so they never appear in a command line or a process list:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. Call `login`:
@@ -178,10 +178,10 @@ What the recovery key may do:
 
 What it cannot do: it has no access to repositories other than `releases`, cannot delete artifacts or manage storage policies (those actions exist only for service keys), and is not a session, so it cannot create personal tokens or change a password. Keep it on the server. Installation tools read it there. Do not put it in CI, and do not paste it into tools; create a service key instead. To replace it, see [Configuration](../install/configuration).
 
-The console's [[ui:welcomeOwner]] form (under [[ui:navStart]]) creates the first owner with a one-time setup code. The command `arkvory owner-code` gets the code with the recovery key on the server. The form works only while no account exists. To reset the password of an existing account without a session, find its ID with `GET /api/v1/users`, put the new password (12 to 128 characters) in a private file and send it with the recovery key. The reset ends all sessions and tokens of that account.
+The console's [[ui:welcomeOwner]] form (under [[ui:navStart]]) creates the first owner with a one-time setup code. The command `arkvory owner-code` gets the code with the recovery key on the server. The form works only while no account exists. To reset the password of an existing account without a session, find its ID with `GET /api/v1/users`, put the new password (10 to 128 characters) in a private file and send it with the recovery key. The reset ends all sessions and tokens of that account.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

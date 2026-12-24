@@ -48,7 +48,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "$ARKVORY_URL/api/v1/auth/perm
 1. ضع الاسم وكلمة المرور في ملف خاص `login.json` كي لا يظهرا أبداً في سطر أوامر أو قائمة عمليات:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. استدعِ `login`:
@@ -178,10 +178,10 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/activate-key" -H "Authorization: Bea
 
 ما لا يستطيع فعله: لا يملك وصولاً إلى مستودعات غير `releases`، ولا يستطيع حذف المُخرَجات أو إدارة سياسات التخزين (فهذه الإجراءات موجودة لمفاتيح الخدمة فقط)، وليس جلسة، فلا يستطيع إنشاء رموز شخصية أو تغيير كلمة مرور. احتفظ به على الخادم. تقرؤه أدوات التثبيت هناك. لا تضعه في CI ولا تلصقه في الأدوات؛ أنشئ مفتاح خدمة بدلاً من ذلك. لاستبداله، انظر [الإعدادات](../install/configuration).
 
-ينشئ نموذج [[ui:welcomeOwner]] في وحدة التحكم (تحت [[ui:navStart]]) المالك الأول برمز إعداد لمرة واحدة. ويحصل الأمر `arkvory owner-code` على الرمز على الخادم باستخدام مفتاح الاسترداد. ولا يعمل النموذج إلا ما دام لا يوجد أي حساب. لإعادة تعيين كلمة مرور حساب موجود دون جلسة، اعثر على معرّفه باستخدام `GET /api/v1/users`، وضع كلمة المرور الجديدة (من 12 إلى 128 محرفاً) في ملف خاص وأرسلها بمفتاح الاسترداد. تنهي إعادة التعيين جميع جلسات ذلك الحساب ورموزه.
+ينشئ نموذج [[ui:welcomeOwner]] في وحدة التحكم (تحت [[ui:navStart]]) المالك الأول برمز إعداد لمرة واحدة. ويحصل الأمر `arkvory owner-code` على الرمز على الخادم باستخدام مفتاح الاسترداد. ولا يعمل النموذج إلا ما دام لا يوجد أي حساب. لإعادة تعيين كلمة مرور حساب موجود دون جلسة، اعثر على معرّفه باستخدام `GET /api/v1/users`، وضع كلمة المرور الجديدة (من 10 إلى 128 محرفاً) في ملف خاص وأرسلها بمفتاح الاسترداد. تنهي إعادة التعيين جميع جلسات ذلك الحساب ورموزه.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

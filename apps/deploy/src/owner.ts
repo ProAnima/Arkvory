@@ -14,10 +14,10 @@ export async function createOwner(root: string, path: string): Promise<void> {
     typeof name !== 'string' ||
     !/^[a-zA-Z0-9_.-]{3,64}$/.test(name) ||
     typeof password !== 'string' ||
-    password.length < 12 ||
+    password.length < 10 ||
     password.length > 128
   )
-    throw new Error('Owner name and password (at least 12 characters) are required');
+    throw new Error('Owner name and password (at least 10 characters) are required');
   const runtime = runtimeEnvironment(await jsonFile(join(root, 'config/runtime.json')));
   const target = localTarget(runtime);
   const token = await readFile(join(root, 'config/bootstrap-token.txt'), 'utf8');

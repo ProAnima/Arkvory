@@ -129,7 +129,7 @@ The installer then registers no update timer. The console cannot request updates
    ```
 
 3. Open `http://127.0.0.1:8080/console/#onboarding` on the server. From your own computer, forward the port: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Enter the code in [[ui:welcomeSetupCode]], the owner name and a password of at least 12 characters, and select [[ui:welcomeCreate]]. The console signs you in as the owner.
+4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Enter the code in [[ui:welcomeSetupCode]], the owner name and a password of at least 10 characters, and select [[ui:welcomeCreate]]. The console signs you in as the owner.
 
 Keep the recovery key on the server. See [Security](../operate/security).
 

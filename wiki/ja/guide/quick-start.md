@@ -17,7 +17,7 @@ Windows 10 バージョン1809以降、またはWindows Server 2019以降（x64�
 1. `Arkvory-Setup-x64.exe`を実行します。Windows SmartScreenが、発行元が不明であると警告することがあります。
 2. **インストール**をクリックし、管理者の確認ダイアログを承認します。インストールすると、ライセンス条項に同意したことになります。
 3. セットアップが終わったら、**Arkvory を起動**をクリックします。コンソールが所有者フォームで開き、1回限りのセットアップコードは入力済みです。
-4. 名前と12文字以上のパスワードを入力し、[[ui:welcomeCreate]]を選択します。これが最初の管理者アカウントなので、下のステップ3は省略できます。
+4. 名前と10文字以上のパスワードを入力し、[[ui:welcomeCreate]]を選択します。これが最初の管理者アカウントなので、下のステップ3は省略できます。
 
 セットアップは、プログラムを`C:\Program Files\Arkvory`に、データを`C:\ProgramData\ProAnima\Arkvory`にインストールします。また、`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker`、`Arkvorybackup`の4つのWindowsサービスを作成します。これらは、サインインしているユーザーがいなくても実行されます。詳しくは[Windows](../install/windows)を参照してください。
 
@@ -89,7 +89,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 1. 表示されたアドレスを開くか、コンソールで[[ui:navStart]]を開き、[[ui:welcomeOwner]]を展開します。
 2. [[ui:welcomeSetupCode]]が空の場合は、コードを入力します。
-3. 所有者の名前と12文字以上のパスワードを入力し、[[ui:welcomeCreate]]を選択します。コンソールが所有者としてサインインします。
+3. 所有者の名前と10文字以上のパスワードを入力し、[[ui:welcomeCreate]]を選択します。コンソールが所有者としてサインインします。
 
 このコマンドは、インストールルートの `config/bootstrap-token.txt` にある**回復キー**を読み取ります。このファイルは秘密にし、削除しないでください。インストールと更新のツールがこのファイルを使用します。回復キーをブラウザーに入力することはありません。[セキュリティ](../operate/security)を参照してください。
 

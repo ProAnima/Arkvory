@@ -131,7 +131,7 @@ Un service qui s’arrête sans votre demande redémarre après 10 secondes. Un 
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. Dans la console, ouvrez [[ui:navStart]] et dépliez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. Le nom contient de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou trait de soulignement. La console vous connecte en tant que propriétaire.
+4. Dans la console, ouvrez [[ui:navStart]] et dépliez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 10 caractères, puis sélectionnez [[ui:welcomeCreate]]. Le nom contient de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou trait de soulignement. La console vous connecte en tant que propriétaire.
 
 Le propriétaire est le premier administrateur. La clé de récupération reste sur le serveur : ne supprimez pas le fichier et ne le copiez pas vers des clients ou des systèmes de CI. Les outils d’installation la lisent. Pour le travail quotidien, créez des comptes et des clés de service. Voir [Comptes et accès](../use/accounts) et [Sécurité](../operate/security).
 

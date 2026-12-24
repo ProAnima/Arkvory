@@ -129,7 +129,7 @@ Der Installer registriert dann keinen Update-Timer. Die Konsole kann keine Updat
    ```
 
 3. Öffnen Sie `http://127.0.0.1:8080/console/#onboarding` auf dem Server. Leiten Sie von Ihrem eigenen Computer den Port weiter: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Geben Sie den Code in [[ui:welcomeSetupCode]], den Besitzernamen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Die Konsole meldet Sie als Besitzer an.
+4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Geben Sie den Code in [[ui:welcomeSetupCode]], den Besitzernamen und ein Passwort mit mindestens 10 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Die Konsole meldet Sie als Besitzer an.
 
 Bewahren Sie den Wiederherstellungsschlüssel auf dem Server auf. Siehe [Sicherheit](../operate/security).
 

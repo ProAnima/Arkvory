@@ -68,7 +68,7 @@ Um den Wiederherstellungsschlüssel zu ersetzen, ändern Sie die Datei `bootstra
 
 ## Passwörter und Anmeldegrenzen {#sign-in-limits}
 
-Passwörter haben 12 bis 128 Zeichen und werden nur als gesalzener Hash (scrypt) gespeichert. Eine Anmeldung dauert 12 Stunden. Ein Konto hat höchstens 32 aktive Sitzungen; eine neue Anmeldung beendet die älteste. Eine Passwortänderung oder ein Zurücksetzen beendet alle Sitzungen und widerruft alle persönlichen Token des Kontos.
+Passwörter haben 10 bis 128 Zeichen und werden nur als gesalzener Hash (scrypt) gespeichert. Eine Anmeldung dauert 12 Stunden. Ein Konto hat höchstens 32 aktive Sitzungen; eine neue Anmeldung beendet die älteste. Eine Passwortänderung oder ein Zurücksetzen beendet alle Sitzungen und widerruft alle persönlichen Token des Kontos.
 
 Arkvory hat keine harte Sperre, die es jedem, der einen Namen kennt, erlauben würde, den Besitzer auszusperren. Es verlangsamt Angriffe in Schichten:
 

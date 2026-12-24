@@ -129,7 +129,7 @@ L’installateur n’enregistre alors aucun minuteur de mise à jour. La console
    ```
 
 3. Ouvrez `http://127.0.0.1:8080/console/#onboarding` sur le serveur. Depuis votre propre ordinateur, redirigez le port : `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. Dans la console, ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
+4. Dans la console, ouvrez [[ui:navStart]] et développez [[ui:welcomeOwner]]. Saisissez le code dans [[ui:welcomeSetupCode]], le nom du propriétaire et un mot de passe d’au moins 10 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
 
 Conservez la clé de récupération sur le serveur. Voir [Sécurité](../operate/security).
 

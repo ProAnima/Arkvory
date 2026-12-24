@@ -441,7 +441,10 @@ test('remote inputs and command boundaries reject unsafe controls and preserve l
     input.set(key, value);
     assert.throws(() => remoteInput(input));
   }
-  assert.throws(() => remoteOwner(new URLSearchParams({ owner: 'admin', ownerPassword: 'short' })));
+  const owner = (ownerPassword) =>
+    remoteOwner(new URLSearchParams({ owner: 'admin', ownerPassword }));
+  assert.throws(() => owner('9-letters'));
+  assert.equal(owner('10-letters').ownerPassword, '10-letters');
   assert.equal(remoteOwner(form()).owner, 'admin');
   const linux = { platform: 'linux', packaging: 'deb', installed: false },
     hash = 'a'.repeat(64);

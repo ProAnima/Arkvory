@@ -131,7 +131,7 @@ Um serviço que para sem a sua solicitação inicia novamente após 10 segundos.
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Informe o código em [[ui:welcomeSetupCode]], o nome do proprietário e uma senha de pelo menos 12 caracteres, e selecione [[ui:welcomeCreate]]. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. O console faz o login como proprietário.
+4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Informe o código em [[ui:welcomeSetupCode]], o nome do proprietário e uma senha de pelo menos 10 caracteres, e selecione [[ui:welcomeCreate]]. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. O console faz o login como proprietário.
 
 O proprietário é o primeiro administrador. A chave de recuperação fica no servidor: não exclua o arquivo e não o copie para clientes ou sistemas de CI. As ferramentas de instalação a leem. Para o trabalho diário, crie contas e chaves de serviço. Consulte [Contas e acesso](../use/accounts) e [Segurança](../operate/security).
 

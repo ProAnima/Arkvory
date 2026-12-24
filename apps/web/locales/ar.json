@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "تحقّق من هذه القيمة."
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "من 10 إلى 128 حرفًا."
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "من 3 إلى 64 حرفًا: أحرف لاتينية وأرقام ونقاط وشرطات وشرطات سفلية."
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "التنسيق غير صالح."
@@ -680,8 +688,8 @@
     "text": "اسم المالك · 3–64 من الأحرف اللاتينية أو الأرقام أو النقطة أو الشرطة أو الشرطة السفلية"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "كلمة المرور · 12 حرفًا على الأقل"
+    "en": "Password · at least 10 characters",
+    "text": "كلمة المرور · 10 أحرف على الأقل"
   },
   "welcomeCreate": {
     "en": "Create owner",

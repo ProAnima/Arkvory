@@ -86,7 +86,7 @@ Every error has a request ID, in the `requestId` field and the `X-Request-Id` he
 
 ### How do I reset the owner's password? {#reset-owner-password}
 
-Another administrator can use [[ui:resetPassword]] in [[ui:administration]]. If nobody can sign in, use the recovery key from `config/bootstrap-token.txt`: find the account's ID with `GET /api/v1/users` and send `PATCH /api/v1/users/<id>` with `{"password": "…"}`. The new password has 12 to 128 characters. The reset ends all sessions and personal tokens of the account. See [Authentication](../api/authentication#recovery-key).
+Another administrator can use [[ui:resetPassword]] in [[ui:administration]]. If nobody can sign in, use the recovery key from `config/bootstrap-token.txt`: find the account's ID with `GET /api/v1/users` and send `PATCH /api/v1/users/<id>` with `{"password": "…"}`. The new password has 10 to 128 characters. The reset ends all sessions and personal tokens of the account. See [Authentication](../api/authentication#recovery-key).
 
 ### What is the recovery key, and what if I lose it? {#lost-recovery-key}
 

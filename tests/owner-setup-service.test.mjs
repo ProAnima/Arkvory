@@ -61,7 +61,7 @@ test('a claim validates every field before the store, then signs the owner in', 
     ['ABCDE-FGHJK-MNPQR-STVW', 'owner', password, '/code'],
     ['ABCDE-FGHJK-MNPQR-STVWI', 'owner', password, '/code'],
     ['ABCDE-FGHJK-MNPQR-STVWX', 'o', password, '/name'],
-    ['ABCDE-FGHJK-MNPQR-STVWX', 'owner', 'short', '/password'],
+    ['ABCDE-FGHJK-MNPQR-STVWX', 'owner', '9-letters', '/password'],
   ])
     await assert.rejects(service.claim(code, name, secret, null), (error) => {
       assert.equal(error.code, 'invalid_input');

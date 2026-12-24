@@ -68,7 +68,7 @@ Para substituir a chave de recuperação, altere o arquivo `bootstrap-token.txt`
 
 ## Senhas e limites de login {#sign-in-limits}
 
-As senhas têm de 12 a 128 caracteres e são armazenadas somente como hash com salt (scrypt). Um login dura 12 horas. Uma conta tem no máximo 32 sessões ativas; um novo login encerra a mais antiga. Alterar ou redefinir a senha encerra todas as sessões e revoga todos os tokens pessoais da conta.
+As senhas têm de 10 a 128 caracteres e são armazenadas somente como hash com salt (scrypt). Um login dura 12 horas. Uma conta tem no máximo 32 sessões ativas; um novo login encerra a mais antiga. Alterar ou redefinir a senha encerra todas as sessões e revoga todos os tokens pessoais da conta.
 
 O Arkvory não tem um bloqueio definitivo que permitiria a qualquer pessoa que conhece um nome bloquear seu proprietário. Ele desacelera ataques em camadas:
 

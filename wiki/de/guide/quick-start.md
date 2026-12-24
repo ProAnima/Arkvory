@@ -17,7 +17,7 @@ Sie benötigen Windows 10 Version 1809 oder neuer bzw. Windows Server 2019 oder 
 1. Führen Sie `Arkvory-Setup-x64.exe` aus. Windows SmartScreen warnt möglicherweise vor einem unbekannten Herausgeber.
 2. Klicken Sie auf **Installieren** und bestätigen Sie die Administratorabfrage. Mit der Installation akzeptieren Sie die Lizenzbedingungen.
 3. Wenn das Setup fertig ist, klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem ein einmaliger Einrichtungscode bereits eingetragen ist.
-4. Geben Sie einen Namen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Das ist das erste Administratorkonto; Schritt 3 unten können Sie daher überspringen.
+4. Geben Sie einen Namen und ein Passwort mit mindestens 10 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Das ist das erste Administratorkonto; Schritt 3 unten können Sie daher überspringen.
 
 Das Setup installiert das Programm in `C:\Program Files\Arkvory` und die Daten in `C:\ProgramData\ProAnima\Arkvory`. Es erstellt vier Windows-Dienste: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` und `Arkvorybackup`. Sie laufen ohne angemeldeten Benutzer. Siehe [Windows](../install/windows).
 
@@ -89,7 +89,7 @@ Der Befehl gibt den Code und eine Konsolenadresse aus, die ihn bereits enthält.
 
 1. Öffnen Sie die ausgegebene Adresse, oder öffnen Sie in der Konsole [[ui:navStart]] und erweitern Sie [[ui:welcomeOwner]].
 2. Geben Sie den Code in das Feld [[ui:welcomeSetupCode]] ein, falls es leer ist.
-3. Geben Sie den Namen des Besitzers und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Die Konsole meldet Sie als Besitzer an.
+3. Geben Sie den Namen des Besitzers und ein Passwort mit mindestens 10 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Die Konsole meldet Sie als Besitzer an.
 
 Der Befehl liest den **Wiederherstellungsschlüssel** in `config/bootstrap-token.txt` im Installationsverzeichnis. Halten Sie diese Datei geheim und löschen Sie sie nicht: Installations- und Update-Tools verwenden sie, und Sie geben den Schlüssel nie im Browser ein. Siehe [Sicherheit](../operate/security).
 

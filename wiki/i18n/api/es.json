@@ -579,10 +579,10 @@
     "registerAccount": {
       "en": {
         "summary": "Register an account",
-        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
+        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
       },
       "summary": "Registrar una cuenta",
-      "description": "Crea una cuenta ordinaria (nunca de administrador) con `name` (3–64 letras, dígitos o `_.-`) y `password` (12–128 caracteres) e inicia sesión con ella, respondiendo 201 con una sesión de 12 horas como `login`. Solo funciona cuando el servidor permite el autorregistro (véase `getAuthOptions`); de lo contrario, 403 `registration_disabled`; un nombre ocupado produce un 409 `already_exists`. Los intentos se limitan por dirección de cliente (429 con Retry-After), y el autorregistro se detiene en 900 cuentas."
+      "description": "Crea una cuenta ordinaria (nunca de administrador) con `name` (3–64 letras, dígitos o `_.-`) y `password` (10–128 caracteres) e inicia sesión con ella, respondiendo 201 con una sesión de 12 horas como `login`. Solo funciona cuando el servidor permite el autorregistro (véase `getAuthOptions`); de lo contrario, 403 `registration_disabled`; un nombre ocupado produce un 409 `already_exists`. Los intentos se limitan por dirección de cliente (429 con Retry-After), y el autorregistro se detiene en 900 cuentas."
     },
     "getAuthOptions": {
       "en": {
@@ -627,10 +627,10 @@
     "changeOwnPassword": {
       "en": {
         "summary": "Change your password",
-        "description": "Sets `newPassword` (12–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
+        "description": "Sets `newPassword` (10–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
       },
       "summary": "Cambiar su contraseña",
-      "description": "Establece `newPassword` (12–128 caracteres) tras comprobar `currentPassword`; una contraseña actual incorrecta produce un 401 `current_password_invalid` y cuenta para la espera progresiva de los intentos de inicio de sesión. Si tiene éxito, se revocan todas las sesiones y todos los tokens de acceso personal de la cuenta, incluida la sesión actual, así que vuelva a iniciar sesión."
+      "description": "Establece `newPassword` (10–128 caracteres) tras comprobar `currentPassword`; una contraseña actual incorrecta produce un 401 `current_password_invalid` y cuenta para la espera progresiva de los intentos de inicio de sesión. Si tiene éxito, se revocan todas las sesiones y todos los tokens de acceso personal de la cuenta, incluida la sesión actual, así que vuelva a iniciar sesión."
     },
     "getCurrentPrincipal": {
       "en": {
@@ -651,10 +651,10 @@
     "createUser": {
       "en": {
         "summary": "Create an account",
-        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (12–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
+        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (10–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
       },
       "summary": "Crear una cuenta",
-      "description": "Crea una cuenta con `name` (3–64 letras, dígitos o `_.-`), `password` (12–128 caracteres) y `administrator` (falso por defecto), y responde 201 con ella. Un nombre ocupado produce un 409 `already_exists`; el servidor admite como máximo 1000 cuentas (507 `account_limit`)."
+      "description": "Crea una cuenta con `name` (3–64 letras, dígitos o `_.-`), `password` (10–128 caracteres) y `administrator` (falso por defecto), y responde 201 con ella. Un nombre ocupado produce un 409 `already_exists`; el servidor admite como máximo 1000 cuentas (507 `account_limit`)."
     },
     "updateUser": {
       "en": {
@@ -1179,10 +1179,10 @@
     "claimOwnerSetup": {
       "en": {
         "summary": "Create the first owner with a setup code",
-        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
       },
       "summary": "Crear el primer propietario con un código de instalación",
-      "description": "Recibe `code`, `name` (3–64 letras, dígitos o `_.-`) y `password` (12–128 caracteres), crea un administrador que escribe en `releases` mediante el grupo de acceso `arkvory-owners` y responde 201 con una sesión de 12 horas como `login`. El código se compara en mayúsculas sin separadores y vale una sola vez. Un código desconocido, usado o caducado produce un 401 `setup_code_invalid`; cuando ya existe una cuenta, 409 `owner_exists`. Los intentos se limitan por dirección de cliente y en total (429 `setup_attempts` con Retry-After). No necesita credenciales."
+      "description": "Recibe `code`, `name` (3–64 letras, dígitos o `_.-`) y `password` (10–128 caracteres), crea un administrador que escribe en `releases` mediante el grupo de acceso `arkvory-owners` y responde 201 con una sesión de 12 horas como `login`. El código se compara en mayúsculas sin separadores y vale una sola vez. Un código desconocido, usado o caducado produce un 401 `setup_code_invalid`; cuando ya existe una cuenta, 409 `owner_exists`. Los intentos se limitan por dirección de cliente y en total (429 `setup_attempts` con Retry-After). No necesita credenciales."
     }
   },
   "errors": {

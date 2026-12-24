@@ -78,7 +78,7 @@ La **promoción** publica una compilación en otro repositorio sin enviar los by
 
 ## Cuentas, grupos y permisos {#access}
 
-Las personas usan **cuentas**. Una cuenta tiene un nombre (de 3 a 64 caracteres) y una contraseña (de 12 a 128 caracteres). Una cuenta de **administrador** gestiona cuentas y grupos. Las cuentas pertenecen a **grupos**, y a un grupo se le concede acceso `read` o `write` ("Lectura y escritura") a un repositorio. Los derechos se recalculan en cada solicitud, así que un cambio se aplica de inmediato.
+Las personas usan **cuentas**. Una cuenta tiene un nombre (de 3 a 64 caracteres) y una contraseña (de 10 a 128 caracteres). Una cuenta de **administrador** gestiona cuentas y grupos. Las cuentas pertenecen a **grupos**, y a un grupo se le concede acceso `read` o `write` ("Lectura y escritura") a un repositorio. Los derechos se recalculan en cada solicitud, así que un cambio se aplica de inmediato.
 
 La automatización usa una **cuenta de servicio** en su lugar. Su **política** lista **acciones** exactas por repositorio, como `upload.create` o `content.read`, y sus claves solo pueden reducir esa política. El servidor comprueba cada acción; ocultar un botón en la consola no es una protección. Véase [Cuentas y acceso](../use/accounts) y [Autenticación](../api/authentication).
 

@@ -17,7 +17,7 @@ Necesita Windows 10 versión 1809 o posterior, o Windows Server 2019 o posterior
 1. Ejecute `Arkvory-Setup-x64.exe`. Windows SmartScreen puede advertir de un editor desconocido.
 2. Haga clic en **Instalar** y confirme la solicitud de permisos de administrador. Al instalar, acepta los términos de la licencia.
 3. Cuando el instalador termine, haga clic en **Abrir Arkvory**. La consola se abre en el formulario del propietario con un código de instalación de un solo uso ya rellenado.
-4. Introduzca un nombre y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. Es la primera cuenta de administrador, así que puede omitir el paso 3 más abajo.
+4. Introduzca un nombre y una contraseña de al menos 10 caracteres, y seleccione [[ui:welcomeCreate]]. Es la primera cuenta de administrador, así que puede omitir el paso 3 más abajo.
 
 El instalador instala el programa en `C:\Program Files\Arkvory` y los datos en `C:\ProgramData\ProAnima\Arkvory`. Crea cuatro servicios de Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` y `Arkvorybackup`. Se ejecutan sin un usuario con sesión iniciada. Consulte [Windows](../install/windows).
 
@@ -89,7 +89,7 @@ El comando muestra el código y una dirección de la consola que ya lo incluye. 
 
 1. Abra la dirección mostrada, o abra [[ui:navStart]] en la consola y expanda [[ui:welcomeOwner]].
 2. Introduzca el código en [[ui:welcomeSetupCode]] si el campo está vacío.
-3. Introduzca el nombre del propietario y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión como propietario.
+3. Introduzca el nombre del propietario y una contraseña de al menos 10 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión como propietario.
 
 El comando lee la **clave de recuperación** de `config/bootstrap-token.txt`, dentro de la raíz de la instalación. Mantenga ese archivo en secreto y no lo elimine: las herramientas de instalación y de actualización lo usan, y la clave nunca se introduce en el navegador. Consulte [Seguridad](../operate/security).
 

@@ -116,6 +116,45 @@ test('credential management needs an interactive session and denials are journal
   ]);
 });
 
+test('a password being set has 10 to 128 characters; a typed one is compared at any length', async () => {
+  const { service, calls } = harness(true);
+  const admin = { ...fileAdmin, administrator: true };
+  const typed = 'long-password';
+  const setters = [
+    ['/password', (next) => service.createUser(admin, 'alice', next, false, null)],
+    ['/password', (next) => service.updateUser(admin, 'user-alice', { password: next }, null)],
+    ['/password', (next) => service.register('bobuser', next, null)],
+    ['/newPassword', (next) => service.changePassword(session, typed, next, null)],
+  ];
+  for (const [field, set] of setters) {
+    for (const refused of ['x'.repeat(9), 'x'.repeat(129), '', 1234567890]) {
+      const before = calls.length;
+      await assert.rejects(set(refused), (error) => {
+        assert.equal(error.code, 'invalid_input');
+        assert.deepEqual(error.details, [{ field, problem: 'invalid' }]);
+        return true;
+      });
+      assert.equal(calls.length, before, 'a refused password never reaches the store');
+    }
+    for (const accepted of ['x'.repeat(10), 'x'.repeat(128)]) await set(accepted);
+  }
+  // Wrong passwords are the store's to judge: a short one reaches it like any other.
+  for (const short of ['x', 'x'.repeat(11), 'x'.repeat(128)]) {
+    await service.login('alice', short, null);
+    assert.deepEqual(calls.at(-1).args.slice(0, 2), ['alice', short]);
+    await service.changePassword(session, short, 'new-long-password', null);
+    assert.deepEqual(calls.at(-1).args.slice(1, 3), [short, 'new-long-password']);
+  }
+  const before = calls.length;
+  for (const refused of ['', 'x'.repeat(129), undefined]) {
+    await assert.rejects(service.login('alice', refused, null), { code: 'invalid_input' });
+    await assert.rejects(service.changePassword(session, refused, 'new-long-password', null), {
+      code: 'invalid_input',
+    });
+  }
+  assert.equal(calls.length, before, 'the work of hashing stays bounded');
+});
+
 test('personal tokens get a mandatory bounded expiry and an explicit scope', async () => {
   const { service, calls } = harness();
   await service.createToken(session, { name: ' CI ' }, null);

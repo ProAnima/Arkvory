@@ -52,7 +52,7 @@ Eine neue Installation hat keine Konten. Der grafische Windows-Installer `Arkvor
 
 1. Führen Sie auf dem Server `arkvory owner-code` als Administrator aus. Der Befehl gibt einen einmaligen Einrichtungscode und eine Konsolenadresse aus, die ihn bereits enthält.
 2. Öffnen Sie die Adresse, oder öffnen Sie [[ui:navStart]], erweitern Sie [[ui:welcomeOwner]] und geben Sie den Code in [[ui:welcomeSetupCode]] ein.
-3. Geben Sie einen Namen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Die Konsole meldet Sie an.
+3. Geben Sie einen Namen und ein Passwort mit mindestens 10 Zeichen ein und wählen Sie dann [[ui:welcomeCreate]]. Die Konsole meldet Sie an.
 
 Ein Code gilt 24 Stunden und nur einmal; ein neuer Code ersetzt den vorherigen. Das Formular funktioniert nur, solange es keine Konten gibt. Den Wiederherstellungsschlüssel geben Sie nie im Browser ein. Der Besitzer ist ein Administrator. Außerdem erhält der Besitzer über die Gruppe `arkvory-owners` Schreibzugriff auf das Repository `releases`.
 

@@ -33,7 +33,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 2. Execute o arquivo. O instalador abre no idioma do Windows. Na primeira página, você pode mudar o idioma e o tema; ele não pergunta mais nada. O link dessa página abre os termos da licença, que você aceita ao instalar.
 3. Clique em **Instalar** e confirme a solicitação do Controle de Conta de Usuário.
 4. Aguarde enquanto o instalador prepara o banco de dados e os serviços. A última etapa emite um código de instalação de uso único para a conta do proprietário.
-5. Clique em **Abrir Arkvory**. O console abre no formulário do proprietário com o código de instalação já preenchido. Informe o nome e a senha do proprietário e selecione **[[ui:welcomeCreate]]**. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. A senha tem de 12 a 128 caracteres.
+5. Clique em **Abrir Arkvory**. O console abre no formulário do proprietário com o código de instalação já preenchido. Informe o nome e a senha do proprietário e selecione **[[ui:welcomeCreate]]**. O nome tem de 3 a 64 caracteres: letras latinas, dígitos, ponto, hífen ou sublinhado. A senha tem de 10 a 128 caracteres.
 
 O instalador não é assinado com um certificado de editor. O Windows mostra o editor como desconhecido, e o SmartScreen pode exibir um aviso antes de o instalador iniciar. Antes de executar o arquivo, compare o SHA-256 dele com o valor em `native-win32.json` do mesmo release.
 
@@ -52,7 +52,7 @@ As atualizações automáticas ficam desativadas após a instalação. Para ativ
 Para uma implantação automatizada, coloque a conta do proprietário em um arquivo JSON. Proteja o arquivo de modo que somente o SYSTEM e os Administradores possam lê-lo.
 
 ```json
-{ "name": "admin", "password": "<pelo menos 12 caracteres>" }
+{ "name": "admin", "password": "<pelo menos 10 caracteres>" }
 ```
 
 ```powershell

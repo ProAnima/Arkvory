@@ -129,7 +129,7 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    ```
 
 3. 서버에서 `http://127.0.0.1:8080/console/#onboarding`을 여세요. 자신의 컴퓨터에서 포트를 전달하려면: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. [[ui:welcomeSetupCode]]에 코드를 입력하고, 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 콘솔에서 소유자로 자동 로그인됩니다.
+4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. [[ui:welcomeSetupCode]]에 코드를 입력하고, 소유자 이름과 10자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 콘솔에서 소유자로 자동 로그인됩니다.
 
 복구 키는 서버에 보관하세요. [보안](../operate/security)을 참조하세요.
 

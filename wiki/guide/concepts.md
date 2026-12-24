@@ -78,7 +78,7 @@ A **stage** is a controlled mark on a build, such as `qa`, `release` or `prod`. 
 
 ## Accounts, groups and permissions {#access}
 
-People use **accounts**. An account has a name (3 to 64 characters) and a password (12 to 128 characters). An **administrator** account manages accounts and groups. Accounts belong to **groups**, and a group is granted `read` or `write` ("Read and write") access to a repository. Rights are recalculated on every request, so a change applies at once.
+People use **accounts**. An account has a name (3 to 64 characters) and a password (10 to 128 characters). An **administrator** account manages accounts and groups. Accounts belong to **groups**, and a group is granted `read` or `write` ("Read and write") access to a repository. Rights are recalculated on every request, so a change applies at once.
 
 Automation uses a **service account** instead. Its **policy** lists exact **actions** per repository, such as `upload.create` or `content.read`, and its keys can only narrow that policy. The server checks every action; hiding a button in the console is not a protection. See [Accounts and access](../use/accounts) and [Authentication](../api/authentication).
 

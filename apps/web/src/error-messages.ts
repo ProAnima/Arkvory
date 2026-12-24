@@ -74,6 +74,9 @@ export const errorEnglish = {
     'The server sent an answer this console does not understand. Update the server or the console.',
   fieldRequired: 'Required.',
   fieldInvalid: 'Check this value.',
+  fieldPassword: 'From 10 to 128 characters.',
+  fieldAccountName:
+    'From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.',
   fieldFormat: 'The format is not valid.',
   fieldLength: 'The length is outside the allowed range.',
   fieldRange: 'The value is outside the allowed range.',
@@ -158,6 +161,8 @@ export const errorRussian: Record<keyof typeof errorEnglish, string> = {
     'Сервер прислал ответ, который консоль не понимает. Обновите сервер или консоль.',
   fieldRequired: 'Обязательное поле.',
   fieldInvalid: 'Проверьте значение.',
+  fieldPassword: 'От 10 до 128 символов.',
+  fieldAccountName: 'От 3 до 64 символов: латинские буквы, цифры, точка, дефис и подчёркивание.',
   fieldFormat: 'Неверный формат.',
   fieldLength: 'Длина вне допустимого диапазона.',
   fieldRange: 'Значение вне допустимого диапазона.',

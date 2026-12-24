@@ -48,7 +48,7 @@ Eine Person meldet sich mit einem Namen und einem Passwort an und erhält eine S
 1. Legen Sie den Namen und das Passwort in eine private Datei, `login.json`, damit sie nie in einer Kommandozeile oder einer Prozessliste erscheinen:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. Rufen Sie `login` auf:
@@ -178,10 +178,10 @@ Was der Wiederherstellungsschlüssel darf:
 
 Was er nicht kann: Er hat keinen Zugriff auf andere Repositorys als `releases`, kann keine Artefakte löschen und keine Speicherrichtlinien verwalten (diese Aktionen gibt es nur für Dienstschlüssel) und ist keine Sitzung, sodass er keine persönlichen Token erstellen oder ein Passwort ändern kann. Bewahren Sie ihn auf dem Server auf. Installationstools lesen ihn dort. Legen Sie ihn nicht in CI und fügen Sie ihn nicht in Werkzeuge ein; legen Sie stattdessen einen Dienstschlüssel an. Zum Ersetzen siehe [Konfiguration](../install/configuration).
 
-Das Formular [[ui:welcomeOwner]] der Konsole (unter [[ui:navStart]]) legt den ersten Besitzer mit einem einmaligen Einrichtungscode an. Der Befehl `arkvory owner-code` holt den Code auf dem Server mit dem Wiederherstellungsschlüssel. Das Formular funktioniert nur, solange kein Konto existiert. Um das Passwort eines bestehenden Kontos ohne Sitzung zurückzusetzen, finden Sie seine ID mit `GET /api/v1/users`, legen Sie das neue Passwort (12 bis 128 Zeichen) in eine private Datei und senden Sie es mit dem Wiederherstellungsschlüssel. Das Zurücksetzen beendet alle Sitzungen und Token dieses Kontos.
+Das Formular [[ui:welcomeOwner]] der Konsole (unter [[ui:navStart]]) legt den ersten Besitzer mit einem einmaligen Einrichtungscode an. Der Befehl `arkvory owner-code` holt den Code auf dem Server mit dem Wiederherstellungsschlüssel. Das Formular funktioniert nur, solange kein Konto existiert. Um das Passwort eines bestehenden Kontos ohne Sitzung zurückzusetzen, finden Sie seine ID mit `GET /api/v1/users`, legen Sie das neue Passwort (10 bis 128 Zeichen) in eine private Datei und senden Sie es mit dem Wiederherstellungsschlüssel. Das Zurücksetzen beendet alle Sitzungen und Token dieses Kontos.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

@@ -20,7 +20,7 @@ const copy = {
     githubToken: 'GitHub token для чтения релизов приватного репозитория',
     ownerTitle: 'Владелец нового Arkvory',
     owner: 'Имя владельца',
-    ownerPassword: 'Пароль владельца · от 12 символов',
+    ownerPassword: 'Пароль владельца · от 10 символов',
     discover: 'Проверить сервер',
     trustTitle: '2 · Проверьте ключ сервера',
     trustHelp:
@@ -100,7 +100,7 @@ const copy = {
     githubToken: 'GitHub token for reading private repository releases',
     ownerTitle: 'New Arkvory owner',
     owner: 'Owner name',
-    ownerPassword: 'Owner password · at least 12 characters',
+    ownerPassword: 'Owner password · at least 10 characters',
     discover: 'Check server',
     trustTitle: '2 · Verify the server key',
     trustHelp:
@@ -207,7 +207,7 @@ export function wizardView(
       `<h2>${t.reviewTitle}</h2><p>${state.target?.installed ? t.existing : t.plan}</p><p class="note">${t.tunnel}</p>` +
       form(
         'install',
-        `${state.target?.installed ? '' : `<h3>${t.ownerTitle}</h3><div class="grid">${field('owner', t.owner, 'text', 'admin', 'required pattern="[a-zA-Z0-9_.-]{3,64}"')}${field('ownerPassword', t.ownerPassword, 'password', '', 'required minlength="12" maxlength="128" autocomplete="new-password"')}</div>`}<button>${state.target?.installed ? t.connect : t.install}</button>`,
+        `${state.target?.installed ? '' : `<h3>${t.ownerTitle}</h3><div class="grid">${field('owner', t.owner, 'text', 'admin', 'required pattern="[a-zA-Z0-9_.-]{3,64}"')}${field('ownerPassword', t.ownerPassword, 'password', '', 'required minlength="10" maxlength="128" autocomplete="new-password"')}</div>`}<button>${state.target?.installed ? t.connect : t.install}</button>`,
       );
   else if (state.phase === 'ready' && connected)
     body = `<span class="badge">${t.ready}</span><h2>${t.phases.ready}</h2><p class="note">${t.tunnel}</p><a class="button" href="${escape(state.url)}/console/#onboarding" target="_blank" rel="noreferrer">${t.open}</a><p><code>${escape(state.url)}</code></p>`;

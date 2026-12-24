@@ -33,7 +33,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 2. Exécutez le fichier. Le programme d’installation s’ouvre dans la langue de Windows. Sur sa première page, vous pouvez changer la langue et le thème ; il ne demande rien d’autre. Le lien de cette page ouvre les conditions de licence, que vous acceptez en installant.
 3. Cliquez sur **Installer** et confirmez l’invite du contrôle de compte d’utilisateur (UAC).
 4. Patientez pendant que le programme prépare la base de données et les services. Sa dernière étape émet un code d’installation à usage unique pour le compte propriétaire.
-5. Cliquez sur **Lancer Arkvory**. La console s’ouvre sur le formulaire du propriétaire, avec le code d’installation déjà rempli. Saisissez le nom et le mot de passe du propriétaire, puis sélectionnez **[[ui:welcomeCreate]]**. Le nom compte de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou tiret bas. Le mot de passe compte de 12 à 128 caractères.
+5. Cliquez sur **Lancer Arkvory**. La console s’ouvre sur le formulaire du propriétaire, avec le code d’installation déjà rempli. Saisissez le nom et le mot de passe du propriétaire, puis sélectionnez **[[ui:welcomeCreate]]**. Le nom compte de 3 à 64 caractères : lettres latines, chiffres, point, tiret ou tiret bas. Le mot de passe compte de 10 à 128 caractères.
 
 Le programme d’installation n’est pas signé avec un certificat d’éditeur. Windows affiche l’éditeur comme inconnu, et SmartScreen peut afficher un avertissement avant le démarrage du programme. Avant d’exécuter le fichier, comparez son SHA-256 avec la valeur de `native-win32.json` de la même version.
 
@@ -52,7 +52,7 @@ Les mises à jour automatiques sont désactivées après l’installation. Pour 
 Pour un déploiement automatisé, placez le compte propriétaire dans un fichier JSON. Protégez le fichier afin que seuls SYSTEM et les administrateurs puissent le lire.
 
 ```json
-{ "name": "admin", "password": "<au moins 12 caractères>" }
+{ "name": "admin", "password": "<au moins 10 caractères>" }
 ```
 
 ```powershell

@@ -32,7 +32,7 @@ La clé de récupération est le fichier `config/bootstrap-token.txt` dans le r�
 
 ## Créer des utilisateurs {#users}
 
-Seuls les administrateurs créent des utilisateurs. Un nom compte 3 à 64 lettres, chiffres, `.`, `_` ou `-`. Un mot de passe compte 12 à 128 caractères. Une installation contient au plus 1000 comptes.
+Seuls les administrateurs créent des utilisateurs. Un nom compte 3 à 64 lettres, chiffres, `.`, `_` ou `-`. Un mot de passe compte 10 à 128 caractères. Une installation contient au plus 1000 comptes.
 
 Dans la console :
 

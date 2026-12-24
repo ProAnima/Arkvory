@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "请检查此值。"
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "10 到 128 个字符。"
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "3 到 64 个字符：拉丁字母、数字、点、短横线和下划线。"
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "格式无效。"
@@ -680,8 +688,8 @@
     "text": "所有者名称 · 3–64 个拉丁字母、数字、点、短横线或下划线"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "密码 · 至少 12 个字符"
+    "en": "Password · at least 10 characters",
+    "text": "密码 · 至少 10 个字符"
   },
   "welcomeCreate": {
     "en": "Create owner",

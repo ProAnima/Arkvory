@@ -86,7 +86,7 @@ PostgreSQL，每个安装实例一个数据库。Windows 安装程序包含 Post
 
 ### 我如何重置所有者的密码？ {#reset-owner-password}
 
-另一位管理员可以在 [[ui:administration]] 中使用 [[ui:resetPassword]]。如果没有人能登录，请使用 `config/bootstrap-token.txt` 中的恢复密钥：用 `GET /api/v1/users` 找到账户的 ID，并发送 `PATCH /api/v1/users/<id>`，正文为 `{"password": "…"}`。新密码有 12 到 128 个字符。重置会结束该账户的所有会话和个人令牌。参见[身份验证](../api/authentication#recovery-key)。
+另一位管理员可以在 [[ui:administration]] 中使用 [[ui:resetPassword]]。如果没有人能登录，请使用 `config/bootstrap-token.txt` 中的恢复密钥：用 `GET /api/v1/users` 找到账户的 ID，并发送 `PATCH /api/v1/users/<id>`，正文为 `{"password": "…"}`。新密码有 10 到 128 个字符。重置会结束该账户的所有会话和个人令牌。参见[身份验证](../api/authentication#recovery-key)。
 
 ### 什么是恢复密钥，如果我丢了它怎么办？ {#lost-recovery-key}
 

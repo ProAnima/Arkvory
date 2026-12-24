@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "이 값을 확인하세요."
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "10~128자로 입력하세요."
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "3~64자: 라틴 문자, 숫자, 점, 하이픈, 밑줄."
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "형식이 올바르지 않습니다."
@@ -680,8 +688,8 @@
     "text": "소유자 이름 · 라틴 문자, 숫자, 점, 대시 또는 밑줄 3–64자"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "비밀번호 · 12자 이상"
+    "en": "Password · at least 10 characters",
+    "text": "비밀번호 · 10자 이상"
   },
   "welcomeCreate": {
     "en": "Create owner",

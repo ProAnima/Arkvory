@@ -20,7 +20,10 @@ async function fieldFromServer(page) {
   await signIn(page, 'bad name!', password);
   await page.locator('#login-name[aria-invalid=true]').waitFor();
   assert.equal(await page.locator('#status').getAttribute('data-i18n'), 'errorFields');
-  assert.equal(await page.locator('#login-name-error').getAttribute('data-i18n'), 'fieldInvalid');
+  assert.equal(
+    await page.locator('#login-name-error').getAttribute('data-i18n'),
+    'fieldAccountName',
+  );
   assert.equal(
     await page.locator('#login-name').getAttribute('aria-describedby'),
     'login-name-error',
@@ -32,7 +35,7 @@ async function fieldFromServer(page) {
   );
   assert.match(await page.locator('#request-id .request-id-value').textContent(), uuid);
   await chooseLanguage(page, 'ru');
-  assert.equal(await page.locator('#login-name-error').textContent(), ru.fieldInvalid);
+  assert.equal(await page.locator('#login-name-error').textContent(), ru.fieldAccountName);
   assert.equal(await page.locator('#status').textContent(), ru.errorFields);
   assert.equal(
     await page.locator('#request-id [data-i18n=requestIdLabel]').textContent(),
@@ -44,11 +47,37 @@ async function fieldFromServer(page) {
   assert.equal(await page.locator('#login-name-error').isVisible(), false);
 }
 
+/** A short password is a wrong one: the length rule belongs to setting a password only. */
+async function shortPassword(page) {
+  await signIn(page, 'ui-errors', 'short');
+  await page.locator('#status[data-i18n=signInFailed]').waitFor();
+  assert.equal(await page.locator('#login-password').getAttribute('aria-invalid'), null);
+}
+
+/** A field that shows an error stays level with the fields beside it. */
+async function levelFields(page) {
+  const top = async (selector) => (await page.locator(selector).boundingBox()).y;
+  const fields = ['#current-password', '#own-new-password', '#change-password button'];
+  const before = await Promise.all(fields.map(top));
+  assert.equal(new Set(before.map(Math.round)).size, 1, 'the row is level without errors');
+  await page.locator('#current-password').fill('short');
+  await page.locator('#own-new-password').fill('next-fixture-password');
+  await page.locator('#change-password button').click();
+  await page.locator('#current-password[aria-invalid=true]').waitFor();
+  assert.equal(await page.locator('#status').getAttribute('data-i18n'), 'currentPasswordWrong');
+  const after = await Promise.all(fields.map(top));
+  assert.ok(
+    Math.max(...after) - Math.min(...after) <= 1,
+    `an error under one field moved it: ${after.join(', ')}`,
+  );
+}
+
 /** A wrong current password blames the field; an expired session ends the session instead. */
 async function passwordForm(page, f) {
   await signIn(page, 'ui-errors', password);
   await page.locator('#connection-state[data-connected=true]').waitFor();
   await page.locator('#connection-card > summary').click();
+  await levelFields(page);
   await page.locator('#current-password').fill('wrong-current-password');
   await page.locator('#own-new-password').fill('next-fixture-password');
   await page.locator('#change-password button').click();
@@ -107,6 +136,7 @@ export async function exerciseErrorFeedback(browser, origin, f) {
   await page.goto(`${origin}/console/`);
   await chooseLanguage(page, 'en');
   await fieldFromServer(page);
+  await shortPassword(page);
   await passwordForm(page, f);
   await retryAfter(page, f);
   assert.deepEqual(errors, []);

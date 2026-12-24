@@ -129,7 +129,7 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    ```
 
 3. 在服务器上打开 `http://127.0.0.1:8080/console/#onboarding`。从您自己的计算机转发端口：`ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`。
-4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。在 [[ui:welcomeSetupCode]] 中输入代码，输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会以所有者身份为您登录。
+4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。在 [[ui:welcomeSetupCode]] 中输入代码，输入所有者名称和至少 10 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会以所有者身份为您登录。
 
 请将恢复密钥保存在服务器上。参见[安全](../operate/security)。
 

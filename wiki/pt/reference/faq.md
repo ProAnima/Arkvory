@@ -86,7 +86,7 @@ Cada erro tem um ID de solicitação, no campo `requestId` e no cabeçalho `X-Re
 
 ### Como redefino a senha do proprietário? {#reset-owner-password}
 
-Outro administrador pode usar [[ui:resetPassword]] em [[ui:administration]]. Se ninguém conseguir fazer login, use a chave de recuperação de `config/bootstrap-token.txt`: encontre o ID da conta com `GET /api/v1/users` e envie `PATCH /api/v1/users/<id>` com `{"password": "…"}`. A nova senha tem 12 a 128 caracteres. A redefinição encerra todas as sessões e tokens pessoais da conta. Consulte [Autenticação](../api/authentication#recovery-key).
+Outro administrador pode usar [[ui:resetPassword]] em [[ui:administration]]. Se ninguém conseguir fazer login, use a chave de recuperação de `config/bootstrap-token.txt`: encontre o ID da conta com `GET /api/v1/users` e envie `PATCH /api/v1/users/<id>` com `{"password": "…"}`. A nova senha tem 10 a 128 caracteres. A redefinição encerra todas as sessões e tokens pessoais da conta. Consulte [Autenticação](../api/authentication#recovery-key).
 
 ### O que é a chave de recuperação e o que acontece se eu a perder? {#lost-recovery-key}
 

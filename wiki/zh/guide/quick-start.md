@@ -17,7 +17,7 @@ title: 快速入门
 1. 运行 `Arkvory-Setup-x64.exe`。Windows SmartScreen 可能会提示发布者未知。
 2. 点击 **安装**，并确认管理员权限提示。进行安装即表示接受许可条款。
 3. 安装完成后，点击 **启动 Arkvory**。控制台会打开所有者表单，一次性安装代码已自动填好。
-4. 输入名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。这是第一个管理员账户，因此可以跳过下面的第 3 步。
+4. 输入名称和至少 10 个字符的密码，然后选择 [[ui:welcomeCreate]]。这是第一个管理员账户，因此可以跳过下面的第 3 步。
 
 安装程序把程序文件安装到 `C:\Program Files\Arkvory`，把数据放在 `C:\ProgramData\ProAnima\Arkvory`。它会创建四个 Windows 服务：`Arkvorydatabase`、`Arkvoryapi`、`Arkvoryworker` 和 `Arkvorybackup`。这些服务无需用户登录即可运行。参见 [Windows](../install/windows)。
 
@@ -89,7 +89,7 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 1. 打开输出的地址，或者在控制台中打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。
 2. 如果 [[ui:welcomeSetupCode]] 字段为空，请输入代码。
-3. 输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会以所有者身份为您登录。
+3. 输入所有者名称和至少 10 个字符的密码，然后选择 [[ui:welcomeCreate]]。控制台会以所有者身份为您登录。
 
 该命令读取安装根目录下 `config/bootstrap-token.txt` 中的**恢复密钥**。请对该文件保密，并且不要删除它：安装和更新工具会用到它，而且您永远不需要在浏览器中输入它。参见[安全](../operate/security)。
 

@@ -129,7 +129,7 @@ Nesse caso, o instalador não registra nenhum temporizador de atualizações. O 
    ```
 
 3. Abra `http://127.0.0.1:8080/console/#onboarding` no servidor. Do seu próprio computador, encaminhe a porta: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Informe o código em [[ui:welcomeSetupCode]], o nome do proprietário e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]]. O console faz o login como proprietário.
+4. No console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]]. Informe o código em [[ui:welcomeSetupCode]], o nome do proprietário e uma senha de pelo menos 10 caracteres e selecione [[ui:welcomeCreate]]. O console faz o login como proprietário.
 
 Mantenha a chave de recuperação no servidor. Consulte [Segurança](../operate/security).
 

@@ -32,7 +32,7 @@ The recovery key is the file `config/bootstrap-token.txt` in the installation di
 
 ## Create users {#users}
 
-Only administrators create users. A name has 3 to 64 letters, digits, `.`, `_` or `-`. A password has 12 to 128 characters. An installation holds at most 1000 accounts.
+Only administrators create users. A name has 3 to 64 letters, digits, `.`, `_` or `-`. A password has 10 to 128 characters. An installation holds at most 1000 accounts.
 
 In the console:
 

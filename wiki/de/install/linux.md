@@ -131,7 +131,7 @@ Ein Dienst, der ohne Ihre Anforderung stoppt, startet nach 10 Sekunden neu. Ein 
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Geben Sie den Code in [[ui:welcomeSetupCode]], den Besitzernamen und ein Passwort mit mindestens 12 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Die Konsole meldet Sie als Besitzer an.
+4. Öffnen Sie in der Konsole [[ui:navStart]] und klappen Sie [[ui:welcomeOwner]] auf. Geben Sie den Code in [[ui:welcomeSetupCode]], den Besitzernamen und ein Passwort mit mindestens 10 Zeichen ein und wählen Sie [[ui:welcomeCreate]]. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Die Konsole meldet Sie als Besitzer an.
 
 Der Besitzer ist der erste Administrator. Der Wiederherstellungsschlüssel bleibt auf dem Server: Löschen Sie die Datei nicht und kopieren Sie sie nicht auf Clients oder CI-Systeme. Die Installationswerkzeuge lesen ihn. Erstellen Sie für die tägliche Arbeit Konten und Dienstschlüssel. Siehe [Konten und Zugriff](../use/accounts) und [Sicherheit](../operate/security).
 

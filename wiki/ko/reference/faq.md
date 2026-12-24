@@ -86,7 +86,7 @@ PostgreSQL이며, 설치마다 데이터베이스 하나를 사용합니다. Win
 
 ### 소유자의 비밀번호를 어떻게 재설정하나요? {#reset-owner-password}
 
-다른 관리자는 [[ui:administration]]의 [[ui:resetPassword]]를 사용할 수 있습니다. 아무도 로그인할 수 없으면 `config/bootstrap-token.txt`의 복구 키를 사용하세요. `GET /api/v1/users`로 계정의 ID를 찾고 `{"password": "…"}`와 함께 `PATCH /api/v1/users/<id>`를 보내세요. 새 비밀번호는 12~128자입니다. 재설정은 계정의 모든 세션과 개인용 토큰을 종료합니다. [인증](../api/authentication#recovery-key)을 참조하세요.
+다른 관리자는 [[ui:administration]]의 [[ui:resetPassword]]를 사용할 수 있습니다. 아무도 로그인할 수 없으면 `config/bootstrap-token.txt`의 복구 키를 사용하세요. `GET /api/v1/users`로 계정의 ID를 찾고 `{"password": "…"}`와 함께 `PATCH /api/v1/users/<id>`를 보내세요. 새 비밀번호는 10~128자입니다. 재설정은 계정의 모든 세션과 개인용 토큰을 종료합니다. [인증](../api/authentication#recovery-key)을 참조하세요.
 
 ### 복구 키는 무엇이며, 잃어버리면 어떻게 되나요? {#lost-recovery-key}
 

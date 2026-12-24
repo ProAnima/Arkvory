@@ -17,7 +17,7 @@ Il vous faut Windows 10 version 1809 ou ultérieure, ou Windows Server 2019 ou u
 1. Exécutez `Arkvory-Setup-x64.exe`. Windows SmartScreen peut avertir d’un éditeur inconnu.
 2. Cliquez sur **Installer** et confirmez l’invite d’administrateur. En installant, vous acceptez les conditions de licence.
 3. Une fois l’installation terminée, cliquez sur **Lancer Arkvory**. La console s’ouvre sur le formulaire du propriétaire, avec un code d’installation à usage unique déjà rempli.
-4. Saisissez un nom et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. C’est le premier compte administrateur : vous pouvez donc ignorer l’étape 3 ci-dessous.
+4. Saisissez un nom et un mot de passe d’au moins 10 caractères, puis sélectionnez [[ui:welcomeCreate]]. C’est le premier compte administrateur : vous pouvez donc ignorer l’étape 3 ci-dessous.
 
 Le programme d’installation place le programme dans `C:\Program Files\Arkvory` et les données dans `C:\ProgramData\ProAnima\Arkvory`. Il crée quatre services Windows : `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` et `Arkvorybackup`. Ils s’exécutent sans utilisateur connecté. Voir [Windows](../install/windows).
 
@@ -89,7 +89,7 @@ La commande affiche le code et une adresse de la console qui le contient déjà.
 
 1. Ouvrez l’adresse affichée, ou ouvrez [[ui:navStart]] dans la console et développez [[ui:welcomeOwner]].
 2. Saisissez le code dans [[ui:welcomeSetupCode]] si le champ est vide.
-3. Saisissez le nom du propriétaire et un mot de passe d’au moins 12 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
+3. Saisissez le nom du propriétaire et un mot de passe d’au moins 10 caractères, puis sélectionnez [[ui:welcomeCreate]]. La console vous connecte en tant que propriétaire.
 
 La commande lit la **clé de récupération** dans `config/bootstrap-token.txt`, dans la racine d’installation. Gardez ce fichier secret et ne le supprimez pas : les outils d’installation et de mise à jour l’utilisent, et vous ne saisissez jamais la clé dans le navigateur. Voir [Sécurité](../operate/security).
 

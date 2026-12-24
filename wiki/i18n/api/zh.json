@@ -579,10 +579,10 @@
     "registerAccount": {
       "en": {
         "summary": "Register an account",
-        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
+        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
       },
       "summary": "注册账户",
-      "description": "使用 `name`（3–64 个字母、数字或 `_.-`）和 `password`（12–128 个字符）创建普通账户（绝不是管理员）并使其登录，返回 201 和与 `login` 相同的 12 小时会话。仅当服务器允许自助注册时可用（参见 `getAuthOptions`），否则返回 403 `registration_disabled`；名称已被占用则返回 409 `already_exists`。尝试次数按客户端地址限流（429 并带有 Retry-After），自助注册在达到 900 个账户时停止。"
+      "description": "使用 `name`（3–64 个字母、数字或 `_.-`）和 `password`（10–128 个字符）创建普通账户（绝不是管理员）并使其登录，返回 201 和与 `login` 相同的 12 小时会话。仅当服务器允许自助注册时可用（参见 `getAuthOptions`），否则返回 403 `registration_disabled`；名称已被占用则返回 409 `already_exists`。尝试次数按客户端地址限流（429 并带有 Retry-After），自助注册在达到 900 个账户时停止。"
     },
     "getAuthOptions": {
       "en": {
@@ -627,10 +627,10 @@
     "changeOwnPassword": {
       "en": {
         "summary": "Change your password",
-        "description": "Sets `newPassword` (12–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
+        "description": "Sets `newPassword` (10–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
       },
       "summary": "修改您的密码",
-      "description": "校验 `currentPassword` 后设置 `newPassword`（12–128 个字符）；当前密码错误则返回 401 `current_password_invalid`，并计入登录退避。成功后，该账户的所有会话和所有个人访问令牌都会被撤销，包括当前会话，因此需要重新登录。"
+      "description": "校验 `currentPassword` 后设置 `newPassword`（10–128 个字符）；当前密码错误则返回 401 `current_password_invalid`，并计入登录退避。成功后，该账户的所有会话和所有个人访问令牌都会被撤销，包括当前会话，因此需要重新登录。"
     },
     "getCurrentPrincipal": {
       "en": {
@@ -651,10 +651,10 @@
     "createUser": {
       "en": {
         "summary": "Create an account",
-        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (12–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
+        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (10–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
       },
       "summary": "创建账户",
-      "description": "使用 `name`（3–64 个字母、数字或 `_.-`）、`password`（12–128 个字符）和 `administrator`（默认 false）创建账户，并返回 201 和该账户。名称已被占用则返回 409 `already_exists`；服务器最多容纳 1000 个账户（507 `account_limit`）。"
+      "description": "使用 `name`（3–64 个字母、数字或 `_.-`）、`password`（10–128 个字符）和 `administrator`（默认 false）创建账户，并返回 201 和该账户。名称已被占用则返回 409 `already_exists`；服务器最多容纳 1000 个账户（507 `account_limit`）。"
     },
     "updateUser": {
       "en": {
@@ -1179,10 +1179,10 @@
     "claimOwnerSetup": {
       "en": {
         "summary": "Create the first owner with a setup code",
-        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
       },
       "summary": "使用安装代码创建第一个所有者",
-      "description": "接收 `code`、`name`（3–64 个字母、数字或 `_.-`）和 `password`（12–128 个字符），创建一个通过访问组 `arkvory-owners` 写入 `releases` 的管理员，并返回 201 和与 `login` 相同的 12 小时会话。代码去掉分隔符后按大写比较，只能使用一次。未知、已使用或已过期的代码返回 401 `setup_code_invalid`；已有账户时返回 409 `owner_exists`。尝试次数按客户端地址和总量限流（429 `setup_attempts` 并带有 Retry-After）。无需凭据。"
+      "description": "接收 `code`、`name`（3–64 个字母、数字或 `_.-`）和 `password`（10–128 个字符），创建一个通过访问组 `arkvory-owners` 写入 `releases` 的管理员，并返回 201 和与 `login` 相同的 12 小时会话。代码去掉分隔符后按大写比较，只能使用一次。未知、已使用或已过期的代码返回 401 `setup_code_invalid`；已有账户时返回 409 `owner_exists`。尝试次数按客户端地址和总量限流（429 `setup_attempts` 并带有 Retry-After）。无需凭据。"
     }
   },
   "errors": {

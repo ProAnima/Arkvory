@@ -17,7 +17,7 @@ Você precisa do Windows 10 versão 1809 ou posterior, ou do Windows Server 2019
 1. Execute `Arkvory-Setup-x64.exe`. O Windows SmartScreen pode avisar sobre um editor desconhecido.
 2. Clique em **Instalar** e confirme a solicitação de permissão de administrador. Ao instalar, você aceita os termos da licença.
 3. Quando o instalador terminar, clique em **Abrir Arkvory**. O console abre no formulário do proprietário com um código de instalação de uso único já preenchido.
-4. Informe um nome e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]]. Essa é a primeira conta de administrador, então você pode pular o passo 3 abaixo.
+4. Informe um nome e uma senha de pelo menos 10 caracteres e selecione [[ui:welcomeCreate]]. Essa é a primeira conta de administrador, então você pode pular o passo 3 abaixo.
 
 O instalador coloca o programa em `C:\Program Files\Arkvory` e os dados em `C:\ProgramData\ProAnima\Arkvory`. Ele cria quatro serviços do Windows: `Arkvorydatabase`, `Arkvoryapi`, `Arkvoryworker` e `Arkvorybackup`. Eles são executados sem nenhum usuário conectado. Consulte [Windows](../install/windows).
 
@@ -89,7 +89,7 @@ O comando exibe o código e um endereço do console que já o contém. O código
 
 1. Abra o endereço exibido ou, no console, abra [[ui:navStart]] e expanda [[ui:welcomeOwner]].
 2. Informe o código em [[ui:welcomeSetupCode]] se o campo estiver vazio.
-3. Informe o nome do proprietário e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]]. O console faz o login como proprietário.
+3. Informe o nome do proprietário e uma senha de pelo menos 10 caracteres e selecione [[ui:welcomeCreate]]. O console faz o login como proprietário.
 
 O comando lê a **chave de recuperação** em `config/bootstrap-token.txt`, na raiz da instalação. Mantenha esse arquivo em segredo e não o exclua: as ferramentas de instalação e atualização o usam, e você nunca informa a chave no navegador. Consulte [Segurança](../operate/security).
 

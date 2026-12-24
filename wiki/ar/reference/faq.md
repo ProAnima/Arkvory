@@ -86,7 +86,7 @@ description: 'إجابات موجزة ودقيقة عن الأسئلة الشا�
 
 ### كيف أعيد تعيين كلمة مرور المالك؟ {#reset-owner-password}
 
-يمكن لمسؤول آخر استخدام [[ui:resetPassword]] في [[ui:administration]]. إذا لم يستطع أحد تسجيل الدخول، فاستخدم مفتاح الاسترداد من `config/bootstrap-token.txt`: اعثر على معرّف الحساب باستخدام `GET /api/v1/users` وأرسل `PATCH /api/v1/users/<id>` مع `{"password": "…"}`. تتكون كلمة المرور الجديدة من 12 إلى 128 محرفاً. تنهي إعادة التعيين جميع جلسات الحساب ورموزه الشخصية. انظر [المصادقة](../api/authentication#recovery-key).
+يمكن لمسؤول آخر استخدام [[ui:resetPassword]] في [[ui:administration]]. إذا لم يستطع أحد تسجيل الدخول، فاستخدم مفتاح الاسترداد من `config/bootstrap-token.txt`: اعثر على معرّف الحساب باستخدام `GET /api/v1/users` وأرسل `PATCH /api/v1/users/<id>` مع `{"password": "…"}`. تتكون كلمة المرور الجديدة من 10 إلى 128 محرفاً. تنهي إعادة التعيين جميع جلسات الحساب ورموزه الشخصية. انظر [المصادقة](../api/authentication#recovery-key).
 
 ### ما مفتاح الاسترداد، وماذا لو فقدته؟ {#lost-recovery-key}
 

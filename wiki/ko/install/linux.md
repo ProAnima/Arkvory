@@ -131,7 +131,7 @@ sudo dnf install ./Arkvory-x86_64.rpm
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. [[ui:welcomeSetupCode]]에 코드를 입력하고, 소유자 이름과 12자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다. 콘솔에서 소유자로 자동 로그인됩니다.
+4. 콘솔에서 [[ui:navStart]]를 열고 [[ui:welcomeOwner]]를 펼치세요. [[ui:welcomeSetupCode]]에 코드를 입력하고, 소유자 이름과 10자 이상의 비밀번호를 입력한 다음 [[ui:welcomeCreate]]를 선택하세요. 이름은 3~64자이며 라틴 문자, 숫자, 점, 대시, 밑줄을 사용할 수 있습니다. 콘솔에서 소유자로 자동 로그인됩니다.
 
 소유자는 첫 번째 관리자입니다. 복구 키는 서버에 남아 있습니다. 파일을 삭제하지 말고 클라이언트나 CI 시스템에 복사하지 마세요. 설치 도구가 이 파일을 읽습니다. 일상적인 작업에는 계정과 서비스 키를 만드세요. [계정 및 액세스](../use/accounts)와 [보안](../operate/security)을 참조하세요.
 

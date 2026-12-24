@@ -78,7 +78,7 @@ Eine **Stufe** ist eine kontrollierte Markierung an einem Build, wie `qa`, `rele
 
 ## Konten, Gruppen und Berechtigungen {#access}
 
-Personen verwenden **Konten**. Ein Konto hat einen Namen (3 bis 64 Zeichen) und ein Passwort (12 bis 128 Zeichen). Ein **Administrator**-Konto verwaltet Konten und Gruppen. Konten gehören zu **Gruppen**, und einer Gruppe wird `read`- oder `write`-Zugriff („Read and write“) auf ein Repository gewährt. Rechte werden bei jeder Anfrage neu berechnet, daher wirkt eine Änderung sofort.
+Personen verwenden **Konten**. Ein Konto hat einen Namen (3 bis 64 Zeichen) und ein Passwort (10 bis 128 Zeichen). Ein **Administrator**-Konto verwaltet Konten und Gruppen. Konten gehören zu **Gruppen**, und einer Gruppe wird `read`- oder `write`-Zugriff („Read and write“) auf ein Repository gewährt. Rechte werden bei jeder Anfrage neu berechnet, daher wirkt eine Änderung sofort.
 
 Automatisierung verwendet stattdessen ein **Dienstkonto**. Seine **Richtlinie** listet exakte **Aktionen** pro Repository auf, wie `upload.create` oder `content.read`, und seine Schlüssel können diese Richtlinie nur einschränken. Der Server prüft jede Aktion; das Ausblenden einer Schaltfläche in der Konsole ist kein Schutz. Siehe [Konten und Zugriff](../use/accounts) und [Authentifizierung](../api/authentication).
 

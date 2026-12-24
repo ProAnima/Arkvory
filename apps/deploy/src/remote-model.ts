@@ -68,7 +68,7 @@ export function remoteOwner(form: URLSearchParams): RemoteOwner {
     form.getAll('owner').length !== 1 ||
     form.getAll('ownerPassword').length !== 1 ||
     !/^[a-zA-Z0-9_.-]{3,64}$/.test(owner) ||
-    ownerPassword.length < 12 ||
+    ownerPassword.length < 10 ||
     ownerPassword.length > 128 ||
     ownerPassword.includes('\0')
   )

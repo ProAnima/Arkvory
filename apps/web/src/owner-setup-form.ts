@@ -1,7 +1,7 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { feedback, showFailure } from './feedback.js';
-import { withFieldErrors } from './field-errors.js';
+import { accountNameField, newPasswordField, withFieldErrors } from './field-errors.js';
 
 /**
  * ADR 0098: Setup opens the console at `#/setup/<code>`. A fragment never reaches a server or
@@ -31,8 +31,8 @@ type SessionHandler = (
 
 const fields = {
   '/code': 'welcome-code',
-  '/name': 'welcome-name',
-  '/password': 'welcome-password',
+  '/name': accountNameField('welcome-name'),
+  '/password': newPasswordField('welcome-password'),
 };
 
 /** The first owner by a one-time code: the server checks it, the owner is signed in at once. */

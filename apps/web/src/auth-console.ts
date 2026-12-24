@@ -1,7 +1,7 @@
 import { ArkvoryClient, ArkvoryHttpError } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { errorKey, feedback, showFailure, UiError } from './feedback.js';
-import { withFieldErrors } from './field-errors.js';
+import { accountNameField, newPasswordField, withFieldErrors } from './field-errors.js';
 import type { Credential } from './feedback.js';
 import type { MessageKey } from './messages.js';
 import { offerRepositoryOptions } from './repository-options.js';
@@ -56,11 +56,14 @@ async function passwordAttempt<T>(attempt: () => Promise<T>, failure: MessageKey
     throw error;
   }
 }
-const signInFields = { '/name': 'login-name', '/password': 'login-password' };
-const registerFields = { '/name': 'register-name', '/password': 'register-password' };
+const signInFields = { '/name': accountNameField('login-name'), '/password': 'login-password' };
+const registerFields = {
+  '/name': accountNameField('register-name'),
+  '/password': newPasswordField('register-password'),
+};
 const passwordFields = {
   '/currentPassword': 'current-password',
-  '/newPassword': 'own-new-password',
+  '/newPassword': newPasswordField('own-new-password'),
 };
 
 /** Restricted screens appear once management, backup and role-following screens are known. */

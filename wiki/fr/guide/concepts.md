@@ -78,7 +78,7 @@ La **promotion** publie un build dans un autre dépôt sans renvoyer les octets.
 
 ## Comptes, groupes et autorisations {#access}
 
-Les personnes utilisent des **comptes**. Un compte a un nom (3 à 64 caractères) et un mot de passe (12 à 128 caractères). Un compte **administrateur** gère les comptes et les groupes. Les comptes appartiennent à des **groupes**, et un groupe obtient un accès `read` ou `write` (« Lecture et écriture ») à un dépôt. Les droits sont recalculés à chaque requête, donc un changement s’applique immédiatement.
+Les personnes utilisent des **comptes**. Un compte a un nom (3 à 64 caractères) et un mot de passe (10 à 128 caractères). Un compte **administrateur** gère les comptes et les groupes. Les comptes appartiennent à des **groupes**, et un groupe obtient un accès `read` ou `write` (« Lecture et écriture ») à un dépôt. Les droits sont recalculés à chaque requête, donc un changement s’applique immédiatement.
 
 L’automatisation utilise plutôt un **compte de service**. Sa **politique** liste des **actions** exactes par dépôt, telles que `upload.create` ou `content.read`, et ses clés ne peuvent que restreindre cette politique. Le serveur vérifie chaque action ; masquer un bouton dans la console n’est pas une protection. Voir [Comptes et accès](../use/accounts) et [Authentification](../api/authentication).
 

@@ -11,7 +11,7 @@ Les termes sont classés par ordre alphabétique. Pour les notions qu’ils reco
 
 ### Compte {#account}
 
-La connexion d’une personne sur le serveur : un nom de 3 à 64 caractères et un mot de passe de 12 à 128 caractères. Les autorisations de groupe donnent à un compte l’accès aux dépôts. Voir [Comptes et accès](../use/accounts).
+La connexion d’une personne sur le serveur : un nom de 3 à 64 caractères et un mot de passe de 10 à 128 caractères. Les autorisations de groupe donnent à un compte l’accès aux dépôts. Voir [Comptes et accès](../use/accounts).
 
 ### Action {#action}
 

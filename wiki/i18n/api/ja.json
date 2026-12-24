@@ -579,10 +579,10 @@
     "registerAccount": {
       "en": {
         "summary": "Register an account",
-        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
+        "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
       },
       "summary": "アカウントの登録",
-      "description": "`name`（英字、数字、`_.-`からなる3〜64文字）と`password`（12〜128文字）で通常のアカウント（管理者ではありません）を作成してサインインさせ、`login`と同様に12時間のセッションを付けて201で応答します。サーバーが自己登録を許可している場合（`getAuthOptions`を参照）にのみ動作し、許可していない場合は403 `registration_disabled`になります。すでに使われている名前は409 `already_exists`です。試行はクライアントアドレスごとに制限され（Retry-After付きの429）、自己登録は900アカウントで停止します。"
+      "description": "`name`（英字、数字、`_.-`からなる3〜64文字）と`password`（10〜128文字）で通常のアカウント（管理者ではありません）を作成してサインインさせ、`login`と同様に12時間のセッションを付けて201で応答します。サーバーが自己登録を許可している場合（`getAuthOptions`を参照）にのみ動作し、許可していない場合は403 `registration_disabled`になります。すでに使われている名前は409 `already_exists`です。試行はクライアントアドレスごとに制限され（Retry-After付きの429）、自己登録は900アカウントで停止します。"
     },
     "getAuthOptions": {
       "en": {
@@ -627,10 +627,10 @@
     "changeOwnPassword": {
       "en": {
         "summary": "Change your password",
-        "description": "Sets `newPassword` (12–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
+        "description": "Sets `newPassword` (10–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
       },
       "summary": "自分のパスワードの変更",
-      "description": "`currentPassword`を確認したうえで`newPassword`（12〜128文字）を設定します。現在のパスワードが誤っている場合は401 `current_password_invalid`になり、サインインのバックオフに計上されます。成功すると、現在のセッションを含め、アカウントのすべてのセッションとすべての個人用アクセストークンが取り消されるため、改めてサインインしてください。"
+      "description": "`currentPassword`を確認したうえで`newPassword`（10〜128文字）を設定します。現在のパスワードが誤っている場合は401 `current_password_invalid`になり、サインインのバックオフに計上されます。成功すると、現在のセッションを含め、アカウントのすべてのセッションとすべての個人用アクセストークンが取り消されるため、改めてサインインしてください。"
     },
     "getCurrentPrincipal": {
       "en": {
@@ -651,10 +651,10 @@
     "createUser": {
       "en": {
         "summary": "Create an account",
-        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (12–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
+        "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (10–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
       },
       "summary": "アカウントの作成",
-      "description": "`name`（英字、数字、`_.-`からなる3〜64文字）、`password`（12〜128文字）、`administrator`（既定はfalse）でアカウントを作成し、201でそれを返します。すでに使われている名前は409 `already_exists`で、サーバーが保持できるアカウントは最大1000件です（507 `account_limit`）。"
+      "description": "`name`（英字、数字、`_.-`からなる3〜64文字）、`password`（10〜128文字）、`administrator`（既定はfalse）でアカウントを作成し、201でそれを返します。すでに使われている名前は409 `already_exists`で、サーバーが保持できるアカウントは最大1000件です（507 `account_limit`）。"
     },
     "updateUser": {
       "en": {
@@ -1179,10 +1179,10 @@
     "claimOwnerSetup": {
       "en": {
         "summary": "Create the first owner with a setup code",
-        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+        "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
       },
       "summary": "セットアップコードによる最初の所有者の作成",
-      "description": "`code`、`name`（英字、数字、`_.-`からなる3〜64文字）、`password`（12〜128文字）を受け取り、アクセスグループ`arkvory-owners`を通じて`releases`に書き込める管理者を作成し、`login`と同様に12時間のセッションを付けて201で応答します。コードは区切り文字を除いた大文字で比較され、1回だけ使えます。不明なコード、使用済みのコード、期限切れのコードは401 `setup_code_invalid`、アカウントがすでにある場合は409 `owner_exists`です。試行はクライアントアドレスごとと全体で制限されます（Retry-After付きの429 `setup_attempts`）。認証情報は不要です。"
+      "description": "`code`、`name`（英字、数字、`_.-`からなる3〜64文字）、`password`（10〜128文字）を受け取り、アクセスグループ`arkvory-owners`を通じて`releases`に書き込める管理者を作成し、`login`と同様に12時間のセッションを付けて201で応答します。コードは区切り文字を除いた大文字で比較され、1回だけ使えます。不明なコード、使用済みのコード、期限切れのコードは401 `setup_code_invalid`、アカウントがすでにある場合は409 `owner_exists`です。試行はクライアントアドレスごとと全体で制限されます（Retry-After付きの429 `setup_attempts`）。認証情報は不要です。"
     }
   },
   "errors": {

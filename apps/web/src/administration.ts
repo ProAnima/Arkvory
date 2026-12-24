@@ -7,7 +7,7 @@ import type { MessageKey } from './messages.js';
 import { onViewOpen } from './shell.js';
 import { confirmAction, dismissConfirmation } from './confirm-dialog.js';
 import { options, renderGroups, renderUsers, selectedName, tableState } from './admin-tables.js';
-import { withFieldErrors } from './field-errors.js';
+import { accountNameField, newPasswordField, withFieldErrors } from './field-errors.js';
 import type { FieldMap } from './field-errors.js';
 
 const value = (id: string) => element(id, HTMLInputElement).value;
@@ -101,7 +101,10 @@ export function installAdministration(
         element('new-user-password', HTMLInputElement).value = '';
       },
       'userCreated',
-      { '/name': 'new-user-name', '/password': 'new-user-password' },
+      {
+        '/name': accountNameField('new-user-name'),
+        '/password': newPasswordField('new-user-password'),
+      },
     );
   });
   onSubmit('create-group', () => {
@@ -123,7 +126,7 @@ export function installAdministration(
         element('reset-password-value', HTMLInputElement).value = '';
       },
       'passwordChanged',
-      { '/password': 'reset-password-value' },
+      { '/password': newPasswordField('reset-password-value') },
     );
   });
   installGroupForms(client, change);

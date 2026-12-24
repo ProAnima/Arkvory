@@ -129,7 +129,7 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    ```
 
 3. افتح `http://127.0.0.1:8080/console/#onboarding` على الخادم. من حاسوبك، مرّر المنفذ: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`.
-4. في وحدة التحكم، افتح [[ui:navStart]] ووسّع [[ui:welcomeOwner]]. أدخل الرمز في [[ui:welcomeSetupCode]]، واسم المالك وكلمة مرور لا تقل عن 12 حرفًا، واختر [[ui:welcomeCreate]]. تسجّل وحدة التحكم دخولك بصفتك المالك.
+4. في وحدة التحكم، افتح [[ui:navStart]] ووسّع [[ui:welcomeOwner]]. أدخل الرمز في [[ui:welcomeSetupCode]]، واسم المالك وكلمة مرور لا تقل عن 10 أحرف، واختر [[ui:welcomeCreate]]. تسجّل وحدة التحكم دخولك بصفتك المالك.
 
 احتفظ بمفتاح الاسترداد على الخادم. راجع [الأمان](../operate/security).
 

@@ -129,7 +129,7 @@ ARKVORY_INSTALL_ROOT="$HOME/arkvory" bash ./install.sh --mode compose
    ```
 
 3. सर्वर पर `http://127.0.0.1:8080/console/#onboarding` खोलें। अपने कंप्यूटर से पोर्ट अग्रेषित करें: `ssh -L 8080:127.0.0.1:8080 admin@arkvory.example`।
-4. कंसोल में [[ui:navStart]] खोलें और [[ui:welcomeOwner]] का विस्तार करें। [[ui:welcomeSetupCode]] में कोड, स्वामी का नाम और कम से कम 12 अक्षरों का पासवर्ड दर्ज करें, और [[ui:welcomeCreate]] चुनें। कंसोल आपको स्वामी के रूप में साइन इन कर देता है।
+4. कंसोल में [[ui:navStart]] खोलें और [[ui:welcomeOwner]] का विस्तार करें। [[ui:welcomeSetupCode]] में कोड, स्वामी का नाम और कम से कम 10 अक्षरों का पासवर्ड दर्ज करें, और [[ui:welcomeCreate]] चुनें। कंसोल आपको स्वामी के रूप में साइन इन कर देता है।
 
 पुनर्प्राप्ति कुंजी सर्वर पर रखें। [सुरक्षा](../operate/security) देखें।
 

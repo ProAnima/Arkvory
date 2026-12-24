@@ -52,7 +52,7 @@ Uma instalação nova não tem contas. O instalador gráfico do Windows `Arkvory
 
 1. No servidor, execute `arkvory owner-code` como administrador. Ele exibe um código de instalação de uso único e um endereço do console que já o contém.
 2. Abra o endereço ou abra [[ui:navStart]], expanda [[ui:welcomeOwner]] e informe o código em [[ui:welcomeSetupCode]].
-3. Informe um nome e uma senha de pelo menos 12 caracteres e selecione [[ui:welcomeCreate]]. O console faz o seu login.
+3. Informe um nome e uma senha de pelo menos 10 caracteres e selecione [[ui:welcomeCreate]]. O console faz o seu login.
 
 Um código vale por 24 horas e uma única vez; um novo código substitui o anterior. O formulário só funciona enquanto não há contas. Você nunca informa a chave de recuperação no navegador. O proprietário é um administrador. Ele também recebe acesso de gravação ao repositório `releases` por meio do grupo `arkvory-owners`.
 

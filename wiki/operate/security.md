@@ -68,7 +68,7 @@ To replace the recovery key, change the file `bootstrap-token.txt` and its hash 
 
 ## Passwords and sign-in limits {#sign-in-limits}
 
-Passwords have 12 to 128 characters and are stored only as a salted hash (scrypt). A sign-in lasts 12 hours. One account has at most 32 active sessions; a new sign-in ends the oldest. A password change or a reset ends all sessions and revokes all personal tokens of the account.
+Passwords have 10 to 128 characters and are stored only as a salted hash (scrypt). A sign-in lasts 12 hours. One account has at most 32 active sessions; a new sign-in ends the oldest. A password change or a reset ends all sessions and revokes all personal tokens of the account.
 
 Arkvory has no hard lockout, which would let anyone who knows a name lock out the owner. It slows attacks in layers:
 

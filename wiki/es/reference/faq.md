@@ -86,7 +86,7 @@ Todo error tiene un ID de solicitud, en el campo `requestId` y el encabezado `X-
 
 ### ¿Cómo restablezco la contraseña del propietario? {#reset-owner-password}
 
-Otro administrador puede usar [[ui:resetPassword]] en [[ui:administration]]. Si nadie puede iniciar sesión, use la clave de recuperación de `config/bootstrap-token.txt`: encuentre el ID de la cuenta con `GET /api/v1/users` y envíe `PATCH /api/v1/users/<id>` con `{"password": "…"}`. La contraseña nueva tiene de 12 a 128 caracteres. El restablecimiento termina todas las sesiones y los tokens personales de la cuenta. Véase [Autenticación](../api/authentication#recovery-key).
+Otro administrador puede usar [[ui:resetPassword]] en [[ui:administration]]. Si nadie puede iniciar sesión, use la clave de recuperación de `config/bootstrap-token.txt`: encuentre el ID de la cuenta con `GET /api/v1/users` y envíe `PATCH /api/v1/users/<id>` con `{"password": "…"}`. La contraseña nueva tiene de 10 a 128 caracteres. El restablecimiento termina todas las sesiones y los tokens personales de la cuenta. Véase [Autenticación](../api/authentication#recovery-key).
 
 ### ¿Qué es la clave de recuperación y qué pasa si la pierdo? {#lost-recovery-key}
 

@@ -78,7 +78,7 @@ A **promoção** publica um build em outro repositório sem enviar os bytes nova
 
 ## Contas, grupos e permissões {#access}
 
-Pessoas usam **contas**. Uma conta tem um nome (de 3 a 64 caracteres) e uma senha (de 12 a 128 caracteres). Uma conta de **administrador** gerencia contas e grupos. As contas pertencem a **grupos**, e um grupo recebe acesso `read` ou `write` ("Leitura e escrita") a um repositório. Os direitos são recalculados a cada solicitação, então uma alteração passa a valer imediatamente.
+Pessoas usam **contas**. Uma conta tem um nome (de 3 a 64 caracteres) e uma senha (de 10 a 128 caracteres). Uma conta de **administrador** gerencia contas e grupos. As contas pertencem a **grupos**, e um grupo recebe acesso `read` ou `write` ("Leitura e escrita") a um repositório. Os direitos são recalculados a cada solicitação, então uma alteração passa a valer imediatamente.
 
 A automação usa uma **conta de serviço**. Sua **política** lista **ações** exatas por repositório, como `upload.create` ou `content.read`, e suas chaves só podem restringir essa política. O servidor verifica cada ação; esconder um botão no console não é uma proteção. Consulte [Contas e acesso](../use/accounts) e [Autenticação](../api/authentication).
 

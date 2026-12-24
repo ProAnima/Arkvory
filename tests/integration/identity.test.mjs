@@ -26,6 +26,41 @@ test('principal grants are unique, sorted and omit empty service-key scopes', as
   assert.deepEqual((await new ArkvoryClient(address, () => noScope).me()).grants, []);
 });
 
+test('a password of 10 characters signs in; a wrong one of any length reads the same', async (t) => {
+  const f = await setup(t);
+  const post = (url, payload, headers) => f.app.inject({ method: 'POST', url, headers, payload });
+  const create = (password) => post('/api/v1/users', { name: 'ten-letters', password }, f.headers);
+  const login = (name, password) => post('/api/v1/auth/login', { name, password });
+  const short = await create('9-letters');
+  assert.equal(short.statusCode, 400, short.body);
+  assert.deepEqual(short.json().details, [{ field: '/password', problem: 'invalid' }]);
+  assert.equal((await create('10-letters')).statusCode, 201);
+  const session = await login('ten-letters', '10-letters');
+  assert.equal(session.statusCode, 200, session.body);
+  // Neither the length nor the answer tells whether the account exists.
+  const answers = [];
+  for (const [name, password] of [
+    ['ten-letters', 'x'],
+    ['ten-letters', 'wrong-private-password'],
+    ['nobody-here', 'x'],
+  ]) {
+    const refused = await login(name, password);
+    assert.equal(refused.statusCode, 401, refused.body);
+    const { code, reason, message, details } = refused.json();
+    answers.push({ code, reason, message, details });
+  }
+  assert.equal(answers[0].reason, 'invalid_credentials');
+  assert.deepEqual(answers[1], answers[0]);
+  assert.deepEqual(answers[2], answers[0]);
+  const change = await post(
+    '/api/v1/auth/password',
+    { currentPassword: 'x', newPassword: 'another-password' },
+    { authorization: `Bearer ${session.json().token}` },
+  );
+  assert.equal(change.statusCode, 401, change.body);
+  assert.equal(change.json().reason, 'current_password_invalid');
+});
+
 test('registered accounts inherit and lose repository access through groups', async (t) => {
   const f = await setup(t);
   const bytes = Buffer.from('group-readable artifact');

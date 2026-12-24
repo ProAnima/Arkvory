@@ -3,8 +3,18 @@ import { clearMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-/** Request field (JSON Pointer or parameter name, ADR 0051) → id of the control that edits it. */
-export type FieldMap = Readonly<Record<string, string>>;
+/** A field whose rule the console can name: the message says what is accepted. */
+interface NamedField {
+  readonly id: string;
+  readonly rule: MessageKey;
+}
+/** Request field (JSON Pointer or parameter name, ADR 0051) → the control that edits it. */
+export type FieldMap = Readonly<Record<string, string | NamedField>>;
+const controlId = (field: string | NamedField) => (typeof field === 'string' ? field : field.id);
+
+/** The rules of an account, the same on every form that sets them (packages/domain, identity). */
+export const accountNameField = (id: string): NamedField => ({ id, rule: 'fieldAccountName' });
+export const newPasswordField = (id: string): NamedField => ({ id, rule: 'fieldPassword' });
 
 const problemKeys: Readonly<Record<string, MessageKey>> = {
   required: 'fieldRequired',
@@ -44,7 +54,7 @@ function clearField(input: Control) {
   }
 }
 
-function markField(input: Control, problem: string) {
+function markField(input: Control, problem: string, rule?: MessageKey) {
   let note = document.getElementById(errorId(input));
   if (!note) {
     note = document.createElement('span');
@@ -53,7 +63,8 @@ function markField(input: Control, problem: string) {
     input.after(note);
   }
   note.hidden = false;
-  message(note, problemKeys[problem] ?? 'fieldInvalid');
+  const known = problemKeys[problem] ?? 'fieldInvalid';
+  message(note, known === 'fieldInvalid' && rule !== undefined ? rule : known);
   // A collapsed advanced section must not hide the field that needs attention.
   const section = input.closest('details');
   if (section && !section.open) section.open = true;
@@ -69,8 +80,8 @@ function markField(input: Control, problem: string) {
 }
 
 export function clearFieldErrors(fields: FieldMap) {
-  for (const id of Object.values(fields)) {
-    const input = control(id);
+  for (const field of Object.values(fields)) {
+    const input = control(controlId(field));
     if (input) clearField(input);
   }
 }
@@ -79,10 +90,10 @@ export function clearFieldErrors(fields: FieldMap) {
 export function showFieldErrors(fields: FieldMap, error: unknown): boolean {
   let first: Control | undefined;
   for (const { field, problem } of fieldProblems(error)) {
-    const id = fields[field];
-    const input = id === undefined ? undefined : control(id);
+    const target = fields[field];
+    const input = target === undefined ? undefined : control(controlId(target));
     if (!input) continue;
-    markField(input, problem);
+    markField(input, problem, typeof target === 'object' ? target.rule : undefined);
     first ??= input;
   }
   first?.focus();

@@ -3,6 +3,7 @@ import {
   requireAccountName,
   requireGroupName,
   requirePassword,
+  requireTypedPassword,
   requireGrant,
   requireTokenName,
   requireTokenScope,
@@ -238,7 +239,7 @@ export class IdentityService {
   async login(name: unknown, password: unknown, clientIp: string | null, requestId?: string) {
     return this.store.login(
       withField('/name', () => requireAccountName(name)),
-      withField('/password', () => requirePassword(password)),
+      withField('/password', () => requireTypedPassword(password)),
       anonymousActor(clientIp, requestId),
     );
   }
@@ -260,7 +261,7 @@ export class IdentityService {
     const userId = await this.session(principal, clientIp, 'auth.password.change');
     return this.store.changePassword(
       userId,
-      withField('/currentPassword', () => requirePassword(currentPassword)),
+      withField('/currentPassword', () => requireTypedPassword(currentPassword)),
       withField('/newPassword', () => requirePassword(newPassword)),
       securityActor(principal, clientIp),
     );

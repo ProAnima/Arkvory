@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "यह मान जाँचें।"
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "10 से 128 वर्ण।"
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "3 से 64 वर्ण: लैटिन अक्षर, अंक, बिंदु, हाइफ़न और अंडरस्कोर।"
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "फ़ॉर्मैट मान्य नहीं है।"
@@ -680,8 +688,8 @@
     "text": "स्वामी का नाम · 3–64 लैटिन अक्षर, अंक, बिंदु, डैश या अंडरस्कोर"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "पासवर्ड · कम से कम 12 वर्ण"
+    "en": "Password · at least 10 characters",
+    "text": "पासवर्ड · कम से कम 10 वर्ण"
   },
   "welcomeCreate": {
     "en": "Create owner",

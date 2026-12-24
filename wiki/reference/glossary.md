@@ -11,7 +11,7 @@ The terms are in alphabetical order. For the ideas behind them, read [Concepts](
 
 ### Account {#account}
 
-A person's sign-in on the server: a name of 3 to 64 characters and a password of 12 to 128 characters. Group grants give an account access to repositories. See [Accounts and access](../use/accounts).
+A person's sign-in on the server: a name of 3 to 64 characters and a password of 10 to 128 characters. Group grants give an account access to repositories. See [Accounts and access](../use/accounts).
 
 ### Action {#action}
 

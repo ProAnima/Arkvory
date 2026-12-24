@@ -15,9 +15,35 @@ export function requireGroupName(value: unknown): string {
   return value;
 }
 
+const PASSWORD_MIN_LENGTH = 10;
+// Bounds the work of hashing whatever an anonymous caller sends.
+const PASSWORD_MAX_LENGTH = 128;
+
+/** A password being set. The minimum applies here only: see `requireTypedPassword`. */
 export function requirePassword(value: unknown): string {
-  if (typeof value !== 'string' || value.length < 12 || value.length > 128)
-    throw new ArkvoryError('invalid_input', 'Password must contain 12 to 128 characters');
+  if (
+    typeof value !== 'string' ||
+    value.length < PASSWORD_MIN_LENGTH ||
+    value.length > PASSWORD_MAX_LENGTH
+  )
+    throw new ArkvoryError(
+      'invalid_input',
+      `Password must contain ${String(PASSWORD_MIN_LENGTH)} to ${String(PASSWORD_MAX_LENGTH)} characters`,
+    );
+  return value;
+}
+
+/**
+ * A password typed to prove an identity: compared, never judged. A short one is simply wrong and
+ * gets the same answer as any other wrong password, and a password set under an older rule stays
+ * usable after the minimum changes.
+ */
+export function requireTypedPassword(value: unknown): string {
+  if (typeof value !== 'string' || value.length === 0 || value.length > PASSWORD_MAX_LENGTH)
+    throw new ArkvoryError(
+      'invalid_input',
+      `Password must contain 1 to ${String(PASSWORD_MAX_LENGTH)} characters`,
+    );
   return value;
 }
 

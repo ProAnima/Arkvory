@@ -33,7 +33,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 2. Run the file. Setup opens in the language of Windows. On its first page you can change the language and the theme; it asks nothing else. The link on this page opens the license terms, which you accept by installing.
 3. Click **Install** and confirm the User Account Control prompt.
 4. Wait while Setup prepares the database and the services. Its last step issues a one-time setup code for the owner account.
-5. Click **Launch Arkvory**. The console opens at the owner form with the setup code filled in. Enter the owner name and password and select **[[ui:welcomeCreate]]**. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The password has 12 to 128 characters.
+5. Click **Launch Arkvory**. The console opens at the owner form with the setup code filled in. Enter the owner name and password and select **[[ui:welcomeCreate]]**. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The password has 10 to 128 characters.
 
 The installer is not signed with a publisher certificate. Windows shows the publisher as unknown, and SmartScreen may warn before Setup starts. Before you run the file, compare its SHA-256 with the value in `native-win32.json` of the same release.
 
@@ -52,7 +52,7 @@ Automatic updates are off after installation. To turn them on, see [Updates](./u
 For automated deployment, put the owner account into a JSON file. Protect the file so that only SYSTEM and Administrators can read it.
 
 ```json
-{ "name": "admin", "password": "<at least 12 characters>" }
+{ "name": "admin", "password": "<at least 10 characters>" }
 ```
 
 ```powershell

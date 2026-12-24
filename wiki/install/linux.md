@@ -131,7 +131,7 @@ A service that stops without your request starts again after 10 seconds. A proce
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Enter the code in [[ui:welcomeSetupCode]], the owner name and a password of at least 12 characters, and select [[ui:welcomeCreate]]. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The console signs you in as the owner.
+4. In the console, open [[ui:navStart]] and expand [[ui:welcomeOwner]]. Enter the code in [[ui:welcomeSetupCode]], the owner name and a password of at least 10 characters, and select [[ui:welcomeCreate]]. The name has 3 to 64 characters: Latin letters, digits, dot, dash or underscore. The console signs you in as the owner.
 
 The owner is the first administrator. The recovery key stays on the server: do not delete the file, and do not copy it to clients or CI systems. The installation tools read it. For daily work, create accounts and service keys. See [Accounts and access](../use/accounts) and [Security](../operate/security).
 

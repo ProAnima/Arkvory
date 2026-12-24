@@ -48,7 +48,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "$ARKVORY_URL/api/v1/auth/perm
 1. नाम और पासवर्ड को एक निजी फ़ाइल `login.json` में रखें, ताकि वे कभी कमांड लाइन या प्रोसेस सूची में न दिखें:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. `login` कॉल करें:
@@ -178,10 +178,10 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/activate-key" -H "Authorization: Bea
 
 यह क्या नहीं कर सकती: `releases` के अलावा किसी रिपॉज़िटरी तक इसकी पहुँच नहीं है, आर्टिफ़ैक्ट हटा नहीं सकती या स्टोरेज नीतियाँ प्रबंधित नहीं कर सकती (वे कार्रवाइयाँ केवल सेवा कुंजियों के लिए हैं), और यह सत्र नहीं है, इसलिए व्यक्तिगत टोकन नहीं बना सकती या पासवर्ड नहीं बदल सकती। इसे सर्वर पर ही रखें। इंस्टॉलेशन टूल इसे वहीं पढ़ते हैं। इसे CI में न रखें, और इसे टूल में पेस्ट न करें; इसके बजाय सेवा कुंजी बनाएँ। इसे बदलने के लिए, [कॉन्फ़िगरेशन](../install/configuration) देखें।
 
-कंसोल का [[ui:welcomeOwner]] फ़ॉर्म ([[ui:navStart]] के अंतर्गत) एक बार उपयोग होने वाले सेटअप कोड से पहला स्वामी बनाता है। `arkvory owner-code` कमांड सर्वर पर पुनर्प्राप्ति कुंजी से यह कोड प्राप्त करता है। फ़ॉर्म केवल तब काम करता है जब कोई खाता मौजूद न हो। सत्र के बिना किसी मौजूद खाते का पासवर्ड रीसेट करने के लिए, `GET /api/v1/users` से उसकी ID खोजें, नया पासवर्ड (12 से 128 अक्षर) एक निजी फ़ाइल में रखें और उसे पुनर्प्राप्ति कुंजी के साथ भेजें। रीसेट उस खाते के सभी सत्र और टोकन समाप्त कर देता है।
+कंसोल का [[ui:welcomeOwner]] फ़ॉर्म ([[ui:navStart]] के अंतर्गत) एक बार उपयोग होने वाले सेटअप कोड से पहला स्वामी बनाता है। `arkvory owner-code` कमांड सर्वर पर पुनर्प्राप्ति कुंजी से यह कोड प्राप्त करता है। फ़ॉर्म केवल तब काम करता है जब कोई खाता मौजूद न हो। सत्र के बिना किसी मौजूद खाते का पासवर्ड रीसेट करने के लिए, `GET /api/v1/users` से उसकी ID खोजें, नया पासवर्ड (10 से 128 अक्षर) एक निजी फ़ाइल में रखें और उसे पुनर्प्राप्ति कुंजी के साथ भेजें। रीसेट उस खाते के सभी सत्र और टोकन समाप्त कर देता है।
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

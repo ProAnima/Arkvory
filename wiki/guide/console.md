@@ -52,7 +52,7 @@ A new installation has no accounts. The Windows graphical installer `Arkvory-Set
 
 1. On the server, run `arkvory owner-code` as an administrator. It prints a one-time setup code and a console address that carries it.
 2. Open the address, or open [[ui:navStart]], expand [[ui:welcomeOwner]] and enter the code in [[ui:welcomeSetupCode]].
-3. Enter a name and a password of at least 12 characters, then select [[ui:welcomeCreate]]. The console signs you in.
+3. Enter a name and a password of at least 10 characters, then select [[ui:welcomeCreate]]. The console signs you in.
 
 A code works for 24 hours and once; a new code replaces the previous one. The form works only while there are no accounts. You never enter the recovery key in the browser. The owner is an administrator. The owner also gets write access to the `releases` repository through the `arkvory-owners` group.
 

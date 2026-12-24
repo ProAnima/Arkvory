@@ -11,7 +11,7 @@ Die Begriffe sind in alphabetischer Reihenfolge aufgeführt. Die Ideen dahinter 
 
 ### Konto {#account}
 
-Die Anmeldung einer Person am Server: ein Name mit 3 bis 64 Zeichen und ein Passwort mit 12 bis 128 Zeichen. Gruppen-Gewährungen geben einem Konto Zugriff auf Repositorys. Siehe [Konten und Zugriff](../use/accounts).
+Die Anmeldung einer Person am Server: ein Name mit 3 bis 64 Zeichen und ein Passwort mit 10 bis 128 Zeichen. Gruppen-Gewährungen geben einem Konto Zugriff auf Repositorys. Siehe [Konten und Zugriff](../use/accounts).
 
 ### Aktion {#action}
 

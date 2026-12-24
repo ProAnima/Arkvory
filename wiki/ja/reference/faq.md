@@ -86,7 +86,7 @@ PostgreSQLで、インストールごとに1つのデータベースを使用し
 
 ### 所有者のパスワードをリセットするには？ {#reset-owner-password}
 
-別の管理者が、[[ui:administration]]の[[ui:resetPassword]]を使えます。誰もサインインできなければ、`config/bootstrap-token.txt`の回復キーを使います。`GET /api/v1/users`でアカウントIDを調べ、`{"password": "…"}`を指定して`PATCH /api/v1/users/<id>`を送信します。新しいパスワードは12～128文字です。リセットは、そのアカウントのすべてのセッションと個人用トークンを終了します。[認証](../api/authentication#recovery-key)を参照してください。
+別の管理者が、[[ui:administration]]の[[ui:resetPassword]]を使えます。誰もサインインできなければ、`config/bootstrap-token.txt`の回復キーを使います。`GET /api/v1/users`でアカウントIDを調べ、`{"password": "…"}`を指定して`PATCH /api/v1/users/<id>`を送信します。新しいパスワードは10～128文字です。リセットは、そのアカウントのすべてのセッションと個人用トークンを終了します。[認証](../api/authentication#recovery-key)を参照してください。
 
 ### 回復キーとは？ 失った場合は？ {#lost-recovery-key}
 

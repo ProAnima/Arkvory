@@ -48,7 +48,7 @@ Uma pessoa faz login com um nome e uma senha e recebe uma sessão. O console faz
 1. Coloque o nome e a senha em um arquivo privado, `login.json`, para que nunca apareçam em uma linha de comando ou em uma lista de processos:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. Chame `login`:
@@ -178,10 +178,10 @@ O que a chave de recuperação pode fazer:
 
 O que ela não pode fazer: não tem acesso a repositórios além de `releases`, não pode excluir artefatos nem gerenciar políticas de armazenamento (essas ações existem somente para chaves de serviço) e não é uma sessão, então não pode criar tokens pessoais nem alterar uma senha. Mantenha-a no servidor. As ferramentas de instalação a leem lá. Não a coloque no CI e não a cole em ferramentas; crie uma chave de serviço em vez disso. Para substituí-la, consulte a [Configuração](../install/configuration).
 
-O formulário [[ui:welcomeOwner]] do console (em [[ui:navStart]]) cria o primeiro proprietário com um código de instalação de uso único. O comando `arkvory owner-code` obtém o código no servidor com a chave de recuperação. O formulário funciona somente enquanto não existe nenhuma conta. Para redefinir a senha de uma conta existente sem uma sessão, encontre o ID dela com `GET /api/v1/users`, coloque a nova senha (12 a 128 caracteres) em um arquivo privado e envie-a com a chave de recuperação. A redefinição encerra todas as sessões e tokens dessa conta.
+O formulário [[ui:welcomeOwner]] do console (em [[ui:navStart]]) cria o primeiro proprietário com um código de instalação de uso único. O comando `arkvory owner-code` obtém o código no servidor com a chave de recuperação. O formulário funciona somente enquanto não existe nenhuma conta. Para redefinir a senha de uma conta existente sem uma sessão, encontre o ID dela com `GET /api/v1/users`, coloque a nova senha (10 a 128 caracteres) em um arquivo privado e envie-a com a chave de recuperação. A redefinição encerra todas as sessões e tokens dessa conta.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

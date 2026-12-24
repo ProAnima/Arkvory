@@ -48,7 +48,7 @@ Une personne se connecte avec un nom et un mot de passe et reçoit une session. 
 1. Placez le nom et le mot de passe dans un fichier privé, `login.json`, afin qu’ils n’apparaissent jamais dans une ligne de commande ou une liste de processus :
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. Appelez `login` :
@@ -178,10 +178,10 @@ Ce que la clé de récupération peut faire :
 
 Ce qu’elle ne peut pas faire : elle n’a accès à aucun dépôt autre que `releases`, ne peut pas supprimer d’artefacts ni gérer les politiques de stockage (ces actions n’existent que pour les clés de service), et n’est pas une session, elle ne peut donc pas créer de jetons personnels ni changer un mot de passe. Gardez-la sur le serveur. Les outils d’installation la lisent là. Ne la mettez pas dans la CI et ne la collez pas dans des outils ; créez plutôt une clé de service. Pour la remplacer, voir [Configuration](../install/configuration).
 
-Le formulaire [[ui:welcomeOwner]] de la console (sous [[ui:navStart]]) crée le premier propriétaire avec un code d’installation à usage unique. La commande `arkvory owner-code` obtient ce code sur le serveur avec la clé de récupération. Le formulaire ne fonctionne que tant qu’aucun compte n’existe. Pour réinitialiser le mot de passe d’un compte existant sans session, trouvez son ID avec `GET /api/v1/users`, placez le nouveau mot de passe (de 12 à 128 caractères) dans un fichier privé et envoyez-le avec la clé de récupération. La réinitialisation met fin à toutes les sessions et à tous les jetons de ce compte.
+Le formulaire [[ui:welcomeOwner]] de la console (sous [[ui:navStart]]) crée le premier propriétaire avec un code d’installation à usage unique. La commande `arkvory owner-code` obtient ce code sur le serveur avec la clé de récupération. Le formulaire ne fonctionne que tant qu’aucun compte n’existe. Pour réinitialiser le mot de passe d’un compte existant sans session, trouvez son ID avec `GET /api/v1/users`, placez le nouveau mot de passe (de 10 à 128 caractères) dans un fichier privé et envoyez-le avec la clé de récupération. La réinitialisation met fin à toutes les sessions et à tous les jetons de ce compte.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

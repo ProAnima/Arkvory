@@ -33,7 +33,7 @@ npm run release:sign -- verify "RELEASE_DIR" X.Y.Z COMMIT
 2. Führen Sie die Datei aus. Das Setup öffnet sich in der Sprache von Windows. Auf seiner ersten Seite können Sie die Sprache und das Design ändern; weitere Fragen stellt es nicht. Der Link auf dieser Seite öffnet die Lizenzbedingungen, die Sie mit der Installation akzeptieren.
 3. Klicken Sie auf **Installieren** und bestätigen Sie die Abfrage der Benutzerkontensteuerung.
 4. Warten Sie, während das Setup die Datenbank und die Dienste vorbereitet. Im letzten Schritt stellt es einen einmaligen Einrichtungscode für das Besitzerkonto aus.
-5. Klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem der Einrichtungscode bereits eingetragen ist. Geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Das Passwort hat 12 bis 128 Zeichen.
+5. Klicken Sie auf **Arkvory starten**. Die Konsole öffnet sich beim Formular für den Besitzer, in dem der Einrichtungscode bereits eingetragen ist. Geben Sie den Besitzernamen und das Passwort ein und wählen Sie **[[ui:welcomeCreate]]**. Der Name hat 3 bis 64 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich oder Unterstrich. Das Passwort hat 10 bis 128 Zeichen.
 
 Der Installer ist nicht mit einem Herausgeberzertifikat signiert. Windows zeigt den Herausgeber als unbekannt an, und SmartScreen kann vor dem Start des Setups warnen. Vergleichen Sie vor dem Ausführen den SHA-256-Wert der Datei mit dem Wert in `native-win32.json` desselben Releases.
 
@@ -52,7 +52,7 @@ Nach der Installation sind automatische Updates ausgeschaltet. Wie Sie sie einsc
 Für eine automatisierte Bereitstellung legen Sie das Besitzerkonto in einer JSON-Datei ab. Schützen Sie die Datei so, dass nur SYSTEM und Administratoren sie lesen können.
 
 ```json
-{ "name": "admin", "password": "<mindestens 12 Zeichen>" }
+{ "name": "admin", "password": "<mindestens 10 Zeichen>" }
 ```
 
 ```powershell

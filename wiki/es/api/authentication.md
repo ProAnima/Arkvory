@@ -48,7 +48,7 @@ Una persona inicia sesión con un nombre y una contraseña y recibe una sesión.
 1. Ponga el nombre y la contraseña en un archivo privado, `login.json`, para que nunca aparezcan en una línea de comandos ni en una lista de procesos:
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. Llame a `login`:
@@ -178,10 +178,10 @@ Qué puede hacer la clave de recuperación:
 
 Qué no puede hacer: no tiene acceso a repositorios distintos de `releases`, no puede eliminar artefactos ni gestionar políticas de almacenamiento (esas acciones existen solo para claves de servicio), y no es una sesión, así que no puede crear tokens personales ni cambiar una contraseña. Guárdela en el servidor. Las herramientas de instalación la leen allí. No la ponga en CI ni la pegue en herramientas; cree una clave de servicio. Para reemplazarla, véase [Configuración](../install/configuration).
 
-El formulario [[ui:welcomeOwner]] de la consola (en [[ui:navStart]]) crea el primer propietario con un código de instalación de un solo uso. El comando `arkvory owner-code` obtiene el código en el servidor con la clave de recuperación. El formulario funciona solo mientras no exista ninguna cuenta. Para restablecer la contraseña de una cuenta existente sin una sesión, encuentre su ID con `GET /api/v1/users`, ponga la contraseña nueva (de 12 a 128 caracteres) en un archivo privado y envíela con la clave de recuperación. El restablecimiento termina todas las sesiones y tokens de esa cuenta.
+El formulario [[ui:welcomeOwner]] de la consola (en [[ui:navStart]]) crea el primer propietario con un código de instalación de un solo uso. El comando `arkvory owner-code` obtiene el código en el servidor con la clave de recuperación. El formulario funciona solo mientras no exista ninguna cuenta. Para restablecer la contraseña de una cuenta existente sin una sesión, encuentre su ID con `GET /api/v1/users`, ponga la contraseña nueva (de 10 a 128 caracteres) en un archivo privado y envíela con la clave de recuperación. El restablecimiento termina todas las sesiones y tokens de esa cuenta.
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

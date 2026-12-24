@@ -48,7 +48,7 @@ curl -fsS -H "Authorization: Bearer $ARKVORY_KEY" "$ARKVORY_URL/api/v1/auth/perm
 1. コマンドラインやプロセス一覧に表示されないよう、名前とパスワードを非公開ファイル`login.json`に保存します。
 
    ```json
-   { "name": "alice", "password": "a long password of 12 to 128 characters" }
+   { "name": "alice", "password": "a long password of 10 to 128 characters" }
    ```
 
 2. `login`を呼び出します。
@@ -178,10 +178,10 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/activate-key" -H "Authorization: Bea
 
 できないこと：`releases`以外のリポジトリにはアクセスできず、アーティファクトの削除やストレージポリシーの管理もできません（これらの操作はサービスキーだけにあります）。セッションではないため、個人用トークンの作成やパスワードの変更もできません。サーバーに保管してください。インストールツールはそこで読み取ります。CIに配置したりツールに貼り付けたりせず、代わりにサービスキーを作成してください。交換方法は[設定](../install/configuration)を参照してください。
 
-コンソールの[[ui:welcomeOwner]]フォーム（[[ui:navStart]]の下）は、1回限りのセットアップコードで最初の所有者を作成します。このコードは、サーバー上で`arkvory owner-code`コマンドが回復キーを使って取得します。フォームは、アカウントが1つも存在しない間だけ動作します。セッションなしで既存アカウントのパスワードをリセットするには、`GET /api/v1/users`でIDを調べ、新しいパスワード（12～128文字）を非公開ファイルに入れ、回復キーを使って送信します。リセットにより、そのアカウントのすべてのセッションとトークンを終了します。
+コンソールの[[ui:welcomeOwner]]フォーム（[[ui:navStart]]の下）は、1回限りのセットアップコードで最初の所有者を作成します。このコードは、サーバー上で`arkvory owner-code`コマンドが回復キーを使って取得します。フォームは、アカウントが1つも存在しない間だけ動作します。セッションなしで既存アカウントのパスワードをリセットするには、`GET /api/v1/users`でIDを調べ、新しいパスワード（10～128文字）を非公開ファイルに入れ、回復キーを使って送信します。リセットにより、そのアカウントのすべてのセッションとトークンを終了します。
 
 ```bash
-echo '{"password": "a new password of 12 to 128 characters"}' > reset.json
+echo '{"password": "a new password of 10 to 128 characters"}' > reset.json
 curl -fsS -X PATCH "$ARKVORY_URL/api/v1/users/$USER_ID" \
   -H "Authorization: Bearer $RECOVERY_KEY" -H "Content-Type: application/json" -d @reset.json
 rm reset.json

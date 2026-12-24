@@ -131,7 +131,7 @@ sudo dnf install ./Arkvory-x86_64.rpm
    ssh -L 8080:127.0.0.1:8080 admin@arkvory.example
    ```
 
-4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。在 [[ui:welcomeSetupCode]] 中输入代码，输入所有者名称和至少 12 个字符的密码，然后选择 [[ui:welcomeCreate]]。名称有 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。控制台会以所有者身份为您登录。
+4. 在控制台中，打开 [[ui:navStart]] 并展开 [[ui:welcomeOwner]]。在 [[ui:welcomeSetupCode]] 中输入代码，输入所有者名称和至少 10 个字符的密码，然后选择 [[ui:welcomeCreate]]。名称有 3 到 64 个字符：拉丁字母、数字、点、短横线或下划线。控制台会以所有者身份为您登录。
 
 所有者是第一位管理员。恢复密钥保留在服务器上：不要删除该文件，也不要将其复制到客户端或 CI 系统。安装工具会读取它。对于日常工作，请创建账户和服务密钥。参见[账户与访问](../use/accounts)和[安全](../operate/security)。
 

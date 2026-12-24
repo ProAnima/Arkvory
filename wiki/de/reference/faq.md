@@ -86,7 +86,7 @@ Jeder Fehler hat eine Anfrage-ID, im Feld `requestId` und im Header `X-Request-I
 
 ### Wie setze ich das Passwort des Besitzers zurück? {#reset-owner-password}
 
-Ein anderer Administrator kann [[ui:resetPassword]] in [[ui:administration]] verwenden. Kann sich niemand anmelden, verwenden Sie den Wiederherstellungsschlüssel aus `config/bootstrap-token.txt`: Ermitteln Sie die ID des Kontos mit `GET /api/v1/users` und senden Sie `PATCH /api/v1/users/<id>` mit `{"password": "…"}`. Das neue Passwort hat 12 bis 128 Zeichen. Das Zurücksetzen beendet alle Sitzungen und persönlichen Token des Kontos. Siehe [Authentifizierung](../api/authentication#recovery-key).
+Ein anderer Administrator kann [[ui:resetPassword]] in [[ui:administration]] verwenden. Kann sich niemand anmelden, verwenden Sie den Wiederherstellungsschlüssel aus `config/bootstrap-token.txt`: Ermitteln Sie die ID des Kontos mit `GET /api/v1/users` und senden Sie `PATCH /api/v1/users/<id>` mit `{"password": "…"}`. Das neue Passwort hat 10 bis 128 Zeichen. Das Zurücksetzen beendet alle Sitzungen und persönlichen Token des Kontos. Siehe [Authentifizierung](../api/authentication#recovery-key).
 
 ### Was ist der Wiederherstellungsschlüssel, und was, wenn ich ihn verliere? {#lost-recovery-key}
 

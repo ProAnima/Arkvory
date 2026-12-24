@@ -68,7 +68,7 @@ Pour remplacer la clé de récupération, modifiez ensemble le fichier `bootstra
 
 ## Mots de passe et limites de connexion {#sign-in-limits}
 
-Les mots de passe comportent de 12 à 128 caractères et ne sont conservés que sous forme de hachage salé (scrypt). Une connexion dure 12 heures. Un compte possède au plus 32 sessions actives ; une nouvelle connexion met fin à la plus ancienne. Un changement ou une réinitialisation de mot de passe met fin à toutes les sessions et révoque tous les jetons d’accès personnels du compte.
+Les mots de passe comportent de 10 à 128 caractères et ne sont conservés que sous forme de hachage salé (scrypt). Une connexion dure 12 heures. Un compte possède au plus 32 sessions actives ; une nouvelle connexion met fin à la plus ancienne. Un changement ou une réinitialisation de mot de passe met fin à toutes les sessions et révoque tous les jetons d’accès personnels du compte.
 
 Arkvory n’a pas de verrouillage définitif, qui permettrait à quiconque connaît un nom de bloquer le propriétaire. Il ralentit les attaques par couches :
 

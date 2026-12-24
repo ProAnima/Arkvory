@@ -32,7 +32,7 @@ Der Wiederherstellungsschlüssel ist die Datei `config/bootstrap-token.txt` im I
 
 ## Benutzer erstellen {#users}
 
-Nur Administratoren erstellen Benutzer. Ein Name hat 3 bis 64 Buchstaben, Ziffern, `.`, `_` oder `-`. Ein Passwort hat 12 bis 128 Zeichen. Eine Installation fasst höchstens 1000 Konten.
+Nur Administratoren erstellen Benutzer. Ein Name hat 3 bis 64 Buchstaben, Ziffern, `.`, `_` oder `-`. Ein Passwort hat 10 bis 128 Zeichen. Eine Installation fasst höchstens 1000 Konten.
 
 In der Konsole:
 

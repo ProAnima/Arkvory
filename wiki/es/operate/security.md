@@ -68,7 +68,7 @@ Para sustituir la clave de recuperación, cambie juntos el archivo `bootstrap-to
 
 ## Contraseñas y límites de inicio de sesión {#sign-in-limits}
 
-Las contraseñas tienen de 12 a 128 caracteres y se guardan solo como un hash con sal (scrypt). Un inicio de sesión dura 12 horas. Una cuenta tiene como máximo 32 sesiones activas; un inicio de sesión nuevo termina la más antigua. Un cambio de contraseña o un restablecimiento termina todas las sesiones y revoca todos los tokens personales de la cuenta.
+Las contraseñas tienen de 10 a 128 caracteres y se guardan solo como un hash con sal (scrypt). Un inicio de sesión dura 12 horas. Una cuenta tiene como máximo 32 sesiones activas; un inicio de sesión nuevo termina la más antigua. Un cambio de contraseña o un restablecimiento termina todas las sesiones y revoca todos los tokens personales de la cuenta.
 
 Arkvory no tiene un bloqueo duro, que permitiría a cualquiera que sepa un nombre bloquear al propietario. Frena los ataques por capas:
 

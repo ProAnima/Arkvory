@@ -86,7 +86,7 @@ Chaque erreur a un ID de requête, dans le champ `requestId` et l’en-tête `X-
 
 ### Comment réinitialiser le mot de passe du propriétaire ? {#reset-owner-password}
 
-Un autre administrateur peut utiliser [[ui:resetPassword]] dans [[ui:administration]]. Si personne ne peut se connecter, utilisez la clé de récupération de `config/bootstrap-token.txt` : trouvez l’ID du compte avec `GET /api/v1/users` et envoyez `PATCH /api/v1/users/<id>` avec `{"password": "…"}`. Le nouveau mot de passe compte de 12 à 128 caractères. La réinitialisation met fin à toutes les sessions et à tous les jetons personnels du compte. Voir [Authentification](../api/authentication#recovery-key).
+Un autre administrateur peut utiliser [[ui:resetPassword]] dans [[ui:administration]]. Si personne ne peut se connecter, utilisez la clé de récupération de `config/bootstrap-token.txt` : trouvez l’ID du compte avec `GET /api/v1/users` et envoyez `PATCH /api/v1/users/<id>` avec `{"password": "…"}`. Le nouveau mot de passe compte de 10 à 128 caractères. La réinitialisation met fin à toutes les sessions et à tous les jetons personnels du compte. Voir [Authentification](../api/authentication#recovery-key).
 
 ### Qu’est-ce que la clé de récupération, et que faire si je la perds ? {#lost-recovery-key}
 

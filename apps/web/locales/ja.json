@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "この値を確認してください。"
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "10～128文字で入力してください。"
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "3～64文字。英字、数字、ドット、ハイフン、アンダースコアが使えます。"
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "形式が正しくありません。"
@@ -680,8 +688,8 @@
     "text": "所有者名 · 3～64文字の半角英字、数字、ドット、ハイフン、アンダースコア"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "パスワード · 12文字以上"
+    "en": "Password · at least 10 characters",
+    "text": "パスワード · 10文字以上"
   },
   "welcomeCreate": {
     "en": "Create owner",

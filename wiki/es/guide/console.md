@@ -52,7 +52,7 @@ Una instalación nueva no tiene cuentas. El instalador gráfico de Windows `Arkv
 
 1. En el servidor, ejecute `arkvory owner-code` como administrador. Muestra un código de instalación de un solo uso y una dirección de la consola que ya lo incluye.
 2. Abra la dirección, o abra [[ui:navStart]], expanda [[ui:welcomeOwner]] e introduzca el código en [[ui:welcomeSetupCode]].
-3. Introduzca un nombre y una contraseña de al menos 12 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión.
+3. Introduzca un nombre y una contraseña de al menos 10 caracteres, y seleccione [[ui:welcomeCreate]]. La consola inicia su sesión.
 
 Un código vale durante 24 horas y una sola vez; un código nuevo sustituye al anterior. El formulario funciona solo mientras no existan cuentas. La clave de recuperación nunca se introduce en el navegador. El propietario es administrador. Además, obtiene acceso de escritura al repositorio `releases` mediante el grupo `arkvory-owners`.
 

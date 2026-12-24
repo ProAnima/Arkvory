@@ -11,7 +11,7 @@ Los términos están en orden alfabético. Para las ideas que hay detrás, consu
 
 ### Cuenta {#account}
 
-El inicio de sesión de una persona en el servidor: un nombre de 3 a 64 caracteres y una contraseña de 12 a 128 caracteres. Las concesiones de grupo dan a una cuenta acceso a repositorios. Consulte [Cuentas y acceso](../use/accounts).
+El inicio de sesión de una persona en el servidor: un nombre de 3 a 64 caracteres y una contraseña de 10 a 128 caracteres. Las concesiones de grupo dan a una cuenta acceso a repositorios. Consulte [Cuentas y acceso](../use/accounts).
 
 ### Acción {#action}
 

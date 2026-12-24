@@ -582,7 +582,7 @@
         "description": "Anonymous attempts are throttled per client address and per account; 429 rate_limited carries Retry-After."
       },
       "summary": "Register an account",
-      "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
+      "description": "Creates an ordinary account (never an administrator) with `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters) and signs it in, answering 201 with a 12-hour session like `login`. Works only when the server allows self-registration (see `getAuthOptions`), otherwise 403 `registration_disabled`; a taken name is a 409 `already_exists`. Attempts are throttled per client address (429 with Retry-After), and self-registration stops at 900 accounts."
     },
     "getAuthOptions": {
       "en": {
@@ -630,7 +630,7 @@
         "description": ""
       },
       "summary": "Change your password",
-      "description": "Sets `newPassword` (12–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
+      "description": "Sets `newPassword` (10–128 characters) after checking `currentPassword`; a wrong current password is a 401 `current_password_invalid` and counts toward the sign-in backoff. On success every session and every personal access token of the account is revoked, including the current session, so sign in again."
     },
     "getCurrentPrincipal": {
       "en": {
@@ -654,7 +654,7 @@
         "description": ""
       },
       "summary": "Create an account",
-      "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (12–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
+      "description": "Creates an account with `name` (3–64 letters, digits or `_.-`), `password` (10–128 characters) and `administrator` (default false), and answers 201 with it. A taken name is a 409 `already_exists`; the server holds at most 1000 accounts (507 `account_limit`)."
     },
     "updateUser": {
       "en": {
@@ -1182,7 +1182,7 @@
         "description": "The code is compared in upper case without separators. The owner is an administrator with write access to releases through the access group arkvory-owners. 401 setup_code_invalid for an unknown, used or expired code, 409 owner_exists once an account exists, 429 setup_attempts with Retry-After."
       },
       "summary": "Create the first owner with a setup code",
-      "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (12–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
+      "description": "Takes `code`, `name` (3–64 letters, digits or `_.-`) and `password` (10–128 characters), creates an administrator who writes `releases` through the access group `arkvory-owners`, and answers 201 with a 12-hour session like `login`. The code is compared in upper case without separators and works once. An unknown, used or expired code is 401 `setup_code_invalid`; once an account exists, 409 `owner_exists`. Attempts are throttled per client address and in total (429 `setup_attempts` with Retry-After). Needs no credential."
     }
   },
   "errors": {

@@ -215,6 +215,14 @@
     "en": "Check this value.",
     "text": "Revise este valor."
   },
+  "fieldPassword": {
+    "en": "From 10 to 128 characters.",
+    "text": "De 10 a 128 caracteres."
+  },
+  "fieldAccountName": {
+    "en": "From 3 to 64 characters: Latin letters, digits, dots, hyphens and underscores.",
+    "text": "De 3 a 64 caracteres: letras latinas, dígitos, puntos, guiones y guiones bajos."
+  },
   "fieldFormat": {
     "en": "The format is not valid.",
     "text": "El formato no es válido."
@@ -680,8 +688,8 @@
     "text": "Nombre del propietario · 3–64 letras latinas, dígitos, punto, guion o guion bajo"
   },
   "welcomePassword": {
-    "en": "Password · at least 12 characters",
-    "text": "Contraseña · al menos 12 caracteres"
+    "en": "Password · at least 10 characters",
+    "text": "Contraseña · al menos 10 caracteres"
   },
   "welcomeCreate": {
     "en": "Create owner",

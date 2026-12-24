@@ -32,7 +32,7 @@ A chave de recuperação é o arquivo `config/bootstrap-token.txt` no diretório
 
 ## Criar usuários {#users}
 
-Somente administradores criam usuários. Um nome tem de 3 a 64 letras, dígitos, `.`, `_` ou `-`. Uma senha tem de 12 a 128 caracteres. Uma instalação contém no máximo 1000 contas.
+Somente administradores criam usuários. Um nome tem de 3 a 64 letras, dígitos, `.`, `_` ou `-`. Uma senha tem de 10 a 128 caracteres. Uma instalação contém no máximo 1000 contas.
 
 No console:
 
