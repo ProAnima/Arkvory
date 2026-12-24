@@ -7,6 +7,7 @@ import { serviceActions } from '@proanima/arkvory-domain';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { setup } from '../integration/fixture.mjs';
 import { exerciseLateAnswers } from './console-late.mjs';
+import { exerciseRights } from './console-rights.mjs';
 import {
   assertCleared,
   assertOrder,
@@ -70,19 +71,20 @@ async function prepare(t) {
      VALUES('releases','Tools','Example','1.0.0',$1,$2)`,
     [names.alpha, manifest],
   );
+  const issueKey = async (name, actions) => {
+    const bindings = ['releases', 'nightly'].map((id) => ({
+      resource: { kind: 'repository', id },
+      actions,
+    }));
+    const account = await client.createServiceAccount(name, bindings);
+    const issued = await client.issueServiceKey(account.id, name, { name, bindings });
+    await new ArkvoryClient(origin, () => issued.secret).activateServiceKey();
+    names[name] = (await client.serviceKeys(account.id)).items[0].id;
+    return issued.secret;
+  };
   // Everything a repository allows, without administration: what the page of an artifact offers.
-  const bindings = ['releases', 'nightly'].map((id) => ({
-    resource: { kind: 'repository', id },
-    actions: serviceActions,
-  }));
-  const account = await client.createServiceAccount('console-editor', bindings);
-  const issued = await client.issueServiceKey(account.id, 'console-editor', {
-    name: 'console-editor',
-    bindings,
-  });
-  await new ArkvoryClient(origin, () => issued.secret).activateServiceKey();
-  names.editor = (await client.serviceKeys(account.id)).items[0].id;
-  return { f, client, origin, names, administrator, editor: issued.secret };
+  const editor = await issueKey('editor', serviceActions);
+  return { client, origin, names, administrator, editor, publish, issueKey };
 }
 
 /** Nothing is made and nothing is asked before the page knows its language. */
@@ -495,8 +497,9 @@ try {
   await exercisePaging(browser, data);
   await exerciseChoosing(browser, data);
   await exerciseLateAnswers(browser, data);
+  await exerciseRights(browser, data);
   console.log(
-    'PASS console order: language first, parts, sign-in, artifact, link, chosen repository and clearing in their order; late answers change nothing',
+    'PASS console order: language first, parts, sign-in, artifact, link, chosen repository and clearing in their order; late answers change nothing; actions follow the rights',
   );
 } finally {
   await browser.close();
