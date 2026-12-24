@@ -171,7 +171,13 @@ async function processRuntime(
       },
       now: Date.now(),
     });
-    const runtime = new ApiRuntime(config, identity.version, diagnostics, installation);
+    const runtime = new ApiRuntime(
+      config,
+      identity.version,
+      applications,
+      diagnostics,
+      installation,
+    );
     for (const module of installation.refused)
       diagnostics.write({
         level: module.enabled ? 'warning' : 'info',

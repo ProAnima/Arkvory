@@ -28,6 +28,7 @@ import { DownloadSettingsControl } from '@proanima/arkvory-application';
 import type { LicenceReader } from '@proanima/arkvory-application';
 import type { LicenseService } from '@proanima/arkvory-extension-api';
 import { ArkvoryError } from '@proanima/arkvory-domain';
+import type { ApiApplication } from './application.js';
 import type { ServerConfig } from './config.js';
 import { createTransferControls } from './transfer-controls.js';
 import { apiModules, planApiModules, type ApiModuleContext } from './modules.js';
@@ -89,6 +90,8 @@ export class ApiRuntime {
     config: ServerConfig,
     /** Release version of the core: the version of built-in modules and part of their plan. */
     coreVersion: string,
+    /** The applications of the process: modules read the catalogue of the first that has one. */
+    applications: readonly ApiApplication[],
     /** The process log; modules write to it through their telemetry. */
     log: { write(record: DiagnosticRecord): void } = { write: () => undefined },
     /** The loaded modules (`loadInstallation`); absent, the built-in modules alone. */
@@ -152,6 +155,7 @@ export class ApiRuntime {
         uploadPins: this.uploadPins,
         license: () => this.license(),
       },
+      applications,
       installation,
     );
     this.modulePlan = new PostgresModulePlan(this.catalog.pool);

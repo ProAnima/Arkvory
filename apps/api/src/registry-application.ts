@@ -1,3 +1,4 @@
+import { moduleCatalogSource } from '@proanima/arkvory-infrastructure';
 import type { ApiApplication, ApplicationResources, ServedApplication } from './application.js';
 import { createRegistryAccess } from './registry-access.js';
 import { createRegistryRoutes } from './registry-routes.js';
@@ -5,7 +6,10 @@ import { createRegistryServices } from './registry-services.js';
 import { maintainStorage } from './storage-maintenance.js';
 
 /** Registry in the API: repositories, packages, mirrors and the protocols beside /api/v1. */
-export const registry: ApiApplication = { create };
+export const registry: ApiApplication = {
+  moduleCatalog: ({ catalog, blobs, pins }) => moduleCatalogSource(catalog, blobs, pins),
+  create,
+};
 
 const STAGED_FILE_SECONDS = 24 * 60 * 60;
 

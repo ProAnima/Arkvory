@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { StorageService } from '@proanima/arkvory-application';
 import type { Principal } from '@proanima/arkvory-domain';
 import type {
+  HostServiceSources,
   PostgresCatalog,
   PostgresContentPins,
   PostgresServices,
@@ -21,11 +22,20 @@ import type { TopologyParts } from './topology-routes.js';
  */
 export interface ApiApplication {
   /**
+   * The catalogue modules read, built when the first of them asks: while the process starts,
+   * before `create`. Absent when the application has none.
+   */
+  readonly moduleCatalog?: (
+    resources: ModuleCatalogResources,
+  ) => ReturnType<HostServiceSources['catalog']>;
+  /**
    * Creates the services of the application once the process owns the storage. It starts nothing
    * and opens nothing: the server closes `resources` at the stop and after a failed start.
    */
   create(resources: ApplicationResources): ServedApplication;
 }
+
+export type ModuleCatalogResources = Pick<ApplicationResources, 'catalog' | 'blobs' | 'pins'>;
 
 /** The objects of the process every application shares; the server closes them. */
 export interface ApplicationResources {
