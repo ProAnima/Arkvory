@@ -141,8 +141,38 @@ function inspectOwners(file, { type, entries }, { graph, ownership }, refuse) {
   }
 }
 
+/** The name an expression gives as it is, through brackets and casts: `list` or `all.applications`. */
+function plainName(node) {
+  let value = node;
+  while (
+    ts.isParenthesizedExpression(value) ||
+    ts.isAsExpression(value) ||
+    ts.isSatisfiesExpression(value) ||
+    ts.isNonNullExpression(value) ||
+    (ts.isPropertyAccessExpression(value) && value.name.text === LIST)
+  )
+    value = value.expression;
+  return ts.isIdentifier(value) ? value : null;
+}
+
+/** The names a file exports unchanged: `export { x }`, `export default x`, `export const y = x`. */
+function givenNames(source) {
+  return source.statements.flatMap((node) => {
+    if (ts.isExportAssignment(node)) return plainName(node.expression) ?? [];
+    if (ts.isExportDeclaration(node)) {
+      const isOwn = !node.moduleSpecifier && node.exportClause;
+      return isOwn ? node.exportClause.elements.map((one) => one.propertyName ?? one.name) : [];
+    }
+    const isExported = node.modifiers?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword);
+    if (!isExported || !ts.isVariableStatement(node)) return [];
+    return node.declarationList.declarations.flatMap(
+      ({ initializer }) => (initializer && plainName(initializer)) ?? [],
+    );
+  });
+}
+
 /** Everyone who takes the list but may not: another file, or its importer passing it on. */
-function inspectImports(assembled, { graph }, refuse) {
+function inspectImports(assembled, { graph, sources }, refuse) {
   for (const [file, module] of graph.modules) {
     const importerOf = (from) => assembled.get(graph.resolve(file, from));
     for (const { from, line, passed } of module.uses) {
@@ -152,10 +182,20 @@ function inspectImports(assembled, { graph }, refuse) {
         refuse(file, line, `Only ${importer} may import the assembly file of its process.`);
       else if (passed) refuse(file, line, 'The list of applications is not exported further.');
     }
-    for (const { local } of module.exports.values()) {
-      const taken = local === undefined ? undefined : module.imports.get(local);
-      if (taken && importerOf(taken.from) !== undefined)
-        refuse(file, null, `The list of applications is not exported further, here as ${local}.`);
+  }
+  for (const [file, importer] of assembled) {
+    const module = graph.modules.get(importer);
+    if (!module) continue;
+    const text = sources.get(importer);
+    const source = ts.createSourceFile(importer, text, ts.ScriptTarget.Latest, true);
+    for (const name of givenNames(source)) {
+      const taken = module.imports.get(name.text);
+      if (taken && graph.resolve(importer, taken.from) === file)
+        refuse(
+          importer,
+          module.lineAt(name.getStart(source)),
+          `The list of applications is not exported further, here from ${name.text}.`,
+        );
     }
   }
 }
@@ -203,7 +243,7 @@ export function inspectAssembly({ assembly, files, sources, graph, ownership }) 
     if (shape) inspectOwners(file, shape, { graph, ownership }, refuse);
     if (problems.length === before) accepted.add(file);
   }
-  inspectImports(assembled, { graph }, (file, line, reason) =>
+  inspectImports(assembled, { graph, sources }, (file, line, reason) =>
     report(
       'assembly-import',
       file,

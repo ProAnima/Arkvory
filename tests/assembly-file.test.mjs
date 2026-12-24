@@ -300,11 +300,43 @@ test('only the start of the process imports the file, and it does not pass the l
     [`assembly-import ${START}:3`],
     /not exported further/,
   );
-  refused(
-    { [START]: `${SOURCES[START]}\nexport { applications as list };` },
-    [`assembly-import ${START}`],
-    /not exported further/,
-  );
+});
+
+test('the start of the process does not give the list on under any name', () => {
+  for (const code of [
+    'export { applications };',
+    'export { applications as list };',
+    'export { applications as default };',
+    'export default applications;',
+    'export default (applications as readonly ApiApplication[]);',
+    'export = applications;',
+    'export const list = applications;',
+    'export let list: readonly unknown[] = applications!;',
+    'export const one = 1, list = applications satisfies readonly unknown[];',
+  ])
+    refused(
+      { [START]: `${SOURCES[START]}\n${code}` },
+      [`assembly-import ${START}:3`],
+      /not exported further, here from applications/,
+    );
+  // Another name of the import changes nothing.
+  for (const code of [
+    "import { applications as all } from './applications.js';\nexport default all;",
+    "import * as all from './applications.js';\nexport default all;",
+    "import * as all from './applications.js';\nexport const list = all.applications;",
+  ])
+    refused({ [START]: code }, [`assembly-import ${START}:2`], /here from all/);
+  // What the start makes of the list is its own, and so are names that only look alike.
+  for (const code of [
+    'export const names = applications.map(({ id }) => id);',
+    'export const count = applications.length;',
+    'export default createServer;',
+    'export default createServer();',
+    'export const state = { applications: [] };\nexport const own = state.applications;',
+    'const list = 1;\nexport { list };',
+    'export type List = readonly string[];',
+  ])
+    assert.deepEqual(passes({ [START]: `${SOURCES[START]}\n${code}` }).links, []);
 });
 
 test('a link moved behind the assembly file is still counted', () => {
