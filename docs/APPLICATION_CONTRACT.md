@@ -866,13 +866,15 @@ CREATE TABLE arkvory_component_schemas(
 | а     | `api-services.ts`, `api-routes.ts`, `request-security.ts`, `module-services.ts` |     56 | `server-baseline`, `server-rights`, `module-baseline` |
 | б     | `apps/worker/src/main.ts`                                                       |     10 | `worker-standby`, тесты зеркал, вебхуков и индексов   |
 | в     | `console.ts`                                                                    |     15 | Гейт `browser`                                        |
-| г     | `commands.ts`, `mcp/server.ts`                                                  |     16 | `command-baseline`                                    |
+| г     | `commands.ts`, `mcp/server.ts`                                                  |     16 | `command-baseline`, `cli-commands`, `cli-mcp-tools`   |
 | д     | `native.ts`, `operation-policy.ts`                                              |     20 | `server-baseline`, `sdk-compatibility`                |
 | е     | `backup-tables.ts`, `backup-normalize.ts`                                       |     32 | `backup-schema`, `backup-capture`, `backup-restore`   |
 
 275 − 149 = около 126. Это оценка по `config/coupling.json`, точное число даст `npm run map`. Из оставшихся 26 — выпущенные миграции и их подключение, 8 — фасад SDK: они останутся. Остальное — логика и запросы, это шаг V4.
 
 **Часть «б» готова, остальные делаются по её образцу.** Связей осталось 265. Что обработчик заданий ждёт от приложения, описано в `apps/worker/src/application.ts`, части Registry собраны в `registry-application.ts`, список — в `applications.ts`. Циклы Registry и ядра чередуются, поэтому приложение отдаёт их двумя группами: сначала обмен с другими серверами, а после переносов между хранилищами — обслуживание содержимого. Так порядок запуска и ожидания остался прежним. Его держат `worker-startup` и `worker-loops`: они написаны до переноса и прошли на старом коде.
+
+**Часть «г» готова: `arkvoryctl` и его сервер MCP.** Ушли все 16 связей. Что программа ждёт от приложения, описано в `apps/cli/src/application.ts`: первые слова его команд, какие строки переносят содержимое, одна функция, которая их выполняет, и инструменты MCP. Команды Registry вместе с проверкой параметров — в `registry-commands.ts`. Ядру остались `profile`, `skill`, `module`, `doctor`, `operations`, `backup`, `events` и `mcp`. Инструменты приложение отдаёт тремя группами: `browse`, `fetch` и `write`. Между первыми двумя стоит инструмент ядра `arkvory_status`, а `write` ядро вызывает только с `--write`. Прежний публичный `execute` пакета отдаёт `registry-execute.ts`: это файл Registry, потому что список приложений вправе взять только `main.ts`. Прежнее поведение держат `cli-commands` и `cli-mcp-tools`, они написаны до переноса. Порядок при нескольких приложениях держит `cli-applications`.
 
 ### Часть 2. После подтверждённого спроса
 
