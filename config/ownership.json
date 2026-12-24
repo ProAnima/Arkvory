@@ -108,6 +108,8 @@
     "apps/cli": "core",
     "apps/cli/src": {
       "core": [
+        "application.ts",
+        "applications.ts",
         "arguments.ts",
         "backup-*",
         "commands.ts",
@@ -129,6 +131,7 @@
         "path-transfer.ts",
         "promotion-*",
         "publish-package.ts",
+        "registry-*",
         "tree-*",
         "upload.ts"
       ]

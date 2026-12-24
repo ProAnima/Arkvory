@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
 import { tmpdir } from 'node:os';
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import { applications } from '../apps/cli/dist/applications.js';
 import { createMcpServer, VersionGate, protocolVersions } from '../apps/cli/dist/mcp/server.js';
 
 const KEY = 'ark_' + 'q'.repeat(40);
@@ -39,6 +40,7 @@ async function connect(t, actions, client = {}, extra = {}) {
     },
     new Set(actions),
     '1.0.0',
+    applications,
   );
   await server.connect(new VersionGate(new StdioServerTransport(input, output)));
   t.after(() => server.close());

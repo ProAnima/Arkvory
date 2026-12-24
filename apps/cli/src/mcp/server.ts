@@ -1,11 +1,8 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import type { JSONRPCMessage, Transport, TransportSendOptions } from '@modelcontextprotocol/server';
+import type { CliApplication } from '../application.js';
 import type { KeyActions, ToolContext } from './context.js';
-import { registerArtifactTools, registerDiscoveryTools } from './catalog-tools.js';
 import { registerStatusTool } from './status-tool.js';
-import { registerDownloadTool } from './download-tool.js';
-import { registerUploadTools } from './write-tools.js';
-import { registerStageTools } from './stage-tools.js';
 
 /**
  * Protocol revisions this server speaks: `outputSchema` and `structuredContent` exist from
@@ -34,7 +31,12 @@ function instructions(ctx: ToolContext): string {
  * Write tools exist only with `--write` (`ctx.write`); deletion, restoring revisions, download
  * links and administration never exist (ADR 0081, section 3).
  */
-export function createMcpServer(ctx: ToolContext, actions: KeyActions, version: string) {
+export function createMcpServer(
+  ctx: ToolContext,
+  actions: KeyActions,
+  version: string,
+  applications: readonly CliApplication[],
+) {
   const server = new McpServer(
     { name: 'arkvoryctl', version },
     {
@@ -45,14 +47,10 @@ export function createMcpServer(ctx: ToolContext, actions: KeyActions, version: 
       maxToolInputElements: 1000,
     },
   );
-  registerDiscoveryTools(server, ctx, actions);
-  registerArtifactTools(server, ctx, actions);
+  for (const { tools } of applications) tools.browse(server, ctx, actions);
   registerStatusTool(server, ctx);
-  if (actions.has('content.read')) registerDownloadTool(server, ctx);
-  if (ctx.write) {
-    registerUploadTools(server, ctx, actions);
-    registerStageTools(server, ctx, actions);
-  }
+  for (const { tools } of applications) tools.fetch(server, ctx, actions);
+  if (ctx.write) for (const { tools } of applications) tools.write(server, ctx, actions);
   return server;
 }
 
