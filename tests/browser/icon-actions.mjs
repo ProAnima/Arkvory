@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+import { nextFrame } from './frames.mjs';
 import { chooseLanguage } from './language.mjs';
 
 export async function exerciseIconActions(page) {
@@ -74,6 +75,8 @@ export async function exerciseIconActions(page) {
   assert.equal(clipped, false, 'The flag and the letters of the language must not be clipped');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await page.setViewportSize({ width: 1440, height: 1000 });
+  // A new size closes the tooltip, so it has to arrive before the next one opens.
+  await nextFrame(page);
   await page.locator('#sidebar-toggle').click();
   assert.equal(await page.locator('#sidebar-toggle').getAttribute('aria-expanded'), 'false');
   const nav = page.getByRole('button', { name: 'Пакеты', exact: true });

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+import { nextFrame } from './frames.mjs';
 import { exerciseIconActions } from './icon-actions.mjs';
 import { chooseLanguage } from './language.mjs';
 
@@ -33,6 +34,8 @@ export async function exerciseAppearance(page) {
   await chooseLanguage(page, 'en');
   await page.locator('#theme').selectOption('dark');
   await page.setViewportSize({ width: 390, height: 844 });
+  // A new size closes the explanation, so it has to arrive before the next one opens.
+  await nextFrame(page);
   await trigger.tap();
   assert.equal(await tip.isVisible(), true);
   const box = await tip.boundingBox();
@@ -51,6 +54,7 @@ export async function exerciseAppearance(page) {
   await page.locator('#page-title').click();
   assert.equal(await tip.isVisible(), false, 'Outside interaction dismisses help');
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await nextFrame(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await trigger.focus();
   assert.equal(await tip.evaluate((n) => getComputedStyle(n).animationName), 'surface-enter');
