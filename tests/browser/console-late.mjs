@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {
   assertCleared,
+  listing,
   openConsole,
   openRow,
   press,
@@ -82,12 +83,17 @@ async function lateList(browser, { origin, editor, names }) {
   assert.equal(await busy(), null);
   assert.deepEqual(await page.locator('.artifact-name').allTextContents(), ['beta.upack']);
 
-  const late = await console_.hold(`GET ${releases}/search?q=alpha*`);
-  await console_.after(search('alpha'));
-  await console_.after(type('repository', 'nightly'));
-  await assertCleared(page);
-  assert.deepEqual(requests(await late()), []);
-  await assertCleared(page);
+  // The rows, or what the credential may do with them, come after the repository was left.
+  for (const answer of [`GET ${releases}/search?q=alpha*`, listing('releases')[1]]) {
+    await page.locator('#repository').evaluate((field) => (field.value = 'releases'));
+    await signIn(console_, editor);
+    const late = await console_.hold(answer);
+    await console_.after(search('alpha'));
+    await console_.after(type('repository', 'nightly'));
+    await assertCleared(page);
+    assert.deepEqual(requests(await late()), []);
+    await assertCleared(page);
+  }
 
   // A search that fails is told about while it is the one awaited, not after that.
   for (const awaited of [true, false]) {
@@ -181,8 +187,8 @@ async function runningUpload(browser, { origin, editor, names }) {
   };
   await signIn(console_, editor);
   const published = requests(await console_.after(() => upload('delta.txt')));
-  assert.equal(published.at(-2), `GET ${releases}/search?q=&label=`, 'the list is read again');
-  assert.equal(published.at(-1), `GET ${releases}/mirror`);
+  const again = [...listing('releases'), `GET ${releases}/mirror`];
+  assert.deepEqual(published.slice(-again.length), again, 'the list is read again');
   assert.equal(await status(page), 'published');
 
   await console_.after(view('repositories'));
@@ -205,7 +211,7 @@ async function runningUpload(browser, { origin, editor, names }) {
 async function goneArtifacts(browser, { origin, editor, names }) {
   const console_ = await openConsole(browser, `${origin}/console/`, { names });
   const { page } = console_;
-  const list = [`GET ${releases}/search?q=&label=`, `GET ${releases}/mirror`];
+  const list = [...listing('releases'), `GET ${releases}/mirror`];
   const left = async () => {
     assert.equal(await value(page, 'selected'), '');
     assert.equal(await page.locator('#catalog-panel').isVisible(), true);

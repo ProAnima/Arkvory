@@ -4,12 +4,15 @@ import type { AssetRevisionResponse } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { message, dateMessage } from './i18n.js';
 import { feedback, showFailure } from './feedback.js';
+import { repositoryOperations } from './registry-rights.js';
 
 interface HistoryView {
   repository: string;
   path: string;
   revision: number;
   next: number | null;
+  /** Whether the credential may restore a revision of the path. */
+  readonly restorable: boolean;
 }
 /** One history request at a time; `view` identifies the path whose rows are on screen. */
 interface HistoryState {
@@ -25,6 +28,20 @@ interface HistoryActions {
 /** The reload may have replaced the view; report only while the same path is on screen. */
 function showsPath(state: HistoryState, snapshot: HistoryView) {
   return state.view?.repository === snapshot.repository && state.view.path === snapshot.path;
+}
+
+function restoreButton(
+  item: AssetRevisionResponse,
+  snapshot: HistoryView,
+  actions: HistoryActions,
+) {
+  const restore = document.createElement('button');
+  message(restore, 'restore', { revision: item.revision });
+  restore.disabled = item.revision === snapshot.revision;
+  restore.onclick = () => {
+    actions.restore(item, snapshot, restore);
+  };
+  return restore;
 }
 
 function historyRow(item: AssetRevisionResponse, snapshot: HistoryView, actions: HistoryActions) {
@@ -49,13 +66,8 @@ function historyRow(item: AssetRevisionResponse, snapshot: HistoryView, actions:
       actions.open(snapshot.repository, item.artifactId, item.path.split('/').at(-1) ?? item.path),
     );
   };
-  const restore = document.createElement('button');
-  message(restore, 'restore', { revision: item.revision });
-  restore.disabled = item.revision === snapshot.revision;
-  restore.onclick = () => {
-    actions.restore(item, snapshot, restore);
-  };
-  cell.append(select, restore);
+  cell.append(select);
+  if (snapshot.restorable) cell.append(restoreButton(item, snapshot, actions));
   row.append(cell);
   return row;
 }
@@ -142,14 +154,20 @@ export function installAssetHistory(
     const repo = repository.value,
       assetPath = path.value;
     try {
-      const page = await client.assetHistory(repo, assetPath, before, controller.signal);
+      const [page, operations] = await Promise.all([
+        client.assetHistory(repo, assetPath, before, controller.signal),
+        before === undefined
+          ? repositoryOperations(client, repo, 'catalog', controller.signal)
+          : undefined,
+      ]);
       if (controller.signal.aborted) return;
-      if (before === undefined)
+      if (operations)
         state.view = {
           repository: repo,
           path: assetPath,
           revision: page.items[0]?.revision ?? 0,
           next: page.next,
+          restorable: operations.has('restoreAsset'),
         };
       const view = state.view;
       if (!view) return;

@@ -142,6 +142,12 @@ const request = /^(GET|POST|PUT|DELETE|PATCH) /;
 /** Only what the server was asked, in order. */
 export const requests = (steps) => steps.filter((step) => request.test(step));
 
+/** The first page of the list and, asked with it, whether its rows may offer the content. */
+export const listing = (repository) => [
+  `GET repositories/${repository}/search?q=&label=`,
+  `GET operations?repository=${repository}&surface=transfers&limit=100`,
+];
+
 /** The steps named in `expected`, in their order: nothing missing, nothing twice in a row. */
 export function assertOrder(steps, expected, message) {
   const named = new Set(expected);

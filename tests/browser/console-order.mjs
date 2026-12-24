@@ -11,6 +11,7 @@ import { exerciseRights } from './console-rights.mjs';
 import {
   assertCleared,
   assertOrder,
+  listing,
   openConsole,
   openRow,
   press,
@@ -210,7 +211,7 @@ const signedIn = [
   'GET auth/permissions',
   'GET capabilities',
   'GET operations?surface=administration&limit=100',
-  'GET repositories/releases/search?q=&label=',
+  ...listing('releases'),
   'GET auth/permissions',
   'GET auth/permissions',
   'GET repositories/releases/mirror',
@@ -336,7 +337,7 @@ async function exerciseOpening(browser, { origin, editor, names }) {
     'GET auth/permissions',
     'GET capabilities',
     'GET operations?surface=administration&limit=100',
-    'GET repositories/nightly/search?q=&label=',
+    ...listing('nightly'),
     'GET api-keys/editor/delegations',
     'GET auth/permissions',
     'GET auth/permissions',
@@ -423,10 +424,7 @@ async function exerciseChoosing(browser, { origin, administrator, editor, names 
     `GET repositories/${repository}/mirror`,
     `GET repositories/${repository}/mirror`,
   ];
-  const listed = (repository) => [
-    `GET repositories/${repository}/search?q=&label=`,
-    `GET repositories/${repository}/mirror`,
-  ];
+  const listed = (repository) => [...listing(repository), `GET repositories/${repository}/mirror`];
   const role = [
     'GET mirrors',
     'GET repositories?limit=100',

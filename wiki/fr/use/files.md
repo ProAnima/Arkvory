@@ -90,7 +90,7 @@ Avec l’API, `getAssetHistory` (`…/asset/history?path=&before=`) renvoie les 
 
 Restaurer fait pointer le chemin vers l’artefact d’une révision plus ancienne. Cela ne copie aucun octet et ne supprime aucune révision : la restauration est une nouvelle révision, la plus récente, et l’historique indique d’où elle vient.
 
-Dans la console, chargez l’historique et sélectionnez le bouton de restauration de la révision souhaitée. Le bouton de la révision actuelle est désactivé. La restauration nécessite `asset.restore`, `asset.read` et `artifact.read`.
+Dans la console, chargez l’historique et sélectionnez le bouton de restauration de la révision souhaitée. Le bouton de la révision actuelle est désactivé. La restauration nécessite `asset.restore`, `asset.read` et `artifact.read`. Sans ces droits, la console n’affiche pas le bouton de restauration.
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \

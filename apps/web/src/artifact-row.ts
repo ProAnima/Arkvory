@@ -5,7 +5,8 @@ import type { MessageKey } from './messages.js';
 
 export interface ArtifactRowActions {
   readonly open: () => void;
-  readonly download: () => void;
+  /** Absent when the credential may not read the content. */
+  readonly download: (() => void) | undefined;
 }
 
 function hiddenLabel(key: MessageKey): HTMLSpanElement {
@@ -91,10 +92,8 @@ export function artifactRow(
   name.append(line, details);
   const controls = document.createElement('div');
   controls.className = 'catalog-actions';
-  controls.append(
-    actionButton('open', filename.id, actions.open),
-    actionButton('download', filename.id, actions.download),
-  );
+  controls.append(actionButton('open', filename.id, actions.open));
+  if (actions.download) controls.append(actionButton('download', filename.id, actions.download));
   const cell = document.createElement('td');
   cell.append(controls);
   row.append(name, cell);

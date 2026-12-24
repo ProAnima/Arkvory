@@ -90,7 +90,7 @@ With the API, `getAssetHistory` (`…/asset/history?path=&before=`) returns the 
 
 Restoring makes the path point to the artifact of an older revision. It copies no bytes and deletes no revision: the restore is a new, latest revision, and the history shows where it came from.
 
-In the console, load the history and select the restore button of the revision you want. The button of the current revision is off. Restoring needs `asset.restore`, `asset.read` and `artifact.read`.
+In the console, load the history and select the restore button of the revision you want. The button of the current revision is off. Restoring needs `asset.restore`, `asset.read` and `artifact.read`. Without these rights the console shows no restore button.
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \

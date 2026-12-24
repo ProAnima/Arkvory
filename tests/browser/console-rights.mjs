@@ -1,8 +1,8 @@
-// What the page of an artifact offers follows the rights of the key. Every right is given alone
+// What the list, the page of an artifact and the history of a path offer follows the rights of the key. Every right is given alone
 // beside the ones for reading, so an action shown to everybody and an action that follows the
 // wrong right are both seen. Read only after the opening is over: the panels come one by one.
 import assert from 'node:assert/strict';
-import { openConsole, openRow, press, signIn } from './console-probe.mjs';
+import { openConsole, openRow, press, signIn, view } from './console-probe.mjs';
 
 /** An action and its control; of several alike one that can be used speaks for the others. */
 const controls = {
@@ -83,15 +83,25 @@ async function publishBuild({ client, publish }) {
     { ...attachment, description: 'Checked' },
   ]);
   await client.promotions.setStage('releases', build, 'tested');
+  await client.setAsset('releases', 'build.upack', artifactId, 0);
+  await client.setAsset('releases', 'build.upack', build, 1);
 }
+
+/** How many rows the list has and how many of them offer the content. */
+const rows = async (page) => [
+  await page.locator('#artifacts tr').count(),
+  await page.locator('#artifacts button[data-i18n=download]').count(),
+];
 
 /** Opens the build with the key and names what is there to use and what is there switched off. */
 async function offered(console_, secret) {
   const { page } = console_;
   await signIn(console_, secret);
+  const [listed, downloads] = await rows(page);
+  assert.ok(listed > 1);
   await console_.after(openRow('build'));
   await console_.after(() => press(page.locator('#attachment-history-load')));
-  return page.evaluate((list) => {
+  const found = await page.evaluate((list) => {
     // What is folded away is offered all the same.
     for (const node of document.querySelectorAll('#metadata-panel details')) node.open = true;
     const result = { on: [], off: [] };
@@ -104,6 +114,7 @@ async function offered(console_, secret) {
     }
     return result;
   }, controls);
+  return { ...found, inRows: downloads === listed ? 'all' : downloads };
 }
 
 /** The page with these actions; everything else is absent, except what is shown switched off. */
@@ -113,7 +124,28 @@ function allowed(actions) {
   return {
     on: names.filter((name) => actions.includes(name)),
     off: names.filter((name) => shown.includes(name) && !actions.includes(name)),
+    // The rows of the list offer the same content.
+    inRows: actions.includes('download') ? 'all' : 0,
   };
+}
+
+/** Who may read the history of a path sees it; only who may restore is offered to. */
+async function exerciseHistory(console_, { issueKey }) {
+  const { page } = console_;
+  const buttons = page.locator('#asset-history button[data-i18n=restore]');
+  for (const [name, rights, offers] of [
+    ['restore', ['asset.read', 'asset.restore'], [true, false]],
+    ['write', ['asset.read', 'asset.write'], []],
+  ]) {
+    await signIn(console_, await issueKey(`history-${name}`, [...reading, ...rights]));
+    await view('history')(page);
+    await page.locator('#history-path').fill('build.upack');
+    await console_.after(() => press(page.locator('#history button[data-i18n=historyLoad]')));
+    assert.equal(await page.locator('#asset-history tr').count(), 2, name);
+    // The current revision comes first and has nothing to restore.
+    const off = await buttons.evaluateAll((list) => list.map((button) => button.disabled));
+    assert.deepEqual(off, offers, name);
+  }
 }
 
 export async function exerciseRights(browser, data) {
@@ -129,5 +161,6 @@ export async function exerciseRights(browser, data) {
     const expected = allowed(['stages', 'attachments', ...added]);
     assert.deepEqual(await offered(console_, secret), expected, rights.join(', ') || 'reading');
   }
+  await exerciseHistory(console_, data);
   await console_.close();
 }

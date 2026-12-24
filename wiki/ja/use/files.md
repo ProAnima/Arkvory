@@ -90,7 +90,7 @@ API の `getAssetHistory`（`…/asset/history?path=&before=`）は新しい順�
 
 復元は、パスが古いリビジョンのアーティファクトを指すようにします。バイト列をコピーせず、リビジョンも削除しません。復元自体が新しい最新リビジョンとなり、履歴に復元元が表示されます。
 
-コンソールで履歴を読み込み、目的のリビジョンの復元ボタンを選択します。現在のリビジョンのボタンは無効です。復元には `asset.restore`、`asset.read`、`artifact.read` が必要です。
+コンソールで履歴を読み込み、目的のリビジョンの復元ボタンを選択します。現在のリビジョンのボタンは無効です。復元には `asset.restore`、`asset.read`、`artifact.read` が必要です。これらの権限がないと、コンソールに復元ボタンは表示されません。
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \

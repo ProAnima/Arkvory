@@ -90,7 +90,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 恢复会使路径指向较早修订版本的制品。它不复制任何字节，也不删除任何修订版本：恢复是一个新的、最新的修订版本，历史记录会显示它来自哪里。
 
-在控制台中，加载历史记录并选择您想要恢复的修订版本的恢复按钮。当前修订版本的按钮不可用。恢复需要 `asset.restore`、`asset.read` 和 `artifact.read`。
+在控制台中，加载历史记录并选择您想要恢复的修订版本的恢复按钮。当前修订版本的按钮不可用。恢复需要 `asset.restore`、`asset.read` 和 `artifact.read`。没有这些权限时，控制台不显示恢复按钮。
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \

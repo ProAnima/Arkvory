@@ -90,7 +90,7 @@ Mit der API gibt `getAssetHistory` (`…/asset/history?path=&before=`) die Seite
 
 Das Wiederherstellen lässt den Pfad auf das Artefakt einer älteren Revision zeigen. Es kopiert keine Bytes und löscht keine Revision: Die Wiederherstellung ist eine neue, neueste Revision, und der Verlauf zeigt, woher sie stammt.
 
-Laden Sie in der Konsole den Verlauf und wählen Sie die Wiederherstellen-Schaltfläche der gewünschten Revision. Die Schaltfläche der aktuellen Revision ist aus. Das Wiederherstellen braucht `asset.restore`, `asset.read` und `artifact.read`.
+Laden Sie in der Konsole den Verlauf und wählen Sie die Wiederherstellen-Schaltfläche der gewünschten Revision. Die Schaltfläche der aktuellen Revision ist aus. Das Wiederherstellen braucht `asset.restore`, `asset.read` und `artifact.read`. Ohne diese Rechte zeigt die Konsole keine Wiederherstellen-Schaltfläche.
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \

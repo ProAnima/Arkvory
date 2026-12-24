@@ -4,6 +4,7 @@ import { catalogFilter, installCatalogFilter } from './catalog-filter.js';
 import { element } from './dom.js';
 import { quietFeedback } from './feedback.js';
 import { message } from './i18n.js';
+import { repositoryOperations } from './registry-rights.js';
 import type { RegistrySelection } from './registry-selection.js';
 
 /** The list of artifacts of the chosen repository with its search. */
@@ -11,6 +12,8 @@ export class RegistryCatalog {
   private readonly rows = element('artifacts', HTMLTableSectionElement);
   /** Only the newest request fills the list; clearing makes every earlier one old. */
   private generation = 0;
+  /** Whether the rows offer the content; read again with every first page of the list. */
+  private downloads = false;
   constructor(
     private readonly context: ConsoleContext,
     private readonly selection: RegistrySelection,
@@ -56,11 +59,12 @@ export class RegistryCatalog {
     moreButton.disabled = true;
     quietFeedback(output, 'searching');
     try {
-      const page = await client.search(repo, {
-        ...catalogFilter(),
-        ...(after ? { after } : {}),
-      });
+      const [page, operations] = await Promise.all([
+        client.search(repo, { ...catalogFilter(), ...(after ? { after } : {}) }),
+        after ? undefined : repositoryOperations(client, repo, 'transfers'),
+      ]);
       if (generation !== this.generation) return;
+      if (operations) this.downloads = operations.has('downloadArtifact');
       connected(true);
       if (!after) this.rows.replaceChildren();
       for (const item of page.items) this.rows.append(this.row(repo, item));
@@ -83,9 +87,11 @@ export class RegistryCatalog {
       open: () => {
         run(() => this.selection.open(repo, item.id, item.name));
       },
-      download: () => {
-        run(() => download(repo, item.id, item.name));
-      },
+      download: this.downloads
+        ? () => {
+            run(() => download(repo, item.id, item.name));
+          }
+        : undefined,
     });
   }
   private showNext(next: string | null) {

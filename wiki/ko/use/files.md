@@ -90,7 +90,7 @@ API에서는 `getAssetHistory`(`…/asset/history?path=&before=`)가 페이지�
 
 복원은 경로가 이전 리비전의 아티팩트를 가리키게 합니다. 바이트를 복사하지 않고 리비전을 삭제하지도 않습니다. 복원은 새로운 최신 리비전이며, 기록은 그 원본이 어디인지 보여 줍니다.
 
-콘솔에서 기록을 불러오고 원하는 리비전의 복원 버튼을 선택하세요. 현재 리비전의 버튼은 비활성화되어 있습니다. 복원에는 `asset.restore`, `asset.read`, `artifact.read`가 필요합니다.
+콘솔에서 기록을 불러오고 원하는 리비전의 복원 버튼을 선택하세요. 현재 리비전의 버튼은 비활성화되어 있습니다. 복원에는 `asset.restore`, `asset.read`, `artifact.read`가 필요합니다. 이 권한이 없으면 콘솔에 복원 버튼이 표시되지 않습니다.
 
 ```bash
 curl -X POST "$ARKVORY/api/v1/repositories/releases/asset/restore" \
