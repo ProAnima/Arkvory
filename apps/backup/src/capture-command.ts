@@ -33,6 +33,7 @@ export async function runCapture(
       captureDependencies(source, vault, {
         config,
         release: context.release,
+        tables: context.tables,
         progress: (event) => {
           observer.record(event);
         },

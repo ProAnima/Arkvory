@@ -8,7 +8,8 @@ import type {
 } from '@proanima/arkvory-application';
 import { migrate } from './migrations.js';
 import { inTransaction } from './pg-transaction.js';
-import { presentTablesQuery, quoteIdentifier, tablesAt } from './backup-tables.js';
+import type { BackupTables } from './backup-parts.js';
+import { presentTablesQuery, quoteIdentifier } from './backup-tables.js';
 import type { BackupTable } from './backup-tables.js';
 import { normalizeRestore } from './backup-normalize.js';
 
@@ -32,9 +33,10 @@ interface Column {
  * bound parameter to json_populate_recordset. Statements are built only from the registry and
  * the target catalog.
  */
-export class PostgresRestoreDatabase implements RestoreDatabase {
+export class PostgresTableRestore implements RestoreDatabase {
   constructor(
     private readonly pool: Pool,
+    private readonly tables: BackupTables,
     private readonly options: RestoreLoadOptions = defaultRestoreLoadOptions,
   ) {}
 
@@ -67,7 +69,7 @@ export class PostgresRestoreDatabase implements RestoreDatabase {
   ): Promise<RestoreNormalization & { readonly rows: number }> {
     const sources = new Map(input.tables.map((table) => [table.name, table]));
     // A point holds exactly the tables of its schema; another table set is foreign.
-    const restored = tablesAt(input.schemaVersion);
+    const restored = this.tables.tablesAt(input.schemaVersion);
     if (
       sources.size !== input.tables.length ||
       sources.size !== restored.length ||
@@ -96,7 +98,7 @@ export class PostgresRestoreDatabase implements RestoreDatabase {
           await this.updateDeferred(client, table, source, cancellation);
       }
       for (const table of restored) await resetSequences(client, table.name);
-      const normalization = await normalizeRestore(client, input);
+      const normalization = await normalizeRestore(client, input, this.tables.normalizations);
       return { ...normalization, rows };
     });
   }

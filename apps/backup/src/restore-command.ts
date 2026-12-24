@@ -6,7 +6,7 @@ import {
   localStorageBackends,
   LocalRestoreStorage,
   MINIMUM_RESTORE_SCHEMA,
-  PostgresRestoreDatabase,
+  PostgresTableRestore,
   RESTORE_NORMALIZATION_VERSION,
   SCHEMA_VERSION,
   backupPool,
@@ -94,7 +94,7 @@ export async function runRestore(command: RestoreCommand, context: CliContext): 
   try {
     const restore = new RestoreToEmptyTarget({
       vault,
-      database: new PostgresRestoreDatabase(pool),
+      database: new PostgresTableRestore(pool, context.tables),
       // The target's roots are created private (0700): they hold the restored content.
       storage: new LocalRestoreStorage(
         localStorageBackends(command.storage, restoreReserveBytes(context.env), backends, {

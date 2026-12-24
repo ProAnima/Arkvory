@@ -3,6 +3,7 @@ import type { BackupFailureCode } from '@proanima/arkvory-domain';
 import { backupFailureOf } from '@proanima/arkvory-application';
 import type { Cancellation } from '@proanima/arkvory-application';
 import {
+  BackupTables,
   DiagnosticLogger,
   failureCause,
   installCrashHandlers,
@@ -15,6 +16,7 @@ import {
   watchdogSeconds,
 } from '@proanima/arkvory-infrastructure';
 import type { EventLoopWatchdog, LogLevel } from '@proanima/arkvory-infrastructure';
+import type { BackupApplication } from './application.js';
 import { exitCodeFor, parseArguments, usage } from './arguments.js';
 import type { BackupCommand } from './arguments.js';
 import { runCapture } from './capture-command.js';
@@ -66,6 +68,7 @@ async function runAgentCommand(context: CliContext): Promise<number> {
     release: context.release,
     logger: context.logger,
     signal: context.signal,
+    tables: context.tables,
   });
   return 0;
 }
@@ -90,7 +93,11 @@ function dispatch(command: Exclude<BackupCommand, { kind: 'help' }>, context: Cl
 }
 
 /** Operator CLI: JSON lines on stdout, one hint line on stderr on failure, documented exits. */
-export async function runBackupCli(argv: readonly string[], env: NodeJS.ProcessEnv) {
+export async function runBackupCli(
+  argv: readonly string[],
+  env: NodeJS.ProcessEnv,
+  applications: readonly BackupApplication[],
+) {
   const configured = level(env);
   // releases/<version>/apps/backup/dist/cli.js -> releases/<version>/release.json
   const manifest = new URL('../../../release.json', import.meta.url);
@@ -135,7 +142,15 @@ export async function runBackupCli(argv: readonly string[], env: NodeJS.ProcessE
       process.stdout.write(usage + '\n');
       return 0;
     }
-    return await dispatch(command, { logger, env, cancellation, release, signal: stop.signal });
+    const tables = new BackupTables(applications.map((application) => application.backup));
+    return await dispatch(command, {
+      logger,
+      env,
+      cancellation,
+      release,
+      tables,
+      signal: stop.signal,
+    });
   } catch (error) {
     const failure = backupFailureOf(error);
     // Messages are constant texts of this code base; causes contribute identifiers only.

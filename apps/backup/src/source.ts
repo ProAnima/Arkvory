@@ -18,7 +18,7 @@ import {
   PacedContentSource,
   PostgresBackupJobs,
   PostgresCapturePins,
-  PostgresSnapshotSource,
+  PostgresTableSnapshots,
   PostgresUnlinkBarrier,
   SCHEMA_VERSION,
   appliedSchemaVersion,
@@ -32,6 +32,7 @@ import {
 import type {
   HostedModuleContext,
   BackupPool,
+  BackupTables,
   StorageBackends,
   VaultKeySource,
 } from '@proanima/arkvory-infrastructure';
@@ -179,19 +180,23 @@ export async function openVault(
   return vault;
 }
 
+export interface CaptureOptions {
+  readonly config: SourceConfig;
+  readonly release: { readonly version: string; readonly commit: string | null };
+  /** The tables of the point. */
+  readonly tables: BackupTables;
+  readonly progress?: (event: CaptureEvent) => void;
+  /** Copy bandwidth cap of the agent (ARKVORY_BACKUP_BYTES_PER_SECOND); absent: unlimited. */
+  readonly bytesPerSecond?: number | null;
+}
+
 /** The single capture composition, shared by the CLI and acceptance tests. */
 export function captureDependencies(
   source: CaptureSource,
   vault: FileVault,
-  options: {
-    readonly config: SourceConfig;
-    readonly release: { readonly version: string; readonly commit: string | null };
-    readonly progress?: (event: CaptureEvent) => void;
-    /** Copy bandwidth cap of the agent (ARKVORY_BACKUP_BYTES_PER_SECOND); absent: unlimited. */
-    readonly bytesPerSecond?: number | null;
-  },
+  options: CaptureOptions,
 ): CaptureDependencies {
-  const { config, bytesPerSecond } = options;
+  const { config, tables, bytesPerSecond } = options;
   const content = new LocalContentSource(source.blobs);
   return {
     jobs: new PostgresBackupJobs(source.pool, {
@@ -200,7 +205,7 @@ export function captureDependencies(
     }),
     barrier: new PostgresUnlinkBarrier(source.pool, { waitMs: config.barrierSeconds * 1000 }),
     pins: new PostgresCapturePins(source.pool),
-    snapshots: new PostgresSnapshotSource(source.pool),
+    snapshots: new PostgresTableSnapshots(source.pool, tables),
     content: bytesPerSecond ? new PacedContentSource(content, bytesPerSecond) : content,
     vault,
     identity: { next: () => randomUUID(), now: () => new Date().toISOString() },
