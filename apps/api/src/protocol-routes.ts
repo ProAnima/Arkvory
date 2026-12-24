@@ -1,15 +1,12 @@
 import type { FastifyInstance } from 'fastify';
-import type { createApiServices } from './api-services.js';
 import type { ProtocolTransfers } from './protocol-transfers.js';
+import type { RegistryServices } from './registry-services.js';
 import { registerRawRoutes } from './raw-routes.js';
 import { registerLfsRoutes } from './lfs-routes.js';
 import { registerNpmRoutes } from './npm-routes.js';
 import { registerOciRoutes } from './oci-routes.js';
 
-type Services = Pick<
-  ReturnType<typeof createApiServices>,
-  'raw' | 'browse' | 'lfs' | 'npm' | 'registry'
->;
+type Services = Pick<RegistryServices, 'raw' | 'browse' | 'lfs' | 'npm' | 'registry'>;
 
 /**
  * Raw files (ADR 0064) and the protocols beside /api/v1: Git LFS, npm and the image registry
