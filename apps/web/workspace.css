@@ -239,6 +239,24 @@ label:has(> input[type='checkbox']) {
 .field-error[hidden] {
   display: none;
 }
+/* Fields of one row stand on a common bottom edge, so captions of two lines keep them level. A
+   message under one of them would lift that field alone: the row then stands on its top edge,
+   with whatever has no caption starting where the fields start. */
+:is(
+  .search-form,
+  .sign-in-form,
+  .connection-fields,
+  .download-policy,
+  .metadata-row,
+  .backup-schedule,
+  .backup-retention
+):has(> label > .field-error:not([hidden])) {
+  align-items: start;
+  & > :not(label, .field-error, legend),
+  & > label:has(> input[type='checkbox']) {
+    margin-top: var(--field-caption);
+  }
+}
 output:not(.status-bar output):not(.transfer-card output):not(:empty) {
   display: block;
   margin-top: var(--space-2);

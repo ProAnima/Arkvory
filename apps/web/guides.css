@@ -7,6 +7,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--section-gap);
+  align-items: start;
 }
 /* A guide card's title is the card's own heading: the size and the face of any card title. */
 .guide-grid .card > h3 {
@@ -20,12 +21,6 @@
 .guide-grid h3,
 .guide-grid p {
   margin-bottom: var(--space-2);
-}
-.guide-grid pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
 }
 .guide-form,
 .guide-grid details,

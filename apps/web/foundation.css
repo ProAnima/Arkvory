@@ -142,18 +142,20 @@ a {
     text-decoration-thickness: var(--focus-width);
   }
 }
-/* Commands and paths to copy: a quiet block that wraps rather than widening the page. */
+/* Commands and paths to copy: a quiet block that shows each command as it is typed. A command is
+   never cut inside an option such as `--token-file`; what is wider scrolls inside the block. */
 :where(pre) {
+  max-width: 100%;
   margin: 0;
   padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-subtle);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
 }
 :where(code) {
   font-family: var(--font-mono);

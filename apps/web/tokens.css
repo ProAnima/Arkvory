@@ -147,6 +147,8 @@
   /* Dense tables of a web console: a 40px row. */
   --table-row-height: 2.5rem;
   --label-min: 8rem;
+  /* A caption and its gap above a field: where the field itself starts in a row of fields. */
+  --field-caption: calc(var(--text-sm) * var(--leading-normal) + var(--space-1));
   --file-picker-height: 8rem;
   --upload-symbol-size: 1.5rem;
   --promotion-column-min: 20rem;
