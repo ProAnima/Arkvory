@@ -1,5 +1,5 @@
 {
-  "ceiling": { "types": 9, "wiring": 59, "logic": 57, "tables": 8, "migrations": 12 },
+  "ceiling": { "types": 9, "wiring": 41, "logic": 57, "tables": 8, "migrations": 12 },
   "links": {
     "apps/api/src/config.ts": [
       "packages/application/src/mirror-status.ts#MirrorConfiguration",
@@ -76,32 +76,12 @@
     "packages/contracts/src/http-contract.ts": [
       "packages/contracts/src/promotion-api.ts#packageQueryParameters"
     ],
-    "packages/contracts/src/native.ts": [
-      "packages/contracts/src/attachments.ts#attachmentPaths",
-      "packages/contracts/src/catalog-api.ts#catalogPaths",
-      "packages/contracts/src/download-link-api.ts#downloadLinkParameter",
-      "packages/contracts/src/download-link-api.ts#downloadLinkPaths",
-      "packages/contracts/src/global-search.ts#globalSearchPaths",
-      "packages/contracts/src/mirror-api.ts#mirrorPaths",
-      "packages/contracts/src/promotion-api.ts#promotionPaths",
-      "packages/contracts/src/raw-paths.ts#rawPaths",
-      "packages/contracts/src/repositories.ts#repositoryPaths",
-      "packages/contracts/src/retention.ts#deletionOperation",
-      "packages/contracts/src/retention.ts#retentionPaths",
-      "packages/contracts/src/storage-policy.ts#storagePolicyPaths",
-      "packages/contracts/src/tree-api.ts#artifactTreePaths"
-    ],
+    "packages/contracts/src/native.ts": ["packages/contracts/src/registry-paths.ts#registryPaths"],
     "packages/contracts/src/openapi-operation.ts": [
       "packages/contracts/src/download-link-api.ts#downloadLinkOperations"
     ],
     "packages/contracts/src/operation-policy.ts": [
-      "packages/contracts/src/catalog-operation-policies.ts#catalogOperations",
-      "packages/contracts/src/download-link-api.ts#downloadLinkOperationPolicies",
-      "packages/contracts/src/mirror-api.ts#mirrorOperations",
-      "packages/contracts/src/promotion-api.ts#promotionOperations",
-      "packages/contracts/src/raw-api.ts#rawOperationPolicies",
-      "packages/contracts/src/storage-operation-policies.ts#attachmentOperations",
-      "packages/contracts/src/storage-operation-policies.ts#storageOperations"
+      "packages/contracts/src/registry-operations.ts#registryOperations"
     ],
     "packages/contracts/src/service-api.ts": [
       "packages/contracts/src/tree-api.ts#treeCapabilitySchema"

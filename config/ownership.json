@@ -375,6 +375,7 @@
         "mirror-*",
         "promotion*",
         "raw-*",
+        "registry-*",
         "repositories.ts",
         "retention.ts",
         "storage-operation-*",
