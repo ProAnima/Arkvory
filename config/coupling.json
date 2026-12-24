@@ -1,51 +1,6 @@
 {
-  "ceiling": { "types": 10, "wiring": 137, "logic": 66, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 9, "wiring": 90, "logic": 57, "tables": 40, "migrations": 12 },
   "links": {
-    "apps/api/src/api-routes.ts": [
-      "apps/api/src/artifact-routes.ts#registerArtifactRoutes",
-      "apps/api/src/attachment-routes.ts#registerAttachmentRoutes",
-      "apps/api/src/catalog-routes.ts#registerCatalogRoutes",
-      "apps/api/src/link-routes.ts#registerLinkRoutes",
-      "apps/api/src/mirror-routes.ts#registerMirrorRoutes",
-      "apps/api/src/promotion-routes.ts#registerPromotionRoutes",
-      "apps/api/src/protocol-routes.ts#registerProtocolRoutes",
-      "apps/api/src/repository-routes.ts#registerRepositoryRoutes",
-      "apps/api/src/retention-routes.ts#registerRetentionRoutes",
-      "apps/api/src/search-routes.ts#registerGlobalSearchRoute",
-      "apps/api/src/storage-policy-routes.ts#registerStoragePolicyRoutes",
-      "apps/api/src/tree-routes.ts#registerTreeRoutes",
-      "packages/infrastructure/src/module-catalog.ts#AccessScopes"
-    ],
-    "apps/api/src/api-services.ts": [
-      "apps/api/src/mirror-metrics.ts#MirrorMetrics",
-      "apps/api/src/protocol-services.ts#createProtocolServices",
-      "apps/api/src/webhook-metrics.ts#WebhookMetrics",
-      "packages/application/src/artifact-tree.ts#ArtifactTrees",
-      "packages/application/src/attachments.ts#BuildAttachments",
-      "packages/application/src/catalog.ts#ArtifactCatalog",
-      "packages/application/src/download-links.ts#DownloadLinks",
-      "packages/application/src/global-search.ts#GlobalSearch",
-      "packages/application/src/mirror-status.ts#MirrorConfiguration",
-      "packages/application/src/mirror-status.ts#MirrorStatus",
-      "packages/application/src/package-resolution.ts#PackageResolver",
-      "packages/application/src/promotion.ts#ArtifactPromotion",
-      "packages/application/src/retention.ts#ArtifactRetention",
-      "packages/application/src/storage-policy.ts#RepositoryStorage",
-      "packages/infrastructure/src/attachments.ts#PostgresAttachments",
-      "packages/infrastructure/src/browse.ts#PostgresBrowse",
-      "packages/infrastructure/src/global-search.ts#PostgresGlobalSearch",
-      "packages/infrastructure/src/mirror-conflicts.ts#PostgresMirrorConflicts",
-      "packages/infrastructure/src/mirror-state.ts#PostgresMirrorState",
-      "packages/infrastructure/src/package-candidates.ts#PostgresPackageCandidates",
-      "packages/infrastructure/src/promotion-store.ts#PostgresPromotions",
-      "packages/infrastructure/src/retention.ts#PostgresRetention",
-      "packages/infrastructure/src/stage-store.ts#PostgresStages",
-      "packages/infrastructure/src/storage-policy.ts#PostgresStoragePolicy",
-      "packages/infrastructure/src/transfer-links.ts#PostgresTransferLinks",
-      "packages/infrastructure/src/tree-index-store.ts#PostgresTreeIndexes",
-      "packages/infrastructure/src/upack.ts#ZipManifestReader",
-      "packages/infrastructure/src/webhook-state.ts#PostgresWebhookState"
-    ],
     "apps/api/src/config.ts": [
       "packages/application/src/mirror-status.ts#MirrorConfiguration",
       "packages/infrastructure/src/mirror-config.ts#readMirrorSettings"
@@ -62,30 +17,10 @@
       "packages/infrastructure/src/module-catalog.ts#AccessScopes"
     ],
     "apps/api/src/feedback-routes.ts": ["packages/application/src/mirror-status.ts#MirrorStatus"],
-    "apps/api/src/module-services.ts": [
-      "packages/application/src/catalog-read.ts#ScopedCatalog",
-      "packages/application/src/catalog.ts#ArtifactCatalog",
-      "packages/application/src/global-search.ts#GlobalSearch",
-      "packages/infrastructure/src/browse.ts#PostgresBrowse",
-      "packages/infrastructure/src/global-search.ts#PostgresGlobalSearch",
-      "packages/infrastructure/src/upack.ts#ZipManifestReader"
-    ],
     "apps/api/src/replica-guard.ts": ["apps/api/src/lfs-errors.ts#lfsPrefix"],
-    "apps/api/src/request-security.ts": [
-      "apps/api/src/lfs-errors.ts#isLfs",
-      "apps/api/src/lfs-errors.ts#lfsPrefix",
-      "apps/api/src/lfs-errors.ts#sendLfsFailure",
-      "apps/api/src/npm-errors.ts#isNpm",
-      "apps/api/src/npm-errors.ts#sendNpmFailure",
-      "apps/api/src/oci-errors.ts#isRegistry",
-      "apps/api/src/oci-errors.ts#registryCredential",
-      "apps/api/src/oci-errors.ts#sendOciFailure",
-      "packages/application/src/download-links.ts#DownloadLinks"
-    ],
     "apps/api/src/response-diagnostics.ts": [
       "packages/infrastructure/src/storage-policy.ts#PostgresStoragePolicy"
     ],
-    "apps/api/src/server.ts": ["apps/api/src/storage-maintenance.ts#maintainStorage"],
     "apps/api/src/topology-routes.ts": ["packages/application/src/mirror-status.ts#MirrorStatus"],
     "apps/api/src/upload-response.ts": ["packages/domain/src/artifact.ts#Upload"],
     "apps/cli/src/commands.ts": [
