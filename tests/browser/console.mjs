@@ -118,6 +118,8 @@ try {
   await page.locator('#artifacts button').first().click();
   await page.locator('#selected-name').waitFor();
   assert.equal(await page.locator('#selected-name').textContent(), 'artifact.upack');
+  // The attachments are the last to come; whether deletion is offered is decided with them.
+  await page.locator('#build-attachments').waitFor();
   assert.equal(await page.locator('#artifact-deletion').isVisible(), false);
   await page.locator('#metadata-advanced summary').click();
   await page.locator('#metadata').fill('{invalid');
