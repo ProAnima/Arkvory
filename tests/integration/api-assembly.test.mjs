@@ -15,8 +15,11 @@ import {
   PostgresSecurityAudit,
   PostgresServices,
   PostgresStoragePolicy,
+  parseModuleSelections,
 } from '@proanima/arkvory-infrastructure';
 import { createServer } from '../../apps/api/dist/index.js';
+import { moduleInstallation } from '../module-fixtures.mjs';
+import { echoRoutesPackage } from '../module-route-fixtures.mjs';
 import { publish } from './backup-fixture.mjs';
 import { base, setup } from './fixture.mjs';
 
@@ -102,6 +105,9 @@ const landmarks = [
   '0 register',
   '0 register',
   '0 register',
+  // A module: its routes, then the scope of the ones that take a stream.
+  '0 GET|HEAD /api/ext/echo/v1/info/:word',
+  '0 register',
   '0 GET /api/v1/repositories/:repository/storage/policy',
   '0 GET /api/v1/repositories/:repository/storage/cleanup',
   '0 GET /api/v1/repositories/:repository/storage/placement',
@@ -118,10 +124,17 @@ const landmarks = [
   '2 POST /lfs/:repository/objects/batch',
   '3 GET|HEAD|PUT|DELETE /npm/:repository/*',
   '4 GET|HEAD|POST|PUT|PATCH|DELETE /v2/*',
+  '5 POST /api/ext/echo/v1/repositories/:repository/echo',
 ];
 
 test('routes, hooks and metrics are registered in one order, every time', async (t) => {
-  const f = await setup(t, { mirrors });
+  const host = await moduleInstallation(t);
+  await host.install(echoRoutesPackage(host.keys.module));
+  const f = await setup(t, {
+    mirrors,
+    installedModules: host.source(),
+    modules: parseModuleSelections({ format: 1, modules: { echo: { enabled: true } } }),
+  });
   await f.app.close();
   const { app, steps } = await assembled(() => createServer(f.config));
   try {
@@ -203,24 +216,33 @@ test('a round of maintenance keeps its order, and a failed policy does not stop 
   before(t, DiagnosticLogger, 'write', ({ code }) => {
     if (code === 'maintenance.unavailable') steps.push(code);
   });
-  // One policy is due in a repository that became a mirror: only the synchronization deletes there.
-  const { due } = PostgresStoragePolicy.prototype;
+  // Two policies are due, by a key that may clean both repositories. One of them became a mirror,
+  // and only the synchronization deletes there.
+  const { due, run } = PostgresStoragePolicy.prototype;
   const { principalForKey } = PostgresServices.prototype;
   t.after(() => {
-    PostgresStoragePolicy.prototype.due = due;
+    Object.assign(PostgresStoragePolicy.prototype, { due, run });
     PostgresServices.prototype.principalForKey = principalForKey;
   });
   PostgresStoragePolicy.prototype.due = () => {
     steps.push('due');
-    return Promise.resolve([{ repository: 'copies', authorizer_key_id: 'key', revision: '1' }]);
+    const policy = { authorizer_key_id: 'key', revision: '1' };
+    return Promise.resolve(['copies', 'releases'].map((repository) => ({ repository, ...policy })));
   };
   PostgresServices.prototype.principalForKey = (key) => {
     principals.push(key);
-    const repositories = ['copies'];
-    const permissions = ['read', 'write'];
-    return Promise.resolve({ id: 'policy', repositories, permissions, administrator: true });
+    const actions = ['storage.manage', 'artifact.delete'];
+    const bindings = ['copies', 'releases'].map((id) => ({
+      resource: { kind: 'repository', id },
+      actions,
+    }));
+    const managed = { account: 'policy', bindings };
+    return Promise.resolve({ id: 'policy', repositories: [], permissions: [], managed });
   };
-  before(t, PostgresStoragePolicy, 'run', () => steps.push('policy runs'));
+  PostgresStoragePolicy.prototype.run = ({ repository }) => {
+    steps.push(`${repository} cleaned`);
+    return Promise.resolve();
+  };
   before(t, PostgresStoragePolicy, 'monitor', (repository, _revision, code) => {
     steps.push(`${repository} ${code}`);
     owned = !steps.includes('stop owning');
@@ -249,10 +271,10 @@ test('a round of maintenance keeps its order, and a failed policy does not stop 
     };
     const after = ['journal', 'image uploads', 'staged files 86400'];
     assert.deepEqual(await round('staged files 86400'), [
-      ...['capacities', 'due', 'copies forbidden'],
+      ...['capacities', 'due', 'copies conflict', 'releases cleaned'],
       ...after,
     ]);
-    assert.deepEqual(principals, ['key']);
+    assert.deepEqual(principals, ['key', 'key']);
     await new Promise((resolve) => setTimeout(resolve, 100));
     fail = true;
     assert.deepEqual(await round('maintenance.unavailable'), [
@@ -266,10 +288,10 @@ test('a round of maintenance keeps its order, and a failed policy does not stop 
     await new Promise((resolve) => setTimeout(resolve, 100));
     maintain();
     steps.push('stop owning');
-    await eventually(() => steps.includes('copies forbidden'), steps.join(', '));
+    await eventually(() => steps.includes('copies conflict'), steps.join(', '));
     await new Promise((resolve) => setTimeout(resolve, 200));
     assert.deepEqual(
-      steps.filter((step) => after.includes(step)),
+      steps.filter((step) => ['releases cleaned', ...after].includes(step)),
       [],
     );
   } finally {

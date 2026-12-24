@@ -4,6 +4,7 @@
 // product: Docker, git-lfs and npm depend on every header and member of them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { request } from 'node:http';
 import { setTimeout as delay } from 'node:timers/promises';
 import { serviceActions } from '@proanima/arkvory-domain';
@@ -283,6 +284,12 @@ test('a stop, lost ownership and a full server come before the key', async (t) =
           assertRefused(response, area, 503, { ...failure, retry }, extra);
         });
       }
+    // A download link takes a place like a key does, so it cannot get past a full server.
+    const link = `${base}/artifacts/${randomUUID()}/content?token=dtl_${'A'.repeat(43)}`;
+    const response = await send(f.app, { url: link });
+    await t.test(`link: ${failure.message}`, () => {
+      assertRefused(response, areas.api, 503, { ...failure, retry: 2 }, extra);
+    });
   };
   await f.app.listen({ host: '127.0.0.1', port: 0 });
   // One request that never ends its body takes the only place.
@@ -359,4 +366,30 @@ test('a download link is asked for before the key and answers in its own words',
     assert.equal(elsewhere.statusCode, 401, name);
     assert.match(elsewhere.body, /Valid service key required/, name);
   }
+});
+
+test('a refused request is written down for the people of the repository it named', async (t) => {
+  const { f, admin } = await fixture(t);
+  const reader = await managedKey(f.app, admin, 'reader', serviceActions);
+  const url = `${base}/artifacts/${randomUUID()}`;
+  // Whoever is not of the repository leaves nothing there.
+  const stranger = await send(f.app, { url }, bearer('x'.repeat(43)));
+  assert.equal(stranger.statusCode, 401);
+  const refused = await send(f.app, { url }, reader);
+  assert.equal(refused.statusCode, 404, refused.body);
+  const events = async () => {
+    const response = await send(f.app, { url: `${base}/storage/events` }, reader);
+    assert.equal(response.statusCode, 200, response.body);
+    return response.json().items.filter(({ code }) => /not_found|unauthorized/.test(code));
+  };
+  // The server writes them once a second, beside its answers.
+  const deadline = Date.now() + 10_000;
+  while ((await events()).length === 0) {
+    assert.ok(Date.now() < deadline, 'no event');
+    await delay(100);
+  }
+  assert.deepEqual(
+    (await events()).map(({ code, details }) => [code, details.status, details.requestId]),
+    [['not_found', 404, refused.json().requestId]],
+  );
 });
