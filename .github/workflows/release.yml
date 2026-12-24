@@ -125,7 +125,7 @@ jobs:
         env:
           SEGMENT_DOWNLOAD_TIMEOUT_MINS: '2'
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get -o DPkg::Lock::Timeout=600 install -y rpm postgresql
+        run: node scripts/ci/apt-packages.mjs rpm postgresql
       # ADR 0099: the Windows installers are ProAnima Setup from the private proanima-brand, at
       # the commit deploy/proanima-setup.json pins. PROANIMA_BRAND_TOKEN reads that repository
       # only; without it the job fails, since an installer that was not built is not tested.
