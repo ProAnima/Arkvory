@@ -175,9 +175,8 @@ export function lowerCeiling(config, links, ownership) {
 
 /** What a gate prints: the rule, the place, the reason and the way out of a refusal. */
 export function describeCoupling(problem) {
-  const where = problem.line
-    ? `${problem.file}:${problem.line} -> ${problem.target}`
-    : problem.file;
+  const place = problem.line ? `${problem.file}:${problem.line}` : problem.file;
+  const where = problem.target ? `${place} -> ${problem.target}` : place;
   return [
     `${problem.code}: ${where}`,
     ...(problem.kind ? [`  owners:  ${problem.from} -> ${problem.to} (${problem.kind})`] : []),

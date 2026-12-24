@@ -1,6 +1,7 @@
 // docs/REPOSITORY_MAP.md, the first part of the map of the repository (ADR 0103): who owns what
 // and how far Core still depends on Registry. It is made of config/ownership.json and
 // config/coupling.json only, so it changes together with them and with nothing else.
+import { assemblyFile } from './assembly.mjs';
 import { KINDS } from './links.mjs';
 
 export const MAP = 'docs/REPOSITORY_MAP.md';
@@ -58,6 +59,17 @@ function folderLines(folders, owners) {
   return [...whole, ...shared];
 }
 
+function assemblyLines(assembly) {
+  const lines = Object.entries(assembly).map(
+    ([process, importer]) =>
+      `- ${code(assemblyFile(process))} импортирует только ${code(importer)}`,
+  );
+  if (!lines.length) return [];
+  const text =
+    'Файл сборки перечисляет приложения процесса: по одному входу на приложение, и больше в нём ничего нет. Его ссылки на приложения связями не считаются. Здесь все места, где такой файл разрешён, даже если его ещё нет.';
+  return [text, '', ...lines];
+}
+
 function linkSection({ ceiling, links }) {
   const files = new Map(Object.entries(links).map(([file, targets]) => [file, targets.length]));
   const targets = new Map();
@@ -88,7 +100,7 @@ function linkSection({ ceiling, links }) {
 
 /** The text of the page. Equal data gives equal bytes. */
 export function renderMap(ownership, coupling) {
-  const { owners, folders, exceptions, names, tables, sharedTables } = ownership;
+  const { owners, folders, exceptions, names, tables, sharedTables, assembly } = ownership;
   return [
     '# Карта репозитория',
     '',
@@ -125,6 +137,7 @@ export function renderMap(ownership, coupling) {
       ({ table: name, owners: list, reason }) => `- ${list.join(' и ')}: ${code(name)}. ${reason}`,
     ),
     '',
+    ...section('## Файлы сборки', assemblyLines(assembly)),
     ...linkSection(coupling),
   ].join('\n');
 }

@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { inspectAssembly, inspectAssemblyList } from './assembly.mjs';
 import { COUPLING, describeCoupling, inspectCoupling } from './coupling.mjs';
 import { findLinks } from './links.mjs';
 import { moduleGraph } from './module-graph.mjs';
@@ -55,18 +56,30 @@ export async function loadProduct(root) {
 
 /** Owners and links of a product; `links` is null when its owners cannot be told. */
 export function examineProduct({ config, files, sources, packages }) {
-  const graph = moduleGraph(sources, new Set(files), packages);
+  const paths = new Set(files);
+  const graph = moduleGraph(sources, paths, packages);
   const tables = createdTables(graph.modules);
   const declared = (file, name) => graph.modules.get(file)?.own.has(name) ?? false;
   const { problems, ownership } = readOwnership(config, { files, tables, declared });
-  const product = { config, ownership, problems, links: null, published: 0 };
+  const product = { config, ownership, problems, refusals: [], links: null };
   if (!ownership) return product;
-  const found = findLinks({ graph, ownership, tables, entries: new Set(packages.values()) });
+  const { assembly } = config;
+  const lists = inspectAssembly({ assembly, files: paths, sources, graph, ownership });
+  const { accepted } = lists;
+  const entries = new Set(packages.values());
+  const found = findLinks({ graph, ownership, tables, entries, accepted });
   return {
     ...product,
-    problems: [...problems, ...found.problems],
+    problems: [
+      ...problems,
+      ...inspectAssemblyList(assembly, paths),
+      ...lists.problems.map(describeCoupling),
+      ...found.problems,
+    ],
+    refusals: lists.problems,
     links: found.links,
     published: found.published,
+    assembled: found.assembled,
   };
 }
 
@@ -81,9 +94,10 @@ const readText = async (root, path) => {
 
 /** The check of the `policy` gate: an owner for everything, no new links, a map that is true. */
 export async function checkOwnership(root) {
-  const { config, ownership, problems, links, published } = examineProduct(await loadProduct(root));
+  const product = examineProduct(await loadProduct(root));
+  const { config, ownership, problems, links, published, assembled } = product;
   // Links are judged by owners, so while an owner is in doubt they would only be noise.
-  if (problems.length) return { problems, coupling: [], report: null };
+  if (problems.length) return { problems, coupling: product.refusals, report: null };
   const ceiling = JSON.parse(await readFile(resolve(root, COUPLING), 'utf8'));
   const coupling = inspectCoupling(ceiling, links, ownership);
   const stale =
@@ -93,6 +107,6 @@ export async function checkOwnership(root) {
   return {
     problems: [...coupling.map(describeCoupling), ...stale],
     coupling,
-    report: { ceiling: ceiling.ceiling, published },
+    report: { ceiling: ceiling.ceiling, published, assembled },
   };
 }

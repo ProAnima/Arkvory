@@ -70,6 +70,7 @@ const CONFIG = {
   sharedTables: [{ table: 'arkvory_uploads', owners: ['core', 'registry'], reason: 'Общая' }],
   wiring: ['apps/api/src/routes.ts'],
   releasedMigrations: ['apps/api/src/schema.ts'],
+  assembly: {},
 };
 
 /** The product with some files replaced or added; `null` takes a file away. */
@@ -146,6 +147,7 @@ test('a broken list of owners is reported alone', () => {
   refused(examine({}, { exceptions: [{ path: SERVICE, owner: 'core' }] }), /exceptions must list/);
   refused(examine({}, { folders: { 'apps/api': 'nobody' } }), /must name a known owner/);
   refused(examine({}, { wiring: undefined }), /wiring must list files/);
+  refused(examine({}, { assembly: undefined }), /assembly must name/);
 });
 
 test('every table has an owner, and its name is written in full', () => {
@@ -423,7 +425,7 @@ test('the gate compares the working tree with its lists and its map', async () =
     await put(MAP, renderMap(config, before));
     const passed = await checkOwnership(directory);
     assert.deepEqual(passed.problems, []);
-    assert.deepEqual(passed.report, { ceiling: before.ceiling, published: 1 });
+    assert.deepEqual(passed.report, { ceiling: before.ceiling, published: 1, assembled: [] });
     await put('apps/api/src/new-part.ts', '');
     assert.match((await checkOwnership(directory)).problems[0], /new-part\.ts: has no owner/);
   } finally {

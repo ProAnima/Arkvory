@@ -53,6 +53,16 @@
 - registry: `arkvory_annotations`, `arkvory_artifact_*`, `arkvory_asset_revisions`, `arkvory_assets`, `arkvory_attachment_*`, `arkvory_audit`, `arkvory_lfs_*`, `arkvory_mirror_*`, `arkvory_npm_*`, `arkvory_oci_*`, `arkvory_packages`, `arkvory_promotion_events`, `arkvory_promotions`, `arkvory_references`, `arkvory_storage_events`, `arkvory_storage_policies`, `arkvory_transfer_links`, `arkvory_tree_*`, `arkvory_webhook_state`
 - core и registry: `arkvory_uploads`. Строка — это и файл в хранилище, и сборка в репозитории. Разделять её ADR 0102 не требует
 
+## Файлы сборки
+
+Файл сборки перечисляет приложения процесса: по одному входу на приложение, и больше в нём ничего нет. Его ссылки на приложения связями не считаются. Здесь все места, где такой файл разрешён, даже если его ещё нет.
+
+- `apps/api/src/applications.ts` импортирует только `apps/api/src/server.ts`
+- `apps/worker/src/applications.ts` импортирует только `apps/worker/src/main.ts`
+- `apps/backup/src/applications.ts` импортирует только `apps/backup/src/main.ts`
+- `apps/cli/src/applications.ts` импортирует только `apps/cli/src/main.ts`
+- `apps/web/src/applications.ts` импортирует только `apps/web/src/console.ts`
+
 ## Связи ядра с Registry
 
 Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 275, файлов с ними 70. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.

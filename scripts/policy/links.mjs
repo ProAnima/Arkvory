@@ -43,11 +43,15 @@ function followUse(file, use, { graph, ownership, entries }) {
  * files of packages, `tables` the tables of the product. A public file lists what its package
  * offers, for every owner alike: its exports are counted apart in `published` and are no links.
  * They hide nothing, because an import through it is followed to the declaration.
+ *
+ * `accepted` are the assembly files that passed assembly.mjs: the applications they list are
+ * counted apart in `assembled`. A shared name such a file takes from an application stays a link.
  */
 export function findLinks(project) {
-  const { graph, ownership, tables, entries } = project;
+  const { graph, ownership, tables, entries, accepted } = project;
   const links = new Map();
   const published = new Set();
+  const assembled = new Set();
   const problems = [];
   const add = (link) => {
     const key = `${link.file} ${link.target}`;
@@ -61,9 +65,10 @@ export function findLinks(project) {
       const { problem, target, own, declared } = followUse(file, use, project);
       if (problem) problems.push(problem);
       if (!target) continue;
-      const assembled = ownership.isListed('wiring', file) ? 'wiring' : 'logic';
+      const code = ownership.isListed('wiring', file) ? 'wiring' : 'logic';
       if (use.passed && entries.has(file)) published.add(`${file} ${target}`);
-      else add({ file, line: use.line, target, kind: own ? 'types' : assembled, declared });
+      else if (!own && accepted.has(file)) assembled.add(`${file} ${target}`);
+      else add({ file, line: use.line, target, kind: own ? 'types' : code, declared });
     }
     const { used, problems: computed } = usedTables(file, module, tables);
     problems.push(...computed);
@@ -72,5 +77,10 @@ export function findLinks(project) {
       if (!ownership.tables.get(table)?.some((other) => ownership.allows(owner, other)))
         add({ file, line, target: table, kind });
   }
-  return { links: [...links.values()], published: published.size, problems };
+  return {
+    links: [...links.values()],
+    published: published.size,
+    assembled: [...assembled],
+    problems,
+  };
 }

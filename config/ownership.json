@@ -661,6 +661,13 @@
       "decision": "docs/adr/0102-platform-apps-repositories-versions.md"
     }
   ],
+  "assembly": {
+    "apps/api": "apps/api/src/server.ts",
+    "apps/worker": "apps/worker/src/main.ts",
+    "apps/backup": "apps/backup/src/main.ts",
+    "apps/cli": "apps/cli/src/main.ts",
+    "apps/web": "apps/web/src/console.ts"
+  },
   "wiring": [
     "apps/api/src/api-routes.ts",
     "apps/api/src/api-services.ts",

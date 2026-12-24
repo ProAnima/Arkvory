@@ -60,6 +60,10 @@ function shapeProblems(config) {
     'tables with table, owners and reason',
   );
   for (const field of FILE_LISTS) list(config[field], field, isText, 'files');
+  expect(
+    isRecord(config.assembly) && Object.values(config.assembly).every(isText),
+    'assembly must name, for a folder of apps/, the file that starts its applications',
+  );
   return problems;
 }
 
