@@ -58,10 +58,17 @@ export type BackupFailureCode = (typeof backupFailureCodes)[number];
 
 export class BackupFailure extends Error {
   readonly code: BackupFailureCode;
-  constructor(code: BackupFailureCode, message: string, options?: { cause?: unknown }) {
+  /** The tables that stopped the backup, by their names in the database. */
+  readonly tables: readonly string[];
+  constructor(
+    code: BackupFailureCode,
+    message: string,
+    options?: { cause?: unknown; tables?: readonly string[] },
+  ) {
     super(message, options);
     this.name = 'BackupFailure';
     this.code = code;
+    this.tables = options?.tables ?? [];
   }
 }
 

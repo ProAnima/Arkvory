@@ -5,6 +5,7 @@ import type { Cancellation } from '@proanima/arkvory-application';
 import {
   BackupTables,
   DiagnosticLogger,
+  backupFailureFields,
   failureCause,
   installCrashHandlers,
   parseLogLevel,
@@ -44,6 +45,8 @@ const hints: Partial<Record<BackupFailureCode, string>> = {
   unsafe_path: 'Keep the vault, the storage root and restore targets in separate directory trees.',
   target_not_empty: 'Restore writes only into an empty database and an empty storage directory.',
   schema_mismatch: 'Run migrate on the source, or restore with a release of the backup schema.',
+  unknown_table:
+    'The database has a table this release does not back up; unknownTables in the JSON line names it. Nothing was saved. Rename the table if it is yours: names that start with arkvory_ belong to Arkvory. Otherwise use the release that created it.',
   upgrade_required: 'Upgrade every API and maintenance process before the first capture.',
   busy: 'Another capture or offline maintenance is running; retry later.',
   barrier_timeout: 'A running cleanup did not finish its unlink in time; retry later.',
@@ -160,7 +163,7 @@ export async function runBackupCli(
       code: 'backup.failed',
       errorCode: failure.code,
       reason: redactDiagnostic(failure.message),
-      ...failureCause(failure.cause ?? failure),
+      ...backupFailureFields(failure),
     });
     const hint =
       failure.code === 'invalid_argument'

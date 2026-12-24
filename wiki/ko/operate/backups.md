@@ -394,20 +394,21 @@ Prometheus를 위해 API는 `arkvory_backup_last_success_timestamp_seconds`(가�
 
 ### 오류 코드 {#error-codes}
 
-| `errorCode`                                              | 종료 코드 | 해야 할 일                                                                                                              |
-| -------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `vault_missing`                                          | 3         | 디렉터리에 `vault.json`이 없습니다. 볼륨을 마운트하거나 `vault init`을 한 번 실행하세요                                 |
-| `vault_key_missing`                                      | 3         | vault가 암호화되어 있는데 키가 주어지지 않았습니다. `--key-file FILE` 또는 `ARKVORY_BACKUP_VAULT_KEY_FILE`을 사용하세요 |
-| `vault_key_invalid`                                      | 3         | 이 키로는 vault를 열 수 없습니다. 파일, vault, 또는 슬롯이 제거되었는지 확인하세요. 오타는 키의 체크섬으로 발견됩니다   |
-| `unsafe_path`                                            | 3         | 백업 보관소, 스토리지, 복원 대상을 서로 다른 디렉터리 트리에 두세요                                                     |
-| `target_not_empty`                                       | 3         | 복원은 빈 데이터베이스와 빈 디렉터리에만 씁니다                                                                         |
-| `schema_mismatch`                                        | 3         | 지점이 릴리스보다 새롭거나 지원되는 복원 범위보다 오래되었습니다. 다른 릴리스를 사용하세요                              |
-| `upgrade_required`                                       | 3         | 설치 환경의 모든 API 및 유지 관리 프로세스를 업데이트하세요                                                             |
-| `point_not_found`, `storage_mismatch`                    | 3         | 지점 ID가 잘못되었거나 `ARKVORY_DATA_DIR`이 이 설치 환경의 초기화된 스토리지 디렉터리가 아닙니다                        |
-| `integrity_mismatch`, `invalid_manifest`, `blob_missing` | 4         | 백업 보관소를 그대로 두세요. `verify --deep`을 실행하고 원인을 조사하세요                                               |
-| `busy`, `barrier_timeout`                                | 5         | 다른 작업이 실행 중입니다. 나중에 다시 시도하세요                                                                       |
-| `vault_full`, `storage_full`                             | 1         | 공간을 확보하세요. 이전 지점은 손상되지 않습니다                                                                        |
-| `attempts_exhausted`                                     | 3         | 이 요청이 5번의 시도를 모두 사용했습니다. 새 백업을 시작하세요                                                          |
+| `errorCode`                                              | 종료 코드 | 해야 할 일                                                                                                                                                                                                                                                           |
+| -------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vault_missing`                                          | 3         | 디렉터리에 `vault.json`이 없습니다. 볼륨을 마운트하거나 `vault init`을 한 번 실행하세요                                                                                                                                                                              |
+| `vault_key_missing`                                      | 3         | vault가 암호화되어 있는데 키가 주어지지 않았습니다. `--key-file FILE` 또는 `ARKVORY_BACKUP_VAULT_KEY_FILE`을 사용하세요                                                                                                                                              |
+| `vault_key_invalid`                                      | 3         | 이 키로는 vault를 열 수 없습니다. 파일, vault, 또는 슬롯이 제거되었는지 확인하세요. 오타는 키의 체크섬으로 발견됩니다                                                                                                                                                |
+| `unsafe_path`                                            | 3         | 백업 보관소, 스토리지, 복원 대상을 서로 다른 디렉터리 트리에 두세요                                                                                                                                                                                                  |
+| `target_not_empty`                                       | 3         | 복원은 빈 데이터베이스와 빈 디렉터리에만 씁니다                                                                                                                                                                                                                      |
+| `schema_mismatch`                                        | 3         | 지점이 릴리스보다 새롭거나 지원되는 복원 범위보다 오래되었습니다. 다른 릴리스를 사용하세요                                                                                                                                                                           |
+| `unknown_table`                                          | 3         | 데이터베이스에 이 릴리스가 백업하지 않는 테이블이 있어 아무것도 저장되지 않았습니다. `unknownTables`에 그 이름이 있습니다. 직접 만든 테이블이면 이름을 바꾸세요. `arkvory_`로 시작하는 이름은 Arkvory의 것입니다. 그렇지 않으면 그 테이블을 만든 릴리스를 사용하세요 |
+| `upgrade_required`                                       | 3         | 설치 환경의 모든 API 및 유지 관리 프로세스를 업데이트하세요                                                                                                                                                                                                          |
+| `point_not_found`, `storage_mismatch`                    | 3         | 지점 ID가 잘못되었거나 `ARKVORY_DATA_DIR`이 이 설치 환경의 초기화된 스토리지 디렉터리가 아닙니다                                                                                                                                                                     |
+| `integrity_mismatch`, `invalid_manifest`, `blob_missing` | 4         | 백업 보관소를 그대로 두세요. `verify --deep`을 실행하고 원인을 조사하세요                                                                                                                                                                                            |
+| `busy`, `barrier_timeout`                                | 5         | 다른 작업이 실행 중입니다. 나중에 다시 시도하세요                                                                                                                                                                                                                    |
+| `vault_full`, `storage_full`                             | 1         | 공간을 확보하세요. 이전 지점은 손상되지 않습니다                                                                                                                                                                                                                     |
+| `attempts_exhausted`                                     | 3         | 이 요청이 5번의 시도를 모두 사용했습니다. 새 백업을 시작하세요                                                                                                                                                                                                       |
 
 ## 제한 사항 {#limits}
 

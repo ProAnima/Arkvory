@@ -394,20 +394,21 @@ arkvoryctl backup status --json || echo "backup problem"
 
 ### 错误代码 {#error-codes}
 
-| `errorCode`                                              | 退出代码 | 处理方法                                                                                  |
-| -------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `vault_missing`                                          | 3        | 目录中没有 `vault.json`。请挂载卷，或运行一次 `vault init`                                |
-| `vault_key_missing`                                      | 3        | vault 已加密但没有提供密钥。使用 `--key-file FILE` 或 `ARKVORY_BACKUP_VAULT_KEY_FILE`     |
-| `vault_key_invalid`                                      | 3        | 该密钥无法打开这个 vault：请检查文件、vault，或槽位是否已被删除。笔误会被密钥的校验和发现 |
-| `unsafe_path`                                            | 3        | 请让备份存储、存储目录和恢复目标位于相互独立的目录树中                                    |
-| `target_not_empty`                                       | 3        | 恢复只会写入空数据库和空目录                                                              |
-| `schema_mismatch`                                        | 3        | 恢复点比发行版更新，或比受支持的恢复版本更旧。请使用其他发行版                            |
-| `upgrade_required`                                       | 3        | 请更新安装中的每个 API 和维护进程                                                         |
-| `point_not_found`、`storage_mismatch`                    | 3        | 恢复点 ID 有误，或 `ARKVORY_DATA_DIR` 不是该安装已初始化的存储目录                        |
-| `integrity_mismatch`、`invalid_manifest`、`blob_missing` | 4        | 保持备份存储不变。运行 `verify --deep` 并进行调查                                         |
-| `busy`、`barrier_timeout`                                | 5        | 另一项操作正在运行。请稍后重试                                                            |
-| `vault_full`、`storage_full`                             | 1        | 释放空间。之前的恢复点完好无损                                                            |
-| `attempts_exhausted`                                     | 3        | 此请求已用完 5 次尝试。请启动一次新的备份                                                 |
+| `errorCode`                                              | 退出代码 | 处理方法                                                                                                                                                                 |
+| -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vault_missing`                                          | 3        | 目录中没有 `vault.json`。请挂载卷，或运行一次 `vault init`                                                                                                               |
+| `vault_key_missing`                                      | 3        | vault 已加密但没有提供密钥。使用 `--key-file FILE` 或 `ARKVORY_BACKUP_VAULT_KEY_FILE`                                                                                    |
+| `vault_key_invalid`                                      | 3        | 该密钥无法打开这个 vault：请检查文件、vault，或槽位是否已被删除。笔误会被密钥的校验和发现                                                                                |
+| `unsafe_path`                                            | 3        | 请让备份存储、存储目录和恢复目标位于相互独立的目录树中                                                                                                                   |
+| `target_not_empty`                                       | 3        | 恢复只会写入空数据库和空目录                                                                                                                                             |
+| `schema_mismatch`                                        | 3        | 恢复点比发行版更新，或比受支持的恢复版本更旧。请使用其他发行版                                                                                                           |
+| `unknown_table`                                          | 3        | 数据库中有一个此版本不备份的表，没有保存任何内容。`unknownTables` 给出它的名称。如果这个表是您的，请重命名：以 `arkvory_` 开头的名称属于 Arkvory。否则请使用创建它的版本 |
+| `upgrade_required`                                       | 3        | 请更新安装中的每个 API 和维护进程                                                                                                                                        |
+| `point_not_found`、`storage_mismatch`                    | 3        | 恢复点 ID 有误，或 `ARKVORY_DATA_DIR` 不是该安装已初始化的存储目录                                                                                                       |
+| `integrity_mismatch`、`invalid_manifest`、`blob_missing` | 4        | 保持备份存储不变。运行 `verify --deep` 并进行调查                                                                                                                        |
+| `busy`、`barrier_timeout`                                | 5        | 另一项操作正在运行。请稍后重试                                                                                                                                           |
+| `vault_full`、`storage_full`                             | 1        | 释放空间。之前的恢复点完好无损                                                                                                                                           |
+| `attempts_exhausted`                                     | 3        | 此请求已用完 5 次尝试。请启动一次新的备份                                                                                                                                |
 
 ## 限制 {#limits}
 

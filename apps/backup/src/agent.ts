@@ -25,8 +25,8 @@ import {
   PostgresVaultLock,
   SCHEMA_VERSION,
   appliedSchemaVersion,
+  backupFailureFields,
   backupPool,
-  failureCause,
   redactDiagnostic,
 } from '@proanima/arkvory-infrastructure';
 import type {
@@ -89,12 +89,6 @@ function captureRunner(vault: FileVault, options: AgentOptions): CaptureRunner {
   };
 }
 
-/** Identifiers of the underlying error (name, errno, sqlstate), never its message. */
-function causeOf(error: unknown) {
-  const failure = backupFailureOf(error);
-  return failureCause(failure.cause ?? failure);
-}
-
 function eventRecord(event: AgentEvent): DiagnosticRecord {
   const base = { component: 'backup' as const, level: 'info' as const };
   switch (event.code) {
@@ -117,7 +111,7 @@ function eventRecord(event: AgentEvent): DiagnosticRecord {
         jobId: event.id,
         kind: event.kind,
         errorCode: event.errorCode,
-        ...(event.cause === undefined ? {} : causeOf(event.cause)),
+        ...(event.cause === undefined ? {} : backupFailureFields(backupFailureOf(event.cause))),
       };
     case 'schedule.due':
       return {
@@ -265,7 +259,7 @@ function failed(logger: Logger, probe: VaultProbe, error: unknown): void {
     code: 'backup.agent.failed',
     errorCode: failure.code,
     reason: redactDiagnostic(failure.message),
-    ...failureCause(failure.cause ?? failure),
+    ...backupFailureFields(failure),
   });
 }
 

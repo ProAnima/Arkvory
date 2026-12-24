@@ -203,7 +203,7 @@ npm run backup -- restore --vault /mnt/backup/arkvory --point <id> --storage /sr
 
 После восстановления (нормализация 1): незавершённые загрузки отменены, их задачи завершены `failed/conflict`, незавершённые продвижения удалены; сессии не перенесены; персональные токены отозваны; сервисные ключи `revoked` — выпустите новые; политики физической очистки и retention выключены — включите осознанно. Пользователи, группы и права сохранены вместе с паролями на момент T (пароль, изменённый после T, снова действует: сбросьте пароли по своей политике). Отчёт (`--report`, строка `backup.restore.completed`) содержит только ID и счётчики.
 
-**Журнал и коды выхода.** Каждая строка stdout — JSON (`component: backup`): `backup.phase` (`barrier → pins → tables → blobs → manifest → commit → done`), `backup.capture.completed`, `backup.point`, `backup.verify.point`/`backup.verify.problem`, `backup.restore.phase`/`planned`/`completed`, при ошибке `backup.failed` с `errorCode` и одной подсказкой в stderr. Пути, URL и секреты не пишутся.
+**Журнал и коды выхода.** Каждая строка stdout — JSON (`component: backup`): `backup.phase` (`barrier → pins → tables → blobs → manifest → commit → done`), `backup.capture.completed`, `backup.point`, `backup.verify.point`/`backup.verify.problem`, `backup.restore.phase`/`planned`/`completed`, при ошибке `backup.failed` с `errorCode` и одной подсказкой в stderr. Пути, URL и секреты не пишутся. При `unknown_table` имена таблиц, которых нет в списках выпуска, стоят в `unknownTables` (до десяти, только строчный `arkvory_…`): в `reason` их скрывает фильтр, потому что так же начинаются ключи.
 
 | Код | Значение                                                                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------- |
@@ -291,7 +291,7 @@ $root = 'C:\ProgramData\ProAnima\Arkvory'
 | `verify_failed`        | critical | Точка не прошла проверку: vault не менять, разобрать причину                |
 | `never_deep_verified`  | warning  | Нет глубокой проверки 8 дней: проверить работу агента                       |
 
-**Журнал агента** (`component: backup`): `backup.agent.started|standby|lease_acquired|lease_lost|stopped|failed`, `backup.request.started|done|failed|requeued` (`jobId`, `kind`, `errorCode`), `backup.schedule.due`, `backup.phase`, `backup.retention.applied` (`forgotten`, `blobs`, `freedBytes`), `backup.catalog.reconciled`. Путей, URL и секретов нет.
+**Журнал агента** (`component: backup`): `backup.agent.started|standby|lease_acquired|lease_lost|stopped|failed`, `backup.request.started|done|failed|requeued` (`jobId`, `kind`, `errorCode`, при `unknown_table` ещё `unknownTables`), `backup.schedule.due`, `backup.phase`, `backup.retention.applied` (`forgotten`, `blobs`, `freedBytes`), `backup.catalog.reconciled`. Путей, URL и секретов нет.
 
 **Метрики и оповещения.** `GET /health/metrics` API (данные из БД, кэш 5 с): `arkvory_backup_last_success_timestamp_seconds` (T новейшей точки), `arkvory_backup_agent_last_seen_timestamp_seconds`, `arkvory_backup_warnings{code}` (1 — активно). Правила `ArkvoryBackupStale`, `ArkvoryBackupAgentOffline`, `ArkvoryBackupWarning` — в [deploy/monitoring/arkvory-alerts.yml](../deploy/monitoring/arkvory-alerts.yml).
 

@@ -290,8 +290,11 @@ test('arkvory-backup commits no point while a table is in no list', async (t) =>
   await f.catalog.pool.query('CREATE TABLE arkvory_oci_later(id integer)');
   const refused = await runBackup(['capture', '--vault', vault], sourceEnv(f));
   assert.equal(refused.code, 3, refused.stdout);
-  assert.equal(record(refused, 'backup.failed').errorCode, 'unknown_table');
-  // The names are in the error itself: whoever added the tables reads which ones to list.
+  const failed = record(refused, 'backup.failed');
+  assert.equal(failed.errorCode, 'unknown_table');
+  // Whoever added the tables reads in the log which ones stopped the backup.
+  assert.equal(failed.unknownTables, 'arkvory_oci_later, arkvory_zz_later');
+  assert.match(refused.stderr, /unknownTables/);
   await assert.rejects(new PostgresSnapshotSource(f.catalog.pool).open(never), {
     code: 'unknown_table',
     message: 'Unregistered table: arkvory_oci_later, arkvory_zz_later',

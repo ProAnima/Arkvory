@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { ArkvoryError } from '@proanima/arkvory-domain';
+import { ArkvoryError, BackupFailure } from '@proanima/arkvory-domain';
 import {
   AdmissionQueue,
+  backupFailureFields,
   classifyFailure,
   failureCause,
   redactDiagnostic,
@@ -79,6 +80,21 @@ test('startup reasons keep validation text but never URLs, credentials or librar
   assert.doesNotMatch(redacted, /TopSecret|hunter2|abc|db\.internal/);
   assert.doesNotMatch(redactDiagnostic('arkvory_' + 'k'.repeat(40)), /k{8}/);
   assert.ok(redactDiagnostic('x'.repeat(1000)).length <= 240);
+});
+
+test('a backup names the tables that stopped it, and nothing that is not a table', () => {
+  const stopped = (tables) =>
+    backupFailureFields(new BackupFailure('unknown_table', 'Unregistered table', { tables }))
+      .unknownTables;
+  assert.equal(stopped(['arkvory_a', 'arkvory_x_scan__runs']), 'arkvory_a, arkvory_x_scan__runs');
+  assert.equal(stopped([]), undefined);
+  // A key starts like a table; so may a name somebody else gave to a table.
+  const key = 'arkvory_0b9f2c1e-7d55-4c0e-9f43-1a2b3c4d5e6f.' + 'k'.repeat(43);
+  for (const name of [key, 'arkvory_a\nb', 'arkvory_A', 'arkvory_', 'users', 'arkvory_a, b'])
+    assert.equal(stopped(['arkvory_a', name]), 'arkvory_a, <redacted>', name);
+  const many = Array.from({ length: 12 }, (_, index) => `arkvory_t${index}`);
+  assert.match(stopped(many), /arkvory_t9 and 2 more$/);
+  assert.ok(stopped(many.map((name) => name.padEnd(63, 'x'))).length < 700);
 });
 
 async function errorServer(t) {

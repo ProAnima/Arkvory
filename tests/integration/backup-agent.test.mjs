@@ -207,6 +207,25 @@ test('run-now is idempotent per key and the agent reports progress, points and v
   }
 });
 
+test('the log of the agent names the table that stopped a backup', async (t) => {
+  const f = await setup(t);
+  const { path: vault } = await newVault(t);
+  await publish(f);
+  await f.catalog.pool.query('CREATE TABLE arkvory_zz_later(id integer)');
+  await api(f, 'POST', '/runs', { key: 'refused' });
+  const agent = startAgent(f, vault);
+  try {
+    await eventually(() => agent.has('backup.request.failed'), 'the refused capture');
+  } finally {
+    await agent.stop();
+  }
+  const failed = agent.records.find((record) => record.code === 'backup.request.failed');
+  assert.deepEqual(
+    [failed.kind, failed.errorCode, failed.unknownTables],
+    ['capture', 'unknown_table', 'arkvory_zz_later'],
+  );
+});
+
 test('retention apply forgets points outside the policy and prunes only unreferenced content', async (t) => {
   const f = await setup(t);
   const { path: vault } = await newVault(t);

@@ -86,7 +86,9 @@ export class PostgresTableSnapshots implements SnapshotSource {
       const present = await client.query<{ name: string }>(presentTablesQuery);
       const unknown = this.tables.unregisteredTables(present.rows.map((table) => table.name));
       if (unknown.length)
-        throw new BackupFailure('unknown_table', `Unregistered table: ${unknown.join(', ')}`);
+        throw new BackupFailure('unknown_table', `Unregistered table: ${unknown.join(', ')}`, {
+          tables: unknown,
+        });
       return new PostgresSnapshot(client, this.tables, this.options, lost, {
         takenAt: row.taken_at.toISOString(),
         exportedId: row.exported,

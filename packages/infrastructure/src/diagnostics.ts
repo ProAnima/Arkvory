@@ -99,6 +99,8 @@ export interface DiagnosticFields {
   copied?: number;
   reused?: number;
   tables?: number;
+  /** Tables of the database this release does not back up: checked names, see `backupFailureFields`. */
+  unknownTables?: string;
   rows?: number;
   contentBytes?: string;
   problems?: number;

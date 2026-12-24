@@ -104,6 +104,7 @@ export type { FileVaultOptions } from './file-vault.js';
 export { canonicalPath, containsPath, requireSeparateTrees } from './vault-paths.js';
 export { MINIMUM_RESTORE_SCHEMA, presentTablesQuery } from './backup-tables.js';
 export { BackupTables } from './backup-parts.js';
+export { backupFailureFields } from './backup-failure-fields.js';
 export type { BackupPart } from './backup-parts.js';
 export { registryBackup } from './registry-backup.js';
 export {
