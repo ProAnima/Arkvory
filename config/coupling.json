@@ -1,5 +1,5 @@
 {
-  "ceiling": { "types": 9, "wiring": 74, "logic": 57, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 9, "wiring": 74, "logic": 57, "tables": 8, "migrations": 12 },
   "links": {
     "apps/api/src/config.ts": [
       "packages/application/src/mirror-status.ts#MirrorConfiguration",
@@ -145,42 +145,6 @@
     ],
     "packages/extension-testkit/src/upload-read.ts": [
       "packages/extension-api/src/catalog-read.ts#AccessScope"
-    ],
-    "packages/infrastructure/src/backup-normalize.ts": [
-      "arkvory_promotions",
-      "arkvory_storage_policies"
-    ],
-    "packages/infrastructure/src/backup-tables.ts": [
-      "arkvory_annotations",
-      "arkvory_artifact_deletions",
-      "arkvory_artifact_stages",
-      "arkvory_asset_revisions",
-      "arkvory_assets",
-      "arkvory_attachment_revisions",
-      "arkvory_attachment_targets",
-      "arkvory_audit",
-      "arkvory_lfs_locks",
-      "arkvory_lfs_objects",
-      "arkvory_mirror_adoptions",
-      "arkvory_mirror_conflicts",
-      "arkvory_mirror_state",
-      "arkvory_npm_tags",
-      "arkvory_npm_versions",
-      "arkvory_oci_blobs",
-      "arkvory_oci_manifests",
-      "arkvory_oci_references",
-      "arkvory_oci_tags",
-      "arkvory_oci_uploads",
-      "arkvory_packages",
-      "arkvory_promotion_events",
-      "arkvory_promotions",
-      "arkvory_references",
-      "arkvory_storage_events",
-      "arkvory_storage_policies",
-      "arkvory_transfer_links",
-      "arkvory_tree_entries",
-      "arkvory_tree_indexes",
-      "arkvory_webhook_state"
     ],
     "packages/infrastructure/src/base-migrations.ts": [
       "arkvory_annotations",
