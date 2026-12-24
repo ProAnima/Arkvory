@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { openAsBlob } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -178,7 +179,7 @@ const outcomes = {
   'upload a.bin --label y': `4 http_error; ${upload(['y'])}; leaves a.bin.arkvory-upload.json`,
   'upload a.bin --label y --file annotations.json --state s.json': `4 http_error; ${upload(['x'], { k: 'v' })}; leaves s.json`,
   'upload a.bin --state a.bin': '2 invalid_state_path',
-  'upload missing.bin': '7 local_or_protocol_error',
+  'upload missing.bin': '7 file_not_found',
   'put a.bin': '2 unexpected_argument',
   'put a.bin builds/a.bin': `4 http_error; GET repositories/releases/asset?path=builds%2Fa.bin; ${upload()}; leaves a.bin.arkvory-upload.json`,
   'put a.bin b --label y': `4 http_error; GET repositories/releases/asset?path=b; ${upload(['y'])}; leaves a.bin.arkvory-upload.json`,
@@ -210,11 +211,25 @@ const outcomes = {
   'list doctor': '2 unexpected_argument',
 };
 
+/** Whether this Node says that a file to upload is missing: the one of the release does. */
+async function namesMissingFile() {
+  try {
+    await openAsBlob(join(tmpdir(), 'arkvory-no-such-file'));
+  } catch (error) {
+    return error.code === 'ENOENT';
+  }
+  throw new Error('A missing file was opened');
+}
+
 test('which rule takes a line, what it asks and what it refuses', async (t) => {
   const run = await lines(t);
   const actual = {};
   for (const line of Object.keys(outcomes)) actual[line] = await run(line);
-  assert.deepEqual(actual, outcomes);
+  // An older Node 24, older than package.json asks for, gives openAsBlob an error without a cause.
+  const older = (await namesMissingFile())
+    ? {}
+    : { 'upload missing.bin': '7 local_or_protocol_error' };
+  assert.deepEqual(actual, { ...outcomes, ...older });
 });
 
 test('settings are checked in one order, all before the first request', async (t) => {
