@@ -13,7 +13,7 @@ import {
   PostgresOnlineCleanup,
   PostgresContentPins,
 } from '@proanima/arkvory-infrastructure';
-import { setup, create, base } from './fixture.mjs';
+import { setup, create, base, withoutServerCleanup } from './fixture.mjs';
 import { validateResponse } from '../api-schema.mjs';
 
 async function manager(f) {
@@ -46,26 +46,26 @@ async function published(f, bytes = Buffer.from(randomUUID())) {
   return id;
 }
 async function enable(f, client, changes = {}) {
-  const state = await client.cleanup('releases');
-  await client.configureCleanup('releases', state.revision, {
-    ...defaultCleanupPolicy,
-    enabled: true,
-    graceHours: 0,
-    delayMilliseconds: 0,
-    intervalSeconds: 86400,
-    ...changes,
+  // A saved policy is due at once: put it off before the server's timer sees it.
+  await withoutServerCleanup(f, async (pool) => {
+    const state = await client.cleanup('releases');
+    await client.configureCleanup('releases', state.revision, {
+      ...defaultCleanupPolicy,
+      enabled: true,
+      graceHours: 0,
+      delayMilliseconds: 0,
+      intervalSeconds: 86400,
+      ...changes,
+    });
+    await pool.query("UPDATE arkvory_cleanup_settings SET next_run_at=now()+interval '1 day'");
   });
-  // Keep the automatic timer away while exercising the same collector deterministically.
-  await f.catalog.pool.query(
-    "UPDATE arkvory_cleanup_settings SET next_run_at=now()+interval '1 day'",
-  );
 }
 async function sweep(f, blobs = new LocalBlobStore(f.directory), active = () => true) {
-  await f.catalog.pool.query(
-    'UPDATE arkvory_cleanup_settings SET next_run_at=now(),last_run_at=NULL',
-  );
-  await f.catalog.pool.query("UPDATE arkvory_uploads SET gc_checked_at='1970-01-01'");
-  await new PostgresOnlineCleanup(f.catalog.pool, blobs).tick(active);
+  await withoutServerCleanup(f, async (pool) => {
+    await pool.query('UPDATE arkvory_cleanup_settings SET next_run_at=now(),last_run_at=NULL');
+    await pool.query("UPDATE arkvory_uploads SET gc_checked_at='1970-01-01'");
+    await new PostgresOnlineCleanup(pool, blobs).tick(active);
+  });
 }
 async function row(f, id) {
   return (await f.catalog.pool.query('SELECT * FROM arkvory_uploads WHERE id=$1', [id])).rows[0];

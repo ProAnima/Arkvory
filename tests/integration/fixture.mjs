@@ -77,6 +77,22 @@ export async function setup(t, overrides = {}, lifecycle = {}) {
   };
 }
 
+/**
+ * Work the server's own cleanup keeps out of. It collects by a timer every five seconds, and one
+ * collector works at a time: the one whose session holds this lock. `work` gets a pool of one
+ * session that has it already, so a round of the server that is under way ends first and no other
+ * starts in between. A collector run with this pool takes the same lock again and ends the session.
+ */
+export async function withoutServerCleanup(f, work) {
+  const pool = new Pool({ connectionString: f.config.databaseUrl, max: 1 });
+  try {
+    await pool.query('SELECT pg_advisory_lock(18471,16)');
+    await work(pool);
+  } finally {
+    await pool.end();
+  }
+}
+
 export const descriptor = (data) => ({
   name: 'artifact.upack',
   size: String(data.length),

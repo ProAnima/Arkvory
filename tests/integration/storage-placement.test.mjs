@@ -26,7 +26,7 @@ import {
 import { agentConfig, openVault, runAgent } from '../../apps/backup/dist/index.js';
 import { removeTestDirectory } from '../helpers.mjs';
 import { initializeVolume } from '../../apps/deploy/dist/storage-volume.js';
-import { setup, base, descriptor } from './fixture.mjs';
+import { setup, base, descriptor, withoutServerCleanup } from './fixture.mjs';
 import {
   capture,
   newVault,
@@ -327,23 +327,32 @@ test('cleanup removes content and parts in the storage that holds each, across v
   await f.catalog.pool.query("UPDATE arkvory_uploads SET storage_backend='volume-2' WHERE id=$1", [
     other.id,
   ]);
-  await new PostgresCleanupSettings(f.catalog.pool).save(
-    { principal: { id: 'test' }, repository: 'releases', actions: ['storage.manage'] },
-    0,
-    { enabled: true, graceHours: 0, batchSize: 100, intervalSeconds: 86400, delayMilliseconds: 0 },
-  );
+  // A saved policy is due at once: put it off before the server's timer sees it.
+  await withoutServerCleanup(f, async (pool) => {
+    await new PostgresCleanupSettings(pool).save(
+      { principal: { id: 'test' }, repository: 'releases', actions: ['storage.manage'] },
+      0,
+      {
+        enabled: true,
+        graceHours: 0,
+        batchSize: 100,
+        intervalSeconds: 86400,
+        delayMilliseconds: 0,
+      },
+    );
+    await pool.query("UPDATE arkvory_cleanup_settings SET next_run_at=now()+interval '1 day'");
+  });
   await f.catalog.pool.query(
     "UPDATE arkvory_uploads SET status='cancelled',cancelled_at=now()-interval '1 hour' WHERE id=$1",
     [other.id],
   );
   await writeFile(join(second, 'blobs', other.id), bytes);
-  const sweep = async (blobs) => {
-    await f.catalog.pool.query(
-      'UPDATE arkvory_cleanup_settings SET next_run_at=now(),last_run_at=NULL',
-    );
-    await f.catalog.pool.query("UPDATE arkvory_uploads SET gc_checked_at='1970-01-01'");
-    await new PostgresOnlineCleanup(f.catalog.pool, blobs).tick(() => true);
-  };
+  const sweep = (blobs) =>
+    withoutServerCleanup(f, async (pool) => {
+      await pool.query('UPDATE arkvory_cleanup_settings SET next_run_at=now(),last_run_at=NULL');
+      await pool.query("UPDATE arkvory_uploads SET gc_checked_at='1970-01-01'");
+      await new PostgresOnlineCleanup(pool, blobs).tick(() => true);
+    });
   storages.mark('volume-2', 'probe_failed');
   await sweep(storages);
   assert.equal(await exists(join(second, 'blobs', other.id)), true);
