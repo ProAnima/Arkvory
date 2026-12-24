@@ -1,5 +1,7 @@
 import test from 'node:test';
+import assert from 'node:assert/strict';
 import {
+  EXTENSION_API_VERSION,
   HOST_SERVICES,
   MODULE_KINDS,
   MODULE_ROLES,
@@ -11,6 +13,7 @@ import {
   PROVIDED_HOST_SERVICES,
   builtinModules,
   parseModuleSelections,
+  planBuiltinModules,
 } from '../packages/infrastructure/dist/index.js';
 import { planApiModules } from '../apps/api/dist/modules.js';
 import { assertBaseline } from './baseline.mjs';
@@ -62,4 +65,38 @@ test('modules and extension points of the free core, and what is left without a 
   }
   for (const name of HOST_SERVICES) lines[`host service ${name}`] = serviceLine(name);
   await assertBaseline('modules', lines, 'tests/module-baseline.test.mjs');
+});
+
+/** Choices of an operator that existing installations have, besides none at all. */
+const CHOICES = {
+  'as released': {},
+  'without npm': { npm: { enabled: false } },
+  'with a second storage volume': {
+    'local-storage': {
+      enabled: true,
+      config: { instances: { 'volume-2': { directory: '/srv/arkvory-2' } } },
+    },
+  },
+};
+
+/**
+ * The processes of an installation compare the compatibility fingerprint, and the database keeps
+ * the one of the last writer: a new value stops a worker or a gateway of the release before. The
+ * list above does not show it, because a fingerprint also depends on the source and the settings
+ * of a module and on the way the digest is made.
+ */
+test('the fingerprint of the built-in plan, which running installations have recorded', async () => {
+  const lines = {};
+  for (const [name, modules] of Object.entries(CHOICES)) {
+    const selections = parseModuleSelections({ format: 1, modules });
+    const { plan } = planApiModules('api', '1.0.0', selections);
+    lines[`compatibility fingerprint ${name}`] = plan.compatibilityFingerprint;
+    // The worker and the backup agent plan without the API process.
+    const other = planBuiltinModules('1.0.0', selections).plan;
+    assert.equal(other.compatibilityFingerprint, plan.compatibilityFingerprint, name);
+  }
+  // It names every version, so a new version of the extension API is a new line here.
+  lines[`whole fingerprint of release 1.0.0 with extension API ${EXTENSION_API_VERSION}`] =
+    planApiModules('api', '1.0.0').plan.fingerprint;
+  await assertBaseline('module-plan', lines, 'tests/module-baseline.test.mjs');
 });

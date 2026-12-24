@@ -1,0 +1,6 @@
+{
+  "compatibility fingerprint as released": "b03e147e8f430bc60c93031169e4ffb87097839f3072817ee4be3a73715baeec",
+  "compatibility fingerprint with a second storage volume": "de8bf9b430e220cee31bbed64da62dfe9e2c3af71a3d539698d230d72c40c6ba",
+  "compatibility fingerprint without npm": "70a93d9ddb57e5af213cd0371ea99d60608d3c0a2e1e10be87cbc35c3127c4e9",
+  "whole fingerprint of release 1.0.0 with extension API 0.13.0": "678363bd5acb15460fd307107f53cb1e57fd934b78530805ee51e629c7b64240"
+}
