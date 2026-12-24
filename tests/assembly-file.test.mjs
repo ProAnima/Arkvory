@@ -395,40 +395,27 @@ test('one entrance of Registry in the real product adds no link, and nothing hid
   const product = await loadProduct(root);
   const ceiling = JSON.parse(await readFile(join(root, COUPLING), 'utf8'));
   const entrance = 'apps/api/src/registry-application.ts';
-  const port = 'apps/api/src/application.ts';
   const routes = 'apps/api/src/api-routes.ts';
-  const config = structuredClone(product.config);
-  config.folders['apps/api/src'].core.push('application.ts', 'applications.ts');
-  config.folders['apps/api/src'].registry.push('registry-application.ts');
   const inspect = (changes) => {
     const sources = new Map([...product.sources, ...Object.entries(changes)]);
-    const files = [...new Set([...product.files, ...sources.keys()])];
-    const { problems, links, assembled, ownership } = examineProduct({
-      ...product,
-      config,
-      files,
-      sources,
-    });
+    const { problems, links, assembled, ownership } = examineProduct({ ...product, sources });
     return { problems, assembled, links, found: inspectCoupling(ceiling, links, ownership) };
   };
-  const start = product.sources.get(START);
-  const honest = {
-    [port]: 'export interface ApiApplication { readonly id: string }',
-    [entrance]: `import { registerOciRoutes } from './oci-routes.js';
-export const registry = { id: 'registry', routes: [registerOciRoutes] };`,
-    [FILE]: HONEST,
-    [START]: `import { applications } from './applications.js';\n${start}`,
-  };
-  const before = examineProduct(product);
-  const { problems, assembled, links, found } = inspect(honest);
+  // The API as it is, and the same API with an empty list.
+  assert.equal(product.sources.get(FILE), HONEST);
+  const without = inspect({ [FILE]: `${TYPE}\n\n${list('')}` });
+  assert.deepEqual(without.problems, []);
+  const { problems, assembled, links, found } = inspect({});
   assert.deepEqual(problems, []);
   assert.deepEqual(found, [], 'the entrance itself is no new link');
-  // Beside the entrances the product has already, such as the one of the worker, only this one.
-  assert.deepEqual(assembled, [...before.assembled, `${FILE} ${entrance}#registry`]);
-  assert.equal(links.length, before.links.length);
+  // Beside the entrances of the other processes, such as the one of the worker, only this one.
+  assert.deepEqual(
+    assembled.toSorted(),
+    [...without.assembled, `${FILE} ${entrance}#registry`].toSorted(),
+  );
+  assert.equal(links.length, without.links.length);
   // The same entrance taken by any other file of Core is a new link.
   const direct = inspect({
-    ...honest,
     [routes]: `import { registry } from './registry-application.js';\n${product.sources.get(routes)}`,
   });
   assert.deepEqual(
@@ -437,7 +424,6 @@ export const registry = { id: 'registry', routes: [registerOciRoutes] };`,
   );
   // Parts of Registry collected in the assembly file and taken from there are refused.
   const hidden = inspect({
-    ...honest,
     [FILE]: `${HONEST}export { registerOciRoutes } from './oci-routes.js';`,
     [routes]: `import { registerOciRoutes as hidden } from './applications.js';\n${product.sources.get(routes)}`,
   });
