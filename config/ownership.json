@@ -242,6 +242,8 @@
     "apps/worker": "core",
     "apps/worker/src": {
       "core": [
+        "application.ts",
+        "applications.ts",
         "completion.ts",
         "confine.ts",
         "event-*",
@@ -256,7 +258,7 @@
         "scrub*",
         "storage-*"
       ],
-      "registry": ["mirror-*", "tree-*", "webhook-*"]
+      "registry": ["mirror-*", "registry-application.ts", "tree-*", "webhook-*"]
     },
     "packages/application": "core",
     "packages/application/src": {

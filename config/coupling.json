@@ -1,5 +1,5 @@
 {
-  "ceiling": { "types": 10, "wiring": 147, "logic": 66, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 10, "wiring": 137, "logic": 66, "tables": 40, "migrations": 12 },
   "links": {
     "apps/api/src/api-routes.ts": [
       "apps/api/src/artifact-routes.ts#registerArtifactRoutes",
@@ -154,18 +154,6 @@
     "apps/web/src/messages-ru.ts": [
       "apps/web/src/mirror-messages.ts#mirrorRussian",
       "apps/web/src/promotion-messages.ts#promotionRussian"
-    ],
-    "apps/worker/src/main.ts": [
-      "apps/worker/src/mirror-loop.ts#runMirrors",
-      "apps/worker/src/tree-loop.ts#runTreeIndexing",
-      "apps/worker/src/webhook-loop.ts#runWebhooks",
-      "packages/infrastructure/src/mirror-config.ts#readMirrorSettings",
-      "packages/infrastructure/src/mirror-config.ts#trustMirrorCertificates",
-      "packages/infrastructure/src/module-catalog-source.ts#moduleCatalogSource",
-      "packages/infrastructure/src/webhook-config.ts#parseAllowedNetworks",
-      "packages/infrastructure/src/webhook-config.ts#readWebhookCertificates",
-      "packages/infrastructure/src/webhook-config.ts#readWebhookSettings",
-      "packages/infrastructure/src/webhook-egress.ts#createEgressPolicy"
     ],
     "packages/application/src/api-visibility.ts": [
       "packages/application/src/repositories.ts#repositoryCard"
