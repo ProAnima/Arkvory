@@ -1,5 +1,5 @@
 {
-  "ceiling": { "types": 10, "wiring": 137, "logic": 66, "tables": 40, "migrations": 12 },
+  "ceiling": { "types": 10, "wiring": 121, "logic": 66, "tables": 40, "migrations": 12 },
   "links": {
     "apps/api/src/api-routes.ts": [
       "apps/api/src/artifact-routes.ts#registerArtifactRoutes",
@@ -88,28 +88,8 @@
     "apps/api/src/server.ts": ["apps/api/src/storage-maintenance.ts#maintainStorage"],
     "apps/api/src/topology-routes.ts": ["packages/application/src/mirror-status.ts#MirrorStatus"],
     "apps/api/src/upload-response.ts": ["packages/domain/src/artifact.ts#Upload"],
-    "apps/cli/src/commands.ts": [
-      "apps/cli/src/download.ts#download",
-      "apps/cli/src/path-transfer.ts#getFromPath",
-      "apps/cli/src/path-transfer.ts#putToPath",
-      "apps/cli/src/promotion-commands.ts#isPromotionCommand",
-      "apps/cli/src/promotion-commands.ts#promotionCommand",
-      "apps/cli/src/publish-package.ts#publishPackage",
-      "apps/cli/src/tree/tree-command.ts#treeCommand",
-      "apps/cli/src/upload.ts#upload",
-      "packages/contracts/src/attachments.ts#readAttachmentRevision",
-      "packages/contracts/src/responses.ts#readAnnotations",
-      "packages/sdk/src/repository-client.ts#RepositoryClient"
-    ],
     "apps/cli/src/explanations.ts": ["apps/cli/src/tree-explanations.ts#treeExplanations"],
     "apps/cli/src/mcp/context.ts": ["packages/sdk/src/promotions-api.ts#PromotionsApi"],
-    "apps/cli/src/mcp/server.ts": [
-      "apps/cli/src/mcp/catalog-tools.ts#registerArtifactTools",
-      "apps/cli/src/mcp/catalog-tools.ts#registerDiscoveryTools",
-      "apps/cli/src/mcp/download-tool.ts#registerDownloadTool",
-      "apps/cli/src/mcp/stage-tools.ts#registerStageTools",
-      "apps/cli/src/mcp/write-tools.ts#registerUploadTools"
-    ],
     "apps/deploy/src/configure.ts": [
       "apps/deploy/src/mirror-setup.ts#configureMirror",
       "apps/deploy/src/webhook-setup.ts#configureWebhook"

@@ -17,7 +17,7 @@
 - core: `apps/api`, `apps/backup`, `apps/cli`, `apps/cli/src/modules`, `apps/deploy`, `apps/scheduler`, `apps/web`, `apps/worker`, `packages/application`, `packages/contracts`, `packages/contracts/src/events`, `packages/domain`, `packages/extension-api`, `packages/extension-testkit`, `packages/infrastructure`, `packages/resolution`, `packages/sdk`, `packages/signing`
 - registry: `apps/cli/src/tree`
 - `apps/api/src`: registry — `artifact-*`, `attachment-*`, `catalog-*`, `lfs-*`, `link-*`, `mirror-*`, `npm-*`, `oci-*`, `promotion-*`, `protocol-*`, `raw-*`, `repository-*`, `retention-*`, `search-*`, `storage-maintenance.ts`, `storage-policy-*`, `tree-*`, `webhook-*`; остальное core
-- `apps/cli/src`: registry — `download.ts`, `path-transfer.ts`, `promotion-*`, `publish-package.ts`, `tree-*`, `upload.ts`; остальное core
+- `apps/cli/src`: registry — `download.ts`, `path-transfer.ts`, `promotion-*`, `publish-package.ts`, `registry-*`, `tree-*`, `upload.ts`; остальное core
 - `apps/cli/src/mcp`: registry — `catalog-*`, `download-tool.ts`, `stage-*`, `write-tools.ts`; остальное core
 - `apps/web/src`: registry — `annotation-*`, `artifact-*`, `asset-*`, `attachment-*`, `build-attachments.ts`, `capacity-page.ts`, `catalog-*`, `download-link.ts`, `fleet-content.ts`, `fleet-mirror-*`, `mirror*`, `package*`, `promotion-*`, `readable-repositories.ts`, `repository-*`, `storage-*`, `upload-*`; остальное core
 - `apps/worker/src`: registry — `mirror-*`, `registry-application.ts`, `tree-*`, `webhook-*`; остальное core
@@ -65,12 +65,12 @@
 
 ## Связи ядра с Registry
 
-Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 265, файлов с ними 69. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
+Связь — это файл ядра и одно имя или одна таблица Registry, на которые он ссылается. Сейчас их 249, файлов с ними 67. Новая связь не проходит гейт. Когда связь уходит, потолок опускается. Полный список — в `config/coupling.json`.
 
 | Вид          | Что это                                                                      | Связей |
 | ------------ | ---------------------------------------------------------------------------- | -----: |
 | `types`      | Имена ядра, которые лежат в файлах Registry или берутся через них            |     10 |
-| `wiring`     | Подключение маршрутов, служб, команд, страниц и миграций                     |    137 |
+| `wiring`     | Подключение маршрутов, служб, команд, страниц и миграций                     |    121 |
 | `logic`      | Логика: остальной код ядра пользуется кодом Registry                         |     66 |
 | `tables`     | Таблицы Registry в запросах и списках ядра                                   |     40 |
 | `migrations` | Таблицы Registry в выпущенных миграциях. Не уменьшится: миграции не меняются |     12 |
@@ -85,12 +85,12 @@
 | `apps/api/src/api-routes.ts`                        |     13 |
 | `packages/contracts/src/native.ts`                  |     13 |
 | `packages/infrastructure/src/storage-migrations.ts` |     12 |
-| `apps/cli/src/commands.ts`                          |     11 |
 | `apps/api/src/request-security.ts`                  |      9 |
 | `packages/sdk/src/client.ts`                        |      8 |
 | `packages/contracts/src/operation-policy.ts`        |      7 |
 | `packages/infrastructure/src/migrations.ts`         |      7 |
 | `apps/api/src/module-services.ts`                   |      6 |
+| `packages/infrastructure/src/base-migrations.ts`    |      6 |
 
 **Чаще всего ядру нужны:**
 
