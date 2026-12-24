@@ -15,7 +15,8 @@ function installProbe() {
   const steps = [];
   const known = new Set();
   const holds = [];
-  let waiting = 0;
+  /** What the console waits for: an answer, held or not, or a worker. */
+  const pending = new Set();
   let last = Promise.resolve();
   const nearest = (node) => {
     let at = node instanceof Element ? node : node.parentElement;
@@ -65,8 +66,9 @@ function installProbe() {
     const { pathname, search } = new URL(request.url);
     const step = `${request.method} ${pathname.replace('/api/v1/', '')}${search}`;
     note(step);
-    waiting++;
     const hold = holds.find((next) => !next.used && matches(step, next.step));
+    const wait = { step, hold };
+    pending.add(wait);
     if (hold) hold.used = true;
     const answered = (hold ? Promise.resolve() : last).then(async () => {
       const response = await send(input, init);
@@ -81,9 +83,21 @@ function installProbe() {
         () => undefined,
       )
       .then(() => turns(3))
-      .finally(() => waiting--);
+      .finally(() => pending.delete(wait));
     if (!hold) last = settled;
     return answered;
+  };
+  // A file is hashed beside the page: until the worker is ended, no request shows it.
+  window.Worker = class extends Worker {
+    #wait = { step: 'a worker' };
+    constructor(...args) {
+      super(...args);
+      pending.add(this.#wait);
+    }
+    terminate() {
+      super.terminate();
+      pending.delete(this.#wait);
+    }
   };
 
   window.probe = {
@@ -101,10 +115,13 @@ function installProbe() {
     },
     /** Resolves when only the held answers are missing and the console has nothing left to do. */
     async settled() {
+      const deadline = performance.now() + 30_000;
       for (let quiet = 0; quiet < 6;) {
         await turns(1);
-        const held = holds.filter((hold) => hold.used && !hold.done).length;
-        quiet = waiting === held ? quiet + 1 : 0;
+        const missing = [...pending].filter(({ hold }) => !hold || hold.done);
+        quiet = missing.length === 0 ? quiet + 1 : 0;
+        if (performance.now() > deadline)
+          throw new Error(`Still waiting for ${missing.map(({ step }) => step).join(', ')}`);
       }
     },
     take() {
