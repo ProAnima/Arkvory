@@ -1,7 +1,6 @@
 import './confine.js';
 import { allowResolutionUnder, resolutionConfined } from '@proanima/arkvory-resolution';
 import { randomUUID } from 'node:crypto';
-import { getCACertificates } from 'node:tls';
 import { setTimeout as delay } from 'node:timers/promises';
 import { StorageService } from '@proanima/arkvory-application';
 import { ArkvoryError } from '@proanima/arkvory-domain';
@@ -20,7 +19,6 @@ import {
   PostgresModuleCursors,
   PostgresContentPins,
   processModules,
-  moduleCatalogSource,
   databasePlaintextExposed,
   failureCause,
   installCrashHandlers,
@@ -37,14 +35,8 @@ import {
   installedModulesFrom,
   loadInstallation,
   readLicenceConfiguration,
-  readMirrorSettings,
   readModuleSelections,
-  readWebhookCertificates,
-  readWebhookSettings,
-  parseAllowedNetworks,
-  createEgressPolicy,
   startEventLoopWatchdog,
-  trustMirrorCertificates,
   watchdogSeconds,
 } from '@proanima/arkvory-infrastructure';
 import type {
@@ -53,9 +45,8 @@ import type {
   PostgresJobLease,
 } from '@proanima/arkvory-infrastructure';
 import { capacityBytes, standbyRetryMs, workerResources } from './runtime.js';
-import { runMirrors } from './mirror-loop.js';
-import { runWebhooks } from './webhook-loop.js';
-import { runTreeIndexing } from './tree-loop.js';
+import type { ConfiguredApplication } from './application.js';
+import { applications } from './applications.js';
 import { runLicences } from './license-loop.js';
 import { readEventRetention, runEventSequencer } from './event-loop.js';
 import { processJob, retireExhausted } from './completion.js';
@@ -119,20 +110,9 @@ try {
   });
   const keyFile = process.env['ARKVORY_KEYS_FILE'];
   if (!keyFile) throw new Error('ARKVORY_KEYS_FILE is required');
-  const mirrors = await readMirrorSettings(process.env['ARKVORY_MIRRORS_FILE']);
-  // Receivers trust what this process trusted before the mirror authorities were added.
-  const receiverAuthorities = getCACertificates('default');
-  // Before the first request to a source: fetch reads the default authorities per connection.
-  await trustMirrorCertificates(process.env['ARKVORY_MIRRORS_CA_FILE']);
-  // Webhooks (ADR 0069): invalid files stop startup here, not at the first delivery.
-  const webhooks = await readWebhookSettings(process.env['ARKVORY_WEBHOOKS_FILE']);
-  const egress = createEgressPolicy(
-    parseAllowedNetworks(process.env['ARKVORY_WEBHOOKS_ALLOW_PRIVATE']),
-  );
-  const certificates = await readWebhookCertificates(
-    process.env['ARKVORY_WEBHOOKS_CA_FILE'],
-    receiverAuthorities,
-  );
+  // Settings of the applications: invalid ones stop startup here, before the worker's lock.
+  const configured: ConfiguredApplication[] = [];
+  for (const application of applications) configured.push(await application.configure(process.env));
   // ADR 0078, R2: licensing paths; without ARKVORY_LICENSE_DIR the worker has no licence work.
   const licences = await readLicenceConfiguration(process.env);
   // ADR 0080: retention of the event outbox, checked before the worker takes its lock.
@@ -152,8 +132,9 @@ try {
     },
   });
   const { compatibilityFingerprint } = installation.plan;
-  // Mirror copies create uploads here, so they need the installation's capacity limit.
-  const capacity = mirrors.length > 0 ? capacityBytes(process.env['ARKVORY_CAPACITY_BYTES']) : 0;
+  // Uploads an application creates here need the installation's capacity limit.
+  const uploadWriters = configured.reduce((sum, application) => sum + application.uploadWriters, 0);
+  const capacity = uploadWriters > 0 ? capacityBytes(process.env['ARKVORY_CAPACITY_BYTES']) : 0;
   // A worker with another plan than the writer's gives its lock back while it waits.
   const acquired = await acquireWithPlan(
     {
@@ -165,8 +146,8 @@ try {
             diagnostics.write({ level: 'info', component: 'worker', code: 'worker.standby' });
           },
           standbyRetryMs,
-          // Every mirror holds a write lock for a whole part copy: one connection each (ADR 0073).
-          2 + Math.min(mirrors.length, 16),
+          // Every such upload holds a write lock for a whole part copy: a connection each (ADR 0073).
+          2 + Math.min(uploadWriters, 16),
         ),
       recorded: (resources) => new PostgresModulePlan(resources.catalog.pool),
       release: (resources) => resources.catalog.close(),
@@ -202,7 +183,11 @@ try {
       },
       readOnly: false,
       storage: new ModuleStorages(blobs, false, new ModuleUnlinkAdmission(catalog.sessions)),
-      catalog: () => moduleCatalogSource(catalog, blobs, pins),
+      catalog: () => {
+        const [offered] = configured.flatMap((application) => application.moduleCatalog ?? []);
+        if (!offered) throw new Error('No application offers a catalog to modules');
+        return offered({ catalog, blobs, pins });
+      },
       compute: (id) => installation.prepared.get(id)?.compute?.(),
       feed: new ModuleChangeFeed(
         new PostgresEventLog(catalog.pool),
@@ -273,32 +258,8 @@ try {
       code: 'database.plaintext_exposed',
     });
   diagnostics.write({ level: 'info', component: 'worker', code: 'worker.started' });
-  const mirroring = runMirrors({
-    catalog,
-    blobs,
-    staging,
-    placement,
-    mirrors,
-    stop: stop.signal,
-    diagnostics,
-  }).catch((error: unknown) => {
-    // Awaited only at shutdown: a rejection left until then would end the process early.
-    diagnostics.write({
-      level: 'error',
-      component: 'mirror',
-      code: 'mirror.step_failed',
-      errorCode: 'mirror_failed',
-      ...failureCause(error),
-    });
-  });
-  const delivering = runWebhooks({
-    catalog,
-    webhooks,
-    egress,
-    certificates,
-    stop: stop.signal,
-    diagnostics,
-  });
+  const context = { catalog, blobs, staging, placement, stop: stop.signal, diagnostics };
+  const exchanging = configured.flatMap((application) => application.exchange(context));
   const rehoming = runRehome({
     catalog,
     blobs,
@@ -306,7 +267,7 @@ try {
     diagnostics,
     bytesPerSecond: rehomeBudget,
   }).catch((error: unknown) => {
-    // Awaited only at shutdown, like the mirrors.
+    // Awaited only at shutdown: a rejection left until then would end the process early.
     diagnostics.write({
       level: 'error',
       component: 'worker',
@@ -314,19 +275,7 @@ try {
       ...failureCause(error),
     });
   });
-  // Tables of contents of published archives (ADR 0083, N8); reads go through the storage port.
-  const indexing = runTreeIndexing({ catalog, blobs, stop: stop.signal, diagnostics }).catch(
-    (error: unknown) => {
-      // Awaited only at shutdown: a rejection left until then would end the process early.
-      diagnostics.write({
-        level: 'error',
-        component: 'tree',
-        code: 'tree.pass_failed',
-        errorCode: 'internal',
-        ...failureCause(error),
-      });
-    },
-  );
+  const maintaining = configured.flatMap((application) => application.upkeep(context));
   const sequencing = runEventSequencer({
     catalog,
     retention: eventRetention,
@@ -355,13 +304,12 @@ try {
     if (!catalog.active && !stop.signal.aborted)
       throw new ArkvoryError('unavailable', 'Worker ownership lost');
   } finally {
-    // Mirror loops end on the same stop signal or lost ownership; the pool closes after them.
+    // Every loop ends on the same stop signal or lost ownership; the pool closes after them.
     if (!stop.signal.aborted) stopWorker();
-    await mirroring;
-    await delivering;
+    for (const loop of exchanging) await loop;
     await sequencing;
     await rehoming;
-    await indexing;
+    for (const loop of maintaining) await loop;
     await licensing;
     clearInterval(recovery);
     unwatchPlan();
