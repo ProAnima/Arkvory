@@ -138,7 +138,8 @@
         "tests/browser/updates.mjs",
         "tests/browser/feedback.mjs",
         "tests/browser/download-link.mjs",
-        "tests/browser/remote-wizard.mjs"
+        "tests/browser/remote-wizard.mjs",
+        "tests/browser/console-order.mjs"
       ],
       "kind": "scenario",
       "database": true,
