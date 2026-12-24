@@ -90,6 +90,9 @@ export interface MetricSources {
   readonly tlsNotAfterMs?: () => number;
 }
 
+/** The sources that belong to applications; the others are the server's own. */
+export type ApplicationMetrics = Pick<MetricSources, 'mirrors' | 'webhooks'>;
+
 /**
  * Process-local Prometheus metrics of one API process. Labels are bounded: route template (or
  * "unmatched"), normalized method and status class. Values reset when the process restarts.

@@ -1,7 +1,78 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { StorageService } from '@proanima/arkvory-application';
 import type { Principal } from '@proanima/arkvory-domain';
+import type {
+  PostgresCatalog,
+  PostgresContentPins,
+  PostgresServices,
+  StagingArea,
+  StorageBackends,
+} from '@proanima/arkvory-infrastructure';
+import type { ApplicationMetrics } from './api-metrics.js';
+import type { ServerConfig } from './config.js';
 import type { ExtensionServices } from './extension-routes.js';
 import type { HttpFailure } from './http-failure.js';
+import type { ResponseDiagnostics } from './response-diagnostics.js';
+import type { TopologyParts } from './topology-routes.js';
+
+/**
+ * What the server knows of an application: one entrance instead of its separate parts (ADR 0106,
+ * step V2.3). `applications.ts` lists the applications of the process.
+ */
+export interface ApiApplication {
+  /**
+   * Creates the services of the application once the process owns the storage. It starts nothing
+   * and opens nothing: the server closes `resources` at the stop and after a failed start.
+   */
+  create(resources: ApplicationResources): ServedApplication;
+}
+
+/** The objects of the process every application shares; the server closes them. */
+export interface ApplicationResources {
+  readonly config: ServerConfig;
+  readonly catalog: PostgresCatalog;
+  readonly blobs: StorageBackends;
+  readonly pins: PostgresContentPins;
+  /** Room for the temporary files of uploads on the data volume (ADR 0083, N9). */
+  readonly staging: StagingArea;
+  /** Every upload and download of the process goes through this one service. */
+  readonly storage: StorageService;
+  readonly serviceAccounts: PostgresServices;
+}
+
+/** An application at work: the parts the server puts among its own. */
+export interface ServedApplication {
+  /** Repositories nobody may change through the API, whatever the grants. */
+  readonly readOnly: readonly string[];
+  readonly access: ApplicationAccess;
+  readonly routes: ApplicationRoutes;
+  readonly metrics: ApplicationMetrics;
+  /** What the application adds to the report of this installation and to a feedback report. */
+  readonly report?: ApplicationReport;
+  /** Where refused and failed requests to a repository are written down for its people. */
+  readonly failures?: ConstructorParameters<typeof ResponseDiagnostics>[1];
+  /**
+   * One bounded round of the work that is due, every minute on the writer. `available` turns
+   * false when the process loses its storage: ask it before every step.
+   */
+  upkeep?(available: () => boolean): Promise<void>;
+  /** The end of the round, also after a failed `upkeep`: removes what broken uploads left. */
+  sweep?(available: () => boolean): Promise<void>;
+}
+
+/** The part of the report the server cannot tell itself. */
+export type ApplicationReport = Omit<
+  TopologyParts,
+  | 'siteName'
+  | 'version'
+  | 'role'
+  | 'available'
+  | 'draining'
+  | 'replica'
+  | 'updates'
+  | 'downloads'
+  | 'pool'
+>;
 
 /** What the server gives the routes of an application; the routes of modules take the same. */
 export interface RouteContext extends Pick<
@@ -23,8 +94,8 @@ export interface RouteContext extends Pick<
 export type RegisterRoutes = (app: FastifyInstance, context: RouteContext) => void;
 
 /**
- * The routes of an application between those of the server, named by what they follow. Which route
- * answers a path does not depend on the order; the order of Fastify's scopes and hooks does.
+ * The routes of an application between those of the server, named by what they follow or precede.
+ * With these places the server registers its routes, scopes and hooks in the order it always had.
  */
 export interface ApplicationRoutes {
   /** After sign-in, accounts and capabilities, before the routes of modules. */

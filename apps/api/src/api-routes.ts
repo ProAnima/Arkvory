@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { DiagnosticLogger } from '@proanima/arkvory-infrastructure';
 import type { createApiServices } from './api-services.js';
-import type { ApplicationRoutes } from './application.js';
+import type { ApplicationRoutes, ServedApplication } from './application.js';
 import type { RequestContext } from './request-context.js';
 import type { TransferControls } from './transfer-controls.js';
 import type { resolveUploadTimeouts } from './upload-policy.js';
@@ -17,11 +17,12 @@ import { registerUploadRoutes } from './upload-routes.js';
 import { registerBackupRoutes } from './backup-routes.js';
 import { registerExtensionRoutes, type ExtensionServices } from './extension-routes.js';
 import type { ModuleRouteSet } from './extension-registry.js';
-import { createRegistryRoutes } from './registry-routes.js';
 
 interface Composition {
   scopes: ExtensionServices['scopes'];
   services: ReturnType<typeof createApiServices>;
+  /** In the order of their list; each adds its routes between those of the server. */
+  applications: readonly Pick<ServedApplication, 'routes'>[];
   context: RequestContext;
   transfers: TransferControls;
   available: () => boolean;
@@ -85,9 +86,9 @@ export function registerApiRoutes(app: FastifyInstance, dependencies: Compositio
     diagnostics,
     role,
   };
-  const applicationRoutes = createRegistryRoutes(s, s.service);
   const registerApplications = (place: keyof ApplicationRoutes) => {
-    applicationRoutes[place]?.(app, { ...shared, modules: new Set(modules.map((m) => m.id)) });
+    for (const { routes } of dependencies.applications)
+      routes[place]?.(app, { ...shared, modules: new Set(modules.map((m) => m.id)) });
   };
   registerApplications('beforeModules');
   registerExtensionRoutes(

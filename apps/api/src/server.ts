@@ -16,8 +16,9 @@ import type { PostgresCatalog, ProcessIdentity } from '@proanima/arkvory-infrast
 import type { ServerConfig } from './config.js';
 import { ApiRuntime, gatewayRole } from './api-runtime.js';
 import type { ApiModuleContext } from './modules.js';
-import { createApiServices } from './api-services.js';
+import { createApiServices, serveApplications } from './api-services.js';
 import { registerApiRoutes } from './api-routes.js';
+import { applications } from './applications.js';
 import { registerEventRoutes } from './event-routes.js';
 import { createHttpServer } from './http-server.js';
 import { prepareTls } from './tls-transport.js';
@@ -31,7 +32,6 @@ import { registerContractGuard } from './contract-guard.js';
 import { registerNotFound } from './not-found.js';
 import { registerCors } from './cors.js';
 import { registerConsole } from './console.js';
-import { maintainStorage } from './storage-maintenance.js';
 import { resolveUploadTimeouts } from './upload-policy.js';
 import { registerUpdateRoutes } from './update-routes.js';
 import { registerDownloadSettingsRoutes } from './download-settings-routes.js';
@@ -53,7 +53,6 @@ import { registerAccessLog } from './access-log.js';
 import { RequestDrain } from './drain.js';
 import { ApiMetrics, registerMetrics } from './api-metrics.js';
 import type { MetricSources } from './api-metrics.js';
-import { createRegistryAccess } from './registry-access.js';
 import { registerReplicaGuard, replicaGuardFor } from './replica-guard.js';
 import type { ReplicaGuard } from './replica-guard.js';
 
@@ -70,34 +69,25 @@ export interface ServerLifecycle {
 /** Timers for cleanup, maintenance and diagnostic persistence; stopped in preClose. */
 function registerMaintenance(
   app: ReturnType<typeof createHttpServer>,
-  runtime: ApiRuntime,
-  services: ReturnType<typeof createApiServices>,
+  parts: Pick<RouteParts, 'runtime' | 'services' | 'apps' | 'diagnostics' | 'fleetControl'>,
   responses: ResponseDiagnostics,
-  diagnostics: DiagnosticLogger,
-  fleet: FleetControl,
 ) {
+  const { runtime, services, apps, diagnostics, fleetControl } = parts;
   services.storageMetrics.bind((record) => {
     diagnostics.write(record);
   });
   return registerBackgroundTasks(app, {
     role: runtime.role,
     available: runtime.available,
-    fleet: (signal) => fleet.pollAll(signal),
+    fleet: (signal) => fleetControl.pollAll(signal),
     settings: () => runtime.downloadSettings.sync(),
     maintain: async () => {
       try {
-        await maintainStorage(
-          services.storagePolicies,
-          services.serviceAccounts,
-          runtime.available,
-          services.mirrors.readOnlyRepositories,
-        );
+        for (const application of apps.served) await application.upkeep?.(runtime.available);
       } finally {
         // Bounded batch; the security journal must not grow without limit under login floods.
         if (runtime.available()) await services.securityAudit.prune();
-        // Abandoned image uploads and their staged bytes (ADR 0063), raw leftovers (ADR 0064).
-        if (runtime.available()) await services.registry.expireUploads();
-        if (runtime.available()) await services.rawStaging.prune(24 * 60 * 60);
+        for (const application of apps.served) await application.sweep?.(runtime.available);
       }
     },
     collect: () => services.collector.tick(runtime.available),
@@ -216,11 +206,10 @@ function reportModuleFailures(runtime: ApiRuntime, diagnostics: DiagnosticLogger
  */
 function registerObservation(
   app: FastifyInstance,
-  parts: Omit<RouteParts, 'recentLog' | 'policy'> & {
-    readonly certificate: ReturnType<Awaited<ReturnType<typeof prepareTls>>['attach']>;
-  },
+  parts: RouteParts,
+  certificate: ReturnType<Awaited<ReturnType<typeof prepareTls>>['attach']>,
 ) {
-  const { config, runtime, services, context, drain, identity, diagnostics } = parts;
+  const { config, runtime, services, apps, context, drain, identity, diagnostics } = parts;
   // loadConfig enables it by default; embedded/test servers opt in explicitly.
   if (config.accessLog === true)
     registerAccessLog(app, {
@@ -232,15 +221,16 @@ function registerObservation(
     app,
     processMetrics(
       {
+        ...apps.metrics,
+        ...services.metricSources,
         identity,
         transfers: runtime.transfers,
         diagnostics,
-        ...services.metricSources,
         ...(parts.fleetOverview ? { fleet: parts.fleetOverview } : {}),
         modules: moduleMetrics(runtime.modules, runtime.telemetry),
       },
       () => drain.activeRequests,
-      { certificate: parts.certificate, replica: parts.replica, catalog: runtime.catalog },
+      { certificate, replica: parts.replica, catalog: runtime.catalog },
     ),
     () => performance.now(),
   );
@@ -248,16 +238,16 @@ function registerObservation(
 
 /** What this installation reports of itself: the topology route and the fleet overview. */
 function topologyParts(
-  parts: Pick<RouteParts, 'config' | 'runtime' | 'services' | 'replica' | 'drain' | 'identity'>,
+  parts: Pick<RouteParts, 'config' | 'runtime' | 'apps' | 'replica' | 'drain' | 'identity'>,
 ): TopologyParts {
   return {
+    ...parts.apps.report,
     siteName: parts.config.siteName ?? 'arkvory',
     version: parts.identity.version,
     role: parts.runtime.role,
     available: parts.runtime.available,
     draining: () => parts.drain.isDraining,
     replica: parts.replica,
-    mirrors: parts.services.mirrors,
     updates: new UpdateControl(parts.config.updateControlDirectory),
     downloads: parts.runtime.transfers.downloadScheduler,
     pool: parts.runtime.catalog.pool,
@@ -268,7 +258,7 @@ function topologyParts(
 function fleetOverviewFor(
   parts: Pick<
     RouteParts,
-    'config' | 'runtime' | 'services' | 'replica' | 'drain' | 'identity' | 'fleetControl'
+    'config' | 'runtime' | 'apps' | 'replica' | 'drain' | 'identity' | 'fleetControl'
   >,
 ): FleetOverviewSource | undefined {
   if (parts.runtime.role !== 'api') return undefined;
@@ -288,6 +278,7 @@ interface RouteParts {
   readonly config: ServerConfig;
   readonly runtime: ApiRuntime;
   readonly services: ReturnType<typeof createApiServices>;
+  readonly apps: ReturnType<typeof serveApplications>;
   readonly context: ReturnType<typeof createRequestContext>;
   readonly replica: ReturnType<typeof replicaGuardFor>;
   readonly drain: RequestDrain;
@@ -317,7 +308,7 @@ async function fleetControlFor(config: ServerConfig, runtime: ApiRuntime): Promi
 
 /** Routes after the security hooks: errors, health, updates, feedback, the API and the console. */
 function registerRoutes(app: FastifyInstance, parts: RouteParts) {
-  const { config, runtime, services, context, replica, drain } = parts;
+  const { config, runtime, services, apps, context, replica, drain } = parts;
   registerReplicaGuard(app, replica);
   registerHttpErrors(app, context);
   registerHealthRoutes(app, runtime, () => drain.isDraining, replica, context.principal);
@@ -346,14 +337,15 @@ function registerRoutes(app: FastifyInstance, parts: RouteParts) {
   });
   registerLicenseRoutes(app, context.principal, runtime.licences);
   registerFeedback(app, context.principal, {
+    ...apps.report,
     hub: config.hub ?? null,
     version: parts.identity.version,
     log: parts.recentLog,
-    mirrors: services.mirrors,
     updates: new UpdateControl(config.updateControlDirectory),
   });
   registerApiRoutes(app, {
     services,
+    applications: apps.served,
     context,
     transfers: runtime.transfers,
     available: runtime.available,
@@ -401,58 +393,30 @@ export async function createServer(config: ServerConfig, lifecycle: ServerLifecy
     await runtime.start();
     reportModuleFailures(runtime, diagnostics);
     const services = createApiServices(runtime.catalog, runtime.blobs, runtime.pins, {
-      staging: runtime.staging,
       allowRegistration: config.allowRegistration ?? false,
       ...(config.maxObjectBytes === undefined ? {} : { maxObjectBytes: config.maxObjectBytes }),
-      ...(config.mirrors ? { mirrors: config.mirrors } : {}),
     });
-    const context = createRequestContext(config.maxRequests, services.mirrors.readOnlyRepositories);
+    const { service: storage, serviceAccounts } = services;
+    const { catalog, blobs, pins, staging } = runtime;
+    const shared = { config, catalog, blobs, pins, staging, storage, serviceAccounts };
+    const apps = serveApplications(applications, shared);
+    const context = createRequestContext(config.maxRequests, apps.readOnly);
     const replica = replicaGuardFor(config.replicaSocket, runtime.role);
     const fleetTrust = new PostgresFleetTrust(runtime.catalog.pool);
     const fleetControl = await fleetControlFor(config, runtime);
-    const fleet = { config, runtime, services, replica, drain, identity, fleetControl };
+    const fleet = { config, runtime, apps, replica, drain, identity, fleetControl };
     const fleetOverview = fleetOverviewFor(fleet);
-    const responses = new ResponseDiagnostics(diagnostics, services.storagePolicies, context);
+    const responses = new ResponseDiagnostics(diagnostics, apps.failures, context);
     // Guard registration precedes feature routes and background startup.
     const extensions = runtime.extensions();
     registerContractGuard(app, extensions.modules, declaredRoutes(extensions.sets));
     // Collects routes like the guard does, for the 405 Allow answer of unmatched requests.
     registerNotFound(app, context, runtime.role);
-    registerObservation(app, {
+    const parts: RouteParts = {
       config,
       runtime,
       services,
-      context,
-      replica,
-      drain,
-      identity,
-      diagnostics,
-      certificate,
-      fleetTrust,
-      fleetControl,
-      fleetOverview,
-    });
-    registerCors(app, config.corsOrigins ?? []);
-    background = registerMaintenance(app, runtime, services, responses, diagnostics, fleetControl);
-    app.addHook('onResponse', async (request, reply) => {
-      responses.record(request, reply);
-    });
-    registerRequestSecurity(app, {
-      config,
-      context,
-      role: runtime.role,
-      available: runtime.available,
-      identity: services.identity,
-      serviceAccounts: services.serviceAccounts,
-      applications: [createRegistryAccess(services.links)],
-      fleet: fleetTrust,
-      registerOwner: runtime.transfers.registerOwner,
-      drain,
-    });
-    registerRoutes(app, {
-      config,
-      runtime,
-      services,
+      apps,
       context,
       replica,
       drain,
@@ -463,7 +427,26 @@ export async function createServer(config: ServerConfig, lifecycle: ServerLifecy
       fleetTrust,
       fleetControl,
       fleetOverview,
+    };
+    registerObservation(app, parts, certificate);
+    registerCors(app, config.corsOrigins ?? []);
+    background = registerMaintenance(app, parts, responses);
+    app.addHook('onResponse', async (request, reply) => {
+      responses.record(request, reply);
     });
+    registerRequestSecurity(app, {
+      config,
+      context,
+      role: runtime.role,
+      available: runtime.available,
+      identity: services.identity,
+      serviceAccounts,
+      applications: apps.access,
+      fleet: fleetTrust,
+      registerOwner: runtime.transfers.registerOwner,
+      drain,
+    });
+    registerRoutes(app, parts);
     return await app;
   } catch (error) {
     // Route/configuration failures after acquiring ownership must not strand pools or leases.

@@ -11,7 +11,6 @@ import {
   PlacementControl,
   PolicyPlacement,
 } from '@proanima/arkvory-application';
-import type { MirrorConfiguration } from '@proanima/arkvory-application';
 import {
   PostgresIdentity,
   PostgresOwnerSetup,
@@ -27,15 +26,15 @@ import {
   PostgresEventLog,
   PostgresPlacementPolicies,
 } from '@proanima/arkvory-infrastructure';
+import type { ApplicationMetrics } from './api-metrics.js';
+import type { ApiApplication, ApplicationResources } from './application.js';
 import { AuthThrottle } from './auth-throttle.js';
 import { BackupMetrics } from './backup-metrics.js';
 import { EventMetrics } from './event-metrics.js';
 import { StorageMetrics } from './storage-metrics.js';
-import { createRegistryServices } from './registry-services.js';
 import type {
   PostgresCatalog,
   PostgresContentPins,
-  StagingArea,
   StorageBackends,
 } from '@proanima/arkvory-infrastructure';
 
@@ -83,14 +82,11 @@ export function createApiServices(
   blobs: StorageBackends,
   pins: PostgresContentPins,
   options: {
-    /** Temporary files of raw and OCI uploads on the data volume (ADR 0083, N9). */
-    staging: StagingArea;
     allowRegistration?: boolean;
     maxObjectBytes?: number;
-    mirrors?: readonly MirrorConfiguration[];
   },
 ) {
-  const { allowRegistration = false, maxObjectBytes, staging } = options;
+  const { allowRegistration = false, maxObjectBytes } = options;
   const placements = new PostgresPlacementPolicies(catalog.pool);
   const storageMetrics = new StorageMetrics(blobs);
   const service = storageService(catalog, blobs, placements, storageMetrics, maxObjectBytes);
@@ -101,16 +97,7 @@ export function createApiServices(
   const backupStatus = new PostgresBackupStatus(catalog.pool);
   const backupRequests = new PostgresBackupRequests(catalog.pool);
   const events = new PostgresEventLog(catalog.pool);
-  const { metrics, ...registry } = createRegistryServices({
-    catalog,
-    blobs,
-    pins,
-    staging,
-    storage: service,
-    mirrors: options.mirrors ?? [],
-  });
   return {
-    ...registry,
     jobs,
     events: new EventFeed(events),
     metricSources: {
@@ -118,7 +105,6 @@ export function createApiServices(
       backup: new BackupMetrics(backupStatus, () => performance.now()),
       events: new EventMetrics(events, () => performance.now()),
       storage: storageMetrics,
-      ...metrics,
     },
     backup: backupControl(catalog, backupStatus, backupRequests),
     pins,
@@ -142,5 +128,25 @@ export function createApiServices(
     }),
     access: new ServiceAccess(serviceAccounts),
     completion: new CompletionQueue(jobs, randomUUID),
+  };
+}
+
+/** The applications of the process at work, in the order of their list, and what they add. */
+export function serveApplications(
+  applications: readonly ApiApplication[],
+  resources: ApplicationResources,
+) {
+  const served = applications.map((application) => application.create(resources));
+  const [report] = served.flatMap((one) => one.report ?? []);
+  if (!report) throw new Error('No application completes the report of the installation');
+  const [failures] = served.flatMap((one) => one.failures ?? []);
+  if (!failures) throw new Error('No application keeps the failures of requests');
+  return {
+    served,
+    readOnly: served.flatMap((one) => one.readOnly),
+    access: served.map((one) => one.access),
+    metrics: served.reduce<ApplicationMetrics>((all, one) => ({ ...all, ...one.metrics }), {}),
+    report,
+    failures,
   };
 }

@@ -17,7 +17,7 @@ import { registerTreeRoutes } from './tree-routes.js';
 
 /** Explicit HTTP wiring of Registry: each registrar receives just the services it consumes. */
 export function createRegistryRoutes(
-  s: Omit<RegistryServices, 'metrics'>,
+  s: RegistryServices,
   storage: StorageService,
 ): ApplicationRoutes {
   return {
