@@ -30,6 +30,7 @@ implemented: full
 
 - Знак рисуют и меняют только в ProAnima Brand. Своего рисунка, палитры знака и генератора в этом репозитории нет: `branding/identity.json`, `scripts/build-brand.mjs`, `scripts/render-brand.ps1` и команда `brand:generate` удалены.
 - `scripts/brand-sync.mjs` за один запуск забирает файлы консоли в `apps/web/brand`, знак для README, пакетов и установщиков в `branding/icons`, знак сайта в `wiki/public` и знак страницы Remote Setup в `apps/deploy/src/product-mark.ts`. Версия бренда, коммит и SHA-256 записаны в `BRAND.json` первых двух папок. Все копии взяты из одного коммита бренда.
+- Цвета Remote Setup и сайта документации берутся оттуда же. `brand-sync.mjs` вырезает из `apps/web/brand/proanima.css` нужные значения `--pa-*` обеих тем с акцентом Arkvory (`scripts/brand-palette.mjs`) и пишет их в `apps/deploy/src/product-palette.ts` и `wiki/.vitepress/theme/brand.css`. Сам `proanima.css` там не подключить: Remote Setup — один файл без ресурсов рядом, а VitePress включает тёмную тему классом `.dark`, которого файл бренда не знает.
 - Пути прежние: `branding/icons/arkvory.svg`, `.png`, `.ico` и `arkvory-monochrome.svg`. README, манифест серверного установщика и серверные пакеты их не меняют.
 - У программ продукта один знак. Установщик командной строки, программа Remote Setup, её ярлык и её страница показывают знак Arkvory и различаются названием. Прежние `arkvory-cli.*` и `arkvory-remote.*` с дополнительным значком в углу удалены.
 - Пакет Linux с командной строкой ставит знак под своим именем `arkvory-remote.svg`: файл `arkvory.svg` принадлежит серверному пакету, а стоять они могут рядом.
@@ -47,8 +48,8 @@ implemented: full
 - Новая версия бренда приходит во все места сразу, одним запуском `brand-sync.mjs`.
 - ICO вырос с 27 до 116 КБ, PNG с 11 до 71 КБ: в знаке есть свет и фактура.
 - Уже установленные копии получат новый значок с обновлением. Названия программ и ярлыков те же.
-- Прежняя синяя палитра ещё стоит в оформлении Remote Setup и сайта документации. Это отдельная работа, знак от неё не зависит.
+- Своих цветов у Remote Setup и сайта нет: `remote-view.ts` и `custom.css` только называют, какое значение бренда где стоит.
 
 ## Проверка
 
-`tests/branding.test.mjs` сверяет SHA-256 с записью, коммит бренда с коммитом консоли, знак сайта и страницы Remote Setup с остальными копиями, кадры ICO и то, что оба установщика и оба запускателя берут `arkvory.ico`. `tests/windows-setup.test.mjs` проверяет, что значки из манифестов существуют.
+`tests/branding.test.mjs` сверяет SHA-256 с записью, коммит бренда с коммитом консоли, знак сайта и страницы Remote Setup с остальными копиями, цвета Remote Setup и сайта с `proanima.css`, кадры ICO и то, что оба установщика и оба запускателя берут `arkvory.ico`. `tests/windows-setup.test.mjs` проверяет, что значки из манифестов существуют.

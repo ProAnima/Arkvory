@@ -2,7 +2,8 @@
 // icons, component styles and the product mark): the console's into apps/web/brand, the mark of the
 // README, packages and installers into branding/icons, the mark of the documentation site into
 // wiki/public, the mark of the Remote Setup page into apps/deploy/src/product-mark.ts. The first two
-// folders record the brand version and SHA-256 in their BRAND.json.
+// folders record the brand version and SHA-256 in their BRAND.json. The colours of the site and of
+// Remote Setup are cut out of the console's proanima.css (scripts/brand-palette.mjs).
 // tests/web-brand.test.mjs and tests/branding.test.mjs fail when a taken file was edited here
 // instead of in the brand.
 //
@@ -11,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
+import { remotePalette, sitePalette } from './brand-palette.mjs';
 
 const source = resolve(process.argv[2] ?? '../proanima-brand');
 // Brand path → path under the folder. Nothing else of the brand enters the repository.
@@ -99,4 +101,7 @@ export const productMark =
   '${mark}';
 `,
 );
+const css = await readFile('apps/web/brand/proanima.css', 'utf8');
+await writeFile('apps/deploy/src/product-palette.ts', remotePalette(css));
+await writeFile('wiki/.vitepress/theme/brand.css', sitePalette(css));
 console.log(`ProAnima Brand ${version} (${commit.slice(0, 7)}): ${count} files`);

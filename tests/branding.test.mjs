@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { brandPalette, remotePalette, sitePalette } from '../scripts/brand-palette.mjs';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 
@@ -34,6 +35,34 @@ test('every copy of the mark is the one of the console', async () => {
   const small = await readFile('apps/web/brand/arkvory.svg', 'utf8');
   assert.ok(page.includes(`'${small.trim().replace(/\n\s*/g, '')}'`), 'product-mark.ts differs');
   assert.match(await readFile('apps/deploy/src/remote-view.ts', 'utf8'), /\$\{productMark\}/);
+});
+
+test('Remote Setup and the documentation site take their colours from the brand', async () => {
+  const css = await readFile('apps/web/brand/proanima.css', 'utf8');
+  assert.equal(await readFile('apps/deploy/src/product-palette.ts', 'utf8'), remotePalette(css));
+  assert.equal(await readFile('wiki/.vitepress/theme/brand.css', 'utf8'), sitePalette(css));
+  const { dark, light } = brandPalette(css, ['accent', 'canvas']);
+  assert.deepEqual([dark[0][1], light[0][1]], ['#FFA94D', '#9F5E03'], 'the accent of Arkvory');
+  assert.notEqual(dark[1][1], light[1][1], 'the themes differ');
+  assert.throws(() => brandPalette(css, ['no-such-value']), /--pa-no-such-value/);
+
+  const view = await readFile('apps/deploy/src/remote-view.ts', 'utf8');
+  const site = await readFile('wiki/.vitepress/theme/custom.css', 'utf8');
+  const style = view.slice(view.indexOf('export const wizardStyle'));
+  assert.match(style, /^export const wizardStyle = `\$\{productPalette\}$/m);
+  assert.match(site, /^@import '\.\/brand\.css';$/m);
+  for (const [name, text] of Object.entries({ wizardStyle: style, 'custom.css': site })) {
+    assert.doesNotMatch(
+      text,
+      /#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(/i,
+      `${name} has its own colour`,
+    );
+    for (const [used] of text.matchAll(/--pa-[\w-]+/g))
+      assert.ok(
+        (name === 'custom.css' ? sitePalette(css) : remotePalette(css)).includes(`${used}:`),
+        `${name} uses ${used}, which the brand's cut does not have`,
+      );
+  }
 });
 
 test('every program of the product has the mark of the product', async () => {

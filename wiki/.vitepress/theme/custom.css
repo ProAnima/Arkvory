@@ -1,33 +1,36 @@
-/* Arkvory's colours (apps/web/public/tokens.css) on VitePress's theme. */
+/* The palette of ProAnima Brand (brand.css, written by scripts/brand-sync.mjs) on VitePress's theme.
+   No colour of its own here: the --pa-* values follow the theme, so each role is named once for
+   both. The accent marks links, the current page and the main button; the rest is neutral. */
+@import './brand.css';
 
 :root {
-  --vp-c-brand-1: #215bcc;
-  --vp-c-brand-2: #194bac;
-  --vp-c-brand-3: #215bcc;
-  --vp-c-brand-soft: rgba(33, 91, 204, 0.14);
-  --vp-c-bg-alt: #f3f6fc;
-  --vp-c-text-1: #17233b;
-  --vp-c-text-2: #53627a;
-  --vp-c-divider: #e0e7f2;
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #215bcc, #06798d);
-}
-
-.dark {
-  --vp-c-bg: #0e1426;
-  --vp-c-bg-alt: #171f35;
-  --vp-c-bg-elv: #202b44;
-  --vp-c-bg-soft: #171f35;
-  --vp-c-text-1: #f0f4ff;
-  --vp-c-text-2: #abb9d2;
-  --vp-c-divider: #2b3853;
-  --vp-c-border: #2b3853;
-  --vp-c-brand-1: #68def1;
-  --vp-c-brand-2: #98eafa;
-  --vp-c-brand-3: #2a9fb3;
-  --vp-c-brand-soft: rgba(104, 222, 241, 0.12);
-  --vp-code-bg: #171f35;
-  --vp-home-hero-name-background: linear-gradient(135deg, #68def1, #4f8df5);
+  --vp-c-bg: var(--pa-canvas);
+  --vp-c-bg-alt: var(--pa-surface-1);
+  --vp-c-bg-elv: var(--pa-surface-3);
+  --vp-c-bg-soft: var(--pa-surface-2);
+  --vp-c-text-1: var(--pa-ink);
+  --vp-c-text-2: var(--pa-muted);
+  /* Also the colour of placeholders, which have to be read: --pa-dim is too faint for text. */
+  --vp-c-text-3: var(--pa-muted);
+  --vp-c-divider: var(--pa-line);
+  --vp-c-gutter: var(--pa-line);
+  /* Outlines of controls need 3:1 against their ground (WCAG 1.4.11), as in the console. */
+  --vp-c-border: var(--pa-dim);
+  --vp-c-default-1: color-mix(in srgb, var(--pa-ink) 14%, transparent);
+  --vp-c-default-2: color-mix(in srgb, var(--pa-ink) 10%, transparent);
+  --vp-c-default-3: color-mix(in srgb, var(--pa-ink) 6%, transparent);
+  --vp-c-default-soft: color-mix(in srgb, var(--pa-ink) 6%, transparent);
+  --vp-c-brand-1: var(--pa-accent);
+  --vp-c-brand-2: color-mix(in srgb, var(--pa-accent) 86%, var(--pa-ink));
+  --vp-c-brand-3: var(--pa-accent);
+  --vp-c-brand-soft: color-mix(in srgb, var(--pa-accent) 13%, transparent);
+  --vp-button-brand-text: var(--pa-on-accent);
+  --vp-button-brand-hover-text: var(--pa-on-accent);
+  --vp-button-brand-active-text: var(--pa-on-accent);
+  --vp-code-color: var(--pa-ink);
+  --vp-code-bg: var(--pa-surface-2);
+  --vp-code-block-bg: var(--pa-surface-2);
+  --vp-home-hero-name-color: var(--pa-ink);
 }
 
 /* What the console calls a button, a field or a screen ([[ui:key]]), in the page's language:
@@ -45,8 +48,8 @@
   font: 700 0.8em var(--vp-font-family-mono);
   padding: 0.1em 0.45em;
   border-radius: 4px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
 }
 
 /* Tables of the generated pages wrap long paths instead of scrolling the page. */

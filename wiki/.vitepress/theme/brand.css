@@ -1,0 +1,26 @@
+/* Written by scripts/brand-sync.mjs from ProAnima Brand; never edited here (ADR 0107). */
+:root {
+  --pa-canvas: #f3f5f9;
+  --pa-surface-1: #fafbfd;
+  --pa-surface-2: #ffffff;
+  --pa-line: rgba(10, 20, 40, 0.12);
+  --pa-ink: #0a0e14;
+  --pa-muted: #4a5566;
+  --pa-dim: #7a8494;
+  --pa-surface-3: #ffffff;
+  --pa-accent: #9f5e03;
+  --pa-on-accent: #ffffff;
+}
+
+.dark {
+  --pa-canvas: #05070a;
+  --pa-surface-1: #0a0e14;
+  --pa-surface-2: #111317;
+  --pa-line: rgba(232, 241, 255, 0.14);
+  --pa-ink: #f7f8fb;
+  --pa-muted: #aab4c3;
+  --pa-dim: #6d7787;
+  --pa-surface-3: #171b21;
+  --pa-accent: #ffa94d;
+  --pa-on-accent: #05070a;
+}

@@ -18,6 +18,8 @@ npm run gate -- docs         # сборка как в CI
 | `wiki/<code>/<section>/<page>.md`        | Та же страница на `ru`, `es`, `fr`, `de`, `pt`, `zh`, `ja`, `ko`, `hi`, `ar` |
 | `wiki/.vitepress/structure.ts`           | Разделы и порядок страниц; страницы справочника API                          |
 | `wiki/.vitepress/text/<code>.json`       | Что говорит сайт: разделы, кнопки, поиск, слова справочника                  |
+| `wiki/.vitepress/theme/brand.css`        | Цвета ProAnima Brand, пишет `scripts/brand-sync.mjs`; руками не правят       |
+| `wiki/.vitepress/theme/custom.css`       | Какой цвет бренда где стоит; своих цветов нет                                |
 | `wiki/i18n/api/<code>.json`              | Тексты операций, ошибок и полей справочника API                              |
 | `wiki/i18n/terms/<code>.json`            | Глоссарий переводчиков                                                       |
 | `scripts/wiki.mjs`, `scripts/wiki/*.mjs` | Генерация справочника, ошибок и раздела разработчиков, сборка                |

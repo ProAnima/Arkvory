@@ -1,0 +1,3 @@
+// Written by scripts/brand-sync.mjs from ProAnima Brand; never edited here (ADR 0107).
+export const productPalette =
+  ':root{--pa-canvas:#05070A;--pa-surface-1:#0A0E14;--pa-surface-2:#111317;--pa-line:rgba(232,241,255,0.14);--pa-ink:#F7F8FB;--pa-muted:#AAB4C3;--pa-dim:#6D7787;--pa-accent:#FFA94D;--pa-on-accent:#05070A;--pa-elevation-1:inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.40)}@media(prefers-color-scheme:light){:root{--pa-canvas:#F3F5F9;--pa-surface-1:#FAFBFD;--pa-surface-2:#FFFFFF;--pa-line:rgba(10,20,40,0.12);--pa-ink:#0A0E14;--pa-muted:#4A5566;--pa-dim:#7A8494;--pa-accent:#9F5E03;--pa-on-accent:#FFFFFF;--pa-elevation-1:0 1px 2px rgba(10,20,40,0.08)}}';

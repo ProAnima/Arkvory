@@ -9,6 +9,7 @@ Not in 0.10.0: these entries go into the release that follows it.
 **Changed**
 
 - One mark everywhere: the README, both Windows installers, the Linux packages, Remote Setup and the documentation site show the current Arkvory mark, the layers with an amber core that the console already has. The blue tile with the letter A is gone. The command-line client and Remote Setup no longer have icons of their own; their names tell them apart.
+- Remote Setup and the documentation site have the colours of the console: a neutral ground with an amber accent in the light and the dark theme. The blue palette is gone.
 
 ## Next release
 
