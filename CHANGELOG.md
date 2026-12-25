@@ -2,6 +2,14 @@
 
 Entries for the next release, copied into its GitHub release notes when it is published. Published releases and their notes: [GitHub Releases](https://github.com/ProAnima/Arkvory/releases).
 
+## After 0.10.0
+
+Not in 0.10.0: these entries go into the release that follows it.
+
+**Changed**
+
+- One mark everywhere: the README, both Windows installers, the Linux packages, Remote Setup and the documentation site show the current Arkvory mark, the layers with an amber core that the console already has. The blue tile with the letter A is gone. The command-line client and Remote Setup no longer have icons of their own; their names tell them apart.
+
 ## Next release
 
 **Changed**
