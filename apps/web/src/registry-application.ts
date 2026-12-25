@@ -6,6 +6,7 @@ import { MirrorsPage } from './mirrors-page.js';
 import { installPackageView } from './packages.js';
 import { RegistryCatalog } from './registry-catalog.js';
 import { part } from './registry-part.js';
+import { installUploadRight } from './registry-rights.js';
 import { RegistrySelection } from './registry-selection.js';
 import { installRepositoryStorage } from './repository-storage.js';
 import { installRepositorySwitch } from './repository-switch.js';
@@ -84,6 +85,7 @@ function install(context: ConsoleContext): InstalledApplication {
         afterDownloads: () => {
           selection.installEditor();
           upload();
+          installUploadRight(client, repository, token);
         },
         afterBackups: () => {
           selection.installDetails();

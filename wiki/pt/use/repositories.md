@@ -41,7 +41,7 @@ Você vê apenas os repositórios nos quais sua credencial tem algum direito. Um
 
 No console, abra [[ui:repositories]]. Cada cartão mostra o nome do repositório e, em [[ui:repositoryRights]], as ações que você tem nele. Os botões são:
 
-- [[ui:repositoryOpen]] abre o catálogo do repositório. Aparece quando você pode listar artefatos.
+- O nome do repositório abre seus arquivos, quando você pode listar artefatos.
 - [[ui:repositoryStorage]] abre as configurações de armazenamento do repositório abaixo da lista. Aparece quando você pode ler a política de armazenamento ou os diagnósticos.
 - [[ui:repositoryAccess]] leva à administração de usuários e de serviços. Aparece para administradores e administradores de serviços.
 
@@ -71,7 +71,7 @@ Um cartão é `id`, `formats` (sempre `upack` e `assets`) e `permissions`. Ele n
 
 ## Escolher um repositório no console {#choose}
 
-A lista [[ui:repository]], ao lado das abas, contém os repositórios que você pode ler. Depois que você entra, o console abre `releases` se você puder lê-lo e, caso contrário, o primeiro repositório que você pode ler. Para trabalhar em outro, escolha-o na lista: os arquivos, os pacotes, o histórico e os uploads passam a usar esse repositório, e a página aberta o mostra imediatamente. [[ui:repositoryOpen]] em um cartão faz o mesmo e abre os arquivos.
+A lista [[ui:repository]], ao lado das abas, contém os repositórios que você pode ler. Depois que você entra, o console abre `releases` se você puder lê-lo e, caso contrário, o primeiro repositório que você pode ler. Para trabalhar em outro, escolha-o na lista: os arquivos, os pacotes, o histórico e os uploads passam a usar esse repositório, e a página aberta o mostra imediatamente. O nome de um repositório em [[ui:repositories]] faz o mesmo e abre os arquivos.
 
 O endereço de um artefato no console contém seu repositório: `#/artifact/<repository>/<id>`. Um link para um artefato em um repositório que você não pode ler mostra uma mensagem e o catálogo.
 

@@ -78,7 +78,7 @@ La page [[ui:catalog]] liste les fichiers publiés du dépôt. Recherchez par no
 
 ### Historique des fichiers {#file-history}
 
-Un chemin de fichier, tel que `builds/game/1.4/GameSetup.exe`, peut pointer plusieurs fois vers un nouveau contenu. Chaque modification est une nouvelle version. Dans [[ui:history]], choisissez un chemin dans la liste ou saisissez-le, puis sélectionnez [[ui:historyLoad]]. Vous voyez chaque version avec son auteur et son heure. Vous pouvez ouvrir n’importe quelle version pour télécharger son contenu d’origine. Restaurer une ancienne version crée une nouvelle version ; rien n’est supprimé. Voir [Fichiers et chemins](../use/files).
+Un chemin de fichier, tel que `builds/game/1.4/GameSetup.exe`, peut pointer plusieurs fois vers un nouveau contenu. Chaque modification est une nouvelle version. Dans [[ui:history]], sélectionnez un fichier dans la liste, ou saisissez son chemin et sélectionnez [[ui:historyLoad]]. Vous voyez chaque version avec son auteur et son heure. Vous pouvez ouvrir n’importe quelle version pour télécharger son contenu d’origine. Restaurer une ancienne version crée une nouvelle version ; rien n’est supprimé. Voir [Fichiers et chemins](../use/files).
 
 ### Détails d’un artefact {#artifact-details}
 
@@ -95,7 +95,7 @@ La page d’un fichier commence par son nom, [[ui:download]] et [[ui:downloadLin
 
 ### Téléversement {#upload}
 
-Dans [[ui:upload]], déposez un fichier sur la page ou choisissez-le. Le téléversement commence aussitôt : la console calcule le SHA-256 du fichier, puis l’envoie par parties. Un fichier UPack est enregistré automatiquement comme paquet. Les fichiers terminés figurent dans la liste en dessous ; sélectionnez un nom pour ouvrir le fichier. Vous pouvez choisir plusieurs fichiers à la fois : ils sont téléversés l’un après l’autre.
+Dans [[ui:upload]], déposez un fichier ou choisissez-le. Vous pouvez aussi le déposer sur toute autre page de la console : il va dans le dépôt choisi et cette page s’ouvre d’elle-même. Le téléversement commence aussitôt : la console calcule le SHA-256 du fichier, puis l’envoie par parties. Un fichier UPack est enregistré automatiquement comme paquet. Les fichiers terminés figurent dans la liste en dessous ; sélectionnez un nom pour ouvrir le fichier. Vous pouvez choisir plusieurs fichiers à la fois : ils sont téléversés l’un après l’autre. Si vous ne pouvez que lire le dépôt, la page l’indique et ne propose pas de téléversement. Un fichier ajouté pendant la pause d’un autre part en premier ; celui en pause attend [[ui:uploadContinue]].
 
 [[ui:pause]] interrompt le transfert et conserve les parties déjà téléversées, [[ui:uploadContinue]] envoie le reste. Pour reprendre plus tard, conservez l’[[ui:uploadId]] : saisissez-le sous [[ui:resumeTitle]], puis choisissez le même fichier. Le navigateur vous avertit avant que vous quittiez la page pendant un téléversement. Voir [Transferts](../use/transfers).
 
@@ -104,8 +104,8 @@ Dans [[ui:upload]], déposez un fichier sur la page ou choisissez-le. Le télév
 [[ui:downloads]] est une file des fichiers que vous téléchargez depuis la console. La console vérifie le SHA-256 de chaque fichier avant d’enregistrer le fichier final.
 
 - [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]] et [[ui:downloadsClearFinished]] pilotent l’ensemble de la file.
-- [[ui:downloadSettings]] définit [[ui:downloadConcurrency]] (de 1 à 8), [[ui:downloadInterval]] et [[ui:downloadWait]].
-- Après un rechargement de la page, reconnectez-vous et sélectionnez [[ui:downloadRestore]]. Reprenez ensuite chaque fichier et choisissez où l’enregistrer.
+- [[ui:downloadSettings]] définit [[ui:downloadConcurrency]] (de 1 à 8), [[ui:downloadInterval]] et [[ui:downloadWait]]. Au même endroit, [[ui:downloadsHold]] fait attendre les nouveaux téléchargements avant que la file ne contienne quoi que ce soit.
+- Après un rechargement de la page, reconnectez-vous et ouvrez cette page : la file revient d’elle-même. Reprenez ensuite chaque fichier et choisissez où l’enregistrer.
 
 Les gros téléchargements nécessitent Chrome ou Edge sur une adresse sécurisée (HTTPS ou l’ordinateur local). Les données temporaires restent dans le stockage privé du navigateur.
 
@@ -119,7 +119,7 @@ Un dépôt ne se crée pas séparément : il existe dès qu’un groupe ou une 
 
 ### Dépôts {#repositories}
 
-[[ui:repositories]] affiche les dépôts que vous pouvez voir, avec [[ui:repositoryRights]]. Chaque carte propose [[ui:repositoryOpen]], [[ui:repositoryStorage]] (quota, nettoyage automatique et nettoyage physique, sous la liste ; nécessite une clé de service avec les actions `storage.read` ou `storage.manage`) et, pour les administrateurs, [[ui:repositoryAccess]]. Un dépôt en miroir affiche le badge [[ui:mirrorBadge]]. Voir [Dépôts](../use/repositories) et [Stockage](../operate/storage).
+[[ui:repositories]] affiche les dépôts que vous pouvez voir, avec [[ui:repositoryRights]]. Le nom d’un dépôt ouvre ses fichiers. Chaque ligne propose [[ui:repositoryStorage]] (quota, nettoyage automatique et nettoyage physique, sous la liste ; nécessite une clé de service avec les actions `storage.read` ou `storage.manage`) et, pour les administrateurs, [[ui:repositoryAccess]]. Un dépôt en miroir affiche le badge [[ui:mirrorBadge]]. Voir [Dépôts](../use/repositories) et [Stockage](../operate/storage).
 
 ### Clés de service {#service-access}
 
@@ -137,7 +137,7 @@ La page [[ui:backups]] indique d’abord si les sauvegardes sont saines, puis af
 
 ### Premiers pas et référence de l’API {#getting-started-and-api-reference}
 
-[[ui:navStart]] présente ce qu’il faut faire en premier sur un nouveau serveur. [[ui:help]] liste des exemples de commandes. [[ui:helpLoad]] affiche les opérations d’API que votre compte ou votre clé actuel peut appeler ; une recherche dans la liste les charge d’elle-même.
+[[ui:navStart]] présente ce qu’il faut faire en premier sur un nouveau serveur. [[ui:help]] liste des exemples de commandes. En dessous figurent, par groupes, les opérations d’API que votre compte ou votre clé actuel peut appeler ; [[ui:helpLoad]] les relit.
 
 ## Commentaires {#feedback}
 

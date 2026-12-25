@@ -54,6 +54,12 @@
   }
 }
 @media (forced-colors: active) {
+  /* The arrow is drawn in the brand's colours: the system's own is the right one here. */
+  select:not([multiple]) {
+    appearance: auto;
+    padding-inline-end: var(--space-2);
+    background-image: none;
+  }
   .brand-mark,
   .empty-visual,
   button.primary,

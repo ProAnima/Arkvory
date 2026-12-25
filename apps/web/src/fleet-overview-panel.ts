@@ -1,5 +1,6 @@
 import type { FleetOverview, FleetOverviewAlert, FleetSite } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
+import { cellLabel } from './management-dom.js';
 import { message, relativeMessage, t } from './i18n.js';
 import type { MessageKey } from './messages.js';
 import { drawMap, layoutMap } from './fleet-map.js';
@@ -32,10 +33,11 @@ function svg(id: string): SVGSVGElement {
   return found;
 }
 
-const cell = (text: string) => {
+const cell = (text: string, label?: MessageKey) => {
   const td = document.createElement('td');
   // Names, origins and repositories come from sites: text, never markup.
-  td.textContent = text;
+  if (label) td.append(cellLabel(label));
+  td.append(text);
   return td;
 };
 
@@ -64,7 +66,8 @@ export class FleetOverviewPanel {
       ...overview.links.map((link) => {
         const row = document.createElement('tr');
         const behind = document.createElement('td');
-        const lag = document.createElement('div');
+        behind.append(cellLabel('fleetLinkBehind'));
+        const lag = document.createElement('span');
         if (link.failing) message(lag, 'fleetLinkFailing');
         else if (link.lagChanges === null) lag.textContent = '—';
         else message(lag, 'fleetLagValue', { lag: link.lagChanges });
@@ -78,9 +81,9 @@ export class FleetOverviewPanel {
         }
         row.append(
           cell(nameOf(link.from)),
-          cell(nameOf(link.to)),
-          cell(link.repository),
-          cell(link.sourceRepository),
+          cell(nameOf(link.to), 'fleetLinkTo'),
+          cell(link.repository, 'fleetMirrorRepository'),
+          cell(link.sourceRepository, 'fleetMirrorSourceRepository'),
           behind,
         );
         return row;

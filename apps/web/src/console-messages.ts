@@ -42,9 +42,11 @@ export const consoleEnglish = {
   keyBindingLine: '{repository}: {actions}',
   serviceAuditLine: '{action} · {actor} · {key}',
   updateHourOption: '{hour}:00 UTC',
-  helpOperationTitle: '{method} {path}',
   helpOperationIdentity: '{id} · {surface} · {visibility}',
-  helpHintConnected: 'You are connected. Load the API operations your access allows.',
+  helpHintConnected: 'The list holds the operations your access allows.',
+  helpOperations: 'API operations',
+  copyCommands: 'Copy commands',
+  commandsCopied: 'Copied',
   helpRemoteCliExample:
     'arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack',
   helpCliExample:
@@ -59,10 +61,10 @@ export const consoleEnglish = {
     'No service accounts are assigned to you yet. Ask the server owner to delegate one.',
   serviceAuditEmpty: 'No activity recorded yet.',
   repositoryEmpty: 'No repositories are available to this account or key.',
-  routeUnknown: 'This link does not match a console section. The artifact list is shown instead.',
+  routeUnknown: 'This link does not match a console section. The file list is shown instead.',
   routeUnavailable:
-    'This section is not available to the current account or key. The artifact list is shown instead.',
-  routeArtifactMissing: 'The linked artifact was not found or is not available to you.',
+    'This section is not available to the current account or key. The file list is shown instead.',
+  routeArtifactMissing: 'The linked file was not found or is not available to you.',
   routeSignIn: 'Sign in to open the linked page.',
   confirmCancel: 'Cancel',
   confirmDisableUser:
@@ -114,9 +116,11 @@ export const consoleRussian: Record<keyof typeof consoleEnglish, string> = {
   keyBindingLine: '{repository}: {actions}',
   serviceAuditLine: '{action} · {actor} · {key}',
   updateHourOption: '{hour}:00 UTC',
-  helpOperationTitle: '{method} {path}',
   helpOperationIdentity: '{id} · {surface} · {visibility}',
-  helpHintConnected: 'Подключение активно. Загрузите операции API, разрешённые вашим доступом.',
+  helpHintConnected: 'В списке только те операции, которые разрешает ваш доступ.',
+  helpOperations: 'Операции API',
+  copyCommands: 'Копировать команды',
+  commandsCopied: 'Скопировано',
   helpRemoteCliExample:
     'arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack',
   helpCliExample:
@@ -131,10 +135,10 @@ export const consoleRussian: Record<keyof typeof consoleEnglish, string> = {
     'Вам пока не назначены сервисные учётные записи. Попросите владельца сервера делегировать учётную запись.',
   serviceAuditEmpty: 'Действий пока нет.',
   repositoryEmpty: 'Этой учётной записи или ключу не доступен ни один репозиторий.',
-  routeUnknown: 'Ссылка не соответствует разделу консоли. Показан список артефактов.',
+  routeUnknown: 'Ссылка не соответствует разделу консоли. Показан список файлов.',
   routeUnavailable:
-    'Этот раздел недоступен текущей учётной записи или ключу. Показан список артефактов.',
-  routeArtifactMissing: 'Артефакт по ссылке не найден или недоступен вам.',
+    'Этот раздел недоступен текущей учётной записи или ключу. Показан список файлов.',
+  routeArtifactMissing: 'Файл по ссылке не найден или недоступен вам.',
   routeSignIn: 'Войдите, чтобы открыть страницу по ссылке.',
   confirmCancel: 'Отмена',
   confirmDisableUser:

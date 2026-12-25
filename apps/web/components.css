@@ -29,7 +29,7 @@ textarea,
 select {
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-control);
-  background: var(--color-input);
+  background-color: var(--color-input);
   padding: var(--space-1) var(--space-3);
   min-width: 0;
   max-width: 100%;
@@ -41,6 +41,23 @@ select {
   :is(input, textarea, select):hover:where(:not(:disabled, [readonly], :focus)) {
     border-color: var(--color-muted);
   }
+}
+/* A list of choices has the arrow of the brand instead of the browser's own. */
+select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: var(--space-8);
+  background-image: var(--chevron-down-start), var(--chevron-down-end);
+  background-repeat: no-repeat;
+  background-size: var(--chevron-size) var(--chevron-size);
+  background-position:
+    right calc(var(--space-3) + var(--chevron-size)) center,
+    right var(--space-3) center;
+  text-overflow: ellipsis;
+}
+:root[dir='rtl'] select:not([multiple]) {
+  background-position:
+    left var(--space-3) center,
+    left calc(var(--space-3) + var(--chevron-size)) center;
 }
 :is(input, textarea, select):focus-visible {
   border-color: var(--color-focus);
@@ -194,6 +211,10 @@ button.link-button {
 .table {
   overflow-x: auto;
 }
+/* Headings over no rows say nothing: the words of the empty list stand there instead. */
+.table:has(> table > tbody:only-of-type:empty) {
+  display: none;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -275,6 +296,11 @@ td button {
   padding-inline: 0;
   padding-bottom: 0;
 }
+/* A foot with nothing to say and nothing to press takes no room; its status stays in place for a
+   screen reader. */
+.table-footer:not(:has(> :not([hidden], output:empty))) {
+  padding: 0;
+}
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -285,7 +311,8 @@ td button {
   padding: var(--space-8) var(--space-5);
   gap: var(--space-2);
 }
-/* The brand's empty state: a title in the display face, then a short muted line. */
+/* The brand's empty state: the sign of the product puts itself together, then a title in the
+   display face and a short muted line. */
 .empty-state h3 {
   font-family: var(--font-display);
   font-size: var(--text-lg);
@@ -298,14 +325,9 @@ td button {
   line-height: var(--leading-relaxed);
 }
 .empty-visual {
-  width: var(--empty-icon-size);
-  height: var(--empty-icon-size);
-  display: grid;
-  place-items: center;
-  color: var(--color-accent);
-  border-radius: var(--radius-large);
-  background: var(--color-info-bg);
-  margin-bottom: var(--space-3);
+  width: var(--sign-size);
+  height: var(--sign-size);
+  color: var(--color-text);
 }
 .empty-visual svg {
   width: 100%;
@@ -343,6 +365,17 @@ ul:empty {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+/* The cross that empties a search is drawn in the colours of the console, not of the browser. */
+input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  margin-inline-start: var(--space-2);
+  background:
+    linear-gradient(45deg, transparent 45%, var(--color-muted) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--color-muted) 45% 55%, transparent 55%);
+  cursor: pointer;
 }
 .file-picker {
   align-items: center;
@@ -410,7 +443,7 @@ progress::-moz-progress-bar {
   font-size: var(--text-sm);
   padding: var(--space-2) var(--space-4);
   position: sticky;
-  top: var(--space-2);
+  top: calc(var(--header-height) + var(--space-2));
   z-index: var(--z-status);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);

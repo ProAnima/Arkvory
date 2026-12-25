@@ -41,7 +41,7 @@ Vous ne voyez que les dépôts sur lesquels votre identifiant possède un droit.
 
 Dans la console, ouvrez [[ui:repositories]]. Chaque carte affiche le nom du dépôt et, sous [[ui:repositoryRights]], les actions dont vous disposez. Les boutons sont :
 
-- [[ui:repositoryOpen]] ouvre le catalogue du dépôt. Il apparaît lorsque vous pouvez lister les artefacts.
+- Le nom du dépôt ouvre ses fichiers, lorsque vous pouvez lister les artefacts.
 - [[ui:repositoryStorage]] ouvre les réglages de stockage du dépôt, sous la liste. Il apparaît lorsque vous pouvez lire la politique de stockage ou les diagnostics.
 - [[ui:repositoryAccess]] mène à l’administration des utilisateurs et des services. Il apparaît pour les administrateurs et les administrateurs de service.
 
@@ -71,7 +71,7 @@ Une carte contient `id`, `formats` (toujours `upack` et `assets`) et `permission
 
 ## Choisir un dépôt dans la console {#choose}
 
-La liste [[ui:repository]], à côté des onglets, contient les dépôts que vous pouvez lire. Après votre connexion, la console ouvre `releases` si vous pouvez le lire, sinon le premier dépôt que vous pouvez lire. Pour travailler dans un autre, choisissez-le dans la liste : les fichiers, les paquets, l’historique et les téléversements utilisent alors ce dépôt, et la page ouverte l’affiche aussitôt. [[ui:repositoryOpen]] sur une carte fait la même chose et ouvre les fichiers.
+La liste [[ui:repository]], à côté des onglets, contient les dépôts que vous pouvez lire. Après votre connexion, la console ouvre `releases` si vous pouvez le lire, sinon le premier dépôt que vous pouvez lire. Pour travailler dans un autre, choisissez-le dans la liste : les fichiers, les paquets, l’historique et les téléversements utilisent alors ce dépôt, et la page ouverte l’affiche aussitôt. Le nom d’un dépôt dans [[ui:repositories]] fait la même chose et ouvre les fichiers.
 
 L’adresse d’un artefact dans la console contient son dépôt : `#/artifact/<repository>/<id>`. Un lien vers un artefact d’un dépôt que vous ne pouvez pas lire affiche un message et le catalogue.
 

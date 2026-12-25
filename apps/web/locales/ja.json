@@ -148,8 +148,8 @@
     "text": "この名前の項目は既に存在します。別の名前を選択してください。"
   },
   "errorStageLimit": {
-    "en": "This artifact already has the maximum number of stages. Remove one first.",
-    "text": "このアーティファクトのステージ数は既に上限に達しています。先にステージを1つ削除してください。"
+    "en": "This file already has the maximum number of stages. Remove one first.",
+    "text": "このファイルのステージ数は既に上限に達しています。先にステージを1つ削除してください。"
   },
   "errorStorageQuota": {
     "en": "The repository quota is used up. Delete old builds or ask an administrator to raise it.",
@@ -286,10 +286,6 @@
   "managementAccountInfo": {
     "en": "ID {id} · version {revision}",
     "text": "ID {id} · バージョン{revision}"
-  },
-  "repositoryOpen": {
-    "en": "Open files",
-    "text": "ファイルを開く"
   },
   "repositoryStorage": {
     "en": "Storage & cleanup",
@@ -2383,17 +2379,25 @@
     "en": "{hour}:00 UTC",
     "text": "{hour}:00 UTC"
   },
-  "helpOperationTitle": {
-    "en": "{method} {path}",
-    "text": "{method} {path}"
-  },
   "helpOperationIdentity": {
     "en": "{id} · {surface} · {visibility}",
     "text": "{id} · {surface} · {visibility}"
   },
   "helpHintConnected": {
-    "en": "You are connected. Load the API operations your access allows.",
-    "text": "接続済みです。アクセス権で許可されているAPI操作を読み込んでください。"
+    "en": "The list holds the operations your access allows.",
+    "text": "一覧には、お使いのアクセス権で許可された操作だけが表示されます。"
+  },
+  "helpOperations": {
+    "en": "API operations",
+    "text": "APIの操作"
+  },
+  "copyCommands": {
+    "en": "Copy commands",
+    "text": "コマンドをコピー"
+  },
+  "commandsCopied": {
+    "en": "Copied",
+    "text": "コピーしました"
   },
   "helpRemoteCliExample": {
     "en": "arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack",
@@ -2432,16 +2436,16 @@
     "text": "このアカウントまたはキーで利用できるリポジトリはありません。"
   },
   "routeUnknown": {
-    "en": "This link does not match a console section. The artifact list is shown instead.",
-    "text": "このリンクはコンソールのどのセクションにも該当しません。代わりにアーティファクトの一覧を表示しています。"
+    "en": "This link does not match a console section. The file list is shown instead.",
+    "text": "このリンクはコンソールのどのセクションにも該当しません。代わりにファイルの一覧を表示しています。"
   },
   "routeUnavailable": {
-    "en": "This section is not available to the current account or key. The artifact list is shown instead.",
-    "text": "このセクションは、現在のアカウントまたはキーでは利用できません。代わりにアーティファクトの一覧を表示しています。"
+    "en": "This section is not available to the current account or key. The file list is shown instead.",
+    "text": "このセクションは、現在のアカウントまたはキーでは利用できません。代わりにファイルの一覧を表示しています。"
   },
   "routeArtifactMissing": {
-    "en": "The linked artifact was not found or is not available to you.",
-    "text": "リンク先のアーティファクトが見つからないか、利用できません。"
+    "en": "The linked file was not found or is not available to you.",
+    "text": "リンク先のファイルが見つからないか、利用できません。"
   },
   "routeSignIn": {
     "en": "Sign in to open the linked page.",
@@ -2592,12 +2596,12 @@
     "text": "保存済みのポリシー：{count}件の候補を表示しています。ほかにも候補があります。"
   },
   "deletionTitle": {
-    "en": "Delete artifact",
-    "text": "アーティファクトの削除"
+    "en": "Delete file",
+    "text": "ファイルの削除"
   },
   "deletionHelp": {
-    "en": "Deletion removes this artifact from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
-    "text": "削除すると、このアーティファクトはカタログから除かれ、新たにダウンロードできなくなります。ここでは元に戻せません。既存のファイル履歴、添付ファイル、外部参照は保護されます。ディスク領域はメンテナンス中に別途解放されます。"
+    "en": "Deletion removes this file from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
+    "text": "削除すると、このファイルはカタログから除かれ、新たにダウンロードできなくなります。ここでは元に戻せません。既存のファイル履歴、添付ファイル、外部参照は保護されます。ディスク領域はメンテナンス中に別途解放されます。"
   },
   "deletionInspect": {
     "en": "Check dependencies",
@@ -2616,44 +2620,44 @@
     "text": "削除を妨げる参照はありません。この明示的な操作では、ラベルに関係なく削除が許可されます（releaseも含む）。依存関係とメタデータはもう一度確認されます。"
   },
   "deletionReference": {
-    "en": "An external service has pinned this artifact.",
-    "text": "外部サービスがこのアーティファクトを固定しています。"
+    "en": "An external service has pinned this file.",
+    "text": "外部サービスがこのファイルを固定しています。"
   },
   "deletionAsset": {
-    "en": "A file path or its history uses this artifact.",
-    "text": "ファイルパスまたはその履歴が、このアーティファクトを使用しています。"
+    "en": "A file path or its history uses this file.",
+    "text": "ファイルパスまたはその履歴が、このファイルを使用しています。"
   },
   "deletionAttachment": {
-    "en": "Another build lists this artifact as an attachment, now or in its history.",
-    "text": "別のビルドが、現在または履歴の中で、このアーティファクトを添付ファイルとして参照しています。"
+    "en": "Another build lists this file as an attachment, now or in its history.",
+    "text": "別のビルドが、現在または履歴の中で、このファイルを添付ファイルとして参照しています。"
   },
   "deletionLabel": {
     "en": "A retention rule protects this label.",
     "text": "保持ルールがこのラベルを保護しています。"
   },
   "deletionStage": {
-    "en": "The artifact is promoted to a stage; remove the stage first.",
-    "text": "このアーティファクトはステージにプロモートされています。先にステージを削除してください。"
+    "en": "The file is promoted to a stage; remove the stage first.",
+    "text": "このファイルはステージにプロモートされています。先にステージを削除してください。"
   },
   "deletionConfirm": {
-    "en": "Paste the selected artifact ID to confirm deletion",
-    "text": "削除を確定するには、選択したアーティファクトのIDを貼り付けてください"
+    "en": "Paste the ID of this file to confirm deletion",
+    "text": "削除を確定するには、このファイルのIDを貼り付けてください"
   },
   "deletionSubmit": {
-    "en": "Delete this artifact",
-    "text": "このアーティファクトを削除"
+    "en": "Delete this file",
+    "text": "このファイルを削除"
   },
   "deletionRecheck": {
-    "en": "The artifact changed or is protected. Check dependencies again before proceeding.",
-    "text": "アーティファクトが変更されたか、保護されています。続行する前に、依存関係をもう一度確認してください。"
+    "en": "The file changed or is protected. Check dependencies again before proceeding.",
+    "text": "ファイルが変更されたか、保護されています。続行する前に、依存関係をもう一度確認してください。"
   },
   "deletionDone": {
-    "en": "Artifact deleted. Physical cleanup will run separately.",
-    "text": "アーティファクトを削除しました。物理クリーンアップは別途実行されます。"
+    "en": "File deleted. Physical cleanup will run separately.",
+    "text": "ファイルを削除しました。物理クリーンアップは別途実行されます。"
   },
   "deletionRefresh": {
-    "en": "Artifact deleted, but the catalog could not be refreshed. Reload the list.",
-    "text": "アーティファクトを削除しましたが、カタログを更新できませんでした。一覧を再読み込みしてください。"
+    "en": "File deleted, but the catalog could not be refreshed. Reload the list.",
+    "text": "ファイルを削除しましたが、カタログを更新できませんでした。一覧を再読み込みしてください。"
   },
   "labelPresets": {
     "en": "Common build labels",
@@ -2724,8 +2728,8 @@
     "text": "ファイルをアップロード"
   },
   "attachmentExisting": {
-    "en": "Link published artifact",
-    "text": "公開済みのアーティファクトをリンク"
+    "en": "Link published file",
+    "text": "公開済みのファイルをリンク"
   },
   "attachmentKind": {
     "en": "Purpose",
@@ -2951,6 +2955,10 @@
     "en": "Apply limits",
     "text": "制限を適用"
   },
+  "downloadsHold": {
+    "en": "Hold new downloads",
+    "text": "新しいダウンロードを保留"
+  },
   "downloadPolicySaved": {
     "en": "Queue limits updated. Downloads already running will continue.",
     "text": "キューの制限を更新しました。実行中のダウンロードはそのまま続行されます。"
@@ -3028,8 +3036,8 @@
     "text": "履歴"
   },
   "metadata": {
-    "en": "Artifact details",
-    "text": "アーティファクトの詳細"
+    "en": "File details",
+    "text": "ファイルの詳細"
   },
   "theme": {
     "en": "Appearance",
@@ -3552,8 +3560,8 @@
     "text": "転送を一時停止しました。同じファイルで再開できます。"
   },
   "selectArtifact": {
-    "en": "Select an artifact",
-    "text": "アーティファクトを選択してください"
+    "en": "Choose a file",
+    "text": "ファイルを選択してください"
   },
   "selectHint": {
     "en": "Open a file in the catalog or history.",
@@ -3564,8 +3572,8 @@
     "text": "ファイルに戻る"
   },
   "selected": {
-    "en": "Artifact ID",
-    "text": "アーティファクトID"
+    "en": "File ID",
+    "text": "ファイルID"
   },
   "labels": {
     "en": "Labels",
@@ -3628,8 +3636,8 @@
     "text": "ファイルを割り当て"
   },
   "historyLoad": {
-    "en": "Load history",
-    "text": "履歴を読み込む"
+    "en": "Show versions",
+    "text": "バージョンを表示"
   },
   "historyHint": {
     "en": "Restoring creates a new version. Open any version to download its original file.",
@@ -3660,8 +3668,32 @@
     "text": "以前のバージョン"
   },
   "historyEmpty": {
-    "en": "Enter a file path to explore its history.",
-    "text": "履歴を表示するには、ファイルパスを入力してください。"
+    "en": "Choose a file to see its versions, or enter its path.",
+    "text": "ファイルを選ぶとバージョンが表示されます。パスの入力もできます。"
+  },
+  "historyFiles": {
+    "en": "Files with a history",
+    "text": "履歴のあるファイル"
+  },
+  "historyNone": {
+    "en": "No versions here yet",
+    "text": "バージョンはまだありません"
+  },
+  "historyNoneHint": {
+    "en": "A file gets versions once it has a permanent path, for example releases/current.upack.",
+    "text": "releases/current.upack のような固定パスを持つファイルにバージョンが付きます。"
+  },
+  "historyNoPath": {
+    "en": "No file has a path that starts like this. Type the path from its start, for example releases/current.upack.",
+    "text": "このように始まるパスのファイルはありません。パスは先頭から入力してください（例：releases/current.upack）。"
+  },
+  "historyFirstFiles": {
+    "en": "The first {count} files are shown. Type the start of a path to see others.",
+    "text": "最初の{count}件のファイルを表示しています。ほかのファイルを表示するには、パスの先頭を入力してください。"
+  },
+  "uploadFolder": {
+    "en": "A folder cannot be uploaded. Drop the files that are in it.",
+    "text": "フォルダーはアップロードできません。中のファイルをドロップしてください。"
   },
   "historyCount": {
     "en": "{count} versions loaded · current version {revision}",
@@ -3680,8 +3712,8 @@
     "text": "開始するには、リポジトリに接続してください。"
   },
   "searching": {
-    "en": "Loading artifacts…",
-    "text": "アーティファクトを読み込んでいます…"
+    "en": "Loading files…",
+    "text": "ファイルを読み込んでいます…"
   },
   "revisionStatus": {
     "en": "Details opened · version {revision}",
@@ -3712,8 +3744,8 @@
     "text": "既にアップロードが進行中です。"
   },
   "selectError": {
-    "en": "Open an artifact first.",
-    "text": "先にアーティファクトを開いてください。"
+    "en": "Open a file first.",
+    "text": "先にファイルを開いてください。"
   },
   "hashError": {
     "en": "Could not read or verify the selected file. Please select it again.",
@@ -5192,8 +5224,8 @@
     "text": "検索"
   },
   "tourCatalogSearchText": {
-    "en": "A file name or a metadata value finds the artifacts that have it.",
-    "text": "ファイル名またはメタデータの値で、それを持つアーティファクトを探せます。"
+    "en": "A file name or a metadata value finds the files that have it.",
+    "text": "ファイル名またはメタデータの値で、それを持つファイルを探せます。"
   },
   "tourCatalogLabel": {
     "en": "Filters",
@@ -5208,8 +5240,8 @@
     "text": "すべてのファイル"
   },
   "tourCatalogListText": {
-    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
-    "text": "各アーティファクトの名前、サイズ、日付、ラベルです。名前を選ぶと詳細が開きます。"
+    "en": "Name, size, date and labels of each file. Select a name to open its details.",
+    "text": "各ファイルの名前、サイズ、日付、ラベルです。名前を選ぶと詳細が開きます。"
   },
   "tourCatalogActions": {
     "en": "Download",
@@ -5224,8 +5256,8 @@
     "text": "表示件数"
   },
   "tourCatalogCountText": {
-    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
-    "text": "これまでに読み込んだアーティファクトの数です。「さらに読み込む」で次の分を読み込みます。"
+    "en": "The number of files loaded so far; Load more brings the next ones.",
+    "text": "これまでに読み込んだファイルの数です。「さらに読み込む」で次の分を読み込みます。"
   },
   "tourCatalogUpload": {
     "en": "Upload a file",
@@ -5858,6 +5890,26 @@
   "uploadDropHint": {
     "en": "The upload starts at once. A UPack file joins the packages by itself.",
     "text": "アップロードはすぐに始まります。UPack ファイルは自動でパッケージに加わります。"
+  },
+  "uploadReadOnlyTitle": {
+    "en": "You can only read here",
+    "text": "ここでは読み取りのみ可能です"
+  },
+  "uploadReadOnly": {
+    "en": "Choose another repository above or ask the administrator for write access.",
+    "text": "上で別のリポジトリを選ぶか、管理者に書き込み権限を依頼してください。"
+  },
+  "packagesEmptyTitle": {
+    "en": "No packages yet",
+    "text": "パッケージはまだありません"
+  },
+  "packagesEmpty": {
+    "en": "Upload a UPack file: it appears here by itself.",
+    "text": "UPack ファイルをアップロードすると、ここに自動で表示されます。"
+  },
+  "uploadDropHere": {
+    "en": "Drop to upload to {repository}",
+    "text": "ドロップすると {repository} にアップロードします"
   },
   "uploadsLeft": {
     "en": "Files left after this one: {count}",

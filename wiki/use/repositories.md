@@ -41,7 +41,7 @@ You see only the repositories your credential has a right in. A repository you h
 
 In the console, open [[ui:repositories]]. Each card shows the repository name and, under [[ui:repositoryRights]], the actions you hold there. The buttons are:
 
-- [[ui:repositoryOpen]] opens the catalog of the repository. It appears when you may list artifacts.
+- The name of the repository opens its files, when you may list artifacts.
 - [[ui:repositoryStorage]] opens the storage settings of the repository below the list. It appears when you may read the storage policy or diagnostics.
 - [[ui:repositoryAccess]] leads to user and service administration. It appears for administrators and service administrators.
 
@@ -71,7 +71,7 @@ A card is `id`, `formats` (always `upack` and `assets`) and `permissions`. It te
 
 ## Choose a repository in the console {#choose}
 
-The [[ui:repository]] list beside the tabs holds the repositories you may read. After you sign in, the console opens `releases` if you can read it, and otherwise the first repository you can read. To work in another one, choose it from the list: files, packages, history and uploads then use that repository, and the open page shows it at once. [[ui:repositoryOpen]] on a card does the same and opens the files.
+The [[ui:repository]] list beside the tabs holds the repositories you may read. After you sign in, the console opens `releases` if you can read it, and otherwise the first repository you can read. To work in another one, choose it from the list: files, packages, history and uploads then use that repository, and the open page shows it at once. The name of a repository in [[ui:repositories]] does the same and opens the files.
 
 The address of an artifact in the console contains its repository: `#/artifact/<repository>/<id>`. A link to an artifact in a repository you cannot read shows a message and the catalog.
 

@@ -1,6 +1,11 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { command, disclosure, helpText, node } from './management-dom.js';
+import { openName } from './artifact-row.js';
+import { emptyVisual } from './product-sign.js';
+import { tile } from './file-kind.js';
+import { command, helpText, node } from './management-dom.js';
 import { ManagementTask } from './management-task.js';
+
+type RepositoryResponse = Awaited<ReturnType<ArkvoryClient['repositories']>>['items'][number];
 
 export class RepositoryConsole {
   private readonly task: ManagementTask;
@@ -44,34 +49,59 @@ export class RepositoryConsole {
       this.cursor = page.next;
       this.next.hidden = !page.next;
       this.list.replaceChildren();
-      for (const repository of page.items) {
-        // One dense row per repository: name, collapsible rights as chips, actions.
-        const card = node('article', undefined, 'repository-row');
-        card.dataset['repositoryId'] = repository.id;
-        const title = node('h3');
-        title.textContent = repository.id;
-        const rights = disclosure('repositoryRights');
-        const chips = node('div', undefined, 'permission-chips');
-        for (const permission of repository.permissions)
-          chips.append(node('span', `permission.${permission}`, 'badge'));
-        rights.append(chips);
-        const actions = node('div', undefined, 'management-actions');
-        if (repository.permissions.includes('artifact.list'))
-          actions.append(
-            command('repositoryOpen', () => {
-              this.select(repository.id, false);
-            }),
-          );
-        if (repository.permissions.some((p) => p === 'storage.read' || p === 'diagnostics.read'))
-          actions.append(
-            command('repositoryStorage', () => {
-              this.select(repository.id, true);
-            }),
-          );
-        card.append(title, rights, actions);
-        this.list.append(card);
+      for (const repository of page.items) this.list.append(this.row(repository));
+      if (!page.items.length) {
+        const empty = node('div', undefined, 'empty-state compact-empty');
+        empty.append(emptyVisual(), node('p', 'repositoryEmpty'));
+        this.list.append(empty);
       }
-      if (!page.items.length) this.list.append(node('p', 'repositoryEmpty', 'hint'));
     });
+  }
+
+  /** One row per repository: what it is, what may be done in it, and a press opens its files. */
+  private row(repository: RepositoryResponse) {
+    const { id, permissions } = repository;
+    const row = node('article', undefined, 'repository-row row-link');
+    row.dataset['repositoryId'] = id;
+    const title = node('h3');
+    const actions = node('div', undefined, 'row-actions');
+    if (permissions.includes('artifact.list')) {
+      const open = openName(`repository-${id}`, id, () => {
+        this.select(id, false);
+      });
+      open.dataset['open'] = 'files';
+      title.append(open);
+    } else title.textContent = id;
+    if (permissions.some((right) => right === 'storage.read' || right === 'diagnostics.read'))
+      actions.append(
+        command('repositoryStorage', () => {
+          this.select(id, true);
+        }),
+      );
+    const head = node('div', undefined, 'with-tile');
+    const words = node('div', undefined, 'repository-words');
+    words.append(title, this.rights(permissions));
+    head.append(tile('database'), words);
+    row.append(head, actions);
+    return row;
+  }
+
+  /** The rights in one or two words; every single one opens under them. */
+  private rights(permissions: RepositoryResponse['permissions']) {
+    const summary = node('summary');
+    const level = permissions.includes('upload.create') ? 'write' : 'read';
+    summary.append(
+      node('span', 'repositoryRights', 'sr-only'),
+      node('span', level, 'pa-tag'),
+      ...(permissions.includes('storage.manage')
+        ? [node('span', 'permission.storage.manage', 'pa-tag')]
+        : []),
+    );
+    const all = node('details', undefined, 'repository-rights');
+    const list = node('div', undefined, 'tags');
+    for (const permission of permissions)
+      list.append(node('span', `permission.${permission}`, 'pa-tag'));
+    all.append(summary, list);
+    return all;
   }
 }

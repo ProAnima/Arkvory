@@ -22,14 +22,16 @@ async function exerciseCatalogStages(page, f, id) {
   });
   const row = fileRow(page, id);
   await row.locator('.artifact-stage', { hasText: 'smoke' }).waitFor();
-  assert.deepEqual(await row.locator('.artifact-tags .badge').allTextContents(), [
-    'smoke',
-    'linux',
-    'release',
-  ]);
+  assert.deepEqual(await marksOf(row), ['smoke', 'linux', 'release']);
   const removed = await stage('DELETE');
   assert.ok(removed.statusCode < 300, removed.body);
 }
+
+/** Stages, then labels, as a person reads them in the row; the names for screen readers aside. */
+const marksOf = (row) =>
+  row
+    .locator('.artifact-tags > :not(.sr-only)')
+    .evaluateAll((marks) => marks.map((mark) => mark.innerText.trim()));
 
 // Real API/database: stages, history, promotion to a second repository and RU/EN layout.
 export async function exercisePromotion(page, f) {
@@ -51,13 +53,12 @@ export async function exercisePromotion(page, f) {
   await openPage(page, 'catalog');
   const row = fileRow(page, id);
   await row.waitFor();
-  // Search rows carry size, publication time and current labels without opening the artifact.
-  assert.match(await row.locator('.artifact-facts').textContent(), /23\s*B/);
-  assert.equal(await row.locator('.artifact-facts time').count(), 1);
-  assert.deepEqual(await row.locator('.artifact-tags .badge').allTextContents(), [
-    'linux',
-    'release',
-  ]);
+  // Search rows carry size, publication time and current labels without opening the file.
+  const facts = await row.locator('td').allInnerTexts();
+  assert.match(facts[1], /^23\s*B$/);
+  assert.match(facts[2], /\d{4}/);
+  assert.equal(await row.locator('time').count(), 1);
+  assert.deepEqual(await marksOf(row), ['linux', 'release']);
   assert.equal(await row.locator('.artifact-stage').count(), 0);
   await row.locator('button').first().click();
   await page.locator('#promotion-panel').waitFor();

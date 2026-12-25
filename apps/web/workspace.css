@@ -10,6 +10,10 @@
 .download-toolbar {
   margin-bottom: var(--space-4);
 }
+/* An empty queue has nothing to steer, and its page explains itself; a held one can go on. */
+#download-held[hidden] ~ .download-toolbar:has(~ #download-empty:not([hidden])) {
+  display: none;
+}
 .download-policy label {
   flex: 1 1 var(--label-min);
 }
@@ -107,51 +111,6 @@ label:has(> * + input[type='checkbox']:where(:not(.pa-toggle))) {
   font-weight: var(--weight-semibold);
   overflow-wrap: anywhere;
 }
-.artifact-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-.artifact-facts,
-.artifact-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
-}
-.artifact-facts {
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-  margin-top: var(--space-1);
-}
-.artifact-tags {
-  gap: var(--space-1);
-}
-.artifact-tags .badge {
-  padding-block: 0;
-}
-.stage-badge {
-  border-color: var(--color-accent);
-  background: var(--color-info-bg);
-  color: var(--color-text);
-  font-weight: var(--weight-semibold);
-}
-.catalog-table table {
-  table-layout: fixed;
-  min-width: 0;
-}
-.catalog-table th:last-child {
-  width: var(--table-actions-width);
-  text-align: end;
-}
-/* Row actions sit at the row's end, under their column header. */
-.catalog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}
 /* The count closes the toolbar; loading more sits centered under the rows. */
 .catalog-count {
   margin-inline-start: auto;
@@ -159,7 +118,6 @@ label:has(> * + input[type='checkbox']:where(:not(.pa-toggle))) {
 .catalog-footer {
   justify-content: center;
 }
-.catalog-actions button,
 .download-actions button {
   margin: 0;
 }
@@ -275,20 +233,6 @@ output:not(.status-bar output, .transfer-card output, .toolbar output, :empty) {
     font-size: var(--text-lg);
     white-space: normal;
   }
-  /* The name takes the width: the row's one action is an icon, and the headings say nothing new. */
-  .catalog-table thead {
-    display: none;
-  }
-  .catalog-table td {
-    padding-inline: var(--space-3);
-  }
-  .catalog-table td:last-child {
-    width: calc(var(--control-height) + 2 * var(--space-3));
-  }
-  .catalog-actions button {
-    width: 100%;
-    min-height: var(--control-height);
-  }
   .download-toolbar > button {
     flex: 1 1 var(--label-min);
   }
@@ -305,6 +249,19 @@ output:not(.status-bar output, .transfer-card output, .toolbar output, :empty) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
   gap: var(--space-3);
   align-items: end;
+}
+/* The names of the two columns stand once, over the first pair; a screen reader hears them in every
+   field. */
+.metadata-row + .metadata-row > label > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.metadata-row + .metadata-row > :not(label) {
+  margin-top: 0;
 }
 .label-presets button[aria-pressed='true'] {
   color: var(--color-on-accent);
@@ -358,10 +315,8 @@ output:not(.status-bar output, .transfer-card output, .toolbar output, :empty) {
 }
 @media (max-width: 760px) {
   .metadata-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .metadata-row > button {
-    justify-self: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: var(--space-2);
   }
   .attachment-row {
     flex-direction: column;
@@ -444,9 +399,35 @@ output:not(.status-bar output, .transfer-card output, .toolbar output, :empty) {
 :is(.mirror-state[data-state='failing'] > .badge, .mirror-badge[data-state='failing']) {
   color: var(--color-error);
 }
-/* Nobody uploads into a mirror; the server refuses it anyway (409 mirror_read_only). */
-:root[data-mirror='true'] #heading-upload {
+/* Nobody uploads into a mirror or without the right to it; the server refuses it anyway. */
+:root:is([data-mirror='true'], [data-upload='refused']) #heading-upload,
+:root[data-upload='refused'] #upload,
+:root:not([data-upload='refused']) #upload-read-only {
   display: none;
+}
+/* No path starts like this: the invitation to choose from the list has nothing to choose from. */
+#history-status[data-i18n='historyEmpty']:has(
+    + #history-start > #history-files-note[data-i18n='historyNoPath']:not([hidden])
+  ) {
+  display: none;
+}
+/* Before the first answer a list says that it is on its way; a quick one never gets to it. */
+.page-loading {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-10) var(--space-4);
+  animation: late-enter var(--motion-draw) var(--motion-ease);
+}
+[aria-busy='true']
+  .table:has(> table > tbody:empty)
+  + .page-loading:not(:has(~ .empty-state:not([hidden]))) {
+  display: flex;
+}
+#catalog-panel:has(#artifacts:empty) #catalog-count {
+  visibility: hidden;
 }
 /* Download link (ADR 0062): the URL stays selectable for manual copying. */
 .download-link-result {

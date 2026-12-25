@@ -169,6 +169,9 @@ export class BackupSession {
       this.ui.form.offer(status.plan);
       this.render();
       this.schedule();
+    } catch (error) {
+      if (current === this.loads) this.ui.view.failed();
+      throw error;
     } finally {
       if (current === this.loads) this.ui.summary.removeAttribute('aria-busy');
     }

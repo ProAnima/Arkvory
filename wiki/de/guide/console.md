@@ -78,7 +78,7 @@ Die Seite [[ui:packages]] listet registrierte UPack-Versionen auf. Geben Sie den
 
 ### Dateiverlauf {#file-history}
 
-Ein Dateipfad wie `builds/game/1.4/GameSetup.exe` kann viele Male auf neuen Inhalt verweisen. Jede Änderung ist eine neue Version. Wählen Sie in [[ui:history]] einen Pfad aus der Liste oder geben Sie ihn ein, und wählen Sie dann [[ui:historyLoad]]. Sie sehen jede Version mit Autor und Zeit. Sie können jede Version öffnen, um ihren ursprünglichen Inhalt herunterzuladen. Das Wiederherstellen einer alten Version erzeugt eine neue Version; es wird nichts gelöscht. Siehe [Dateien und Pfade](../use/files).
+Ein Dateipfad wie `builds/game/1.4/GameSetup.exe` kann viele Male auf neuen Inhalt verweisen. Jede Änderung ist eine neue Version. Wählen Sie in [[ui:history]] eine Datei aus der Liste, oder geben Sie ihren Pfad ein und wählen Sie [[ui:historyLoad]]. Sie sehen jede Version mit Autor und Zeit. Sie können jede Version öffnen, um ihren ursprünglichen Inhalt herunterzuladen. Das Wiederherstellen einer alten Version erzeugt eine neue Version; es wird nichts gelöscht. Siehe [Dateien und Pfade](../use/files).
 
 ### Artefaktdetails {#artifact-details}
 
@@ -95,7 +95,7 @@ Die Seite einer Datei beginnt mit ihrem Namen, mit [[ui:download]] und mit [[ui:
 
 ### Upload {#upload}
 
-Ziehen Sie in [[ui:upload]] eine Datei auf die Seite oder wählen Sie sie aus. Der Upload beginnt sofort: Die Konsole berechnet den SHA-256-Wert der Datei und sendet sie dann in Teilen. Eine UPack-Datei wird automatisch als Paket registriert. Die fertigen Dateien stehen in der Liste darunter; wählen Sie einen Namen, um die Datei zu öffnen. Sie können mehrere Dateien auf einmal auswählen: Sie werden nacheinander hochgeladen.
+Ziehen Sie in [[ui:upload]] eine Datei hinein oder wählen Sie sie aus. Sie können eine Datei auch auf jede andere Seite der Konsole ziehen: Sie geht in das gewählte Repository, und diese Seite öffnet sich von selbst. Der Upload beginnt sofort: Die Konsole berechnet den SHA-256-Wert der Datei und sendet sie dann in Teilen. Eine UPack-Datei wird automatisch als Paket registriert. Die fertigen Dateien stehen in der Liste darunter; wählen Sie einen Namen, um die Datei zu öffnen. Sie können mehrere Dateien auf einmal auswählen: Sie werden nacheinander hochgeladen. Wenn Sie das Repository nur lesen dürfen, sagt die Seite das und bietet keinen Upload an. Eine Datei, die Sie während der Pause einer anderen hinzufügen, geht zuerst; die angehaltene wartet auf [[ui:uploadContinue]].
 
 Mit [[ui:pause]] halten Sie die Übertragung an; die bereits hochgeladenen Teile bleiben erhalten. [[ui:uploadContinue]] sendet den Rest. Um später fortzufahren, bewahren Sie die [[ui:uploadId]] auf: Geben Sie sie unter [[ui:resumeTitle]] ein und wählen Sie dann dieselbe Datei. Der Browser warnt Sie, bevor Sie die Seite während eines Uploads verlassen. Siehe [Übertragungen](../use/transfers).
 
@@ -104,8 +104,8 @@ Mit [[ui:pause]] halten Sie die Übertragung an; die bereits hochgeladenen Teile
 [[ui:downloads]] ist eine Warteschlange der Dateien, die Sie aus der Konsole herunterladen. Die Konsole prüft den SHA-256-Wert jeder Datei, bevor sie die endgültige Datei speichert.
 
 - [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]] und [[ui:downloadsClearFinished]] steuern die gesamte Warteschlange.
-- [[ui:downloadSettings]] legt [[ui:downloadConcurrency]] (1 bis 8), [[ui:downloadInterval]] und [[ui:downloadWait]] fest.
-- Melden Sie sich nach dem Neuladen der Seite erneut an und wählen Sie [[ui:downloadRestore]]. Setzen Sie dann jede Datei fort und wählen Sie, wo sie gespeichert werden soll.
+- [[ui:downloadSettings]] legt [[ui:downloadConcurrency]] (1 bis 8), [[ui:downloadInterval]] und [[ui:downloadWait]] fest. Ebenfalls dort lässt [[ui:downloadsHold]] neue Downloads warten, bevor etwas in der Warteschlange steht.
+- Melden Sie sich nach dem Neuladen der Seite erneut an und öffnen Sie diese Seite: Die Warteschlange kommt von selbst zurück. Setzen Sie dann jede Datei fort und wählen Sie, wo sie gespeichert werden soll.
 
 Große Downloads erfordern Chrome oder Edge auf einer sicheren Adresse (HTTPS oder der lokale Rechner). Temporäre Daten bleiben im privaten Speicher des Browsers.
 
@@ -119,7 +119,7 @@ Ein Repository wird nicht in einem eigenen Schritt erstellt: Es existiert, sobal
 
 ### Repositorys {#repositories}
 
-[[ui:repositories]] zeigt die Repositorys, die Sie sehen können, mit [[ui:repositoryRights]]. Jede Karte bietet [[ui:repositoryOpen]], [[ui:repositoryStorage]] (Kontingent, automatische Bereinigung und physische Bereinigung, unter der Liste; erfordert einen Dienstschlüssel mit den Aktionen `storage.read` oder `storage.manage`) und für Administratoren [[ui:repositoryAccess]]. Ein gespiegeltes Repository zeigt das Badge [[ui:mirrorBadge]]. Siehe [Repositorys](../use/repositories) und [Speicher](../operate/storage).
+[[ui:repositories]] zeigt die Repositorys, die Sie sehen können, mit [[ui:repositoryRights]]. Der Name eines Repositorys öffnet seine Dateien. Jede Zeile bietet [[ui:repositoryStorage]] (Kontingent, automatische Bereinigung und physische Bereinigung, unter der Liste; erfordert einen Dienstschlüssel mit den Aktionen `storage.read` oder `storage.manage`) und für Administratoren [[ui:repositoryAccess]]. Ein gespiegeltes Repository zeigt das Badge [[ui:mirrorBadge]]. Siehe [Repositorys](../use/repositories) und [Speicher](../operate/storage).
 
 ### Dienstschlüssel {#service-access}
 
@@ -137,7 +137,7 @@ Die Seite [[ui:backups]] sagt zuerst, ob die Backups in Ordnung sind, und zeigt 
 
 ### Erste Schritte und API-Referenz {#getting-started-and-api-reference}
 
-[[ui:navStart]] zeigt die ersten Schritte für einen neuen Server. [[ui:help]] listet Beispielbefehle auf. [[ui:helpLoad]] zeigt die API-Vorgänge, die Ihr aktuelles Konto oder Ihr Schlüssel aufrufen kann; eine Suche in der Liste lädt sie von selbst.
+[[ui:navStart]] zeigt die ersten Schritte für einen neuen Server. [[ui:help]] listet Beispielbefehle auf. Darunter stehen in Gruppen die API-Vorgänge, die Ihr aktuelles Konto oder Ihr Schlüssel aufrufen kann; [[ui:helpLoad]] liest sie erneut.
 
 ## Feedback {#feedback}
 

@@ -45,7 +45,7 @@ try {
   await entryOf(page, 'services');
   await openPage(page, 'repositories');
   await page.locator('[data-repository-id=releases]').waitFor();
-  await page.locator('[data-repository-id=releases] button[data-i18n=repositoryOpen]').click();
+  await page.locator('[data-repository-id=releases] [data-open=files]').click();
   await entryOf(page, 'services');
   assert.equal(await page.locator('#repository').inputValue(), 'releases');
   await openPage(page, 'services');

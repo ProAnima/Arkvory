@@ -37,28 +37,62 @@
 .guide-operations {
   margin-top: var(--space-4);
 }
-/* Nothing loaded yet: the empty list takes no room under the toolbar. */
-.guide-operations:empty {
-  margin-top: 0;
-}
-.guide-operation {
-  padding: var(--space-4);
+.guide-operations {
+  gap: 0;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.guide-operations:empty {
+  display: none;
+}
+.guide-operations > * + *,
+.guide-group > .guide-operation {
+  border-top: var(--border-width) solid var(--color-border);
+}
+.guide-operations > p {
+  padding: var(--space-3) var(--space-4);
+}
+.guide-group > .guide-operation {
+  padding-inline-start: var(--space-5);
+}
+.guide-operation {
   overflow-wrap: anywhere;
 }
-.guide-operation summary {
-  font-family: var(--font-mono);
+:is(.guide-group, .guide-operation) > summary {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
 }
-.guide-operation p {
-  margin-block: var(--space-3);
+:is(.guide-group, .guide-operation)[open] > summary {
+  background: var(--color-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.guide-group, .guide-operation) > summary:hover {
+    background: var(--color-subtle);
+  }
+}
+.guide-operation > :not(summary) {
+  display: block;
+  margin: var(--space-2) var(--space-4);
+}
+.guide-operation > :last-child {
+  margin-bottom: var(--space-4);
+}
+/* A command is read whole: its card takes the width of the page. */
+.guide-grid > .wide {
+  grid-column: 1 / -1;
+}
+#help-panel {
+  display: grid;
+  gap: var(--section-gap);
 }
 @media (max-width: 760px) {
   .guide-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.help-toolbar {
-  margin-block: 0;
+.toolbar.help-toolbar {
+  margin-top: var(--space-3);
+  padding: 0;
 }

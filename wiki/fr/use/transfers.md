@@ -139,19 +139,20 @@ La file d’attente nécessite Chrome ou Edge en HTTPS ou sur l’ordinateur loc
 
 Les états d’un téléchargement sont [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]] et [[ui:downloadCancelled]]. Les boutons sont :
 
-| Bouton                                         | Effet                                                                            |
-| ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| [[ui:downloadResume]]                          | Reprend un téléchargement suspendu ou en échec à partir de la partie enregistrée |
-| [[ui:downloadCancel]]                          | Annule un téléchargement et supprime sa copie temporaire                         |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Suspend et libère toute la file d’attente                                        |
-| [[ui:downloadsClearWaiting]]                   | Annule les téléchargements en attente                                            |
-| [[ui:downloadsCancel]]                         | Annule tous les téléchargements                                                  |
-| [[ui:downloadsClearFinished]]                  | Supprime les lignes terminées pour faire de la place (la file en contient 64)    |
-| [[ui:downloadRestore]]                         | Après un rechargement de page, restaure les téléchargements inachevés            |
+| Bouton                                         | Effet                                                                                               |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | Reprend un téléchargement suspendu ou en échec à partir de la partie enregistrée                    |
+| [[ui:downloadCancel]]                          | Annule un téléchargement et supprime sa copie temporaire                                            |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Suspend et libère toute la file d’attente                                                           |
+| [[ui:downloadsClearWaiting]]                   | Annule les téléchargements en attente                                                               |
+| [[ui:downloadsCancel]]                         | Annule tous les téléchargements                                                                     |
+| [[ui:downloadsClearFinished]]                  | Supprime les lignes terminées pour faire de la place (la file en contient 64)                       |
+| [[ui:downloadsHold]]                           | Faire attendre les nouveaux téléchargements tant que la file est vide, dans [[ui:downloadSettings]] |
+| [[ui:downloadRestore]]                         | Chercher les téléchargements inachevés de cet onglet quand la file est vide                         |
 
 [[ui:downloadSettings]] contient [[ui:downloadConcurrency]] (de 1 à 8, 2 par défaut), [[ui:downloadInterval]] (de 0 à 60 000 ms, 250 par défaut) et [[ui:downloadWait]] (de 1 à 1800 secondes, 300 par défaut). Sélectionnez [[ui:downloadApply]] pour les appliquer. Ils ne relèvent pas les limites du serveur.
 
-Après un rechargement ou une fermeture d’onglet, connectez-vous de nouveau au même serveur avec le même compte, ouvrez [[ui:downloads]] et sélectionnez [[ui:downloadRestore]]. Les téléchargements restaurés attendent en pause. Sélectionnez [[ui:downloadResume]] sur chacun et choisissez de nouveau le fichier cible. Le navigateur a besoin d’espace libre pour la copie temporaire.
+Après un rechargement, ou quand vous rouvrez un onglet fermé, connectez-vous de nouveau au même serveur avec le même compte et ouvrez [[ui:downloads]] : la file revient d’elle-même. Les téléchargements restaurés attendent en pause. Sélectionnez [[ui:downloadResume]] sur chacun et choisissez de nouveau le fichier cible. Le navigateur a besoin d’espace libre pour la copie temporaire.
 
 ### Avec arkvoryctl {#download-cli}
 

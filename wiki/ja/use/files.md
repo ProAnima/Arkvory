@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## リビジョンと履歴 {#history}
 
-コンソールで [[ui:history]] を開き、[[ui:assetPath]] で候補からパスを選ぶか直接入力して、[[ui:historyLoad]] を選択します。表には [[ui:revision]]、時刻（[[ui:date]]）、作成者（[[ui:actor]]）、復元されたリビジョンの場合は復元元（[[ui:source]]）が表示されます。新しいものが先頭です。[[ui:historyMore]] は古いものを 50 件ずつ読み込みます。行の [[ui:open]] は、そのリビジョンのアーティファクトを開き、そこから当時の内容をダウンロードできます。
+コンソールで [[ui:history]] を開き、一覧からファイルを選択するか、[[ui:assetPath]] にパスを入力して [[ui:historyLoad]] を選択します。表には [[ui:revision]]、時刻（[[ui:date]]）、作成者（[[ui:actor]]）、復元されたリビジョンの場合は復元元（[[ui:source]]）が表示されます。新しいものが先頭です。[[ui:historyMore]] は古いものを 50 件ずつ読み込みます。行の [[ui:open]] は、そのリビジョンのアーティファクトを開き、そこから当時の内容をダウンロードできます。
 
 API の `getAssetHistory`（`…/asset/history?path=&before=`）は新しい順のページを返します。`before` は前のページの最後のリビジョンです。`getAssetRevision`（`…/asset/revision?path=&revision=`）は 1 つのリビジョンを返します。作成者と時刻の記録を始める前に書き込まれたリビジョンでは、これらの値は空です。読み取りには `asset.read` が必要です。
 

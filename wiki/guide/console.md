@@ -78,7 +78,7 @@ A code works for 24 hours and once; a new code replaces the previous one. The fo
 
 ### File history {#file-history}
 
-A file path, such as `builds/game/1.4/GameSetup.exe`, can point to new content many times. Each change is a new version. In [[ui:history]], choose a path from the list or type it, then select [[ui:historyLoad]]. You see each version with its author and time. You can open any version to download its original content. Restoring an old version creates a new version; it does not delete anything. See [Files and paths](../use/files).
+A file path, such as `builds/game/1.4/GameSetup.exe`, can point to new content many times. Each change is a new version. In [[ui:history]], select a file in the list, or type its path and select [[ui:historyLoad]]. You see each version with its author and time. You can open any version to download its original content. Restoring an old version creates a new version; it does not delete anything. See [Files and paths](../use/files).
 
 ### Artifact details {#artifact-details}
 
@@ -95,7 +95,7 @@ The page of a file starts with its name, [[ui:download]] and [[ui:downloadLink]]
 
 ### Upload {#upload}
 
-In [[ui:upload]], drop a file on the page or choose it. The upload starts at once: the console computes the SHA-256 of the file, then sends it in parts. A UPack file is registered as a package by itself. The finished files are listed below; select a name to open it. You can choose several files at once: they go one after another.
+In [[ui:upload]], drop a file or choose it. You can also drop a file on any other page of the console: it goes to the chosen repository, and this page opens by itself. The upload starts at once: the console computes the SHA-256 of the file, then sends it in parts. A UPack file is registered as a package by itself. The finished files are listed below; select a name to open it. You can choose several files at once: they go one after another. If you may only read the repository, the page says so and offers no upload. A file that you add while another one is paused goes first; the paused one waits for [[ui:uploadContinue]].
 
 [[ui:pause]] stops the transfer and keeps the uploaded parts, [[ui:uploadContinue]] sends the rest. To continue later, keep the [[ui:uploadId]]: enter it under [[ui:resumeTitle]], then choose the same file. The browser warns you before you leave the page during an upload. See [Transfers](../use/transfers).
 
@@ -104,8 +104,8 @@ In [[ui:upload]], drop a file on the page or choose it. The upload starts at onc
 [[ui:downloads]] is a queue of files that you download from the console. The console checks the SHA-256 of each file before it saves the final file.
 
 - [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]] and [[ui:downloadsClearFinished]] control the whole queue.
-- [[ui:downloadSettings]] sets [[ui:downloadConcurrency]] (1 to 8), [[ui:downloadInterval]] and [[ui:downloadWait]].
-- After a page reload, sign in again and select [[ui:downloadRestore]]. Then resume each file and choose where to save it.
+- [[ui:downloadSettings]] sets [[ui:downloadConcurrency]] (1 to 8), [[ui:downloadInterval]] and [[ui:downloadWait]]. [[ui:downloadsHold]], also there, makes new downloads wait before anything is in the queue.
+- After a page reload, sign in again and open this page: the queue comes back by itself. Then resume each file and choose where to save it.
 
 Large downloads need Chrome or Edge on a secure address (HTTPS or the local computer). Temporary data stays in the private storage of the browser.
 
@@ -119,7 +119,7 @@ A repository has no separate create step: it exists as soon as a group or a serv
 
 ### Repositories {#repositories}
 
-[[ui:repositories]] shows the repositories that you can see, with [[ui:repositoryRights]]. Each card has [[ui:repositoryOpen]], [[ui:repositoryStorage]] (quota, automatic cleanup and physical cleanup, below the list; it needs a service key with the actions `storage.read` or `storage.manage`) and, for administrators, [[ui:repositoryAccess]]. A mirrored repository shows the [[ui:mirrorBadge]] badge. See [Repositories](../use/repositories) and [Storage](../operate/storage).
+[[ui:repositories]] shows the repositories that you can see, with [[ui:repositoryRights]]. The name of a repository opens its files. Each row has [[ui:repositoryStorage]] (quota, automatic cleanup and physical cleanup, below the list; it needs a service key with the actions `storage.read` or `storage.manage`) and, for administrators, [[ui:repositoryAccess]]. A mirrored repository shows the [[ui:mirrorBadge]] badge. See [Repositories](../use/repositories) and [Storage](../operate/storage).
 
 ### Service keys {#service-access}
 
@@ -137,7 +137,7 @@ The new account opens with the form of its first key. Select [[ui:keyIssue]]. Th
 
 ### Getting started and API reference {#getting-started-and-api-reference}
 
-[[ui:navStart]] shows the first steps for a new server. [[ui:help]] lists example commands. [[ui:helpLoad]] shows the API operations that your current account or key can call; a search in the list loads them by itself.
+[[ui:navStart]] shows the first steps for a new server. [[ui:help]] lists example commands. Below them are the API operations that your current account or key can call, in groups; [[ui:helpLoad]] reads them again.
 
 ## Feedback {#feedback}
 

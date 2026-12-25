@@ -148,8 +148,8 @@
     "text": "Ya existe un elemento con este nombre. Elija otro nombre."
   },
   "errorStageLimit": {
-    "en": "This artifact already has the maximum number of stages. Remove one first.",
-    "text": "Este artefacto ya tiene el número máximo de etapas. Quite una primero."
+    "en": "This file already has the maximum number of stages. Remove one first.",
+    "text": "Este archivo ya tiene el número máximo de etapas. Quite una primero."
   },
   "errorStorageQuota": {
     "en": "The repository quota is used up. Delete old builds or ask an administrator to raise it.",
@@ -286,10 +286,6 @@
   "managementAccountInfo": {
     "en": "ID {id} · version {revision}",
     "text": "ID {id} · versión {revision}"
-  },
-  "repositoryOpen": {
-    "en": "Open files",
-    "text": "Abrir archivos"
   },
   "repositoryStorage": {
     "en": "Storage & cleanup",
@@ -2383,17 +2379,25 @@
     "en": "{hour}:00 UTC",
     "text": "{hour}:00 UTC"
   },
-  "helpOperationTitle": {
-    "en": "{method} {path}",
-    "text": "{method} {path}"
-  },
   "helpOperationIdentity": {
     "en": "{id} · {surface} · {visibility}",
     "text": "{id} · {surface} · {visibility}"
   },
   "helpHintConnected": {
-    "en": "You are connected. Load the API operations your access allows.",
-    "text": "Está conectado. Cargue las operaciones de API que permite su acceso."
+    "en": "The list holds the operations your access allows.",
+    "text": "La lista contiene las operaciones que permite su acceso."
+  },
+  "helpOperations": {
+    "en": "API operations",
+    "text": "Operaciones de la API"
+  },
+  "copyCommands": {
+    "en": "Copy commands",
+    "text": "Copiar comandos"
+  },
+  "commandsCopied": {
+    "en": "Copied",
+    "text": "Copiado"
   },
   "helpRemoteCliExample": {
     "en": "arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack",
@@ -2432,16 +2436,16 @@
     "text": "No hay repositorios disponibles para esta cuenta o clave."
   },
   "routeUnknown": {
-    "en": "This link does not match a console section. The artifact list is shown instead.",
-    "text": "Este enlace no corresponde a ninguna sección de la consola. Se muestra la lista de artefactos."
+    "en": "This link does not match a console section. The file list is shown instead.",
+    "text": "Este enlace no corresponde a ninguna sección de la consola. Se muestra la lista de archivos."
   },
   "routeUnavailable": {
-    "en": "This section is not available to the current account or key. The artifact list is shown instead.",
-    "text": "Esta sección no está disponible para la cuenta o clave actual. Se muestra la lista de artefactos."
+    "en": "This section is not available to the current account or key. The file list is shown instead.",
+    "text": "Esta sección no está disponible para la cuenta o clave actual. Se muestra la lista de archivos."
   },
   "routeArtifactMissing": {
-    "en": "The linked artifact was not found or is not available to you.",
-    "text": "El artefacto del enlace no se encontró o no está disponible para usted."
+    "en": "The linked file was not found or is not available to you.",
+    "text": "El archivo del enlace no se encontró o no está disponible para usted."
   },
   "routeSignIn": {
     "en": "Sign in to open the linked page.",
@@ -2592,12 +2596,12 @@
     "text": "Política guardada · candidatos mostrados: {count}; hay más."
   },
   "deletionTitle": {
-    "en": "Delete artifact",
-    "text": "Eliminar artefacto"
+    "en": "Delete file",
+    "text": "Eliminar archivo"
   },
   "deletionHelp": {
-    "en": "Deletion removes this artifact from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
-    "text": "La eliminación quita este artefacto del catálogo e impide nuevas descargas. Aquí no se puede deshacer. El historial de archivos, los adjuntos y las referencias externas existentes están protegidos. El espacio en disco se recupera por separado durante el mantenimiento."
+    "en": "Deletion removes this file from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
+    "text": "La eliminación quita este archivo del catálogo e impide nuevas descargas. Aquí no se puede deshacer. El historial de archivos, los adjuntos y las referencias externas existentes están protegidos. El espacio en disco se recupera por separado durante el mantenimiento."
   },
   "deletionInspect": {
     "en": "Check dependencies",
@@ -2616,44 +2620,44 @@
     "text": "No hay referencias que la bloqueen. Esta acción explícita permite la eliminación sean cuales sean las etiquetas, incluida release. Las dependencias y los metadatos se volverán a comprobar."
   },
   "deletionReference": {
-    "en": "An external service has pinned this artifact.",
-    "text": "Un servicio externo ha fijado este artefacto."
+    "en": "An external service has pinned this file.",
+    "text": "Un servicio externo ha fijado este archivo."
   },
   "deletionAsset": {
-    "en": "A file path or its history uses this artifact.",
-    "text": "Una ruta de archivo o su historial usa este artefacto."
+    "en": "A file path or its history uses this file.",
+    "text": "Una ruta de archivo o su historial usa este archivo."
   },
   "deletionAttachment": {
-    "en": "Another build lists this artifact as an attachment, now or in its history.",
-    "text": "Otra compilación incluye este artefacto como adjunto, ahora o en su historial."
+    "en": "Another build lists this file as an attachment, now or in its history.",
+    "text": "Otra compilación incluye este archivo como adjunto, ahora o en su historial."
   },
   "deletionLabel": {
     "en": "A retention rule protects this label.",
     "text": "Una regla de retención protege esta etiqueta."
   },
   "deletionStage": {
-    "en": "The artifact is promoted to a stage; remove the stage first.",
-    "text": "El artefacto está promovido a una etapa; quite primero la etapa."
+    "en": "The file is promoted to a stage; remove the stage first.",
+    "text": "El archivo está promovido a una etapa; quite primero la etapa."
   },
   "deletionConfirm": {
-    "en": "Paste the selected artifact ID to confirm deletion",
-    "text": "Pegue el ID del artefacto seleccionado para confirmar la eliminación"
+    "en": "Paste the ID of this file to confirm deletion",
+    "text": "Pegue el ID de este archivo para confirmar la eliminación"
   },
   "deletionSubmit": {
-    "en": "Delete this artifact",
-    "text": "Eliminar este artefacto"
+    "en": "Delete this file",
+    "text": "Eliminar este archivo"
   },
   "deletionRecheck": {
-    "en": "The artifact changed or is protected. Check dependencies again before proceeding.",
-    "text": "El artefacto cambió o está protegido. Vuelva a comprobar las dependencias antes de continuar."
+    "en": "The file changed or is protected. Check dependencies again before proceeding.",
+    "text": "El archivo cambió o está protegido. Vuelva a comprobar las dependencias antes de continuar."
   },
   "deletionDone": {
-    "en": "Artifact deleted. Physical cleanup will run separately.",
-    "text": "Artefacto eliminado. La limpieza física se ejecutará por separado."
+    "en": "File deleted. Physical cleanup will run separately.",
+    "text": "Archivo eliminado. La limpieza física se ejecutará por separado."
   },
   "deletionRefresh": {
-    "en": "Artifact deleted, but the catalog could not be refreshed. Reload the list.",
-    "text": "Artefacto eliminado, pero no se pudo actualizar el catálogo. Recargue la lista."
+    "en": "File deleted, but the catalog could not be refreshed. Reload the list.",
+    "text": "Archivo eliminado, pero no se pudo actualizar el catálogo. Recargue la lista."
   },
   "labelPresets": {
     "en": "Common build labels",
@@ -2724,8 +2728,8 @@
     "text": "Subir archivo"
   },
   "attachmentExisting": {
-    "en": "Link published artifact",
-    "text": "Vincular artefacto publicado"
+    "en": "Link published file",
+    "text": "Vincular archivo publicado"
   },
   "attachmentKind": {
     "en": "Purpose",
@@ -2951,6 +2955,10 @@
     "en": "Apply limits",
     "text": "Aplicar límites"
   },
+  "downloadsHold": {
+    "en": "Hold new downloads",
+    "text": "Retener las nuevas descargas"
+  },
   "downloadPolicySaved": {
     "en": "Queue limits updated. Downloads already running will continue.",
     "text": "Límites de la cola actualizados. Las descargas en curso continuarán."
@@ -3028,8 +3036,8 @@
     "text": "Historial"
   },
   "metadata": {
-    "en": "Artifact details",
-    "text": "Detalles del artefacto"
+    "en": "File details",
+    "text": "Detalles del archivo"
   },
   "theme": {
     "en": "Appearance",
@@ -3552,8 +3560,8 @@
     "text": "Transferencia en pausa. Puede reanudarla con el mismo archivo."
   },
   "selectArtifact": {
-    "en": "Select an artifact",
-    "text": "Seleccione un artefacto"
+    "en": "Choose a file",
+    "text": "Seleccione un archivo"
   },
   "selectHint": {
     "en": "Open a file in the catalog or history.",
@@ -3564,8 +3572,8 @@
     "text": "Volver a los archivos"
   },
   "selected": {
-    "en": "Artifact ID",
-    "text": "ID del artefacto"
+    "en": "File ID",
+    "text": "ID del archivo"
   },
   "labels": {
     "en": "Labels",
@@ -3628,8 +3636,8 @@
     "text": "Asignar archivo"
   },
   "historyLoad": {
-    "en": "Load history",
-    "text": "Cargar historial"
+    "en": "Show versions",
+    "text": "Mostrar versiones"
   },
   "historyHint": {
     "en": "Restoring creates a new version. Open any version to download its original file.",
@@ -3660,8 +3668,32 @@
     "text": "Versiones anteriores"
   },
   "historyEmpty": {
-    "en": "Enter a file path to explore its history.",
-    "text": "Introduzca una ruta de archivo para consultar su historial."
+    "en": "Choose a file to see its versions, or enter its path.",
+    "text": "Elija un archivo para ver sus versiones o introduzca su ruta."
+  },
+  "historyFiles": {
+    "en": "Files with a history",
+    "text": "Archivos con historial"
+  },
+  "historyNone": {
+    "en": "No versions here yet",
+    "text": "Aún no hay versiones"
+  },
+  "historyNoneHint": {
+    "en": "A file gets versions once it has a permanent path, for example releases/current.upack.",
+    "text": "Un archivo tiene versiones cuando tiene una ruta permanente, por ejemplo releases/current.upack."
+  },
+  "historyNoPath": {
+    "en": "No file has a path that starts like this. Type the path from its start, for example releases/current.upack.",
+    "text": "Ningún archivo tiene una ruta que empiece así. Escriba la ruta desde el principio, por ejemplo releases/current.upack."
+  },
+  "historyFirstFiles": {
+    "en": "The first {count} files are shown. Type the start of a path to see others.",
+    "text": "Se muestran los primeros {count} archivos. Escriba el comienzo de una ruta para ver otros."
+  },
+  "uploadFolder": {
+    "en": "A folder cannot be uploaded. Drop the files that are in it.",
+    "text": "No se puede subir una carpeta. Suelte los archivos que contiene."
   },
   "historyCount": {
     "en": "{count} versions loaded · current version {revision}",
@@ -3680,8 +3712,8 @@
     "text": "Conecte un repositorio para empezar."
   },
   "searching": {
-    "en": "Loading artifacts…",
-    "text": "Cargando artefactos…"
+    "en": "Loading files…",
+    "text": "Cargando archivos…"
   },
   "revisionStatus": {
     "en": "Details opened · version {revision}",
@@ -3712,8 +3744,8 @@
     "text": "Ya hay una subida en curso."
   },
   "selectError": {
-    "en": "Open an artifact first.",
-    "text": "Abra primero un artefacto."
+    "en": "Open a file first.",
+    "text": "Abra primero un archivo."
   },
   "hashError": {
     "en": "Could not read or verify the selected file. Please select it again.",
@@ -5192,8 +5224,8 @@
     "text": "Buscar"
   },
   "tourCatalogSearchText": {
-    "en": "A file name or a metadata value finds the artifacts that have it.",
-    "text": "Un nombre de archivo o un valor de metadatos encuentra los artefactos que lo contienen."
+    "en": "A file name or a metadata value finds the files that have it.",
+    "text": "Un nombre de archivo o un valor de metadatos encuentra los archivos que lo contienen."
   },
   "tourCatalogLabel": {
     "en": "Filters",
@@ -5208,8 +5240,8 @@
     "text": "Todos los archivos"
   },
   "tourCatalogListText": {
-    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
-    "text": "Nombre, tamaño, fecha y etiquetas de cada artefacto. Seleccione un nombre para abrir sus detalles."
+    "en": "Name, size, date and labels of each file. Select a name to open its details.",
+    "text": "Nombre, tamaño, fecha y etiquetas de cada archivo. Seleccione un nombre para abrir sus detalles."
   },
   "tourCatalogActions": {
     "en": "Download",
@@ -5224,8 +5256,8 @@
     "text": "Cuántos se muestran"
   },
   "tourCatalogCountText": {
-    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
-    "text": "El número de artefactos cargados hasta ahora; «Cargar más» trae los siguientes."
+    "en": "The number of files loaded so far; Load more brings the next ones.",
+    "text": "El número de archivos cargados hasta ahora; «Cargar más» trae los siguientes."
   },
   "tourCatalogUpload": {
     "en": "Upload a file",
@@ -5858,6 +5890,26 @@
   "uploadDropHint": {
     "en": "The upload starts at once. A UPack file joins the packages by itself.",
     "text": "La subida empieza de inmediato. Un archivo UPack se añade solo a los paquetes."
+  },
+  "uploadReadOnlyTitle": {
+    "en": "You can only read here",
+    "text": "Aquí solo tiene acceso de lectura"
+  },
+  "uploadReadOnly": {
+    "en": "Choose another repository above or ask the administrator for write access.",
+    "text": "Elija otro repositorio arriba o pida acceso de escritura al administrador."
+  },
+  "packagesEmptyTitle": {
+    "en": "No packages yet",
+    "text": "Aún no hay paquetes"
+  },
+  "packagesEmpty": {
+    "en": "Upload a UPack file: it appears here by itself.",
+    "text": "Suba un archivo UPack: aparecerá aquí por sí solo."
+  },
+  "uploadDropHere": {
+    "en": "Drop to upload to {repository}",
+    "text": "Suelte para subir a {repository}"
   },
   "uploadsLeft": {
     "en": "Files left after this one: {count}",

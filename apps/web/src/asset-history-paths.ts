@@ -1,20 +1,51 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
+import { fileIcon, tile } from './file-kind.js';
+import { message } from './i18n.js';
 import { onViewOpen } from './shell.js';
 
 const TYPING_MS = 250;
-const SUGGESTED = 50;
+const LISTED = 50;
 
-/** Files of the repository offered under the path field; without them the path is typed. */
+/** One press on a file asks for its history. */
+function fileRow(path: string, choose: (path: string) => void) {
+  const row = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'pick';
+  const name = document.createElement('span');
+  name.textContent = path;
+  button.append(tile(fileIcon(path)), name);
+  button.onclick = () => {
+    choose(path);
+  };
+  row.append(button);
+  return row;
+}
+
+/** The files with a permanent path, narrowed while a path is typed; a press shows the history. */
 export function installHistoryPaths(client: ArkvoryClient, repository: HTMLInputElement) {
+  const form = element('history', HTMLFormElement);
   const path = element('history-path', HTMLInputElement);
-  const options = element('history-paths', HTMLDataListElement);
+  const files = element('history-files', HTMLUListElement);
+  const none = element('history-none', HTMLDivElement);
+  const note = element('history-files-note', HTMLParagraphElement);
   let pending: AbortController | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const clear = () => {
     clearTimeout(timer);
     pending?.abort();
-    options.replaceChildren();
+    files.replaceChildren();
+    none.hidden = true;
+    note.hidden = true;
+    // A path belongs to its repository and to the person who typed it.
+    path.value = '';
+  };
+  const choose = (value: string) => {
+    path.value = value;
+    // The list gives way to the versions: the focus stays on what remains on the screen.
+    form.querySelector('button')?.focus({ preventScroll: true });
+    form.requestSubmit();
   };
   const read = async () => {
     pending?.abort();
@@ -24,34 +55,31 @@ export function installHistoryPaths(client: ArkvoryClient, repository: HTMLInput
     try {
       const page = await client.assetPage(
         repository.value,
-        { ...(prefix ? { prefix } : {}), limit: SUGGESTED },
+        { ...(prefix ? { prefix } : {}), limit: LISTED },
         controller.signal,
       );
       if (controller.signal.aborted) return;
-      options.replaceChildren(
-        ...page.items.map((item) => {
-          const option = document.createElement('option');
-          option.value = item.path;
-          return option;
-        }),
-      );
+      files.replaceChildren(...page.items.map((item) => fileRow(item.path, choose)));
+      const found = page.items.length > 0;
+      none.hidden = found || prefix !== '';
+      note.hidden = found ? page.next === null : prefix === '';
+      if (found) message(note, 'historyFirstFiles', { count: page.items.length });
+      else message(note, 'historyNoPath');
     } catch {
-      // Suggestions only: a refusal shows when the history itself is asked for.
+      // An offer only: a refusal shows when the history itself is asked for.
     }
   };
   onViewOpen('history', () => {
-    void read();
+    if (repository.value) void read();
   });
   path.addEventListener('input', () => {
     clearTimeout(timer);
-    // A chosen suggestion needs no other one.
-    if ([...options.options].some((option) => option.value === path.value)) return;
     timer = setTimeout(() => {
       void read();
     }, TYPING_MS);
   });
-  // The history itself is asked for: a suggestion would come too late to help.
-  element('history', HTMLFormElement).addEventListener('submit', () => {
+  // The history itself is asked for: another list would come too late to help.
+  form.addEventListener('submit', () => {
     clearTimeout(timer);
   });
   repository.addEventListener('input', clear);

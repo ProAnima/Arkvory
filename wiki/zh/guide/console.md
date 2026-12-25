@@ -78,7 +78,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 文件历史 {#file-history}
 
-一个文件路径（例如 `builds/game/1.4/GameSetup.exe`）可以多次指向新的内容。每次变更都是一个新版本。在 [[ui:history]] 中，从列表中选择路径或自行输入，然后选择 [[ui:historyLoad]]，即可看到每个版本及其作者和时间。可以打开任意版本来下载它的原始内容。恢复旧版本会创建一个新版本，不会删除任何内容。参见[文件与路径](../use/files)。
+一个文件路径（例如 `builds/game/1.4/GameSetup.exe`）可以多次指向新的内容。每次变更都是一个新版本。在 [[ui:history]] 中，在列表中选择文件，或输入其路径并选择 [[ui:historyLoad]]，即可看到每个版本及其作者和时间。可以打开任意版本来下载它的原始内容。恢复旧版本会创建一个新版本，不会删除任何内容。参见[文件与路径](../use/files)。
 
 ### 制品详情 {#artifact-details}
 
@@ -95,7 +95,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 上传 {#upload}
 
-在 [[ui:upload]] 中，将文件拖放到页面上，或选择文件。上传会立即开始：控制台先计算文件的 SHA-256，然后按分片发送。UPack 文件会自动注册为包。上传完成的文件列在下方；选择名称即可打开。您可以一次选择多个文件：它们会依次上传。
+在 [[ui:upload]] 中，拖放文件或选择文件。您也可以把文件拖放到控制台的任何其他页面：它会上传到所选仓库，本页面会自动打开。上传会立即开始：控制台先计算文件的 SHA-256，然后按分片发送。UPack 文件会自动注册为包。上传完成的文件列在下方；选择名称即可打开。您可以一次选择多个文件：它们会依次上传。如果您只能读取该仓库，页面会说明这一点，并且不提供上传。在另一个文件暂停时添加的文件会先上传；暂停的文件会等待您选择 [[ui:uploadContinue]]。
 
 [[ui:pause]] 会停止传输，并保留已上传的分片；[[ui:uploadContinue]] 会发送其余分片。若要稍后继续，请记下 [[ui:uploadId]]：在 [[ui:resumeTitle]] 下输入它，然后选择同一个文件。上传期间离开页面之前，浏览器会发出警告。参见[传输](../use/transfers)。
 
@@ -104,8 +104,8 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 [[ui:downloads]] 是您从控制台下载的文件队列。控制台在保存最终文件之前，会检查每个文件的 SHA-256。
 
 - [[ui:downloadsPause]]、[[ui:downloadsResume]]、[[ui:downloadsClearWaiting]]、[[ui:downloadsCancel]] 和 [[ui:downloadsClearFinished]] 用于控制整个队列。
-- [[ui:downloadSettings]] 用于设置 [[ui:downloadConcurrency]]（1 到 8）、[[ui:downloadInterval]] 和 [[ui:downloadWait]]。
-- 页面重新加载后，请重新登录并选择 [[ui:downloadRestore]]。然后逐个继续每个文件，并选择保存位置。
+- [[ui:downloadSettings]] 用于设置 [[ui:downloadConcurrency]]（1 到 8）、[[ui:downloadInterval]] 和 [[ui:downloadWait]]。同一位置的 [[ui:downloadsHold]] 可以在队列还是空的时候让新的下载先等待。
+- 页面重新加载后，请重新登录并打开此页面：队列会自动恢复。然后逐个继续每个文件，并选择保存位置。
 
 大文件下载需要在安全地址（HTTPS 或本机）上使用 Chrome 或 Edge。临时数据保存在浏览器的私有存储中。
 
@@ -119,7 +119,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 仓库 {#repositories}
 
-[[ui:repositories]] 显示您能看到的仓库，以及 [[ui:repositoryRights]]。每张卡片上有 [[ui:repositoryOpen]]、[[ui:repositoryStorage]]（配额、自动清理和物理清理，在列表下方打开；需要带有 `storage.read` 或 `storage.manage` 操作的服务密钥），管理员还能看到 [[ui:repositoryAccess]]。镜像仓库会显示 [[ui:mirrorBadge]] 徽标。参见[仓库](../use/repositories)和[存储](../operate/storage)。
+[[ui:repositories]] 显示您能看到的仓库，以及 [[ui:repositoryRights]]。仓库名称会打开该仓库的文件。每一行有 [[ui:repositoryStorage]]（配额、自动清理和物理清理，在列表下方打开；需要带有 `storage.read` 或 `storage.manage` 操作的服务密钥），管理员还能看到 [[ui:repositoryAccess]]。镜像仓库会显示 [[ui:mirrorBadge]] 徽标。参见[仓库](../use/repositories)和[存储](../operate/storage)。
 
 ### 服务密钥 {#service-access}
 
@@ -137,7 +137,7 @@ Web 控制台是 Arkvory 的浏览器界面。它是服务器的一部分，因�
 
 ### 入门与 API 参考 {#getting-started-and-api-reference}
 
-[[ui:navStart]] 显示新服务器的第一步操作。[[ui:help]] 列出示例命令。[[ui:helpLoad]] 显示您当前的账户或密钥可以调用的 API 操作；在列表中搜索时，这些操作会自动加载。
+[[ui:navStart]] 显示新服务器的第一步操作。[[ui:help]] 列出示例命令。其下按组列出您当前的账户或密钥可以调用的 API 操作；[[ui:helpLoad]] 会重新读取它们。
 
 ## 反馈 {#feedback}
 

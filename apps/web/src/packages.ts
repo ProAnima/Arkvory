@@ -6,17 +6,18 @@ import { element } from './dom.js';
 import { feedback } from './feedback.js';
 import { clearMessage, message } from './i18n.js';
 import { decorateStages, packageRow } from './package-stages.js';
-import { repositoryOperations } from './registry-rights.js';
+import { repositoryOperations, showUploadRight } from './registry-rights.js';
 import { onViewOpen } from './shell.js';
 
 type PackagePage = Awaited<ReturnType<ArkvoryClient['packages']>>;
-const filters = [
-  'package-group',
-  'package-name',
-  'package-sort',
-  'package-direction',
-  'package-group-by',
-] as const;
+/** The filters with what they say when nothing is asked for. */
+const filters = {
+  'package-group': '',
+  'package-name': '',
+  'package-sort': 'group',
+  'package-direction': 'asc',
+  'package-group-by': 'group',
+} as const;
 
 function select<T extends string>(id: string, allowed: readonly T[], fallback: T): T {
   const value = element(id, HTMLSelectElement).value;
@@ -36,13 +37,17 @@ function packageQuery(after: string | undefined) {
   };
 }
 
-function resetFilterFields() {
-  element('package-group', HTMLInputElement).value = '';
-  element('package-name', HTMLInputElement).value = '';
-  element('package-sort', HTMLSelectElement).value = 'group';
-  element('package-direction', HTMLSelectElement).value = 'asc';
-  element('package-group-by', HTMLSelectElement).value = 'group';
+function field(id: string) {
+  const found = document.getElementById(id);
+  if (found instanceof HTMLInputElement || found instanceof HTMLSelectElement) return found;
+  throw new Error(`Missing #${id}`);
 }
+function resetFilterFields() {
+  for (const [id, value] of Object.entries(filters)) field(id).value = value;
+}
+const isChanged = () => Object.entries(filters).some(([id, value]) => field(id).value !== value);
+
+const isFiltered = () => ['package-group', 'package-name'].some((id) => field(id).value.trim());
 
 function renderPackages(
   rows: HTMLTableSectionElement,
@@ -51,6 +56,9 @@ function renderPackages(
   download: ((item: PackageResponse) => void) | undefined,
 ) {
   rows.replaceChildren();
+  // The heading of a group names it: the rows under it do not repeat it.
+  const table = rows.closest('table');
+  if (table) table.dataset['grouped'] = String(result.groups.length > 0);
   const add = (item: PackageResponse) => {
     rows.append(
       packageRow(
@@ -73,7 +81,7 @@ function renderPackages(
     const header = document.createElement('tr');
     header.className = 'group-row';
     const title = document.createElement('th');
-    title.colSpan = 5;
+    title.colSpan = 4;
     title.scope = 'rowgroup';
     if (group.name)
       message(title, 'packageGroupHeading', { group: group.group || '—', name: group.name });
@@ -145,11 +153,15 @@ export function installPackageView(context: ConsoleContext, open: (id: string) =
   const { client, token, resource: repository, run, download } = context;
   const rows = element('package-rows', HTMLTableSectionElement);
   const status = element('package-status', HTMLOutputElement);
+  const empty = element('packages-empty', HTMLDivElement);
+  const panel = element('packages-panel', HTMLElement);
   const pager = packagePager(run, () => refresh());
   const { state, page } = pager;
   const clear = () => {
     pager.reset();
     rows.replaceChildren();
+    empty.hidden = true;
+    panel.removeAttribute('aria-busy');
     clearMessage(status);
     clearMessage(page);
   };
@@ -157,6 +169,7 @@ export function installPackageView(context: ConsoleContext, open: (id: string) =
   const refresh = async () => {
     const current = ++state.generation;
     pager.controls(true);
+    panel.setAttribute('aria-busy', 'true');
     const repo = repository.value;
     let result, operations;
     try {
@@ -167,9 +180,12 @@ export function installPackageView(context: ConsoleContext, open: (id: string) =
     } catch (error) {
       if (current !== state.generation) return;
       pager.controls(false);
+      panel.removeAttribute('aria-busy');
       throw error;
     }
     if (current !== state.generation || repo !== repository.value) return;
+    panel.removeAttribute('aria-busy');
+    showUploadRight(operations.has('createUpload'));
     renderPackages(
       rows,
       result,
@@ -184,9 +200,12 @@ export function installPackageView(context: ConsoleContext, open: (id: string) =
     );
     // Stage chips are decorative; a missing artifact.list permission leaves them empty.
     void decorateStages(client, repo, rows).catch(() => undefined);
-    feedback(status, result.items.length ? 'packageCount' : 'noPackages', {
-      count: result.items.length,
-    });
+    // An empty repository has its own words under the filters; a search says what it looked for.
+    const none = result.items.length === 0;
+    const filtered = isFiltered();
+    empty.hidden = !none || filtered;
+    if (none && !filtered) clearMessage(status);
+    else feedback(status, none ? 'noPackages' : 'packageCount', { count: result.items.length });
     state.next = result.next;
     pager.controls(false);
     message(page, 'pageNumber', { page: state.page + 1 });
@@ -202,14 +221,19 @@ export function installPackageView(context: ConsoleContext, open: (id: string) =
     apply();
   };
   // Filters apply by themselves; the page keeps its rows until the new ones arrive.
-  for (const id of filters)
-    element(id, HTMLElement).addEventListener('input', () => {
+  const reset = element('package-clear', HTMLButtonElement);
+  for (const id of Object.keys(filters))
+    field(id).addEventListener('input', () => {
+      reset.disabled = !isChanged();
       typing.start();
     });
   installFilterToggle('package-filters-toggle', 'package-filters');
-  element('package-clear', HTMLButtonElement).onclick = () => {
+  reset.onclick = () => {
     typing.stop();
     resetFilterFields();
+    reset.disabled = true;
+    // The button hides with the last filter: the focus stays in the same line.
+    element('package-filters-toggle', HTMLButtonElement).focus({ preventScroll: true });
     pager.reset();
     if (token.value) run(refresh);
     else clear();

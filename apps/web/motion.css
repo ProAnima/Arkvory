@@ -52,3 +52,9 @@ button:active:not(:disabled) {
     transform: none;
   }
 }
+@keyframes late-enter {
+  0%,
+  60% {
+    opacity: 0;
+  }
+}

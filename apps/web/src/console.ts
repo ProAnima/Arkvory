@@ -6,6 +6,7 @@ import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { initializeLanguage } from './i18n.js';
 import { feedback, UiError } from './feedback.js';
+import { initializeGuides } from './guides.js';
 import { initializeShell, openView, showView } from './shell.js';
 import { showAccount } from './account-view.js';
 import { forgetPasswords } from './password-field.js';
@@ -36,6 +37,7 @@ const apiBaseUrl =
   location.origin;
 // The page is shown in its language from the first paint: a fetched dictionary is awaited.
 await initializeLanguage();
+initializeGuides();
 initializeShell();
 let client: ArkvoryClient;
 try {

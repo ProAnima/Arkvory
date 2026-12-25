@@ -173,15 +173,18 @@ export function drawMap(svg: SVGSVGElement, layout: MapLayout, lagLabel: (lag: s
   });
   const width = layout.columns * (g.width + g.gapX) - g.gapX;
   const height = layout.rows * (g.height + g.gapY) - g.gapY;
+  const byId = new Map(layout.nodes.map((node) => [node.id, node]));
   // Loops (back and self links) rise above the first row and reach past the outer columns.
-  const left = g.padding + g.reach;
-  const top = g.padding + g.loop;
+  const loops = layout.links.some(
+    (link) => (byId.get(link.to)?.column ?? 0) <= (byId.get(link.from)?.column ?? 0),
+  );
+  const left = g.padding + (loops ? g.reach : 0);
+  const top = g.padding + (loops ? g.loop : 0);
   const outerWidth = width + 2 * left;
   const outerHeight = height + top + g.padding;
   svg.setAttribute('viewBox', `${point(-left, -top)} ${point(outerWidth, outerHeight)}`);
   svg.setAttribute('width', String(outerWidth));
   svg.setAttribute('height', String(outerHeight));
-  const byId = new Map(layout.nodes.map((node) => [node.id, node]));
   const edges = layout.links.flatMap((link) => {
     const from = byId.get(link.from);
     const to = byId.get(link.to);

@@ -74,7 +74,7 @@ button[data-icon-only] > .action-label {
   width: auto;
   padding-inline-start: var(--space-8);
   border-color: var(--color-border);
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   font-size: var(--text-sm);
   cursor: pointer;
 }

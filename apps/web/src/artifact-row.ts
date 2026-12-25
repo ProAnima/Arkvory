@@ -1,7 +1,10 @@
 import type { ArtifactSearchItemResponse } from '@proanima/arkvory-contracts';
 import { supportsDownloads } from './download-picker.js';
+import { fileIcon, tile } from './file-kind.js';
 import { bytesMessage, dateMessage, message } from './i18n.js';
+import { labelledCell } from './management-dom.js';
 import type { MessageKey } from './messages.js';
+import { labelTag, stageTag, tagLine } from './tags.js';
 
 export interface ArtifactRowActions {
   readonly open: () => void;
@@ -16,57 +19,52 @@ function hiddenLabel(key: MessageKey): HTMLSpanElement {
   return label;
 }
 
-function fact(key: MessageKey, value: HTMLElement): HTMLSpanElement {
-  const wrapper = document.createElement('span');
-  wrapper.append(hiddenLabel(key), value);
-  return wrapper;
-}
-
-function facts(item: ArtifactSearchItemResponse): HTMLSpanElement {
-  const line = document.createElement('span');
-  line.className = 'artifact-facts';
-  const size = document.createElement('span');
-  bytesMessage(size, item.size);
-  line.append(fact('catalogSizeLabel', size));
-  if (item.publishedAt) {
-    const published = document.createElement('time');
-    published.dateTime = item.publishedAt;
-    dateMessage(published, item.publishedAt);
-    line.append(fact('catalogPublishedLabel', published));
-  }
-  return line;
-}
-
-/** Stages come first and use the promotion chip; labels stay neutral. Empty groups are omitted. */
-function tags(item: ArtifactSearchItemResponse): HTMLSpanElement | null {
-  if (!item.stages.length && !item.labels.length) return null;
-  const line = document.createElement('span');
-  line.className = 'artifact-tags';
-  for (const [key, values, className] of [
-    ['stagesTitle', item.stages, 'badge stage-badge artifact-stage'],
-    ['labels', item.labels, 'badge'],
-  ] as const) {
-    if (!values.length) continue;
-    line.append(hiddenLabel(key));
-    for (const value of values) {
-      const chip = document.createElement('span');
-      chip.className = className;
-      chip.textContent = value;
+/** Stages first, then the labels; a label that repeats a stage says nothing new. */
+function tags({ stages, labels }: ArtifactSearchItemResponse): HTMLSpanElement | null {
+  const others = labels.filter((label) => !stages.includes(label));
+  if (!stages.length && !others.length) return null;
+  const line = tagLine();
+  line.classList.add('artifact-tags');
+  if (stages.length) {
+    line.append(hiddenLabel('stagesTitle'));
+    for (const stage of stages) {
+      const chip = stageTag(stage);
+      chip.classList.add('artifact-stage');
       line.append(chip);
     }
   }
+  if (others.length) line.append(hiddenLabel('labels'), ...others.map(labelTag));
   return line;
 }
 
-function actionButton(key: MessageKey, describedBy: string, action: () => void) {
-  const button = document.createElement('button');
-  message(button, key);
-  button.type = 'button';
-  button.className = 'secondary small';
-  if (key === 'download') button.disabled = !supportsDownloads();
-  button.setAttribute('aria-describedby', describedBy);
-  button.onclick = action;
-  return button;
+/** The name of a row: it opens the thing, and a press anywhere on the row does the same. */
+export function openName(id: string, name: string, open: () => void): HTMLButtonElement {
+  const result = document.createElement('button');
+  result.type = 'button';
+  result.id = id;
+  result.className = 'link-button row-open';
+  result.textContent = name;
+  result.onclick = open;
+  return result;
+}
+
+/** The end of a row: the icon that saves the file, described by the name it belongs to. */
+export function downloadCell(describedBy: string, download: (() => void) | undefined) {
+  const cell = document.createElement('td');
+  const controls = document.createElement('div');
+  controls.className = 'row-actions';
+  if (download) {
+    const button = document.createElement('button');
+    message(button, 'download');
+    button.type = 'button';
+    button.className = 'ghost small';
+    button.disabled = !supportsDownloads();
+    button.setAttribute('aria-describedby', describedBy);
+    button.onclick = download;
+    controls.append(button);
+  }
+  cell.append(controls);
+  return cell;
 }
 
 export function artifactRow(
@@ -74,25 +72,31 @@ export function artifactRow(
   actions: ArtifactRowActions,
 ): HTMLTableRowElement {
   const row = document.createElement('tr');
+  row.className = 'row-link';
+  const filename = openName(`artifact-name-${item.id}`, item.name, actions.open);
+  filename.classList.add('artifact-name');
+  const words = document.createElement('div');
+  words.className = 'artifact-line';
+  const marks = tags(item);
+  words.append(filename, ...(marks ? [marks] : []));
+  const main = document.createElement('div');
+  main.className = 'with-tile';
+  main.append(tile(fileIcon(item.name)), words);
   const name = document.createElement('td');
-  // The name opens the file: one target instead of a button beside it.
-  const filename = document.createElement('button');
-  filename.type = 'button';
-  filename.textContent = item.name;
-  filename.className = 'link-button artifact-name';
-  filename.onclick = actions.open;
-  filename.id = `artifact-name-${item.id}`;
-  // Two dense lines: name with stages/labels, then size and publication time.
-  const line = document.createElement('div');
-  line.className = 'artifact-line';
-  const labels = tags(item);
-  line.append(filename, ...(labels ? [labels] : []));
-  name.append(line, facts(item));
-  const controls = document.createElement('div');
-  controls.className = 'catalog-actions';
-  if (actions.download) controls.append(actionButton('download', filename.id, actions.download));
-  const cell = document.createElement('td');
-  cell.append(controls);
-  row.append(name, cell);
+  name.append(main);
+  const size = labelledCell('catalogSizeLabel', (value) => {
+    bytesMessage(value, item.size);
+  });
+  size.className = 'num artifact-size';
+  const { publishedAt } = item;
+  const published = labelledCell('catalogPublishedLabel', (value) => {
+    if (!publishedAt) return;
+    const time = document.createElement('time');
+    time.dateTime = publishedAt;
+    dateMessage(time, publishedAt);
+    value.append(time);
+  });
+  published.className = 'artifact-date';
+  row.append(name, size, published, downloadCell(filename.id, actions.download));
   return row;
 }

@@ -24,10 +24,13 @@
   display: grid;
   gap: var(--space-4);
 }
+.stack-card > .section-heading {
+  margin-bottom: 0;
+}
 .artifact-more > * + * {
   margin-top: var(--space-4);
 }
-/* Upload: one large target. The file field covers all of it, so a file may be dropped anywhere. */
+/* Upload: one large target, and a file may be dropped anywhere in the console (file-drop.ts). */
 .upload-page {
   display: grid;
   gap: var(--section-gap);
@@ -36,8 +39,23 @@
   position: relative;
   gap: var(--space-2);
 }
+.file-picker {
+  min-height: var(--drop-height);
+  border-color: var(--color-border-strong);
+  background: var(--hatch-quiet), var(--color-surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  .file-picker:hover {
+    background: var(--hatch-accent), var(--color-surface);
+  }
+}
+/* An upload starts by itself, so "no file" says nothing here. */
+.file-picker .file-control-selection[data-i18n='fileNotSelected'] {
+  display: none;
+}
 .file-picker > strong {
   font-size: var(--text-lg);
+  text-wrap: balance;
 }
 .file-picker > .file-control {
   position: static;

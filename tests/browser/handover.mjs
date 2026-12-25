@@ -87,6 +87,39 @@ async function exerciseTwoPeople(page, client) {
   await signOut(page);
 }
 
+/** What the pages offer follows the repository that is chosen, not the one before it. */
+async function exerciseRightsFollow(page, client) {
+  const group = await client.createAccessGroup('ui-mixed');
+  await client.setGroupGrant(group.id, 'releases', 'write');
+  await client.setGroupGrant(group.id, 'nightly', 'read');
+  const person = { name: 'ui-both', password: randomUUID() };
+  const account = await client.createUser(person.name, person.password);
+  await client.setGroupMember(group.id, account.id, true);
+  await signIn(page, person);
+  const list = page.locator('#repository-select');
+  const refused = page.locator('#upload-read-only');
+  const form = page.locator('#upload');
+  await openPage(page, 'upload');
+  await form.waitFor();
+  await list.selectOption('nightly');
+  await refused.waitFor();
+  assert.equal(await form.isVisible(), false);
+  await list.selectOption('releases');
+  await form.waitFor();
+  assert.equal(await refused.isVisible(), false);
+
+  // The history starts anew in another repository, and a path nobody has says so.
+  await openPage(page, 'history');
+  await page.locator('#history-path').fill('nobody-has-this');
+  await page.locator('#history-files-note[data-i18n=historyNoPath]').waitFor();
+  await list.selectOption('nightly');
+  assert.equal(await page.locator('#history-path').inputValue(), '');
+  await page.locator('#history-none').waitFor();
+  assert.equal(await page.locator('#history-files-note').isVisible(), false);
+  await list.selectOption('releases');
+  await signOut(page);
+}
+
 async function exerciseTwoRepositories(page, f, client, id) {
   const { principal } = f.config.keys[0];
   const { repositories } = principal;
@@ -163,6 +196,7 @@ export async function exerciseHandover(browser, origin, f, id) {
     await page.goto(`${origin}/console/`);
     await chooseLanguage(page, 'en');
     await exerciseTwoPeople(page, client);
+    await exerciseRightsFollow(page, client);
     await exerciseTwoRepositories(page, f, client, id);
     assert.deepEqual(errors, []);
   } finally {

@@ -3,6 +3,7 @@ import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { feedback, UiError, showFailure } from './feedback.js';
 import { hashFile } from './file-hash.js';
+import { installFileDrop } from './file-drop.js';
 import { exceedsServerLimit } from './server-limits.js';
 import { message } from './i18n.js';
 import { installUploadControls } from './upload-controls.js';
@@ -23,13 +24,19 @@ interface UploadFormDeps {
 
 /** The transfer card shows the buttons that make sense now (components.css reads the state). */
 type TransferState = 'idle' | 'running' | 'stopped';
-/** The files chosen together. They go one after another to the repository they were chosen for. */
-interface Batch {
+/** A chosen file that is not published yet. It goes to the repository it was chosen for. */
+interface Waiting {
+  readonly file: File;
   readonly repository: string;
-  /** Not published yet; the first is the one on its way. */
-  readonly files: readonly File[];
+  /** The upload that was started for it; the first file keeps both in the fields of the form. */
+  readonly id: string;
+  readonly key: string;
+  /** Newer files went before it: it goes on when somebody says so. */
+  readonly held: boolean;
 }
-const nothing: Batch = { repository: '', files: [] };
+/** A file chosen again goes on with the upload that was started for it. */
+const sameFile = (one: File, other: File | undefined) =>
+  one.name === other?.name && one.size === other.size && one.lastModified === other.lastModified;
 const isPackage = (name: string) => name.toLowerCase().endsWith('.upack');
 
 /** Shows the uploaded file; a UPack becomes a package without another step. */
@@ -58,11 +65,11 @@ function transferCard() {
     left = element('transfer-left', HTMLElement);
   return {
     status,
-    show(state: TransferState, { files }: Batch) {
+    show(state: TransferState, waiting: readonly Waiting[]) {
       card.dataset['state'] = state;
-      element('transfer-file', HTMLElement).textContent = files[0]?.name ?? '';
-      left.hidden = files.length < 2;
-      message(left, 'uploadsLeft', { count: files.length - 1 });
+      element('transfer-file', HTMLElement).textContent = waiting[0]?.file.name ?? '';
+      left.hidden = waiting.length < 2;
+      message(left, 'uploadsLeft', { count: waiting.length - 1 });
     },
     start(size: number) {
       progress.max = Math.max(1, size);
@@ -82,7 +89,8 @@ function transferCard() {
  */
 export class UploadForm {
   private stop: AbortController | undefined;
-  private batch = nothing;
+  /** The first is the one on its way. */
+  private waiting: readonly Waiting[] = [];
   private person: string | undefined;
   private readonly form = element('upload', HTMLFormElement);
   private readonly uploadId = element('upload-id', HTMLInputElement);
@@ -92,14 +100,18 @@ export class UploadForm {
   constructor(private readonly deps: UploadFormDeps) {
     this.busy = installUploadControls(() => this.stop !== undefined || deps.busyElsewhere());
     const picker = element('file', HTMLInputElement);
+    const choose = (files: readonly File[]) => {
+      if (!files.length) return;
+      this.choose(files);
+      deps.run(() => this.start());
+    };
     picker.addEventListener('change', () => {
-      this.batch = { repository: deps.repository.value, files: [...(picker.files ?? [])] };
-      this.card.start(0);
-      if (this.batch.files.length) this.form.requestSubmit();
-      else this.card.show('idle', this.batch);
+      choose([...(picker.files ?? [])]);
     });
+    installFileDrop(deps.repository, choose);
     this.form.onsubmit = (event) => {
       event.preventDefault();
+      this.waiting = this.waiting.map((item) => ({ ...item, held: false }));
       deps.run(() => this.start());
     };
     element('cancel', HTMLButtonElement).onclick = () => this.stop?.abort();
@@ -123,11 +135,50 @@ export class UploadForm {
     this.empty();
     clearUploadResults();
   }
+  /**
+   * New files go first. What a pause or a failure left waits behind them with its own upload,
+   * so neither takes the ID of the other. An ID typed by hand belongs to the file chosen for it.
+   */
+  private choose(files: readonly File[]) {
+    const repository = this.deps.repository.value;
+    const [first, ...rest] = this.waiting;
+    const chosen: Waiting[] = files.map((file) => ({
+      file,
+      repository,
+      id: '',
+      key: '',
+      held: false,
+    }));
+    const left = [...rest];
+    if (first && this.uploadId.value === first.id) {
+      if (first.repository === repository && sameFile(first.file, files[0]))
+        chosen[0] = this.current({ ...first, held: false });
+      else {
+        left.unshift(this.current(first));
+        this.take(undefined);
+      }
+    }
+    this.waiting = [...chosen, ...left.map((item) => ({ ...item, held: true }))];
+  }
+  /** The server knows the upload in the field and took the file for it. */
+  private adopt({ file }: Waiting) {
+    const [first, ...rest] = this.waiting;
+    if (first?.file === file && first.id !== this.uploadId.value)
+      this.waiting = [this.current(first), ...rest];
+  }
+  /** The file with what the fields of the form say about its upload. */
+  private current(item: Waiting): Waiting {
+    return { ...item, id: this.uploadId.value, key: this.key.value };
+  }
+  private take(item: Waiting | undefined) {
+    this.uploadId.value = item?.id ?? '';
+    this.key.value = item?.key ?? '';
+  }
   private empty() {
-    this.batch = nothing;
+    this.waiting = [];
     this.form.reset();
     this.card.start(0);
-    this.card.show('idle', this.batch);
+    this.card.show('idle', this.waiting);
   }
   private release() {
     this.stop = undefined;
@@ -135,7 +186,7 @@ export class UploadForm {
   }
   private async start() {
     if (this.stop) throw new UiError('uploadRunning');
-    if (!this.batch.files.length) throw new UiError('chooseFileError');
+    if (!this.waiting.length) throw new UiError('chooseFileError');
     const running = new AbortController();
     this.stop = running;
     this.busy(true);
@@ -149,9 +200,15 @@ export class UploadForm {
         published = true;
       });
       await list();
+      const [held] = this.waiting;
+      if (this.stop === running && held) {
+        this.card.start(held.file.size);
+        this.card.show('stopped', this.waiting);
+        feedback(this.card.status, 'paused');
+      }
     } catch (error) {
       if (this.stop !== running) return;
-      this.card.show('stopped', this.batch);
+      this.card.show('stopped', this.waiting);
       if (running.signal.aborted) feedback(this.card.status, 'paused');
       else showFailure(this.card.status, error);
       await list();
@@ -162,25 +219,25 @@ export class UploadForm {
   }
   /** Sends what is left of the files; returns early when the form went to another person. */
   private async sendAll(running: AbortController, published: () => void) {
-    const { repository } = this.batch;
-    for (let file = this.batch.files[0]; file; file = this.batch.files[0]) {
+    for (let item = this.waiting[0]; item && !item.held; item = this.waiting[0]) {
+      const { file, repository } = item;
       this.card.start(file.size);
-      this.card.show('running', this.batch);
-      const result = await this.transfer(file, repository, running.signal);
+      this.card.show('running', this.waiting);
+      const result = await this.transfer(item, running.signal);
       if (this.stop !== running) return;
       published();
       // Only a confirmed publication consumes the file, ID and key. A pause or lost
       // response must retain them for a retry of the same operation.
-      this.batch = { repository, files: this.batch.files.slice(1) };
-      this.uploadId.value = '';
-      this.key.value = '';
-      if (!this.batch.files.length) this.empty();
+      this.waiting = this.waiting.slice(1);
+      this.take(this.waiting[0]);
+      if (!this.waiting.length) this.empty();
       await showUploaded(this.deps, repository, result.id, file);
       if (this.stop !== running) return;
     }
   }
-  private async transfer(file: File, repository: string, signal: AbortSignal) {
+  private async transfer(item: Waiting, signal: AbortSignal) {
     const { client } = this.deps;
+    const { file, repository } = item;
     if (await exceedsServerLimit(client, file.size)) throw new UiError('fileTooLarge');
     const sha256 = await hashFile(file, signal, (bytes) => {
       this.card.advance(bytes);
@@ -197,11 +254,13 @@ export class UploadForm {
       if (!this.key.value) this.key.value = crypto.randomUUID();
       const upload = await client.create(repository, this.key.value, descriptor, signal);
       this.uploadId.value = upload.id;
+      this.adopt(item);
     }
     return client.resume(repository, this.uploadId.value, file, {
       signal,
       prepared: { file, descriptor },
       onProgress: (bytes) => {
+        this.adopt(item);
         this.card.advance(bytes);
         feedback(this.card.status, 'uploading', {
           percent: Math.round((bytes / Math.max(1, file.size)) * 100),

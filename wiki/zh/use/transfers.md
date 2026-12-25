@@ -139,19 +139,20 @@ curl -X POST "$ARKVORY/api/v1/repositories/releases/uploads/$ID/complete" \
 
 下载的状态有 [[ui:downloadQueued]]、[[ui:downloadRunning]]、[[ui:downloadRetrying]]、[[ui:downloadPaused]]、[[ui:downloadSaving]]、[[ui:downloadCompleted]]、[[ui:downloadFailed]] 和 [[ui:downloadCancelled]]。按钮有：
 
-| 按钮                                           | 效果                                         |
-| ---------------------------------------------- | -------------------------------------------- |
-| [[ui:downloadResume]]                          | 从已保存的分片继续暂停或失败的下载           |
-| [[ui:downloadCancel]]                          | 取消一个下载并删除其临时副本                 |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | 保持和释放整个队列                           |
-| [[ui:downloadsClearWaiting]]                   | 取消正在等待的下载                           |
-| [[ui:downloadsCancel]]                         | 取消所有下载                                 |
-| [[ui:downloadsClearFinished]]                  | 移除已完成的行以腾出空间（队列可容纳 64 个） |
-| [[ui:downloadRestore]]                         | 页面重新加载后，恢复未完成的下载             |
+| 按钮                                           | 效果                                                      |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| [[ui:downloadResume]]                          | 从已保存的分片继续暂停或失败的下载                        |
+| [[ui:downloadCancel]]                          | 取消一个下载并删除其临时副本                              |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | 保持和释放整个队列                                        |
+| [[ui:downloadsClearWaiting]]                   | 取消正在等待的下载                                        |
+| [[ui:downloadsCancel]]                         | 取消所有下载                                              |
+| [[ui:downloadsClearFinished]]                  | 移除已完成的行以腾出空间（队列可容纳 64 个）              |
+| [[ui:downloadsHold]]                           | 在 [[ui:downloadSettings]] 中，于队列为空时让新的下载等待 |
+| [[ui:downloadRestore]]                         | 队列为空时，查找此标签页未完成的下载                      |
 
 [[ui:downloadSettings]] 包含 [[ui:downloadConcurrency]]（1 到 8，默认 2）、[[ui:downloadInterval]]（0 到 60 000 毫秒，默认 250）和 [[ui:downloadWait]]（1 到 1800 秒，默认 300）。选择 [[ui:downloadApply]] 以使用它们。它们不会提高服务器的限制。
 
-在重新加载或关闭标签页之后，以相同账户再次登录同一服务器，打开 [[ui:downloads]] 并选择 [[ui:downloadRestore]]。恢复的下载处于暂停等待状态。对每个下载选择 [[ui:downloadResume]] 并再次选择目标文件。浏览器需要为临时副本留出可用空间。
+在重新加载或重新打开已关闭的标签页之后，以相同账户再次登录同一服务器并打开 [[ui:downloads]]：队列会自动恢复。恢复的下载处于暂停等待状态。对每个下载选择 [[ui:downloadResume]] 并再次选择目标文件。浏览器需要为临时副本留出可用空间。
 
 ### 使用 arkvoryctl {#download-cli}
 

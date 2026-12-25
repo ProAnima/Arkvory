@@ -3,6 +3,8 @@ import type { OperationDescriptor } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, message } from './i18n.js';
 import { feedback, showFailure } from './feedback.js';
+import { onViewOpen } from './shell.js';
+import { tag } from './tags.js';
 
 function labelledValue(label: 'helpRetry' | 'helpActions', value: string) {
   const line = document.createElement('p');
@@ -21,14 +23,52 @@ export function showGuideConnection(connected: boolean) {
   element('welcome-access', HTMLElement).hidden = connected;
 }
 
+/** A path may break after a slash and nowhere else. */
+function pathLine(path: string) {
+  const line = document.createElement('code');
+  for (const [index, part] of path.split('/').entries()) {
+    if (index) line.append('/', document.createElement('wbr'));
+    line.append(part);
+  }
+  return line;
+}
+
+const METHODS = ['get', 'head', 'post', 'put', 'patch', 'delete'];
+/** By address, and for one address reading comes before writing. */
+function byAddress(a: OperationDescriptor, b: OperationDescriptor) {
+  const rank = ({ method }: OperationDescriptor) => METHODS.indexOf(method.toLowerCase());
+  return a.path < b.path ? -1 : a.path > b.path ? 1 : rank(a) - rank(b);
+}
+
+/** What the operations are about: the first part of the address after the version. */
+const subject = (path: string) => /^\/api\/v\d+\/[^/]+/.exec(path)?.[0] ?? path;
+
+/** A whole API is too long to read: its parts are closed and say how much they hold. */
+function operationGroups(operations: readonly OperationDescriptor[]) {
+  const groups = new Map<string, OperationDescriptor[]>();
+  for (const operation of operations) {
+    const name = subject(operation.path);
+    const group = groups.get(name) ?? [];
+    group.push(operation);
+    groups.set(name, group);
+  }
+  return [...groups].map(([name, items]) => {
+    const group = document.createElement('details');
+    group.className = 'guide-group';
+    const summary = document.createElement('summary');
+    summary.append(pathLine(name), ' ', tag(String(items.length)));
+    group.append(summary, ...items.map(operationCard));
+    return group;
+  });
+}
+
 function operationCard(operation: OperationDescriptor) {
   const card = document.createElement('details');
   card.className = 'guide-operation';
   const summary = document.createElement('summary');
-  message(summary, 'helpOperationTitle', {
-    method: operation.method.toUpperCase(),
-    path: operation.path,
-  });
+  const method = tag(operation.method.toUpperCase());
+  method.classList.add('pa-tag--mono');
+  summary.append(method, ' ', pathLine(operation.path));
   const description = document.createElement('p');
   description.textContent = operation.summary;
   const identity = document.createElement('code');
@@ -57,7 +97,7 @@ export function initializeGuides() {
   let operations: readonly OperationDescriptor[] = [];
   let generation = 0;
   let pending: AbortController | undefined;
-  /** Typing asks for the operations by itself, once for every sign-in and repository. */
+  /** The page asks for the operations by itself, once for every sign-in and repository. */
   let asked = false;
   const reset = () => {
     generation++;
@@ -69,16 +109,15 @@ export function initializeGuides() {
     load.disabled = false;
   };
   const render = () => {
-    list.replaceChildren();
     const query = search.value.trim().toLowerCase();
-    for (const operation of operations.filter((item) =>
+    const found = operations.filter((item) =>
       [item.method, item.path, item.operationId, item.summary, item.surface]
         .join(' ')
         .toLowerCase()
         .includes(query),
-    ))
-      list.append(operationCard(operation));
-    if (!list.childElementCount) {
+    );
+    list.replaceChildren(...(query ? found.map(operationCard) : operationGroups(found)));
+    if (!found.length) {
       const empty = document.createElement('p');
       message(empty, 'helpEmpty');
       list.append(empty);
@@ -109,7 +148,7 @@ export function initializeGuides() {
           throw new Error('Invalid operation pagination');
         after = page.next ?? undefined;
       } while (after);
-      operations = result;
+      operations = result.sort(byAddress);
       render();
       feedback(status, 'helpLoaded', { count: result.length });
     })()
@@ -120,6 +159,9 @@ export function initializeGuides() {
         if (current === generation) load.disabled = false;
       });
   };
+  onViewOpen('help', () => {
+    if (token.value && !asked) load.click();
+  });
   for (const input of [token, repository]) input.addEventListener('input', reset);
   for (const id of ['connect', 'login', 'change-password'])
     element(id, HTMLFormElement).addEventListener('submit', reset, true);

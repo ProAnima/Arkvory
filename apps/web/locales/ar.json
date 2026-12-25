@@ -148,8 +148,8 @@
     "text": "يوجد عنصر بهذا الاسم بالفعل. اختر اسمًا آخر."
   },
   "errorStageLimit": {
-    "en": "This artifact already has the maximum number of stages. Remove one first.",
-    "text": "بلغ هذا المُخرَج الحد الأقصى لعدد المراحل. أزل إحداها أولًا."
+    "en": "This file already has the maximum number of stages. Remove one first.",
+    "text": "بلغ هذا الملف الحد الأقصى لعدد المراحل. أزل إحداها أولًا."
   },
   "errorStorageQuota": {
     "en": "The repository quota is used up. Delete old builds or ask an administrator to raise it.",
@@ -286,10 +286,6 @@
   "managementAccountInfo": {
     "en": "ID {id} · version {revision}",
     "text": "المعرّف {id} · المراجعة {revision}"
-  },
-  "repositoryOpen": {
-    "en": "Open files",
-    "text": "فتح الملفات"
   },
   "repositoryStorage": {
     "en": "Storage & cleanup",
@@ -2383,17 +2379,25 @@
     "en": "{hour}:00 UTC",
     "text": "{hour}:00 UTC"
   },
-  "helpOperationTitle": {
-    "en": "{method} {path}",
-    "text": "{method} {path}"
-  },
   "helpOperationIdentity": {
     "en": "{id} · {surface} · {visibility}",
     "text": "{id} · {surface} · {visibility}"
   },
   "helpHintConnected": {
-    "en": "You are connected. Load the API operations your access allows.",
-    "text": "أنت متصل. حمّل عمليات API التي يسمح بها وصولك."
+    "en": "The list holds the operations your access allows.",
+    "text": "تضم القائمة العمليات التي يسمح بها وصولك."
+  },
+  "helpOperations": {
+    "en": "API operations",
+    "text": "عمليات API"
+  },
+  "copyCommands": {
+    "en": "Copy commands",
+    "text": "نسخ الأوامر"
+  },
+  "commandsCopied": {
+    "en": "Copied",
+    "text": "تم النسخ"
   },
   "helpRemoteCliExample": {
     "en": "arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack",
@@ -2432,16 +2436,16 @@
     "text": "لا تتوفر أي مستودعات لهذا الحساب أو المفتاح."
   },
   "routeUnknown": {
-    "en": "This link does not match a console section. The artifact list is shown instead.",
-    "text": "لا يطابق هذا الرابط أي قسم في وحدة التحكم. تُعرض قائمة المُخرَجات بدلًا من ذلك."
+    "en": "This link does not match a console section. The file list is shown instead.",
+    "text": "لا يطابق هذا الرابط أي قسم في وحدة التحكم. تُعرض قائمة الملفات بدلًا من ذلك."
   },
   "routeUnavailable": {
-    "en": "This section is not available to the current account or key. The artifact list is shown instead.",
-    "text": "هذا القسم غير متاح للحساب أو المفتاح الحالي. تُعرض قائمة المُخرَجات بدلًا من ذلك."
+    "en": "This section is not available to the current account or key. The file list is shown instead.",
+    "text": "هذا القسم غير متاح للحساب أو المفتاح الحالي. تُعرض قائمة الملفات بدلًا من ذلك."
   },
   "routeArtifactMissing": {
-    "en": "The linked artifact was not found or is not available to you.",
-    "text": "لم يُعثر على المُخرَج المشار إليه في الرابط، أو أنه غير متاح لك."
+    "en": "The linked file was not found or is not available to you.",
+    "text": "لم يُعثر على الملف المشار إليه في الرابط، أو أنه غير متاح لك."
   },
   "routeSignIn": {
     "en": "Sign in to open the linked page.",
@@ -2592,12 +2596,12 @@
     "text": "السياسة المحفوظة: معروض {count} من المرشّحين، وهناك المزيد."
   },
   "deletionTitle": {
-    "en": "Delete artifact",
-    "text": "حذف المُخرَج"
+    "en": "Delete file",
+    "text": "حذف الملف"
   },
   "deletionHelp": {
-    "en": "Deletion removes this artifact from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
-    "text": "يزيل الحذف هذا المُخرَج من الفهرس ويمنع التنزيلات الجديدة، ولا يمكن التراجع عنه هنا. أما محفوظات الملفات والمرفقات والارتباطات الخارجية الموجودة فهي محمية. وتُستعاد مساحة القرص بشكل منفصل أثناء الصيانة."
+    "en": "Deletion removes this file from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
+    "text": "يزيل الحذف هذا الملف من الفهرس ويمنع التنزيلات الجديدة، ولا يمكن التراجع عنه هنا. أما محفوظات الملفات والمرفقات والارتباطات الخارجية الموجودة فهي محمية. وتُستعاد مساحة القرص بشكل منفصل أثناء الصيانة."
   },
   "deletionInspect": {
     "en": "Check dependencies",
@@ -2616,44 +2620,44 @@
     "text": "لا توجد ارتباطات مانعة. يسمح هذا الإجراء الصريح بالحذف أيًا كانت التسميات، بما فيها release. وسيُعاد التحقق من التبعيات وبيانات التعريف."
   },
   "deletionReference": {
-    "en": "An external service has pinned this artifact.",
-    "text": "ثبّتت خدمة خارجية هذا المُخرَج."
+    "en": "An external service has pinned this file.",
+    "text": "ثبّتت خدمة خارجية هذا الملف."
   },
   "deletionAsset": {
-    "en": "A file path or its history uses this artifact.",
-    "text": "يستخدم مسار ملف أو محفوظاته هذا المُخرَج."
+    "en": "A file path or its history uses this file.",
+    "text": "يستخدم مسار ملف أو محفوظاته هذا الملف."
   },
   "deletionAttachment": {
-    "en": "Another build lists this artifact as an attachment, now or in its history.",
-    "text": "يُدرج بناء آخر هذا المُخرَج كمرفق، حاليًا أو في محفوظاته."
+    "en": "Another build lists this file as an attachment, now or in its history.",
+    "text": "يُدرج بناء آخر هذا الملف كمرفق، حاليًا أو في محفوظاته."
   },
   "deletionLabel": {
     "en": "A retention rule protects this label.",
     "text": "تحمي قاعدة احتفاظ هذه التسمية."
   },
   "deletionStage": {
-    "en": "The artifact is promoted to a stage; remove the stage first.",
-    "text": "تمت ترقية المُخرَج إلى مرحلة؛ أزل المرحلة أولًا."
+    "en": "The file is promoted to a stage; remove the stage first.",
+    "text": "تمت ترقية الملف إلى مرحلة؛ أزل المرحلة أولًا."
   },
   "deletionConfirm": {
-    "en": "Paste the selected artifact ID to confirm deletion",
-    "text": "الصق معرّف المُخرَج المحدد لتأكيد الحذف"
+    "en": "Paste the ID of this file to confirm deletion",
+    "text": "الصق معرّف هذا الملف لتأكيد الحذف"
   },
   "deletionSubmit": {
-    "en": "Delete this artifact",
-    "text": "حذف هذا المُخرَج"
+    "en": "Delete this file",
+    "text": "حذف هذا الملف"
   },
   "deletionRecheck": {
-    "en": "The artifact changed or is protected. Check dependencies again before proceeding.",
-    "text": "تغيّر المُخرَج أو أنه محمي. تحقّق من التبعيات مرة أخرى قبل المتابعة."
+    "en": "The file changed or is protected. Check dependencies again before proceeding.",
+    "text": "تغيّر الملف أو أنه محمي. تحقّق من التبعيات مرة أخرى قبل المتابعة."
   },
   "deletionDone": {
-    "en": "Artifact deleted. Physical cleanup will run separately.",
-    "text": "تم حذف المُخرَج. وسيجري التنظيف الفعلي بشكل منفصل."
+    "en": "File deleted. Physical cleanup will run separately.",
+    "text": "تم حذف الملف. وسيجري التنظيف الفعلي بشكل منفصل."
   },
   "deletionRefresh": {
-    "en": "Artifact deleted, but the catalog could not be refreshed. Reload the list.",
-    "text": "تم حذف المُخرَج، لكن تعذّر تحديث الفهرس. أعد تحميل القائمة."
+    "en": "File deleted, but the catalog could not be refreshed. Reload the list.",
+    "text": "تم حذف الملف، لكن تعذّر تحديث الفهرس. أعد تحميل القائمة."
   },
   "labelPresets": {
     "en": "Common build labels",
@@ -2724,8 +2728,8 @@
     "text": "رفع ملف"
   },
   "attachmentExisting": {
-    "en": "Link published artifact",
-    "text": "ربط مُخرَج منشور"
+    "en": "Link published file",
+    "text": "ربط ملف منشور"
   },
   "attachmentKind": {
     "en": "Purpose",
@@ -2951,6 +2955,10 @@
     "en": "Apply limits",
     "text": "تطبيق الحدود"
   },
+  "downloadsHold": {
+    "en": "Hold new downloads",
+    "text": "تعليق التنزيلات الجديدة"
+  },
   "downloadPolicySaved": {
     "en": "Queue limits updated. Downloads already running will continue.",
     "text": "تم تحديث حدود قائمة الانتظار. وستستمر التنزيلات الجارية."
@@ -3028,8 +3036,8 @@
     "text": "المحفوظات"
   },
   "metadata": {
-    "en": "Artifact details",
-    "text": "تفاصيل المُخرَج"
+    "en": "File details",
+    "text": "تفاصيل الملف"
   },
   "theme": {
     "en": "Appearance",
@@ -3552,8 +3560,8 @@
     "text": "النقل متوقف مؤقتًا. يمكنك استئنافه بالملف نفسه."
   },
   "selectArtifact": {
-    "en": "Select an artifact",
-    "text": "اختر مُخرَجًا"
+    "en": "Choose a file",
+    "text": "اختر ملفًا"
   },
   "selectHint": {
     "en": "Open a file in the catalog or history.",
@@ -3564,8 +3572,8 @@
     "text": "العودة إلى الملفات"
   },
   "selected": {
-    "en": "Artifact ID",
-    "text": "معرّف المُخرَج"
+    "en": "File ID",
+    "text": "معرّف الملف"
   },
   "labels": {
     "en": "Labels",
@@ -3628,8 +3636,8 @@
     "text": "تعيين الملف"
   },
   "historyLoad": {
-    "en": "Load history",
-    "text": "تحميل المحفوظات"
+    "en": "Show versions",
+    "text": "عرض الإصدارات"
   },
   "historyHint": {
     "en": "Restoring creates a new version. Open any version to download its original file.",
@@ -3660,8 +3668,32 @@
     "text": "إصدارات أقدم"
   },
   "historyEmpty": {
-    "en": "Enter a file path to explore its history.",
-    "text": "أدخل مسار ملف لاستعراض محفوظاته."
+    "en": "Choose a file to see its versions, or enter its path.",
+    "text": "اختر ملفًا لعرض إصداراته، أو أدخل مساره."
+  },
+  "historyFiles": {
+    "en": "Files with a history",
+    "text": "ملفات لها محفوظات"
+  },
+  "historyNone": {
+    "en": "No versions here yet",
+    "text": "لا توجد إصدارات بعد"
+  },
+  "historyNoneHint": {
+    "en": "A file gets versions once it has a permanent path, for example releases/current.upack.",
+    "text": "تظهر الإصدارات للملف بعد أن يصبح له مسار دائم، مثل releases/current.upack."
+  },
+  "historyNoPath": {
+    "en": "No file has a path that starts like this. Type the path from its start, for example releases/current.upack.",
+    "text": "لا يوجد ملف يبدأ مساره بهذا الشكل. اكتب المسار من بدايته، مثل releases/current.upack."
+  },
+  "historyFirstFiles": {
+    "en": "The first {count} files are shown. Type the start of a path to see others.",
+    "text": "تُعرض أول {count} ملفًا. اكتب بداية المسار لعرض ملفات أخرى."
+  },
+  "uploadFolder": {
+    "en": "A folder cannot be uploaded. Drop the files that are in it.",
+    "text": "لا يمكن رفع مجلد. أفلِت الملفات الموجودة فيه."
   },
   "historyCount": {
     "en": "{count} versions loaded · current version {revision}",
@@ -3680,8 +3712,8 @@
     "text": "اتصل بمستودع للبدء."
   },
   "searching": {
-    "en": "Loading artifacts…",
-    "text": "جارٍ تحميل المُخرَجات…"
+    "en": "Loading files…",
+    "text": "جارٍ تحميل الملفات…"
   },
   "revisionStatus": {
     "en": "Details opened · version {revision}",
@@ -3712,8 +3744,8 @@
     "text": "هناك عملية رفع قيد التنفيذ بالفعل."
   },
   "selectError": {
-    "en": "Open an artifact first.",
-    "text": "افتح مُخرَجًا أولًا."
+    "en": "Open a file first.",
+    "text": "افتح ملفًا أولًا."
   },
   "hashError": {
     "en": "Could not read or verify the selected file. Please select it again.",
@@ -5192,8 +5224,8 @@
     "text": "بحث"
   },
   "tourCatalogSearchText": {
-    "en": "A file name or a metadata value finds the artifacts that have it.",
-    "text": "اسم ملف أو قيمة من بيانات التعريف يعثر على المُخرَجات التي تحتوي عليها."
+    "en": "A file name or a metadata value finds the files that have it.",
+    "text": "اسم ملف أو قيمة من بيانات التعريف يعثر على الملفات التي تحتوي عليها."
   },
   "tourCatalogLabel": {
     "en": "Filters",
@@ -5208,8 +5240,8 @@
     "text": "كل الملفات"
   },
   "tourCatalogListText": {
-    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
-    "text": "اسم كل مُخرَج وحجمه وتاريخه وتسمياته. اختر اسمًا لفتح تفاصيله."
+    "en": "Name, size, date and labels of each file. Select a name to open its details.",
+    "text": "اسم كل ملف وحجمه وتاريخه وتسمياته. اختر اسمًا لفتح تفاصيله."
   },
   "tourCatalogActions": {
     "en": "Download",
@@ -5224,8 +5256,8 @@
     "text": "عدد العناصر المعروضة"
   },
   "tourCatalogCountText": {
-    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
-    "text": "عدد المُخرَجات المحمّلة حتى الآن؛ ويجلب تحميل المزيد التالية منها."
+    "en": "The number of files loaded so far; Load more brings the next ones.",
+    "text": "عدد الملفات المحمّلة حتى الآن؛ ويجلب تحميل المزيد التالية منها."
   },
   "tourCatalogUpload": {
     "en": "Upload a file",
@@ -5858,6 +5890,26 @@
   "uploadDropHint": {
     "en": "The upload starts at once. A UPack file joins the packages by itself.",
     "text": "يبدأ الرفع فورًا. ينضم ملف UPack إلى الحزم تلقائيًا."
+  },
+  "uploadReadOnlyTitle": {
+    "en": "You can only read here",
+    "text": "لديك هنا صلاحية القراءة فقط"
+  },
+  "uploadReadOnly": {
+    "en": "Choose another repository above or ask the administrator for write access.",
+    "text": "اختر مستودعًا آخر في الأعلى أو اطلب صلاحية الكتابة من المسؤول."
+  },
+  "packagesEmptyTitle": {
+    "en": "No packages yet",
+    "text": "لا توجد حزم بعد"
+  },
+  "packagesEmpty": {
+    "en": "Upload a UPack file: it appears here by itself.",
+    "text": "ارفع ملف UPack وسيظهر هنا تلقائيًا."
+  },
+  "uploadDropHere": {
+    "en": "Drop to upload to {repository}",
+    "text": "أفلِت للرفع إلى {repository}"
   },
   "uploadsLeft": {
     "en": "Files left after this one: {count}",

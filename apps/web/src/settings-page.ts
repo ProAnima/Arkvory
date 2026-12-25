@@ -1,5 +1,5 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { element } from './dom.js';
+import { copyText, element } from './dom.js';
 import {
   clearMessage,
   currentChoice,
@@ -138,7 +138,7 @@ function installAbout(client: ArkvoryClient) {
   };
   element('about-copy', HTMLButtonElement).onclick = () => {
     showDetails();
-    navigator.clipboard.writeText(details.textContent).then(
+    copyText(details.textContent).then(
       () => {
         message(status, 'aboutCopied');
       },

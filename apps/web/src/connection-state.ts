@@ -22,7 +22,11 @@ export function installConnectionState(storage: RepositoryStorage, repository: H
       describeCredential(next);
       // Signed out, a screen with data is the sign-in page (sign-in.css reads this).
       document.documentElement.dataset['session'] = active ? 'active' : 'none';
-      if (!active) clearAccount();
+      if (!active) {
+        clearAccount();
+        // The rights of the next person are not known yet (registry-rights.ts).
+        delete document.documentElement.dataset['upload'];
+      }
       arrangeShell();
       showGuideConnection(active);
     },

@@ -106,7 +106,7 @@ export async function exerciseCluster(browser, f) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(overflow <= 0, `cluster at 320px: ${String(overflow)}px wider`);
     await chooseLanguage(page, 'ru');
-    assert.match(await panel.innerText(), /Запись\s+Остановлена/);
+    assert.match(await panel.innerText(), /Запись\s+Остановлена/i);
 
     // Someone without administration sees why uploads pause, but no cluster details.
     const reader = await context.newPage();

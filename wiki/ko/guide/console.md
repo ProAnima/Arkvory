@@ -78,7 +78,7 @@ title: 웹 콘솔
 
 ### 파일 기록 {#file-history}
 
-`builds/game/1.4/GameSetup.exe` 같은 파일 경로는 새 콘텐츠를 여러 번 가리킬 수 있습니다. 변경할 때마다 새 버전이 만들어집니다. [[ui:history]] 페이지에서 경로를 목록에서 고르거나 직접 입력한 다음 [[ui:historyLoad]] 버튼을 선택하세요. 각 버전이 작성자 및 시각과 함께 표시됩니다. 원하는 버전을 열어 원래 콘텐츠를 다운로드할 수 있습니다. 이전 버전을 복원하면 새 버전이 만들어지며, 아무것도 삭제되지 않습니다. [파일과 경로](../use/files)를 참조하세요.
+`builds/game/1.4/GameSetup.exe` 같은 파일 경로는 새 콘텐츠를 여러 번 가리킬 수 있습니다. 변경할 때마다 새 버전이 만들어집니다. [[ui:history]] 페이지에서 목록에서 파일을 선택하거나, 경로를 입력하고 [[ui:historyLoad]] 버튼을 선택하세요. 각 버전이 작성자 및 시각과 함께 표시됩니다. 원하는 버전을 열어 원래 콘텐츠를 다운로드할 수 있습니다. 이전 버전을 복원하면 새 버전이 만들어지며, 아무것도 삭제되지 않습니다. [파일과 경로](../use/files)를 참조하세요.
 
 ### 아티팩트 세부 정보 {#artifact-details}
 
@@ -95,7 +95,7 @@ title: 웹 콘솔
 
 ### 업로드 {#upload}
 
-[[ui:upload]] 페이지에 파일을 끌어다 놓거나 파일을 직접 선택하세요. 업로드가 바로 시작됩니다. 콘솔은 먼저 파일의 SHA-256을 계산한 다음 파트로 나누어 전송합니다. UPack 파일은 자동으로 패키지로 등록됩니다. 완료된 파일은 아래에 나열되며, 이름을 선택하면 열립니다. 파일을 한 번에 여러 개 선택할 수 있으며, 차례대로 업로드됩니다.
+[[ui:upload]] 페이지에 파일을 끌어다 놓거나 파일을 직접 선택하세요. 콘솔의 다른 페이지에 놓아도 됩니다. 파일은 선택한 리포지토리로 올라가고 이 페이지가 저절로 열립니다. 업로드가 바로 시작됩니다. 콘솔은 먼저 파일의 SHA-256을 계산한 다음 파트로 나누어 전송합니다. UPack 파일은 자동으로 패키지로 등록됩니다. 완료된 파일은 아래에 나열되며, 이름을 선택하면 열립니다. 파일을 한 번에 여러 개 선택할 수 있으며, 차례대로 업로드됩니다. 리포지토리를 읽기만 할 수 있으면 페이지에 그 사실이 표시되고 업로드는 제공되지 않습니다. 다른 파일이 일시 중지된 동안 추가한 파일이 먼저 올라가고, 일시 중지된 파일은 [[ui:uploadContinue]] 버튼을 기다립니다.
 
 [[ui:pause]] 버튼은 전송을 멈추고 업로드된 파트를 유지하며, [[ui:uploadContinue]] 버튼은 나머지를 전송합니다. 나중에 이어서 올리려면 [[ui:uploadId]] 값을 보관하세요. [[ui:resumeTitle]] 항목에 이 값을 입력한 다음 같은 파일을 선택하면 됩니다. 업로드 중에 페이지를 벗어나려고 하면 브라우저가 경고합니다. [전송](../use/transfers)을 참조하세요.
 
@@ -104,8 +104,8 @@ title: 웹 콘솔
 [[ui:downloads]] 페이지는 콘솔에서 다운로드하는 파일의 대기열입니다. 콘솔은 최종 파일을 저장하기 전에 각 파일의 SHA-256을 확인합니다.
 
 - [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]], [[ui:downloadsClearFinished]] 버튼으로 대기열 전체를 제어합니다.
-- [[ui:downloadSettings]] 항목에서는 [[ui:downloadConcurrency]] (1~8), [[ui:downloadInterval]], [[ui:downloadWait]] 값을 설정합니다.
-- 페이지를 새로 고친 뒤에는 다시 로그인하고 [[ui:downloadRestore]] 버튼을 선택하세요. 그런 다음 각 파일을 재개하고 저장할 위치를 선택하세요.
+- [[ui:downloadSettings]] 항목에서는 [[ui:downloadConcurrency]] (1~8), [[ui:downloadInterval]], [[ui:downloadWait]] 값을 설정합니다. 같은 곳의 [[ui:downloadsHold]] 버튼은 대기열이 비어 있을 때 미리 새 다운로드를 기다리게 합니다.
+- 페이지를 새로 고친 뒤에는 다시 로그인하고 이 페이지를 여세요. 대기열이 저절로 돌아옵니다. 그런 다음 각 파일을 재개하고 저장할 위치를 선택하세요.
 
 대용량 다운로드에는 보안 주소(HTTPS 또는 로컬 컴퓨터)에서 연 Chrome 또는 Edge가 필요합니다. 임시 데이터는 브라우저의 비공개 저장소에 보관됩니다.
 
@@ -119,7 +119,7 @@ title: 웹 콘솔
 
 ### 리포지토리 {#repositories}
 
-[[ui:repositories]] 페이지에는 볼 수 있는 리포지토리가 표시되며, 각 리포지토리에 [[ui:repositoryRights]] 정보가 함께 나옵니다. 각 카드에는 [[ui:repositoryOpen]] 버튼, [[ui:repositoryStorage]] 버튼(할당량, 자동 정리, 물리적 정리가 목록 아래에 열리며, `storage.read` 또는 `storage.manage` 작업 권한이 있는 서비스 키가 필요합니다), 그리고 관리자용 [[ui:repositoryAccess]] 버튼이 있습니다. 미러링된 리포지토리에는 [[ui:mirrorBadge]] 배지가 표시됩니다. [리포지토리](../use/repositories)와 [스토리지](../operate/storage)를 참조하세요.
+[[ui:repositories]] 페이지에는 볼 수 있는 리포지토리가 표시되며, 각 리포지토리에 [[ui:repositoryRights]] 정보가 함께 나옵니다. 리포지토리 이름을 선택하면 해당 파일이 열립니다. 각 행에는 [[ui:repositoryStorage]] 버튼(할당량, 자동 정리, 물리적 정리가 목록 아래에 열리며, `storage.read` 또는 `storage.manage` 작업 권한이 있는 서비스 키가 필요합니다), 그리고 관리자용 [[ui:repositoryAccess]] 버튼이 있습니다. 미러링된 리포지토리에는 [[ui:mirrorBadge]] 배지가 표시됩니다. [리포지토리](../use/repositories)와 [스토리지](../operate/storage)를 참조하세요.
 
 ### 서비스 키 {#service-access}
 
@@ -137,7 +137,7 @@ title: 웹 콘솔
 
 ### 시작하기와 API 참조 {#getting-started-and-api-reference}
 
-[[ui:navStart]] 페이지에는 새 서버의 첫 단계가 표시됩니다. [[ui:help]] 페이지에는 예제 명령이 나열됩니다. [[ui:helpLoad]] 버튼은 현재 계정이나 키로 호출할 수 있는 API 작업을 보여 줍니다. 목록에서 검색하면 이 작업들이 자동으로 불러와집니다.
+[[ui:navStart]] 페이지에는 새 서버의 첫 단계가 표시됩니다. [[ui:help]] 페이지에는 예제 명령이 나열됩니다. 그 아래에는 현재 계정이나 키로 호출할 수 있는 API 작업이 그룹별로 표시됩니다. [[ui:helpLoad]] 버튼은 이를 다시 읽습니다.
 
 ## 피드백 {#feedback}
 

@@ -6,6 +6,7 @@ import { onViewOpen } from './shell.js';
 import { views } from './routes.js';
 import { feedback, showFailure } from './feedback.js';
 import { confirmAction } from './confirm-dialog.js';
+import { cellLabel } from './management-dom.js';
 import {
   copiesLine,
   gatewaysLine,
@@ -52,6 +53,12 @@ const cell = (...children: Node[]) => {
   td.append(...children);
   return td;
 };
+/** A cell that takes the whole line where the row is a card. */
+function wideCell(...children: Node[]) {
+  const td = cell(...children);
+  td.className = 'wide-cell';
+  return td;
+}
 const show = (target: HTMLElement, line: Line | null) => {
   target.hidden = line === null;
   if (line) message(target, line.key, line.params);
@@ -242,14 +249,14 @@ export class FleetPage {
     actions.append(browse, configure, read, remove);
     const row = document.createElement('tr');
     row.append(
-      cell(name, url),
-      cell(badge, hint),
-      cell(version, role),
-      cell(copies, gateways),
-      cell(mirrors),
-      cell(queue),
-      cell(seen),
-      cell(actions),
+      wideCell(name, url),
+      wideCell(badge, hint),
+      cell(cellLabel('fleetVersion'), version, role),
+      cell(cellLabel('fleetCopies'), copies, gateways),
+      cell(cellLabel('fleetMirrors'), mirrors),
+      cell(cellLabel('fleetQueue'), queue),
+      cell(cellLabel('fleetSeen'), seen),
+      wideCell(actions),
     );
     const created = {
       row,

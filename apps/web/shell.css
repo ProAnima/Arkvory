@@ -148,8 +148,27 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: calc(var(--space-2) + var(--pa-safe-top)) var(--page-gutter) var(--space-2);
+  padding: calc(var(--space-2) + var(--pa-safe-top)) var(--header-gutter) var(--space-2);
   min-height: calc(var(--topbar-height) + var(--pa-safe-top));
+}
+/* The bar and the tabs under it are one piece of glass that the page scrolls under. */
+.topbar,
+.section-bar {
+  background: var(--color-glass);
+  backdrop-filter: var(--glass);
+}
+@media (min-width: 761px) {
+  .topbar,
+  .section-bar {
+    position: sticky;
+    z-index: var(--z-header);
+  }
+  .topbar {
+    top: 0;
+  }
+  .section-bar {
+    top: calc(var(--topbar-height) + var(--pa-safe-top));
+  }
 }
 .topbar h1 {
   flex: 1;

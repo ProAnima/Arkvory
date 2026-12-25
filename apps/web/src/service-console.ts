@@ -3,6 +3,7 @@ import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { ServiceAccountResponse } from '@proanima/arkvory-contracts';
 import { BindingsEditor } from './bindings-editor.js';
 import { command, disclosure, field, helpText, node, submit } from './management-dom.js';
+import { emptyVisual } from './product-sign.js';
 import { ManagementTask } from './management-task.js';
 import type { ManagementDialogs } from './management-dialogs.js';
 import type { ServiceAuthority } from './service-authority.js';
@@ -10,6 +11,7 @@ import { ServiceAudit } from './service-audit.js';
 import { ServiceKeys } from './service-keys.js';
 import { message } from './i18n.js';
 import { element } from './dom.js';
+import { tile } from './file-kind.js';
 import { feedback } from './feedback.js';
 
 export class ServiceConsole {
@@ -148,12 +150,12 @@ export class ServiceConsole {
         open.focus();
       }),
     );
-    form.append(
-      name.label,
+    const rights = node('div', undefined, 'inline');
+    rights.append(
+      node('h4', 'servicePolicy'),
       helpText('servicePolicyHint', 'servicePolicyHelpLabel'),
-      bindings.root,
-      actions,
     );
+    form.append(name.label, rights, bindings.root, actions);
     form.onsubmit = (event) => {
       event.preventDefault();
       this.task.run(async (signal) => {
@@ -205,7 +207,7 @@ export class ServiceConsole {
     this.next.hidden = !result.next;
     this.list.replaceChildren();
     for (const account of result.items) {
-      const row = node('article', undefined, 'management-account');
+      const row = node('article', undefined, 'management-account row-link');
       const name = node('strong');
       name.textContent = account.name;
       const open = command(
@@ -213,20 +215,23 @@ export class ServiceConsole {
         () => {
           this.task.run((current) => this.open(account, current));
         },
-        'secondary small',
+        'secondary small row-cover',
       );
       row.dataset['accountId'] = account.id;
       name.id = `service-${account.id}`;
       open.setAttribute('aria-describedby', name.id);
-      row.append(name, ...(account.enabled ? [] : [node('span', 'disabled', 'badge')]), open);
+      const off = node('span', 'disabled', 'badge');
+      off.dataset['tone'] = 'idle';
+      row.append(tile('secret'), name, ...(account.enabled ? [] : [off]), open);
       this.list.append(row);
     }
     // The file-based owner key administers access but is not itself a service account.
     if (!result.items.length) {
       if (this.authority.bootstrap && this.authority.writable) {
-        const empty = node('div', undefined, 'inline');
+        const empty = node('div', undefined, 'empty-state compact-empty');
         empty.append(
-          node('p', 'serviceEmpty', 'hint'),
+          emptyVisual(),
+          node('h3', 'serviceEmpty'),
           helpText('serviceEmptyOwner', 'serviceOwnerKeyHelpLabel'),
         );
         this.list.append(empty);

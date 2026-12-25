@@ -139,19 +139,20 @@ Die Warteschlange braucht Chrome oder Edge unter HTTPS oder auf dem lokalen Rech
 
 Die Zustände eines Downloads sind [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]] und [[ui:downloadCancelled]]. Die Schaltflächen sind:
 
-| Schaltfläche                                   | Wirkung                                                                            |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [[ui:downloadResume]]                          | Ein pausiertes oder fehlgeschlagenes Download ab dem gespeicherten Teil fortsetzen |
-| [[ui:downloadCancel]]                          | Einen Download abbrechen und seine temporäre Kopie löschen                         |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Die ganze Warteschlange anhalten und freigeben                                     |
-| [[ui:downloadsClearWaiting]]                   | Die wartenden Downloads abbrechen                                                  |
-| [[ui:downloadsCancel]]                         | Alle Downloads abbrechen                                                           |
-| [[ui:downloadsClearFinished]]                  | Fertige Zeilen entfernen, um Platz zu schaffen (die Warteschlange fasst 64)        |
-| [[ui:downloadRestore]]                         | Nach einem Neuladen der Seite die unfertigen Downloads zurückbringen               |
+| Schaltfläche                                   | Wirkung                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | Ein pausiertes oder fehlgeschlagenes Download ab dem gespeicherten Teil fortsetzen           |
+| [[ui:downloadCancel]]                          | Einen Download abbrechen und seine temporäre Kopie löschen                                   |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Die ganze Warteschlange anhalten und freigeben                                               |
+| [[ui:downloadsClearWaiting]]                   | Die wartenden Downloads abbrechen                                                            |
+| [[ui:downloadsCancel]]                         | Alle Downloads abbrechen                                                                     |
+| [[ui:downloadsClearFinished]]                  | Fertige Zeilen entfernen, um Platz zu schaffen (die Warteschlange fasst 64)                  |
+| [[ui:downloadsHold]]                           | Neue Downloads warten lassen, solange die Warteschlange leer ist, in [[ui:downloadSettings]] |
+| [[ui:downloadRestore]]                         | Bei leerer Warteschlange nach unfertigen Downloads dieses Tabs suchen                        |
 
 [[ui:downloadSettings]] hat [[ui:downloadConcurrency]] (1 bis 8, Standard 2), [[ui:downloadInterval]] (0 bis 60 000 ms, Standard 250) und [[ui:downloadWait]] (1 bis 1800 Sekunden, Standard 300). Wählen Sie [[ui:downloadApply]], um sie zu verwenden. Sie erhöhen nicht die Limits des Servers.
 
-Melden Sie sich nach einem Neuladen oder einem geschlossenen Tab erneut beim selben Server als dasselbe Konto an, öffnen Sie [[ui:downloads]] und wählen Sie [[ui:downloadRestore]]. Die wiederhergestellten Downloads warten pausiert. Wählen Sie bei jedem [[ui:downloadResume]] und wählen Sie die Zieldatei erneut. Der Browser braucht freien Platz für die temporäre Kopie.
+Melden Sie sich nach einem Neuladen oder nach dem Wiederöffnen eines geschlossenen Tabs erneut beim selben Server als dasselbe Konto an und öffnen Sie [[ui:downloads]]: Die Warteschlange kommt von selbst zurück. Die wiederhergestellten Downloads warten pausiert. Wählen Sie bei jedem [[ui:downloadResume]] und wählen Sie die Zieldatei erneut. Der Browser braucht freien Platz für die temporäre Kopie.
 
 ### Mit arkvoryctl {#download-cli}
 

@@ -128,6 +128,8 @@ const parts = [
   'part build-attachments',
   'part artifact-deletion',
   'part upload-id',
+  'listen repository', // the right to upload is forgotten with the repository and the key
+  'listen token',
   'part backups-nav',
   'part artifact-summary',
   'part promotion-panel',
@@ -137,7 +139,7 @@ const parts = [
   'part asset-history',
   'listen repository',
   'listen token',
-  'part history-paths',
+  'part history-files',
   'listen repository',
   'part package-rows',
   'listen repository',
@@ -449,7 +451,7 @@ async function exerciseChoosing(browser, { origin, administrator, editor, names 
   await shown('nightly', 'catalog', true);
 
   await console_.after(view('repositories'));
-  const opened = await console_.after(() => press(card.locator('[data-i18n=repositoryOpen]')));
+  const opened = await console_.after(() => press(card.locator('[data-open=files]')));
   assert.deepEqual(requests(opened), [...connected('releases'), ...listed('releases')]);
   await shown('releases', 'catalog', true);
   assert.equal(await page.locator('#artifacts tr').count(), 3);

@@ -4,10 +4,10 @@ import type {
   BackupRetentionPreviewResponse,
   BackupRetentionReasonName,
 } from '@proanima/arkvory-contracts';
-import { tableState } from './admin-tables.js';
+import { tableState, tableUnknown } from './admin-tables.js';
 import { bytesMessage, clearMessage, dateMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
-import { node } from './management-dom.js';
+import { cellLabel, node } from './management-dom.js';
 import { jobActive, progressPercent, verification } from './backup-model.js';
 import { jobStateKeys, kindKeys, reasonKeys, verificationKeys } from './backup-labels.js';
 import { showPhase } from './backup-status-view.js';
@@ -53,7 +53,7 @@ function reconcile<T extends { readonly id: string }>(
 function cell(row: HTMLTableRowElement, label: MessageKey, className?: string) {
   const result = node('td', undefined, className);
   const value = node('div', undefined, 'backup-cell-value');
-  result.append(node('span', label, 'backup-cell-label'), value);
+  result.append(cellLabel(label), value);
   row.append(result);
   return value;
 }
@@ -89,8 +89,7 @@ export class PointRows {
 
   clear() {
     this.rows.clear();
-    this.body.replaceChildren();
-    tableState(this.body);
+    tableUnknown(this.body);
   }
 
   private row(first: BackupPointResponse): Row<BackupPointResponse> {
@@ -111,7 +110,7 @@ export class PointRows {
     const chip = node('span', undefined, 'backup-chip');
     check.append(chip);
     const pinned = cell(element, 'backupPinnedColumn');
-    const actions = cell(element, 'actions', 'backup-actions');
+    const actions = cell(element, 'actions', 'backup-actions wide-cell');
     const verify = node('button', 'backupVerifyDeepAction', 'secondary');
     const pin = node('button', undefined, 'secondary');
     for (const button of [verify, pin]) {
@@ -167,8 +166,7 @@ export class JobRows {
 
   clear() {
     this.rows.clear();
-    this.body.replaceChildren();
-    tableState(this.body);
+    tableUnknown(this.body);
   }
 
   private row(first: BackupJobResponse): Row<BackupJobResponse> {
@@ -182,7 +180,7 @@ export class JobRows {
     const finished = node('time');
     cell(element, 'backupJobFinished').append(finished);
     const failure = cell(element, 'backupJobError');
-    const progressCell = cell(element, 'backupJobProgress', 'backup-progress');
+    const progressCell = cell(element, 'backupJobProgress', 'backup-progress wide-cell');
     const bar = node('progress');
     bar.max = 100;
     const bytes = node('span', undefined, 'backup-secondary');

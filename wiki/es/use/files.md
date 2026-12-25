@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Revisiones e historial {#history}
 
-En la consola abra [[ui:history]], elija la ruta en [[ui:assetPath]] entre las sugeridas o escríbala, y seleccione [[ui:historyLoad]]. La tabla muestra la [[ui:revision]], el momento ([[ui:date]]), el autor ([[ui:actor]]) y, para las revisiones restauradas, la revisión de la que provienen ([[ui:source]]). La más reciente es la primera. [[ui:historyMore]] carga las más antiguas, 50 a la vez. [[ui:open]] en una fila abre el artefacto de esa revisión, desde donde puede descargar su contenido original.
+En la consola abra [[ui:history]] y seleccione un archivo de la lista, o escriba su ruta en [[ui:assetPath]] y seleccione [[ui:historyLoad]]. La tabla muestra la [[ui:revision]], el momento ([[ui:date]]), el autor ([[ui:actor]]) y, para las revisiones restauradas, la revisión de la que provienen ([[ui:source]]). La más reciente es la primera. [[ui:historyMore]] carga las más antiguas, 50 a la vez. [[ui:open]] en una fila abre el artefacto de esa revisión, desde donde puede descargar su contenido original.
 
 Con la API, `getAssetHistory` (`…/asset/history?path=&before=`) devuelve las páginas, de la más reciente a la más antigua, y `before` es la última revisión de la página anterior. `getAssetRevision` (`…/asset/revision?path=&revision=`) devuelve una revisión. El autor y el momento están vacíos para las revisiones escritas antes de que el historial los registrara. Leer necesita `asset.read`.
 

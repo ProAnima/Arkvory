@@ -4,7 +4,7 @@ import { catalogFilter, installCatalogFilter } from './catalog-filter.js';
 import { element } from './dom.js';
 import { quietFeedback } from './feedback.js';
 import { message } from './i18n.js';
-import { repositoryOperations } from './registry-rights.js';
+import { repositoryOperations, showUploadRight } from './registry-rights.js';
 import type { RegistrySelection } from './registry-selection.js';
 import { onViewOpen } from './shell.js';
 
@@ -77,6 +77,7 @@ export class RegistryCatalog {
       if (operations) {
         this.downloads = operations.has('downloadArtifact');
         this.uploads = operations.has('createUpload');
+        showUploadRight(this.uploads);
       }
       this.loaded = true;
       connected(true);

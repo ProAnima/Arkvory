@@ -202,8 +202,8 @@ try {
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
   await signedIn(page);
+  // What the reload interrupted comes back by itself.
   await openPage(page, 'downloads');
-  await page.locator('#downloads-restore').click();
   await page.locator('#download-status[data-i18n=downloadRestoreReady]').waitFor();
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem('arkvory.download.session')),
@@ -237,9 +237,9 @@ try {
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
   assert.equal(
-    await page.locator('#downloads-pause').evaluate((node) => node === document.activeElement),
+    await page.locator('#downloads-back').evaluate((node) => node === document.activeElement),
     true,
-    'Clearing completed rows keeps focus in the queue toolbar',
+    'Clearing completed rows moves the focus to the way out of the empty queue',
   );
   // Reload an active transfer without pausing: only closed segments may be recovered.
   await openPage(page, 'catalog');
@@ -250,8 +250,8 @@ try {
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
   await signedIn(page);
+  // What the reload interrupted comes back by itself.
   await openPage(page, 'downloads');
-  await page.locator('#downloads-restore').click();
   await page.locator('#download-status[data-i18n=downloadRestoreReady]').waitFor();
   await page.getByRole('cell', { name: '8 MiB written', exact: true }).waitFor();
   await page
@@ -271,6 +271,25 @@ try {
       .join('');
   });
   assert.equal(recoveredHash, createHash('sha256').update(bytes).digest('hex'));
+  // Who downloads again before looking at the queue finds the interrupted one in it as well.
+  await openPage(page, 'catalog');
+  await page.locator('#artifacts button').first().click();
+  await page.locator('#download').click();
+  await page.getByRole('cell', { name: '8 MiB written', exact: true }).waitFor({ timeout: 15000 });
+  await openPage(page, 'catalog');
+  await page.reload();
+  await fillKey(page, f.headers.authorization.slice(7));
+  await page.locator('#connect-submit').click();
+  await signedIn(page);
+  await page.locator('#artifacts button').first().click();
+  await page.locator('#download').click();
+  await page.locator('#download-rows [data-i18n=downloadRestored]').waitFor();
+  assert.equal(await page.locator('#download-rows tr').count(), 2);
+  await page
+    .getByRole('cell', { name: 'Verified and saved', exact: true })
+    .waitFor({ timeout: 20000 });
+  await page.locator('#downloads-clear-waiting').click();
+  await page.locator('#downloads-clear-waiting').waitFor({ state: 'hidden' });
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
   await openPage(page, 'catalog');
@@ -290,15 +309,18 @@ try {
     await page.locator('#artifacts button').first().click();
     await loading;
     await openPage(page, 'downloads');
-    await page.locator('#downloads-pause').focus();
+    await page.locator('.queue-settings > summary').click();
+    await page.locator('#downloads-hold').focus();
   } finally {
     release.resolve();
   }
   await page.locator('#editor:not([hidden])').waitFor({ state: 'attached' });
   assert.equal(await page.evaluate(() => location.hash), '#/downloads');
-  assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-pause');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-hold');
   // Hold an empty queue, enqueue two selected files, then cancel only waiting entries.
-  await page.locator('#downloads-pause').click();
+  await page.locator('#downloads-hold').click();
+  await page.locator('#download-held').waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-resume');
   const queued = (count) =>
     page.waitForFunction(
       (rows) => document.querySelectorAll('#download-rows tr').length === rows,
@@ -318,7 +340,8 @@ try {
   assert.equal(await page.locator('#history-panel').isVisible(), true);
   await openPage(page, 'downloads');
   // New jobs respect the explicitly paused queue.
-  assert.equal(await page.locator('#downloads-pause').isDisabled(), true);
+  assert.equal(await page.locator('#download-held').isVisible(), true);
+  assert.equal(await page.locator('#downloads-pause').isVisible(), false);
   await page.waitForFunction(
     () => !document.querySelector('#download-rows')?.textContent.includes('Saving checkpoint'),
   );
@@ -375,7 +398,8 @@ try {
     await other.locator('#artifacts button').first().click();
     await other.locator('#editor').waitFor();
     await openPage(other, 'downloads');
-    await other.locator('#downloads-pause').click();
+    await other.locator('.queue-settings > summary').click();
+    await other.locator('#downloads-hold').click();
     await openPage(other, 'metadata');
     await other.locator('#download').click();
     await other.getByRole('cell', { name: 'Waiting', exact: true }).waitFor();

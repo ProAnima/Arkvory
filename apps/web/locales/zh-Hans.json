@@ -148,8 +148,8 @@
     "text": "已存在同名项目。请选择其他名称。"
   },
   "errorStageLimit": {
-    "en": "This artifact already has the maximum number of stages. Remove one first.",
-    "text": "此制品的阶段数量已达上限。请先移除一个阶段。"
+    "en": "This file already has the maximum number of stages. Remove one first.",
+    "text": "此文件的阶段数量已达上限。请先移除一个阶段。"
   },
   "errorStorageQuota": {
     "en": "The repository quota is used up. Delete old builds or ask an administrator to raise it.",
@@ -286,10 +286,6 @@
   "managementAccountInfo": {
     "en": "ID {id} · version {revision}",
     "text": "ID {id} · 版本 {revision}"
-  },
-  "repositoryOpen": {
-    "en": "Open files",
-    "text": "打开文件"
   },
   "repositoryStorage": {
     "en": "Storage & cleanup",
@@ -2383,17 +2379,25 @@
     "en": "{hour}:00 UTC",
     "text": "{hour}:00 UTC"
   },
-  "helpOperationTitle": {
-    "en": "{method} {path}",
-    "text": "{method} {path}"
-  },
   "helpOperationIdentity": {
     "en": "{id} · {surface} · {visibility}",
     "text": "{id} · {surface} · {visibility}"
   },
   "helpHintConnected": {
-    "en": "You are connected. Load the API operations your access allows.",
-    "text": "已连接。加载您的访问权限所允许的 API 操作。"
+    "en": "The list holds the operations your access allows.",
+    "text": "列表中仅包含您的访问权限允许的操作。"
+  },
+  "helpOperations": {
+    "en": "API operations",
+    "text": "API 操作"
+  },
+  "copyCommands": {
+    "en": "Copy commands",
+    "text": "复制命令"
+  },
+  "commandsCopied": {
+    "en": "Copied",
+    "text": "已复制"
   },
   "helpRemoteCliExample": {
     "en": "arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack",
@@ -2432,16 +2436,16 @@
     "text": "此账户或密钥没有可用的仓库。"
   },
   "routeUnknown": {
-    "en": "This link does not match a console section. The artifact list is shown instead.",
-    "text": "此链接与控制台中的任何部分都不匹配。已改为显示制品列表。"
+    "en": "This link does not match a console section. The file list is shown instead.",
+    "text": "此链接与控制台中的任何部分都不匹配。已改为显示文件列表。"
   },
   "routeUnavailable": {
-    "en": "This section is not available to the current account or key. The artifact list is shown instead.",
-    "text": "当前账户或密钥无法使用此部分。已改为显示制品列表。"
+    "en": "This section is not available to the current account or key. The file list is shown instead.",
+    "text": "当前账户或密钥无法使用此部分。已改为显示文件列表。"
   },
   "routeArtifactMissing": {
-    "en": "The linked artifact was not found or is not available to you.",
-    "text": "未找到链接指向的制品，或您无权访问该制品。"
+    "en": "The linked file was not found or is not available to you.",
+    "text": "未找到链接指向的文件，或您无权访问该文件。"
   },
   "routeSignIn": {
     "en": "Sign in to open the linked page.",
@@ -2592,12 +2596,12 @@
     "text": "已保存的策略：已显示 {count} 个候选项，还有更多。"
   },
   "deletionTitle": {
-    "en": "Delete artifact",
-    "text": "删除制品"
+    "en": "Delete file",
+    "text": "删除文件"
   },
   "deletionHelp": {
-    "en": "Deletion removes this artifact from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
-    "text": "删除会将此制品从目录中移除，并阻止新的下载。此操作无法在此处撤消。现有的文件历史记录、附件和外部引用受到保护。磁盘空间会在维护期间单独回收。"
+    "en": "Deletion removes this file from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
+    "text": "删除会将此文件从目录中移除，并阻止新的下载。此操作无法在此处撤消。现有的文件历史记录、附件和外部引用受到保护。磁盘空间会在维护期间单独回收。"
   },
   "deletionInspect": {
     "en": "Check dependencies",
@@ -2616,44 +2620,44 @@
     "text": "没有阻止删除的引用。这一明确操作允许删除制品，无论它带有什么标签，包括 release。依赖项和元数据将再次检查。"
   },
   "deletionReference": {
-    "en": "An external service has pinned this artifact.",
-    "text": "外部服务已固定此制品。"
+    "en": "An external service has pinned this file.",
+    "text": "外部服务已固定此文件。"
   },
   "deletionAsset": {
-    "en": "A file path or its history uses this artifact.",
-    "text": "某个文件路径或其历史记录正在使用此制品。"
+    "en": "A file path or its history uses this file.",
+    "text": "某个文件路径或其历史记录正在使用此文件。"
   },
   "deletionAttachment": {
-    "en": "Another build lists this artifact as an attachment, now or in its history.",
-    "text": "另一个构建当前或在其历史记录中将此制品列为附件。"
+    "en": "Another build lists this file as an attachment, now or in its history.",
+    "text": "另一个构建当前或在其历史记录中将此文件列为附件。"
   },
   "deletionLabel": {
     "en": "A retention rule protects this label.",
     "text": "某条保留规则保护此标签。"
   },
   "deletionStage": {
-    "en": "The artifact is promoted to a stage; remove the stage first.",
-    "text": "此制品已晋级到某个阶段；请先移除该阶段。"
+    "en": "The file is promoted to a stage; remove the stage first.",
+    "text": "此文件已晋级到某个阶段；请先移除该阶段。"
   },
   "deletionConfirm": {
-    "en": "Paste the selected artifact ID to confirm deletion",
-    "text": "粘贴所选制品的 ID 以确认删除"
+    "en": "Paste the ID of this file to confirm deletion",
+    "text": "粘贴此文件的 ID 以确认删除"
   },
   "deletionSubmit": {
-    "en": "Delete this artifact",
-    "text": "删除此制品"
+    "en": "Delete this file",
+    "text": "删除此文件"
   },
   "deletionRecheck": {
-    "en": "The artifact changed or is protected. Check dependencies again before proceeding.",
-    "text": "制品已更改或受到保护。继续之前请重新检查依赖项。"
+    "en": "The file changed or is protected. Check dependencies again before proceeding.",
+    "text": "文件已更改或受到保护。继续之前请重新检查依赖项。"
   },
   "deletionDone": {
-    "en": "Artifact deleted. Physical cleanup will run separately.",
-    "text": "制品已删除。物理清理将单独进行。"
+    "en": "File deleted. Physical cleanup will run separately.",
+    "text": "文件已删除。物理清理将单独进行。"
   },
   "deletionRefresh": {
-    "en": "Artifact deleted, but the catalog could not be refreshed. Reload the list.",
-    "text": "制品已删除，但无法刷新目录。请重新加载列表。"
+    "en": "File deleted, but the catalog could not be refreshed. Reload the list.",
+    "text": "文件已删除，但无法刷新目录。请重新加载列表。"
   },
   "labelPresets": {
     "en": "Common build labels",
@@ -2724,8 +2728,8 @@
     "text": "上传文件"
   },
   "attachmentExisting": {
-    "en": "Link published artifact",
-    "text": "链接已发布的制品"
+    "en": "Link published file",
+    "text": "链接已发布的文件"
   },
   "attachmentKind": {
     "en": "Purpose",
@@ -2951,6 +2955,10 @@
     "en": "Apply limits",
     "text": "应用限制"
   },
+  "downloadsHold": {
+    "en": "Hold new downloads",
+    "text": "暂缓新的下载"
+  },
   "downloadPolicySaved": {
     "en": "Queue limits updated. Downloads already running will continue.",
     "text": "队列限制已更新。正在进行的下载将继续。"
@@ -3028,8 +3036,8 @@
     "text": "历史"
   },
   "metadata": {
-    "en": "Artifact details",
-    "text": "制品详情"
+    "en": "File details",
+    "text": "文件详情"
   },
   "theme": {
     "en": "Appearance",
@@ -3552,8 +3560,8 @@
     "text": "传输已暂停。您可以使用同一个文件继续。"
   },
   "selectArtifact": {
-    "en": "Select an artifact",
-    "text": "选择制品"
+    "en": "Choose a file",
+    "text": "选择文件"
   },
   "selectHint": {
     "en": "Open a file in the catalog or history.",
@@ -3564,8 +3572,8 @@
     "text": "返回文件"
   },
   "selected": {
-    "en": "Artifact ID",
-    "text": "制品 ID"
+    "en": "File ID",
+    "text": "文件 ID"
   },
   "labels": {
     "en": "Labels",
@@ -3628,8 +3636,8 @@
     "text": "分配文件"
   },
   "historyLoad": {
-    "en": "Load history",
-    "text": "加载历史记录"
+    "en": "Show versions",
+    "text": "显示版本"
   },
   "historyHint": {
     "en": "Restoring creates a new version. Open any version to download its original file.",
@@ -3660,8 +3668,32 @@
     "text": "更早的版本"
   },
   "historyEmpty": {
-    "en": "Enter a file path to explore its history.",
-    "text": "输入文件路径以查看其历史记录。"
+    "en": "Choose a file to see its versions, or enter its path.",
+    "text": "选择一个文件以查看其版本，或输入其路径。"
+  },
+  "historyFiles": {
+    "en": "Files with a history",
+    "text": "有历史记录的文件"
+  },
+  "historyNone": {
+    "en": "No versions here yet",
+    "text": "暂无版本"
+  },
+  "historyNoneHint": {
+    "en": "A file gets versions once it has a permanent path, for example releases/current.upack.",
+    "text": "文件有了固定路径（例如 releases/current.upack）后才会有版本。"
+  },
+  "historyNoPath": {
+    "en": "No file has a path that starts like this. Type the path from its start, for example releases/current.upack.",
+    "text": "没有文件的路径以此开头。请从头输入路径，例如 releases/current.upack。"
+  },
+  "historyFirstFiles": {
+    "en": "The first {count} files are shown. Type the start of a path to see others.",
+    "text": "显示前 {count} 个文件。输入路径的开头可查看其他文件。"
+  },
+  "uploadFolder": {
+    "en": "A folder cannot be uploaded. Drop the files that are in it.",
+    "text": "无法上传文件夹。请拖放其中的文件。"
   },
   "historyCount": {
     "en": "{count} versions loaded · current version {revision}",
@@ -3680,8 +3712,8 @@
     "text": "连接仓库即可开始。"
   },
   "searching": {
-    "en": "Loading artifacts…",
-    "text": "正在加载制品…"
+    "en": "Loading files…",
+    "text": "正在加载文件…"
   },
   "revisionStatus": {
     "en": "Details opened · version {revision}",
@@ -3712,8 +3744,8 @@
     "text": "已有上传正在进行。"
   },
   "selectError": {
-    "en": "Open an artifact first.",
-    "text": "请先打开一个制品。"
+    "en": "Open a file first.",
+    "text": "请先打开一个文件。"
   },
   "hashError": {
     "en": "Could not read or verify the selected file. Please select it again.",
@@ -5192,8 +5224,8 @@
     "text": "搜索"
   },
   "tourCatalogSearchText": {
-    "en": "A file name or a metadata value finds the artifacts that have it.",
-    "text": "输入文件名或元数据值，即可找到包含它们的制品。"
+    "en": "A file name or a metadata value finds the files that have it.",
+    "text": "输入文件名或元数据值，即可找到包含它们的文件。"
   },
   "tourCatalogLabel": {
     "en": "Filters",
@@ -5208,8 +5240,8 @@
     "text": "所有文件"
   },
   "tourCatalogListText": {
-    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
-    "text": "每个制品的名称、大小、日期和标签。选择名称即可打开其详细信息。"
+    "en": "Name, size, date and labels of each file. Select a name to open its details.",
+    "text": "每个文件的名称、大小、日期和标签。选择名称即可打开其详细信息。"
   },
   "tourCatalogActions": {
     "en": "Download",
@@ -5224,8 +5256,8 @@
     "text": "显示数量"
   },
   "tourCatalogCountText": {
-    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
-    "text": "目前已加载的制品数量；“加载更多”会载入后续的制品。"
+    "en": "The number of files loaded so far; Load more brings the next ones.",
+    "text": "目前已加载的文件数量；“加载更多”会载入后续的文件。"
   },
   "tourCatalogUpload": {
     "en": "Upload a file",
@@ -5858,6 +5890,26 @@
   "uploadDropHint": {
     "en": "The upload starts at once. A UPack file joins the packages by itself.",
     "text": "上传会立即开始。UPack 文件会自动加入包列表。"
+  },
+  "uploadReadOnlyTitle": {
+    "en": "You can only read here",
+    "text": "您在此处仅有读取权限"
+  },
+  "uploadReadOnly": {
+    "en": "Choose another repository above or ask the administrator for write access.",
+    "text": "请在上方选择其他仓库，或向管理员申请写入权限。"
+  },
+  "packagesEmptyTitle": {
+    "en": "No packages yet",
+    "text": "暂无包"
+  },
+  "packagesEmpty": {
+    "en": "Upload a UPack file: it appears here by itself.",
+    "text": "上传 UPack 文件后，它会自动出现在这里。"
+  },
+  "uploadDropHere": {
+    "en": "Drop to upload to {repository}",
+    "text": "松开即可上传到 {repository}"
   },
   "uploadsLeft": {
     "en": "Files left after this one: {count}",

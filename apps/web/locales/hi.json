@@ -148,8 +148,8 @@
     "text": "इस नाम का आइटम पहले से मौजूद है। कोई दूसरा नाम चुनें।"
   },
   "errorStageLimit": {
-    "en": "This artifact already has the maximum number of stages. Remove one first.",
-    "text": "इस आर्टिफ़ैक्ट पर पहले से ही अधिकतम संख्या में स्टेज हैं। पहले कोई एक स्टेज हटाएँ।"
+    "en": "This file already has the maximum number of stages. Remove one first.",
+    "text": "इस फ़ाइल पर पहले से ही अधिकतम संख्या में स्टेज हैं। पहले कोई एक स्टेज हटाएँ।"
   },
   "errorStorageQuota": {
     "en": "The repository quota is used up. Delete old builds or ask an administrator to raise it.",
@@ -286,10 +286,6 @@
   "managementAccountInfo": {
     "en": "ID {id} · version {revision}",
     "text": "ID {id} · संस्करण {revision}"
-  },
-  "repositoryOpen": {
-    "en": "Open files",
-    "text": "फ़ाइलें खोलें"
   },
   "repositoryStorage": {
     "en": "Storage & cleanup",
@@ -2383,17 +2379,25 @@
     "en": "{hour}:00 UTC",
     "text": "{hour}:00 UTC"
   },
-  "helpOperationTitle": {
-    "en": "{method} {path}",
-    "text": "{method} {path}"
-  },
   "helpOperationIdentity": {
     "en": "{id} · {surface} · {visibility}",
     "text": "{id} · {surface} · {visibility}"
   },
   "helpHintConnected": {
-    "en": "You are connected. Load the API operations your access allows.",
-    "text": "आप कनेक्ट हैं। अपने एक्सेस से अनुमत API ऑपरेशन लोड करें।"
+    "en": "The list holds the operations your access allows.",
+    "text": "सूची में केवल वे ऑपरेशन हैं जिनकी अनुमति आपकी पहुँच देती है।"
+  },
+  "helpOperations": {
+    "en": "API operations",
+    "text": "API ऑपरेशन"
+  },
+  "copyCommands": {
+    "en": "Copy commands",
+    "text": "कमांड कॉपी करें"
+  },
+  "commandsCopied": {
+    "en": "Copied",
+    "text": "कॉपी किया गया"
   },
   "helpRemoteCliExample": {
     "en": "arkvoryctl --help\narkvoryctl profile add production --server https://arkvory.example --token-file /private/arkvory.key\narkvoryctl doctor\narkvoryctl packages publish build.upack --label test\narkvoryctl download ARTIFACT_ID ./build.upack",
@@ -2432,16 +2436,16 @@
     "text": "इस खाते या कुंजी के लिए कोई रिपॉज़िटरी उपलब्ध नहीं है।"
   },
   "routeUnknown": {
-    "en": "This link does not match a console section. The artifact list is shown instead.",
-    "text": "यह लिंक कंसोल के किसी अनुभाग से मेल नहीं खाता। इसके बजाय आर्टिफ़ैक्ट की सूची दिखाई गई है।"
+    "en": "This link does not match a console section. The file list is shown instead.",
+    "text": "यह लिंक कंसोल के किसी अनुभाग से मेल नहीं खाता। इसके बजाय फ़ाइलों की सूची दिखाई गई है।"
   },
   "routeUnavailable": {
-    "en": "This section is not available to the current account or key. The artifact list is shown instead.",
-    "text": "यह अनुभाग वर्तमान खाते या कुंजी के लिए उपलब्ध नहीं है। इसके बजाय आर्टिफ़ैक्ट की सूची दिखाई गई है।"
+    "en": "This section is not available to the current account or key. The file list is shown instead.",
+    "text": "यह अनुभाग वर्तमान खाते या कुंजी के लिए उपलब्ध नहीं है। इसके बजाय फ़ाइलों की सूची दिखाई गई है।"
   },
   "routeArtifactMissing": {
-    "en": "The linked artifact was not found or is not available to you.",
-    "text": "लिंक किया गया आर्टिफ़ैक्ट नहीं मिला या आपके लिए उपलब्ध नहीं है।"
+    "en": "The linked file was not found or is not available to you.",
+    "text": "लिंक की गई फ़ाइल नहीं मिली या आपके लिए उपलब्ध नहीं है।"
   },
   "routeSignIn": {
     "en": "Sign in to open the linked page.",
@@ -2592,12 +2596,12 @@
     "text": "सहेजी गई नीति: {count} उम्मीदवार दिखाए गए; और भी बाकी हैं।"
   },
   "deletionTitle": {
-    "en": "Delete artifact",
-    "text": "आर्टिफ़ैक्ट हटाएँ"
+    "en": "Delete file",
+    "text": "फ़ाइल हटाएँ"
   },
   "deletionHelp": {
-    "en": "Deletion removes this artifact from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
-    "text": "हटाने से यह आर्टिफ़ैक्ट कैटलॉग से निकल जाता है और नए डाउनलोड रुक जाते हैं। इसे यहाँ पूर्ववत नहीं किया जा सकता। मौजूदा फ़ाइल इतिहास, अटैचमेंट और बाहरी संदर्भ सुरक्षित रहते हैं। डिस्क स्पेस रखरखाव के दौरान अलग से खाली किया जाता है।"
+    "en": "Deletion removes this file from the catalog and prevents new downloads. It cannot be undone here. Existing file history, attachments and external references are protected. Disk space is reclaimed separately during maintenance.",
+    "text": "हटाने से यह फ़ाइल कैटलॉग से निकल जाती है और नए डाउनलोड रुक जाते हैं। इसे यहाँ पूर्ववत नहीं किया जा सकता। मौजूदा फ़ाइल इतिहास, अटैचमेंट और बाहरी संदर्भ सुरक्षित रहते हैं। डिस्क स्पेस रखरखाव के दौरान अलग से खाली किया जाता है।"
   },
   "deletionInspect": {
     "en": "Check dependencies",
@@ -2616,44 +2620,44 @@
     "text": "कोई अवरोधक संदर्भ नहीं है। यह स्पष्ट कार्रवाई लेबल चाहे जो भी हों, release सहित, हटाने की अनुमति देती है। निर्भरताएँ और मेटाडेटा फिर से जाँचे जाएँगे।"
   },
   "deletionReference": {
-    "en": "An external service has pinned this artifact.",
-    "text": "किसी बाहरी सेवा ने इस आर्टिफ़ैक्ट को पिन किया है।"
+    "en": "An external service has pinned this file.",
+    "text": "किसी बाहरी सेवा ने इस फ़ाइल को पिन किया है।"
   },
   "deletionAsset": {
-    "en": "A file path or its history uses this artifact.",
-    "text": "कोई फ़ाइल पथ या उसका इतिहास इस आर्टिफ़ैक्ट का उपयोग करता है।"
+    "en": "A file path or its history uses this file.",
+    "text": "कोई फ़ाइल पथ या उसका इतिहास इस फ़ाइल का उपयोग करता है।"
   },
   "deletionAttachment": {
-    "en": "Another build lists this artifact as an attachment, now or in its history.",
-    "text": "कोई दूसरा बिल्ड, अभी या अपने इतिहास में, इस आर्टिफ़ैक्ट को अटैचमेंट के रूप में सूचीबद्ध करता है।"
+    "en": "Another build lists this file as an attachment, now or in its history.",
+    "text": "कोई दूसरा बिल्ड, अभी या अपने इतिहास में, इस फ़ाइल को अटैचमेंट के रूप में सूचीबद्ध करता है।"
   },
   "deletionLabel": {
     "en": "A retention rule protects this label.",
     "text": "एक प्रतिधारण नियम इस लेबल को सुरक्षित रखता है।"
   },
   "deletionStage": {
-    "en": "The artifact is promoted to a stage; remove the stage first.",
-    "text": "आर्टिफ़ैक्ट किसी स्टेज पर प्रमोट किया गया है; पहले स्टेज हटाएँ।"
+    "en": "The file is promoted to a stage; remove the stage first.",
+    "text": "फ़ाइल किसी स्टेज पर प्रमोट की गई है; पहले स्टेज हटाएँ।"
   },
   "deletionConfirm": {
-    "en": "Paste the selected artifact ID to confirm deletion",
-    "text": "हटाने की पुष्टि के लिए चुने गए आर्टिफ़ैक्ट की ID पेस्ट करें"
+    "en": "Paste the ID of this file to confirm deletion",
+    "text": "हटाने की पुष्टि के लिए इस फ़ाइल की ID पेस्ट करें"
   },
   "deletionSubmit": {
-    "en": "Delete this artifact",
-    "text": "यह आर्टिफ़ैक्ट हटाएँ"
+    "en": "Delete this file",
+    "text": "यह फ़ाइल हटाएँ"
   },
   "deletionRecheck": {
-    "en": "The artifact changed or is protected. Check dependencies again before proceeding.",
-    "text": "आर्टिफ़ैक्ट बदल गया है या सुरक्षित है। आगे बढ़ने से पहले निर्भरताएँ फिर से जाँचें।"
+    "en": "The file changed or is protected. Check dependencies again before proceeding.",
+    "text": "फ़ाइल बदल गई है या सुरक्षित है। आगे बढ़ने से पहले निर्भरताएँ फिर से जाँचें।"
   },
   "deletionDone": {
-    "en": "Artifact deleted. Physical cleanup will run separately.",
-    "text": "आर्टिफ़ैक्ट हटा दिया गया। भौतिक क्लीनअप अलग से चलेगा।"
+    "en": "File deleted. Physical cleanup will run separately.",
+    "text": "फ़ाइल हटा दी गई। भौतिक क्लीनअप अलग से चलेगा।"
   },
   "deletionRefresh": {
-    "en": "Artifact deleted, but the catalog could not be refreshed. Reload the list.",
-    "text": "आर्टिफ़ैक्ट हटा दिया गया, लेकिन कैटलॉग रीफ़्रेश नहीं हो सका। सूची फिर से लोड करें।"
+    "en": "File deleted, but the catalog could not be refreshed. Reload the list.",
+    "text": "फ़ाइल हटा दी गई, लेकिन कैटलॉग रीफ़्रेश नहीं हो सका। सूची फिर से लोड करें।"
   },
   "labelPresets": {
     "en": "Common build labels",
@@ -2724,8 +2728,8 @@
     "text": "फ़ाइल अपलोड करें"
   },
   "attachmentExisting": {
-    "en": "Link published artifact",
-    "text": "प्रकाशित आर्टिफ़ैक्ट लिंक करें"
+    "en": "Link published file",
+    "text": "प्रकाशित फ़ाइल लिंक करें"
   },
   "attachmentKind": {
     "en": "Purpose",
@@ -2951,6 +2955,10 @@
     "en": "Apply limits",
     "text": "सीमाएँ लागू करें"
   },
+  "downloadsHold": {
+    "en": "Hold new downloads",
+    "text": "नए डाउनलोड रोककर रखें"
+  },
   "downloadPolicySaved": {
     "en": "Queue limits updated. Downloads already running will continue.",
     "text": "कतार की सीमाएँ अपडेट हो गईं। पहले से चल रहे डाउनलोड जारी रहेंगे।"
@@ -3028,8 +3036,8 @@
     "text": "इतिहास"
   },
   "metadata": {
-    "en": "Artifact details",
-    "text": "आर्टिफ़ैक्ट का विवरण"
+    "en": "File details",
+    "text": "फ़ाइल का विवरण"
   },
   "theme": {
     "en": "Appearance",
@@ -3552,8 +3560,8 @@
     "text": "ट्रांसफ़र रुका हुआ है। आप इसे उसी फ़ाइल के साथ जारी रख सकते हैं।"
   },
   "selectArtifact": {
-    "en": "Select an artifact",
-    "text": "एक आर्टिफ़ैक्ट चुनें"
+    "en": "Choose a file",
+    "text": "कोई फ़ाइल चुनें"
   },
   "selectHint": {
     "en": "Open a file in the catalog or history.",
@@ -3564,8 +3572,8 @@
     "text": "फ़ाइलों पर वापस"
   },
   "selected": {
-    "en": "Artifact ID",
-    "text": "आर्टिफ़ैक्ट ID"
+    "en": "File ID",
+    "text": "फ़ाइल ID"
   },
   "labels": {
     "en": "Labels",
@@ -3628,8 +3636,8 @@
     "text": "फ़ाइल असाइन करें"
   },
   "historyLoad": {
-    "en": "Load history",
-    "text": "इतिहास लोड करें"
+    "en": "Show versions",
+    "text": "वर्शन दिखाएँ"
   },
   "historyHint": {
     "en": "Restoring creates a new version. Open any version to download its original file.",
@@ -3660,8 +3668,32 @@
     "text": "पुराने संस्करण"
   },
   "historyEmpty": {
-    "en": "Enter a file path to explore its history.",
-    "text": "किसी फ़ाइल का इतिहास देखने के लिए उसका पथ दर्ज करें।"
+    "en": "Choose a file to see its versions, or enter its path.",
+    "text": "किसी फ़ाइल के वर्शन देखने के लिए उसे चुनें या उसका पथ दर्ज करें।"
+  },
+  "historyFiles": {
+    "en": "Files with a history",
+    "text": "इतिहास वाली फ़ाइलें"
+  },
+  "historyNone": {
+    "en": "No versions here yet",
+    "text": "अभी कोई वर्शन नहीं है"
+  },
+  "historyNoneHint": {
+    "en": "A file gets versions once it has a permanent path, for example releases/current.upack.",
+    "text": "स्थायी पथ मिलने पर फ़ाइल के वर्शन बनते हैं, उदाहरण के लिए releases/current.upack।"
+  },
+  "historyNoPath": {
+    "en": "No file has a path that starts like this. Type the path from its start, for example releases/current.upack.",
+    "text": "ऐसी कोई फ़ाइल नहीं है जिसका पथ इस तरह शुरू होता हो। पथ को शुरू से टाइप करें, जैसे releases/current.upack।"
+  },
+  "historyFirstFiles": {
+    "en": "The first {count} files are shown. Type the start of a path to see others.",
+    "text": "पहली {count} फ़ाइलें दिखाई गई हैं। दूसरी फ़ाइलें देखने के लिए पथ की शुरुआत टाइप करें।"
+  },
+  "uploadFolder": {
+    "en": "A folder cannot be uploaded. Drop the files that are in it.",
+    "text": "फ़ोल्डर अपलोड नहीं किया जा सकता। उसके अंदर की फ़ाइलें छोड़ें।"
   },
   "historyCount": {
     "en": "{count} versions loaded · current version {revision}",
@@ -3680,8 +3712,8 @@
     "text": "शुरू करने के लिए कोई रिपॉज़िटरी कनेक्ट करें।"
   },
   "searching": {
-    "en": "Loading artifacts…",
-    "text": "आर्टिफ़ैक्ट लोड हो रहे हैं…"
+    "en": "Loading files…",
+    "text": "फ़ाइलें लोड हो रही हैं…"
   },
   "revisionStatus": {
     "en": "Details opened · version {revision}",
@@ -3712,8 +3744,8 @@
     "text": "एक अपलोड पहले से चल रहा है।"
   },
   "selectError": {
-    "en": "Open an artifact first.",
-    "text": "पहले कोई आर्टिफ़ैक्ट खोलें।"
+    "en": "Open a file first.",
+    "text": "पहले कोई फ़ाइल खोलें।"
   },
   "hashError": {
     "en": "Could not read or verify the selected file. Please select it again.",
@@ -5192,8 +5224,8 @@
     "text": "खोजें"
   },
   "tourCatalogSearchText": {
-    "en": "A file name or a metadata value finds the artifacts that have it.",
-    "text": "फ़ाइल का नाम या मेटाडेटा का मान उन आर्टिफ़ैक्ट को ढूँढता है जिनमें वह है।"
+    "en": "A file name or a metadata value finds the files that have it.",
+    "text": "फ़ाइल का नाम या मेटाडेटा का मान उन फ़ाइलों को ढूँढता है जिनमें वह है।"
   },
   "tourCatalogLabel": {
     "en": "Filters",
@@ -5208,8 +5240,8 @@
     "text": "सभी फ़ाइलें"
   },
   "tourCatalogListText": {
-    "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
-    "text": "हर आर्टिफ़ैक्ट का नाम, आकार, तारीख़ और लेबल। विवरण खोलने के लिए नाम चुनें।"
+    "en": "Name, size, date and labels of each file. Select a name to open its details.",
+    "text": "हर फ़ाइल का नाम, आकार, तारीख़ और लेबल। विवरण खोलने के लिए नाम चुनें।"
   },
   "tourCatalogActions": {
     "en": "Download",
@@ -5224,8 +5256,8 @@
     "text": "कितने दिख रहे हैं"
   },
   "tourCatalogCountText": {
-    "en": "The number of artifacts loaded so far; Load more brings the next ones.",
-    "text": "अब तक लोड हुए आर्टिफ़ैक्ट की संख्या; और लोड करें अगले आर्टिफ़ैक्ट लाता है।"
+    "en": "The number of files loaded so far; Load more brings the next ones.",
+    "text": "अब तक लोड हुई फ़ाइलों की संख्या; और लोड करें अगली फ़ाइलें लाता है।"
   },
   "tourCatalogUpload": {
     "en": "Upload a file",
@@ -5858,6 +5890,26 @@
   "uploadDropHint": {
     "en": "The upload starts at once. A UPack file joins the packages by itself.",
     "text": "अपलोड तुरंत शुरू होता है। UPack फ़ाइल अपने आप पैकेजों में जुड़ जाती है।"
+  },
+  "uploadReadOnlyTitle": {
+    "en": "You can only read here",
+    "text": "यहाँ आपके पास केवल पढ़ने का एक्सेस है"
+  },
+  "uploadReadOnly": {
+    "en": "Choose another repository above or ask the administrator for write access.",
+    "text": "ऊपर कोई दूसरी रिपॉज़िटरी चुनें या व्यवस्थापक से लिखने का एक्सेस माँगें।"
+  },
+  "packagesEmptyTitle": {
+    "en": "No packages yet",
+    "text": "अभी कोई पैकेज नहीं"
+  },
+  "packagesEmpty": {
+    "en": "Upload a UPack file: it appears here by itself.",
+    "text": "UPack फ़ाइल अपलोड करें: वह यहाँ अपने आप दिखाई देगी।"
+  },
+  "uploadDropHere": {
+    "en": "Drop to upload to {repository}",
+    "text": "{repository} में अपलोड करने के लिए छोड़ें"
   },
   "uploadsLeft": {
     "en": "Files left after this one: {count}",

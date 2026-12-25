@@ -19,6 +19,12 @@
     <script type="module" src="/console/console.js"></script>
   </head>
   <body>
+    <div id="backdrop" class="pa-backdrop pa-backdrop--slant" data-level="quiet" aria-hidden="true">
+      <span class="pa-backdrop-rings"></span>
+    </div>
+    <div id="drop-veil" class="drop-veil" aria-hidden="true" hidden>
+      <p><span data-icon="upload"></span><strong id="drop-veil-text"></strong></p>
+    </div>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
     <aside class="sidebar">
       <a
@@ -484,7 +490,7 @@
                 </button>
               </div>
             </div>
-            <dl class="update-facts">
+            <dl class="facts">
               <div>
                 <dt data-i18n="updateCurrent">Installed version</dt>
                 <dd id="update-current">—</dd>
@@ -553,7 +559,7 @@
           <div class="card padded">
             <div
               id="mirrors-table"
-              class="table"
+              class="table table-cards"
               tabindex="0"
               role="region"
               data-i18n-label="tableRegion"
@@ -573,6 +579,7 @@
               </table>
             </div>
             <div id="mirrors-empty" class="empty-state compact-empty" hidden>
+              <span class="empty-visual" data-sign aria-hidden="true"></span>
               <h3 data-i18n="mirrorsEmptyTitle">No mirrors on this server</h3>
               <p data-i18n="mirrorsEmpty"></p>
             </div>
@@ -591,7 +598,7 @@
         <section id="fleet-panel" data-view="fleet" aria-labelledby="page-title" hidden>
           <div id="fleet-overview" class="card padded" hidden>
             <h2 data-i18n="fleetOverview">State of the cluster</h2>
-            <ul id="fleet-alerts" class="fleet-alerts"></ul>
+            <ul id="fleet-alerts" class="alerts fleet-alerts"></ul>
             <p id="fleet-alerts-none" class="hint" data-i18n="fleetAlertsNone" hidden></p>
             <h3 data-i18n="fleetMap">Links</h3>
             <p id="fleet-map-hint" class="hint" data-i18n="fleetMapHint" hidden></p>
@@ -600,7 +607,7 @@
             </div>
             <div
               id="fleet-links"
-              class="table"
+              class="table table-stack"
               tabindex="0"
               role="region"
               data-i18n-label="tableRegion"
@@ -629,7 +636,7 @@
             </div>
             <div
               id="fleet-table"
-              class="table"
+              class="table table-cards"
               tabindex="0"
               role="region"
               data-i18n-label="tableRegion"
@@ -652,6 +659,7 @@
               </table>
             </div>
             <div id="fleet-empty" class="empty-state compact-empty" hidden>
+              <span class="empty-visual" data-sign aria-hidden="true"></span>
               <h3 data-i18n="fleetEmptyTitle">No sites yet</h3>
               <p data-i18n="fleetEmpty"></p>
             </div>
@@ -695,7 +703,7 @@
               <output id="fleet-queue-status" class="hint" aria-live="polite" hidden></output>
             </form>
             <h3 data-i18n="updates">Updates</h3>
-            <dl class="update-facts">
+            <dl class="facts">
               <div>
                 <dt data-i18n="updateCurrent">Installed version</dt>
                 <dd id="fleet-update-current">—</dd>
@@ -939,121 +947,123 @@
               Show more
             </button>
           </div>
-          <div class="card padded">
-            <h2 data-i18n="fleetAdd">Pair a site</h2>
-            <form id="fleet-add" class="fleet-add" novalidate>
-              <label for="fleet-url" data-i18n="fleetAddress">Site address</label>
-              <input
-                id="fleet-url"
-                type="url"
-                inputmode="url"
-                autocomplete="off"
-                spellcheck="false"
-                required
-                aria-describedby="fleet-url-hint"
-              />
-              <p id="fleet-url-hint" class="hint" data-i18n="fleetAddressHint"></p>
-              <p class="button-row">
-                <button type="button" id="fleet-check" class="secondary" data-i18n="fleetCheck">
-                  Check
-                </button>
-              </p>
-              <div id="fleet-probe" hidden>
-                <dl id="fleet-certificate" class="update-facts fleet-certificate">
-                  <div>
-                    <dt data-i18n="fleetFingerprint">Certificate fingerprint (SHA-256)</dt>
-                    <dd><code id="fleet-fingerprint" class="fingerprint"></code></dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="fleetSubject">Issued to</dt>
-                    <dd id="fleet-subject"></dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="fleetValidTo">Valid until</dt>
-                    <dd id="fleet-valid"></dd>
-                  </div>
-                </dl>
-                <p id="fleet-compare" class="hint"></p>
-                <label for="fleet-code" data-i18n="fleetCode">Pairing code</label>
+          <div class="fleet-pair">
+            <div class="card padded">
+              <h2 data-i18n="fleetAdd">Pair a site</h2>
+              <form id="fleet-add" class="fleet-add" novalidate>
+                <label for="fleet-url" data-i18n="fleetAddress">Site address</label>
                 <input
-                  id="fleet-code"
+                  id="fleet-url"
+                  type="url"
+                  inputmode="url"
                   autocomplete="off"
                   spellcheck="false"
-                  autocapitalize="characters"
-                  maxlength="32"
                   required
+                  aria-describedby="fleet-url-hint"
                 />
+                <p id="fleet-url-hint" class="hint" data-i18n="fleetAddressHint"></p>
                 <p class="button-row">
-                  <button type="submit" id="fleet-pair" data-i18n="fleetPair">Pair</button>
+                  <button type="button" id="fleet-check" class="secondary" data-i18n="fleetCheck">
+                    Check
+                  </button>
                 </p>
+                <div id="fleet-probe" hidden>
+                  <dl id="fleet-certificate" class="facts fleet-certificate">
+                    <div>
+                      <dt data-i18n="fleetFingerprint">Certificate fingerprint (SHA-256)</dt>
+                      <dd><code id="fleet-fingerprint" class="fingerprint"></code></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="fleetSubject">Issued to</dt>
+                      <dd id="fleet-subject"></dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="fleetValidTo">Valid until</dt>
+                      <dd id="fleet-valid"></dd>
+                    </div>
+                  </dl>
+                  <p id="fleet-compare" class="hint"></p>
+                  <label for="fleet-code" data-i18n="fleetCode">Pairing code</label>
+                  <input
+                    id="fleet-code"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocapitalize="characters"
+                    maxlength="32"
+                    required
+                  />
+                  <p class="button-row">
+                    <button type="submit" id="fleet-pair" data-i18n="fleetPair">Pair</button>
+                  </p>
+                </div>
+                <output id="fleet-add-status" class="hint" aria-live="polite" hidden></output>
+              </form>
+            </div>
+            <div class="card padded">
+              <h2 data-i18n="fleetThisSite">This site</h2>
+              <p id="fleet-self" class="fleet-self"></p>
+              <h3 data-i18n="fleetManagedBy">Managed from</h3>
+              <div
+                id="fleet-controllers-table"
+                class="table"
+                tabindex="0"
+                role="region"
+                data-i18n-label="tableRegion"
+                hidden
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="fleetController">Controller</th>
+                      <th scope="col" data-i18n="fleetPairedBy">Paired by</th>
+                      <th scope="col" data-i18n="fleetPairedAt">Paired</th>
+                      <th scope="col" data-i18n="fleetUsedAt">Last request</th>
+                      <th scope="col" data-i18n="fleetActions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fleet-controllers"></tbody>
+                </table>
               </div>
-              <output id="fleet-add-status" class="hint" aria-live="polite" hidden></output>
-            </form>
-          </div>
-          <div class="card padded">
-            <h2 data-i18n="fleetThisSite">This site</h2>
-            <p id="fleet-self" class="fleet-self"></p>
-            <h3 data-i18n="fleetManagedBy">Managed from</h3>
-            <div
-              id="fleet-controllers-table"
-              class="table"
-              tabindex="0"
-              role="region"
-              data-i18n-label="tableRegion"
-              hidden
-            >
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col" data-i18n="fleetController">Controller</th>
-                    <th scope="col" data-i18n="fleetPairedBy">Paired by</th>
-                    <th scope="col" data-i18n="fleetPairedAt">Paired</th>
-                    <th scope="col" data-i18n="fleetUsedAt">Last request</th>
-                    <th scope="col" data-i18n="fleetActions">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="fleet-controllers"></tbody>
-              </table>
+              <p id="fleet-controllers-empty" class="hint" data-i18n="fleetManagedNone" hidden></p>
+              <p class="button-row">
+                <button
+                  type="button"
+                  id="fleet-make-code"
+                  class="secondary"
+                  data-i18n="fleetMakeCode"
+                >
+                  Make a pairing code
+                </button>
+                <button
+                  type="button"
+                  id="fleet-self-settings"
+                  class="secondary"
+                  data-i18n="fleetThisSettings"
+                >
+                  Settings of this site
+                </button>
+              </p>
+              <div id="fleet-code-box" class="fleet-code" aria-live="polite" hidden>
+                <code id="fleet-code-value"></code>
+                <p id="fleet-code-until"></p>
+                <p id="fleet-code-fingerprint" class="hint"></p>
+              </div>
+              <output id="fleet-self-status" class="hint" aria-live="polite" hidden></output>
+              <p>
+                <a
+                  data-docs="operate/sites"
+                  data-i18n="fleetGuide"
+                  href="https://proanima.github.io/Arkvory/operate/sites"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+              </p>
             </div>
-            <p id="fleet-controllers-empty" class="hint" data-i18n="fleetManagedNone" hidden></p>
-            <p class="button-row">
-              <button
-                type="button"
-                id="fleet-make-code"
-                class="secondary"
-                data-i18n="fleetMakeCode"
-              >
-                Make a pairing code
-              </button>
-              <button
-                type="button"
-                id="fleet-self-settings"
-                class="secondary"
-                data-i18n="fleetThisSettings"
-              >
-                Settings of this site
-              </button>
-            </p>
-            <div id="fleet-code-box" class="fleet-code" aria-live="polite" hidden>
-              <code id="fleet-code-value"></code>
-              <p id="fleet-code-until"></p>
-              <p id="fleet-code-fingerprint" class="hint"></p>
-            </div>
-            <output id="fleet-self-status" class="hint" aria-live="polite" hidden></output>
-            <p>
-              <a
-                data-docs="operate/sites"
-                data-i18n="fleetGuide"
-                href="https://proanima.github.io/Arkvory/operate/sites"
-                target="_blank"
-                rel="noopener noreferrer"
-              ></a>
-            </p>
           </div>
         </section>
         <section id="cluster-panel" data-view="cluster" aria-labelledby="page-title" hidden>
           <div class="card padded">
-            <dl class="update-facts cluster-facts">
+            <dl class="facts cluster-facts">
               <div>
                 <dt data-i18n="clusterProfile">Layout</dt>
                 <dd id="cluster-profile">—</dd>
@@ -1100,7 +1110,7 @@
             <h2 data-i18n="clusterNodes">Other nodes</h2>
             <div
               id="cluster-peers-table"
-              class="table"
+              class="table table-stack"
               tabindex="0"
               role="region"
               data-i18n-label="tableRegion"
@@ -1123,18 +1133,8 @@
         </section>
         <section id="capacity-panel" data-view="capacity" aria-labelledby="page-title" hidden>
           <div class="card padded">
-            <div class="section-heading">
-              <h2 class="sr-only" data-i18n="capacitySummary">Totals across repositories</h2>
-              <button
-                id="capacity-refresh"
-                class="secondary"
-                type="button"
-                data-i18n="capacityRefresh"
-              >
-                Refresh
-              </button>
-            </div>
-            <dl class="update-facts">
+            <h2 class="sr-only" data-i18n="capacitySummary">Totals across repositories</h2>
+            <dl class="facts">
               <div>
                 <dt data-i18n="capacityRepositories">Repositories</dt>
                 <dd id="capacity-count">—</dd>
@@ -1157,10 +1157,20 @@
               </div>
             </dl>
             <output id="capacity-status" class="hint" aria-live="polite" hidden></output>
-            <p class="hint" data-i18n="capacityLogical">
-              Sizes are logical: what each repository counts against its quota, not the space on
-              disk.
-            </p>
+            <div class="hint-line">
+              <button
+                id="capacity-refresh"
+                class="secondary"
+                type="button"
+                data-i18n="capacityRefresh"
+              >
+                Refresh
+              </button>
+              <p class="hint" data-i18n="capacityLogical">
+                Sizes are logical: what each repository counts against its quota, not the space on
+                disk.
+              </p>
+            </div>
           </div>
           <div class="card padded">
             <div
@@ -1308,7 +1318,7 @@
                 </button>
               </div>
             </div>
-            <dl class="backup-facts">
+            <dl class="facts">
               <div>
                 <dt>
                   <span data-i18n="backupNewest">Latest backup</span>
@@ -1374,7 +1384,7 @@
             </div>
             <ul
               id="backup-warnings"
-              class="backup-warnings"
+              class="alerts backup-warnings"
               data-i18n-label="backupWarningsLabel"
               aria-label="Backup warnings"
               hidden
@@ -1392,7 +1402,7 @@
                 ></span>
               </div>
             </div>
-            <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+            <div class="table table-cards" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="backup-table">
                 <thead>
                   <tr>
@@ -1508,7 +1518,12 @@
             <details id="backup-jobs-card" class="disclosure">
               <summary data-i18n="backupJobs">Jobs</summary>
               <p class="hint" data-i18n="backupJobsHelp"></p>
-              <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+              <div
+                class="table table-cards"
+                tabindex="0"
+                role="region"
+                data-i18n-label="tableRegion"
+              >
                 <table class="backup-table">
                   <thead>
                     <tr>
@@ -1862,7 +1877,7 @@
                 autocomplete="off"
                 spellcheck="false"
             /></label>
-            <button class="secondary" data-i18n="search">Search</button>
+            <button class="secondary in-field" data-i18n="search">Search</button>
             <button
               id="filters-toggle"
               type="button"
@@ -1920,20 +1935,21 @@
               <thead>
                 <tr>
                   <th scope="col" data-i18n="name">File name</th>
-                  <th scope="col" data-i18n="actions">Actions</th>
+                  <th scope="col" class="num file-size" data-i18n="catalogSizeLabel">Size</th>
+                  <th scope="col" class="file-date" data-i18n="catalogPublishedLabel">Published</th>
+                  <th scope="col" class="file-actions">
+                    <span class="sr-only" data-i18n="actions">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody id="artifacts"></tbody>
             </table>
           </div>
+          <p class="page-loading hint">
+            <span class="pa-busy" aria-hidden="true"></span><span data-i18n="pageLoading"></span>
+          </p>
           <div id="catalog-empty" class="empty-state">
-            <div class="empty-visual" aria-hidden="true">
-              <svg viewBox="0 0 80 80">
-                <path
-                  d="m40 12 25 14-25 14-25-14 25-14Zm-25 14v28l25 14 25-14V26M40 40v28M27 19l25 14v13"
-                />
-              </svg>
-            </div>
+            <span class="empty-visual" data-sign aria-hidden="true"></span>
             <h3 id="empty-title" data-i18n="searchEmptyTitle">Nothing here yet</h3>
             <p id="empty-description" data-i18n="searchEmpty">
               Sign in with your username and password, or connect with a service key.
@@ -1991,6 +2007,7 @@
               id="package-clear"
               class="secondary toolbar-reset"
               type="button"
+              disabled
               data-i18n="clearFilters"
             >
               Reset
@@ -2036,14 +2053,24 @@
               <thead>
                 <tr>
                   <th scope="col" data-i18n="packageName">Package name</th>
-                  <th scope="col" data-i18n="packageGroup">UPack group</th>
+                  <th scope="col" class="package-group" data-i18n="packageGroup">UPack group</th>
                   <th scope="col" data-i18n="version">Version</th>
                   <th scope="col" data-i18n="packageStages">Stages</th>
-                  <th scope="col" data-i18n="actions">Actions</th>
+                  <th scope="col" class="file-actions">
+                    <span class="sr-only" data-i18n="actions">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody id="package-rows"></tbody>
             </table>
+          </div>
+          <p class="page-loading hint">
+            <span class="pa-busy" aria-hidden="true"></span><span data-i18n="pageLoading"></span>
+          </p>
+          <div id="packages-empty" class="empty-state" hidden>
+            <span class="empty-visual" data-sign aria-hidden="true"></span>
+            <h3 data-i18n="packagesEmptyTitle">No packages yet</h3>
+            <p data-i18n="packagesEmpty"></p>
           </div>
 
           <div
@@ -2092,14 +2119,6 @@
             Queue paused. New downloads will wait.
           </p>
           <div class="download-toolbar">
-            <button
-              id="downloads-restore"
-              type="button"
-              class="secondary"
-              data-i18n="downloadRestore"
-            >
-              Restore queue
-            </button>
             <button id="downloads-pause" type="button" class="secondary" data-i18n="downloadsPause">
               Pause all
             </button>
@@ -2157,11 +2176,28 @@
             </table>
           </div>
           <div id="download-empty" class="empty-state compact-empty">
+            <span class="empty-visual" data-sign aria-hidden="true"></span>
             <h3 data-i18n="downloadEmptyTitle">No downloads yet</h3>
             <p data-i18n="downloadEmpty"></p>
-            <button type="button" class="secondary" data-go="catalog" data-i18n="backCatalog">
-              Back to artifacts
-            </button>
+            <div class="button-row">
+              <button
+                id="downloads-back"
+                type="button"
+                class="secondary"
+                data-go="catalog"
+                data-i18n="backCatalog"
+              >
+                Back to files
+              </button>
+              <button
+                id="downloads-restore"
+                type="button"
+                class="ghost"
+                data-i18n="downloadRestore"
+              >
+                Restore queue
+              </button>
+            </div>
           </div>
           <output id="download-status" aria-live="polite"></output>
           <details class="disclosure queue-settings">
@@ -2202,6 +2238,9 @@
               /></label>
               <button type="submit" class="secondary" data-i18n="downloadApply">
                 Apply limits
+              </button>
+              <button id="downloads-hold" type="button" class="ghost" data-i18n="downloadsHold">
+                Hold new downloads
               </button>
             </form>
           </details>
@@ -2285,22 +2324,6 @@
           </div>
         </section>
         <section id="help-panel" data-view="help" aria-labelledby="page-title" hidden>
-          <article class="card padded">
-            <div class="search-form compact-filter help-toolbar">
-              <button type="button" id="help-load" class="primary" data-i18n="helpLoad"></button>
-              <label class="grow"
-                ><span class="sr-only" data-i18n="helpSearch"></span
-                ><input
-                  id="help-search"
-                  type="search"
-                  autocomplete="off"
-                  data-i18n-placeholder="helpSearch"
-              /></label>
-              <p id="help-hint" class="hint" data-i18n="helpHint" data-help="helpHintLabel"></p>
-            </div>
-            <output id="help-status" aria-live="polite"></output>
-            <div id="help-operations" class="guide-operations"></div>
-          </article>
           <div class="guide-grid">
             <article class="card">
               <h3 data-i18n="helpDocs"></h3>
@@ -2317,6 +2340,13 @@
               </p>
             </article>
             <article class="card">
+              <h3 data-i18n="helpRecipes"></h3>
+              <p data-i18n="helpRecipesBody"></p>
+              <pre><code data-i18n="helpRecipesExample">GET /api/v1/capabilities
+GET /api/v1/repositories
+GET /api/v1/operations?repository=releases</code></pre>
+            </article>
+            <article class="card wide">
               <h3 data-i18n="helpRemoteCli"></h3>
               <p data-i18n="helpRemoteCliBody"></p>
               <pre><code data-i18n="helpRemoteCliExample">arkvoryctl --help
@@ -2325,7 +2355,7 @@ arkvoryctl doctor
 arkvoryctl packages publish build.upack --label test
 arkvoryctl download ARTIFACT_ID ./build.upack</code></pre>
             </article>
-            <article class="card">
+            <article class="card wide">
               <h3 data-i18n="helpCli"></h3>
               <p data-i18n="helpCliBody"></p>
               <pre><code data-i18n="helpCliExample">arkvory help
@@ -2334,14 +2364,24 @@ arkvory update --root ROOT
 arkvory configure --root ROOT --disable-updates
 arkvory configure --root ROOT --pin --version 1.2.3</code></pre>
             </article>
-            <article class="card">
-              <h3 data-i18n="helpRecipes"></h3>
-              <p data-i18n="helpRecipesBody"></p>
-              <pre><code data-i18n="helpRecipesExample">GET /api/v1/capabilities
-GET /api/v1/repositories
-GET /api/v1/operations?repository=releases</code></pre>
-            </article>
           </div>
+          <article class="card padded">
+            <h2 data-i18n="helpOperations">API operations</h2>
+            <div class="toolbar help-toolbar">
+              <label class="toolbar-search"
+                ><span class="sr-only" data-i18n="helpSearch"></span
+                ><input
+                  id="help-search"
+                  type="search"
+                  autocomplete="off"
+                  data-i18n-placeholder="helpSearch"
+              /></label>
+              <button type="button" id="help-load" class="secondary" data-i18n="helpLoad"></button>
+              <p id="help-hint" class="hint" data-i18n="helpHint" data-help="helpHintLabel"></p>
+            </div>
+            <output id="help-status" aria-live="polite"></output>
+            <div id="help-operations" class="guide-operations"></div>
+          </article>
         </section>
         <section
           id="upload-panel"
@@ -2350,6 +2390,11 @@ GET /api/v1/operations?repository=releases</code></pre>
           aria-labelledby="page-title"
           hidden
         >
+          <div id="upload-read-only" class="card empty-state">
+            <span class="empty-visual" data-sign aria-hidden="true"></span>
+            <h3 data-i18n="uploadReadOnlyTitle">You can only read here</h3>
+            <p data-i18n="uploadReadOnly"></p>
+          </div>
           <form id="upload" class="upload-page">
             <label class="file-picker"
               ><span class="upload-symbol" data-icon="upload" aria-hidden="true"></span
@@ -2467,10 +2512,11 @@ GET /api/v1/operations?repository=releases</code></pre>
             />
           </div>
           <div id="editor-empty" class="card empty-state">
+            <span class="empty-visual" data-sign aria-hidden="true"></span>
             <h3 data-i18n="selectArtifact">Select an artifact</h3>
             <p data-i18n="selectHint">Open a file in the catalog or history.</p>
           </div>
-          <dl id="artifact-summary" class="artifact-summary" hidden>
+          <dl id="artifact-summary" class="facts artifact-summary" hidden>
             <div>
               <dt data-i18n="summarySize">Size</dt>
               <dd id="summary-size"></dd>
@@ -2580,13 +2626,13 @@ GET /api/v1/operations?repository=releases</code></pre>
                 /></label>
               </div>
               <div class="inline">
-                <p class="hint" data-i18n="labelsHelp" data-help="labelHelpLabel"></p>
                 <div
                   id="label-presets"
                   class="button-row label-presets"
                   role="group"
                   data-i18n-label="labelPresets"
                 ></div>
+                <p class="hint" data-i18n="labelsHelp" data-help="labelHelpLabel"></p>
               </div>
 
               <div class="section-heading">
@@ -2806,23 +2852,37 @@ GET /api/v1/operations?repository=releases</code></pre>
           class="card padded"
           hidden
         >
-          <datalist id="history-paths"></datalist>
           <form id="history" class="search-form compact-filter">
             <label class="grow"
               ><span class="sr-only" data-i18n="assetPath">File path</span
               ><input
                 id="history-path"
-                list="history-paths"
+                type="search"
                 autocomplete="off"
                 spellcheck="false"
                 data-i18n-placeholder="assetPathExample"
                 placeholder="releases/current.upack"
                 required /></label
-            ><button class="primary" data-i18n="historyLoad">Load history</button>
+            ><button class="secondary" data-i18n="historyLoad">Show versions</button>
             <p class="hint" data-i18n="historyHint" data-help="historyHelpLabel">
               Restoring creates a new version. Open any version to download its original file.
             </p>
           </form>
+          <output id="history-status" class="hint" aria-live="polite" data-i18n="historyEmpty"
+            >Choose a file to see its versions, or enter its path.</output
+          >
+          <div id="history-start">
+            <ul id="history-files" class="pick-list" data-i18n-label="historyFiles"></ul>
+            <p id="history-files-note" class="hint" hidden></p>
+            <div id="history-none" class="empty-state" hidden>
+              <span class="empty-visual" data-sign aria-hidden="true"></span>
+              <h2 data-i18n="historyNone">No versions here yet</h2>
+              <p data-i18n="historyNoneHint">
+                A file gets versions once it has a permanent path, for example
+                releases/current.upack.
+              </p>
+            </div>
+          </div>
           <div
             id="history-table"
             hidden
@@ -2844,13 +2904,9 @@ GET /api/v1/operations?repository=releases</code></pre>
               <tbody id="asset-history"></tbody>
             </table>
           </div>
-          <div class="table-footer" tabindex="0" role="region" data-i18n-label="tableRegion">
-            <output id="history-status" aria-live="polite" data-i18n="historyEmpty"
-              >Enter a file path to explore its history.</output
-            ><button id="history-more" class="secondary" hidden data-i18n="historyMore">
-              Older versions
-            </button>
-          </div>
+          <button id="history-more" class="secondary" hidden data-i18n="historyMore">
+            Older versions
+          </button>
         </section>
         <section
           id="administration-panel"
@@ -2877,6 +2933,9 @@ GET /api/v1/operations?repository=releases</code></pre>
                 <tbody id="user-rows"></tbody>
               </table>
             </div>
+            <p class="page-loading hint">
+              <span class="pa-busy" aria-hidden="true"></span><span data-i18n="pageLoading"></span>
+            </p>
             <p id="user-rows-empty" class="hint" data-i18n="noUsers" hidden></p>
           </div>
           <div class="card padded">
@@ -3494,14 +3553,11 @@ GET /api/v1/operations?repository=releases</code></pre>
                     <span class="about-name" data-i18n="aboutName">Arkvory</span>
                     <span class="about-by" data-i18n="aboutBy">by ProAnima</span>
                   </p>
+                  <p class="about-version">
+                    <span id="about-version" hidden></span>
+                    <span id="about-channel" class="badge" hidden></span>
+                  </p>
                 </div>
-                <p class="about-version">
-                  <span id="about-version" hidden></span>
-                  <span id="about-channel" class="badge" hidden></span>
-                </p>
-                <p class="hint" data-i18n="copyright" data-param-year="2026">
-                  © 2026 ProAnima Studio
-                </p>
                 <ul class="about-links">
                   <li>
                     <a
@@ -3557,13 +3613,18 @@ GET /api/v1/operations?repository=releases</code></pre>
                     >
                   </li>
                 </ul>
-                <p>
+                <div class="about-copy">
+                  <pre id="about-details" class="about-details"></pre>
                   <button id="about-copy" type="button" class="secondary" data-i18n="aboutCopy">
                     Copy details
                   </button>
                   <output id="about-status" class="hint" aria-live="polite"></output>
+                </div>
+                <p class="hint">
+                  <bdi dir="ltr" data-i18n="copyright" data-param-year="2026">
+                    © 2026 ProAnima Studio
+                  </bdi>
                 </p>
-                <pre id="about-details" class="about-details"></pre>
               </div>
             </section>
           </div>
@@ -3572,7 +3633,7 @@ GET /api/v1/operations?repository=releases</code></pre>
       </main>
       <footer>
         <span data-i18n="productName">Arkvory</span
-        ><span data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</span>
+        ><bdi dir="ltr" data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</bdi>
       </footer>
       <div id="account-menu" popover="auto" class="account-menu" data-i18n-label="account">
         <button

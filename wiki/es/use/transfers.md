@@ -139,19 +139,20 @@ La cola necesita Chrome o Edge sobre HTTPS o en el equipo local, porque escribe 
 
 Los estados de una descarga son [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]] y [[ui:downloadCancelled]]. Los botones son:
 
-| Botón                                          | Efecto                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------- |
-| [[ui:downloadResume]]                          | Continuar una descarga pausada o fallida desde la parte guardada |
-| [[ui:downloadCancel]]                          | Cancelar una descarga y eliminar su copia temporal               |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Retener y liberar toda la cola                                   |
-| [[ui:downloadsClearWaiting]]                   | Cancelar las descargas que esperan                               |
-| [[ui:downloadsCancel]]                         | Cancelar todas las descargas                                     |
-| [[ui:downloadsClearFinished]]                  | Quitar las filas terminadas para hacer sitio (la cola admite 64) |
-| [[ui:downloadRestore]]                         | Tras recargar la página, recuperar las descargas sin terminar    |
+| Botón                                          | Efecto                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [[ui:downloadResume]]                          | Continuar una descarga pausada o fallida desde la parte guardada                           |
+| [[ui:downloadCancel]]                          | Cancelar una descarga y eliminar su copia temporal                                         |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Retener y liberar toda la cola                                                             |
+| [[ui:downloadsClearWaiting]]                   | Cancelar las descargas que esperan                                                         |
+| [[ui:downloadsCancel]]                         | Cancelar todas las descargas                                                               |
+| [[ui:downloadsClearFinished]]                  | Quitar las filas terminadas para hacer sitio (la cola admite 64)                           |
+| [[ui:downloadsHold]]                           | Hacer esperar las nuevas descargas mientras la cola está vacía, en [[ui:downloadSettings]] |
+| [[ui:downloadRestore]]                         | Buscar las descargas sin terminar de esta pestaña cuando la cola está vacía                |
 
 [[ui:downloadSettings]] tiene [[ui:downloadConcurrency]] (1 a 8, predeterminado 2), [[ui:downloadInterval]] (0 a 60 000 ms, predeterminado 250) y [[ui:downloadWait]] (1 a 1800 segundos, predeterminado 300). Seleccione [[ui:downloadApply]] para aplicarlos. No elevan los límites del servidor.
 
-Después de recargar o de cerrar la pestaña, inicie sesión de nuevo en el mismo servidor con la misma cuenta, abra [[ui:downloads]] y seleccione [[ui:downloadRestore]]. Las descargas restauradas esperan en pausa. Seleccione [[ui:downloadResume]] en cada una y vuelva a elegir el archivo de destino. El navegador necesita espacio libre para la copia temporal.
+Después de recargar, o al volver a abrir una pestaña cerrada, inicie sesión de nuevo en el mismo servidor con la misma cuenta y abra [[ui:downloads]]: la cola vuelve sola. Las descargas restauradas esperan en pausa. Seleccione [[ui:downloadResume]] en cada una y vuelva a elegir el archivo de destino. El navegador necesita espacio libre para la copia temporal.
 
 ### Con arkvoryctl {#download-cli}
 

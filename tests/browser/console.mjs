@@ -22,7 +22,7 @@ import { exerciseCapacity } from './capacity.mjs';
 import { exerciseLanguageMenu, exerciseLanguages } from './languages.mjs';
 import { exerciseSettings } from './settings.mjs';
 import { exerciseTours } from './tours.mjs';
-import { exerciseUpload } from './upload.mjs';
+import { exerciseReadOnly, exerciseUpload } from './upload.mjs';
 import { exerciseHandover } from './handover.mjs';
 import { chooseLanguage } from './language.mjs';
 import {
@@ -98,16 +98,18 @@ try {
   await page.getByRole('cell', { name: 'Verified and saved', exact: true }).waitFor();
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
-  await page.locator('#downloads-pause').focus();
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement?.id === 'downloads-resume');
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement?.id === 'downloads-pause');
+  // An empty queue has no buttons of a queue; its settings hold it before anything is in it.
+  assert.equal(await page.locator('#downloads-pause').isVisible(), false);
   assert.equal(await page.locator('#downloads-cancel').isDisabled(), true);
   assert.equal(await page.locator('#download-policy').isVisible(), false);
   await page.locator('.queue-settings summary').click();
+  await page.locator('#downloads-hold').press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'downloads-resume');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'downloads-back');
+  assert.equal(await page.locator('#download-held').isVisible(), false);
   await page.locator('#download-concurrency').fill('3');
-  await page.locator('#download-policy button').click();
+  await page.locator('#download-policy button[type=submit]').click();
   await page.locator('#download-status[data-tone=success]').waitFor();
   await page.locator('.queue-settings summary').click();
   await go('catalog');
@@ -160,6 +162,11 @@ try {
   await page.locator('#history-path').fill('releases/latest.upack');
   await page.locator('#history button[data-i18n=historyLoad]').click();
   await page.locator('#asset-history tr').waitFor();
+  // The page lists what has a history: one press is enough, nothing is typed.
+  await page.locator('#history-path').fill('');
+  await page.locator('#history-files button', { hasText: 'releases/latest.upack' }).click();
+  await page.locator('#asset-history tr').waitFor();
+  assert.equal(await page.locator('#history-path').inputValue(), 'releases/latest.upack');
   await exerciseAdministrationLoading(page, go);
   await exerciseNewPerson(page, f);
   await exerciseAdminConfirmations(page);
@@ -249,6 +256,7 @@ try {
   await exerciseModules(browser, origin, f);
   await exerciseTours(browser, origin, f);
   await exerciseCapacity(browser, origin, f);
+  await exerciseReadOnly(browser, origin, f);
   await exerciseDesktopDensity(browser, origin, f);
   // It exhausts the sign-in budget of this server's loopback client.
   await exerciseErrorFeedback(browser, origin, f);

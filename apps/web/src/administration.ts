@@ -38,9 +38,15 @@ export function installAdministration(client: ArkvoryClient, run: Run) {
   let state: AccessState = { accounts: [], groups: [] };
   let generation = 0;
   let people = 0;
+  const panel = element('administration-panel', HTMLElement);
   const refresh = async () => {
     const current = ++generation;
-    const [accounts, groups] = await Promise.all([client.users(), client.accessGroups()]);
+    panel.setAttribute('aria-busy', 'true');
+    const [accounts, groups] = await Promise.all([client.users(), client.accessGroups()]).finally(
+      () => {
+        if (current === generation) panel.removeAttribute('aria-busy');
+      },
+    );
     if (current !== generation) return;
     state = { accounts, groups };
     renderUsers(userRows, state, (account) => {
@@ -75,6 +81,7 @@ export function installAdministration(client: ArkvoryClient, run: Run) {
   return {
     clear: () => {
       generation++;
+      panel.removeAttribute('aria-busy');
       people++;
       dismissConfirmation();
       nav.hidden = true;

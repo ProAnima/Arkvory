@@ -1,6 +1,7 @@
 import type { Replication, ReplicationPeer } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { message } from './i18n.js';
+import { labelledCell } from './management-dom.js';
 import type { MessageKey } from './messages.js';
 import { showView } from './shell.js';
 
@@ -138,7 +139,9 @@ export class ClusterView {
         row.append(
           name,
           cell(peer.witness ? 'clusterRoleWitness' : 'clusterRoleData'),
-          cell(peer.connected ? 'clusterConnected' : 'clusterDisconnected'),
+          labelledCell('clusterConnection', (value) => {
+            message(value, peer.connected ? 'clusterConnected' : 'clusterDisconnected');
+          }),
           copy,
         );
         return row;

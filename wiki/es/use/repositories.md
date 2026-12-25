@@ -41,7 +41,7 @@ Solo ve los repositorios en los que su credencial tiene algún derecho. Un repos
 
 En la consola, abra [[ui:repositories]]. Cada tarjeta muestra el nombre del repositorio y, en [[ui:repositoryRights]], las acciones que usted tiene en él. Los botones son:
 
-- [[ui:repositoryOpen]] abre el catálogo del repositorio. Aparece cuando puede enumerar artefactos.
+- El nombre del repositorio abre sus archivos, cuando puede enumerar artefactos.
 - [[ui:repositoryStorage]] abre la configuración de almacenamiento del repositorio debajo de la lista. Aparece cuando puede leer la política de almacenamiento o los diagnósticos.
 - [[ui:repositoryAccess]] lleva a la administración de usuarios y de servicios. Aparece para los administradores y para los administradores de servicios.
 
@@ -71,7 +71,7 @@ Una ficha contiene `id`, `formats` (siempre `upack` y `assets`) y `permissions`.
 
 ## Elegir un repositorio en la consola {#choose}
 
-La lista [[ui:repository]], junto a las pestañas, contiene los repositorios que puede leer. Después de iniciar sesión, la consola abre `releases` si usted puede leerlo y, si no, el primer repositorio que puede leer. Para trabajar en otro, elíjalo en la lista: los archivos, los paquetes, el historial y las subidas usan entonces ese repositorio, y la página abierta lo muestra de inmediato. [[ui:repositoryOpen]], en una tarjeta, hace lo mismo y abre los archivos.
+La lista [[ui:repository]], junto a las pestañas, contiene los repositorios que puede leer. Después de iniciar sesión, la consola abre `releases` si usted puede leerlo y, si no, el primer repositorio que puede leer. Para trabajar en otro, elíjalo en la lista: los archivos, los paquetes, el historial y las subidas usan entonces ese repositorio, y la página abierta lo muestra de inmediato. El nombre de un repositorio en [[ui:repositories]] hace lo mismo y abre los archivos.
 
 La dirección de un artefacto en la consola contiene su repositorio: `#/artifact/<repository>/<id>`. Un enlace a un artefacto de un repositorio que no puede leer muestra un mensaje y el catálogo.
 

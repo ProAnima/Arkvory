@@ -1,5 +1,5 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { element } from './dom.js';
+import { copyText, element } from './dom.js';
 import { message } from './i18n.js';
 import { showFailure } from './feedback.js';
 
@@ -27,8 +27,7 @@ export function installDownloadLink(
     try {
       const link = await client.createDownloadLink(artifact.repository, artifact.id);
       url.value = link.url;
-      const copied = await navigator.clipboard
-        .writeText(link.url)
+      const copied = await copyText(link.url)
         .then(() => true)
         .catch(() => false);
       message(

@@ -139,19 +139,20 @@ The queue needs Chrome or Edge on HTTPS or on the local computer, because it wri
 
 The states of a download are [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]] and [[ui:downloadCancelled]]. The buttons are:
 
-| Button                                         | Effect                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------- |
-| [[ui:downloadResume]]                          | Continue a paused or failed download from the part that is saved |
-| [[ui:downloadCancel]]                          | Cancel one download and delete its temporary copy                |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Hold and release the whole queue                                 |
-| [[ui:downloadsClearWaiting]]                   | Cancel the downloads that wait                                   |
-| [[ui:downloadsCancel]]                         | Cancel all downloads                                             |
-| [[ui:downloadsClearFinished]]                  | Remove finished rows to make room (the queue holds 64)           |
-| [[ui:downloadRestore]]                         | After a page reload, bring back the unfinished downloads         |
+| Button                                         | Effect                                                                       |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | Continue a paused or failed download from the part that is saved             |
+| [[ui:downloadCancel]]                          | Cancel one download and delete its temporary copy                            |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Hold and release the whole queue                                             |
+| [[ui:downloadsClearWaiting]]                   | Cancel the downloads that wait                                               |
+| [[ui:downloadsCancel]]                         | Cancel all downloads                                                         |
+| [[ui:downloadsClearFinished]]                  | Remove finished rows to make room (the queue holds 64)                       |
+| [[ui:downloadsHold]]                           | Make new downloads wait while the queue is empty, in [[ui:downloadSettings]] |
+| [[ui:downloadRestore]]                         | Look for the unfinished downloads of this tab when the queue is empty        |
 
 [[ui:downloadSettings]] has [[ui:downloadConcurrency]] (1 to 8, default 2), [[ui:downloadInterval]] (0 to 60 000 ms, default 250) and [[ui:downloadWait]] (1 to 1800 seconds, default 300). Select [[ui:downloadApply]] to use them. They do not raise the limits of the server.
 
-After a reload or a closed tab, sign in again to the same server as the same account, open [[ui:downloads]] and select [[ui:downloadRestore]]. The restored downloads wait on pause. Select [[ui:downloadResume]] on each and choose the target file again. The browser needs free space for the temporary copy.
+After a reload, or when you reopen a closed tab, sign in again to the same server as the same account and open [[ui:downloads]]: the queue comes back by itself. The restored downloads wait on pause. Select [[ui:downloadResume]] on each and choose the target file again. The browser needs free space for the temporary copy.
 
 ### With arkvoryctl {#download-cli}
 

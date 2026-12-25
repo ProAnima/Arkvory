@@ -67,6 +67,17 @@ export const ICON_NAMES = {
   hidden: 'eye-off',
   filter: 'settings-2',
   tour: 'sparkle',
+  // What a file is, by its name (file-kind.ts).
+  package: 'box',
+  archive: 'file-archive',
+  program: 'file-cog',
+  image: 'file-image',
+  media: 'file-play',
+  document: 'file-text',
+  data: 'file-braces',
+  script: 'file-code',
+  secret: 'file-key',
+  disk: 'hard-drive',
 } as const satisfies Readonly<Record<string, LucideName>>;
 export type IconName = keyof typeof ICON_NAMES;
 

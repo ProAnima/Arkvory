@@ -4,6 +4,7 @@ import { element } from './dom.js';
 import { clearMessage, message, relativeMessage } from './i18n.js';
 import { hostOf, mirrorState, stageList, stateKeys } from './mirror-presentation.js';
 import { mirrorReasonView, showConflicts } from './mirror-reason.js';
+import { cellLabel } from './management-dom.js';
 import { onViewOpen, showView } from './shell.js';
 import { showFailure } from './feedback.js';
 
@@ -25,6 +26,12 @@ interface Row {
 function cell(...children: Node[]) {
   const td = document.createElement('td');
   td.append(...children);
+  return td;
+}
+/** A cell that takes the whole line where the row is a card. */
+function wideCell(...children: Node[]) {
+  const td = cell(...children);
+  td.className = 'wide-cell';
   return td;
 }
 
@@ -150,11 +157,11 @@ export class MirrorsPage {
     badge.className = 'badge mirror-badge';
     const row = document.createElement('tr');
     row.append(
-      cell(name),
-      cell(source, mode),
-      cell(badge, reason, conflicts),
-      cell(synced),
-      cell(copied),
+      wideCell(name),
+      wideCell(source, mode),
+      wideCell(badge, reason, conflicts),
+      cell(cellLabel('mirrorsLastSync'), synced),
+      cell(cellLabel('mirrorsCopied'), copied),
     );
     const created = { row, source, mode, badge, reason, conflicts, synced, copied };
     this.shown.set(repository, created);

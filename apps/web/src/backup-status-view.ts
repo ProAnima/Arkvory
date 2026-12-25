@@ -79,6 +79,7 @@ export class BackupStatusView {
 
   render(status: BackupStatusResponse, now: number) {
     const state = overallState(status.warnings);
+    this.state.hidden = false;
     this.state.dataset['state'] = state;
     show(this.state, stateKeys[state]);
     if (status.lastCompleted) moment(this.newest, status.lastCompleted.snapshotAt, true);
@@ -177,7 +178,7 @@ export class BackupStatusView {
     this.signature = signature;
     this.warnings.replaceChildren(
       ...warnings.map((warning) => {
-        const item = node('li');
+        const item = node('li', undefined, 'alert');
         item.dataset['code'] = warning.code;
         item.dataset['severity'] = warning.severity;
         const severity = node(
@@ -199,7 +200,13 @@ export class BackupStatusView {
     );
   }
 
+  /** Nothing was read and nothing is on its way: the message says why, the state stays silent. */
+  failed() {
+    if (this.state.dataset['state'] === 'unknown') this.state.hidden = true;
+  }
+
   clear() {
+    this.state.hidden = false;
     this.state.dataset['state'] = 'unknown';
     show(this.state, 'backupStateLoading');
     for (const target of [this.newest, this.next, this.agent, this.vault]) blank(target);

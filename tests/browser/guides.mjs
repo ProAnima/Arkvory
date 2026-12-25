@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { chooseLanguage } from './language.mjs';
 import { chooseTheme, openPage, signOut, signedIn } from './shell.mjs';
 
+/** A block of commands is copied whole, without selecting it. */
+async function exerciseCommands(page) {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const block = page.locator('#help-panel .command-block').first();
+  await block.getByRole('button', { name: 'Copy commands' }).click();
+  await block.getByRole('button', { name: 'Copied' }).waitFor();
+  // Windows keeps its own line ends in the clipboard.
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(
+    copied.replaceAll('\r\n', '\n').trim(),
+    (await block.locator('code').textContent()).trim(),
+  );
+}
+
 export async function exerciseGuides(page, fixture) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await chooseLanguage(page, 'en');
@@ -17,6 +31,7 @@ export async function exerciseGuides(page, fixture) {
   assert.equal(await page.locator('#help-operations details').count(), 0);
   await page.locator('#help-search').fill('GET /api/v1');
   await page.locator('#help-operations details').first().waitFor();
+  await exerciseCommands(page);
   await signOut(page);
   await openPage(page, 'help');
   assert.equal(

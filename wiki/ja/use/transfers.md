@@ -139,19 +139,20 @@ curl -X POST "$ARKVORY/api/v1/repositories/releases/uploads/$ID/complete" \
 
 ダウンロードの状態は [[ui:downloadQueued]]、[[ui:downloadRunning]]、[[ui:downloadRetrying]]、[[ui:downloadPaused]]、[[ui:downloadSaving]]、[[ui:downloadCompleted]]、[[ui:downloadFailed]]、[[ui:downloadCancelled]] です。ボタンは次のとおりです。
 
-| ボタン                                         | 動作                                                               |
-| ---------------------------------------------- | ------------------------------------------------------------------ |
-| [[ui:downloadResume]]                          | 一時停止または失敗したダウンロードを、保存済みの部分から再開します |
-| [[ui:downloadCancel]]                          | 1 件のダウンロードをキャンセルし、一時コピーを削除します           |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | キュー全体を停止・再開します                                       |
-| [[ui:downloadsClearWaiting]]                   | 待機中のダウンロードをキャンセルします                             |
-| [[ui:downloadsCancel]]                         | すべてのダウンロードをキャンセルします                             |
-| [[ui:downloadsClearFinished]]                  | 完了した行を削除して空きを作ります（キューは 64 件まで保持します） |
-| [[ui:downloadRestore]]                         | ページの再読み込み後に未完了のダウンロードを復元します             |
+| ボタン                                         | 動作                                                                         |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | 一時停止または失敗したダウンロードを、保存済みの部分から再開します           |
+| [[ui:downloadCancel]]                          | 1 件のダウンロードをキャンセルし、一時コピーを削除します                     |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | キュー全体を停止・再開します                                                 |
+| [[ui:downloadsClearWaiting]]                   | 待機中のダウンロードをキャンセルします                                       |
+| [[ui:downloadsCancel]]                         | すべてのダウンロードをキャンセルします                                       |
+| [[ui:downloadsClearFinished]]                  | 完了した行を削除して空きを作ります（キューは 64 件まで保持します）           |
+| [[ui:downloadsHold]]                           | [[ui:downloadSettings]] で、キューが空の間に新しいダウンロードを待機させます |
+| [[ui:downloadRestore]]                         | キューが空のときに、このタブの未完了のダウンロードを探します                 |
 
 [[ui:downloadSettings]] には [[ui:downloadConcurrency]]（1～8、既定 2）、[[ui:downloadInterval]]（0～60,000 ms、既定 250）、[[ui:downloadWait]]（1～1800 秒、既定 300）があります。適用するには [[ui:downloadApply]] を選択します。これらの設定でサーバーの上限を引き上げることはできません。
 
-再読み込みやタブを閉じた後は、同じサーバーに同じアカウントでサインインし直し、[[ui:downloads]] を開いて [[ui:downloadRestore]] を選択します。復元したダウンロードは一時停止状態で待機します。それぞれの [[ui:downloadResume]] を選択し、保存先ファイルを再び選んでください。ブラウザーには一時コピー用の空き容量が必要です。
+再読み込みした後や閉じたタブを開き直した後は、同じサーバーに同じアカウントでサインインし直し、[[ui:downloads]] を開きます。キューは自動的に戻ります。復元したダウンロードは一時停止状態で待機します。それぞれの [[ui:downloadResume]] を選択し、保存先ファイルを再び選んでください。ブラウザーには一時コピー用の空き容量が必要です。
 
 ### arkvoryctl でのダウンロード {#download-cli}
 

@@ -145,8 +145,10 @@ export function formatBytes(locale: Language, value: number): string {
   const formatted = new Intl.NumberFormat(intlOf(locale), { maximumFractionDigits: digits }).format(
     size,
   );
+  // Right to left a number changes places with a Latin unit: the mark keeps "77 KiB" together.
+  const mark = directionOf(locale) === 'rtl' ? '\u200e' : '';
   return translate(dictionaries.get(locale) ?? en, units[unit] ?? 'sizeBytes', {
-    value: formatted,
+    value: formatted + mark,
   });
 }
 export function bytesMessage(node: HTMLElement, bytes: number | string) {

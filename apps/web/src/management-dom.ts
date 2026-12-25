@@ -48,11 +48,13 @@ export function submit(key: MessageKey) {
  */
 export function labelledCell(label: MessageKey, fill: (value: HTMLElement) => void) {
   const cell = document.createElement('td');
-  const name = document.createElement('span');
-  name.className = 'cell-label';
-  message(name, label);
   const value = document.createElement('span');
   fill(value);
-  cell.append(name, value);
+  cell.append(cellLabel(label), value);
   return cell;
+}
+
+/** The name of a cell for the same case, where the cell is put together by its page. */
+export function cellLabel(label: MessageKey) {
+  return node('span', label, 'cell-label');
 }

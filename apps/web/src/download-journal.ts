@@ -32,6 +32,12 @@ export class DownloadJournal {
       if (!(error instanceof DOMException && error.name === 'NotFoundError')) throw error;
     }
   }
+  /** Whether this tab has anything saved at all; whose it is, only `read` can tell. */
+  async any(): Promise<boolean> {
+    for await (const [name, handle] of this.directory.entries())
+      if (handle.kind === 'file' && name.endsWith('.json')) return true;
+    return false;
+  }
   async read(server: string, owner: string): Promise<DownloadReceipt[]> {
     const result: DownloadReceipt[] = [];
     for await (const [name, handle] of this.directory.entries()) {

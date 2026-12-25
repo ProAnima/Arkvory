@@ -1,7 +1,8 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { PackageResponse } from '@proanima/arkvory-contracts';
-import { supportsDownloads } from './download-picker.js';
-import { message } from './i18n.js';
+import { downloadCell, openName } from './artifact-row.js';
+import { tile } from './file-kind.js';
+import { stageTag, tag, tagLine } from './tags.js';
 
 export function packageRow(
   item: PackageResponse,
@@ -9,38 +10,30 @@ export function packageRow(
   download: (() => void) | undefined,
 ): HTMLTableRowElement {
   const row = document.createElement('tr');
+  row.className = 'row-link';
+  const link = openName(`package-name-${item.artifactId}`, item.name, open);
+  const main = document.createElement('div');
+  main.className = 'with-tile';
+  main.append(tile('package'), link);
   const name = document.createElement('td');
-  const link = document.createElement('button');
-  link.type = 'button';
-  link.className = 'link-button';
-  link.textContent = item.name;
-  link.id = `package-name-${item.artifactId}`;
-  link.onclick = open;
-  name.append(link);
-  row.append(name);
-  for (const value of [item.group, item.version]) {
-    const cell = document.createElement('td');
-    // `1.5.0-rc.1` keeps its order between Arabic words; an empty group leaves the cell empty.
+  name.append(main);
+  const group = document.createElement('td');
+  group.className = 'package-group';
+  // An empty group leaves the cell empty: on a phone such a cell takes no line.
+  if (item.group) {
     const text = document.createElement('bdi');
-    text.textContent = value;
-    if (value) cell.append(text);
-    row.append(cell);
+    text.textContent = item.group;
+    group.append(text);
   }
+  const version = document.createElement('td');
+  version.className = 'package-version';
+  const number = tag(item.version);
+  number.classList.add('pa-tag--mono');
+  version.append(number);
   const stages = document.createElement('td');
   stages.className = 'package-stages';
   stages.dataset['artifactId'] = item.artifactId;
-  const action = document.createElement('td');
-  if (download) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'secondary small';
-    message(button, 'download');
-    button.disabled = !supportsDownloads();
-    button.setAttribute('aria-describedby', link.id);
-    button.onclick = download;
-    action.append(button);
-  }
-  row.append(stages, action);
+  row.append(name, group, version, stages, downloadCell(link.id, download));
   return row;
 }
 
@@ -67,15 +60,9 @@ export async function decorateStages(
       after = page.next ?? undefined;
     } while (after);
     for (const cell of chunk) {
-      const list = document.createElement('div');
-      list.className = 'package-stage-list';
-      for (const stage of byArtifact.get(cell.dataset['artifactId'] ?? '') ?? []) {
-        const chip = document.createElement('span');
-        chip.className = 'badge stage-badge';
-        chip.textContent = stage;
-        list.append(chip);
-      }
-      cell.replaceChildren(list);
+      const stages = byArtifact.get(cell.dataset['artifactId'] ?? '') ?? [];
+      if (stages.length) cell.replaceChildren(tagLine(...stages.map(stageTag)));
+      else cell.replaceChildren();
     }
   }
 }

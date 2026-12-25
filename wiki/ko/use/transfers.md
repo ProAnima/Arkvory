@@ -139,19 +139,20 @@ curl -X POST "$ARKVORY/api/v1/repositories/releases/uploads/$ID/complete" \
 
 다운로드의 상태는 [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]], [[ui:downloadCancelled]]입니다. 버튼은 다음과 같습니다:
 
-| 버튼                                           | 효과                                                         |
-| ---------------------------------------------- | ------------------------------------------------------------ |
-| [[ui:downloadResume]]                          | 저장된 파트부터 일시 중지되거나 실패한 다운로드를 계속합니다 |
-| [[ui:downloadCancel]]                          | 다운로드 하나를 취소하고 임시 복사본을 삭제합니다            |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | 대기열 전체를 일시 중지하고 다시 시작합니다                  |
-| [[ui:downloadsClearWaiting]]                   | 대기 중인 다운로드를 취소합니다                              |
-| [[ui:downloadsCancel]]                         | 모든 다운로드를 취소합니다                                   |
-| [[ui:downloadsClearFinished]]                  | 완료된 행을 제거하여 공간을 확보합니다(대기열은 64개를 보관) |
-| [[ui:downloadRestore]]                         | 페이지를 새로 고친 뒤 완료되지 않은 다운로드를 복원합니다    |
+| 버튼                                           | 효과                                                                              |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | 저장된 파트부터 일시 중지되거나 실패한 다운로드를 계속합니다                      |
+| [[ui:downloadCancel]]                          | 다운로드 하나를 취소하고 임시 복사본을 삭제합니다                                 |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | 대기열 전체를 일시 중지하고 다시 시작합니다                                       |
+| [[ui:downloadsClearWaiting]]                   | 대기 중인 다운로드를 취소합니다                                                   |
+| [[ui:downloadsCancel]]                         | 모든 다운로드를 취소합니다                                                        |
+| [[ui:downloadsClearFinished]]                  | 완료된 행을 제거하여 공간을 확보합니다(대기열은 64개를 보관)                      |
+| [[ui:downloadsHold]]                           | [[ui:downloadSettings]]에서 대기열이 비어 있는 동안 새 다운로드를 기다리게 합니다 |
+| [[ui:downloadRestore]]                         | 대기열이 비어 있을 때 이 탭의 완료되지 않은 다운로드를 찾습니다                   |
 
 [[ui:downloadSettings]]에는 [[ui:downloadConcurrency]] (1~8, 기본값 2), [[ui:downloadInterval]] (0~60 000 ms, 기본값 250), [[ui:downloadWait]] (1~1800초, 기본값 300)이 있습니다. 이를 적용하려면 [[ui:downloadApply]]를 선택하세요. 이 설정은 서버 한도를 높이지 않습니다.
 
-새로 고침하거나 탭을 닫은 뒤에는 같은 서버에 같은 계정으로 다시 로그인하고, [[ui:downloads]]를 열고 [[ui:downloadRestore]]를 선택하세요. 복원된 다운로드는 일시 중지 상태로 대기합니다. 각각에서 [[ui:downloadResume]]를 선택하고 대상 파일을 다시 선택하세요. 브라우저에는 임시 복사본을 위한 여유 공간이 필요합니다.
+새로 고침하거나 닫은 탭을 다시 연 뒤에는 같은 서버에 같은 계정으로 다시 로그인하고 [[ui:downloads]]를 여세요. 대기열이 저절로 돌아옵니다. 복원된 다운로드는 일시 중지 상태로 대기합니다. 각각에서 [[ui:downloadResume]]를 선택하고 대상 파일을 다시 선택하세요. 브라우저에는 임시 복사본을 위한 여유 공간이 필요합니다.
 
 ### arkvoryctl 사용 {#download-cli}
 

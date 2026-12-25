@@ -1,5 +1,6 @@
 import type { FoundItem } from './application.js';
 import { element } from './dom.js';
+import { fileIcon } from './file-kind.js';
 import { message, t } from './i18n.js';
 import { icon, type IconName } from './icons.js';
 import type { MessageKey } from './messages.js';
@@ -41,7 +42,9 @@ function pagesAndActions(): Entry[] {
   });
   const actions = ACTIONS.flatMap(([id, key, name]): Entry[] => {
     const button = element(id, HTMLButtonElement);
-    return button.hidden || button.disabled
+    const offered =
+      id !== 'heading-upload' || document.documentElement.dataset['upload'] !== 'refused';
+    return button.hidden || button.disabled || !offered
       ? []
       : [
           {
@@ -130,7 +133,7 @@ export function installCommandPalette(
       find(text).then(
         (items) => {
           if (current !== generation || !dialog.open) return;
-          found = items.map((item) => ({ ...item, icon: 'file', run: item.open }));
+          found = items.map((item) => ({ ...item, icon: fileIcon(item.name), run: item.open }));
           render();
         },
         () => {

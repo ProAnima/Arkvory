@@ -1,3 +1,14 @@
+const SESSION = 'arkvory.download.session';
+
+/** Whether this tab downloaded something before: a new one has no queue to bring back. */
+export function hasDownloadSession(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION) !== null;
+  } catch {
+    return false;
+  }
+}
+
 /** Session ID survives reload; a duplicated tab must acquire its own workspace. */
 export async function openDownloadWorkspace(): Promise<FileSystemDirectoryHandle> {
   const root = await (
@@ -5,7 +16,7 @@ export async function openDownloadWorkspace(): Promise<FileSystemDirectoryHandle
   ).getDirectoryHandle('arkvory-download-staging-v1', { create: true });
   let name: string | null = null;
   try {
-    name = sessionStorage.getItem('arkvory.download.session');
+    name = sessionStorage.getItem(SESSION);
   } catch {
     /* Storage may be disabled. */
   }
@@ -21,7 +32,7 @@ export async function openDownloadWorkspace(): Promise<FileSystemDirectoryHandle
           try {
             const directory = await root.getDirectoryHandle(candidate, { create: true });
             try {
-              sessionStorage.setItem('arkvory.download.session', candidate);
+              sessionStorage.setItem(SESSION, candidate);
             } catch {
               /* In-memory transfers still work. */
             }

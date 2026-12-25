@@ -27,17 +27,17 @@ export const tourEnglish = {
   tourConsoleSettingsText:
     'Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.',
   tourCatalogSearch: 'Search',
-  tourCatalogSearchText: 'A file name or a metadata value finds the artifacts that have it.',
+  tourCatalogSearchText: 'A file name or a metadata value finds the files that have it.',
   tourCatalogLabel: 'Filters',
   tourCatalogLabelText:
     'Keeps only files with a label, such as release, or with an exact metadata value.',
   tourCatalogList: 'All files',
   tourCatalogListText:
-    'Name, size, date and labels of each artifact. Select a name to open its details.',
+    'Name, size, date and labels of each file. Select a name to open its details.',
   tourCatalogActions: 'Download',
   tourCatalogActionsText: 'Puts the file into your download queue on the Downloads page.',
   tourCatalogCount: 'How many are shown',
-  tourCatalogCountText: 'The number of artifacts loaded so far; Load more brings the next ones.',
+  tourCatalogCountText: 'The number of files loaded so far; Load more brings the next ones.',
   tourCatalogUpload: 'Upload a file',
   tourCatalogUploadText: 'The short way to an upload into the repository of the connection.',
   tourPackagesGroup: 'Filters and order',
@@ -185,17 +185,17 @@ export const tourRussian: Record<keyof typeof tourEnglish, string> = {
   tourConsoleSettingsText:
     'Язык, тема, туры, лицензия, конфиденциальность и сведения о программе. Ctrl+, открывает их с любого экрана.',
   tourCatalogSearch: 'Поиск',
-  tourCatalogSearchText: 'Имя файла или значение метаданных находит артефакты, в которых они есть.',
+  tourCatalogSearchText: 'Имя файла или значение метаданных находит файлы, в которых они есть.',
   tourCatalogLabel: 'Фильтры',
   tourCatalogLabelText:
     'Оставляет файлы с меткой, например release, или с точным значением метаданных.',
   tourCatalogList: 'Все файлы',
   tourCatalogListText:
-    'Имя, размер, дата и метки каждого артефакта. Выберите имя, чтобы открыть свойства.',
+    'Имя, размер, дата и метки каждого файла. Выберите имя, чтобы открыть свойства.',
   tourCatalogActions: 'Скачивание',
   tourCatalogActionsText: 'Ставит файл в вашу очередь на странице «Скачивания».',
   tourCatalogCount: 'Сколько показано',
-  tourCatalogCountText: 'Сколько артефактов уже загружено; «Загрузить ещё» добавляет следующие.',
+  tourCatalogCountText: 'Сколько файлов уже загружено; «Загрузить ещё» добавляет следующие.',
   tourCatalogUpload: 'Загрузить файл',
   tourCatalogUploadText: 'Короткий путь к загрузке в репозиторий из подключения.',
   tourPackagesGroup: 'Фильтры и порядок',

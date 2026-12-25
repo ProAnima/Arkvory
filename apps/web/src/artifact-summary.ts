@@ -1,5 +1,5 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
-import { element } from './dom.js';
+import { copyText, element } from './dom.js';
 import { bytesMessage, clearMessage, dateMessage } from './i18n.js';
 import { feedback } from './feedback.js';
 
@@ -12,7 +12,7 @@ export function installArtifactSummary(client: ArkvoryClient, status: HTMLElemen
   const copy = element('summary-copy', HTMLButtonElement);
   let generation = 0;
   copy.onclick = () => {
-    void navigator.clipboard.writeText(hash.textContent).then(
+    void copyText(hash.textContent).then(
       () => {
         feedback(status, 'hashCopied', {}, 'success');
       },

@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## 修订版本与历史记录 {#history}
 
-在控制台中打开 [[ui:history]]，在 [[ui:assetPath]] 中选择建议的路径或自行输入，然后选择 [[ui:historyLoad]]。表格显示 [[ui:revision]]、时间（[[ui:date]]）、作者（[[ui:actor]]），以及对于恢复的修订版本，它们来自哪个修订版本（[[ui:source]]）。最新的在前。[[ui:historyMore]] 每次加载 50 个较旧的修订版本。某一行上的 [[ui:open]] 会打开该修订版本的制品，您可以从中下载其原始内容。
+在控制台中打开 [[ui:history]]，在列表中选择文件，或在 [[ui:assetPath]] 中输入其路径并选择 [[ui:historyLoad]]。表格显示 [[ui:revision]]、时间（[[ui:date]]）、作者（[[ui:actor]]），以及对于恢复的修订版本，它们来自哪个修订版本（[[ui:source]]）。最新的在前。[[ui:historyMore]] 每次加载 50 个较旧的修订版本。某一行上的 [[ui:open]] 会打开该修订版本的制品，您可以从中下载其原始内容。
 
 使用 API 时，`getAssetHistory`（`…/asset/history?path=&before=`）返回各页，最新的在前，`before` 是上一页的最后一个修订版本。`getAssetRevision`（`…/asset/revision?path=&revision=`）返回一个修订版本。对于在历史记录开始记录之前写入的修订版本，作者和时间为空。读取需要 `asset.read`。
 

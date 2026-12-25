@@ -1,5 +1,6 @@
 import { initializeTooltips } from './tooltips.js';
 import { initializeFileInputs } from './file-inputs.js';
+import { initializeCommandBlocks } from './command-blocks.js';
 import { element } from './dom.js';
 import { message } from './i18n.js';
 import { installLanguageMenu } from './language-menu.js';
@@ -10,10 +11,10 @@ import {
   applyTheme,
   syncThemeColor,
 } from './preferences.js';
-import { initializeGuides } from './guides.js';
 import { initializeActionTooltips } from './action-tooltips.js';
 import { initializeAppearanceControls } from './appearance-controls.js';
 import { initializeStaticIcons } from './icons.js';
+import { initializeProductSigns } from './product-sign.js';
 import { formatRoute, isView } from './routes.js';
 import type { View } from './routes.js';
 import { installSections, sectionTitle, selectSection } from './sections.js';
@@ -59,6 +60,13 @@ export function arrangeShell() {
   const view = document.documentElement.dataset['screen'];
   const active = document.documentElement.dataset['session'] === 'active';
   const notices = element('global-feedback', HTMLDivElement);
+  // The brand's backdrop: rings around the sign-in form, slow light on the first steps, still on
+  // the working pages.
+  element('backdrop', HTMLDivElement).dataset['level'] = signIn
+    ? 'stage'
+    : view === 'onboarding'
+      ? 'calm'
+      : 'quiet';
   if (signIn) element('sign-in-feedback', HTMLDivElement).append(notices);
   else element('main', HTMLElement).prepend(notices);
   element(active ? 'preferences-private' : 'preferences-public', HTMLDivElement).append(
@@ -115,7 +123,8 @@ export function showView(
 }
 export function initializeShell() {
   initializeStaticIcons();
-  initializeGuides();
+  initializeProductSigns();
+  initializeCommandBlocks();
   initializeTooltips();
   initializeFileInputs();
   initializePasswordFields();

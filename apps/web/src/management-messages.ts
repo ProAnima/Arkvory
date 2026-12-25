@@ -9,7 +9,6 @@ export const managementEnglish = {
   repositoryModel:
     'A repository appears once access to it is granted. Renaming or deleting repositories is not available here.',
   managementAccountInfo: 'ID {id} · version {revision}',
-  repositoryOpen: 'Open files',
   repositoryStorage: 'Storage & cleanup',
   repositoryAccess: 'Manage access',
   repositoryRights: 'Your permissions',
@@ -93,7 +92,6 @@ export const managementRussian: Record<keyof typeof managementEnglish, string> =
   repositoryModel:
     'Репозиторий появляется, когда к нему выдан доступ. Переименование и удаление репозиториев здесь недоступны.',
   managementAccountInfo: 'ID {id} · версия {revision}',
-  repositoryOpen: 'Открыть файлы',
   repositoryStorage: 'Хранение и очистка',
   repositoryAccess: 'Управление доступом',
   repositoryRights: 'Ваши права',

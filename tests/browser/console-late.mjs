@@ -202,7 +202,7 @@ async function runningUpload(browser, { origin, editor, names }) {
   const letGo = await console_.hold(`PUT ${releases}/uploads/*`);
   await console_.after(() => upload('epsilon.txt'));
   const chosen = await console_.after(() =>
-    press(page.locator('[data-repository-id=nightly] button[data-i18n=repositoryOpen]')),
+    press(page.locator('[data-repository-id=nightly] [data-open=files]')),
   );
   assert.deepEqual(requests(chosen), []);
   assert.equal(await value(page, 'repository'), 'releases');

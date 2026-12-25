@@ -41,7 +41,7 @@ Sie sehen nur die Repositorys, in denen Ihre Anmeldedaten ein Recht haben. Ein R
 
 Öffnen Sie in der Konsole [[ui:repositories]]. Jede Karte zeigt den Repository-Namen und unter [[ui:repositoryRights]] die Aktionen, die Sie dort besitzen. Die Schaltflächen sind:
 
-- [[ui:repositoryOpen]] öffnet den Katalog des Repositorys. Sie erscheint, wenn Sie Artefakte auflisten dürfen.
+- Der Name des Repositorys öffnet seine Dateien, wenn Sie Artefakte auflisten dürfen.
 - [[ui:repositoryStorage]] öffnet unter der Liste die Speichereinstellungen des Repositorys. Sie erscheint, wenn Sie die Speicherrichtlinie oder die Diagnose lesen dürfen.
 - [[ui:repositoryAccess]] führt zur Benutzer- und Dienstverwaltung. Sie erscheint für Administratoren und Dienstadministratoren.
 
@@ -71,7 +71,7 @@ Eine Karte ist `id`, `formats` (immer `upack` und `assets`) und `permissions`. S
 
 ## Ein Repository in der Konsole auswählen {#choose}
 
-Die Liste [[ui:repository]] neben den Tabs enthält die Repositorys, die Sie lesen dürfen. Nach der Anmeldung öffnet die Konsole `releases`, wenn Sie es lesen können, und andernfalls das erste Repository, das Sie lesen können. Um in einem anderen zu arbeiten, wählen Sie es aus der Liste: Dateien, Pakete, Verlauf und Uploads verwenden dann dieses Repository, und die geöffnete Seite zeigt es sofort. [[ui:repositoryOpen]] auf einer Karte tut dasselbe und öffnet die Dateien.
+Die Liste [[ui:repository]] neben den Tabs enthält die Repositorys, die Sie lesen dürfen. Nach der Anmeldung öffnet die Konsole `releases`, wenn Sie es lesen können, und andernfalls das erste Repository, das Sie lesen können. Um in einem anderen zu arbeiten, wählen Sie es aus der Liste: Dateien, Pakete, Verlauf und Uploads verwenden dann dieses Repository, und die geöffnete Seite zeigt es sofort. Der Name eines Repositorys in [[ui:repositories]] tut dasselbe und öffnet die Dateien.
 
 Die Adresse eines Artefakts in der Konsole enthält sein Repository: `#/artifact/<repository>/<id>`. Ein Link zu einem Artefakt in einem Repository, das Sie nicht lesen können, zeigt eine Meldung und den Katalog.
 

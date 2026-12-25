@@ -66,22 +66,28 @@ export const TOURS = {
       title: 'tourPackagesGroup',
       body: 'tourPackagesGroupText',
     },
-    { target: '#package-clear', title: 'tourPackagesClear', body: 'tourPackagesClearText' },
+    {
+      // The button is there once a filter is set.
+      target: '#package-clear',
+      fallback: '#package-filters-toggle',
+      title: 'tourPackagesClear',
+      body: 'tourPackagesClearText',
+    },
     {
       target: '#package-rows tr',
-      fallback: '#package-status',
+      fallback: '#packages-empty',
       title: 'tourPackagesList',
       body: 'tourPackagesListText',
     },
     {
       target: '#package-rows td:last-child',
-      fallback: '#package-status',
+      fallback: '#packages-empty',
       title: 'tourCatalogActions',
       body: 'tourCatalogActionsText',
     },
     {
       target: '#package-pager',
-      fallback: '#package-status',
+      fallback: '#packages-empty',
       title: 'tourPackagesPages',
       body: 'tourPackagesPagesText',
     },
@@ -132,10 +138,16 @@ export const TOURS = {
     { target: '.queue-settings', title: 'tourDownloadsLimits', body: 'tourDownloadsLimitsText' },
     {
       target: '#downloads-restore',
+      fallback: '#download-table',
       title: 'tourDownloadsRestore',
       body: 'tourDownloadsRestoreText',
     },
-    { target: '#downloads-pause', title: 'tourDownloadsPause', body: 'tourDownloadsPauseText' },
+    {
+      target: '#downloads-pause',
+      fallback: '#download-empty',
+      title: 'tourDownloadsPause',
+      body: 'tourDownloadsPauseText',
+    },
     {
       target: '#download-table',
       fallback: '#download-empty',

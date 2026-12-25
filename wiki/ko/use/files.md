@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## 리비전과 기록 {#history}
 
-콘솔에서 [[ui:history]]을 열고 [[ui:assetPath]]에서 제안된 경로를 선택하거나 직접 입력한 뒤 [[ui:historyLoad]]를 선택하세요. 표에는 [[ui:revision]], 시각([[ui:date]]), 작성자([[ui:actor]])와, 복원된 리비전의 경우 그 원본 리비전([[ui:source]])이 표시됩니다. 최신이 먼저입니다. [[ui:historyMore]]은 오래된 항목을 한 번에 50개씩 불러옵니다. 행의 [[ui:open]]는 해당 리비전의 아티팩트를 열며, 여기서 원본 콘텐츠를 다운로드할 수 있습니다.
+콘솔에서 [[ui:history]]을 열고 목록에서 파일을 선택하거나, [[ui:assetPath]]에 경로를 입력한 뒤 [[ui:historyLoad]]를 선택하세요. 표에는 [[ui:revision]], 시각([[ui:date]]), 작성자([[ui:actor]])와, 복원된 리비전의 경우 그 원본 리비전([[ui:source]])이 표시됩니다. 최신이 먼저입니다. [[ui:historyMore]]은 오래된 항목을 한 번에 50개씩 불러옵니다. 행의 [[ui:open]]는 해당 리비전의 아티팩트를 열며, 여기서 원본 콘텐츠를 다운로드할 수 있습니다.
 
 API에서는 `getAssetHistory`(`…/asset/history?path=&before=`)가 페이지를 최신순으로 반환하며, `before`는 이전 페이지의 마지막 리비전입니다. `getAssetRevision`(`…/asset/revision?path=&revision=`)은 리비전 하나를 반환합니다. 기록이 이 정보를 남기기 전에 작성된 리비전은 작성자와 시각이 비어 있습니다. 읽기에는 `asset.read`가 필요합니다.
 

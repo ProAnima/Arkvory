@@ -3,6 +3,7 @@ import type { BrowserDownloadStorage } from './download-storage.js';
 import { element } from './dom.js';
 import { message } from './i18n.js';
 import { showFailure } from './feedback.js';
+import { fileIcon, tile } from './file-kind.js';
 import { clearReference } from './error-reference.js';
 import type { MessageKey } from './messages.js';
 export interface DownloadFile {
@@ -69,11 +70,14 @@ export class DownloadView {
       const next = row.isConnected
         ? row.querySelector<HTMLButtonElement>('button:not(:disabled)')
         : null;
-      (
-        next ??
-        element(this.queue.paused ? 'downloads-resume' : 'downloads-pause', HTMLButtonElement)
-      ).focus({ preventScroll: true });
+      (next ?? this.nextControl()).focus({ preventScroll: true });
     }
+  }
+  /** Where the focus goes from a button that is gone: the toolbar, or the way out of an empty queue. */
+  private nextControl() {
+    if (!this.queue.paused && !this.queue.snapshot.length)
+      return element('downloads-back', HTMLButtonElement);
+    return element(this.queue.paused ? 'downloads-resume' : 'downloads-pause', HTMLButtonElement);
   }
   private renderRows(snapshots: readonly DownloadSnapshot[]) {
     const present = new Set(snapshots.map((item) => item.id));
@@ -94,7 +98,12 @@ export class DownloadView {
           actions = document.createElement('td');
         // The state text keeps a sibling for the request reference of a failure.
         stateCell.append(state);
-        name.textContent = this.files.get(item.id)?.name ?? item.id;
+        const title = document.createElement('span');
+        title.textContent = this.files.get(item.id)?.name ?? item.id;
+        const main = document.createElement('div');
+        main.className = 'with-tile';
+        main.append(tile(fileIcon(title.textContent)), title);
+        name.append(main);
         const pause = this.button('pause', () => {
           this.queue.pause(item.id);
         });
@@ -169,18 +178,21 @@ export class DownloadView {
       control.hidden = control.disabled;
     }
     element('download-summary', HTMLElement).hidden = snapshots.length === 0;
-    element('downloads-pause', HTMLButtonElement).hidden = this.queue.paused;
+    // Nothing to pause yet: an empty queue is held from its settings.
+    element('downloads-hold', HTMLButtonElement).hidden = this.queue.paused || snapshots.length > 0;
+    element('downloads-pause', HTMLButtonElement).hidden = this.queue.paused || !snapshots.length;
     element('downloads-resume', HTMLButtonElement).hidden =
       !this.queue.paused && !hasState('paused', 'pausing');
     if (
       focused instanceof HTMLButtonElement &&
-      focused.closest('.download-toolbar') &&
-      focused.hidden
+      focused.closest('.download-toolbar, .queue-settings, #download-empty') &&
+      !focused.checkVisibility()
     ) {
-      // A completed action may disappear; keep keyboard users in the same toolbar.
-      element(this.queue.paused ? 'downloads-resume' : 'downloads-pause', HTMLButtonElement).focus({
-        preventScroll: true,
-      });
+      // A completed action may disappear; keep keyboard users in the same place.
+      const back = focused.closest('#download-empty')
+        ? this.rows.querySelector<HTMLButtonElement>('button:not(:disabled)')
+        : null;
+      (back ?? this.nextControl()).focus({ preventScroll: true });
     }
     message(element('download-summary', HTMLElement), 'downloadSummary', {
       active: snapshots.filter((item) =>

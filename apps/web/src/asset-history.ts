@@ -39,6 +39,7 @@ function restoreButton(
   actions: HistoryActions,
 ) {
   const restore = document.createElement('button');
+  restore.className = 'secondary small';
   message(restore, 'restore', { revision: item.revision });
   restore.disabled = item.revision === snapshot.revision;
   restore.onclick = () => {
@@ -60,14 +61,17 @@ function historyRow(item: AssetRevisionResponse, snapshot: HistoryView, actions:
       else dateMessage(node, item.createdAt);
     }),
     text('actor', item.actor),
-    text('source', item.sourceRevision),
+    // Most versions were not restored from another one: their cell stays empty.
+    item.sourceRevision === null
+      ? document.createElement('td')
+      : text('source', item.sourceRevision),
   );
   const cell = document.createElement('td');
   const buttons = document.createElement('div');
   buttons.className = 'download-actions';
   const select = document.createElement('button');
   message(select, 'open');
-  select.className = 'secondary';
+  select.className = 'secondary small';
   select.onclick = () => {
     actions.run(() =>
       actions.open(snapshot.repository, item.artifactId, item.path.split('/').at(-1) ?? item.path),
@@ -137,6 +141,7 @@ export function installAssetHistory(
   const more = element('history-more', HTMLButtonElement);
   const status = element('history-status', HTMLOutputElement);
   const table = element('history-table', HTMLElement);
+  const start = element('history-start', HTMLElement);
   const state: HistoryState = { pending: undefined, view: undefined };
   const reset = () => {
     state.pending?.abort();
@@ -144,6 +149,7 @@ export function installAssetHistory(
     state.view = undefined;
     rows.replaceChildren();
     table.hidden = true;
+    start.hidden = false;
     more.hidden = true;
     feedback(status, 'historyEmpty');
   };
@@ -161,6 +167,7 @@ export function installAssetHistory(
     const controller = new AbortController();
     state.pending = controller;
     more.disabled = true;
+    start.hidden = true;
     const repo = repository.value,
       assetPath = path.value;
     try {
@@ -190,6 +197,7 @@ export function installAssetHistory(
     } finally {
       if (state.pending === controller) {
         state.pending = undefined;
+        start.hidden = !table.hidden;
         more.disabled = false;
         more.hidden = state.view?.next === undefined || state.view.next === null;
       }

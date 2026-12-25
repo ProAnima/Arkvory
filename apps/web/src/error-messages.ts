@@ -54,7 +54,7 @@ export const errorEnglish = {
   errorIdempotency:
     'This duplicate protection key was already used for another file. Start a new upload to get a new key.',
   errorAlreadyExists: 'An item with this name already exists. Choose another name.',
-  errorStageLimit: 'This artifact already has the maximum number of stages. Remove one first.',
+  errorStageLimit: 'This file already has the maximum number of stages. Remove one first.',
   errorStorageQuota:
     'The repository quota is used up. Delete old builds or ask an administrator to raise it.',
   errorStorageFull: 'The server disk is full. Contact the administrator.',
@@ -141,7 +141,7 @@ export const errorRussian: Record<keyof typeof errorEnglish, string> = {
   errorIdempotency:
     'Этот ключ защиты от повторов уже использован для другого файла. Начните новую загрузку с новым ключом.',
   errorAlreadyExists: 'Объект с таким именем уже существует. Выберите другое имя.',
-  errorStageLimit: 'У артефакта уже максимальное число стадий. Сначала удалите одну из них.',
+  errorStageLimit: 'У файла уже максимальное число стадий. Сначала удалите одну из них.',
   errorStorageQuota:
     'Квота репозитория исчерпана. Удалите старые сборки или попросите администратора увеличить квоту.',
   errorStorageFull: 'Диск сервера заполнен. Обратитесь к администратору.',

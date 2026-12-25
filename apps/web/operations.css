@@ -53,19 +53,15 @@
 .cluster-table td[data-state='off'] {
   color: var(--color-error);
 }
-.mirrors-table td,
-.cluster-table td,
-.modules-table td,
-.capacity-table td {
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
 /* The guide belongs to the empty state while there is no mirror to show. */
 #mirrors-empty:not([hidden]) ~ .page-guide {
   text-align: center;
 }
 .mirrors-table td:first-child > button {
   white-space: nowrap;
+}
+.mirrors-table td:nth-child(2) {
+  min-width: var(--fact-min);
 }
 /* On the Cluster page itself the banner needs no way to it. */
 body:has(#cluster-panel:not([hidden])) #replication-open {
@@ -85,8 +81,13 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
   margin: 0;
 }
 .fleet-table td {
-  vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+.fleet-table th {
+  white-space: normal;
+}
+.fleet-table :is(th, td):nth-child(2) {
+  min-width: var(--fact-min);
 }
 .fleet-table td:last-child .button-row {
   flex-wrap: nowrap;
@@ -99,6 +100,7 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 }
 .fleet-url {
   font-family: var(--font-mono);
+  overflow-wrap: anywhere;
 }
 .fleet-badge[data-state='ok'] {
   color: var(--color-success);
@@ -113,6 +115,20 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
   [data-state='refused']
 ) {
   color: var(--color-error);
+}
+/* The two halves of pairing stand side by side: there the code is made, here it is entered. */
+.fleet-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pair-width)), 1fr));
+  gap: var(--section-gap);
+  align-items: start;
+}
+.fleet-pair > .card > * + * {
+  margin-top: var(--space-4);
+}
+/* The empty page says the same in its own words. */
+.fleet-head:has(~ #fleet-empty:not([hidden])) {
+  display: none;
 }
 .fleet-add {
   display: grid;
@@ -162,27 +178,11 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 }
 
 /* The fleet at a glance (ADR 0077, stage F4): alerts by severity, the map of who feeds whom. */
-.fleet-alerts {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 .fleet-alerts > li {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding-inline-start: var(--space-3);
-  border-inline-start: var(--border-width) solid var(--color-border);
-  overflow-wrap: anywhere;
-}
-.fleet-alerts > li[data-severity='critical'] {
-  border-inline-start-color: var(--color-error);
-}
-.fleet-alerts > li[data-severity='warning'] {
-  border-inline-start-color: var(--color-warning);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
 }
 .fleet-alerts > li[data-severity='critical'] > .badge {
   color: var(--color-error);
@@ -190,7 +190,9 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 .fleet-alerts > li[data-severity='warning'] > .badge {
   color: var(--color-warning);
 }
+/* The map reads from the source to its copies, left to right, in every language. */
 .fleet-map-frame {
+  direction: ltr;
   overflow: auto;
   max-height: var(--fleet-map-height);
   border: var(--border-width) solid var(--color-border);
@@ -204,6 +206,9 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 .fleet-map {
   display: block;
   font-size: var(--text-sm);
+}
+.fleet-map text {
+  stroke: none;
 }
 .fleet-map-node rect {
   rx: var(--fleet-map-radius);
@@ -242,6 +247,9 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
   stroke: var(--color-error);
 }
 .fleet-map-link text {
+  stroke: var(--color-bg);
+  stroke-width: var(--space-1);
+  paint-order: stroke;
   fill: var(--color-muted);
 }
 .fleet-map-arrowhead {

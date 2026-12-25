@@ -78,7 +78,7 @@ A página [[ui:packages]] lista as versões UPack registradas. Informe o [[ui:pa
 
 ### Histórico de arquivos {#file-history}
 
-Um caminho de arquivo, como `builds/game/1.4/GameSetup.exe`, pode apontar para conteúdo novo muitas vezes. Cada alteração é uma nova versão. Em [[ui:history]], escolha um caminho da lista ou digite-o e selecione [[ui:historyLoad]]. Você vê cada versão com o autor e o horário. Você pode abrir qualquer versão para baixar o conteúdo original dela. Restaurar uma versão antiga cria uma nova versão; nada é excluído. Consulte [Arquivos e caminhos](../use/files).
+Um caminho de arquivo, como `builds/game/1.4/GameSetup.exe`, pode apontar para conteúdo novo muitas vezes. Cada alteração é uma nova versão. Em [[ui:history]], selecione um arquivo da lista, ou digite o caminho dele e selecione [[ui:historyLoad]]. Você vê cada versão com o autor e o horário. Você pode abrir qualquer versão para baixar o conteúdo original dela. Restaurar uma versão antiga cria uma nova versão; nada é excluído. Consulte [Arquivos e caminhos](../use/files).
 
 ### Detalhes do artefato {#artifact-details}
 
@@ -95,7 +95,7 @@ A página de um arquivo começa com o nome dele e os botões [[ui:download]] e [
 
 ### Upload {#upload}
 
-Em [[ui:upload]], solte um arquivo na página ou escolha-o. O upload começa na hora: o console calcula o SHA-256 do arquivo e depois o envia em partes. Um arquivo UPack é registrado automaticamente como pacote. Os arquivos concluídos aparecem na lista abaixo; selecione um nome para abrir o arquivo. Você pode escolher vários arquivos de uma vez: eles são enviados um após o outro.
+Em [[ui:upload]], solte um arquivo ou escolha-o. Você também pode soltá-lo em qualquer outra página do console: ele vai para o repositório escolhido e esta página se abre sozinha. O upload começa na hora: o console calcula o SHA-256 do arquivo e depois o envia em partes. Um arquivo UPack é registrado automaticamente como pacote. Os arquivos concluídos aparecem na lista abaixo; selecione um nome para abrir o arquivo. Você pode escolher vários arquivos de uma vez: eles são enviados um após o outro. Se você só pode ler o repositório, a página informa isso e não oferece o upload. Um arquivo adicionado enquanto outro está em pausa vai primeiro; o que está em pausa espera por [[ui:uploadContinue]].
 
 [[ui:pause]] interrompe a transferência e mantém as partes já enviadas; [[ui:uploadContinue]] envia o restante. Para continuar depois, guarde o [[ui:uploadId]]: informe-o em [[ui:resumeTitle]] e, em seguida, escolha o mesmo arquivo. O navegador avisa antes de você sair da página durante um upload. Consulte [Transferências](../use/transfers).
 
@@ -104,8 +104,8 @@ Em [[ui:upload]], solte um arquivo na página ou escolha-o. O upload começa na 
 A página [[ui:downloads]] é uma fila dos arquivos que você baixa pelo console. O console verifica o SHA-256 de cada arquivo antes de salvar o arquivo final.
 
 - Os botões [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]] e [[ui:downloadsClearFinished]] controlam a fila inteira.
-- Em [[ui:downloadSettings]], você define [[ui:downloadConcurrency]] (de 1 a 8), [[ui:downloadInterval]] e [[ui:downloadWait]].
-- Depois de recarregar a página, entre novamente e selecione [[ui:downloadRestore]]. Em seguida, retome cada arquivo e escolha onde salvá-lo.
+- Em [[ui:downloadSettings]], você define [[ui:downloadConcurrency]] (de 1 a 8), [[ui:downloadInterval]] e [[ui:downloadWait]]. No mesmo lugar, [[ui:downloadsHold]] faz os novos downloads esperarem antes de haver algo na fila.
+- Depois de recarregar a página, entre novamente e abra esta página: a fila volta sozinha. Em seguida, retome cada arquivo e escolha onde salvá-lo.
 
 Downloads grandes exigem o Chrome ou o Edge em um endereço seguro (HTTPS ou o computador local). Os dados temporários ficam no armazenamento privado do navegador.
 
@@ -119,7 +119,7 @@ Um repositório não tem uma etapa de criação separada: ele passa a existir as
 
 ### Repositórios {#repositories}
 
-A página [[ui:repositories]] mostra os repositórios que você pode ver, com [[ui:repositoryRights]]. Cada cartão tem [[ui:repositoryOpen]], [[ui:repositoryStorage]] (cota, limpeza automática e limpeza física, abaixo da lista; exige uma chave de serviço com as ações `storage.read` ou `storage.manage`) e, para os administradores, [[ui:repositoryAccess]]. Um repositório espelhado mostra o selo [[ui:mirrorBadge]]. Consulte [Repositórios](../use/repositories) e [Armazenamento](../operate/storage).
+A página [[ui:repositories]] mostra os repositórios que você pode ver, com [[ui:repositoryRights]]. O nome de um repositório abre seus arquivos. Cada linha tem [[ui:repositoryStorage]] (cota, limpeza automática e limpeza física, abaixo da lista; exige uma chave de serviço com as ações `storage.read` ou `storage.manage`) e, para os administradores, [[ui:repositoryAccess]]. Um repositório espelhado mostra o selo [[ui:mirrorBadge]]. Consulte [Repositórios](../use/repositories) e [Armazenamento](../operate/storage).
 
 ### Chaves de serviço {#service-access}
 
@@ -137,7 +137,7 @@ A página [[ui:backups]] informa primeiro se os backups estão em ordem e depois
 
 ### Primeiros passos e referência da API {#getting-started-and-api-reference}
 
-A página [[ui:navStart]] mostra os primeiros passos para um servidor novo. A página [[ui:help]] lista comandos de exemplo. O botão [[ui:helpLoad]] mostra as operações da API que sua conta ou chave atual pode chamar; uma busca na lista já as carrega automaticamente.
+A página [[ui:navStart]] mostra os primeiros passos para um servidor novo. A página [[ui:help]] lista comandos de exemplo. Abaixo estão, em grupos, as operações da API que sua conta ou chave atual pode chamar; [[ui:helpLoad]] lê a lista de novo.
 
 ## Feedback {#feedback}
 

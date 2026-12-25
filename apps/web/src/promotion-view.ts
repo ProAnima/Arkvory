@@ -1,6 +1,8 @@
 import type { PromotionEventResponse, StageResponse } from '@proanima/arkvory-contracts';
 import { dateMessage, message, t } from './i18n.js';
+import { icon } from './icons.js';
 import type { MessageKey } from './messages.js';
+import { stageTag } from './tags.js';
 
 const eventKeys: Record<string, MessageKey> = {
   'stage.added': 'eventStageAdded',
@@ -17,21 +19,19 @@ export function stageChip(
   remove: (entry: StageResponse) => void,
 ): HTMLLIElement {
   const item = document.createElement('li');
-  item.className = 'stage-chip';
-  const name = document.createElement('span');
-  name.textContent = entry.stage;
+  const chip = stageTag(entry.stage);
   if (entry.comment) item.title = entry.comment;
-  item.append(name);
+  item.append(chip);
   if (removable) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'ghost small stage-remove';
-    button.textContent = '×';
+    button.className = 'pa-tag-x';
+    button.append(icon('close'));
     button.setAttribute('aria-label', t('stageRemove', { stage: entry.stage }));
     button.onclick = () => {
       remove(entry);
     };
-    item.append(button);
+    chip.append(button);
   }
   return item;
 }

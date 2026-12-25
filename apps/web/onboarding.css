@@ -145,5 +145,5 @@
   font-size: var(--text-base);
 }
 .pro-card > .hint {
-  flex: 1 1 var(--fact-min);
+  flex: 1 1 var(--empty-copy-width);
 }

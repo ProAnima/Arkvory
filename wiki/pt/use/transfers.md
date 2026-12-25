@@ -139,19 +139,20 @@ A fila precisa de Chrome ou Edge em HTTPS ou no computador local, pois grava arq
 
 Os estados são [[ui:downloadQueued]], [[ui:downloadRunning]], [[ui:downloadRetrying]], [[ui:downloadPaused]], [[ui:downloadSaving]], [[ui:downloadCompleted]], [[ui:downloadFailed]] e [[ui:downloadCancelled]]. Os botões são:
 
-| Botão                                          | Efeito                                                              |
-| ---------------------------------------------- | ------------------------------------------------------------------- |
-| [[ui:downloadResume]]                          | Continua um download pausado ou malsucedido a partir da parte salva |
-| [[ui:downloadCancel]]                          | Cancela um download e exclui sua cópia temporária                   |
-| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Pausa e libera toda a fila                                          |
-| [[ui:downloadsClearWaiting]]                   | Cancela os downloads em espera                                      |
-| [[ui:downloadsCancel]]                         | Cancela todos os downloads                                          |
-| [[ui:downloadsClearFinished]]                  | Remove linhas concluídas para liberar espaço (a fila comporta 64)   |
-| [[ui:downloadRestore]]                         | Após recarregar a página, recupera os downloads incompletos         |
+| Botão                                          | Efeito                                                                                    |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [[ui:downloadResume]]                          | Continua um download pausado ou malsucedido a partir da parte salva                       |
+| [[ui:downloadCancel]]                          | Cancela um download e exclui sua cópia temporária                                         |
+| [[ui:downloadsPause]] / [[ui:downloadsResume]] | Pausa e libera toda a fila                                                                |
+| [[ui:downloadsClearWaiting]]                   | Cancela os downloads em espera                                                            |
+| [[ui:downloadsCancel]]                         | Cancela todos os downloads                                                                |
+| [[ui:downloadsClearFinished]]                  | Remove linhas concluídas para liberar espaço (a fila comporta 64)                         |
+| [[ui:downloadsHold]]                           | Fazer os novos downloads esperarem enquanto a fila está vazia, em [[ui:downloadSettings]] |
+| [[ui:downloadRestore]]                         | Procurar os downloads incompletos desta aba quando a fila está vazia                      |
 
 [[ui:downloadSettings]] tem [[ui:downloadConcurrency]] (1 a 8, padrão 2), [[ui:downloadInterval]] (0 a 60 000 ms, padrão 250) e [[ui:downloadWait]] (1 a 1800 segundos, padrão 300). Selecione [[ui:downloadApply]] para aplicá-los. Eles não aumentam os limites do servidor.
 
-Após recarregar ou fechar a aba, entre novamente no mesmo servidor com a mesma conta, abra [[ui:downloads]] e selecione [[ui:downloadRestore]]. Os downloads recuperados ficam pausados. Selecione [[ui:downloadResume]] em cada um e escolha novamente o arquivo de destino. O navegador precisa de espaço livre para a cópia temporária.
+Após recarregar, ou ao reabrir uma aba fechada, entre novamente no mesmo servidor com a mesma conta e abra [[ui:downloads]]: a fila volta sozinha. Os downloads recuperados ficam pausados. Selecione [[ui:downloadResume]] em cada um e escolha novamente o arquivo de destino. O navegador precisa de espaço livre para a cópia temporária.
 
 ### Com arkvoryctl {#download-cli}
 
