@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { PostgresCatalog } from '@proanima/arkvory-infrastructure';
 import { createServer } from '../../apps/api/dist/index.js';
 import { setup } from './fixture.mjs';
@@ -71,4 +72,32 @@ test('console directory belongs to explicit server configuration and does not re
   assert.equal(response.statusCode, 200, response.body);
   assert.match(response.body, /Configured console/);
   assert.equal(response.headers['x-content-type-options'], 'nosniff');
+
+  // The browser keeps the file, asks whether it is the same one, and gets it packed.
+  assert.equal(response.headers['cache-control'], 'no-cache');
+  assert.equal(response.headers['content-encoding'], undefined, 'nobody asked for a packing');
+  const page = (headers) => f.app.inject({ url: '/console/', headers });
+  const { etag } = response.headers;
+  for (const [accepted, packing, unpack] of [
+    ['gzip, deflate, br', 'br', brotliDecompressSync],
+    ['gzip, br;q=0', 'gzip', gunzipSync],
+  ]) {
+    const packed = await page({ 'accept-encoding': accepted });
+    assert.equal(packed.headers['content-encoding'], packing);
+    assert.equal(packed.headers.vary, 'Accept-Encoding');
+    assert.equal(packed.headers.etag, etag);
+    assert.match(packed.headers['content-security-policy'], /default-src 'none'/);
+    assert.equal(unpack(packed.rawPayload).toString(), response.body);
+  }
+  const same = await page({ 'if-none-match': `"another", ${etag}`, 'accept-encoding': 'br' });
+  assert.equal(same.statusCode, 304);
+  assert.equal(same.rawPayload.length, 0);
+  await writeFile(
+    join(directory, 'index.html'),
+    '<!doctype html><title>Console after an update</title>',
+  );
+  const updated = await page({ 'if-none-match': etag });
+  assert.equal(updated.statusCode, 200);
+  assert.match(updated.body, /Console after an update/);
+  assert.notEqual(updated.headers.etag, etag);
 });

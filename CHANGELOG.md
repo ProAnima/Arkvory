@@ -23,6 +23,7 @@ Entries for the next release, copied into its GitHub release notes when it is pu
 
 - Console: quick search (Ctrl+K, or Cmd+K on a Mac) opens a page, runs an action or finds a file by name.
 - Console: drop a file anywhere in the window to upload it to the chosen repository. While it is over the window, the console says where it goes.
+- Console: it opens faster. The server sends its files packed, 0.7 MB instead of 2.2 MB, and a reload of the page downloads only what changed.
 - Console: a file added while another upload is paused goes first. Before, it took the place of the paused one and failed.
 - Console: each block of commands has a button that copies it.
 
