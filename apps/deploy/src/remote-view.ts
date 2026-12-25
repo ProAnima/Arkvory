@@ -1,3 +1,4 @@
+import { productMark } from './product-mark.js';
 import type { RemoteState } from './remote-workflow.js';
 export type WizardLanguage = 'ru' | 'en';
 const copy = {
@@ -222,7 +223,7 @@ export function wizardView(
       'reset',
       `<button class="secondary">${state.phase === 'closed' || state.phase === 'failed' ? t.retry : t.cancel}</button>`,
     );
-  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arkvory · Remote Setup</title><link rel="stylesheet" href="/style.css"></head><body><header><a href="/?lang=${language}" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="accent" x2="1" y2="1"><stop stop-color="#8ab8ff"/><stop offset="1" stop-color="#68def1"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#accent)"/><path fill="#102237" fill-rule="evenodd" d="M11 50L25 15L39 15L53 50L42 50L38 40L26 40L22 50ZM29 31L35 31L32 23Z"/><rect x="38" y="37" width="24" height="23" rx="7" fill="#102237"/><path d="M44 48h12m-4-4 4 4-4 4" fill="none" stroke="#68def1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Arkvory<span>REMOTE SETUP</span></a><nav><a href="/?lang=ru" lang="ru">Русский</a><a href="/?lang=en" lang="en">English</a></nav></header><main><p class="eyebrow">PROANIMA STUDIO</p><h1>${t.title}</h1><p class="intro">${t.intro}</p><section>${error ? `<p role="alert" class="note">${t.error}</p>` : ''}${body}</section></main><footer>© 2026 ProAnima Studio</footer></body></html>`;
+  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arkvory · Remote Setup</title><link rel="stylesheet" href="/style.css"></head><body><header><a href="/?lang=${language}" class="brand">${productMark} Arkvory<span>REMOTE SETUP</span></a><nav><a href="/?lang=ru" lang="ru">Русский</a><a href="/?lang=en" lang="en">English</a></nav></header><main><p class="eyebrow">PROANIMA STUDIO</p><h1>${t.title}</h1><p class="intro">${t.intro}</p><section>${error ? `<p role="alert" class="note">${t.error}</p>` : ''}${body}</section></main><footer>© 2026 ProAnima Studio</footer></body></html>`;
 }
 export const wizardStyle = `:root{color-scheme:light dark;--bg:#0e1426;--panel:#171f35;--fg:#f0f4ff;--muted:#abb9d2;--line:#637493;--accent:#68def1;--button-text:#102237;--radius:18px;--control-radius:10px;--space:24px;--max-width:880px;--font:system-ui,sans-serif;--shadow:0 18px 80px #0002}
 @media(prefers-color-scheme:light){:root{--bg:#f3f6fc;--panel:#fff;--fg:#17233b;--muted:#53627a;--line:#7f8fa8;--accent:#215bcc;--button-text:#fff}}

@@ -14,8 +14,8 @@ main_exe = "arkvory-remote.exe"
 dir_name = "Arkvory CLI"
 choose_dir = true
 languages = ["ru", "en", "de", "fr", "es", "pt-BR", "zh-Hans", "ja", "ko", "hi", "ar"]
-icon = "../../branding/icons/arkvory-cli.ico"
-tile = "../../branding/icons/arkvory-cli.png"
+icon = "../../branding/icons/arkvory.ico"
+tile = "../../branding/icons/arkvory.png"
 # Every step's command line and output.
 log = '{temp}\arkvory-cli-setup.log'
 

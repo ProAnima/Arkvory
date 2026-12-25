@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 
 // The mark is drawn in ProAnima Brand only (ADR 0107): scripts/brand-sync.mjs takes it.
-test('the mark of the README, packages, installers and site is the one of the console', async () => {
+test('every copy of the mark is the one of the console', async () => {
   const record = await readJson('branding/icons/BRAND.json');
   const console = await readJson('apps/web/brand/BRAND.json');
   assert.equal(record.product, 'arkvory');
@@ -30,11 +30,29 @@ test('the mark of the README, packages, installers and site is the one of the co
       await readFile(taken, 'utf8'),
       `wiki/public/${site} differs from ${taken}`,
     );
+  const page = await readFile('apps/deploy/src/product-mark.ts', 'utf8');
+  const small = await readFile('apps/web/brand/arkvory.svg', 'utf8');
+  assert.ok(page.includes(`'${small.trim().replace(/\n\s*/g, '')}'`), 'product-mark.ts differs');
+  assert.match(await readFile('apps/deploy/src/remote-view.ts', 'utf8'), /\$\{productMark\}/);
 });
 
-test('launcher icons include bounded PNG frames for every supported Windows size', async () => {
-  for (const name of ['arkvory', 'arkvory-cli', 'arkvory-remote']) {
-    const icon = await readFile(`branding/icons/${name}.ico`);
+test('every program of the product has the mark of the product', async () => {
+  for (const readme of ['README.md', 'README.ru.md'])
+    assert.match(await readFile(readme, 'utf8'), /<img src="branding\/icons\/arkvory\.svg"/);
+  for (const manifest of ['deploy/native/setup.toml', 'deploy/client/setup.toml']) {
+    const text = await readFile(manifest, 'utf8');
+    assert.match(text, /^icon = "\.\.\/\.\.\/branding\/icons\/arkvory\.ico"$/m, manifest);
+    assert.match(text, /^tile = "\.\.\/\.\.\/branding\/icons\/arkvory\.png"$/m, manifest);
+  }
+  const launcher = await readFile('deploy/launcher/build.rs', 'utf8');
+  assert.deepEqual(launcher.match(/[\w-]+\.ico\b/g), ['arkvory.ico']);
+  for (const script of ['scripts/package-native-linux.mjs', 'scripts/package-client.mjs'])
+    assert.match(await readFile(script, 'utf8'), /^ {4}'branding\/icons\/arkvory\.svg',$/m, script);
+});
+
+test('the icon includes bounded PNG frames for every supported Windows size', async () => {
+  for (const path of ['branding/icons/arkvory.ico', 'apps/web/brand/arkvory.ico']) {
+    const icon = await readFile(path);
     assert.equal(icon.readUInt16LE(0), 0);
     assert.equal(icon.readUInt16LE(2), 1);
     const count = icon.readUInt16LE(4),
@@ -51,7 +69,7 @@ test('launcher icons include bounded PNG frames for every supported Windows size
       assert.equal(icon.readUInt32BE(offset + 20), size);
     }
     for (const size of [16, 24, 32, 48, 64, 128, 256])
-      assert.ok(sizes.includes(size), `${name}.ico has no ${size} px frame`);
+      assert.ok(sizes.includes(size), `${path} has no ${size} px frame`);
   }
   const html = await readFile('apps/web/index.html', 'utf8');
   assert.match(html, /class="brand-mark"[\s\S]*?src="\/console\/arkvory.svg"/);

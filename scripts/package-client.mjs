@@ -58,8 +58,9 @@ export async function linuxClient(source, stage, output, release) {
   await copyFile('deploy/client/arkvoryctl', join(tree, 'usr/bin/arkvoryctl'));
   await chmod(join(tree, 'usr/bin/arkvoryctl'), 0o755);
   await mkdir(join(tree, 'usr/share/icons/hicolor/scalable/apps'), { recursive: true });
+  // The product's mark under this package's own name: the server package installs arkvory.svg.
   await copyFile(
-    'branding/icons/arkvory-remote.svg',
+    'branding/icons/arkvory.svg',
     join(tree, 'usr/share/icons/hicolor/scalable/apps/arkvory-remote.svg'),
   );
   await mkdir(join(tree, 'DEBIAN'));

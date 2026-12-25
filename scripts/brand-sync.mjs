@@ -1,7 +1,8 @@
 // Takes this repository's files from ProAnima Brand (the single source of colours, fonts, interface
 // icons, component styles and the product mark): the console's into apps/web/brand, the mark of the
 // README, packages and installers into branding/icons, the mark of the documentation site into
-// wiki/public. The first two folders record the brand version and SHA-256 in their BRAND.json.
+// wiki/public, the mark of the Remote Setup page into apps/deploy/src/product-mark.ts. The first two
+// folders record the brand version and SHA-256 in their BRAND.json.
 // tests/web-brand.test.mjs and tests/branding.test.mjs fail when a taken file was edited here
 // instead of in the brand.
 //
@@ -87,4 +88,15 @@ for (const [folder, files] of Object.entries(folders)) {
 }
 await take(site, 'wiki/public');
 count += site.length;
+
+// Remote Setup is one bundled file without assets beside it, so its page carries the mark in the code.
+const mark = (await readFile('apps/web/brand/arkvory.svg', 'utf8')).trim().replace(/\n\s*/g, '');
+if (/['\\]/.test(mark)) throw new Error('the mark needs escaping in product-mark.ts');
+await writeFile(
+  'apps/deploy/src/product-mark.ts',
+  `// Written by scripts/brand-sync.mjs from ProAnima Brand; never edited here (ADR 0107).
+export const productMark =
+  '${mark}';
+`,
+);
 console.log(`ProAnima Brand ${version} (${commit.slice(0, 7)}): ${count} files`);

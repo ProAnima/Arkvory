@@ -9,9 +9,9 @@ fn main() {
     println!("cargo:rerun-if-env-changed=ARKVORY_LAUNCHER_VERSION");
     println!("cargo:rerun-if-env-changed=ARKVORY_LAUNCHER_YEAR");
     let mode = std::env::var("ARKVORY_LAUNCHER").unwrap_or_else(|_| "console".into());
-    let (icon, description) = match mode.as_str() {
-        "console" => ("arkvory.ico", "Arkvory"),
-        "remote" => ("arkvory-remote.ico", "Arkvory Remote Setup"),
+    let description = match mode.as_str() {
+        "console" => "Arkvory",
+        "remote" => "Arkvory Remote Setup",
         other => panic!("ARKVORY_LAUNCHER={other}: console or remote"),
     };
     println!("cargo:rustc-env=ARKVORY_LAUNCHER_MODE={mode}");
@@ -21,7 +21,8 @@ fn main() {
         panic!("ARKVORY_LAUNCHER_VERSION {version:?} is not a version like 1.2.3");
     }
     let year = std::env::var("ARKVORY_LAUNCHER_YEAR").unwrap_or_else(|_| "2026".into());
-    let icon = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../branding/icons").join(icon);
+    // Every program of the product has the product's icon; the name tells them apart (ADR 0107).
+    let icon = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../branding/icons/arkvory.ico");
     println!("cargo:rerun-if-changed={}", icon.display());
     if std::env::var("CARGO_CFG_WINDOWS").is_ok() {
         resource(&icon, description, &version, &numbers, &year);
