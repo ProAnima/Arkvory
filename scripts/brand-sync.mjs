@@ -1,6 +1,9 @@
-// Takes the console's files from ProAnima Brand (the single source of colours, fonts, interface
-// icons, component styles and the product mark) and records their brand version and SHA-256 in apps/web/brand/BRAND.json.
-// tests/web-brand.test.mjs fails when a taken file was edited here instead of in the brand.
+// Takes this repository's files from ProAnima Brand (the single source of colours, fonts, interface
+// icons, component styles and the product mark): the console's into apps/web/brand, the mark of the
+// README, packages and installers into branding/icons, the mark of the documentation site into
+// wiki/public. The first two folders record the brand version and SHA-256 in their BRAND.json.
+// tests/web-brand.test.mjs and tests/branding.test.mjs fail when a taken file was edited here
+// instead of in the brand.
 //
 //   node scripts/brand-sync.mjs [path to proanima-brand, default ../proanima-brand]
 import { createHash } from 'node:crypto';
@@ -9,20 +12,33 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
 const source = resolve(process.argv[2] ?? '../proanima-brand');
-const target = 'apps/web/brand';
-// Brand path → path under apps/web/brand. Nothing else of the brand enters the console.
-const files = [
-  ['dist/css/proanima.css', 'proanima.css'],
-  ['dist/css/proanima-components.css', 'proanima-components.css'],
-  ['dist/web/pa-icons.js', 'pa-icons.js'],
-  ['dist/web/pa-icons.d.ts', 'pa-icons.d.ts'],
-  ['vendor/lucide/LICENSE', 'lucide/LICENSE'],
-  ['fonts/Inter-opsz-wght.ttf', 'fonts/Inter-opsz-wght.ttf'],
-  ['fonts/Sora-wght.ttf', 'fonts/Sora-wght.ttf'],
-  ['fonts/JetBrainsMono-wght.ttf', 'fonts/JetBrainsMono-wght.ttf'],
-  ['icons/products/arkvory-small.svg', 'arkvory.svg'],
-  ['icons/platform/arkvory/arkvory.ico', 'arkvory.ico'],
-  ['icons/platform/arkvory/png/arkvory-256.png', 'arkvory.png'],
+// Brand path → path under the folder. Nothing else of the brand enters the repository.
+const folders = {
+  'apps/web/brand': [
+    ['dist/css/proanima.css', 'proanima.css'],
+    ['dist/css/proanima-components.css', 'proanima-components.css'],
+    ['dist/web/pa-icons.js', 'pa-icons.js'],
+    ['dist/web/pa-icons.d.ts', 'pa-icons.d.ts'],
+    ['vendor/lucide/LICENSE', 'lucide/LICENSE'],
+    ['fonts/Inter-opsz-wght.ttf', 'fonts/Inter-opsz-wght.ttf'],
+    ['fonts/Sora-wght.ttf', 'fonts/Sora-wght.ttf'],
+    ['fonts/JetBrainsMono-wght.ttf', 'fonts/JetBrainsMono-wght.ttf'],
+    ['icons/products/arkvory-small.svg', 'arkvory.svg'],
+    ['icons/platform/arkvory/arkvory.ico', 'arkvory.ico'],
+    ['icons/platform/arkvory/png/arkvory-256.png', 'arkvory.png'],
+  ],
+  'branding/icons': [
+    ['icons/products/arkvory.svg', 'arkvory.svg'],
+    ['icons/products/arkvory-mono.svg', 'arkvory-monochrome.svg'],
+    ['icons/platform/arkvory/arkvory.ico', 'arkvory.ico'],
+    ['icons/platform/arkvory/png/arkvory-256.png', 'arkvory.png'],
+  ],
+};
+// The site publishes everything in wiki/public, so its two marks have no record there: the test
+// compares them with the recorded ones.
+const site = [
+  ['icons/products/arkvory.svg', 'arkvory.svg'],
+  ['icons/products/arkvory-small.svg', 'arkvory-small.svg'],
 ];
 
 const tokens = JSON.parse(await readFile(join(source, 'tokens/tokens.json'), 'utf8'));
@@ -35,28 +51,40 @@ const status = execFileSync('git', ['-C', source, 'status', '--porcelain'], { en
 // A brand checkout with local edits is not a release of the brand: its files have no source.
 if (status.trim() !== '') throw new Error(`${source} has uncommitted changes`);
 
-const hashes = {};
-for (const [from, to] of files) {
-  const destination = join(target, to);
-  await mkdir(dirname(destination), { recursive: true });
-  // Text is stored with LF here (.gitattributes) whatever the brand checkout uses, so the hash
-  // is taken over LF bytes; fonts and raster icons are copied as they are.
-  if (/\.(css|svg|js|ts)$|LICENSE$/.test(to))
-    await writeFile(
-      destination,
-      (await readFile(join(source, from), 'utf8')).replace(/\r\n/g, '\n'),
-    );
-  else await copyFile(join(source, from), destination);
-  hashes[to] = createHash('sha256')
-    .update(await readFile(destination))
-    .digest('hex');
+/** Copies the files into the folder and returns their SHA-256 by name. */
+async function take(files, folder) {
+  const hashes = {};
+  for (const [from, to] of files) {
+    const destination = join(folder, to);
+    await mkdir(dirname(destination), { recursive: true });
+    // Text is stored with LF here (.gitattributes) whatever the brand checkout uses, so the hash
+    // is taken over LF bytes; fonts and raster icons are copied as they are.
+    if (/\.(css|svg|js|ts)$|LICENSE$/.test(to))
+      await writeFile(
+        destination,
+        (await readFile(join(source, from), 'utf8')).replace(/\r\n/g, '\n'),
+      );
+    else await copyFile(join(source, from), destination);
+    hashes[to] = createHash('sha256')
+      .update(await readFile(destination))
+      .digest('hex');
+  }
+  return hashes;
 }
-await writeFile(
-  join(target, 'BRAND.json'),
-  JSON.stringify(
-    { brand: 'ProAnima Brand', version, commit, product: 'arkvory', files: hashes },
-    null,
-    2,
-  ) + '\n',
-);
-console.log(`ProAnima Brand ${version} (${commit.slice(0, 7)}): ${files.length} files`);
+
+let count = 0;
+for (const [folder, files] of Object.entries(folders)) {
+  const hashes = await take(files, folder);
+  await writeFile(
+    join(folder, 'BRAND.json'),
+    JSON.stringify(
+      { brand: 'ProAnima Brand', version, commit, product: 'arkvory', files: hashes },
+      null,
+      2,
+    ) + '\n',
+  );
+  count += files.length;
+}
+await take(site, 'wiki/public');
+count += site.length;
+console.log(`ProAnima Brand ${version} (${commit.slice(0, 7)}): ${count} files`);

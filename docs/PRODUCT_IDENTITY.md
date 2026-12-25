@@ -21,7 +21,7 @@ Arkvory — самостоятельное хранилище ProAnima Studio. P
 
 Контракт `/api/v1`, безопасность, проверка целостности и возобновление передач не зависят от названия. Arkvory публикует только собственный API; протоколы сторонних хранилищ не поддерживаются ([ADR 0045](adr/0045-native-only-api.md)).
 
-Фирменные материалы описаны в [branding](../branding/README.md), архитектурное решение — в [ADR 0040](adr/0040-arkvory-identity.md).
+Фирменные материалы описаны в [branding](../branding/README.md), решение об именах — в [ADR 0040](adr/0040-arkvory-identity.md), о знаке — в [ADR 0107](adr/0107-mark-from-proanima-brand.md).
 
 ## English
 

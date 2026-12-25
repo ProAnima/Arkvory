@@ -1,0 +1,12 @@
+{
+  "brand": "ProAnima Brand",
+  "version": "2.18.4",
+  "commit": "49d605765f7aa3d6d86613b8798f479f4d3a9555",
+  "product": "arkvory",
+  "files": {
+    "arkvory.svg": "c5400e69fdb0b9c230f36067d20bd840d2034c618a2646b325895ab57b0668a4",
+    "arkvory-monochrome.svg": "2a110d7264f574f93e16ba751c18f1aed3a93c03f33ebc0ac5f2d8d8e7d598a9",
+    "arkvory.ico": "70223a39c4549566fc3770fd60be64386df8618603188671a64ac7ad6544fbba",
+    "arkvory.png": "9afd82e329e69e609f9bb954cf3092b74ac98878fd90f1ec961ebd4b8a0cd258"
+  }
+}

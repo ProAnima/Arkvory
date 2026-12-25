@@ -14,6 +14,8 @@ affects:
   - packages/contracts
   - packages/infrastructure
 supersedes: []
+superseded_by:
+  - '0107'
 implemented: full
 ---
 

@@ -1,1 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="accent" x2="1" y2="1"><stop stop-color="#8ab8ff"/><stop offset="1" stop-color="#68def1"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#accent)"/><path fill="#102237" fill-rule="evenodd" d="M11 50L25 15L39 15L53 50L42 50L38 40L26 40L22 50ZM29 31L35 31L32 23Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+  <linearGradient id="pa-arkvory-b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="1024">
+  <stop offset="0" stop-color="#413121"/>
+  <stop offset="0.6" stop-color="#18130F"/>
+  <stop offset="1" stop-color="#05070A"/>
+  </linearGradient>
+  <radialGradient id="pa-arkvory-g" gradientUnits="userSpaceOnUse" cx="512" cy="392" r="532">
+  <stop offset="0" stop-color="#FFA94D" stop-opacity="0.3"/>
+  <stop offset="0.5" stop-color="#FFA94D" stop-opacity="0.075"/>
+  <stop offset="1" stop-color="#FFA94D" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="pa-arkvory-c">
+  <rect width="1024" height="1024" rx="168"/>
+  </clipPath>
+  <linearGradient id="pa-arkvory-t" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+  <stop offset="0" stop-color="#FFA94D" stop-opacity="0.1"/>
+  <stop offset="1" stop-color="#FFA94D" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="pa-arkvory-e" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/>
+  <stop offset=".35" stop-color="#FFA94D" stop-opacity=".18"/>
+  <stop offset="1" stop-color="#FFA94D" stop-opacity=".06"/>
+  </linearGradient>
+  </defs>
+  <g clip-path="url(#pa-arkvory-c)">
+  <rect width="1024" height="1024" fill="url(#pa-arkvory-b)"/>
+  <rect width="1024" height="1024" fill="url(#pa-arkvory-g)"/>
+  <path d="M-1024 1024L0 0M-976 1024L48 0M-928 1024L96 0M-880 1024L144 0M-832 1024L192 0M-784 1024L240 0M-736 1024L288 0M-688 1024L336 0M-640 1024L384 0M-592 1024L432 0M-544 1024L480 0M-496 1024L528 0M-448 1024L576 0M-400 1024L624 0M-352 1024L672 0M-304 1024L720 0M-256 1024L768 0M-208 1024L816 0M-160 1024L864 0M-112 1024L912 0M-64 1024L960 0M-16 1024L1008 0M32 1024L1056 0M80 1024L1104 0M128 1024L1152 0M176 1024L1200 0M224 1024L1248 0M272 1024L1296 0M320 1024L1344 0M368 1024L1392 0M416 1024L1440 0M464 1024L1488 0M512 1024L1536 0M560 1024L1584 0M608 1024L1632 0M656 1024L1680 0M704 1024L1728 0M752 1024L1776 0M800 1024L1824 0M848 1024L1872 0M896 1024L1920 0M944 1024L1968 0M992 1024L2016 0" fill="none" stroke="url(#pa-arkvory-t)" stroke-width="10"/>
+  </g>
+  <rect x="4" y="4" width="1016" height="1016" rx="164" fill="none" stroke="url(#pa-arkvory-e)" stroke-width="8"/>
+  <circle cx="512" cy="392" r="95.2" fill="none" stroke="#FFA94D" stroke-opacity="0.6" stroke-width="7"/>
+  <circle cx="512" cy="392" r="131.6" fill="none" stroke="#FFA94D" stroke-opacity="0.28" stroke-width="6"/>
+  <path d="M 512 248 L 776 392 L 512 536 L 248 392 Z" fill="none" stroke="#F7F8FB" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <path d="M 248 520 L 512 664 L 776 520" fill="none" stroke="#F7F8FB" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <path d="M 248 640 L 512 784 L 776 640" fill="none" stroke="#F7F8FB" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <defs>
+  <radialGradient id="pa-arkvory-h" gradientUnits="userSpaceOnUse" cx="512" cy="392" r="146">
+  <stop offset="0" stop-color="#FFA94D" stop-opacity="0.5"/>
+  <stop offset="1" stop-color="#FFA94D" stop-opacity="0"/>
+  </radialGradient>
+  </defs>
+  <circle cx="512" cy="392" r="146" fill="url(#pa-arkvory-h)"/>
+  <circle cx="512" cy="392" r="56" fill="#FFA94D"/>
+</svg>

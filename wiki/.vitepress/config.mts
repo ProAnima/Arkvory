@@ -164,7 +164,7 @@ export default defineConfig({
   vite: { build: { chunkSizeWarningLimit: 4096 } },
   lastUpdated: false,
   title: 'Arkvory',
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}arkvory.svg` }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}arkvory-small.svg` }]],
   locales: Object.fromEntries(
     PRESENT.map((language) => [
       key(language.code),
@@ -179,7 +179,7 @@ export default defineConfig({
     ]),
   ),
   themeConfig: {
-    logo: { src: '/arkvory.svg', alt: '' },
+    logo: { src: '/arkvory-small.svg', alt: '' },
     siteTitle: 'Arkvory',
     socialLinks: [{ icon: 'github', link: REPOSITORY }],
     footer: { message: `Arkvory ${version === '0.0.0' ? '' : version} · ProAnima Studio` },

@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M11 50L25 15L39 15L53 50L42 50L38 40L26 40L22 50ZM29 31L35 31L32 23Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="192 192 640 640">
+  <path d="M 512 248 L 776 392 L 512 536 L 248 392 Z" fill="none" stroke="currentColor" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <path d="M 248 520 L 512 664 L 776 520" fill="none" stroke="currentColor" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <path d="M 248 640 L 512 784 L 776 640" fill="none" stroke="currentColor" stroke-width="64" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/>
+  <circle cx="512" cy="392" r="56" fill="currentColor"/>
+</svg>
