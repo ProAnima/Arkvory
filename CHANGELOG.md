@@ -6,6 +6,7 @@ Entries for the next release, copied into its GitHub release notes when it is pu
 
 **Changed**
 
+- Updating: the database schema stays at 54, so an update from 0.9.0 asks for no backup first. An update from 0.8.0 or earlier changes the schema and still installs only behind a fresh, verified backup.
 - The console has a new, simpler layout. The sidebar shows sections, and the pages of a section are tabs under its title. The console opens on the files of a repository you can read; the repository is a list beside the tabs instead of a name typed into a connection card. Your account, the theme, the language, feedback and signing out are in the menu with your name. Every address, right and feature of 0.9.0 is still there.
 - Console: an upload starts as soon as you choose or drop a file, takes several files one after another, and registers a UPack package by itself. Lists follow the filters at once, without an Apply button.
 - Console: one form creates a person together with their access to a repository, and one window per person or group holds everything about it. A new service account opens with the form of its first key.
