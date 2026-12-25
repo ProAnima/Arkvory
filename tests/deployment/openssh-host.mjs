@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { docker, removeContainer, waitFor } from '../../scripts/ci/docker.mjs';
+import { dnfInstall } from './fedora-packages.mjs';
 
 /** The account the tests sign in with; like a cloud image, it has sudo without a password. */
 export const account = 'deployer';
@@ -37,8 +38,10 @@ ${common}`,
     packaging: 'rpm',
     postQuantum: true,
     dockerfile: `FROM fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
-RUN dnf install -y --repo=fedora --repo=updates --setopt=install_weak_deps=False openssh-server python3 sudo \\
- && dnf clean all
+${dnfInstall(
+  ['openssh-server', 'python3', 'sudo'],
+  ['--repo=fedora', '--repo=updates', '--setopt=install_weak_deps=False'],
+)}
 ${common}`,
   },
 ];

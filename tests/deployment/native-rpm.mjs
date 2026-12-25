@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { requireDisposableHost } from './disposable-host.mjs';
+import { dnfInstall } from './fedora-packages.mjs';
 import { olderNode, olderVersion } from './older-node.mjs';
 
 export async function exerciseRpm(output) {
@@ -12,7 +13,11 @@ export async function exerciseRpm(output) {
   const directory = await mkdtemp(join(tmpdir(), 'arkvory-rpm-gate-'));
   await writeFile(
     join(directory, 'Dockerfile'),
-    'FROM quay.io/fedora/fedora:44\nRUN dnf install -y systemd && dnf clean all\nENV container=docker\nCMD ["/sbin/init"]\n',
+    `FROM quay.io/fedora/fedora:44
+${dnfInstall(['systemd'])}
+ENV container=docker
+CMD ["/sbin/init"]
+`,
   );
   const run = (args) =>
     execFileSync('docker', args, {
