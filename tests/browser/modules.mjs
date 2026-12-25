@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
+import { openPage } from './shell.mjs';
 
 /**
  * Modules & licence (ADR 0078, 0079) for a global administrator: a link opened before sign-in
@@ -23,7 +24,10 @@ export async function exerciseModules(browser, origin, f) {
     await connectWithKey(page, f.headers.authorization.slice(7));
     await page.locator('#modules-panel').waitFor();
     await page.locator('#modules-rows tr').first().waitFor();
-    assert.equal(await page.locator('#page-title').innerText(), 'Modules & licence');
+    assert.equal(
+      await page.locator('[data-nav][aria-current=page]').innerText(),
+      'Modules & licence',
+    );
     assert.match(await page.locator('#modules-api').innerText(), /^Extension API \d+\.\d+/);
     const rows = await page.locator('#modules-rows tr').allInnerTexts();
     assert.ok(rows.length > 0);
@@ -47,7 +51,7 @@ export async function exerciseModules(browser, origin, f) {
     const summary = page.locator('#settings-licence-state');
     await summary.waitFor();
     assert.equal(await summary.innerText(), 'No licence');
-    await page.locator('[data-nav=modules]').click();
+    await openPage(page, 'modules');
     await page.locator('#licence-none').waitFor();
     await page.route('**/api/v1/system/license', (route) =>
       route.fulfill({ json: mixedLicences() }),
@@ -73,14 +77,18 @@ export async function exerciseModules(browser, origin, f) {
     );
     await page.setViewportSize({ width: 1440, height: 900 });
     await chooseLanguage(page, 'en');
-    await page.locator('[data-nav=modules]').click();
+    await openPage(page, 'modules');
+    await page.locator('#modules-host summary').click();
     assert.equal(
       await page.locator('#modules-panel pre').innerText(),
       'sudo arkvory module list --root /opt/proanima-arkvory',
     );
     await page.setViewportSize({ width: 390, height: 844 });
     await chooseLanguage(page, 'ar');
-    assert.equal(await page.locator('#page-title').innerText(), 'الوحدات والترخيص');
+    assert.equal(
+      await page.locator('[data-nav][aria-current=page]').innerText(),
+      'الوحدات والترخيص',
+    );
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       true,

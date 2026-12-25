@@ -17,7 +17,7 @@ Ein Stufenname hat 1 bis 32 Zeichen: Kleinbuchstaben, Ziffern, `.`, `_` oder `-`
 
 ## Stufen hinzufügen und entfernen {#stages}
 
-Öffnen Sie in der Konsole das Artefakt in [[ui:metadata]]. Der Bereich [[ui:promotionTitle]] zeigt [[ui:stagesTitle]] mit den Stufen des Builds. Geben Sie einen [[ui:stageName]] und, wenn Sie möchten, einen [[ui:stageComment]] ein, und wählen Sie dann [[ui:stageAdd]]. Jede Stufe hat eine Schaltfläche zum Entfernen, und die Konsole bittet um Bestätigung: Deployments, die diese Stufe anfragen, wählen eine andere Version.
+Öffnen Sie in der Konsole das Artefakt. Der Bereich [[ui:stagesTitle]] zeigt die Stufen des Builds. Geben Sie eine [[ui:stageName]] und, wenn Sie möchten, einen [[ui:stageComment]] ein, und wählen Sie dann [[ui:stageAdd]]. Jede Stufe hat eine Schaltfläche zum Entfernen, und die Konsole bittet um Bestätigung: Deployments, die diese Stufe anfragen, wählen eine andere Version.
 
 Die Stufen erscheinen auch im Katalog als Chips in jeder Zeile und in der Spalte [[ui:packageStages]] von [[ui:packages]].
 

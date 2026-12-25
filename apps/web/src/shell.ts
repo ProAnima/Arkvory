@@ -16,6 +16,9 @@ import { initializeAppearanceControls } from './appearance-controls.js';
 import { initializeStaticIcons } from './icons.js';
 import { formatRoute, isView } from './routes.js';
 import type { View } from './routes.js';
+import { installSections, sectionTitle, selectSection } from './sections.js';
+import { installAccountMenu } from './account-view.js';
+import { initializePasswordFields } from './password-field.js';
 export type { View } from './routes.js';
 
 type HistoryMode = 'push' | 'replace' | 'keep';
@@ -41,6 +44,42 @@ export function setArtifactRoute(route: string | undefined) {
   artifactRoute = route;
 }
 
+/** Signed out, only the two guides are pages; any other address waits behind the sign-in form. */
+export function signInShown() {
+  const { session, screen } = document.documentElement.dataset;
+  return session !== 'active' && screen !== 'onboarding' && screen !== 'help';
+}
+
+/**
+ * Puts the parts that exist once where they are needed: messages into the sign-in card while it is
+ * on the screen, theme and language into the menu of the account while somebody is signed in.
+ */
+export function arrangeShell() {
+  const signIn = signInShown();
+  const view = document.documentElement.dataset['screen'];
+  const active = document.documentElement.dataset['session'] === 'active';
+  const notices = element('global-feedback', HTMLDivElement);
+  if (signIn) element('sign-in-feedback', HTMLDivElement).append(notices);
+  else element('main', HTMLElement).prepend(notices);
+  element(active ? 'preferences-private' : 'preferences-public', HTMLDivElement).append(
+    element('preferences', HTMLDivElement),
+  );
+  message(
+    element('page-title', HTMLHeadingElement),
+    signIn || !view || !isView(view) ? 'signInTitle' : sectionTitle(view),
+  );
+}
+
+/** The first field on a computer; on a touch screen the keyboard would cover the form. */
+function focusScreen() {
+  const title = element('page-title', HTMLHeadingElement);
+  if (signInShown() && matchMedia('(pointer: fine)').matches)
+    element('login-name', HTMLInputElement).focus({ preventScroll: true });
+  else title.focus({ preventScroll: true });
+  // A shorter destination must not leave the user below its heading after a long form.
+  title.scrollIntoView({ block: 'nearest' });
+}
+
 export function showView(
   view: View,
   options: { readonly route?: string; readonly history?: HistoryMode } = {},
@@ -49,16 +88,13 @@ export function showView(
   element('global-feedback', HTMLDivElement).hidden = true;
   const root = document.documentElement;
   root.dataset['screen'] = view;
-  // The sign-in page shows its card without the header that folds it: keep the card open.
-  if (root.dataset['session'] !== 'active' && view !== 'onboarding' && view !== 'help')
-    element('connection-card', HTMLDetailsElement).open = true;
   for (const panel of document.querySelectorAll<HTMLElement>('[data-view]'))
     panel.hidden = panel.dataset['view'] !== view;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-nav]')) {
-    const selected = button.dataset['nav'] === view;
-    button.setAttribute('aria-current', selected ? 'page' : 'false');
-  }
-  message(element('page-title', HTMLHeadingElement), view);
+  selectSection(view);
+  arrangeShell();
+  element('repository-switch', HTMLElement).hidden = !document.querySelector(
+    `[data-view="${view}"][data-resource]`,
+  );
   element('heading-upload', HTMLButtonElement).hidden = ![
     'catalog',
     'packages',
@@ -66,9 +102,7 @@ export function showView(
   ].includes(view);
   element('workspace-navigation', HTMLElement).dataset['expanded'] = 'false';
   element('navigation-toggle', HTMLButtonElement).setAttribute('aria-expanded', 'false');
-  element('page-title', HTMLHeadingElement).focus({ preventScroll: true });
-  // A shorter destination must not leave the user below its heading after a long form.
-  element('page-title', HTMLHeadingElement).scrollIntoView({ block: 'nearest' });
+  focusScreen();
   const route =
     options.route ??
     (view === 'metadata' ? artifactRoute : undefined) ??
@@ -84,6 +118,7 @@ export function initializeShell() {
   initializeGuides();
   initializeTooltips();
   initializeFileInputs();
+  initializePasswordFields();
   const toggle = element('navigation-toggle', HTMLButtonElement);
   const navigation = element('workspace-navigation', HTMLElement);
   toggle.onclick = () => {
@@ -110,6 +145,13 @@ export function initializeShell() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     if (theme.value === 'system') applyTheme('system');
   });
+  installAccountMenu();
+  installSections((view) => {
+    if (isView(view)) openView(view);
+  });
+  element('status-close', HTMLButtonElement).onclick = () => {
+    element('global-feedback', HTMLDivElement).hidden = true;
+  };
   initializeAppearanceControls();
   initializeActionTooltips();
   for (const button of document.querySelectorAll<HTMLElement>('[data-nav], [data-go]'))
@@ -121,5 +163,6 @@ export function initializeShell() {
         openView(value);
       }
     };
+  arrangeShell();
   document.documentElement.dataset['appearanceReady'] = 'true';
 }

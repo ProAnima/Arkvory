@@ -29,7 +29,7 @@ ProAnima Studioは、Arkvoryの安定版リリースをハブ経由で告知し�
 
 ## 更新を確認する {#check}
 
-管理者としてコンソールにサインインし、[[ui:updates]]を開きます。ページには[[ui:updateCurrent]]、[[ui:updateLatest]]、[[ui:updateChecked]]が表示されます。今すぐハブに問い合わせるには、[[ui:updateCheck]]を選びます。サインイン後、新しいリリースがある場合は、[[ui:updateOpen]]を含むバナーで通知します。
+管理者としてコンソールにサインインし、[[ui:updates]]を開きます。ページには、まず新しいリリースがあるかどうかが示され、[[ui:updateCurrent]]、[[ui:updateLatest]]、[[ui:updateChecked]]が表示されます。今すぐハブに問い合わせるには、[[ui:updateCheck]]を選びます。他のページでは、新しいリリースがあると[[ui:sectionServer]]の横に点が表示されます。
 
 確認に失敗した場合や更新チャネルまたは配信元が変わった場合は、以前の候補が消去されます。通常は 6 時間ごとに確認します。今すぐ再試行するには [[ui:updateCheck]] を選びます。
 

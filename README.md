@@ -32,7 +32,7 @@ It is a standalone product with its own HTTP API, command-line client and TypeSc
 - **The whole cluster in one place.** Pair the other installations, mirrors and second sites with a one-time code over a pinned certificate, and see on one page whether each answers, its version, HA copies, read gateways, mirror lag and download queue.
 - **Mirrors and read gateways.** A second installation keeps a read-only copy of repositories and serves it when the first site is lost; extra download processes share one bandwidth budget.
 - **Runs by itself.** Windows services, Linux packages or Docker Compose. Services restart after a crash or a hang; signed stable updates install by hand or in a maintenance hour, behind a fresh verified backup, with rollback.
-- **A console in eleven languages.** English, Russian, Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Hindi and Arabic, light and dark, with a dark ink navigation and an indigo accent. A storage overview shows the use and quota of every repository on one page; administrators see every module and licence of the installation. All 64 pages of the documentation are available in the same eleven languages.
+- **A console in eleven languages.** English, Russian, Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Hindi and Arabic, light and dark. It opens on your files, an upload starts as soon as you choose a file, and Ctrl+K finds any page, action or file. A storage overview shows the use and quota of every repository on one page; administrators see every module and licence of the installation. All 64 pages of the documentation are available in the same eleven languages.
 
 ## Modules and Arkvory Pro
 

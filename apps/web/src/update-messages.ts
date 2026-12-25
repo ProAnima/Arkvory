@@ -1,7 +1,6 @@
 export const updateEnglish = {
   updates: 'Updates',
   updateAvailable: 'Arkvory {version} is available',
-  updateOpen: 'View update',
   updateCurrent: 'Installed version',
   updateLatest: 'Latest stable release',
   updateChecked: 'Last check',
@@ -10,7 +9,7 @@ export const updateEnglish = {
   updateSettings: 'Automatic updates',
   updateAutomatic: 'Install compatible stable releases automatically',
   updateHour: 'Maintenance hour (UTC)',
-  updateSave: 'Save settings',
+  updateSave: 'Save',
   updateHub:
     'Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.',
   updatePolicyHelp:
@@ -19,7 +18,8 @@ export const updateEnglish = {
     'The host updater is not connected. Ask the server administrator to connect it using updates-connect.',
   updateStale:
     'The host updater has stopped reporting. Check the scheduler and installation lock on the server.',
-  updateIdle: 'Updater is ready',
+  updateIdle: 'The latest version is installed',
+  updateNotChecked: 'Updates have not been checked yet',
   updateChecking: 'Checking stable releases…',
   updateWorking:
     'Installing the release. The service may briefly disconnect; this page will reconnect.',
@@ -54,7 +54,6 @@ export const updateEnglish = {
 export const updateRussian: Record<keyof typeof updateEnglish, string> = {
   updates: 'Обновления',
   updateAvailable: 'Доступен Arkvory {version}',
-  updateOpen: 'Посмотреть обновление',
   updateCurrent: 'Установленная версия',
   updateLatest: 'Последний стабильный релиз',
   updateChecked: 'Последняя проверка',
@@ -63,7 +62,7 @@ export const updateRussian: Record<keyof typeof updateEnglish, string> = {
   updateSettings: 'Автообновление',
   updateAutomatic: 'Автоматически устанавливать совместимые стабильные релизы',
   updateHour: 'Час обслуживания (UTC)',
-  updateSave: 'Сохранить настройки',
+  updateSave: 'Сохранить',
   updateHub:
     'Канал: {channel}. Версии одобряются в хабе ProAnima Studio; GitHub используется, только если хаб недоступен.',
   updatePolicyHelp:
@@ -72,7 +71,8 @@ export const updateRussian: Record<keyof typeof updateEnglish, string> = {
     'Механизм обновлений на сервере не подключён. Администратор сервера может подключить его командой updates-connect.',
   updateStale:
     'Планировщик обновлений перестал отвечать. Проверьте его работу и блокировку установки на сервере.',
-  updateIdle: 'Механизм обновлений готов',
+  updateIdle: 'Установлена последняя версия',
+  updateNotChecked: 'Обновления ещё не проверялись',
   updateChecking: 'Проверяем стабильные релизы…',
   updateWorking:
     'Устанавливаем релиз. Связь может ненадолго прерваться; страница подключится снова.',

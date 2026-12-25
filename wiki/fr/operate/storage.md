@@ -162,7 +162,7 @@ Les comptes avec un mot de passe et la clé de récupération n’ont pas ces dr
 3. Dans la console, ouvrez [[ui:keySignIn]], collez la clé et sélectionnez [[ui:connect]].
 4. Ouvrez [[ui:repositories]], et sur la carte du dépôt, sélectionnez [[ui:repositoryStorage]].
 
-Le panneau [[ui:storageTitle]] apparaît au-dessus du catalogue. Sans les droits, le panneau reste masqué.
+Le panneau [[ui:storageTitle]] s’ouvre sous la liste des dépôts. Sans les droits, le panneau reste masqué.
 
 Une politique de rétention activée est liée à la **clé qui l’a activée**. Chaque exécution automatique vérifie à nouveau que cette clé est toujours active, non expirée et qu’elle possède encore `storage.manage` et `artifact.delete`. Si vous révoquez la clé ou réduisez ses droits, la suppression s’arrête et l’événement `retention.failed` apparaît. Après avoir renouvelé la clé, enregistrez à nouveau la politique avec la nouvelle clé.
 
@@ -287,7 +287,7 @@ Le délai de grâce n’est pas une corbeille. Avec la valeur 0, un fichier peut
 
 Vous pouvez supprimer à la main un artefact publié. Vous avez besoin de `artifact.delete` sur le dépôt.
 
-1. Ouvrez l’artefact dans [[ui:metadata]], et trouvez [[ui:deletionTitle]].
+1. Ouvrez l’artefact et trouvez [[ui:deletionTitle]].
 2. Sélectionnez [[ui:deletionInspect]]. La console montre ce qui utilise encore l’artefact. Si quelque chose bloque la suppression, vous devez d’abord retirer cette dépendance.
 3. Collez l’ID de l’artefact pour le confirmer, puis sélectionnez [[ui:deletionSubmit]].
 

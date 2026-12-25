@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-コンソールで[[ui:connection]]カードの[[ui:personalAccessTokens]]を開き、[[ui:tokenName]]を入力し、[[ui:tokenScope]]と[[ui:tokenExpiry]]を選び、[[ui:generateToken]]を選択します。
+コンソールでアカウントのメニューを開き、[[ui:accountOpen]]を選択します。[[ui:personalAccessTokens]]で[[ui:tokenName]]を入力し、[[ui:tokenScope]]と[[ui:tokenExpiry]]を選び、[[ui:generateToken]]を選択します。
 
 | フィールド  | 規則                                                                                                       |
 | ----------- | ---------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### グループの許可 {#group-grants}
 
-ユーザーは**グループ**を通じてリポジトリアクセスを得ます。管理者は、グループにリポジトリの`read`または`write`（「読み取りと書き込み」と表示）を付与し、アカウントをグループに追加します。コンソールでは[[ui:administration]]から[[ui:manageGrants]]、[[ui:saveGrant]]を選択します。API呼び出しは、`{"access": "read"}`または`{"access": "write"}`を指定する`PUT /api/v1/access-groups/{id}/grants/{repository}`と、`PUT /api/v1/access-groups/{id}/members/{userId}`です。権限は各リクエストで再計算するため、変更は直ちに適用します。
+ユーザーは**グループ**を通じてリポジトリアクセスを得ます。管理者は、グループにリポジトリの`read`または`write`（[[ui:write]]と表示）を付与し、アカウントをグループに追加します。コンソールでは、[[ui:administration]]を開き、グループの行の[[ui:accessManage]]、[[ui:saveGrant]]の順に選択します。API呼び出しは、`{"access": "read"}`または`{"access": "write"}`を指定する`PUT /api/v1/access-groups/{id}/grants/{repository}`と、`PUT /api/v1/access-groups/{id}/members/{userId}`です。権限は各リクエストで再計算するため、変更は直ちに適用します。
 
 `read`は、`repository.read`、`artifact.read`、`artifact.list`、`content.read`、`package.read`、`asset.read`、`annotation.read`を付与します。`write`は、さらに`upload.create`、`upload.read`、`upload.write`、`upload.complete`、`upload.cancel`、`job.read`、`package.publish`、`asset.write`、`asset.restore`、`annotation.write`、`reference.write`、`artifact.promote`、`audit.read`を追加します。`artifact.delete`、`storage.read`、`storage.manage`、`diagnostics.read`はグループからは付与できず、サービスキーだけが持てます。
 

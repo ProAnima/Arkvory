@@ -37,11 +37,14 @@ description: إنشاء المستخدمين والمجموعات، ومنحهم
 في وحدة التحكم:
 
 1. سجّل الدخول بصفتك مسؤولًا وافتح [[ui:administration]].
-2. وسّع [[ui:createUser]].
-3. أدخل [[ui:accountName]] و[[ui:password]]. حدّد [[ui:administrator]] فقط لمن يديرون المستخدمين.
-4. اختر [[ui:createUser]].
+2. اختر [[ui:createUser]].
+3. أدخل [[ui:accountName]] و[[ui:password]].
+4. اختر [[ui:access]]: القراءة أو الكتابة في مستودع واحد، أو مجموعة، أو صلاحيات المسؤول. امنح صلاحيات المسؤول فقط لمن يديرون المستخدمين.
+5. اختر [[ui:createUser]]. يستطيع الشخص العمل فورًا.
 
-يسرد جدول [[ui:accountsHeading]] الحسابات. يحظر [[ui:disableUser]] حسابًا: تنتهي جلساته فورًا وتتوقف رموز وصوله الشخصية عن العمل حتى تختار [[ui:enableUser]]. لتعيين كلمة مرور جديدة لشخص، وسّع [[ui:resetPassword]]. وينهي ذلك جلسات الحساب ويبطل جميع رموز وصوله الشخصية.
+يأتي الوصول إلى الملفات دائمًا عبر المجموعات. وعندما تختار مستودعًا في النموذج، تستخدم وحدة التحكم المجموعة التي تمنح هذا الوصول بالضبط، أو تنشئ مجموعة له، مثل `releases-read`. ويحتاج المسؤول أيضًا إلى مجموعة كي يرى الملفات.
+
+يسرد جدول [[ui:accountsHeading]] الحسابات وما لها من وصول. يفتح [[ui:accessManage]] نافذة حساب واحد. ويحظر [[ui:disableUser]] الحساب: تنتهي جلساته فورًا وتتوقف رموز وصوله الشخصية عن العمل حتى تختار [[ui:enableUser]]. لتعيين كلمة مرور جديدة لشخص، أدخلها هناك واختر [[ui:resetPassword]]. وينهي ذلك جلسات الحساب ويبطل جميع رموز وصوله الشخصية.
 
 في API، تستدعي جلسة مسؤول أو مفتاح الاسترداد هذه العمليات: `createUser` و`updateUser` و`listUsers`.
 
@@ -73,11 +76,11 @@ await client.administration.users.create('anna', 'a long password here', false);
 
 في وحدة التحكم، افتح [[ui:administration]]:
 
-1. وسّع [[ui:createGroup]]، وأدخل اسم [[ui:accessGroup]] (من 2 إلى 64 حرفًا أو رقمًا أو من الرموز `.` أو `_` أو `-`) ثم اختر [[ui:createGroup]].
-2. وسّع [[ui:manageMembers]]، واختر المجموعة والحساب، ثم اختر [[ui:addMember]]. يزيل [[ui:removeMember]] الحساب من المجموعة.
-3. وسّع [[ui:manageGrants]]، واختر المجموعة، واكتب اسم [[ui:repository]]، واختر مستوى [[ui:access]] ثم اختر [[ui:saveGrant]]. يزيل [[ui:removeGrant]] حق الوصول.
+1. تحت [[ui:accessGroups]]، اختر [[ui:createGroup]]، وأدخل اسم [[ui:accessGroup]] (من 2 إلى 64 حرفًا أو رقمًا أو من الرموز `.` أو `_` أو `-`) ثم اختر [[ui:createGroup]]. تُفتح نافذة المجموعة.
+2. تحت [[ui:grants]]، اكتب اسم [[ui:repository]]، واختر مستوى [[ui:access]] ثم اختر [[ui:saveGrant]]. يزيل [[ui:removeGrant]] حق الوصول.
+3. تحت [[ui:members]]، شغّل زر التبديل بجانب كل حساب ينتمي إلى المجموعة. وإيقافه يُخرج الحساب من المجموعة.
 
-يعرض الجدول أسفل النماذج [[ui:members]] و[[ui:grants]] لكل مجموعة. يسري حذف عضو أو منحة وصول بدءًا من الطلب التالي للحساب. وتبقى الملفات في مواضعها.
+يعرض جدول [[ui:accessGroups]] أعضاء كل مجموعة وما لها من وصول، ويفتح [[ui:accessManage]] نافذتها مجددًا. وفي نافذة الحساب أزرار التبديل نفسها لمجموعاته. يسري حذف عضو أو حق وصول بدءًا من الطلب التالي للحساب. وتبقى الملفات في مواضعها.
 
 يستوعب التثبيت 100 مجموعة و10 000 عضوية و10 000 منحة وصول إجمالًا كحد أقصى.
 
@@ -135,9 +138,9 @@ await client.administration.groups.setGrant(groupId, 'builds', 'write');
 
 ## كلمات المرور والجلسات {#passwords}
 
-سجّل الدخول باستخدام [[ui:accountName]] و[[ui:password]] في بطاقة [[ui:connection]]. تستمر الجلسة 12 ساعة. وينهيها [[ui:disconnect]].
+سجّل الدخول باستخدام [[ui:accountName]] و[[ui:password]]. تستمر الجلسة 12 ساعة. ولإنهائها، افتح القائمة التي تحمل اسمك في أسفل الشريط الجانبي واختر [[ui:signOut]].
 
-لتغيير كلمة مرورك، استخدم [[ui:changeOwnPassword]] في البطاقة نفسها. أدخل [[ui:currentPassword]] و[[ui:newPassword]]. تنتهي جميع جلساتك ورموز وصولك الشخصية، لذا تسجّل الدخول مجددًا وتنشئ رموزًا جديدة. يستطيع المسؤول إعادة تعيين كلمة مرور حساب آخر دون معرفة الكلمة القديمة.
+لتغيير كلمة مرورك، اختر [[ui:accountOpen]] في القائمة نفسها واستخدم [[ui:changeOwnPassword]]. أدخل [[ui:currentPassword]] و[[ui:newPassword]]. تنتهي جميع جلساتك ورموز وصولك الشخصية، لذا تسجّل الدخول مجددًا وتنشئ رموزًا جديدة. يستطيع المسؤول إعادة تعيين كلمة مرور حساب آخر دون معرفة الكلمة القديمة.
 
 يبطئ الخادم محاولات التخمين:
 
@@ -160,12 +163,12 @@ curl -X POST "$ARKVORY/api/v1/auth/login" \
 لا تنشئ الرموز إلا جلسة بكلمة مرور. لا يستطيع الرمز إنشاء رمز آخر ولا يملك حقوق مسؤول.
 
 1. سجّل الدخول بكلمة مرورك.
-2. في بطاقة [[ui:connection]]، وسّع [[ui:personalAccessTokens]].
+2. في قائمة حسابك، اختر [[ui:accountOpen]] وانتقل إلى [[ui:personalAccessTokens]].
 3. أدخل [[ui:tokenName]]. اختر [[ui:tokenExpiry]]: [[ui:tokenDays30]] أو [[ui:tokenDays90]] أو [[ui:tokenDays365]].
 4. اختر [[ui:tokenScope]]: [[ui:tokenScopeRead]] أو [[ui:tokenScopeReadWrite]]. يرفض رمز القراءة كل تغيير مع `403 read_only_token`.
 5. اختر [[ui:generateToken]] ثم [[ui:copyToken]]. يُعرض الرمز مرة واحدة. ويبدأ بـ`pat_`.
 
-يعرض الجدول [[ui:tokenPrefix]] و[[ui:tokenCreated]] و[[ui:tokenExpires]] و[[ui:tokenLastUsed]] و[[ui:tokenStatus]] لكل رمز: [[ui:tokenActive]] أو [[ui:tokenExpired]] أو [[ui:tokenRevokedState]]. لإيقاف رمز، اختر [[ui:revokeToken]] وأكّد باستخدام [[ui:tokenRevokeConfirmSubmit]]. يفقد العملاء الذين يستخدمونه الوصول فورًا.
+يعرض الجدول لكل رمز اسمه مع الأحرف الأولى من الرمز، و[[ui:tokenCreated]] و[[ui:tokenExpires]] و[[ui:tokenLastUsed]] و[[ui:tokenStatus]]: [[ui:tokenActive]] أو [[ui:tokenExpired]] أو [[ui:tokenRevokedState]]. لإيقاف رمز، اختر [[ui:revokeToken]] وأكّد باستخدام [[ui:tokenRevokeConfirmSubmit]]. يفقد العملاء الذين يستخدمونه الوصول فورًا.
 
 يمكن للحساب امتلاك 50 رمزًا نشطًا. يستطيع المسؤول سرد رموز أي حساب وإبطالها باستخدام `listAccountTokens` و`revokeAccountToken`.
 
@@ -193,16 +196,16 @@ console.log(created.token); // يُعرض مرة واحدة
 
 تدير الوصول الخدمي باستخدام مفتاح الاسترداد أو مفتاح مشغّل فوّض إليه المالك حقوقًا. في وحدة التحكم:
 
-1. اختر [[ui:disconnect]] إذا كنت قد سجّلت الدخول. ثم افتح [[ui:keySignIn]]، والصق مفتاح الاسترداد في [[ui:serviceKey]] واختر [[ui:connect]].
+1. اختر [[ui:signOut]] إذا كنت قد سجّلت الدخول. ثم افتح [[ui:keySignIn]]، والصق مفتاح الاسترداد في [[ui:serviceKey]] واختر [[ui:connect]].
 2. افتح [[ui:services]]. لا يظهر هذا القسم إلا لمفتاح الاسترداد ومفاتيح المشغّلين.
 
 ### إنشاء حساب وسياسته {#service-policy}
 
-1. في [[ui:services]]، وسّع [[ui:serviceCreate]].
+1. في [[ui:services]]، اختر [[ui:serviceCreate]].
 2. أدخل [[ui:serviceName]] (من 3 إلى 64 حرفًا أو رقمًا أو من الرموز `.` أو `_` أو `-`).
-3. تحت [[ui:servicePolicy]]، اختر [[ui:bindingAdd]] واكتب اسم [[ui:repository]].
+3. تحقّق من [[ui:repository]]: يقترح النموذج المستودع الحالي. ويضيف [[ui:bindingAdd]] مستودعًا آخر.
 4. عيّن الأذونات: يضبط [[ui:bindingRead]] و[[ui:bindingPublish]] مجموعتين شائعتين، ويمسحهما [[ui:bindingNone]]، ويسرد [[ui:bindingPermissions]] كل إجراء. اختر [[ui:bindingRemove]] لإزالة مستودع.
-5. اختر [[ui:serviceCreate]].
+5. اختر [[ui:serviceCreate]]. يُفتح الحساب الجديد مع نموذج مفتاحه الأول.
 
 الإعدادان المسبقان هما:
 
@@ -217,9 +220,9 @@ console.log(created.token); // يُعرض مرة واحدة
 
 ### إصدار مفتاح وحفظه وتفعيله {#service-key-issue}
 
-1. افتح الحساب و[[ui:serviceKeys]] الخاصة به.
-2. وسّع [[ui:keyIssue]]. أدخل [[ui:keyName]]. اضبط انتهاء الصلاحية في [[ui:keyExpiry]] أو اتركه فارغًا لمدة 90 يومًا. أطول مدة صلاحية هي 365 يومًا.
-3. ضيّق الأذونات إذا احتاج المفتاح إلى أقل مما يملكه الحساب. اختر [[ui:keyIssue]].
+1. يكون الحساب الجديد مفتوحًا بالفعل. ولفتح حساب آخر، اختر [[ui:accessManage]] في صفه.
+2. في نموذج المفتاح، أدخل [[ui:keyName]]. اضبط انتهاء الصلاحية في [[ui:keyExpiry]] أو اتركه فارغًا لمدة 90 يومًا. أطول مدة صلاحية هي 365 يومًا.
+3. ضيّق [[ui:keyRights]] إذا احتاج المفتاح إلى أقل مما يملكه الحساب. اختر [[ui:keyIssue]].
 4. تعرض نافذة [[ui:keySecret]] السر مرة واحدة. اختر [[ui:keyCopy]] واحفظه في مخزن أسرار CI. يبدأ السر بـ`arkvory_`.
 5. حدّد [[ui:keySaved]] واختر [[ui:keyActivate]].
 
@@ -324,10 +327,10 @@ const page = await client.administration.security.audit({ limit: 20 });
 
 1. اقرأ المفتاح على الخادم: `config/bootstrap-token.txt` في دليل التثبيت. لا يستطيع ذلك إلا مسؤول الخادم.
 2. في وحدة التحكم، افتح [[ui:keySignIn]]، والصق المفتاح في [[ui:serviceKey]] واختر [[ui:connect]].
-3. افتح [[ui:administration]]. وسّع [[ui:resetPassword]]، واختر الحساب، وأدخل [[ui:newPassword]] ثم اختر [[ui:resetPassword]]. إذا ظهر الحساب معطّلًا، فاختر [[ui:enableUser]].
+3. افتح [[ui:administration]]. اختر [[ui:accessManage]] في صف الحساب، وأدخل [[ui:newPassword]] ثم اختر [[ui:resetPassword]]. إذا ظهر الحساب معطّلًا، فاختر [[ui:enableUser]].
 4. سجّل الدخول بكلمة المرور الجديدة.
 
-يمكنك أيضًا إنشاء مسؤول جديد باستخدام [[ui:createUser]] وتحديد [[ui:administrator]].
+يمكنك أيضًا إنشاء مسؤول جديد باستخدام [[ui:createUser]]: اختر صلاحيات المسؤول في [[ui:access]].
 
 لا يعمل نموذج [[ui:welcomeOwner]] إلا عندما يخلو التثبيت من الحسابات. بعد ذلك، استخدم مفتاح الاسترداد لإصلاح الحسابات، وليس للبدء من جديد.
 

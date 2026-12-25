@@ -140,7 +140,7 @@ sudo mount -t cifs //nas/arkvory /mnt/backup/arkvory \
 
 ### Set the schedule {#set-schedule}
 
-Open [[ui:backups]] and use [[ui:backupPlan]]. You need the right to manage backups. Without it, the form shows [[ui:backupReadOnly]].
+Open [[ui:backups]] and use [[ui:backupPlan]]. While the daily schedule is off, the page says so, and [[ui:backupScheduleOn]] beside the warning turns it on with the values below. You need the right to manage backups. Without it, the form shows [[ui:backupReadOnly]].
 
 | Setting                                                       | Meaning                                                                                                                | Default |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |

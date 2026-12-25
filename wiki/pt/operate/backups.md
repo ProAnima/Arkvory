@@ -140,7 +140,7 @@ sudo mount -t cifs //nas/arkvory /mnt/backup/arkvory \
 
 ### Definir o agendamento {#set-schedule}
 
-Abra [[ui:backups]] e use [[ui:backupPlan]]. Você precisa da permissão para gerenciar backups. Sem ela, o formulário mostra a mensagem [[ui:backupReadOnly]]
+Abra [[ui:backups]] e use [[ui:backupPlan]]. Enquanto o agendamento diário está desligado, a página informa isso, e o botão [[ui:backupScheduleOn]], ao lado do aviso, o liga com os valores indicados abaixo. Você precisa da permissão para gerenciar backups. Sem ela, o formulário mostra a mensagem [[ui:backupReadOnly]]
 
 | Configuração                                                  | Significado                                                                                                                  | Padrão     |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------- |

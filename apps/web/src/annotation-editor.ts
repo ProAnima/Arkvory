@@ -135,6 +135,8 @@ export function installAnnotationEditor() {
     }
   });
   return {
+    /** What is on the screen, valid or not: another text than before means unsaved changes. */
+    draft: () => JSON.stringify([[...rows.children].map(rowValues), raw.value]),
     set(value: Readonly<Record<string, string>>, canWrite: boolean) {
       editable = canWrite;
       source = 'rows';

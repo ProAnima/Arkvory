@@ -24,18 +24,18 @@
 .hint + .disclosure {
   margin-top: var(--space-3);
 }
-/* Every expandable section opens with the same chevron; the connection card has its own. */
-details:not(.connection) > summary {
+/* Every expandable section opens with the same chevron. */
+details > summary {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   list-style: none;
   min-height: var(--control-small-height);
 }
-details:not(.connection) > summary::-webkit-details-marker {
+details > summary::-webkit-details-marker {
   display: none;
 }
-details:not(.connection) > summary::before {
+details > summary::before {
   content: '';
   width: var(--disclosure-size);
   height: var(--disclosure-size);
@@ -45,11 +45,11 @@ details:not(.connection) > summary::before {
   transition: transform var(--motion-fast) var(--motion-ease);
   flex-shrink: 0;
 }
-details:not(.connection)[open] > summary::before {
+details[open] > summary::before {
   transform: rotate(var(--disclosure-open));
 }
 /* Right to left a closed section's arrow points left, the way the text reads. */
-:root[dir='rtl'] details:not(.connection, [open]) > summary::before {
+:root[dir='rtl'] details:not([open]) > summary::before {
   transform: rotate(calc(180deg + var(--disclosure-closed)));
 }
 .disclosure > summary {
@@ -73,7 +73,7 @@ details:not(.connection)[open] > summary::before {
   margin-bottom: var(--space-2);
 }
 .queue-settings {
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-4);
 }
 .queue-notice {
   padding: var(--space-3) var(--space-4);
@@ -84,46 +84,34 @@ details:not(.connection)[open] > summary::before {
 .compact-empty {
   min-height: var(--compact-empty-height);
 }
-.subheading {
-  margin-top: var(--space-5);
-  margin-bottom: var(--space-2);
-}
-.section-heading > .subheading {
-  margin: 0;
-}
-input[type='checkbox'] {
+input[type='checkbox']:not(.pa-toggle) {
   width: var(--checkbox-size);
   height: var(--checkbox-size);
   min-height: 0;
   accent-color: var(--color-accent);
   box-shadow: none;
 }
-label:has(> input[type='checkbox']) {
-  flex-direction: row-reverse;
-  justify-content: end;
+/* The box stands before its text, wherever it is in the markup. */
+label:has(> input[type='checkbox']:where(:not(.pa-toggle))) {
+  flex-direction: row;
   align-items: center;
   min-height: var(--control-height);
   flex: 0 1 auto;
+}
+label:has(> * + input[type='checkbox']:where(:not(.pa-toggle))) {
+  flex-direction: row-reverse;
+  justify-content: end;
 }
 .selected-name {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   overflow-wrap: anywhere;
 }
-.artifact-heading > button {
-  margin-inline-start: auto;
-}
 .artifact-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
-}
-.artifact-name {
-  font-weight: var(--weight-semibold);
-}
-.artifact-id {
-  color: var(--color-muted);
 }
 .artifact-facts,
 .artifact-tags {
@@ -165,12 +153,8 @@ label:has(> input[type='checkbox']) {
   gap: var(--space-2);
 }
 /* The count closes the toolbar; loading more sits centered under the rows. */
-.search-form > .hint:has(.help-tooltip) {
-  flex: 0 0 auto;
-}
 .catalog-count {
   margin-inline-start: auto;
-  white-space: nowrap;
 }
 .catalog-footer {
   justify-content: center;
@@ -244,6 +228,7 @@ label:has(> input[type='checkbox']) {
    with whatever has no caption starting where the fields start. */
 :is(
   .search-form,
+  .field-row,
   .sign-in-form,
   .connection-fields,
   .download-policy,
@@ -257,22 +242,15 @@ label:has(> input[type='checkbox']) {
     margin-top: var(--field-caption);
   }
 }
-output:not(.status-bar output):not(.transfer-card output):not(:empty) {
+output:not(.status-bar output, .transfer-card output, .toolbar output, :empty) {
   display: block;
   margin-top: var(--space-2);
-  overflow-wrap: anywhere;
-}
-.connection-heading {
-  flex-wrap: wrap;
-  min-width: 0;
-}
-#connection-repository {
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
   .sidebar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     overflow: visible;
   }
   .mobile-menu {
@@ -293,54 +271,23 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
     min-width: 0;
     min-height: var(--control-height);
   }
-  /* The title keeps its row with the preferences; the primary action takes the next one. */
-  .topbar {
-    padding-block: var(--space-2);
-  }
   .topbar h1 {
     font-size: var(--text-lg);
     white-space: normal;
   }
-  .topbar .heading-action {
-    order: 1;
-    flex: 1 1 100%;
+  /* The name takes the width: the row's one action is an icon, and the headings say nothing new. */
+  .catalog-table thead {
+    display: none;
   }
-  .topbar #report-open {
-    position: relative;
-    width: var(--control-height);
-    padding: 0;
-  }
-  .topbar #report-open > .action-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .connection > summary {
-    flex-wrap: wrap;
-  }
-  .connection .badge {
-    white-space: nowrap;
-  }
-  .catalog-table th:last-child {
-    width: 40%;
-  }
-  .catalog-table th,
   .catalog-table td {
     padding-inline: var(--space-3);
+  }
+  .catalog-table td:last-child {
+    width: calc(var(--control-height) + 2 * var(--space-3));
   }
   .catalog-actions button {
     width: 100%;
     min-height: var(--control-height);
-  }
-  /* Both filters take full rows; the actions, the count and help share the last one. */
-  #search > label {
-    flex: 1 1 100%;
-  }
-  .artifact-id {
-    display: none;
   }
   .download-toolbar > button {
     flex: 1 1 var(--label-min);
@@ -368,25 +315,14 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
 .artifact-deletion {
   margin-top: var(--section-gap);
 }
-/* A repository without file paths offers no path form: the editor takes the whole width. */
-#editor:has(#asset[hidden]) {
-  grid-template-columns: minmax(0, 1fr);
-}
-#editor > aside:has(> #asset[hidden]) {
-  display: none;
-}
 #attachment-fields {
   min-width: 0;
   margin: 0;
-  padding: var(--space-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-control);
-}
-#attachment-fields legend {
-  padding-inline: var(--space-2);
-  font-weight: var(--weight-medium);
+  padding: 0;
+  border: 0;
 }
 .build-attachments > * + *,
+#attachment-more > * + *,
 .artifact-deletion > * + * {
   margin-top: var(--space-4);
 }
@@ -432,12 +368,14 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
   }
 }
 
-#storage-panel {
-  margin-block: var(--space-4);
-  padding: var(--panel-padding);
-  border-top: var(--border-width) solid var(--color-border);
+#repositories-panel:not([hidden]) {
+  display: grid;
+  gap: var(--section-gap);
 }
-:is(#storage-fields, #cleanup-fields) label:has(> input[type='checkbox']) {
+#storage-panel > summary {
+  font-weight: var(--weight-semibold);
+}
+#cleanup-fields label:has(> input[type='checkbox']) {
   display: grid;
   grid-template-columns: var(--checkbox-size) minmax(0, 1fr);
   align-items: start;
@@ -449,7 +387,16 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
 #storage-fields > * + * {
   margin-top: var(--space-4);
 }
-:is(#storage-fields, #cleanup-fields) {
+#storage-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#storage-fields .disclosure > * + * {
+  margin-top: var(--space-4);
+}
+#cleanup-fields {
   min-width: 0;
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-border);
@@ -498,8 +445,7 @@ output:not(.status-bar output):not(.transfer-card output):not(:empty) {
   color: var(--color-error);
 }
 /* Nobody uploads into a mirror; the server refuses it anyway (409 mirror_read_only). */
-:root[data-mirror='true'] #heading-upload,
-:root[data-mirror='true'] [data-nav='upload'] {
+:root[data-mirror='true'] #heading-upload {
   display: none;
 }
 /* Download link (ADR 0062): the URL stays selectable for manual copying. */

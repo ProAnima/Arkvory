@@ -162,7 +162,7 @@ Arkvoryは、ストレージボリュームに空き容量の**予備領域**を
 3. コンソールで[[ui:keySignIn]]を開き、キーを貼り付けて[[ui:connect]]を選択します。
 4. [[ui:repositories]]を開き、対象リポジトリのカードで[[ui:repositoryStorage]]を選択します。
 
-カタログの上に[[ui:storageTitle]]パネルが表示されます。権限がなければパネルは表示されません。
+リポジトリの一覧の下に[[ui:storageTitle]]パネルが開きます。権限がなければパネルは表示されません。
 
 有効な保持ポリシーは、**有効化したキー**に結び付いています。自動実行のたびに、そのキーが引き続き有効で、期限切れでなく、`storage.manage`と`artifact.delete`を持つことを再確認します。キーを取り消したり権限を狭めたりすると削除を停止し、`retention.failed`イベントを記録します。キーをローテーションした後は、新しいキーでポリシーを再保存してください。
 
@@ -287,7 +287,7 @@ API操作[runStoragePolicy](../api/reference/storage#runStoragePolicy)で、1バ
 
 公開済みアーティファクトを1つずつ手動で削除できます。リポジトリの`artifact.delete`が必要です。
 
-1. [[ui:metadata]]でアーティファクトを開き、[[ui:deletionTitle]]を探します。
+1. アーティファクトを開き、[[ui:deletionTitle]]を探します。
 2. [[ui:deletionInspect]]を選択します。コンソールに、そのアーティファクトをまだ使用しているものを表示します。削除を妨げるものがあれば、先にその依存関係を除去してください。
 3. 確認のためアーティファクトのIDを貼り付け、[[ui:deletionSubmit]]を選択します。
 

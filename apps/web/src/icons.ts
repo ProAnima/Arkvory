@@ -30,7 +30,7 @@ export const ICON_NAMES = {
   trash: 'trash',
   history: 'clock',
   settings: 'settings',
-  details: 'sliders-horizontal',
+  file: 'file',
   login: 'arrow-right',
   logout: 'log-out',
   sun: 'sun',
@@ -62,6 +62,10 @@ export const ICON_NAMES = {
   // Paid features and guided tours.
   pro: 'crown',
   lock: 'lock',
+  // Passwords and filters.
+  visible: 'eye',
+  hidden: 'eye-off',
+  filter: 'settings-2',
   tour: 'sparkle',
 } as const satisfies Readonly<Record<string, LucideName>>;
 export type IconName = keyof typeof ICON_NAMES;

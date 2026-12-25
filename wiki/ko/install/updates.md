@@ -29,7 +29,7 @@ ProAnima Studio는 허브를 통해 Arkvory의 각 안정 릴리스를 알립니
 
 ## 업데이트 확인 {#check}
 
-관리자로 콘솔에 로그인하고 [[ui:updates]]를 여세요. 페이지에는 [[ui:updateCurrent]], [[ui:updateLatest]], [[ui:updateChecked]]가 표시됩니다. 지금 허브에 물으려면 [[ui:updateCheck]]를 선택하세요. 로그인하면 더 새로운 릴리스가 있을 때 [[ui:updateOpen]]이 있는 배너가 알려 줍니다.
+관리자로 콘솔에 로그인하고 [[ui:updates]]를 여세요. 페이지는 먼저 더 새로운 릴리스가 있는지 알려 주고, [[ui:updateCurrent]], [[ui:updateLatest]], [[ui:updateChecked]]을 표시합니다. 지금 허브에 물으려면 [[ui:updateCheck]]을 선택하세요. 다른 페이지에서는 더 새로운 릴리스가 있을 때 [[ui:sectionServer]] 옆에 점이 표시됩니다.
 
 확인에 실패하거나 업데이트 채널 또는 출처가 바뀌면 이전에 제안된 릴리스가 지워집니다. 보통 6시간마다 확인합니다. 즉시 다시 시도하려면 [[ui:updateCheck]]을 선택하세요.
 

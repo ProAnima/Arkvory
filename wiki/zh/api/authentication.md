@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-在控制台中，打开 [[ui:connection]] 卡片中的 [[ui:personalAccessTokens]]，输入 [[ui:tokenName]]，选择 [[ui:tokenScope]] 和 [[ui:tokenExpiry]]，然后选择 [[ui:generateToken]]。
+在控制台中，打开您的账户菜单，选择 [[ui:accountOpen]]，在 [[ui:personalAccessTokens]] 下输入 [[ui:tokenName]]，选择 [[ui:tokenScope]] 和 [[ui:tokenExpiry]]，然后选择 [[ui:generateToken]]。
 
 | 字段        | 规则                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### 组授权 {#group-grants}
 
-人们通过**组**获得仓库访问权限。管理员在仓库上授予组 `read` 或 `write`（显示为“Read and write”），并将账户添加到组中。在控制台中：[[ui:administration]]，然后 [[ui:manageGrants]] 和 [[ui:saveGrant]]。API 调用是 `PUT /api/v1/access-groups/{id}/grants/{repository}`，正文为 `{"access": "read"}` 或 `{"access": "write"}`，以及 `PUT /api/v1/access-groups/{id}/members/{userId}`。权限在每次请求时重新计算，因此更改会立即生效。
+人们通过**组**获得仓库访问权限。管理员在仓库上授予组 `read` 或 `write`（显示为 [[ui:write]]），并将账户添加到组中。在控制台中：打开 [[ui:administration]]，在该组所在的行中选择 [[ui:accessManage]]，然后选择 [[ui:saveGrant]]。API 调用是 `PUT /api/v1/access-groups/{id}/grants/{repository}`，正文为 `{"access": "read"}` 或 `{"access": "write"}`，以及 `PUT /api/v1/access-groups/{id}/members/{userId}`。权限在每次请求时重新计算，因此更改会立即生效。
 
 `read` 授权提供以下操作：`repository.read`、`artifact.read`、`artifact.list`、`content.read`、`package.read`、`asset.read` 和 `annotation.read`。`write` 授权添加 `upload.create`、`upload.read`、`upload.write`、`upload.complete`、`upload.cancel`、`job.read`、`package.publish`、`asset.write`、`asset.restore`、`annotation.write`、`reference.write`、`artifact.promote` 和 `audit.read`。操作 `artifact.delete`、`storage.read`、`storage.manage` 和 `diagnostics.read` 不能来自组：只有服务密钥可以拥有它们。
 

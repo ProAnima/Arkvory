@@ -1,0 +1,102 @@
+/* The open artifact: its name and the way to get it first, the rest below. */
+.artifact-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.artifact-heading > .selected-name {
+  flex: 1 1 var(--sign-in-field-min);
+  min-width: 0;
+}
+#metadata-panel > :is(.card, #editor) {
+  margin-top: var(--section-gap);
+}
+/* Closed sections that follow each other read as one short list. */
+.disclosure:not([open]) + .disclosure {
+  margin-top: 0;
+}
+.card > .disclosure:last-child:not([open]) {
+  padding-bottom: 0;
+}
+.stack-card {
+  display: grid;
+  gap: var(--space-4);
+}
+.artifact-more > * + * {
+  margin-top: var(--space-4);
+}
+/* Upload: one large target. The file field covers all of it, so a file may be dropped anywhere. */
+.upload-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+.file-picker {
+  position: relative;
+  gap: var(--space-2);
+}
+.file-picker > strong {
+  font-size: var(--text-lg);
+}
+.file-picker > .file-control {
+  position: static;
+}
+.file-picker > .hint {
+  font-weight: var(--weight-normal);
+}
+.file-picker:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+.file-picker > .file-control:has(input:focus-visible) {
+  outline: none;
+}
+.transfer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.transfer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* Nothing moves: no card. Otherwise only the buttons that do something now. */
+.transfer-card[data-state='idle'],
+.transfer-card[data-state='running'] :is(#upload-submit, #new-upload),
+.transfer-card[data-state='stopped'] #cancel {
+  display: none;
+}
+.upload-results {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.upload-result > .hint {
+  flex: 0 0 auto;
+}
+.upload-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--panel-padding);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+.resume-settings > * + * {
+  margin-top: var(--space-3);
+}

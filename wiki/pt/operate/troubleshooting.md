@@ -94,7 +94,7 @@ Durante uma atualização, o console se reconecta sozinho. Não envie a solicita
 
 **Causa.** A mensagem é [[ui:signInFailed]] (401 `invalid_credentials`). O servidor dá a mesma resposta para um nome errado, uma senha errada e uma conta desativada, para que ninguém possa descobrir quais nomes existem.
 
-**Correção.** Um administrador pode verificar a conta em [[ui:administration]] e usar [[ui:enableUser]] se ela estiver desativada, ou [[ui:resetPassword]] para definir uma nova senha.
+**Correção.** Um administrador pode abrir a conta com [[ui:accessManage]] em [[ui:administration]] e usar [[ui:enableUser]] se ela estiver desativada, ou [[ui:resetPassword]] para definir uma nova senha.
 
 ### Tentativas demais {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Durante uma atualização, o console se reconecta sozinho. Não envie a solicita
 
 1. Leia a chave de `config/bootstrap-token.txt` como root ou Administrador.
 2. No console, abra [[ui:keySignIn]], cole a chave e selecione [[ui:connect]].
-3. Abra [[ui:administration]]. Use [[ui:resetPassword]] para a conta, ou [[ui:createUser]] para criar um novo administrador.
-4. Selecione [[ui:disconnect]] e entre com a conta.
+3. Abra [[ui:administration]]. Selecione [[ui:accessManage]] na linha da conta e use [[ui:resetPassword]], ou crie um novo administrador com [[ui:createUser]].
+4. Selecione [[ui:signOut]] no menu da parte inferior da barra lateral e entre com a conta.
 
 O formulário [[ui:welcomeOwner]] funciona somente enquanto o servidor não tem nenhuma conta.
 
@@ -294,7 +294,7 @@ Execute o instalador gráfico novamente para restaurar os tipos de inicializaç�
 
 **Envie feedback com logs.**
 
-1. Entre e selecione [[ui:reportOpen]] na barra superior.
+1. Entre, abra o menu da sua conta e selecione [[ui:reportOpen]].
 2. Descreva o problema e adicione o ID da solicitação. Você pode adicionar até 6 capturas de tela.
 3. Se você for administrador, ative [[ui:reportServerLog]]. Isso anexa as linhas de log mais recentes da API (cerca de 1,5 MiB) e um resumo do sistema sem endereços e segredos.
 4. Selecione [[ui:reportShow]] para ver exatamente o que será enviado, depois [[ui:reportSend]].

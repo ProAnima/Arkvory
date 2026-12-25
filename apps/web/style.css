@@ -16,5 +16,9 @@
 @import url('./backups.css');
 @import url('./operations.css');
 @import url('./report.css');
+@import url('./sections.css');
+@import url('./account.css');
+@import url('./palette.css');
+@import url('./files.css');
 @import url('./sign-in.css');
 @import url('./onboarding.css');

@@ -17,7 +17,7 @@ description: 빌드에 스테이지를 표시하고 다른 리포지토리로 �
 
 ## 스테이지 추가 및 제거 {#stages}
 
-콘솔에서 [[ui:metadata]]에서 아티팩트를 엽니다. [[ui:promotionTitle]] 섹션에는 빌드의 스테이지와 함께 [[ui:stagesTitle]]가 표시됩니다. [[ui:stageName]]을 입력하고 원한다면 [[ui:stageComment]]도 입력한 다음 [[ui:stageAdd]]를 선택합니다. 각 스테이지에는 제거 버튼이 있으며, 콘솔이 확인을 요청합니다: 이 스테이지를 요청하는 배포는 다른 버전을 선택하게 됩니다.
+콘솔에서 아티팩트를 엽니다. [[ui:stagesTitle]] 섹션에는 빌드의 스테이지가 표시됩니다. [[ui:stageName]]를 입력하고 원한다면 [[ui:stageComment]]도 입력한 다음 [[ui:stageAdd]]를 선택합니다. 각 스테이지에는 제거 버튼이 있으며, 콘솔이 확인을 요청합니다: 이 스테이지를 요청하는 배포는 다른 버전을 선택하게 됩니다.
 
 스테이지는 카탈로그에서도 각 행의 칩으로 표시되며, [[ui:packages]]의 [[ui:packageStages]] 열에도 표시됩니다.
 

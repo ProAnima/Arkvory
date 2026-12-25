@@ -10,77 +10,11 @@
 }
 /* One rhythm inside a screen: a card, or a row of cards, after another keeps the same gap.
    Screens laid out as a grid set it themselves; these two are plain flow. */
-:where(#help-panel, #metadata-panel)
-  > :where(.card, .guide-grid, .split-layout)
-  + :where(.card, .guide-grid) {
+:where(#help-panel, #metadata-panel) > :where(.card, .guide-grid) + :where(.card, .guide-grid) {
   margin-top: var(--section-gap);
-}
-.connection {
-  margin-bottom: var(--section-gap);
-  padding: var(--space-2) var(--panel-padding);
 }
 summary {
   cursor: pointer;
-}
-.connection > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  list-style: none;
-  font-weight: var(--weight-medium);
-}
-.connection > summary::-webkit-details-marker {
-  display: none;
-}
-.connection-heading {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.connection-icon {
-  font-size: var(--text-lg);
-  color: var(--color-accent);
-}
-.connection-body {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-.sign-in-form,
-.connection-fields {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.sign-in-form > label {
-  flex: 1 1 var(--sign-in-field-min);
-}
-.sign-in-actions,
-.session-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.connection-repository {
-  flex: 0 1 var(--sign-in-field-min);
-}
-.connection-fields > .hint {
-  flex: 1 1 var(--sign-in-field-min);
-  align-self: center;
-}
-.connection-fields > .grow {
-  flex: 1 1 30%;
-}
-.key-login > form {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
 }
 label {
   display: flex;
@@ -253,16 +187,6 @@ button.link-button {
   letter-spacing: var(--tracking-normal);
   text-transform: none;
 }
-.catalog-card > .search-form {
-  align-items: center;
-  padding-inline: var(--panel-padding);
-}
-.catalog-card > .catalog-filter {
-  margin-inline: var(--panel-padding);
-  margin-bottom: var(--space-2);
-  padding-block: 0;
-  border-top: 0;
-}
 .search-form > label:not(.grow) {
   flex: 0 1 20%;
   min-width: var(--label-min);
@@ -320,7 +244,6 @@ progress,
 #download-summary {
   font-variant-numeric: tabular-nums;
 }
-.artifact-id,
 .mono {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -351,9 +274,6 @@ td button {
 .padded .table-footer {
   padding-inline: 0;
   padding-bottom: 0;
-}
-.padded .package-toolbar {
-  padding-bottom: var(--space-3);
 }
 .empty-state {
   display: flex;
@@ -390,12 +310,6 @@ td button {
 .empty-visual svg {
   width: 100%;
   height: 100%;
-}
-.split-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside-width));
-  gap: var(--section-gap);
-  align-items: start;
 }
 .stack {
   display: flex;
@@ -450,25 +364,6 @@ ul:empty {
   font-size: var(--text-symbol);
   color: var(--color-accent);
 }
-.resume-settings {
-  border-bottom: var(--border-width) solid var(--color-border);
-  padding-bottom: var(--space-4);
-}
-.resume-settings summary {
-  font-weight: var(--weight-medium);
-}
-.resume-settings .hint {
-  margin-top: var(--space-3);
-}
-.transfer-card h2 {
-  margin-bottom: var(--space-5);
-}
-.transfer-card output {
-  display: block;
-  font-size: var(--text-sm);
-  overflow-wrap: anywhere;
-  margin-bottom: var(--space-4);
-}
 progress {
   display: block;
   appearance: none;
@@ -479,7 +374,6 @@ progress {
   width: 100%;
   background: var(--color-border);
   accent-color: var(--color-accent);
-  margin-bottom: var(--space-5);
 }
 progress::-webkit-progress-bar {
   background: var(--color-border);

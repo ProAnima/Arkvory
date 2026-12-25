@@ -152,6 +152,7 @@ export class FleetPage {
       if (!current()) return;
       this.status.hidden = true;
       this.render(sites);
+      element('fleet-read-all', HTMLButtonElement).hidden = sites.length === 0;
       if (overview) this.overview.show(overview, sites);
       else this.overview.clear();
     } catch (error) {

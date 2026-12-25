@@ -17,7 +17,7 @@ Um nome de estágio tem de 1 a 32 caracteres: letras minúsculas, dígitos, `.`,
 
 ## Adicionar e remover estágios {#stages}
 
-No console, abra o artefato em [[ui:metadata]]. A seção [[ui:promotionTitle]] mostra [[ui:stagesTitle]] com os estágios do build. Informe um [[ui:stageName]] e, se quiser, um [[ui:stageComment]], depois selecione [[ui:stageAdd]]. Cada estágio tem um botão para removê-lo, e o console pede confirmação: as implantações que pedirem esse estágio escolherão outra versão.
+No console, abra o artefato. A seção [[ui:stagesTitle]] mostra os estágios do build. Informe um [[ui:stageName]] e, se quiser, um [[ui:stageComment]], depois selecione [[ui:stageAdd]]. Cada estágio tem um botão para removê-lo, e o console pede confirmação: as implantações que pedirem esse estágio escolherão outra versão.
 
 Os estágios também aparecem no catálogo, como chips em cada linha, e na coluna [[ui:packageStages]] de [[ui:packages]].
 

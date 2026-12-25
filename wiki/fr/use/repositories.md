@@ -30,7 +30,7 @@ Aucune commande ne crée un dépôt. Un dépôt existe dès que l’accès à ce
 
 Un administrateur fait l’une de ces actions :
 
-- Accorder à un groupe l’accès au nouveau nom. Dans la console, ouvrez [[ui:administration]], développez [[ui:manageGrants]], choisissez le groupe, saisissez le nom dans [[ui:repository]], choisissez [[ui:read]] ou [[ui:write]] et sélectionnez [[ui:saveGrant]]. Le groupe `arkvory-owners`, auquel appartient le propriétaire, est un bon choix pour la première autorisation. Voir [Groupes et accès aux dépôts](./accounts#groups).
+- Accorder à un groupe l’accès au nouveau nom. Dans la console, ouvrez [[ui:administration]], sélectionnez [[ui:accessManage]] sur la ligne du groupe, saisissez le nom sous [[ui:grants]], choisissez [[ui:read]] ou [[ui:write]] et sélectionnez [[ui:saveGrant]]. Le groupe `arkvory-owners`, auquel appartient le propriétaire, est un bon choix pour le premier accès. Voir [Groupes et accès aux dépôts](./accounts#groups).
 - Nommer le dépôt dans la politique d’un compte de service. Voir [Comptes de service et clés pour la CI](./accounts#service-accounts).
 
 Avec l’API, `setGroupGrant` et `setServicePolicy` font la même chose. Une faute de frappe crée un nouveau nom erroné : vérifiez l’orthographe. Le nom `releases` existe après l’installation, avec un accès en écriture pour le groupe `arkvory-owners`.
@@ -42,7 +42,7 @@ Vous ne voyez que les dépôts sur lesquels votre identifiant possède un droit.
 Dans la console, ouvrez [[ui:repositories]]. Chaque carte affiche le nom du dépôt et, sous [[ui:repositoryRights]], les actions dont vous disposez. Les boutons sont :
 
 - [[ui:repositoryOpen]] ouvre le catalogue du dépôt. Il apparaît lorsque vous pouvez lister les artefacts.
-- [[ui:repositoryStorage]] ouvre le catalogue avec les réglages de stockage. Il apparaît lorsque vous pouvez lire la politique de stockage ou les diagnostics.
+- [[ui:repositoryStorage]] ouvre les réglages de stockage du dépôt, sous la liste. Il apparaît lorsque vous pouvez lire la politique de stockage ou les diagnostics.
 - [[ui:repositoryAccess]] mène à l’administration des utilisateurs et des services. Il apparaît pour les administrateurs et les administrateurs de service.
 
 La liste affiche 50 dépôts à la fois ; [[ui:managementMore]] charge la page suivante et [[ui:managementReload]] l’actualise. Un miroir affiche le badge [[ui:mirrorBadge]].
@@ -71,7 +71,7 @@ Une carte contient `id`, `formats` (toujours `upack` et `assets`) et `permission
 
 ## Choisir un dépôt dans la console {#choose}
 
-La carte [[ui:connection]] contient le champ [[ui:repository]] avec une liste des dépôts que vous pouvez lire. Le champ commence par `releases`. Après votre connexion, la console le conserve si vous pouvez le lire, sinon elle choisit le premier dépôt que vous pouvez lire. Pour travailler dans un autre, saisissez son nom ou choisissez-le dans la liste. Le catalogue, les paquets, les téléversements et les détails utilisent alors ce dépôt. [[ui:repositoryOpen]] sur une carte remplit le champ pour vous.
+La liste [[ui:repository]], à côté des onglets, contient les dépôts que vous pouvez lire. Après votre connexion, la console ouvre `releases` si vous pouvez le lire, sinon le premier dépôt que vous pouvez lire. Pour travailler dans un autre, choisissez-le dans la liste : les fichiers, les paquets, l’historique et les téléversements utilisent alors ce dépôt, et la page ouverte l’affiche aussitôt. [[ui:repositoryOpen]] sur une carte fait la même chose et ouvre les fichiers.
 
 L’adresse d’un artefact dans la console contient son dépôt : `#/artifact/<repository>/<id>`. Un lien vers un artefact d’un dépôt que vous ne pouvez pas lire affiche un message et le catalogue.
 

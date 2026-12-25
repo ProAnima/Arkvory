@@ -17,7 +17,7 @@ description: '用阶段标记构建，将它们晋级到另一个仓库，并让
 
 ## 添加和移除阶段 {#stages}
 
-在控制台中，在 [[ui:metadata]] 中打开该制品。[[ui:promotionTitle]] 区域显示 [[ui:stagesTitle]] 以及构建的各阶段。输入 [[ui:stageName]]，如果您愿意，还可以输入 [[ui:stageComment]]，然后选择 [[ui:stageAdd]]。每个阶段都有一个移除按钮，控制台会要求确认：请求此阶段的部署将挑选另一个版本。
+在控制台中，打开该制品。[[ui:stagesTitle]] 区域显示构建的各阶段。输入 [[ui:stageName]]，如果您愿意，还可以输入 [[ui:stageComment]]，然后选择 [[ui:stageAdd]]。每个阶段都有一个移除按钮，控制台会要求确认：请求此阶段的部署将挑选另一个版本。
 
 阶段也会显示在目录中（作为每行的标签），以及 [[ui:packages]] 的 [[ui:packageStages]] 列中。
 

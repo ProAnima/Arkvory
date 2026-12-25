@@ -162,7 +162,7 @@ Konten mit Passwort und der Wiederherstellungsschlüssel haben diese Rechte nich
 3. Öffnen Sie in der Konsole [[ui:keySignIn]], fügen Sie den Schlüssel ein und wählen Sie [[ui:connect]].
 4. Öffnen Sie [[ui:repositories]] und wählen Sie auf der Karte des Repositorys [[ui:repositoryStorage]].
 
-Das Panel [[ui:storageTitle]] erscheint über dem Katalog. Ohne die Rechte bleibt das Panel verborgen.
+Das Panel [[ui:storageTitle]] öffnet sich unter der Liste der Repositorys. Ohne die Rechte bleibt das Panel verborgen.
 
 Eine aktivierte Aufbewahrungsrichtlinie ist an den **Schlüssel gebunden, der sie aktiviert hat**. Jeder automatische Lauf prüft erneut, dass dieser Schlüssel noch aktiv, nicht abgelaufen ist und noch `storage.manage` und `artifact.delete` hat. Wenn Sie den Schlüssel widerrufen oder seine Rechte einschränken, stoppt die Löschung, und das Ereignis `retention.failed` erscheint. Nachdem Sie den Schlüssel rotiert haben, speichern Sie die Richtlinie erneut mit dem neuen Schlüssel.
 
@@ -287,7 +287,7 @@ Die Karenzzeit ist kein Papierkorb. Beim Wert 0 kann eine Datei sofort verschwin
 
 Sie können ein veröffentlichtes Artefakt von Hand löschen. Sie brauchen `artifact.delete` am Repository.
 
-1. Öffnen Sie das Artefakt in [[ui:metadata]] und suchen Sie [[ui:deletionTitle]].
+1. Öffnen Sie das Artefakt und suchen Sie [[ui:deletionTitle]].
 2. Wählen Sie [[ui:deletionInspect]]. Die Konsole zeigt, was das Artefakt noch verwendet. Wenn etwas die Löschung blockiert, müssen Sie diese Abhängigkeit zuerst entfernen.
 3. Fügen Sie die ID des Artefakts zur Bestätigung ein und wählen Sie dann [[ui:deletionSubmit]].
 

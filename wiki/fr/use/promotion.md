@@ -17,7 +17,7 @@ Un nom d’étape comporte de 1 à 32 caractères : lettres minuscules, chiffres
 
 ## Ajouter et retirer des étapes {#stages}
 
-Dans la console, ouvrez l’artefact dans [[ui:metadata]]. La section [[ui:promotionTitle]] affiche [[ui:stagesTitle]] avec les étapes du build. Saisissez un [[ui:stageName]] et, si vous le souhaitez, un [[ui:stageComment]], puis sélectionnez [[ui:stageAdd]]. Chaque étape dispose d’un bouton pour la retirer, et la console demande confirmation : les déploiements qui demandent cette étape choisiront une autre version.
+Dans la console, ouvrez l’artefact. La section [[ui:stagesTitle]] affiche les étapes du build. Saisissez une [[ui:stageName]] et, si vous le souhaitez, un [[ui:stageComment]], puis sélectionnez [[ui:stageAdd]]. Chaque étape dispose d’un bouton pour la retirer, et la console demande confirmation : les déploiements qui demandent cette étape choisiront une autre version.
 
 Les étapes apparaissent aussi dans le catalogue, sous forme de pastilles sur chaque ligne, et dans la colonne [[ui:packageStages]] de [[ui:packages]].
 

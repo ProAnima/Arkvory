@@ -1,0 +1,146 @@
+/* The theme and the language stand in one of two places; the other one takes no room. */
+.preferences-place:not(:has(> *)) {
+  display: none;
+}
+/* A line of explanation and its question mark stay together. */
+.hint-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.hint-line > p {
+  margin: 0;
+}
+/* Who is signed in: at the foot of the menu, the menu that opens there and the account page. */
+.account-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--control-small-height);
+  height: var(--control-small-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-info-bg);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.account-open {
+  flex: 1 1 auto;
+  justify-content: start;
+  min-width: 0;
+  padding-inline: var(--space-2);
+  background: transparent;
+  text-align: start;
+  anchor-name: --account-anchor;
+}
+.account-who {
+  display: grid;
+  min-width: 0;
+}
+.account-who > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-who > small {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-normal);
+}
+.account-menu {
+  position: fixed;
+  inset: auto auto var(--space-12) var(--space-3);
+  width: var(--account-menu-width);
+  margin: 0;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-tooltip);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+}
+.account-menu:popover-open {
+  display: grid;
+  gap: var(--space-1);
+}
+@supports (position-area: top) {
+  .account-menu {
+    position-anchor: --account-anchor;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    inset: auto;
+    margin-block: var(--space-2);
+  }
+}
+.account-menu > button {
+  justify-content: start;
+  gap: var(--space-3);
+  padding-inline: var(--space-3);
+  background: transparent;
+  font-weight: var(--weight-normal);
+  text-align: start;
+}
+.account-menu > #logout,
+.account-menu > .preferences-place {
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+}
+.account-menu > .preferences-place {
+  padding: var(--space-2) var(--space-1);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.account-menu > #logout {
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+.account-menu .preferences {
+  display: grid;
+}
+.account-menu .theme-control select,
+.account-menu .lang-menu > button {
+  width: 100%;
+}
+.account-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.account-part > h2 {
+  margin-bottom: var(--space-3);
+}
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.field-row > label {
+  flex: 0 1 var(--sign-in-width);
+}
+/* On a phone the account is a round mark in the brand row, beside the menu button. */
+@media (max-width: 760px) {
+  .sidebar-bottom {
+    order: 1;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+  }
+  .account-who {
+    display: none;
+  }
+  .mobile-menu {
+    order: 2;
+  }
+  #workspace-navigation {
+    order: 3;
+  }
+}

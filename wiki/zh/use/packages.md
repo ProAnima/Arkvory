@@ -35,9 +35,9 @@ UPack 是一个 ZIP 文件，其根目录中有一个 `upack.json` 文件。清�
 
 ### 在控制台中 {#publish-console}
 
-1. 在 [[ui:upload]] 中上传归档。参见[上传与下载](./transfers)。
-2. 使用 [[ui:open]] 在 [[ui:catalog]] 中打开该制品。
-3. 在 [[ui:metadata]] 中选择 [[ui:register]]。控制台会显示它注册的名称和版本。
+1. 在 [[ui:upload]] 中上传归档。参见[上传与下载](./transfers)。控制台会自动注册有效的 UPack 包，并显示其名称和版本。
+2. 要注册以其他方式上传的归档，请在 [[ui:catalog]] 中选择其名称。
+3. 在 [[ui:settingsAdvanced]] 下，选择 [[ui:register]]。控制台会显示它注册的名称和版本。
 
 该包现在会出现在 [[ui:packages]] 中。
 
@@ -68,7 +68,7 @@ console.log(entry.group, entry.name, entry.version);
 
 ## 列出和筛选 {#list}
 
-在控制台中打开 [[ui:packages]]。输入 [[ui:packageGroup]] 或 [[ui:packageName]]：两者都精确匹配，忽略字母大小写。在 [[ui:sortBy]] 中选择一列，在 [[ui:direction]]（[[ui:ascending]] 或 [[ui:descending]]）中选择顺序，并在 [[ui:groupBy]]（[[ui:packageGroup]]、[[ui:packageName]] 或 [[ui:noGrouping]]）中选择分组，然后选择 [[ui:apply]]。[[ui:clearFilters]] 会重置表单。表格显示每个版本的组、名称、版本和阶段。[[ui:open]] 显示制品。[[ui:previousPage]] 和 [[ui:nextPage]] 在各页之间移动。
+在控制台中打开 [[ui:packages]]。输入 [[ui:packageName]]，或打开 [[ui:filters]] 并输入 [[ui:packageGroup]]：两者都精确匹配，忽略字母大小写。筛选条件还包括 [[ui:sortBy]] 中的列、[[ui:direction]] 中的顺序（[[ui:ascending]] 或 [[ui:descending]]）和 [[ui:groupBy]] 中的分组（[[ui:packageGroup]]、[[ui:packageName]] 或 [[ui:noGrouping]]）。每次更改后，列表都会随之更新。[[ui:clearFilters]] 会重置表单。表格显示每个版本的名称、组、版本和阶段。选择名称可打开制品。[[ui:previousPage]] 和 [[ui:nextPage]] 在各页之间移动。
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

@@ -37,7 +37,9 @@ class BackupConsole {
       pointsMore: element('backup-points-more', HTMLButtonElement),
       jobsMore: element('backup-jobs-more', HTMLButtonElement),
       save: element('backup-plan-save', HTMLButtonElement),
-      view: new BackupStatusView(),
+      view: new BackupStatusView(() => {
+        this.turnOnSchedule();
+      }),
       form: new BackupPlanForm(),
       pointRows: new PointRows(element('backup-points', HTMLTableSectionElement), () =>
         this.pointActions(),
@@ -83,6 +85,10 @@ class BackupConsole {
     }).observe(ui.panel, { attributes: true, attributeFilter: ['hidden'] });
   }
 
+  private turnOnSchedule() {
+    if (this.session && this.ui.form.turnOn()) savePlan(this.session, this.ui);
+  }
+
   private pointActions(): PointActions {
     const session = this.session;
     if (!session) return {};
@@ -117,6 +123,7 @@ class BackupConsole {
       this.ui.run.hidden = !access.run;
       this.ui.retention.hidden = !access.retention;
       this.ui.form.editable(access.plan);
+      this.ui.view.planner = access.plan;
     } catch (error) {
       // Without discovery the screen stays hidden; the reason is reported like other consoles.
       if (this.session === session) showFailure(element('status', HTMLOutputElement), error);
@@ -129,6 +136,7 @@ class BackupConsole {
     const ui = this.ui;
     this.nav.hidden = true;
     for (const button of [ui.run, ui.retention, ui.pointsMore, ui.jobsMore]) button.hidden = true;
+    ui.view.planner = false;
     ui.view.clear();
     ui.pointRows.clear();
     ui.jobRows.clear();

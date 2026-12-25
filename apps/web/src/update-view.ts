@@ -25,6 +25,7 @@ export class UpdateView {
   readonly form = element('update-settings', HTMLFormElement);
   readonly automatic = element('update-automatic', HTMLInputElement);
   readonly hour = element('update-hour', HTMLSelectElement);
+  readonly save = element('update-save', HTMLButtonElement);
   readonly check = element('update-check', HTMLButtonElement);
   readonly install = element('update-install', HTMLButtonElement);
   readonly dialog = element('update-confirm', HTMLDialogElement);
@@ -43,6 +44,8 @@ export class UpdateView {
   }
   clear() {
     this.disable();
+    this.install.hidden = true;
+    this.save.hidden = true;
     this.form.reset();
     for (const id of ['update-current', 'update-latest', 'update-checked', 'update-notice']) {
       const node = element(id, HTMLElement);
@@ -65,10 +68,11 @@ export class UpdateView {
     const working = pending || snapshot?.phase === 'updating' || snapshot?.phase === 'checking';
     this.check.disabled = stale || working;
     this.controls(stale || working);
+    this.save.hidden = !dirty;
     if (!snapshot) {
       feedback(this.output, 'updateUnavailable');
       this.banner.hidden = true;
-      this.install.disabled = true;
+      this.install.hidden = true;
       return;
     }
     element('update-current', HTMLElement).textContent = snapshot.currentVersion;
@@ -91,6 +95,8 @@ export class UpdateView {
     if (snapshot.channel) message(hub, 'updateHub', { channel: snapshot.channel });
     const available = snapshot.latest && newer(snapshot.latest.version, snapshot.currentVersion);
     this.banner.hidden = !available;
+    // Nothing to install: no button that does nothing.
+    this.install.hidden = !available;
     if (available && snapshot.latest)
       message(element('update-notice', HTMLElement), 'updateAvailable', {
         version: snapshot.latest.version,
@@ -114,7 +120,12 @@ export class UpdateView {
                   ? 'updatePinned'
                   : migration
                     ? 'updateMigration'
-                    : 'updateIdle',
+                    : available
+                      ? 'updateAvailable'
+                      : snapshot.latest
+                        ? 'updateIdle'
+                        : 'updateNotChecked',
+      { version: snapshot.latest?.version ?? '' },
     );
   }
 }

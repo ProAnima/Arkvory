@@ -38,7 +38,7 @@ Necesita una clave en el origen y un comando en el espejo.
 El espejo necesita una clave que solo pueda leer el repositorio de origen. No hace falta una clave de escritura.
 
 1. En el origen, abra [[ui:services]] con la clave de recuperación o con una clave de operador.
-2. Seleccione [[ui:serviceCreate]] y, en [[ui:servicePolicy]], añada el repositorio. Seleccione [[ui:bindingRead]] para rellenar los permisos que necesita un espejo. Incluyen `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` y `package.read`.
+2. Seleccione [[ui:serviceCreate]] e indique el repositorio. Seleccione [[ui:bindingRead]] para rellenar los permisos que necesita un espejo. Incluyen `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` y `package.read`.
 3. Seleccione [[ui:keyIssue]], copie el secreto, confirme la opción [[ui:keySaved]] y seleccione [[ui:keyActivate]]. Una clave que no se activa caduca a los 15 minutos.
 4. Guarde el secreto en un archivo del servidor del espejo. El archivo contiene solo la clave, en una línea, de 16 a 4000 caracteres imprimibles. Solo root o el grupo Administradores pueden leerlo.
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 Cuando el origen rechaza la clave, el comando se detiene antes de cambiar nada e indica el motivo: la clave no se acepta (401), no tiene permiso para leer el repositorio (403) o el repositorio no existe en el origen (404). Un repositorio que ya replica un origen rechaza otro origen con el mensaje `NAME mirrors another source; detach it first`.
 
-En la instalación del espejo, dé acceso al repositorio a las personas y las herramientas. Un repositorio existe en cuanto lo nombra un permiso o una política de servicio. Use [[ui:manageGrants]] en [[ui:administration]] para las personas y una política de servicio para las herramientas. Los permisos del origen no se trasladan.
+En la instalación del espejo, dé acceso al repositorio a las personas y las herramientas. Un repositorio existe en cuanto lo nombra un permiso o una política de servicio. Para las personas, use [[ui:accessManage]] en la fila de un grupo en [[ui:administration]]; para las herramientas, una política de servicio. Los permisos del origen no se trasladan.
 
 ### HTTPS con su propia entidad de certificación {#ca-file}
 

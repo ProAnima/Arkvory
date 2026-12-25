@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### В консоли {#put-console}
 
 1. Загрузите файл в разделе [[ui:upload]]. См. [Загрузки и скачивания](./transfers).
-2. Откройте артефакт в разделе [[ui:catalog]] кнопкой [[ui:open]].
-3. В блоке [[ui:assetTitle]] введите [[ui:assetPath]], например `releases/current.upack`.
+2. Нажмите на имя загруженного файла там же или позже в разделе [[ui:catalog]], чтобы открыть его страницу.
+3. Откройте [[ui:settingsAdvanced]]. В блоке [[ui:assetTitle]] введите [[ui:assetPath]], например `releases/current.upack`.
 4. Введите [[ui:currentRevision]]: `0` для нового пути или текущую версию, показанную в разделе [[ui:history]].
 5. Нажмите [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Версии и история {#history}
 
-В консоли откройте раздел [[ui:history]], введите путь в поле [[ui:assetPath]] и нажмите [[ui:historyLoad]]. В таблице есть столбцы [[ui:revision]], [[ui:date]] (время), [[ui:actor]] (автор) и, для восстановленных версий, [[ui:source]] — версия, из которой они получены. Сначала идут новые. Кнопка [[ui:historyMore]] загружает более старые по 50 за раз. Кнопка [[ui:open]] в строке открывает артефакт этой версии, откуда можно скачать его исходное содержимое.
+В консоли откройте раздел [[ui:history]], в поле [[ui:assetPath]] выберите путь из предложенных или введите его и нажмите [[ui:historyLoad]]. В таблице есть столбцы [[ui:revision]], [[ui:date]] (время), [[ui:actor]] (автор) и, для восстановленных версий, [[ui:source]] — версия, из которой они получены. Сначала идут новые. Кнопка [[ui:historyMore]] загружает более старые по 50 за раз. Кнопка [[ui:open]] в строке открывает артефакт этой версии, откуда можно скачать его исходное содержимое.
 
 В API `getAssetHistory` (`…/asset/history?path=&before=`) возвращает страницы, сначала новые, а `before` — последняя версия предыдущей страницы. `getAssetRevision` (`…/asset/revision?path=&revision=`) возвращает одну версию. У версий, записанных до того, как история стала фиксировать автора и время, эти поля пусты. Для чтения нужен `asset.read`.
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 Метки — свободный текст. Они не дают доступа и не перемещают файлов. Консоль предлагает [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`), но допустима любая метка, а `relase` не исправляется. Для одобрения, на которое опираются развёртывания, используйте стадию ([Стадии и продвижение](./promotion)).
 
-**Консоль.** Откройте артефакт в разделе [[ui:metadata]]. Введите [[ui:labels]] и [[ui:collections]] через запятую. Чтобы добавить поле в блок [[ui:metadataFields]], нажмите [[ui:metadataAdd]] и заполните [[ui:metadataKey]] и [[ui:metadataValue]]. В поле [[ui:metadataJson]] те же данные редактируются как JSON. Нажмите [[ui:save]].
+**Консоль.** Откройте артефакт. Введите [[ui:labels]] и [[ui:collections]] через запятую. Чтобы добавить поле в блок [[ui:metadataFields]], нажмите [[ui:metadataAdd]] и заполните [[ui:metadataKey]] и [[ui:metadataValue]]. В поле [[ui:metadataJson]] те же данные редактируются как JSON. Нажмите [[ui:save]].
 
 **arkvoryctl.** При загрузке `--label test` добавляет одну метку, а `--file metadata.json` задаёт `labels` и `metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 Для чтения нужен `annotation.read`, для записи — `annotation.write` вместе с `artifact.read`.
 
-**Поиск.** В разделе [[ui:catalog]] введите текст в строке поиска и нажмите [[ui:search]]: текст сопоставляется с именем файла и значениями метаданных без учёта регистра. Поле [[ui:labelFilter]] показывает артефакты с одной меткой. Поле [[ui:metadataFilter]] сопоставляет ключ и значение точно, включая регистр. С `arkvoryctl`:
+**Поиск.** В разделе [[ui:catalog]] введите текст в строке поиска: он сопоставляется с именем файла и значениями метаданных без учёта регистра. Кнопка [[ui:filters]] открывает остальное: [[ui:labelFilter]] показывает артефакты с одной меткой, а [[ui:metadataKey]] и [[ui:metadataValue]] сопоставляются точно, включая регистр. С `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

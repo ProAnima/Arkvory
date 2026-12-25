@@ -18,7 +18,7 @@ export interface ConsoleContext {
   /** The credential in use, empty when signed out. A change of it is an `input` event. */
   readonly token: HTMLInputElement;
   /**
-   * The id chosen on the connection card. An answer belongs on the screen only while this value
+   * The id of the chosen resource. An answer belongs on the screen only while this value
    * and the credential are the ones it was asked with.
    */
   readonly resource: HTMLInputElement;
@@ -29,8 +29,8 @@ export interface ConsoleContext {
   /** Puts content into the download queue of the console. */
   readonly download: (resource: string, item: string, name: string) => Promise<void>;
   /**
-   * Tells the connection card whether the chosen resource answered. True also reads the panels
-   * of the resource again, false clears them.
+   * Tells the console whether the chosen resource answered. True also reads the panels of the
+   * resource again, false clears them.
    */
   readonly connected: (connected: boolean) => void;
   /**
@@ -38,6 +38,16 @@ export interface ConsoleContext {
    * happens while a transfer of this page runs.
    */
   readonly choose: (resource: string, storage?: boolean) => void;
+  /** Chooses another resource for the page on the screen. Nothing happens during a transfer. */
+  readonly change: (resource: string) => void;
+}
+
+/** One answer of the quick search. */
+export interface FoundItem {
+  readonly name: string;
+  /** The resource it belongs to. */
+  readonly place: string;
+  readonly open: () => void;
 }
 
 export interface InstalledApplication {
@@ -64,7 +74,7 @@ export interface ApplicationPage {
 
 /** The list of the chosen resource and the item opened from it. */
 export interface ContentScreens {
-  /** Made after the pages of management, before the connection card, which connects them. */
+  /** Made after the pages of management, before the state of the connection, which connects them. */
   readonly panels: () => ResourcePanels;
   readonly parts: ContentParts;
   /** Reads the list again from its first page. */
@@ -74,6 +84,8 @@ export interface ContentScreens {
   /** Opens one item by its address; rejects when it cannot be shown. */
   open(resource: string, item: string): Promise<void>;
   isOpen(resource: string, item: string): boolean;
+  /** A few items by a part of their name, from every resource this person may read. */
+  find(text: string): Promise<readonly FoundItem[]>;
   /**
    * Empties the list, then the panels through `connected(false)`, then the open item. Answers
    * still on their way must change nothing after it.
@@ -81,6 +93,11 @@ export interface ContentScreens {
   clear(): void;
   /** Signed out: also drops what outlives a change of the resource. */
   forget(): void;
+  /**
+   * Somebody signed in, by name if the credential has one: what another person left on the pages
+   * of transfers goes.
+   */
+  signedIn(name: string | undefined): void;
   /** The upload in flight. The console chooses no other resource while there is one. */
   transfer(): AbortController | undefined;
 }

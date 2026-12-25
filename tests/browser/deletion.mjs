@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { create, base } from '../integration/fixture.mjs';
 import { chooseLanguage } from './language.mjs';
+import { fileRow, chooseTheme, openPage, signedIn } from './shell.mjs';
 
 export async function exerciseDeletion(page, f) {
   f.config.keys[0].principal.serviceAdministrator = true;
@@ -43,14 +44,13 @@ export async function exerciseDeletion(page, f) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await chooseLanguage(page, 'en');
   await fillKey(page, issued.secret);
-  await page.locator('[data-nav=catalog]').click();
   await page.locator('#connect-submit').click();
+  await signedIn(page);
+  await openPage(page, 'catalog');
   // The catalog is behind the sign-in page: an earlier search is cleared once connected.
-  await page.locator('#connection-state[data-connected=true]').waitFor();
-  await page.locator('#query').fill('');
-  await page.locator('#filter-label').fill('');
-  await page.locator('#search button').first().click();
-  const row = page.locator('#artifacts tr').filter({ hasText: id });
+  const reset = page.locator('#search-clear');
+  if (await reset.isVisible()) await reset.click();
+  const row = fileRow(page, id);
   await row.waitFor();
   await row.locator('button').first().click();
   await page.locator('#artifact-deletion').waitFor();
@@ -95,7 +95,7 @@ export async function exerciseDeletion(page, f) {
   ]) {
     await page.setViewportSize({ width, height: 1000 });
     await chooseLanguage(page, language);
-    await page.locator('#theme').selectOption(theme);
+    await chooseTheme(page, theme);
     assert.equal(await page.locator('#deletion-confirm').inputValue(), id);
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),

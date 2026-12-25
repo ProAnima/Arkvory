@@ -49,152 +49,59 @@
         <span data-i18n="navigationMenu">Sections</span
         ><span data-icon="menu" aria-hidden="true"></span>
       </button>
+
       <nav id="workspace-navigation" data-i18n-label="navigation" aria-label="Workspace navigation">
-        <p class="nav-group-label" data-i18n="navLibrary">Library</p>
-        <button type="button" data-nav="catalog" aria-current="page" aria-controls="catalog-panel">
-          <span class="nav-icon" data-icon="grid" aria-hidden="true"></span
-          ><span data-i18n="catalog">Artifacts</span>
-        </button>
-        <button type="button" data-nav="packages" aria-controls="packages-panel">
-          <span class="nav-icon" data-icon="layers" aria-hidden="true"></span>
-          <span data-i18n="packages">Packages</span>
-        </button>
-        <button type="button" data-nav="history" aria-controls="history-panel">
-          <span class="nav-icon" data-icon="history" aria-hidden="true"></span
-          ><span data-i18n="history">File history</span>
-        </button>
-        <button type="button" data-nav="metadata" aria-controls="metadata-panel">
-          <span class="nav-icon" data-icon="details" aria-hidden="true"></span
-          ><span data-i18n="metadata">Artifact details</span>
-        </button>
-        <p class="nav-group-label" data-i18n="navTransfers">Transfers</p>
-        <button type="button" data-nav="upload" aria-controls="upload-panel">
-          <span class="nav-icon" data-icon="upload" aria-hidden="true"></span
-          ><span data-i18n="upload">Upload</span>
-        </button>
-        <button type="button" data-nav="downloads" aria-controls="downloads-panel">
-          <span class="nav-icon" data-icon="download" aria-hidden="true"></span
-          ><span data-i18n="downloads">Downloads</span>
-        </button>
-        <p class="nav-group-label" data-i18n="navResources">Resources</p>
-        <button
-          type="button"
-          data-nav="administration"
-          aria-controls="administration-panel"
-          id="admin-nav"
-          hidden
-        >
-          <span class="nav-icon" data-icon="user" aria-hidden="true"></span>
-          <span data-i18n="administration">Users and access</span>
-        </button>
-        <button
-          type="button"
-          id="repositories-nav"
-          data-nav="repositories"
-          aria-controls="repositories-panel"
-          hidden
-        >
+        <button type="button" data-section="files">
           <span class="nav-icon" data-icon="folder" aria-hidden="true"></span
-          ><span data-i18n="repositories">Repositories</span>
+          ><span data-i18n="sectionFiles"></span>
         </button>
-        <button
-          type="button"
-          id="services-nav"
-          data-nav="services"
-          aria-controls="services-panel"
-          hidden
-        >
-          <span class="nav-icon" data-icon="key" aria-hidden="true"></span
-          ><span data-i18n="services">Service access</span>
+        <button type="button" data-section="transfers">
+          <span class="nav-icon" data-icon="mirror" aria-hidden="true"></span
+          ><span data-i18n="navTransfers"></span>
         </button>
-        <button
-          type="button"
-          id="capacity-nav"
-          data-nav="capacity"
-          aria-controls="capacity-panel"
-          hidden
-        >
-          <span class="nav-icon" data-icon="gauge" aria-hidden="true"></span>
-          <span data-i18n="capacity">Storage overview</span>
+        <button type="button" data-section="repositories">
+          <span class="nav-icon" data-icon="database" aria-hidden="true"></span
+          ><span data-i18n="repositories"></span>
         </button>
-        <button
-          type="button"
-          id="mirrors-nav"
-          data-nav="mirrors"
-          aria-controls="mirrors-panel"
-          hidden
-        >
-          <span class="nav-icon" data-icon="mirror" aria-hidden="true"></span>
-          <span data-i18n="mirrors">Mirrors</span>
+        <button type="button" data-section="access">
+          <span class="nav-icon" data-icon="user" aria-hidden="true"></span
+          ><span data-i18n="access"></span>
         </button>
-        <button type="button" id="fleet-nav" data-nav="fleet" aria-controls="fleet-panel" hidden>
-          <span class="nav-icon" data-icon="sites" aria-hidden="true"></span>
-          <span data-i18n="fleet">Sites</span>
+        <button type="button" data-section="server">
+          <span class="nav-icon" data-icon="server" aria-hidden="true"></span
+          ><span data-i18n="sectionServer"></span
+          ><span class="nav-notice" hidden
+            ><span class="sr-only" data-i18n="sectionNotice"></span
+          ></span>
         </button>
-        <button
-          type="button"
-          id="cluster-nav"
-          data-nav="cluster"
-          aria-controls="cluster-panel"
-          hidden
-        >
-          <span class="nav-icon" data-icon="server" aria-hidden="true"></span>
-          <span data-i18n="cluster">Cluster</span>
+        <button type="button" data-section="sites">
+          <span class="nav-icon" data-icon="sites" aria-hidden="true"></span
+          ><span data-i18n="fleet"></span>
         </button>
-        <button
-          type="button"
-          data-nav="updates"
-          aria-controls="updates-panel"
-          id="updates-nav"
-          hidden
-        >
-          <span class="nav-icon" data-icon="refresh" aria-hidden="true"></span>
-          <span data-i18n="updates">Updates</span>
+        <button type="button" data-section="help">
+          <span class="nav-icon" data-icon="help" aria-hidden="true"></span
+          ><span data-i18n="sectionHelp"></span>
         </button>
-        <button
-          type="button"
-          data-nav="privacy"
-          aria-controls="privacy-panel"
-          id="privacy-nav"
-          hidden
-        >
-          <span class="nav-icon" data-icon="shield" aria-hidden="true"></span>
-          <span data-i18n="privacy">Privacy</span>
-        </button>
-        <button
-          type="button"
-          data-nav="modules"
-          aria-controls="modules-panel"
-          id="modules-nav"
-          hidden
-        >
-          <span class="nav-icon" data-icon="module" aria-hidden="true"></span>
-          <span data-i18n="modules">Modules &amp; licence</span>
-        </button>
-        <button
-          type="button"
-          data-nav="backups"
-          aria-controls="backups-panel"
-          id="backups-nav"
-          hidden
-        >
-          <span class="nav-icon" data-icon="database" aria-hidden="true"></span>
-          <span data-i18n="backups">Backups</span>
-        </button>
-        <button type="button" data-nav="onboarding" aria-controls="onboarding-panel">
-          <span class="nav-icon" data-icon="flag" aria-hidden="true"></span>
-          <span data-i18n="navStart">Getting started</span>
-        </button>
-        <button type="button" data-nav="help" aria-controls="help-panel">
-          <span class="nav-icon" data-icon="code" aria-hidden="true"></span>
-          <span data-i18n="help">API &amp; CLI</span>
-        </button>
-        <button type="button" data-nav="settings" aria-controls="settings-panel">
-          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
-          <span data-i18n="settings">Settings</span>
+        <button type="button" data-section="settings">
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span
+          ><span data-i18n="settings"></span>
         </button>
       </nav>
       <div class="sidebar-bottom">
+        <button
+          id="account-open"
+          class="account-open"
+          type="button"
+          popovertarget="account-menu"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          hidden
+        >
+          <span class="account-mark" aria-hidden="true"></span
+          ><span class="account-who"
+            ><span id="account-name"></span><small id="account-role"></small
+          ></span>
+        </button>
         <button
           id="sidebar-toggle"
           class="secondary"
@@ -208,7 +115,29 @@
     </aside>
     <div class="workspace">
       <header class="topbar">
-        <h1 id="page-title" tabindex="-1" data-i18n="catalog">Artifacts</h1>
+        <h1 id="page-title" tabindex="-1" data-i18n="sectionFiles">Files</h1>
+        <button
+          id="sign-in-open"
+          class="primary"
+          type="button"
+          data-go="catalog"
+          data-i18n="signIn"
+        ></button>
+        <button
+          id="palette-open"
+          class="secondary palette-open"
+          type="button"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Control+K Meta+K"
+        >
+          <span data-icon="search" aria-hidden="true"></span><span data-i18n="paletteOpen"></span
+          ><kbd
+            id="palette-shortcut"
+            class="pa-kbd"
+            aria-hidden="true"
+            data-i18n="paletteShortcut"
+          ></kbd>
+        </button>
         <button
           id="heading-upload"
           class="primary heading-action"
@@ -218,73 +147,207 @@
         >
           Upload file
         </button>
-        <div class="preferences">
-          <button id="tour-start" class="secondary" type="button" data-i18n="tourStart" hidden>
-            Take the tour
-          </button>
-          <button
-            id="report-open"
-            class="secondary"
-            type="button"
-            aria-haspopup="dialog"
-            data-i18n="reportOpen"
-            hidden
-          >
-            Feedback
-          </button>
-          <label class="theme-control"
-            ><span class="sr-only" data-i18n="theme">Appearance</span
-            ><span id="theme-icon" class="preference-icon" aria-hidden="true"></span
-            ><select id="theme">
-              <option value="system" data-i18n="system">Same as system</option>
-              <option value="light" data-i18n="light">Light</option>
-              <option value="dark" data-i18n="dark">Dark</option>
-            </select></label
-          >
-          <div class="lang-menu">
-            <button
-              type="button"
-              id="language"
-              class="lang-menu-button"
-              popovertarget="language-list"
-              aria-haspopup="menu"
-              aria-expanded="false"
+        <div id="preferences-public" class="preferences-place">
+          <div id="preferences" class="preferences">
+            <label class="theme-control"
+              ><span class="sr-only" data-i18n="theme">Appearance</span
+              ><span id="theme-icon" class="preference-icon" aria-hidden="true"></span
+              ><select id="theme">
+                <option value="system" data-i18n="system">Same as system</option>
+                <option value="light" data-i18n="light">Light</option>
+                <option value="dark" data-i18n="dark">Dark</option>
+              </select></label
             >
-              <span id="language-current" class="lang-menu-current"></span>
-              <span class="lang-menu-caret" data-icon="down" aria-hidden="true"></span>
-            </button>
-            <div id="language-list" popover="auto" class="lang-menu-list" role="menu"></div>
+            <div class="lang-menu">
+              <button
+                type="button"
+                id="language"
+                class="lang-menu-button"
+                popovertarget="language-list"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <span id="language-current" class="lang-menu-current"></span>
+                <span class="lang-menu-caret" data-icon="down" aria-hidden="true"></span>
+              </button>
+              <div id="language-list" popover="auto" class="lang-menu-list" role="menu"></div>
+            </div>
           </div>
         </div>
       </header>
-      <main id="main" tabindex="-1">
-        <details id="connection-card" class="connection card" open>
-          <summary>
-            <span class="connection-heading"
-              ><span class="connection-icon" data-icon="link" aria-hidden="true"></span
-              ><span data-i18n="connection">Repository connection</span
-              ><span id="connection-repository" class="hint" hidden></span></span
-            ><span
-              id="connection-state"
-              class="badge"
-              data-connected="false"
-              data-i18n="disconnected"
-              >Not connected</span
+      <div id="section-bar" class="section-bar">
+        <nav class="section-tabs" data-i18n-label="sectionTabs">
+          <div data-tabs="files" hidden>
+            <button type="button" data-nav="catalog" aria-controls="catalog-panel">
+              <span data-i18n="catalog"></span>
+            </button>
+            <button type="button" data-nav="packages" aria-controls="packages-panel">
+              <span data-i18n="packages"></span>
+            </button>
+            <button type="button" data-nav="history" aria-controls="history-panel">
+              <span data-i18n="history"></span>
+            </button>
+          </div>
+          <div data-tabs="transfers" hidden>
+            <button type="button" id="upload-nav" data-nav="upload" aria-controls="upload-panel">
+              <span data-i18n="upload"></span>
+            </button>
+            <button type="button" data-nav="downloads" aria-controls="downloads-panel">
+              <span data-i18n="downloads"></span>
+            </button>
+          </div>
+          <div data-tabs="repositories" hidden>
+            <button
+              type="button"
+              id="repositories-nav"
+              data-nav="repositories"
+              aria-controls="repositories-panel"
+              hidden
             >
-          </summary>
-
-          <div class="connection-body">
-            <p class="sign-in-lockup">
-              <img class="brand-mark" src="/console/arkvory.svg" width="64" height="64" alt="" />
-              <span
-                ><strong data-i18n="productShortName">Arkvory</strong
-                ><small data-i18n="studioName">by ProAnima</small></span
-              >
-            </p>
+              <span data-i18n="repositories"></span>
+            </button>
+            <button
+              type="button"
+              id="capacity-nav"
+              data-nav="capacity"
+              aria-controls="capacity-panel"
+              hidden
+            >
+              <span data-i18n="capacity"></span>
+            </button>
+          </div>
+          <div data-tabs="access" hidden>
+            <button
+              type="button"
+              id="admin-nav"
+              data-nav="administration"
+              aria-controls="administration-panel"
+              hidden
+            >
+              <span data-i18n="administration"></span>
+            </button>
+            <button
+              type="button"
+              id="services-nav"
+              data-nav="services"
+              aria-controls="services-panel"
+              hidden
+            >
+              <span data-i18n="services"></span>
+            </button>
+          </div>
+          <div data-tabs="server" hidden>
+            <button
+              type="button"
+              id="updates-nav"
+              data-nav="updates"
+              aria-controls="updates-panel"
+              hidden
+            >
+              <span data-i18n="updates"></span
+              ><span id="update-banner" class="nav-notice" hidden
+                ><span id="update-notice" class="sr-only"></span
+              ></span>
+            </button>
+            <button
+              type="button"
+              id="backups-nav"
+              data-nav="backups"
+              aria-controls="backups-panel"
+              hidden
+            >
+              <span data-i18n="backups"></span>
+            </button>
+            <button
+              type="button"
+              id="modules-nav"
+              data-nav="modules"
+              aria-controls="modules-panel"
+              hidden
+            >
+              <span data-i18n="modules"></span>
+            </button>
+            <button
+              type="button"
+              id="cluster-nav"
+              data-nav="cluster"
+              aria-controls="cluster-panel"
+              hidden
+            >
+              <span data-i18n="cluster"></span>
+            </button>
+            <button
+              type="button"
+              id="privacy-nav"
+              data-nav="privacy"
+              aria-controls="privacy-panel"
+              hidden
+            >
+              <span data-i18n="privacy"></span>
+            </button>
+          </div>
+          <div data-tabs="sites" hidden>
+            <button
+              type="button"
+              id="fleet-nav"
+              data-nav="fleet"
+              aria-controls="fleet-panel"
+              hidden
+            >
+              <span data-i18n="fleet"></span>
+            </button>
+            <button
+              type="button"
+              id="mirrors-nav"
+              data-nav="mirrors"
+              aria-controls="mirrors-panel"
+              hidden
+            >
+              <span data-i18n="mirrors"></span>
+            </button>
+          </div>
+          <div data-tabs="help" hidden>
+            <button type="button" data-nav="onboarding" aria-controls="onboarding-panel">
+              <span data-i18n="navStart"></span>
+            </button>
+            <button type="button" data-nav="help" aria-controls="help-panel">
+              <span data-i18n="help"></span>
+            </button>
+          </div>
+          <div data-tabs="settings" hidden>
+            <button type="button" data-nav="account" aria-controls="account-panel">
+              <span data-i18n="account"></span>
+            </button>
+            <button type="button" data-nav="settings" aria-controls="settings-panel">
+              <span data-i18n="settingsConsole"></span>
+            </button>
+          </div>
+        </nav>
+        <label id="repository-switch" class="repository-switch" hidden
+          ><span data-i18n="repository"></span
+          ><select id="repository-select"></select
+        ></label>
+      </div>
+      <main id="main" tabindex="-1">
+        <section id="connection-card" class="sign-in" aria-labelledby="sign-in-title">
+          <div class="sign-in-card pa-auth-card">
+            <div class="pa-auth-head">
+              <img class="pa-auth-mark" src="/console/arkvory.svg" width="44" height="44" alt="" />
+              <h2 id="sign-in-title" class="pa-auth-title" data-i18n="signInTitle">
+                Sign in to Arkvory
+              </h2>
+              <span class="pa-auth-by" data-i18n="studioName">by ProAnima</span>
+            </div>
+            <div id="sign-in-feedback" class="sign-in-feedback"></div>
             <form id="login" class="sign-in-form">
               <label
                 ><span data-i18n="accountName">Username</span
-                ><input id="login-name" autocomplete="username" required
+                ><input
+                  id="login-name"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
               /></label>
               <label
                 ><span data-i18n="password">Password</span
@@ -294,20 +357,23 @@
                   autocomplete="current-password"
                   required
               /></label>
-              <div class="sign-in-actions">
-                <button class="primary" data-i18n="signIn">Sign in</button>
-                <button type="button" id="toggle-register" class="ghost" data-i18n="signUp" hidden>
-                  Sign up
-                </button>
-              </div>
+              <button class="primary" data-i18n="signIn">Sign in</button>
+              <button type="button" id="toggle-register" class="ghost" data-i18n="signUp" hidden>
+                Sign up
+              </button>
             </form>
             <form id="register" class="sign-in-form" hidden>
               <label
                 ><span data-i18n="accountName">Username</span
-                ><input id="register-name" autocomplete="username" required
+                ><input
+                  id="register-name"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
               /></label>
               <label
-                ><span data-i18n="password">Password</span
+                ><span data-i18n="newPassword">New password</span
                 ><input
                   id="register-password"
                   type="password"
@@ -315,34 +381,16 @@
                   required
                   minlength="10"
               /></label>
-              <div class="sign-in-actions">
-                <button class="primary" data-i18n="registerAccount">Create account</button>
-                <button type="button" id="toggle-login" class="ghost" data-i18n="signIn">
-                  Sign in
-                </button>
-              </div>
+              <button class="primary" data-i18n="registerAccount">Create account</button>
+              <button type="button" id="toggle-login" class="ghost" data-i18n="signIn">
+                Sign in
+              </button>
             </form>
-            <fieldset id="connection-fields" class="connection-fields">
-              <label class="connection-repository"
-                ><span data-i18n="repository">Repository</span
-                ><input
-                  id="repository"
-                  form="connect"
-                  list="repository-options"
-                  value="releases"
-                  required
-                  autocomplete="off"
-                  spellcheck="false" /><datalist id="repository-options"></datalist
-              ></label>
-              <p class="hint" data-i18n="repositoryHint" data-help="repositoryHelpLabel">
-                After sign-in, the first repository available to you is selected.
-              </p>
-            </fieldset>
             <details id="token-login" class="disclosure key-login">
-              <summary data-i18n="keySignIn">Connect with a service or automation key</summary>
-              <form id="connect">
+              <summary data-i18n="keySignIn">Sign in with a service key</summary>
+              <form id="connect" class="sign-in-form">
                 <fieldset id="key-fields" class="connection-fields">
-                  <label class="grow"
+                  <label
                     ><span data-i18n="serviceKey">Service key</span
                     ><input
                       id="token"
@@ -351,118 +399,44 @@
                       required
                       minlength="32"
                       data-i18n-placeholder="keyPlaceholder"
-                      placeholder="Paste a service or automation key" /></label
-                  ><button id="connect-submit" class="secondary" data-i18n="connect">
-                    Connect
-                  </button>
+                      placeholder="Paste a service or automation key"
+                  /></label>
                 </fieldset>
-                <p class="hint" data-i18n="keyHint" data-help="keyHelpLabel">
+                <fieldset id="connection-fields" class="connection-fields">
+                  <label
+                    ><span data-i18n="repository">Repository</span
+                    ><input
+                      id="repository"
+                      list="repository-options"
+                      value="releases"
+                      required
+                      autocomplete="off"
+                      spellcheck="false" /><datalist id="repository-options"></datalist
+                  ></label>
+                </fieldset>
+                <button id="connect-submit" class="secondary" data-i18n="connect">Connect</button>
+                <p class="hint" data-i18n="keyHint">
                   The key stays in this tab. It is never saved in browser storage.
                 </p>
               </form>
             </details>
-            <div id="session-actions" class="session-actions" hidden>
-              <button id="logout" type="button" class="secondary" data-i18n="disconnect">
-                Disconnect
-              </button>
-            </div>
           </div>
-          <form id="change-password" class="search-form" hidden>
-            <label
-              ><span data-i18n="currentPassword">Current password</span
-              ><input
-                id="current-password"
-                type="password"
-                autocomplete="current-password"
-                required
-            /></label>
-            <label
-              ><span data-i18n="newPassword">New password</span
-              ><input
-                id="own-new-password"
-                type="password"
-                autocomplete="new-password"
-                required
-                minlength="10"
-            /></label>
-            <button class="secondary" data-i18n="changeOwnPassword">Change my password</button>
-          </form>
-          <details id="personal-tokens" class="disclosure" hidden>
-            <summary data-i18n="personalAccessTokens">Personal access tokens</summary>
-            <p class="hint" data-i18n="tokenSessionOnly" data-help="tokenSessionHelpLabel">
-              Tokens are created and revoked from a password session only; a token cannot create
-              tokens or administer accounts.
-            </p>
-            <form id="create-token-form" class="search-form">
-              <label
-                ><span data-i18n="tokenName">Token name</span
-                ><input
-                  id="new-token-name"
-                  required
-                  data-i18n-placeholder="tokenNamePlaceholder"
-                  maxlength="64"
-              /></label>
-              <label
-                ><span data-i18n="tokenExpiry">Expires after</span
-                ><select id="new-token-expiry">
-                  <option value="30" data-i18n="tokenDays30">30 days</option>
-                  <option value="90" data-i18n="tokenDays90" selected>90 days</option>
-                  <option value="365" data-i18n="tokenDays365">365 days</option>
-                </select></label
-              >
-              <label
-                ><span data-i18n="tokenScope">Access</span
-                ><select id="new-token-scope">
-                  <option value="read" data-i18n="tokenScopeRead" selected>Read only</option>
-                  <option value="read-write" data-i18n="tokenScopeReadWrite">Read and write</option>
-                </select></label
-              >
-              <button class="secondary" data-i18n="generateToken">Generate token</button>
-            </form>
-            <div id="new-token-result" class="card padded" hidden>
-              <p class="warning" data-i18n="tokenCreatedWarning">
-                Save this token now. It will not be shown again.
-              </p>
-              <div class="row">
-                <input id="created-token-value" readonly class="mono" />
-                <button
-                  type="button"
-                  id="copy-token-button"
-                  class="secondary"
-                  data-i18n="copyToken"
-                >
-                  Copy token
-                </button>
-              </div>
-              <output id="copy-token-status" class="hint" aria-live="polite"></output>
-            </div>
-            <div id="user-tokens-list" class="table-container">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th scope="col" data-i18n="tokenName">Token name</th>
-                    <th scope="col" data-i18n="tokenPrefix">Prefix</th>
-                    <th scope="col" data-i18n="tokenScope">Access</th>
-                    <th scope="col" data-i18n="tokenCreated">Created</th>
-                    <th scope="col" data-i18n="tokenExpires">Expires</th>
-                    <th scope="col" data-i18n="tokenLastUsed">Last used</th>
-                    <th scope="col" data-i18n="tokenStatus">Status</th>
-                    <th scope="col" data-i18n="actions">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="user-token-rows"></tbody>
-              </table>
-              <p id="user-tokens-empty" data-i18n="noUserTokens" class="empty-hint">
-                No personal access tokens generated yet.
-              </p>
-            </div>
-          </details>
-        </details>
+          <p class="sign-in-more">
+            <button type="button" class="link" data-go="onboarding" data-i18n="navStart"></button
+            ><button type="button" class="link" data-go="help" data-i18n="help"></button>
+          </p>
+        </section>
         <div id="global-feedback" class="status-bar" hidden>
           <span class="dot" aria-hidden="true"></span
           ><output id="status" aria-live="polite" data-i18n="ready"
             >Connect a repository to begin.</output
-          ><span id="request-id" class="error-ref"></span>
+          ><span id="request-id" class="error-ref"></span
+          ><button
+            id="status-close"
+            type="button"
+            class="ghost"
+            data-i18n="managementClose"
+          ></button>
         </div>
         <aside
           id="replication-banner"
@@ -484,25 +458,31 @@
             Open the cluster page
           </button>
         </aside>
-        <aside id="update-banner" class="update-banner" data-tone="info" aria-live="polite" hidden>
-          <span class="banner-icon" data-icon="info" aria-hidden="true"></span
-          ><strong id="update-notice"></strong>
-          <button type="button" class="secondary" data-go="updates" data-i18n="updateOpen">
-            View update
-          </button>
-        </aside>
+
         <section id="updates-panel" data-view="updates" aria-labelledby="page-title" hidden>
-          <div class="card padded">
+          <div class="card padded update-card">
             <div class="section-heading">
-              <button
-                id="update-check"
-                class="secondary"
-                type="button"
-                data-i18n="updateCheck"
-                disabled
-              >
-                Check for updates
-              </button>
+              <output id="updates-status" aria-live="polite"></output>
+              <div class="button-row">
+                <button
+                  id="update-check"
+                  class="secondary"
+                  type="button"
+                  data-i18n="updateCheck"
+                  disabled
+                >
+                  Check for updates</button
+                ><button
+                  id="update-install"
+                  type="button"
+                  class="primary"
+                  data-i18n="updateInstall"
+                  disabled
+                  hidden
+                >
+                  Install update
+                </button>
+              </div>
             </div>
             <dl class="update-facts">
               <div>
@@ -518,39 +498,41 @@
                 <dd id="update-checked">—</dd>
               </div>
             </dl>
-            <output id="updates-status" class="hint" aria-live="polite"></output>
-            <p>
-              <button
-                id="update-install"
-                type="button"
-                class="primary"
-                data-i18n="updateInstall"
-                disabled
-              >
-                Install update
-              </button>
-            </p>
           </div>
-          <div class="card padded">
-            <div class="section-heading">
+          <form id="update-settings" class="card padded update-settings">
+            <div class="inline">
               <h2 data-i18n="updateSettings">Automatic updates</h2>
-              <p class="hint" data-i18n="updatePolicyHelp" data-help="updatePolicyHelpLabel"></p>
+              <span
+                class="hint"
+                data-i18n="updatePolicyHelp"
+                data-help="updatePolicyHelpLabel"
+              ></span>
             </div>
-            <form id="update-settings" class="update-settings">
-              <label class="check"
-                ><input id="update-automatic" type="checkbox" disabled /><span
-                  data-i18n="updateAutomatic"
-                  >Install compatible stable releases automatically</span
-                ></label
-              >
-              <label
-                ><span data-i18n="updateHour">Maintenance hour (UTC)</span
-                ><select id="update-hour" disabled></select
-              ></label>
-              <p id="update-hub" class="hint" hidden></p>
-              <button class="secondary" data-i18n="updateSave" disabled>Save settings</button>
-            </form>
-          </div>
+            <div class="pa-group">
+              <div class="pa-row">
+                <label class="pa-row-text" for="update-automatic"
+                  ><b data-i18n="updateAutomatic"
+                    >Install compatible stable releases automatically</b
+                  ></label
+                ><input
+                  id="update-automatic"
+                  type="checkbox"
+                  class="pa-toggle"
+                  role="switch"
+                  disabled
+                />
+              </div>
+              <div class="pa-row">
+                <label class="pa-row-text" for="update-hour"
+                  ><b data-i18n="updateHour">Maintenance hour (UTC)</b></label
+                ><select id="update-hour" disabled></select>
+              </div>
+            </div>
+            <p id="update-hub" class="hint" hidden></p>
+            <button id="update-save" class="primary" data-i18n="updateSave" disabled hidden>
+              Save settings
+            </button>
+          </form>
         </section>
         <section id="privacy-panel" data-view="privacy" aria-labelledby="page-title" hidden>
           <div class="card padded privacy-card">
@@ -595,7 +577,7 @@
               <p data-i18n="mirrorsEmpty"></p>
             </div>
             <output id="mirrors-status" class="hint" aria-live="polite" hidden></output>
-            <p>
+            <p class="page-guide">
               <a
                 data-docs="operate/mirrors"
                 data-i18n="mirrorsGuide"
@@ -616,7 +598,13 @@
             <div class="fleet-map-frame">
               <svg id="fleet-map" class="fleet-map" aria-hidden="true" focusable="false"></svg>
             </div>
-            <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+            <div
+              id="fleet-links"
+              class="table"
+              tabindex="0"
+              role="region"
+              data-i18n-label="tableRegion"
+            >
               <table class="fleet-table">
                 <thead>
                   <tr>
@@ -1209,7 +1197,7 @@
               <h2 data-i18n="modulesInstalled">Installed modules</h2>
               <span id="modules-api" class="hint"></span>
             </div>
-            <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+            <div class="table table-stack" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="modules-table">
                 <thead>
                   <tr>
@@ -1250,13 +1238,14 @@
             <p id="licence-none" class="hint" data-i18n="licenseNone" hidden>
               No licence is activated. The free core works without one.
             </p>
-          </div>
-          <div id="pro-card" class="card padded pro-card">
-            <div class="section-heading">
-              <h2>
+            <div id="pro-card" class="pro-card">
+              <h3>
                 <span translate="no" data-i18n="proName">Arkvory Pro</span>
                 <span class="pa-pro" translate="no" data-i18n="proMark">PRO</span>
-              </h2>
+              </h3>
+              <p class="hint" data-i18n="proCardText">
+                Deduplication and delta transfers for large repositories, on top of the free core.
+              </p>
               <button
                 id="pro-open"
                 type="button"
@@ -1267,33 +1256,32 @@
                 What Pro adds
               </button>
             </div>
-            <p class="hint" data-i18n="proCardText">
-              Deduplication and delta transfers for large repositories, on top of the free core.
-            </p>
           </div>
           <div id="modules-host" class="card padded">
-            <h2 data-i18n="modulesManage">Install, enable or remove</h2>
-            <p class="hint" data-i18n="modulesManageText">
-              The console only shows modules: they are installed on the server host, so a stolen
-              console account cannot run code there. Check the installed packages on the host:
-            </p>
-            <pre><code data-i18n="modulesListCommand">sudo arkvory module list --root /opt/proanima-arkvory</code></pre>
-            <p id="modules-guides" class="button-row">
-              <a
-                data-docs="operate/modules"
-                data-i18n="modulesGuide"
-                href="https://proanima.github.io/Arkvory/operate/modules"
-                target="_blank"
-                rel="noopener noreferrer"
-              ></a>
-              <a
-                data-docs="operate/licenses"
-                data-i18n="licenseGuide"
-                href="https://proanima.github.io/Arkvory/operate/licenses"
-                target="_blank"
-                rel="noopener noreferrer"
-              ></a>
-            </p>
+            <details class="disclosure">
+              <summary data-i18n="modulesManage">Install, enable or remove</summary>
+              <p class="hint" data-i18n="modulesManageText">
+                The console only shows modules: they are installed on the server host, so a stolen
+                console account cannot run code there. Check the installed packages on the host:
+              </p>
+              <pre><code data-i18n="modulesListCommand">sudo arkvory module list --root /opt/proanima-arkvory</code></pre>
+              <p id="modules-guides" class="button-row">
+                <a
+                  data-docs="operate/modules"
+                  data-i18n="modulesGuide"
+                  href="https://proanima.github.io/Arkvory/operate/modules"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+                <a
+                  data-docs="operate/licenses"
+                  data-i18n="licenseGuide"
+                  href="https://proanima.github.io/Arkvory/operate/licenses"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+              </p>
+            </details>
           </div>
         </section>
         <section id="backups-panel" data-view="backups" aria-labelledby="page-title" hidden>
@@ -1361,11 +1349,13 @@
                 </dd>
               </div>
               <div>
-                <dt data-i18n="backupVault">Backup storage</dt>
+                <dt>
+                  <span data-i18n="backupVault">Backup storage</span>
+                  <span id="backup-vault-hint"></span>
+                </dt>
                 <dd>
                   <span id="backup-vault">—</span>
                   <span class="backup-secondary" id="backup-vault-encryption"></span>
-                  <span class="backup-secondary" id="backup-vault-hint"></span>
                 </dd>
               </div>
             </dl>
@@ -1389,16 +1379,6 @@
               aria-label="Backup warnings"
               hidden
             ></ul>
-            <div class="backup-restore">
-              <span class="hint" data-i18n="backupRestoreNote"
-                >Restoring is an operator action on the server, into an empty target.</span
-              >
-              <span
-                class="hint"
-                data-i18n="backupRestoreHelp"
-                data-help="backupRestoreHelpLabel"
-              ></span>
-            </div>
             <output id="backup-status" aria-live="polite"></output>
           </div>
           <div class="card padded">
@@ -1411,15 +1391,6 @@
                   data-help="backupPointsHelpLabel"
                 ></span>
               </div>
-              <button
-                id="backup-retention"
-                class="secondary"
-                type="button"
-                data-i18n="backupRetentionApply"
-                hidden
-              >
-                Apply retention
-              </button>
             </div>
             <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
               <table class="backup-table">
@@ -1440,6 +1411,16 @@
             <p id="backup-points-empty" class="hint" data-i18n="backupPointsEmpty" hidden>
               No restore points in the current backup storage yet.
             </p>
+            <div class="backup-restore">
+              <span class="hint" data-i18n="backupRestoreNote"
+                >Restoring is an operator action on the server, into an empty target.</span
+              >
+              <span
+                class="hint"
+                data-i18n="backupRestoreHelp"
+                data-help="backupRestoreHelpLabel"
+              ></span>
+            </div>
             <div class="table-footer">
               <output id="backup-points-status" aria-live="polite"></output>
               <button
@@ -1454,109 +1435,110 @@
             </div>
           </div>
           <div class="card padded">
-            <div class="section-heading">
-              <div class="inline">
-                <h2 data-i18n="backupJobs">Jobs</h2>
-                <span
-                  class="hint"
-                  data-i18n="backupJobsHelp"
-                  data-help="backupJobsHelpLabel"
-                ></span>
-              </div>
-            </div>
-            <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
-              <table class="backup-table">
-                <thead>
-                  <tr>
-                    <th scope="col" data-i18n="backupJobKind">Job</th>
-                    <th scope="col" data-i18n="backupJobState">State</th>
-                    <th scope="col" data-i18n="backupJobPhase">Phase</th>
-                    <th scope="col" data-i18n="backupJobStarted">Started</th>
-                    <th scope="col" data-i18n="backupJobFinished">Finished</th>
-                    <th scope="col" data-i18n="backupJobError">Error code</th>
-                    <th scope="col" data-i18n="backupJobProgress">Progress</th>
-                  </tr>
-                </thead>
-                <tbody id="backup-jobs"></tbody>
-              </table>
-            </div>
-            <p id="backup-jobs-empty" class="hint" data-i18n="backupJobsEmpty" hidden>
-              No backup jobs yet.
-            </p>
-            <div class="table-footer">
-              <button id="backup-jobs-more" class="secondary" type="button" data-i18n="more" hidden>
-                Load more
-              </button>
-            </div>
-          </div>
-          <div class="card padded">
-            <div class="section-heading">
-              <div class="inline">
-                <h2 data-i18n="backupPlan">Schedule and retention</h2>
-                <span
-                  class="hint"
-                  data-i18n="backupPlanHelp"
-                  data-help="backupPlanHelpLabel"
-                ></span>
-              </div>
-            </div>
-            <form id="backup-plan" class="backup-plan">
-              <fieldset id="backup-plan-fields" class="backup-plan-fields" disabled>
-                <label class="backup-enabled"
-                  ><span data-i18n="backupEnabled">Back up daily on schedule</span
-                  ><input id="backup-enabled" type="checkbox"
-                /></label>
-                <div class="backup-schedule">
-                  <label
-                    ><span data-i18n="backupTime">Local time</span
-                    ><input id="backup-time" type="time" step="60" required
+            <details id="backup-plan-card" class="disclosure">
+              <summary data-i18n="backupPlan">Schedule and retention</summary>
+              <p class="hint" data-i18n="backupPlanHelp"></p>
+              <form id="backup-plan" class="backup-plan">
+                <fieldset id="backup-plan-fields" class="backup-plan-fields" disabled>
+                  <label class="backup-enabled"
+                    ><span data-i18n="backupEnabled">Back up daily on schedule</span
+                    ><input id="backup-enabled" type="checkbox"
                   /></label>
-                  <label class="backup-zone"
-                    ><span data-i18n="backupTimezone">Time zone (IANA)</span
-                    ><input
-                      id="backup-timezone"
-                      list="backup-zones"
-                      required
-                      maxlength="64"
-                      autocomplete="off"
-                      spellcheck="false"
-                      aria-describedby="backup-zone-offset"
-                      data-i18n-placeholder="backupTimezonePlaceholder"
-                      placeholder="e.g. Europe/Moscow" /><datalist id="backup-zones"></datalist
-                  ></label>
-                  <div class="backup-zone-facts">
-                    <output id="backup-zone-offset" class="hint"></output>
-                    <button id="backup-zone-browser" class="ghost" type="button" hidden></button>
+                  <div class="backup-schedule">
+                    <label
+                      ><span data-i18n="backupTime">Local time</span
+                      ><input id="backup-time" type="time" step="60" required
+                    /></label>
+                    <label class="backup-zone"
+                      ><span data-i18n="backupTimezone">Time zone (IANA)</span
+                      ><input
+                        id="backup-timezone"
+                        list="backup-zones"
+                        required
+                        maxlength="64"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-describedby="backup-zone-offset"
+                        data-i18n-placeholder="backupTimezonePlaceholder"
+                        placeholder="e.g. Europe/Moscow" /><datalist id="backup-zones"></datalist
+                    ></label>
+                    <div class="backup-zone-facts">
+                      <output id="backup-zone-offset" class="hint"></output>
+                      <button id="backup-zone-browser" class="ghost" type="button" hidden></button>
+                    </div>
                   </div>
-                </div>
-                <fieldset class="backup-retention">
-                  <legend data-i18n="backupRetentionLegend">
-                    Keep the newest point of the last
-                  </legend>
-                  <label
-                    ><span data-i18n="backupDaily">Days</span
-                    ><input id="backup-daily" type="number" min="0" max="366" step="1" required
-                  /></label>
-                  <label
-                    ><span data-i18n="backupWeekly">Weeks</span
-                    ><input id="backup-weekly" type="number" min="0" max="260" step="1" required
-                  /></label>
-                  <label
-                    ><span data-i18n="backupMonthly">Months</span
-                    ><input id="backup-monthly" type="number" min="0" max="120" step="1" required
-                  /></label>
+                  <fieldset class="backup-retention">
+                    <legend data-i18n="backupRetentionLegend">
+                      Keep the newest point of the last
+                    </legend>
+                    <label
+                      ><span data-i18n="backupDaily">Days</span
+                      ><input id="backup-daily" type="number" min="0" max="366" step="1" required
+                    /></label>
+                    <label
+                      ><span data-i18n="backupWeekly">Weeks</span
+                      ><input id="backup-weekly" type="number" min="0" max="260" step="1" required
+                    /></label>
+                    <label
+                      ><span data-i18n="backupMonthly">Months</span
+                      ><input id="backup-monthly" type="number" min="0" max="120" step="1" required
+                    /></label>
+                  </fieldset>
+                  <div class="button-row">
+                    <button id="backup-plan-save" class="primary" data-i18n="backupPlanSave">
+                      Save plan
+                    </button>
+                    <button
+                      id="backup-retention"
+                      class="secondary"
+                      type="button"
+                      data-i18n="backupRetentionApply"
+                      hidden
+                    >
+                      Apply retention
+                    </button>
+                  </div>
                 </fieldset>
-                <div class="button-row">
-                  <button id="backup-plan-save" class="primary" data-i18n="backupPlanSave">
-                    Save plan
-                  </button>
-                </div>
-              </fieldset>
-              <p id="backup-read-only" class="hint" data-i18n="backupReadOnly" hidden>
-                Changing backups requires the backup management permission.
+                <p id="backup-read-only" class="hint" data-i18n="backupReadOnly" hidden>
+                  Changing backups requires the backup management permission.
+                </p>
+                <output id="backup-plan-status" aria-live="polite"></output>
+              </form>
+            </details>
+            <details id="backup-jobs-card" class="disclosure">
+              <summary data-i18n="backupJobs">Jobs</summary>
+              <p class="hint" data-i18n="backupJobsHelp"></p>
+              <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+                <table class="backup-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="backupJobKind">Job</th>
+                      <th scope="col" data-i18n="backupJobState">State</th>
+                      <th scope="col" data-i18n="backupJobPhase">Phase</th>
+                      <th scope="col" data-i18n="backupJobStarted">Started</th>
+                      <th scope="col" data-i18n="backupJobFinished">Finished</th>
+                      <th scope="col" data-i18n="backupJobError">Error code</th>
+                      <th scope="col" data-i18n="backupJobProgress">Progress</th>
+                    </tr>
+                  </thead>
+                  <tbody id="backup-jobs"></tbody>
+                </table>
+              </div>
+              <p id="backup-jobs-empty" class="hint" data-i18n="backupJobsEmpty" hidden>
+                No backup jobs yet.
               </p>
-              <output id="backup-plan-status" aria-live="polite"></output>
-            </form>
+              <div class="table-footer">
+                <button
+                  id="backup-jobs-more"
+                  class="secondary"
+                  type="button"
+                  data-i18n="more"
+                  hidden
+                >
+                  Load more
+                </button>
+              </div>
+            </details>
           </div>
         </section>
         <dialog
@@ -1695,6 +1677,144 @@
           </div>
         </dialog>
         <dialog
+          id="user-dialog"
+          class="management-dialog access-dialog"
+          aria-labelledby="user-dialog-title"
+        >
+          <h2 id="user-dialog-title" data-i18n="createUser">Create user</h2>
+          <form id="create-user" class="form-stack">
+            <label
+              ><span data-i18n="accountName">Username</span
+              ><input
+                id="new-user-name"
+                required
+                minlength="3"
+                maxlength="64"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <label
+              ><span data-i18n="password">Password</span
+              ><input
+                id="new-user-password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="10"
+            /></label>
+            <label
+              ><span data-i18n="access">Access</span
+              ><select
+                id="new-user-access"
+                required
+                aria-describedby="new-user-access-hint"
+              ></select
+              ><small id="new-user-access-hint" class="hint" data-i18n="accessGroupHint"></small
+            ></label>
+            <output id="user-status" aria-live="polite"></output>
+            <div class="management-actions">
+              <button type="button" class="secondary" data-close data-i18n="confirmCancel">
+                Cancel</button
+              ><button class="primary" data-i18n="createUser">Create user</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog
+          id="new-group-dialog"
+          class="management-dialog access-dialog"
+          aria-labelledby="new-group-dialog-title"
+        >
+          <h2 id="new-group-dialog-title" data-i18n="createGroup">Create group</h2>
+          <form id="create-group" class="form-stack">
+            <label
+              ><span data-i18n="accessGroup">Access group</span
+              ><input
+                id="new-group-name"
+                required
+                minlength="2"
+                maxlength="64"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <output id="new-group-status" aria-live="polite"></output>
+            <div class="management-actions">
+              <button type="button" class="secondary" data-close data-i18n="confirmCancel">
+                Cancel</button
+              ><button class="primary" data-i18n="createGroup">Create group</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog
+          id="person-dialog"
+          class="management-dialog access-dialog"
+          aria-labelledby="person-title"
+        >
+          <h2 id="person-title"></h2>
+          <p id="person-role" class="hint"></p>
+          <section class="form-stack">
+            <h3 data-i18n="accessGroups">Groups</h3>
+            <div id="person-groups" class="pa-group"></div>
+            <p id="person-groups-empty" class="hint" data-i18n="noAccessGroups" hidden></p>
+          </section>
+          <form id="reset-password" class="field-row">
+            <label
+              ><span data-i18n="newPassword">New password</span
+              ><input
+                id="reset-password-value"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="10"
+            /></label>
+            <button class="secondary" data-i18n="resetPassword">Reset password</button>
+          </form>
+          <output id="person-status" aria-live="polite"></output>
+          <div class="management-actions">
+            <button id="person-toggle" type="button" class="secondary" data-i18n="disableUser">
+              Disable</button
+            ><button type="button" class="primary" data-close data-i18n="accessDone">Done</button>
+          </div>
+        </dialog>
+        <dialog
+          id="group-dialog"
+          class="management-dialog access-dialog"
+          aria-labelledby="group-title"
+        >
+          <h2 id="group-title"></h2>
+          <section class="form-stack">
+            <h3 data-i18n="grants">Grants</h3>
+            <div id="group-grants" class="pa-group"></div>
+            <p id="group-grants-empty" class="hint" data-i18n="accessNone" hidden></p>
+            <form id="group-grant" class="field-row">
+              <label
+                ><span data-i18n="repository">Repository</span
+                ><input
+                  id="grant-repository"
+                  required
+                  list="repository-options"
+                  autocomplete="off"
+                  spellcheck="false"
+              /></label>
+              <label
+                ><span data-i18n="access">Access</span
+                ><select id="grant-access">
+                  <option value="read" data-i18n="read">Read</option>
+                  <option value="write" data-i18n="write">Read and write</option>
+                </select></label
+              >
+              <button class="secondary" data-i18n="saveGrant">Save access</button>
+            </form>
+          </section>
+          <section class="form-stack">
+            <h3 data-i18n="members">Members</h3>
+            <div id="group-members" class="pa-group"></div>
+          </section>
+          <output id="group-status" aria-live="polite"></output>
+          <div class="management-actions">
+            <button type="button" class="primary" data-close data-i18n="accessDone">Done</button>
+          </div>
+        </dialog>
+        <dialog
           id="unsaved-confirm"
           class="management-dialog"
           role="alertdialog"
@@ -1716,6 +1836,7 @@
         <section
           id="catalog-panel"
           data-view="catalog"
+          data-resource
           aria-labelledby="page-title"
           class="card catalog-card"
         >
@@ -1729,222 +1850,70 @@
           </div>
           <div id="mirror-problem" class="mirror-problem-slot" role="status" hidden></div>
           <div id="mirror-conflicts" class="mirror-problem-slot" hidden></div>
-          <details id="storage-panel" hidden>
-            <summary data-i18n="storageTitle">Storage &amp; automatic cleanup</summary>
-            <p class="hint" data-i18n="storageHelp" data-help="storageHelpLabel"></p>
-            <details id="cleanup-panel" hidden>
-              <summary data-i18n="cleanupTitle">Physical cleanup</summary>
-              <p class="hint" data-i18n="cleanupHelp" data-help="cleanupHelpLabel"></p>
-              <button
-                type="button"
-                id="cleanup-refresh"
-                class="secondary"
-                data-i18n="cleanupRefresh"
-              ></button>
-              <p id="cleanup-state"></p>
-              <p id="cleanup-stats" aria-live="polite"></p>
-              <p><span data-i18n="cleanupLastRun"></span> <span id="cleanup-last">—</span></p>
-              <p id="cleanup-error" role="status"></p>
-              <form id="cleanup-form">
-                <fieldset id="cleanup-fields" disabled>
-                  <legend data-i18n="cleanupTitle"></legend>
-                  <label class="inline"
-                    ><input id="cleanup-enabled" type="checkbox" /><span
-                      data-i18n="cleanupEnabled"
-                    ></span
-                  ></label>
-                  <div class="form-grid">
-                    <label
-                      ><span data-i18n="cleanupGrace"></span
-                      ><input
-                        id="cleanup-grace"
-                        type="number"
-                        min="0"
-                        max="8760"
-                        required
-                        value="24"
-                    /></label>
-                    <label
-                      ><span data-i18n="cleanupBatch"></span
-                      ><input
-                        id="cleanup-batch"
-                        type="number"
-                        min="1"
-                        max="100"
-                        required
-                        value="25"
-                    /></label>
-                    <label
-                      ><span data-i18n="cleanupInterval"></span
-                      ><input
-                        id="cleanup-interval"
-                        type="number"
-                        min="5"
-                        max="86400"
-                        required
-                        value="60"
-                    /></label>
-                    <label
-                      ><span data-i18n="cleanupDelay"></span
-                      ><input
-                        id="cleanup-delay"
-                        type="number"
-                        min="0"
-                        max="1000"
-                        required
-                        value="50"
-                    /></label>
-                  </div>
-                  <button type="submit" id="cleanup-save" data-i18n="cleanupSave"></button>
-                </fieldset>
-              </form>
-              <button
-                type="button"
-                id="cleanup-run"
-                class="secondary"
-                data-i18n="cleanupRun"
-                disabled
-              ></button>
-              <output id="cleanup-status" role="status" aria-live="polite"></output>
-            </details>
-            <button type="button" id="storage-refresh" class="secondary" data-i18n="storageRefresh">
-              Reload settings &amp; usage
-            </button>
-            <p id="storage-usage" class="hint" aria-live="polite"></p>
-            <p id="storage-capacity"></p>
-            <form id="storage-form" hidden>
-              <fieldset id="storage-fields" disabled>
-                <legend data-i18n="storagePolicy">Retention policy</legend>
-                <div class="form-grid">
-                  <label
-                    ><span data-i18n="storageGrouping"></span
-                    ><select id="storage-grouping">
-                      <option value="package-channel" data-i18n="storagePerChannel"></option>
-                      <option value="package" data-i18n="storagePerPackage"></option>
-                      <option value="repository" data-i18n="storageGlobal"></option></select
-                  ></label>
-                  <label
-                    ><span data-i18n="storageKeep"></span
-                    ><input id="storage-keep" type="number" min="1" max="100000" required
-                  /></label>
-                  <label
-                    ><span data-i18n="storageAge"></span
-                    ><input id="storage-age" type="number" min="0" max="87600" required
-                  /></label>
-                  <label
-                    ><span data-i18n="storageInterval"></span
-                    ><input id="storage-interval" type="number" min="1" max="10080" required
-                  /></label>
-                  <label
-                    ><span data-i18n="storageQuota"></span
-                    ><input
-                      id="storage-quota"
-                      inputmode="decimal"
-                      pattern="[0-9]{1,7}([.,][0-9]{1,3})?"
-                  /></label>
-                  <label
-                    ><span data-i18n="storageProtected"></span
-                    ><input id="storage-protected" maxlength="2100"
-                  /></label>
-                  <label
-                    ><span data-i18n="storageWarningPercent"></span
-                    ><input id="storage-warning" type="number" min="1" max="98" required
-                  /></label>
-                  <label
-                    ><span data-i18n="storageCriticalPercent"></span
-                    ><input id="storage-critical" type="number" min="2" max="99" required
-                  /></label>
-                </div>
-                <label
-                  ><span data-i18n="storageChannels"></span
-                  ><textarea id="storage-channels" rows="4" maxlength="2400"></textarea>
-                </label>
-                <label class="inline"
-                  ><input id="storage-enabled" type="checkbox" /><span
-                    data-i18n="storageEnabled"
-                  ></span
-                ></label>
-                <label class="inline"
-                  ><input id="storage-ack" type="checkbox" /><span
-                    data-i18n="storageAcknowledge"
-                  ></span
-                ></label>
-              </fieldset>
-              <button id="storage-save" data-i18n="storageSave" disabled>Save policy</button>
-            </form>
-            <button
-              type="button"
-              id="storage-preview"
-              class="secondary"
-              data-i18n="storagePreview"
-              disabled
-            ></button>
-            <output id="storage-status" aria-live="polite"></output>
-            <ul id="storage-preview-list" class="storage-list"></ul>
-            <details id="storage-events-section" hidden>
-              <summary data-i18n="storageEvents"></summary>
-              <ul id="storage-events" class="storage-list"></ul>
-              <button
-                type="button"
-                id="storage-events-more"
-                class="secondary"
-                data-i18n="storageMore"
-                disabled
-              ></button>
-            </details>
-          </details>
-          <form id="search" class="search-form">
-            <label class="grow"
+
+          <form id="search" class="toolbar" role="search">
+            <label class="toolbar-search"
               ><span class="sr-only" data-i18n="searchPlaceholder">Name or metadata value…</span
               ><input
                 id="query"
                 type="search"
                 data-i18n-placeholder="searchPlaceholder"
-                placeholder="Name or metadata value…" /></label
-            ><label
-              ><span class="sr-only" data-i18n="labelFilter">Filter by label</span
-              ><input
-                id="filter-label"
-                data-i18n-placeholder="labelPlaceholder"
-                placeholder="Any label" /></label
-            ><button class="secondary" data-i18n="search">Search</button
-            ><button
-              id="search-clear"
+                placeholder="Name or metadata value…"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <button class="secondary" data-i18n="search">Search</button>
+            <button
+              id="filters-toggle"
               type="button"
               class="secondary"
+              aria-expanded="false"
+              aria-controls="catalog-filters"
+              data-i18n="filters"
+            >
+              Filters
+            </button>
+            <button
+              id="search-clear"
+              type="button"
+              class="secondary toolbar-reset"
               data-i18n="clearFilters"
               disabled
             >
-              Reset</button
-            ><span
+              Reset
+            </button>
+            <span
               id="catalog-count"
               class="catalog-count hint"
               aria-live="polite"
               data-i18n="loaded"
               data-param-count="0"
               >{count} loaded</span
-            ><span class="hint" data-i18n="catalogHint" data-help="catalogHelpLabel"
-              >Immutable content · Editable metadata</span
             >
-          </form>
-          <details class="disclosure catalog-filter">
-            <summary data-i18n="metadataFilter">Exact metadata</summary>
-            <div class="search-form">
+            <fieldset id="catalog-filters" class="toolbar-more" hidden>
+              <legend class="sr-only" data-i18n="filters">Filters</legend>
+              <label
+                ><span data-i18n="labelFilter">Label</span
+                ><input
+                  id="filter-label"
+                  data-i18n-placeholder="labelPlaceholder"
+                  placeholder="Any label"
+              /></label>
               <label
                 ><span data-i18n="metadataKey">Key</span
                 ><input
                   id="filter-metadata-key"
-                  form="search"
                   maxlength="64"
-                  pattern="[a-zA-Z][a-zA-Z0-9_.-]{0,63}"
+                  pattern="[a-zA-Z][a-zA-Z0-9_.\-]{0,63}"
               /></label>
               <label class="grow"
                 ><span data-i18n="metadataValue">Value</span
-                ><input id="filter-metadata-value" form="search" maxlength="1024"
+                ><input id="filter-metadata-value" maxlength="1024"
               /></label>
-            </div>
-            <p class="hint" data-i18n="metadataFilterHint" data-help="metadataFilterHelpLabel"></p>
-          </details>
+              <p class="hint" data-i18n="metadataFilterHint"></p>
+            </fieldset>
+          </form>
+
           <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
           <div class="table catalog-table" tabindex="0" role="region" data-i18n-label="tableRegion">
             <table>
@@ -1965,10 +1934,20 @@
                 />
               </svg>
             </div>
-            <h3 id="empty-title" data-i18n="emptyTitle">Not connected</h3>
-            <p id="empty-description" data-i18n="emptyDescription">
+            <h3 id="empty-title" data-i18n="searchEmptyTitle">Nothing here yet</h3>
+            <p id="empty-description" data-i18n="searchEmpty">
               Sign in with your username and password, or connect with a service key.
             </p>
+            <button
+              id="empty-upload"
+              type="button"
+              class="primary"
+              data-go="upload"
+              data-i18n="uploadFile"
+              hidden
+            >
+              Upload file
+            </button>
           </div>
           <div
             class="table-footer catalog-footer"
@@ -1983,83 +1962,81 @@
         <section
           id="packages-panel"
           data-view="packages"
+          data-resource
           aria-labelledby="page-title"
-          class="card padded"
+          class="card catalog-card"
           hidden
         >
-          <form id="package-filter" class="search-form compact-filter">
-            <label
-              ><span data-i18n="packageGroup">UPack group</span><input id="package-group"
+          <form id="package-filter" class="toolbar">
+            <label class="toolbar-search"
+              ><span class="sr-only" data-i18n="packageName">Package name</span
+              ><input
+                id="package-name"
+                type="search"
+                data-i18n-placeholder="packageNameExact"
+                autocomplete="off"
+                spellcheck="false"
             /></label>
-            <label
-              ><span data-i18n="packageName">Package name</span><input id="package-name"
-            /></label>
-            <label
-              ><span data-i18n="sortBy">Sort by</span
-              ><select id="package-sort">
-                <option value="group" data-i18n="packageGroup">UPack group</option>
-                <option value="name" data-i18n="packageName">Package name</option>
-                <option value="version" data-i18n="version">Version</option>
-              </select></label
+            <button
+              id="package-filters-toggle"
+              type="button"
+              class="secondary"
+              aria-expanded="false"
+              aria-controls="package-filters"
+              data-i18n="filters"
             >
-            <label
-              ><span data-i18n="direction">Order</span
-              ><select id="package-direction">
-                <option value="asc" data-i18n="ascending">Ascending</option>
-                <option value="desc" data-i18n="descending">Descending</option>
-              </select></label
+              Filters
+            </button>
+            <button
+              id="package-clear"
+              class="secondary toolbar-reset"
+              type="button"
+              data-i18n="clearFilters"
             >
-            <label
-              ><span data-i18n="groupBy">Group by</span
-              ><select id="package-group-by">
-                <option value="group" data-i18n="packageGroup">UPack group</option>
-                <option value="package" data-i18n="packageName">Package name</option>
-                <option value="none" data-i18n="noGrouping">No grouping</option>
-              </select></label
-            >
-            <button class="secondary" data-i18n="apply">Apply</button>
-            <button id="package-clear" class="secondary" type="button" data-i18n="clearFilters">
               Reset
             </button>
-            <p class="hint" data-i18n="packageFilterHint" data-help="packageHelpLabel">
-              Group and name are exact matches, ignoring letter case.
-            </p>
+            <output id="package-status" class="catalog-count hint" aria-live="polite"></output>
+            <fieldset id="package-filters" class="toolbar-more" hidden>
+              <legend class="sr-only" data-i18n="filters">Filters</legend>
+              <label class="grow"
+                ><span data-i18n="packageGroup">UPack group</span
+                ><input id="package-group" autocomplete="off" spellcheck="false"
+              /></label>
+              <label
+                ><span data-i18n="sortBy">Sort by</span
+                ><select id="package-sort">
+                  <option value="group" data-i18n="packageGroup">UPack group</option>
+                  <option value="name" data-i18n="packageName">Package name</option>
+                  <option value="version" data-i18n="version">Version</option>
+                </select></label
+              >
+              <label
+                ><span data-i18n="direction">Order</span
+                ><select id="package-direction">
+                  <option value="asc" data-i18n="ascending">Ascending</option>
+                  <option value="desc" data-i18n="descending">Descending</option>
+                </select></label
+              >
+              <label
+                ><span data-i18n="groupBy">Group by</span
+                ><select id="package-group-by">
+                  <option value="group" data-i18n="packageGroup">UPack group</option>
+                  <option value="package" data-i18n="packageName">Package name</option>
+                  <option value="none" data-i18n="noGrouping">No grouping</option>
+                </select></label
+              >
+              <p class="hint" data-i18n="packageFilterHint">
+                Group and name are exact matches, ignoring letter case.
+              </p>
+            </fieldset>
           </form>
 
-          <div
-            class="table-footer package-toolbar"
-            tabindex="0"
-            role="region"
-            data-i18n-label="tableRegion"
-          >
-            <span id="package-page-top" class="hint" tabindex="-1" aria-live="polite"></span>
-            <div class="inline">
-              <button
-                id="package-prev-top"
-                class="secondary small"
-                type="button"
-                disabled
-                data-i18n="previousPage"
-              >
-                Previous
-              </button>
-              <button
-                id="package-next-top"
-                class="secondary small"
-                type="button"
-                disabled
-                data-i18n="nextPage"
-              >
-                Next
-              </button>
-            </div>
-          </div>
-          <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+          <div class="table table-stack" tabindex="0" role="region" data-i18n-label="tableRegion">
             <table>
               <thead>
                 <tr>
-                  <th scope="col" data-i18n="packageGroup">UPack group</th>
                   <th scope="col" data-i18n="packageName">Package name</th>
+                  <th scope="col" data-i18n="packageGroup">UPack group</th>
                   <th scope="col" data-i18n="version">Version</th>
                   <th scope="col" data-i18n="packageStages">Stages</th>
                   <th scope="col" data-i18n="actions">Actions</th>
@@ -2068,9 +2045,16 @@
               <tbody id="package-rows"></tbody>
             </table>
           </div>
-          <output id="package-status" aria-live="polite"></output>
-          <div class="table-footer" tabindex="0" role="region" data-i18n-label="tableRegion">
-            <span id="package-page" class="hint"></span>
+
+          <div
+            id="package-pager"
+            hidden
+            class="table-footer"
+            tabindex="0"
+            role="region"
+            data-i18n-label="tableRegion"
+          >
+            <span id="package-page" class="hint" tabindex="-1" aria-live="polite"></span>
             <div class="inline">
               <button
                 id="package-prev"
@@ -2104,47 +2088,6 @@
             <span id="download-summary" aria-live="polite"></span>
           </div>
           <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
-          <details class="disclosure queue-settings">
-            <summary data-i18n="downloadSettings">Queue settings</summary>
-            <form id="download-policy" class="download-policy">
-              <label
-                ><span data-i18n="downloadConcurrency">Parallel downloads</span
-                ><input
-                  id="download-concurrency"
-                  type="number"
-                  min="1"
-                  max="8"
-                  step="1"
-                  value="2"
-                  required
-              /></label>
-              <label
-                ><span data-i18n="downloadInterval">Start interval, ms</span
-                ><input
-                  id="download-interval"
-                  type="number"
-                  min="0"
-                  max="60000"
-                  step="1"
-                  value="250"
-                  required
-              /></label>
-              <label
-                ><span data-i18n="downloadWait">Queue wait limit, seconds</span
-                ><input
-                  id="download-wait"
-                  type="number"
-                  min="1"
-                  max="1800"
-                  step="1"
-                  value="300"
-                  required
-              /></label>
-              <button type="submit" class="secondary" data-i18n="downloadApply">
-                Apply limits
-              </button>
-            </form>
-          </details>
           <p id="download-held" class="queue-notice" data-i18n="downloadHeld" hidden>
             Queue paused. New downloads will wait.
           </p>
@@ -2196,7 +2139,7 @@
           </div>
           <div
             id="download-table"
-            class="table"
+            class="table table-stack"
             tabindex="0"
             role="region"
             data-i18n-label="tableRegion"
@@ -2221,16 +2164,58 @@
             </button>
           </div>
           <output id="download-status" aria-live="polite"></output>
+          <details class="disclosure queue-settings">
+            <summary data-i18n="downloadSettings">Queue settings</summary>
+            <form id="download-policy" class="download-policy">
+              <label
+                ><span data-i18n="downloadConcurrency">Parallel downloads</span
+                ><input
+                  id="download-concurrency"
+                  type="number"
+                  min="1"
+                  max="8"
+                  step="1"
+                  value="2"
+                  required
+              /></label>
+              <label
+                ><span data-i18n="downloadInterval">Start interval, ms</span
+                ><input
+                  id="download-interval"
+                  type="number"
+                  min="0"
+                  max="60000"
+                  step="1"
+                  value="250"
+                  required
+              /></label>
+              <label
+                ><span data-i18n="downloadWait">Queue wait limit, seconds</span
+                ><input
+                  id="download-wait"
+                  type="number"
+                  min="1"
+                  max="1800"
+                  step="1"
+                  value="300"
+                  required
+              /></label>
+              <button type="submit" class="secondary" data-i18n="downloadApply">
+                Apply limits
+              </button>
+            </form>
+          </details>
         </section>
         <section id="onboarding-panel" data-view="onboarding" aria-labelledby="page-title" hidden>
-          <div class="guide-grid">
-            <article class="card">
+          <div class="guide-grid guide-steps">
+            <article id="welcome-access" class="card">
               <h3 data-i18n="welcomeAccess"></h3>
               <p data-i18n="welcomeAccessBody"></p>
               <button
                 type="button"
                 id="welcome-sign-in"
                 class="primary"
+                data-go="catalog"
                 data-i18n="welcomeSignIn"
               ></button>
               <details id="welcome-owner">
@@ -2358,82 +2343,128 @@ GET /api/v1/operations?repository=releases</code></pre>
             </article>
           </div>
         </section>
-        <section id="upload-panel" data-view="upload" aria-labelledby="upload-title" hidden>
-          <div class="split-layout">
-            <div class="card padded">
-              <h2 id="upload-title" class="sr-only" data-i18n="uploadFile">Upload file</h2>
-              <form id="upload" class="stack">
-                <label class="file-picker"
-                  ><span class="upload-symbol" data-icon="upload" aria-hidden="true"></span
-                  ><strong data-i18n="chooseFile">File to upload</strong
-                  ><input
-                    id="file"
-                    type="file"
-                    required
-                    data-i18n-label="file"
-                    aria-label="Choose a file"
-                /></label>
-                <details class="resume-settings">
-                  <summary data-i18n="resumeTitle">Resume an upload</summary>
-                  <p class="hint" data-i18n="resumeHint" data-help="resumeHelpLabel">
-                    Have an upload ID? Select the same file and enter the ID below.
-                  </p>
-                  <div class="stack">
-                    <label
-                      ><span data-i18n="uploadId">Upload ID</span
-                      ><input
-                        id="upload-id"
-                        spellcheck="false"
-                        data-i18n-placeholder="automatic"
-                        placeholder="Generated automatically" /></label
-                    ><label
-                      ><span data-i18n="idempotency">Duplicate protection key</span
-                      ><input
-                        id="idempotency"
-                        spellcheck="false"
-                        data-i18n-placeholder="automatic"
-                        placeholder="Generated automatically"
-                    /></label>
-                  </div>
-                  <p class="hint" data-i18n="idempotencyHint" data-help="idempotencyHelpLabel"></p>
-                </details>
+        <section
+          id="upload-panel"
+          data-view="upload"
+          data-resource
+          aria-labelledby="page-title"
+          hidden
+        >
+          <form id="upload" class="upload-page">
+            <label class="file-picker"
+              ><span class="upload-symbol" data-icon="upload" aria-hidden="true"></span
+              ><strong data-i18n="uploadDrop">Drop files here or choose them</strong
+              ><input
+                id="file"
+                type="file"
+                multiple
+                required
+                data-i18n-label="file"
+                aria-label="Choose a file" /><span class="hint" data-i18n="uploadDropHint"></span
+            ></label>
+            <div id="transfer" class="card padded transfer-card" data-state="idle">
+              <p class="transfer-files">
+                <b id="transfer-file"></b><span id="transfer-left" class="hint" hidden></span>
+              </p>
+              <div class="transfer-line">
+                <output id="transfer-status" data-i18n="transferIdle" aria-live="polite"
+                  >Waiting for a file</output
+                >
                 <div class="button-row">
-                  <button id="upload-submit" class="primary" data-i18n="startUpload">
-                    Upload / resume</button
-                  ><button id="cancel" type="button" class="secondary" disabled data-i18n="pause">
+                  <button id="cancel" type="button" class="secondary" disabled data-i18n="pause">
                     Pause</button
+                  ><button id="upload-submit" class="primary" data-i18n="uploadContinue">
+                    Continue</button
                   ><button id="new-upload" type="button" class="ghost" data-i18n="newUpload">
                     New upload
                   </button>
                 </div>
-              </form>
-            </div>
-            <aside class="card padded transfer-card">
-              <div class="section-heading">
-                <h2 data-i18n="transferTitle">Transfer status</h2>
-                <p class="hint" data-i18n="uploadHint" data-help="uploadHelpLabel">
-                  Keep your upload ID to resume after closing this tab.
-                </p>
               </div>
-              <output id="transfer-status" data-i18n="transferIdle" aria-live="polite"
-                >Waiting for a file</output
-              ><progress
+              <progress
                 id="progress"
                 max="1"
                 value="0"
                 data-i18n-label="transferTitle"
                 aria-label="Transfer status"
               ></progress>
-            </aside>
-          </div>
+            </div>
+            <ul
+              aria-live="polite"
+              id="upload-results"
+              class="upload-results"
+              data-i18n-label="uploadResults"
+            ></ul>
+            <details class="disclosure resume-settings">
+              <summary data-i18n="resumeTitle">Resume an upload</summary>
+              <p class="hint" data-i18n="resumeHint">
+                Have an upload ID? Enter it, then choose the same file.
+              </p>
+              <div class="form-grid">
+                <label
+                  ><span data-i18n="uploadId">Upload ID</span
+                  ><input
+                    id="upload-id"
+                    spellcheck="false"
+                    data-i18n-placeholder="automatic"
+                    placeholder="Generated automatically"
+                /></label>
+                <label
+                  ><span data-i18n="idempotency">Duplicate protection key</span
+                  ><input
+                    id="idempotency"
+                    spellcheck="false"
+                    data-i18n-placeholder="automatic"
+                    placeholder="Generated automatically"
+                /></label>
+              </div>
+              <p class="hint" data-i18n="idempotencyHint"></p>
+            </details>
+          </form>
         </section>
-        <section id="metadata-panel" data-view="metadata" aria-labelledby="metadata-title" hidden>
-          <div class="section-heading artifact-heading">
-            <h2 id="metadata-title" class="sr-only" data-i18n="metadata">Artifact details</h2>
-            <p id="selected-name" class="selected-name" hidden></p>
-            <button type="button" class="ghost small" data-go="catalog" data-i18n="backCatalog">
-              Back to artifacts
+        <section
+          id="metadata-panel"
+          data-view="metadata"
+          data-in="files"
+          aria-labelledby="page-title"
+          hidden
+        >
+          <div class="artifact-heading">
+            <button
+              id="artifact-back"
+              type="button"
+              class="ghost"
+              data-go="catalog"
+              data-i18n="backCatalog"
+            >
+              Back to files
             </button>
+            <h2 id="selected-name" class="selected-name" hidden></h2>
+            <div id="artifact-actions" class="button-row" hidden>
+              <button id="download" type="button" class="primary" data-i18n="download">
+                Download</button
+              ><button
+                id="download-link"
+                type="button"
+                class="secondary"
+                data-i18n="downloadLink"
+                hidden
+              >
+                Download link
+              </button>
+            </div>
+          </div>
+          <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
+          <div id="download-link-result" class="download-link-result" hidden>
+            <p class="hint">
+              <span id="download-link-note"></span>
+            </p>
+            <input
+              id="download-link-url"
+              type="text"
+              readonly
+              spellcheck="false"
+              aria-labelledby="download-link-note"
+            />
           </div>
           <div id="editor-empty" class="card empty-state">
             <h3 data-i18n="selectArtifact">Select an artifact</h3>
@@ -2458,124 +2489,6 @@ GET /api/v1/operations?repository=releases</code></pre>
               </dd>
             </div>
           </dl>
-          <div id="editor" class="split-layout" hidden>
-            <div class="card padded">
-              <details class="disclosure">
-                <summary data-i18n="technicalDetails">File identifier</summary>
-                <label
-                  ><span data-i18n="selected">Artifact ID</span
-                  ><input id="selected" readonly class="mono"
-                /></label>
-              </details>
-              <form id="edit" class="stack">
-                <div class="form-grid">
-                  <label
-                    ><span data-i18n="labels">Labels</span
-                    ><input
-                      id="labels"
-                      data-i18n-placeholder="commaHint"
-                      placeholder="Separate with commas" /></label
-                  ><label
-                    ><span data-i18n="collections">Collections</span
-                    ><input
-                      id="collections"
-                      data-i18n-placeholder="commaHint"
-                      placeholder="Separate with commas"
-                  /></label>
-                </div>
-                <div class="inline">
-                  <p class="hint" data-i18n="labelsHelp" data-help="labelHelpLabel"></p>
-                  <div
-                    id="label-presets"
-                    class="button-row label-presets"
-                    role="group"
-                    data-i18n-label="labelPresets"
-                  ></div>
-                </div>
-
-                <div class="section-heading">
-                  <div class="inline">
-                    <h3 data-i18n="metadataFields"></h3>
-                    <p class="hint" data-i18n="metadataHelp" data-help="metadataHelpLabel"></p>
-                  </div>
-                  <button
-                    type="button"
-                    id="metadata-add"
-                    class="secondary small"
-                    data-i18n="metadataAdd"
-                  ></button>
-                </div>
-                <div id="metadata-fields" class="stack"></div>
-
-                <details id="metadata-advanced" class="disclosure">
-                  <summary data-i18n="metadataJson"></summary>
-                  <label
-                    ><span class="sr-only" data-i18n="metadataJson"></span
-                    ><textarea id="metadata" rows="7" spellcheck="false"></textarea>
-                  </label>
-                </details>
-                <p class="hint" data-download-unavailable data-i18n="saveUnsupported" hidden></p>
-                <div class="button-row">
-                  <button id="annotation-save" class="primary" data-i18n="save">Save changes</button
-                  ><button id="download" type="button" class="secondary" data-i18n="download">
-                    Download</button
-                  ><button
-                    id="download-link"
-                    type="button"
-                    class="secondary"
-                    data-i18n="downloadLink"
-                    hidden
-                  >
-                    Download link</button
-                  ><button id="register-package" type="button" class="ghost" data-i18n="register">
-                    Register UPack
-                  </button>
-                </div>
-                <div id="download-link-result" class="download-link-result" hidden>
-                  <p class="hint">
-                    <span id="download-link-note"></span>
-                  </p>
-                  <input
-                    id="download-link-url"
-                    type="text"
-                    readonly
-                    spellcheck="false"
-                    aria-labelledby="download-link-note"
-                  />
-                </div>
-              </form>
-            </div>
-            <aside class="card padded">
-              <div class="section-heading">
-                <h2 data-i18n="assetTitle">File reference</h2>
-                <p class="hint" data-i18n="assetHint" data-help="assetHelpLabel">
-                  Assign this artifact to a path. The current link version protects against
-                  simultaneous changes: use 0 for a new path or the current version shown in the
-                  file history.
-                </p>
-              </div>
-
-              <form id="asset" class="stack">
-                <label
-                  ><span data-i18n="assetPath">File path</span
-                  ><input
-                    id="asset-path"
-                    data-i18n-placeholder="assetPathExample"
-                    placeholder="releases/current.upack"
-                    required /></label
-                ><label
-                  ><span data-i18n="currentRevision">Current link version</span
-                  ><input
-                    id="asset-revision"
-                    type="number"
-                    min="0"
-                    max="2147483646"
-                    value="0"
-                    required /></label
-                ><button class="secondary" data-i18n="assign">Assign file</button>
-              </form>
-            </aside>
-          </div>
           <section
             id="promotion-panel"
             class="card padded promotion"
@@ -2583,45 +2496,34 @@ GET /api/v1/operations?repository=releases</code></pre>
             aria-labelledby="promotion-title"
           >
             <div class="section-heading">
-              <h2 id="promotion-title" data-i18n="promotionTitle">Promotion</h2>
+              <h2 id="promotion-title" data-i18n="stagesTitle">Stages</h2>
               <p class="hint" data-i18n="promotionHint" data-help="promotionHelpLabel"></p>
             </div>
-            <div class="promotion-layout">
-              <div class="stack">
-                <h3 data-i18n="stagesTitle">Stages</h3>
-                <ul id="stage-list" class="stage-list" aria-live="polite"></ul>
-                <p id="stage-empty" class="hint" data-i18n="stagesEmpty"></p>
-                <form id="stage-form" class="stack" hidden>
-                  <div class="form-grid">
-                    <label
-                      ><span data-i18n="stageName">Stage</span
-                      ><input
-                        id="stage-name"
-                        required
-                        maxlength="32"
-                        autocomplete="off"
-                        spellcheck="false"
-                        data-i18n-placeholder="stageExample"
-                        placeholder="release" /></label
-                    ><label
-                      ><span data-i18n="stageComment">Comment (optional)</span
-                      ><input id="stage-comment" maxlength="1024"
-                    /></label>
-                  </div>
-                  <button class="secondary" data-i18n="stageAdd">Add stage</button>
-                </form>
-                <h3 data-i18n="promotionHistory">History</h3>
-                <ol id="promotion-history" class="promotion-history"></ol>
-                <button
-                  id="promotion-more"
-                  type="button"
-                  class="ghost small"
-                  data-i18n="promotionMore"
-                  hidden
-                ></button>
-              </div>
-              <form id="promote-form" class="stack" hidden>
-                <h3 data-i18n="promoteTitle">Promote to repository</h3>
+            <div class="stack">
+              <ul id="stage-list" class="stage-list" aria-live="polite"></ul>
+              <p id="stage-empty" class="hint" data-i18n="stagesEmpty"></p>
+              <form id="stage-form" class="field-row" hidden>
+                <label
+                  ><span data-i18n="stageName">Stage</span
+                  ><input
+                    id="stage-name"
+                    required
+                    maxlength="32"
+                    autocomplete="off"
+                    spellcheck="false"
+                    data-i18n-placeholder="stageExample"
+                    placeholder="release" /></label
+                ><label
+                  ><span data-i18n="stageComment">Comment (optional)</span
+                  ><input id="stage-comment" maxlength="1024"
+                /></label>
+
+                <button class="secondary" data-i18n="stageAdd">Add stage</button>
+              </form>
+            </div>
+            <details id="promote-more" class="disclosure" hidden>
+              <summary data-i18n="promoteTitle">Promote to repository</summary>
+              <form id="promote-form" class="stack">
                 <div class="form-grid">
                   <label
                     ><span data-i18n="promoteTarget">Target repository</span
@@ -2644,11 +2546,232 @@ GET /api/v1/operations?repository=releases</code></pre>
                   ></label>
                   <p class="hint" data-i18n="promoteMoveHint" data-help="promoteMoveHelpLabel"></p>
                 </div>
-                <button class="primary" data-i18n="promoteSubmit">Promote</button>
+                <button class="secondary" data-i18n="promoteSubmit">Promote</button>
               </form>
-            </div>
+            </details>
+            <details class="disclosure">
+              <summary data-i18n="promotionHistory">History</summary>
+              <ol id="promotion-history" class="promotion-history"></ol>
+              <button
+                id="promotion-more"
+                type="button"
+                class="ghost small"
+                data-i18n="promotionMore"
+                hidden
+              ></button>
+            </details>
             <output id="promotion-status" role="status" aria-live="polite"></output>
           </section>
+          <div id="editor" hidden>
+            <form id="edit" class="card padded stack-card">
+              <div class="form-grid">
+                <label
+                  ><span data-i18n="labels">Labels</span
+                  ><input
+                    id="labels"
+                    data-i18n-placeholder="commaHint"
+                    placeholder="Separate with commas" /></label
+                ><label
+                  ><span data-i18n="collections">Collections</span
+                  ><input
+                    id="collections"
+                    data-i18n-placeholder="commaHint"
+                    placeholder="Separate with commas"
+                /></label>
+              </div>
+              <div class="inline">
+                <p class="hint" data-i18n="labelsHelp" data-help="labelHelpLabel"></p>
+                <div
+                  id="label-presets"
+                  class="button-row label-presets"
+                  role="group"
+                  data-i18n-label="labelPresets"
+                ></div>
+              </div>
+
+              <div class="section-heading">
+                <div class="inline">
+                  <h3 data-i18n="metadataFields"></h3>
+                  <p class="hint" data-i18n="metadataHelp" data-help="metadataHelpLabel"></p>
+                </div>
+                <button
+                  type="button"
+                  id="metadata-add"
+                  class="secondary small"
+                  data-i18n="metadataAdd"
+                ></button>
+              </div>
+              <div id="metadata-fields" class="stack"></div>
+
+              <details id="metadata-advanced" class="disclosure">
+                <summary data-i18n="metadataJson"></summary>
+                <label
+                  ><span class="sr-only" data-i18n="metadataJson"></span
+                  ><textarea id="metadata" rows="7" spellcheck="false"></textarea>
+                </label>
+              </details>
+
+              <div class="button-row">
+                <button id="annotation-save" class="secondary" data-i18n="save">
+                  Save changes
+                </button>
+              </div>
+            </form>
+          </div>
+          <section
+            id="build-attachments"
+            class="card padded build-attachments"
+            hidden
+            aria-labelledby="attachments-title"
+          >
+            <div class="section-heading">
+              <div class="inline">
+                <h2 id="attachments-title" data-i18n="attachmentsTitle"></h2>
+                <p class="hint" data-i18n="attachmentsHelp" data-help="attachmentHelpLabel"></p>
+              </div>
+              <div class="inline">
+                <span id="attachment-count"></span
+                ><button
+                  id="attachment-reload"
+                  class="secondary small"
+                  type="button"
+                  data-i18n="attachmentReload"
+                ></button>
+              </div>
+            </div>
+
+            <p id="attachment-empty" class="hint" data-i18n="attachmentsEmpty"></p>
+            <div id="attachment-list" class="stack"></div>
+
+            <details id="attachment-more" class="disclosure">
+              <summary data-i18n="attachmentAdd"></summary>
+              <form id="attachment-form" class="stack">
+                <fieldset id="attachment-fields" class="stack">
+                  <legend class="sr-only" data-i18n="attachmentAdd"></legend>
+                  <div class="form-grid">
+                    <label
+                      ><span data-i18n="attachmentSource"></span
+                      ><select id="attachment-source">
+                        <option value="upload" data-i18n="attachmentUpload"></option>
+                        <option value="existing" data-i18n="attachmentExisting"></option></select
+                    ></label>
+                    <label
+                      ><span data-i18n="attachmentKind"></span
+                      ><select id="attachment-kind">
+                        <option value="manifest" data-i18n="attachmentManifest"></option>
+                        <option value="sbom" data-i18n="attachmentSbom"></option>
+                        <option value="signature" data-i18n="attachmentSignature"></option>
+                        <option value="report" data-i18n="attachmentReport"></option>
+                        <option value="file" data-i18n="attachmentFile"></option></select
+                    ></label>
+                  </div>
+                  <label id="attachment-file-label"
+                    ><span data-i18n="attachmentChoose"></span
+                    ><input id="attachment-file" type="file" required
+                  /></label>
+                  <label id="attachment-id-label" hidden
+                    ><span data-i18n="selected"></span><input id="attachment-id" spellcheck="false"
+                  /></label>
+                  <div class="form-grid">
+                    <label
+                      ><span data-i18n="attachmentName"></span
+                      ><input id="attachment-name" maxlength="240" required /></label
+                    ><label
+                      ><span data-i18n="attachmentDescription"></span
+                      ><input id="attachment-description" maxlength="512"
+                    /></label>
+                  </div>
+                </fieldset>
+                <div class="button-row">
+                  <button
+                    id="attachment-submit"
+                    class="secondary"
+                    data-i18n="attachmentAdd"
+                  ></button
+                  ><button
+                    id="attachment-pause"
+                    type="button"
+                    class="secondary"
+                    data-i18n="pause"
+                    disabled
+                  ></button
+                  ><button
+                    id="attachment-reset"
+                    type="button"
+                    class="ghost"
+                    data-i18n="attachmentNew"
+                  ></button>
+                </div>
+                <progress
+                  id="attachment-progress"
+                  max="1"
+                  value="0"
+                  data-i18n-label="attachmentProgress"
+                ></progress>
+                <details class="disclosure">
+                  <summary data-i18n="attachmentRecovery"></summary>
+                  <label
+                    ><span data-i18n="uploadId"></span
+                    ><input id="attachment-upload-id" readonly class="mono"
+                  /></label>
+                  <p
+                    class="hint"
+                    data-i18n="attachmentRecoveryHelp"
+                    data-help="attachmentRecoveryHelpLabel"
+                  ></p>
+                </details>
+              </form>
+            </details>
+            <output id="attachment-status" aria-live="polite"></output>
+            <details class="disclosure">
+              <summary data-i18n="attachmentHistory"></summary>
+              <button
+                type="button"
+                id="attachment-history-load"
+                class="secondary small"
+                data-i18n="historyLoad"
+              ></button>
+              <div id="attachment-history-rows" class="stack"></div>
+              <button
+                type="button"
+                id="attachment-history-more"
+                class="secondary small"
+                data-i18n="historyMore"
+                disabled
+              ></button>
+            </details>
+          </section>
+          <details id="artifact-more" class="card padded artifact-more" hidden>
+            <summary data-i18n="settingsAdvanced">Advanced</summary>
+            <button id="register-package" type="button" class="secondary" data-i18n="register">
+              Register UPack
+            </button>
+            <form id="asset" class="stack">
+              <h3 data-i18n="assetTitle">File reference</h3>
+              <p class="hint" data-i18n="assetHint"></p>
+              <label
+                ><span data-i18n="assetPath">File path</span
+                ><input
+                  id="asset-path"
+                  data-i18n-placeholder="assetPathExample"
+                  placeholder="releases/current.upack"
+                  required /></label
+              ><label
+                ><span data-i18n="currentRevision">Current link version</span
+                ><input
+                  id="asset-revision"
+                  type="number"
+                  min="0"
+                  max="2147483646"
+                  value="0"
+                  required /></label
+              ><button class="secondary" data-i18n="assign">Assign file</button>
+            </form>
+            <label
+              ><span data-i18n="selected">Artifact ID</span
+              ><input id="selected" readonly class="mono"
+            /></label>
+          </details>
           <details id="artifact-deletion" class="card padded artifact-deletion" hidden>
             <summary data-i18n="deletionTitle">Delete artifact</summary>
             <p class="hint" data-i18n="deletionHelp"></p>
@@ -2674,134 +2797,24 @@ GET /api/v1/operations?repository=releases</code></pre>
               ></button>
             </form>
           </details>
-          <section
-            id="build-attachments"
-            class="card padded build-attachments"
-            hidden
-            aria-labelledby="attachments-title"
-          >
-            <div class="section-heading">
-              <div class="inline">
-                <h2 id="attachments-title" data-i18n="attachmentsTitle"></h2>
-                <p class="hint" data-i18n="attachmentsHelp" data-help="attachmentHelpLabel"></p>
-              </div>
-              <span id="attachment-count"></span>
-            </div>
-
-            <p id="attachment-empty" class="hint" data-i18n="attachmentsEmpty"></p>
-            <div id="attachment-list" class="stack"></div>
-            <div class="button-row">
-              <button
-                id="attachment-reload"
-                class="secondary small"
-                type="button"
-                data-i18n="attachmentReload"
-              ></button>
-            </div>
-            <form id="attachment-form" class="stack">
-              <fieldset id="attachment-fields" class="stack">
-                <legend data-i18n="attachmentAdd"></legend>
-                <div class="form-grid">
-                  <label
-                    ><span data-i18n="attachmentSource"></span
-                    ><select id="attachment-source">
-                      <option value="upload" data-i18n="attachmentUpload"></option>
-                      <option value="existing" data-i18n="attachmentExisting"></option></select
-                  ></label>
-                  <label
-                    ><span data-i18n="attachmentKind"></span
-                    ><select id="attachment-kind">
-                      <option value="manifest" data-i18n="attachmentManifest"></option>
-                      <option value="sbom" data-i18n="attachmentSbom"></option>
-                      <option value="signature" data-i18n="attachmentSignature"></option>
-                      <option value="report" data-i18n="attachmentReport"></option>
-                      <option value="file" data-i18n="attachmentFile"></option></select
-                  ></label>
-                </div>
-                <label id="attachment-file-label"
-                  ><span data-i18n="attachmentChoose"></span
-                  ><input id="attachment-file" type="file" required
-                /></label>
-                <label id="attachment-id-label" hidden
-                  ><span data-i18n="selected"></span><input id="attachment-id" spellcheck="false"
-                /></label>
-                <div class="form-grid">
-                  <label
-                    ><span data-i18n="attachmentName"></span
-                    ><input id="attachment-name" maxlength="240" required /></label
-                  ><label
-                    ><span data-i18n="attachmentDescription"></span
-                    ><input id="attachment-description" maxlength="512"
-                  /></label>
-                </div>
-              </fieldset>
-              <div class="button-row">
-                <button id="attachment-submit" class="primary" data-i18n="attachmentAdd"></button
-                ><button
-                  id="attachment-pause"
-                  type="button"
-                  class="secondary"
-                  data-i18n="pause"
-                  disabled
-                ></button
-                ><button
-                  id="attachment-reset"
-                  type="button"
-                  class="ghost"
-                  data-i18n="attachmentNew"
-                ></button>
-              </div>
-              <progress
-                id="attachment-progress"
-                max="1"
-                value="0"
-                data-i18n-label="attachmentProgress"
-              ></progress>
-              <details class="disclosure">
-                <summary data-i18n="attachmentRecovery"></summary>
-                <label
-                  ><span data-i18n="uploadId"></span
-                  ><input id="attachment-upload-id" readonly class="mono"
-                /></label>
-                <p
-                  class="hint"
-                  data-i18n="attachmentRecoveryHelp"
-                  data-help="attachmentRecoveryHelpLabel"
-                ></p>
-              </details>
-            </form>
-            <output id="attachment-status" aria-live="polite"></output>
-            <details class="disclosure">
-              <summary data-i18n="attachmentHistory"></summary>
-              <button
-                type="button"
-                id="attachment-history-load"
-                class="secondary small"
-                data-i18n="historyLoad"
-              ></button>
-              <div id="attachment-history-rows" class="stack"></div>
-              <button
-                type="button"
-                id="attachment-history-more"
-                class="secondary small"
-                data-i18n="historyMore"
-                disabled
-              ></button>
-            </details>
-          </section>
         </section>
         <section
           id="history-panel"
           data-view="history"
+          data-resource
           aria-labelledby="page-title"
           class="card padded"
           hidden
         >
+          <datalist id="history-paths"></datalist>
           <form id="history" class="search-form compact-filter">
             <label class="grow"
               ><span class="sr-only" data-i18n="assetPath">File path</span
               ><input
                 id="history-path"
+                list="history-paths"
+                autocomplete="off"
+                spellcheck="false"
                 data-i18n-placeholder="assetPathExample"
                 placeholder="releases/current.upack"
                 required /></label
@@ -2810,7 +2823,14 @@ GET /api/v1/operations?repository=releases</code></pre>
               Restoring creates a new version. Open any version to download its original file.
             </p>
           </form>
-          <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
+          <div
+            id="history-table"
+            hidden
+            class="table table-stack"
+            tabindex="0"
+            role="region"
+            data-i18n-label="tableRegion"
+          >
             <table>
               <thead>
                 <tr>
@@ -2827,7 +2847,7 @@ GET /api/v1/operations?repository=releases</code></pre>
           <div class="table-footer" tabindex="0" role="region" data-i18n-label="tableRegion">
             <output id="history-status" aria-live="polite" data-i18n="historyEmpty"
               >Enter a file path to explore its history.</output
-            ><button id="history-more" class="secondary" disabled data-i18n="historyMore">
+            ><button id="history-more" class="secondary" hidden data-i18n="historyMore">
               Older versions
             </button>
           </div>
@@ -2836,148 +2856,257 @@ GET /api/v1/operations?repository=releases</code></pre>
           id="administration-panel"
           data-view="administration"
           aria-labelledby="page-title"
-          class="card padded"
           hidden
         >
-          <div class="section-heading">
-            <h3 class="subheading" data-i18n="accountsHeading">Accounts</h3>
-            <p class="hint" data-i18n="adminHint" data-help="adminHelpLabel">
-              Create accounts and grant repository access through groups.
-            </p>
-          </div>
-          <details class="disclosure admin-operation">
-            <summary data-i18n="createUser"></summary>
-            <form id="create-user" class="search-form">
-              <label
-                ><span data-i18n="accountName">Username</span
-                ><input id="new-user-name" required minlength="3" maxlength="64"
-              /></label>
-              <label
-                ><span data-i18n="password">Password</span
-                ><input
-                  id="new-user-password"
-                  type="password"
-                  autocomplete="new-password"
-                  required
-                  minlength="10"
-              /></label>
-              <label
-                ><span data-i18n="administrator">Administrator</span
-                ><input id="new-user-admin" type="checkbox"
-              /></label>
-              <button class="secondary" data-i18n="createUser">Create user</button>
-            </form>
-          </details>
-          <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="accountName">Username</th>
-                  <th scope="col" data-i18n="administrator">Administrator</th>
-                  <th scope="col" data-i18n="accountStatus">Status</th>
-                  <th scope="col" data-i18n="actions">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="user-rows"></tbody>
-            </table>
-          </div>
-          <p id="user-rows-empty" class="hint" data-i18n="noUsers" hidden></p>
-          <details class="disclosure admin-operation">
-            <summary data-i18n="resetPassword"></summary>
-            <form id="reset-password" class="search-form">
-              <label
-                ><span data-i18n="accountName">Username</span
-                ><select id="reset-user" required></select
-              ></label>
-              <label
-                ><span data-i18n="newPassword">New password</span
-                ><input
-                  id="reset-password-value"
-                  type="password"
-                  autocomplete="new-password"
-                  required
-                  minlength="10"
-              /></label>
-              <button class="secondary" data-i18n="resetPassword">Reset password</button>
-            </form>
-          </details>
-          <h3 class="subheading" data-i18n="groupsHeading">Groups and permissions</h3>
-          <details class="disclosure admin-operation">
-            <summary data-i18n="createGroup"></summary>
-            <form id="create-group" class="search-form">
-              <label
-                ><span data-i18n="accessGroup">Access group</span
-                ><input id="new-group-name" required minlength="2" maxlength="64"
-              /></label>
-              <button class="secondary" data-i18n="createGroup">Create group</button>
-            </form>
-          </details>
-          <details class="disclosure admin-operation">
-            <summary data-i18n="manageMembers"></summary>
-            <form id="group-member" class="search-form">
-              <label
-                ><span data-i18n="accessGroup">Access group</span
-                ><select id="member-group" required></select
-              ></label>
-              <label
-                ><span data-i18n="accountName">Username</span
-                ><select id="member-user" required></select
-              ></label>
-              <button class="secondary" data-i18n="addMember">Add to group</button>
-              <button type="button" class="secondary" id="remove-member" data-i18n="removeMember">
-                Remove from group
+          <div class="card padded">
+            <div class="section-heading">
+              <h2 data-i18n="accountsHeading">Accounts</h2>
+              <button id="user-dialog-open" type="button" class="primary" data-i18n="createUser">
+                Create user
               </button>
-            </form>
-          </details>
-          <details class="disclosure admin-operation">
-            <summary data-i18n="manageGrants"></summary>
-            <form id="group-grant" class="search-form">
-              <label
-                ><span data-i18n="accessGroup">Access group</span
-                ><select id="grant-group" required></select
-              ></label>
-              <label
-                ><span data-i18n="repository">Repository</span
-                ><input id="grant-repository" required
-              /></label>
-              <label
-                ><span data-i18n="access">Access</span
-                ><select id="grant-access">
-                  <option value="read" data-i18n="read">Read</option>
-                  <option value="write" data-i18n="write">Read and write</option>
-                </select></label
+            </div>
+            <div class="table table-stack" tabindex="0" role="region" data-i18n-label="tableRegion">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="accountName">Username</th>
+                    <th scope="col" data-i18n="access">Access</th>
+                    <th scope="col" data-i18n="actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="user-rows"></tbody>
+              </table>
+            </div>
+            <p id="user-rows-empty" class="hint" data-i18n="noUsers" hidden></p>
+          </div>
+          <div class="card padded">
+            <div class="section-heading">
+              <h2 data-i18n="accessGroups">Groups</h2>
+              <button
+                id="new-group-dialog-open"
+                type="button"
+                class="secondary"
+                data-i18n="createGroup"
               >
-              <button class="secondary" data-i18n="saveGrant">Save access</button>
-              <button type="button" class="secondary" id="remove-grant" data-i18n="removeGrant">
-                Remove access
+                Create group
               </button>
-            </form>
-          </details>
-          <div class="table" tabindex="0" role="region" data-i18n-label="tableRegion">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="accessGroup">Access group</th>
-                  <th scope="col" data-i18n="members">Members</th>
-                  <th scope="col" data-i18n="grants">Grants</th>
-                </tr>
-              </thead>
-              <tbody id="group-rows"></tbody>
-            </table>
+            </div>
+            <div class="table table-stack" tabindex="0" role="region" data-i18n-label="tableRegion">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="accessGroup">Access group</th>
+                    <th scope="col" data-i18n="members">Members</th>
+                    <th scope="col" data-i18n="grants">Grants</th>
+                    <th scope="col" data-i18n="actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="group-rows"></tbody>
+              </table>
+            </div>
+            <p id="group-rows-empty" class="hint" data-i18n="noAccessGroups" hidden></p>
           </div>
-          <p id="group-rows-empty" class="hint" data-i18n="noAccessGroups" hidden></p>
-          <output id="admin-status" aria-live="polite"></output>
         </section>
 
         <section
           id="repositories-panel"
-          class="card padded management-stack"
           data-view="repositories"
           aria-labelledby="page-title"
           hidden
         >
-          <fieldset id="repositories-controls" class="management-stack"></fieldset>
-          <output id="repositories-status" aria-live="polite"></output>
+          <div class="card padded management-stack">
+            <fieldset id="repositories-controls" class="management-stack"></fieldset>
+            <output id="repositories-status" aria-live="polite"></output>
+          </div>
+          <details id="storage-panel" class="card padded" hidden>
+            <summary>
+              <span data-i18n="storageTitle">Storage &amp; automatic cleanup</span>
+              <span id="storage-repository" class="badge" translate="no"></span>
+            </summary>
+            <div class="hint-line">
+              <p id="storage-usage" class="hint" aria-live="polite"></p>
+              <span class="hint" data-i18n="storageHelp" data-help="storageHelpLabel"></span>
+              <button
+                type="button"
+                id="storage-refresh"
+                class="secondary"
+                data-i18n="storageRefresh"
+              >
+                Reload settings &amp; usage
+              </button>
+            </div>
+            <p id="storage-capacity"></p>
+            <form id="storage-form" hidden>
+              <fieldset id="storage-fields" disabled>
+                <legend class="sr-only" data-i18n="storagePolicy">Retention policy</legend>
+                <div class="form-grid">
+                  <label
+                    ><span data-i18n="storageQuota"></span
+                    ><input
+                      id="storage-quota"
+                      inputmode="decimal"
+                      pattern="[0-9]{1,7}([.,][0-9]{1,3})?"
+                  /></label>
+                  <label
+                    ><span data-i18n="storageKeep"></span
+                    ><input id="storage-keep" type="number" min="1" max="100000" required
+                  /></label>
+                </div>
+                <div class="pa-group">
+                  <div class="pa-row">
+                    <label class="pa-row-text" for="storage-enabled"
+                      ><b data-i18n="storageEnabled"></b></label
+                    ><input id="storage-enabled" type="checkbox" class="pa-toggle" role="switch" />
+                  </div>
+                </div>
+                <label id="storage-ack-line" class="inline" hidden
+                  ><input id="storage-ack" type="checkbox" /><span
+                    data-i18n="storageAcknowledge"
+                  ></span
+                ></label>
+                <details class="disclosure">
+                  <summary data-i18n="settingsAdvanced">Advanced</summary>
+                  <div class="form-grid">
+                    <label
+                      ><span data-i18n="storageGrouping"></span
+                      ><select id="storage-grouping">
+                        <option value="package-channel" data-i18n="storagePerChannel"></option>
+                        <option value="package" data-i18n="storagePerPackage"></option>
+                        <option value="repository" data-i18n="storageGlobal"></option></select
+                    ></label>
+                    <label
+                      ><span data-i18n="storageProtected"></span
+                      ><input id="storage-protected" maxlength="2100"
+                    /></label>
+                    <label
+                      ><span data-i18n="storageAge"></span
+                      ><input id="storage-age" type="number" min="0" max="87600" required
+                    /></label>
+                    <label
+                      ><span data-i18n="storageInterval"></span
+                      ><input id="storage-interval" type="number" min="1" max="10080" required
+                    /></label>
+                    <label
+                      ><span data-i18n="storageWarningPercent"></span
+                      ><input id="storage-warning" type="number" min="1" max="98" required
+                    /></label>
+                    <label
+                      ><span data-i18n="storageCriticalPercent"></span
+                      ><input id="storage-critical" type="number" min="2" max="99" required
+                    /></label>
+                  </div>
+                  <label
+                    ><span data-i18n="storageChannels"></span
+                    ><textarea id="storage-channels" rows="4" maxlength="2400"></textarea>
+                  </label>
+                </details>
+              </fieldset>
+              <div class="button-row">
+                <button id="storage-save" class="primary" data-i18n="storageSave" disabled>
+                  Save policy</button
+                ><button
+                  type="button"
+                  id="storage-preview"
+                  class="secondary"
+                  data-i18n="storagePreview"
+                  disabled
+                ></button>
+              </div>
+            </form>
+            <output id="storage-status" aria-live="polite"></output>
+            <ul id="storage-preview-list" class="storage-list"></ul>
+            <details id="storage-events-section" class="disclosure" hidden>
+              <summary data-i18n="storageEvents"></summary>
+              <ul id="storage-events" class="storage-list"></ul>
+              <button
+                type="button"
+                id="storage-events-more"
+                class="secondary"
+                data-i18n="storageMore"
+                disabled
+              ></button>
+            </details>
+            <details id="cleanup-panel" class="disclosure" hidden>
+              <summary data-i18n="cleanupTitle">Physical cleanup</summary>
+              <p class="hint" data-i18n="cleanupHelp" data-help="cleanupHelpLabel"></p>
+              <button
+                type="button"
+                id="cleanup-refresh"
+                class="secondary"
+                data-i18n="cleanupRefresh"
+              ></button>
+              <p id="cleanup-state"></p>
+              <p id="cleanup-stats" aria-live="polite"></p>
+              <p><span data-i18n="cleanupLastRun"></span> <span id="cleanup-last">—</span></p>
+              <p id="cleanup-error" role="status"></p>
+              <form id="cleanup-form">
+                <fieldset id="cleanup-fields" disabled>
+                  <legend data-i18n="cleanupTitle"></legend>
+                  <label class="inline"
+                    ><input id="cleanup-enabled" type="checkbox" /><span
+                      data-i18n="cleanupEnabled"
+                    ></span
+                  ></label>
+                  <div class="form-grid">
+                    <label
+                      ><span data-i18n="cleanupGrace"></span
+                      ><input
+                        id="cleanup-grace"
+                        type="number"
+                        min="0"
+                        max="8760"
+                        required
+                        value="24"
+                    /></label>
+                    <label
+                      ><span data-i18n="cleanupBatch"></span
+                      ><input
+                        id="cleanup-batch"
+                        type="number"
+                        min="1"
+                        max="100"
+                        required
+                        value="25"
+                    /></label>
+                    <label
+                      ><span data-i18n="cleanupInterval"></span
+                      ><input
+                        id="cleanup-interval"
+                        type="number"
+                        min="5"
+                        max="86400"
+                        required
+                        value="60"
+                    /></label>
+                    <label
+                      ><span data-i18n="cleanupDelay"></span
+                      ><input
+                        id="cleanup-delay"
+                        type="number"
+                        min="0"
+                        max="1000"
+                        required
+                        value="50"
+                    /></label>
+                  </div>
+                  <button
+                    type="submit"
+                    id="cleanup-save"
+                    class="primary"
+                    data-i18n="cleanupSave"
+                  ></button>
+                </fieldset>
+              </form>
+              <button
+                type="button"
+                id="cleanup-run"
+                class="secondary"
+                data-i18n="cleanupRun"
+                disabled
+              ></button>
+              <output id="cleanup-status" role="status" aria-live="polite"></output>
+            </details>
+          </details>
         </section>
         <section
           id="services-panel"
@@ -2988,6 +3117,131 @@ GET /api/v1/operations?repository=releases</code></pre>
         >
           <fieldset id="services-controls" class="management-stack"></fieldset>
           <output id="services-status" aria-live="polite"></output>
+        </section>
+        <section id="account-panel" data-view="account" aria-labelledby="page-title" hidden>
+          <div class="account-page">
+            <section class="card padded account-identity">
+              <span class="account-mark" aria-hidden="true"></span>
+              <div>
+                <h2 id="account-title"></h2>
+                <p id="account-kind" class="hint"></p>
+              </div>
+            </section>
+            <form id="change-password" class="card padded account-part" hidden>
+              <h2 data-i18n="changeOwnPassword">Change my password</h2>
+              <div class="field-row">
+                <label
+                  ><span data-i18n="currentPassword">Current password</span
+                  ><input
+                    id="current-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                /></label>
+                <label
+                  ><span data-i18n="newPassword">New password</span
+                  ><input
+                    id="own-new-password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                    minlength="10"
+                /></label>
+                <button class="secondary" data-i18n="changePassword">Change password</button>
+              </div>
+            </form>
+            <section
+              id="personal-tokens"
+              class="card padded account-part"
+              aria-labelledby="personal-tokens-title"
+              hidden
+            >
+              <h2 id="personal-tokens-title" data-i18n="personalAccessTokens">
+                Personal access tokens
+              </h2>
+              <div class="hint-line">
+                <p class="hint" data-i18n="tokensFor"></p>
+                <p class="hint" data-i18n="tokenSessionOnly" data-help="tokenSessionHelpLabel">
+                  Tokens are created and revoked from a password session only; a token cannot create
+                  tokens or administer accounts.
+                </p>
+              </div>
+              <form id="create-token-form" class="search-form">
+                <label
+                  ><span data-i18n="tokenName">Token name</span
+                  ><input
+                    id="new-token-name"
+                    required
+                    data-i18n-placeholder="tokenNamePlaceholder"
+                    maxlength="64"
+                /></label>
+                <label
+                  ><span data-i18n="tokenExpiry">Expires after</span
+                  ><select id="new-token-expiry">
+                    <option value="30" data-i18n="tokenDays30">30 days</option>
+                    <option value="90" data-i18n="tokenDays90" selected>90 days</option>
+                    <option value="365" data-i18n="tokenDays365">365 days</option>
+                  </select></label
+                >
+                <label
+                  ><span data-i18n="tokenScope">Access</span
+                  ><select id="new-token-scope">
+                    <option value="read" data-i18n="tokenScopeRead" selected>Read only</option>
+                    <option value="read-write" data-i18n="tokenScopeReadWrite">
+                      Read and write
+                    </option>
+                  </select></label
+                >
+                <button class="secondary" data-i18n="generateToken">Generate token</button>
+              </form>
+              <div id="new-token-result" class="card padded" hidden>
+                <p class="warning" data-i18n="tokenCreatedWarning">
+                  Save this token now. It will not be shown again.
+                </p>
+                <div class="row">
+                  <input id="created-token-value" readonly class="mono" />
+                  <button
+                    type="button"
+                    id="copy-token-button"
+                    class="secondary"
+                    data-i18n="copyToken"
+                  >
+                    Copy token
+                  </button>
+                </div>
+                <output id="copy-token-status" class="hint" aria-live="polite"></output>
+              </div>
+              <div id="user-tokens-list" class="table-container">
+                <div
+                  id="user-tokens-table"
+                  hidden
+                  class="table table-stack"
+                  tabindex="0"
+                  role="region"
+                  data-i18n-label="tableRegion"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="tokenName">Token name</th>
+                        <th scope="col" data-i18n="tokenScope">Access</th>
+                        <th scope="col" data-i18n="tokenCreated">Created</th>
+                        <th scope="col" data-i18n="tokenExpires">Expires</th>
+                        <th scope="col" data-i18n="tokenLastUsed">Last used</th>
+                        <th scope="col" data-i18n="tokenStatus">Status</th>
+                        <th scope="col" data-i18n="actions">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="user-token-rows"></tbody>
+                  </table>
+                </div>
+                <p id="user-tokens-empty" data-i18n="noUserTokens" class="empty-hint">
+                  No personal access tokens generated yet.
+                </p>
+              </div>
+            </section>
+            <p id="account-key-note" class="card padded hint" data-i18n="accountKeyNote" hidden></p>
+          </div>
         </section>
         <section id="settings-panel" data-view="settings" aria-labelledby="page-title" hidden>
           <div class="settings-page">
@@ -3320,6 +3574,64 @@ GET /api/v1/operations?repository=releases</code></pre>
         <span data-i18n="productName">Arkvory</span
         ><span data-i18n="copyright" data-param-year="2026">© 2026 ProAnima Studio</span>
       </footer>
+      <div id="account-menu" popover="auto" class="account-menu" data-i18n-label="account">
+        <button
+          type="button"
+          class="menu-action"
+          data-go="account"
+          data-i18n="accountOpen"
+        ></button>
+        <button
+          type="button"
+          class="menu-action"
+          data-go="settings"
+          data-i18n="settingsConsole"
+        ></button>
+        <div id="preferences-private" class="preferences-place"></div>
+        <button id="tour-start" class="menu-action" type="button" data-i18n="tourStart" hidden>
+          Take the tour
+        </button>
+        <button
+          id="report-open"
+          class="menu-action"
+          type="button"
+          aria-haspopup="dialog"
+          data-i18n="reportOpen"
+          hidden
+        >
+          Feedback
+        </button>
+        <button id="logout" type="button" class="menu-action" data-i18n="signOut">Sign out</button>
+      </div>
+      <dialog id="palette" class="palette" data-i18n-label="paletteOpen">
+        <label class="palette-field"
+          ><span data-icon="search" aria-hidden="true"></span
+          ><span class="sr-only" data-i18n="palettePlaceholder"></span
+          ><input
+            id="palette-query"
+            type="search"
+            role="combobox"
+            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-controls="palette-list"
+            autocomplete="off"
+            spellcheck="false"
+            data-i18n-placeholder="palettePlaceholder"
+        /></label>
+        <div
+          id="palette-list"
+          class="palette-list"
+          role="listbox"
+          data-i18n-label="paletteOpen"
+        ></div>
+        <p
+          id="palette-empty"
+          class="palette-empty"
+          role="status"
+          hidden
+          data-i18n="paletteEmpty"
+        ></p>
+      </dialog>
       <section
         id="tour"
         class="tour-card"

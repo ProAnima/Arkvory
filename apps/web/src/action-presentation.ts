@@ -29,18 +29,20 @@ const compact: Partial<Record<MessageKey, IconName>> = {
   keyCopied: 'check',
   navigationExpand: 'expand',
   navigationCollapse: 'collapse',
-  tourStart: 'tour',
   paywallClose: 'close',
 };
 const labeled: Partial<Record<MessageKey, IconName>> = {
   proOpen: 'pro',
+  tourStart: 'tour',
   uploadFile: 'upload',
-  startUpload: 'upload',
+  uploadContinue: 'play',
+  accountOpen: 'user',
+  settingsConsole: 'settings',
+  filters: 'filter',
   newUpload: 'plus',
   save: 'save',
-  connect: 'login',
-  signIn: 'login',
-  disconnect: 'logout',
+  connect: 'key',
+  signOut: 'logout',
   backCatalog: 'back',
   apply: 'check',
   downloadApply: 'settings',
@@ -69,9 +71,12 @@ const labeled: Partial<Record<MessageKey, IconName>> = {
   keyRotate: 'refresh',
   keyRevoke: 'trash',
   keyActivate: 'check',
-  keyNew: 'plus',
+  keyNew: 'close',
   serviceCreate: 'plus',
+  serviceBack: 'back',
   createUser: 'plus',
+  accessManage: 'settings',
+  accessDone: 'check',
   createGroup: 'plus',
   bindingAdd: 'plus',
   bindingRemove: 'close',
@@ -79,10 +84,8 @@ const labeled: Partial<Record<MessageKey, IconName>> = {
   delegationSave: 'save',
   delegationRemove: 'trash',
   delegationNew: 'plus',
-  saveGrant: 'save',
+  saveGrant: 'plus',
   removeGrant: 'trash',
-  addMember: 'plus',
-  removeMember: 'close',
   repositoryOpen: 'open',
   repositoryStorage: 'settings',
   helpLoad: 'refresh',
@@ -92,6 +95,7 @@ const labeled: Partial<Record<MessageKey, IconName>> = {
   registerAccount: 'user',
   changeOwnPassword: 'key',
   resetPassword: 'key',
+  changePassword: 'key',
   generateToken: 'key',
   copyToken: 'copy',
   copyHash: 'copy',
@@ -111,7 +115,6 @@ const labeled: Partial<Record<MessageKey, IconName>> = {
   deletionSubmit: 'trash',
   more: 'down',
   clusterOpen: 'next',
-  updateOpen: 'next',
 };
 
 /** Preserve the button and label nodes: localization must not disturb focus or handlers. */
@@ -139,7 +142,11 @@ export function presentAction(node: HTMLElement, key: MessageKey, value: string)
     node.prepend(icon(name));
     node.dataset['actionIcon'] = name;
   }
-  node.toggleAttribute('data-icon-only', compact[key] !== undefined);
+  // The main action of a screen is always written out.
+  node.toggleAttribute(
+    'data-icon-only',
+    compact[key] !== undefined && !node.classList.contains('primary'),
+  );
   if (label.textContent !== value) label.textContent = value;
   if (node.getAttribute('aria-label') !== value) node.setAttribute('aria-label', value);
   const title = typeof HTMLElement.prototype.showPopover === 'function' ? '' : value;

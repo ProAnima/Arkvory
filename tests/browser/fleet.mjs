@@ -188,7 +188,7 @@ export async function exerciseFleet(browser, f, cleanup) {
     assert.match(await page.locator('#fleet-code-fingerprint').innerText(), /TLS ends at a proxy/);
     // Russian, then a phone: the table scrolls inside its region, the page does not.
     await chooseLanguage(page, 'ru');
-    assert.equal((await page.locator('[data-nav=fleet]').innerText()).trim(), 'Площадки');
+    assert.equal((await page.locator('[data-section=sites]').innerText()).trim(), 'Площадки');
     assert.ok((await row.innerText()).includes('Работает'));
     await page.setViewportSize({ width: 390, height: 844 });
     const overflow = await page.evaluate(

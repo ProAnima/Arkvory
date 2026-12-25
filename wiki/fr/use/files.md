@@ -45,8 +45,8 @@ La réponse contient `path`, `revision`, `created` et l’`artifact` avec son `i
 ### Dans la console {#put-console}
 
 1. Téléversez le fichier dans [[ui:upload]]. Voir [Transferts](./transfers).
-2. Ouvrez l’artefact dans [[ui:catalog]] avec [[ui:open]].
-3. Dans [[ui:assetTitle]], saisissez le [[ui:assetPath]], par exemple `releases/current.upack`.
+2. Au même endroit, ou plus tard dans [[ui:catalog]], sélectionnez le nom du fichier téléversé pour ouvrir sa page.
+3. Ouvrez [[ui:settingsAdvanced]]. Dans [[ui:assetTitle]], saisissez le [[ui:assetPath]], par exemple `releases/current.upack`.
 4. Saisissez la [[ui:currentRevision]] : `0` pour un nouveau chemin, ou la révision actuelle affichée dans [[ui:history]].
 5. Sélectionnez [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Révisions et historique {#history}
 
-Dans la console, ouvrez [[ui:history]], saisissez le chemin dans [[ui:assetPath]] et sélectionnez [[ui:historyLoad]]. Le tableau affiche la [[ui:revision]], l’heure ([[ui:date]]), l’auteur ([[ui:actor]]) et, pour les révisions restaurées, la révision dont elles proviennent ([[ui:source]]). La plus récente est en premier. [[ui:historyMore]] charge les plus anciennes, 50 à la fois. [[ui:open]] sur une ligne ouvre l’artefact de cette révision, d’où vous pouvez télécharger son contenu d’origine.
+Dans la console, ouvrez [[ui:history]], choisissez le chemin dans [[ui:assetPath]] parmi ceux proposés ou saisissez-le, puis sélectionnez [[ui:historyLoad]]. Le tableau affiche la [[ui:revision]], l’heure ([[ui:date]]), l’auteur ([[ui:actor]]) et, pour les révisions restaurées, la révision dont elles proviennent ([[ui:source]]). La plus récente est en premier. [[ui:historyMore]] charge les plus anciennes, 50 à la fois. [[ui:open]] sur une ligne ouvre l’artefact de cette révision, d’où vous pouvez télécharger son contenu d’origine.
 
 Avec l’API, `getAssetHistory` (`…/asset/history?path=&before=`) renvoie les pages, de la plus récente à la plus ancienne, et `before` est la dernière révision de la page précédente. `getAssetRevision` (`…/asset/revision?path=&revision=`) renvoie une révision. L’auteur et l’heure sont vides pour les révisions écrites avant que l’historique ne les enregistre. La lecture nécessite `asset.read`.
 
@@ -116,7 +116,7 @@ Chaque artefact porte trois sortes de notes. Vous pouvez les modifier à tout mo
 
 Les étiquettes sont du texte libre. Elles ne donnent aucun accès et ne déplacent aucun fichier. La console suggère [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`), mais toute étiquette est valide, et `relase` n’est pas corrigé. Pour une approbation sur laquelle les déploiements s’appuient, utilisez une étape ([Étapes et promotion](./promotion)).
 
-**Console.** Ouvrez l’artefact dans [[ui:metadata]]. Saisissez [[ui:labels]] et [[ui:collections]] séparés par des virgules. Utilisez [[ui:metadataAdd]] pour un champ dans [[ui:metadataFields]] : une [[ui:metadataKey]] et une [[ui:metadataValue]]. [[ui:metadataJson]] modifie les mêmes données sous forme de JSON. Sélectionnez [[ui:save]].
+**Console.** Ouvrez l’artefact. Saisissez [[ui:labels]] et [[ui:collections]] séparés par des virgules. Utilisez [[ui:metadataAdd]] pour un champ dans [[ui:metadataFields]] : une [[ui:metadataKey]] et une [[ui:metadataValue]]. [[ui:metadataJson]] modifie les mêmes données sous forme de JSON. Sélectionnez [[ui:save]].
 
 **arkvoryctl.** Au moment du téléversement, `--label test` ajoute une étiquette, et `--file metadata.json` fournit `labels` et `metadata` :
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 Vous avez besoin de `annotation.read` pour lire, et de `annotation.write` avec `artifact.read` pour écrire.
 
-**Recherche.** Dans [[ui:catalog]], saisissez du texte dans [[ui:search]] : cela correspond au nom du fichier et aux valeurs de métadonnées, sans tenir compte de la casse. [[ui:labelFilter]] n’affiche qu’une étiquette. [[ui:metadataFilter]] fait correspondre une clé et une valeur exactement, casse comprise. Avec `arkvoryctl` :
+**Recherche.** Dans [[ui:catalog]], saisissez du texte dans le champ de recherche : la recherche porte sur le nom du fichier et les valeurs de métadonnées, sans tenir compte de la casse. [[ui:filters]] offre d’autres critères : [[ui:labelFilter]] n’affiche qu’une étiquette, tandis que [[ui:metadataKey]] et [[ui:metadataValue]] doivent correspondre exactement, casse comprise. Avec `arkvoryctl` :
 
 ```bash
 arkvoryctl search --query game --label release

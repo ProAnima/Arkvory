@@ -5,6 +5,7 @@ import { showFailure } from './feedback.js';
 export class ManagementTask {
   private controller = new AbortController();
   private busy = false;
+  private next: HTMLElement | undefined;
   constructor(
     private readonly controls: HTMLFieldSetElement,
     readonly status: HTMLOutputElement,
@@ -13,9 +14,19 @@ export class ManagementTask {
     this.controller.abort();
     this.controller = new AbortController();
     this.busy = false;
+    this.next = undefined;
     this.controls.disabled = false;
     this.controls.removeAttribute('aria-busy');
     clearMessage(this.status);
+  }
+  /** Where the person goes on after this operation: a field takes no focus while it runs. */
+  continueAt(target: HTMLElement) {
+    this.next = target;
+    if (!this.busy) this.goOn();
+  }
+  private goOn() {
+    this.next?.focus();
+    this.next = undefined;
   }
   run(action: (signal: AbortSignal) => Promise<void>) {
     if (this.busy) return;
@@ -34,6 +45,7 @@ export class ManagementTask {
         this.busy = false;
         this.controls.disabled = false;
         this.controls.removeAttribute('aria-busy');
+        this.goOn();
       });
   }
 }

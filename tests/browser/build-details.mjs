@@ -32,6 +32,7 @@ export async function exerciseBuildDetails(page, f, buildId) {
     await gate;
     await route.abort();
   });
+  await page.locator('#attachment-more > summary').click();
   await page
     .locator('#attachment-file')
     .setInputFiles({ name: 'build-manifest.json', mimeType: 'application/json', buffer: bytes });

@@ -35,9 +35,9 @@ Publicar es una subida seguida de un registro. El registro lee `upack.json` y an
 
 ### En la consola {#publish-console}
 
-1. Suba el archivo en [[ui:upload]]. Consulte [Subidas y descargas](./transfers).
-2. Abra el artefacto en [[ui:catalog]] con [[ui:open]].
-3. En [[ui:metadata]] seleccione [[ui:register]]. La consola muestra el nombre y la versión que registró.
+1. Suba el archivo en [[ui:upload]]. Consulte [Subidas y descargas](./transfers). La consola registra automáticamente un paquete UPack válido y muestra su nombre y su versión.
+2. Para registrar un archivo que se subió de otra forma, seleccione su nombre en [[ui:catalog]].
+3. En [[ui:settingsAdvanced]], seleccione [[ui:register]]. La consola muestra el nombre y la versión que registró.
 
 El paquete aparece ahora en [[ui:packages]].
 
@@ -68,7 +68,7 @@ La operación es `registerPackage`. Un archivo dañado, un `upack.json` ausente 
 
 ## Listar y filtrar {#list}
 
-En la consola abra [[ui:packages]]. Escriba un [[ui:packageGroup]] o un [[ui:packageName]]: ambos coinciden exactamente, sin distinguir mayúsculas de minúsculas. Elija una columna en [[ui:sortBy]], un orden en [[ui:direction]] ([[ui:ascending]] o [[ui:descending]]) y una agrupación en [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] o [[ui:noGrouping]]), y después seleccione [[ui:apply]]. [[ui:clearFilters]] restablece el formulario. La tabla muestra el grupo, el nombre, la versión y las etapas de cada versión. [[ui:open]] muestra el artefacto. [[ui:previousPage]] y [[ui:nextPage]] se mueven entre páginas.
+En la consola abra [[ui:packages]]. Escriba un [[ui:packageName]], o abra [[ui:filters]] y escriba un [[ui:packageGroup]]: ambos deben coincidir exactamente, sin distinguir mayúsculas de minúsculas. En los filtros también se eligen la columna en [[ui:sortBy]], el orden en [[ui:direction]] ([[ui:ascending]] o [[ui:descending]]) y la agrupación en [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] o [[ui:noGrouping]]). La lista se actualiza con cada cambio. [[ui:clearFilters]] restablece el formulario. La tabla muestra el nombre, el grupo, la versión y las etapas de cada versión. Seleccione el nombre para abrir el artefacto. [[ui:previousPage]] y [[ui:nextPage]] pasan de una página a otra.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

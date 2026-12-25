@@ -93,13 +93,13 @@ La commande affiche le code et une adresse de la console qui le contient déjà.
 
 La commande lit la **clé de récupération** dans `config/bootstrap-token.txt`, dans la racine d’installation. Gardez ce fichier secret et ne le supprimez pas : les outils d’installation et de mise à jour l’utilisent, et vous ne saisissez jamais la clé dans le navigateur. Voir [Sécurité](../operate/security).
 
-Le propriétaire est un administrateur et peut écrire dans le dépôt `releases`. Pour créer un autre dépôt, ouvrez [[ui:administration]], développez [[ui:manageGrants]], donnez au groupe `arkvory-owners` l’accès [[ui:write]] à un nouveau nom, par exemple `builds`, puis sélectionnez [[ui:saveGrant]]. Un nom de dépôt se compose de lettres latines minuscules, de chiffres, de `-` et de `_`, et compte 64 caractères au plus.
+Le propriétaire est un administrateur et peut écrire dans le dépôt `releases`. Pour créer un autre dépôt, ouvrez [[ui:administration]] et sélectionnez [[ui:accessManage]] sur la ligne du groupe `arkvory-owners`. Sous [[ui:grants]], saisissez un nouveau nom, par exemple `builds`, choisissez [[ui:write]] et sélectionnez [[ui:saveGrant]]. Un nom de dépôt se compose de lettres latines minuscules, de chiffres, de `-` et de `_`, et compte 64 caractères au plus.
 
 ## Étape 4. Créer une clé pour vos outils {#step-4-create-a-key-for-your-tools}
 
 Les scripts et le client en ligne de commande ont besoin d’une clé. Pour un premier essai, utilisez un jeton d’accès personnel :
 
-1. Développez [[ui:personalAccessTokens]] dans la carte [[ui:connection]].
+1. Ouvrez le menu qui porte votre nom, en bas de la barre latérale, sélectionnez [[ui:accountOpen]] et allez à [[ui:personalAccessTokens]].
 2. Renseignez le champ [[ui:tokenName]], réglez [[ui:tokenScope]] sur [[ui:tokenScopeReadWrite]] et sélectionnez [[ui:generateToken]].
 3. Copiez le jeton. Il n’est affiché qu’une seule fois.
 4. Enregistrez-le dans un fichier que vous seul pouvez lire, par exemple `~/.arkvory/key`.

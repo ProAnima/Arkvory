@@ -31,6 +31,7 @@ function dom() {
     stageName: element('stage-name', HTMLInputElement),
     stageComment: element('stage-comment', HTMLInputElement),
     promoteForm: element('promote-form', HTMLFormElement),
+    promoteMore: element('promote-more', HTMLDetailsElement),
     target: element('promote-target', HTMLSelectElement),
     move: element('promote-move', HTMLInputElement),
     stages: element('promote-stages', HTMLInputElement),
@@ -176,7 +177,7 @@ export function installPromotionPanel(
       selection = s;
       view.panel.hidden = !operations.has('listArtifactStages');
       view.stageForm.hidden = !s.canStage;
-      view.promoteForm.hidden = true;
+      view.promoteMore.hidden = true;
       clearMessage(view.status);
       if (view.panel.hidden) return;
       run(async () => {
@@ -184,7 +185,7 @@ export function installPromotionPanel(
         const targets = s.canPromote ? await promotionTargets(client, repository) : [];
         if (s !== selection) return;
         view.target.replaceChildren(...targets.map((target) => new Option(target, target)));
-        view.promoteForm.hidden = targets.length === 0;
+        view.promoteMore.hidden = targets.length === 0;
         if (s.canPromote && targets.length === 0) feedback(view.status, 'promoteNoTargets');
       });
     },

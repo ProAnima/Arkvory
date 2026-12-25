@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-В консоли откройте [[ui:personalAccessTokens]] в карточке [[ui:connection]], заполните поле [[ui:tokenName]], выберите значения в полях [[ui:tokenScope]] и [[ui:tokenExpiry]] и нажмите [[ui:generateToken]].
+В консоли откройте меню своей учётной записи, выберите [[ui:accountOpen]], в блоке [[ui:personalAccessTokens]] заполните поле [[ui:tokenName]], выберите значения в полях [[ui:tokenScope]] и [[ui:tokenExpiry]] и нажмите [[ui:generateToken]].
 
 | Поле        | Правило                                                                                                                       |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### Групповой доступ {#group-grants}
 
-Люди получают доступ к репозиториям через **группы**. Администратор выдаёт группе `read` или `write` (в консоли — «Чтение и запись») на репозиторий и добавляет в группу учётные записи. В консоли откройте [[ui:administration]], затем [[ui:manageGrants]] и нажмите [[ui:saveGrant]]. Вызовы API: `PUT /api/v1/access-groups/{id}/grants/{repository}` с `{"access": "read"}` или `{"access": "write"}` и `PUT /api/v1/access-groups/{id}/members/{userId}`. Права пересчитываются при каждом запросе, поэтому изменение действует сразу.
+Люди получают доступ к репозиториям через **группы**. Администратор выдаёт группе `read` или `write` (в консоли — [[ui:write]]) на репозиторий и добавляет в группу учётные записи. В консоли откройте [[ui:administration]], нажмите [[ui:accessManage]] в строке группы и затем [[ui:saveGrant]]. Вызовы API: `PUT /api/v1/access-groups/{id}/grants/{repository}` с `{"access": "read"}` или `{"access": "write"}` и `PUT /api/v1/access-groups/{id}/members/{userId}`. Права пересчитываются при каждом запросе, поэтому изменение действует сразу.
 
 Доступ `read` даёт такие действия: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` и `annotation.read`. Доступ `write` добавляет `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` и `audit.read`. Действия `artifact.delete`, `storage.read`, `storage.manage` и `diagnostics.read` не могут прийти от группы: их может иметь только ключ сервиса.
 

@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-En la consola, abra [[ui:personalAccessTokens]] en la tarjeta [[ui:connection]], introduzca un [[ui:tokenName]], elija [[ui:tokenScope]] y [[ui:tokenExpiry]], y seleccione [[ui:generateToken]].
+En la consola, abra el menú de su cuenta, seleccione [[ui:accountOpen]], introduzca un [[ui:tokenName]] en [[ui:personalAccessTokens]], elija [[ui:tokenScope]] y [[ui:tokenExpiry]], y seleccione [[ui:generateToken]].
 
 | Campo       | Regla                                                                                                            |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ Más allá de la regla de acceso, el servidor también rechaza un cambio en un r
 
 ### Concesiones de grupo {#group-grants}
 
-Las personas obtienen acceso a los repositorios a través de **grupos**. Un administrador concede a un grupo `read` o `write` (mostrado como "Read and write") sobre un repositorio, y añade cuentas al grupo. En la consola: [[ui:administration]], luego [[ui:manageGrants]] y [[ui:saveGrant]]. Las llamadas de la API son `PUT /api/v1/access-groups/{id}/grants/{repository}` con `{"access": "read"}` o `{"access": "write"}`, y `PUT /api/v1/access-groups/{id}/members/{userId}`. Los derechos se recalculan en cada solicitud, así que un cambio se aplica de inmediato.
+Las personas obtienen acceso a los repositorios a través de **grupos**. Un administrador concede a un grupo `read` o `write` (mostrado como [[ui:write]]) sobre un repositorio, y añade cuentas al grupo. En la consola: [[ui:administration]], luego [[ui:accessManage]] en la fila del grupo y [[ui:saveGrant]]. Las llamadas de la API son `PUT /api/v1/access-groups/{id}/grants/{repository}` con `{"access": "read"}` o `{"access": "write"}`, y `PUT /api/v1/access-groups/{id}/members/{userId}`. Los derechos se recalculan en cada solicitud, así que un cambio se aplica de inmediato.
 
 Una concesión `read` da estas acciones: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` y `annotation.read`. Una concesión `write` añade `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` y `audit.read`. Las acciones `artifact.delete`, `storage.read`, `storage.manage` y `diagnostics.read` no pueden venir de un grupo: solo una clave de servicio puede tenerlas.
 

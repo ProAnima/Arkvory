@@ -37,11 +37,14 @@ Solo los administradores crean usuarios. El nombre tiene de 3 a 64 caracteres, e
 En la consola:
 
 1. Inicie sesión como administrador y abra [[ui:administration]].
-2. Expanda [[ui:createUser]].
-3. Rellene los campos [[ui:accountName]] y [[ui:password]]. Marque la casilla [[ui:administrator]] solo para las personas que administran usuarios.
-4. Seleccione [[ui:createUser]].
+2. Seleccione [[ui:createUser]].
+3. Rellene los campos [[ui:accountName]] y [[ui:password]].
+4. Elija el [[ui:access]]: lectura o escritura en un repositorio, un grupo o derechos de administrador. Convierta en administradores solo a las personas que administran usuarios.
+5. Seleccione [[ui:createUser]]. La persona ya puede trabajar.
 
-La tabla [[ui:accountsHeading]] enumera las cuentas. [[ui:disableUser]] bloquea una cuenta: sus sesiones terminan de inmediato y sus tokens personales dejan de funcionar hasta que seleccione [[ui:enableUser]]. Para asignar una contraseña nueva a otra persona, expanda [[ui:resetPassword]]. Esto cierra las sesiones de la cuenta y revoca todos sus tokens personales.
+El acceso a los archivos siempre se obtiene a través de grupos. Para un repositorio elegido en el formulario, la consola usa el grupo que da exactamente ese acceso o crea uno, como `releases-read`. Un administrador también necesita un grupo para ver los archivos.
+
+La tabla [[ui:accountsHeading]] enumera las cuentas y su acceso. [[ui:accessManage]] abre la ventana de una cuenta. [[ui:disableUser]] la bloquea: sus sesiones terminan de inmediato y sus tokens personales dejan de funcionar hasta que seleccione [[ui:enableUser]]. Para asignar una contraseña nueva a otra persona, escríbala allí y seleccione [[ui:resetPassword]]. Esto cierra las sesiones de la cuenta y revoca todos sus tokens personales.
 
 Con la API, una sesión de administrador o la clave de recuperación llama a estas operaciones: `createUser`, `updateUser` y `listUsers`.
 
@@ -73,11 +76,11 @@ Un repositorio no tiene un paso de creación independiente. Existe en cuanto lo 
 
 En la consola, abra [[ui:administration]]:
 
-1. Expanda [[ui:createGroup]], escriba el nombre en el campo [[ui:accessGroup]] (de 2 a 64 caracteres, entre letras, dígitos, `.`, `_` y `-`) y seleccione [[ui:createGroup]].
-2. Expanda [[ui:manageMembers]], elija el grupo y la cuenta, y seleccione [[ui:addMember]]. [[ui:removeMember]] quita la cuenta del grupo.
-3. Expanda [[ui:manageGrants]], elija el grupo, escriba el nombre del [[ui:repository]], elija el nivel de [[ui:access]] y seleccione [[ui:saveGrant]]. [[ui:removeGrant]] retira el acceso.
+1. En [[ui:accessGroups]], seleccione [[ui:createGroup]], escriba el nombre en el campo [[ui:accessGroup]] (de 2 a 64 caracteres, entre letras, dígitos, `.`, `_` y `-`) y seleccione [[ui:createGroup]]. Se abre la ventana del grupo.
+2. En [[ui:grants]], escriba el nombre del [[ui:repository]], elija el nivel de [[ui:access]] y seleccione [[ui:saveGrant]]. [[ui:removeGrant]] retira el acceso.
+3. En [[ui:members]], active el interruptor de cada cuenta que pertenece al grupo. Si lo desactiva, la cuenta sale del grupo.
 
-La tabla situada debajo de los formularios muestra los apartados [[ui:members]] y [[ui:grants]] de cada grupo. Quitar un miembro o un acceso surte efecto en la siguiente solicitud de la cuenta. Los archivos permanecen donde están.
+La tabla [[ui:accessGroups]] muestra los miembros y el acceso de cada grupo, y [[ui:accessManage]] vuelve a abrir su ventana. La ventana de una cuenta tiene los mismos interruptores para sus grupos. Quitar un miembro o un acceso surte efecto en la siguiente solicitud de la cuenta. Los archivos permanecen donde están.
 
 Una instalación admite como máximo 100 grupos, 10 000 pertenencias y 10 000 accesos concedidos en total.
 
@@ -135,9 +138,9 @@ Un espejo es una copia de solo lectura de otro repositorio ([Espejos](../operate
 
 ## Contraseñas y sesiones {#passwords}
 
-Inicie sesión con [[ui:accountName]] y [[ui:password]] en la tarjeta [[ui:connection]]. Una sesión dura 12 horas. [[ui:disconnect]] la termina.
+Inicie sesión con [[ui:accountName]] y [[ui:password]]. Una sesión dura 12 horas. Su nombre, en la parte inferior de la barra lateral, abre un menú en el que [[ui:signOut]] termina la sesión.
 
-Para cambiar su propia contraseña, use [[ui:changeOwnPassword]] en la misma tarjeta. Rellene los campos [[ui:currentPassword]] y [[ui:newPassword]]. Todas sus sesiones y todos sus tokens personales terminan, así que debe iniciar sesión de nuevo y crear tokens nuevos. Un administrador puede restablecer la contraseña de otra cuenta sin conocer la anterior.
+Para cambiar su propia contraseña, seleccione [[ui:accountOpen]] en el mismo menú y use [[ui:changeOwnPassword]]. Rellene los campos [[ui:currentPassword]] y [[ui:newPassword]]. Todas sus sesiones y todos sus tokens personales terminan, así que debe iniciar sesión de nuevo y crear tokens nuevos. Un administrador puede restablecer la contraseña de otra cuenta sin conocer la anterior.
 
 El servidor dificulta que se adivinen contraseñas:
 
@@ -160,12 +163,12 @@ Un token de acceso personal es una clave para sus propias herramientas: un scrip
 Solo una sesión con contraseña crea tokens. Un token no puede crear otro token y no tiene derechos de administrador.
 
 1. Inicie sesión con su contraseña.
-2. En la tarjeta [[ui:connection]], expanda [[ui:personalAccessTokens]].
+2. En el menú de su cuenta, seleccione [[ui:accountOpen]] y busque [[ui:personalAccessTokens]].
 3. Rellene el campo [[ui:tokenName]]. En el campo [[ui:tokenExpiry]] elija [[ui:tokenDays30]], [[ui:tokenDays90]] o [[ui:tokenDays365]].
 4. En el campo [[ui:tokenScope]] elija [[ui:tokenScopeRead]] o [[ui:tokenScopeReadWrite]]. Un token de solo lectura rechaza cualquier cambio con `403 read_only_token`.
 5. Seleccione [[ui:generateToken]] y después [[ui:copyToken]]. El token se muestra una sola vez. Empieza por `pat_`.
 
-La tabla muestra de cada token las columnas [[ui:tokenPrefix]], [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] y [[ui:tokenStatus]], esta última con los valores [[ui:tokenActive]], [[ui:tokenExpired]] o [[ui:tokenRevokedState]]. Para anular un token, seleccione [[ui:revokeToken]] y confirme con [[ui:tokenRevokeConfirmSubmit]]. Los clientes que lo usan pierden el acceso de inmediato.
+La tabla muestra el nombre y los primeros caracteres de cada token, y las columnas [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] y [[ui:tokenStatus]], esta última con los valores [[ui:tokenActive]], [[ui:tokenExpired]] o [[ui:tokenRevokedState]]. Para anular un token, seleccione [[ui:revokeToken]] y confirme con [[ui:tokenRevokeConfirmSubmit]]. Los clientes que lo usan pierden el acceso de inmediato.
 
 Una cuenta puede tener 50 tokens activos. Un administrador puede enumerar y revocar los tokens de cualquier cuenta con `listAccountTokens` y `revokeAccountToken`.
 
@@ -193,16 +196,16 @@ Una cuenta de servicio es una identidad para una herramienta, no para una person
 
 El acceso de servicio se administra con la clave de recuperación o con una clave de operador a la que el propietario delegó derechos. En la consola:
 
-1. Si tiene una sesión iniciada, seleccione [[ui:disconnect]]. Después abra [[ui:keySignIn]], pegue la clave de recuperación en el campo [[ui:serviceKey]] y seleccione [[ui:connect]].
+1. Si tiene una sesión iniciada, seleccione [[ui:signOut]]. Después abra [[ui:keySignIn]], pegue la clave de recuperación en el campo [[ui:serviceKey]] y seleccione [[ui:connect]].
 2. Abra [[ui:services]]. La sección aparece solo con la clave de recuperación y con las claves de operador.
 
 ### Crear una cuenta y su política {#service-policy}
 
-1. En [[ui:services]], expanda [[ui:serviceCreate]].
+1. En [[ui:services]], seleccione [[ui:serviceCreate]].
 2. Rellene el campo [[ui:serviceName]] (de 3 a 64 caracteres, entre letras, dígitos, `.`, `_` y `-`).
-3. En [[ui:servicePolicy]], seleccione [[ui:bindingAdd]] y escriba el nombre del [[ui:repository]].
+3. Compruebe el [[ui:repository]]: el formulario propone el actual. [[ui:bindingAdd]] añade otro.
 4. Defina los permisos: [[ui:bindingRead]] y [[ui:bindingPublish]] establecen conjuntos habituales, [[ui:bindingNone]] los borra y [[ui:bindingPermissions]] enumera todas las acciones. Seleccione [[ui:bindingRemove]] para descartar un repositorio.
-5. Seleccione [[ui:serviceCreate]].
+5. Seleccione [[ui:serviceCreate]]. La cuenta nueva se abre con el formulario de su primera clave.
 
 Los dos conjuntos predefinidos son:
 
@@ -217,9 +220,9 @@ Una política tiene como máximo 64 repositorios y una instalación admite como 
 
 ### Emitir, guardar y activar una clave {#service-key-issue}
 
-1. Abra la cuenta y su apartado [[ui:serviceKeys]].
-2. Expanda [[ui:keyIssue]]. Rellene el campo [[ui:keyName]]. Indique la caducidad en [[ui:keyExpiry]] o déjelo vacío para que sean 90 días. La caducidad máxima es de 365 días.
-3. Restrinja los permisos si la clave necesita menos que la cuenta. Seleccione [[ui:keyIssue]].
+1. La cuenta recién creada ya está abierta. Para abrir otra, seleccione [[ui:accessManage]] en su fila.
+2. En el formulario de la clave, rellene el campo [[ui:keyName]]. Indique la caducidad en [[ui:keyExpiry]] o déjelo vacío para que sean 90 días. La caducidad máxima es de 365 días.
+3. Reduzca los permisos en [[ui:keyRights]] si la clave necesita menos que la cuenta. Seleccione [[ui:keyIssue]].
 4. La ventana [[ui:keySecret]] muestra el secreto una sola vez. Seleccione [[ui:keyCopy]] y guárdelo en el almacén de secretos de su CI. El secreto empieza por `arkvory_`.
 5. Marque la casilla [[ui:keySaved]] y seleccione [[ui:keyActivate]].
 
@@ -324,10 +327,10 @@ Cuando nadie puede iniciar sesión como administrador, use la clave de recuperac
 
 1. Lea la clave en el servidor: `config/bootstrap-token.txt`, en el directorio de la instalación. Solo un administrador del servidor puede hacerlo.
 2. En la consola, abra [[ui:keySignIn]], pegue la clave en el campo [[ui:serviceKey]] y seleccione [[ui:connect]].
-3. Abra [[ui:administration]]. Expanda [[ui:resetPassword]], elija la cuenta, escriba una [[ui:newPassword]] y seleccione [[ui:resetPassword]]. Si la cuenta aparece como deshabilitada, seleccione [[ui:enableUser]].
+3. Abra [[ui:administration]]. Seleccione [[ui:accessManage]] en la fila de la cuenta, escriba una [[ui:newPassword]] y seleccione [[ui:resetPassword]]. Si la cuenta aparece como deshabilitada, seleccione [[ui:enableUser]].
 4. Inicie sesión con la contraseña nueva.
 
-También puede crear un administrador nuevo con [[ui:createUser]] y marcar la casilla [[ui:administrator]].
+También puede crear un administrador nuevo con [[ui:createUser]]: en [[ui:access]], elija los derechos de administrador.
 
 El formulario [[ui:welcomeOwner]] funciona solo mientras la instalación no tiene cuentas. Más adelante, use la clave de recuperación para reparar cuentas, no para empezar de cero.
 

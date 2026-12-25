@@ -6,6 +6,7 @@ import { quietFeedback } from './feedback.js';
 import { message } from './i18n.js';
 import { repositoryOperations } from './registry-rights.js';
 import type { RegistrySelection } from './registry-selection.js';
+import { onViewOpen } from './shell.js';
 
 /** The list of artifacts of the chosen repository with its search. */
 export class RegistryCatalog {
@@ -14,6 +15,10 @@ export class RegistryCatalog {
   private generation = 0;
   /** Whether the rows offer the content; read again with every first page of the list. */
   private downloads = false;
+  /** Whether an empty list offers to upload the first file. */
+  private uploads = false;
+  /** Whether the list on the screen is the answer for the chosen repository. */
+  private loaded = false;
   constructor(
     private readonly context: ConsoleContext,
     private readonly selection: RegistrySelection,
@@ -22,14 +27,20 @@ export class RegistryCatalog {
     const search = () => {
       this.context.run(() => this.list());
     };
+    const typing = installCatalogFilter(search);
     element('search', HTMLFormElement).onsubmit = (event) => {
       event.preventDefault();
+      typing.cancel();
       search();
     };
-    installCatalogFilter(search);
+    // A list is read again only when it is not the one of the chosen repository.
+    onViewOpen('catalog', () => {
+      if (!this.loaded && this.context.token.value) search();
+    });
   }
   clear() {
     this.generation++;
+    this.loaded = false;
     element('catalog-panel', HTMLElement).removeAttribute('aria-busy');
     for (const button of element('search', HTMLFormElement).querySelectorAll<HTMLButtonElement>(
       'button[type="submit"], button:not([type])',
@@ -39,10 +50,9 @@ export class RegistryCatalog {
     const more = element('more', HTMLButtonElement);
     more.disabled = true;
     if (more.parentElement) more.parentElement.dataset['done'] = 'true';
-    element('catalog-empty', HTMLDivElement).hidden = false;
+    // Nothing is known yet, so nothing is said: an empty list has its own words.
+    element('catalog-empty', HTMLDivElement).hidden = true;
     message(element('catalog-count', HTMLSpanElement), 'loaded', { count: 0 });
-    message(element('empty-title', HTMLHeadingElement), 'emptyTitle');
-    message(element('empty-description', HTMLParagraphElement), 'emptyDescription');
   }
   async list(after?: string): Promise<void> {
     const { client, connected, output, resource: repository } = this.context;
@@ -64,7 +74,11 @@ export class RegistryCatalog {
         after ? undefined : repositoryOperations(client, repo, 'transfers'),
       ]);
       if (generation !== this.generation) return;
-      if (operations) this.downloads = operations.has('downloadArtifact');
+      if (operations) {
+        this.downloads = operations.has('downloadArtifact');
+        this.uploads = operations.has('createUpload');
+      }
+      this.loaded = true;
       connected(true);
       if (!after) this.rows.replaceChildren();
       for (const item of page.items) this.rows.append(this.row(repo, item));
@@ -115,6 +129,7 @@ export class RegistryCatalog {
       element('empty-description', HTMLParagraphElement),
       filtered ? 'noResults' : 'searchEmpty',
     );
+    element('empty-upload', HTMLButtonElement).hidden = filtered || !this.uploads;
     message(element('catalog-count', HTMLSpanElement), 'loaded', { count });
     quietFeedback(this.context.output, 'loaded', { count });
   }

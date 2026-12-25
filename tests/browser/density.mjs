@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
+import { entryOf, openPage, pagesOf, signedIn } from './shell.mjs';
 
 /**
  * The shared console scenario runs with touch emulation, which selects the 44px touch layout.
@@ -17,28 +18,24 @@ export async function exerciseDesktopDensity(browser, origin, f) {
     await page.goto(`${origin}/console/`);
     assert.equal(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), false);
     await connectWithKey(page, f.headers.authorization.slice(7));
-    await page.locator('#connection-state[data-connected=true]').waitFor();
+    await signedIn(page);
     await page.locator('#artifacts tr').first().waitFor();
     // Restricted screens appear after permission discovery; the owner key sees Backups too.
-    await page.locator('#backups-nav').waitFor();
+    await entryOf(page, 'backups');
     // The page title shares the top bar with the primary action and preferences.
     assert.equal(await page.locator('.topbar #page-title').count(), 1);
     const control = await page.locator('#query').boundingBox();
     assert.ok(control && control.height <= 34, `desktop control height ${String(control?.height)}`);
     const row = await page.locator('#artifacts tr').first().boundingBox();
     assert.ok(row && row.height <= 64, `catalog row height ${String(row?.height)}`);
-    const views = await page
-      .locator('nav [data-nav]')
-      .evaluateAll((nodes) =>
-        nodes.filter((node) => node.checkVisibility()).map((node) => node.dataset.nav),
-      );
+    const views = await pagesOf(page);
     assert.ok(views.length >= 6, `visible views: ${views.join(', ')}`);
     for (const language of ['en', 'ru']) {
       await chooseLanguage(page, language);
       for (const width of [1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         for (const view of views) {
-          await page.locator(`nav [data-nav=${view}]`).click();
+          await openPage(page, view);
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - window.innerWidth,
           );

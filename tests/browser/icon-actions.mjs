@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { nextFrame } from './frames.mjs';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme } from './shell.mjs';
 
 export async function exerciseIconActions(page) {
   if ((await page.locator('#sidebar-toggle').getAttribute('aria-expanded')) === 'false')
@@ -62,10 +63,10 @@ export async function exerciseIconActions(page) {
   const localized = page.getByRole('button', { name: 'Найти', exact: true });
   assert.equal(await localized.locator('svg').count(), 1);
   assert.equal(await page.locator('#query').inputValue(), 'preserved icon draft');
-  await page.locator('#theme').selectOption('light');
+  await chooseTheme(page, 'light');
   // Lucide icons are several shapes: the whole drawing tells sun from moon.
   const sun = await page.locator('#theme-icon svg').innerHTML();
-  await page.locator('#theme').selectOption('dark');
+  await chooseTheme(page, 'dark');
   assert.notEqual(await page.locator('#theme-icon svg').innerHTML(), sun);
   assert.equal(await page.locator('#theme').getAttribute('aria-label'), 'Оформление: Тёмная');
   await page.setViewportSize({ width: 320, height: 844 });
@@ -79,21 +80,21 @@ export async function exerciseIconActions(page) {
   await nextFrame(page);
   await page.locator('#sidebar-toggle').click();
   assert.equal(await page.locator('#sidebar-toggle').getAttribute('aria-expanded'), 'false');
-  const nav = page.getByRole('button', { name: 'Пакеты', exact: true });
+  const nav = page.getByRole('button', { name: 'Передачи', exact: true });
   await nav.focus();
   await tip.waitFor({ state: 'visible' });
   const box = await tip.boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= 1440, 'Rail tooltip stays in the viewport');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Enter');
-  assert.equal(await page.locator('#packages-panel').isVisible(), true);
-  await page.getByRole('button', { name: 'Артефакты', exact: true }).click();
+  assert.equal(await page.locator('#upload-panel').isVisible(), true);
+  await page.getByRole('button', { name: 'Файлы', exact: true }).click();
   assert.equal(await page.locator('#query').inputValue(), 'preserved icon draft');
   await mkdir('test-results', { recursive: true });
   await page.screenshot({ path: 'test-results/icon-rail-dark.png', fullPage: true });
   await page.locator('#sidebar-toggle').click();
   await chooseLanguage(page, 'en');
-  await page.locator('#theme').selectOption('system');
+  await chooseTheme(page, 'system');
   await page.locator('#query').fill('');
   console.log(
     'PASS icon actions: accessible names, 44px targets, themes, rail, stable Escape/focus, disabled/hidden tooltip cleanup, localization and drafts',

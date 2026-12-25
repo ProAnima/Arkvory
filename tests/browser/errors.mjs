@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { ru } from '../../apps/web/dist/messages.js';
 import { chooseLanguage } from './language.mjs';
+import { openPage, signedIn } from './shell.mjs';
 
 const password = 'error-fixture-password';
 const uuid = /^[0-9a-f-]{36}$/;
@@ -57,12 +58,12 @@ async function shortPassword(page) {
 /** A field that shows an error stays level with the fields beside it. */
 async function levelFields(page) {
   const top = async (selector) => (await page.locator(selector).boundingBox()).y;
-  const fields = ['#current-password', '#own-new-password', '#change-password button'];
+  const fields = ['#current-password', '#own-new-password', '#change-password button.secondary'];
   const before = await Promise.all(fields.map(top));
   assert.equal(new Set(before.map(Math.round)).size, 1, 'the row is level without errors');
   await page.locator('#current-password').fill('short');
   await page.locator('#own-new-password').fill('next-fixture-password');
-  await page.locator('#change-password button').click();
+  await page.locator('#change-password button.secondary').click();
   await page.locator('#current-password[aria-invalid=true]').waitFor();
   assert.equal(await page.locator('#status').getAttribute('data-i18n'), 'currentPasswordWrong');
   const after = await Promise.all(fields.map(top));
@@ -75,24 +76,24 @@ async function levelFields(page) {
 /** A wrong current password blames the field; an expired session ends the session instead. */
 async function passwordForm(page, f) {
   await signIn(page, 'ui-errors', password);
-  await page.locator('#connection-state[data-connected=true]').waitFor();
-  await page.locator('#connection-card > summary').click();
+  await signedIn(page);
+  await openPage(page, 'account');
   await levelFields(page);
   await page.locator('#current-password').fill('wrong-current-password');
   await page.locator('#own-new-password').fill('next-fixture-password');
-  await page.locator('#change-password button').click();
+  await page.locator('#change-password button.secondary').click();
   await page.locator('#current-password[aria-invalid=true]').waitFor();
   assert.equal(await page.locator('#status').getAttribute('data-i18n'), 'currentPasswordWrong');
-  assert.equal(await page.locator('#connection-state').getAttribute('data-connected'), 'true');
+  await signedIn(page);
   const session = await page.locator('#token').inputValue();
   await f.catalog.pool.query(
     "UPDATE arkvory_user_sessions SET expires_at=now()-interval '1 minute' WHERE token_hash=$1",
     [digest(session)],
   );
   await page.locator('#current-password').fill(password);
-  await page.locator('#change-password button').click();
+  await page.locator('#change-password button.secondary').click();
   await page.locator('#status[data-i18n=sessionExpired]').waitFor();
-  assert.equal(await page.locator('#connection-state').getAttribute('data-connected'), 'false');
+  await signedIn(page, false);
   assert.equal(await page.locator('#current-password').getAttribute('aria-invalid'), null);
 }
 

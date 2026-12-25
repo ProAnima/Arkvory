@@ -24,9 +24,11 @@ export function installMirrorStatus(client: ArkvoryClient) {
     conflicts = element('mirror-conflicts', HTMLDivElement);
   let generation = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  // The root flag hides upload actions in CSS; views toggle their own visibility independently.
+  // The root flag hides the button in the heading, which pages show and hide on their own. The tab
+  // is hidden itself, so its section opens the downloads instead of a page that refuses files.
   const mirrored = (value: boolean) => {
     document.documentElement.dataset['mirror'] = String(value);
+    element('upload-nav', HTMLButtonElement).hidden = value;
   };
   const clear = () => {
     generation++;

@@ -1,137 +1,90 @@
-import { feedback } from './feedback.js';
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
-import type { AccountResponse } from '@proanima/arkvory-contracts';
+import { AccessDialogs, changeIn, installDialog, onSubmit } from './admin-dialogs.js';
+import type { AccessState, Run } from './admin-dialogs.js';
+import { fillAccessChoices, giveAccess, readAccessChoice } from './admin-person.js';
+import { renderGroups, renderUsers, tableState } from './admin-tables.js';
+import { dismissConfirmation } from './confirm-dialog.js';
 import { element } from './dom.js';
+import { feedback } from './feedback.js';
+import { accountNameField, newPasswordField } from './field-errors.js';
 import { clearMessage } from './i18n.js';
-import type { MessageKey } from './messages.js';
 import { onViewOpen } from './shell.js';
-import { confirmAction, dismissConfirmation } from './confirm-dialog.js';
-import { options, renderGroups, renderUsers, selectedName, tableState } from './admin-tables.js';
-import { accountNameField, newPasswordField, withFieldErrors } from './field-errors.js';
-import type { FieldMap } from './field-errors.js';
 
 const value = (id: string) => element(id, HTMLInputElement).value;
-const choice = (id: string) => element(id, HTMLSelectElement).value;
-const selects = ['member-group', 'grant-group', 'member-user', 'reset-user'] as const;
 
-function onSubmit(id: string, action: () => void) {
-  element(id, HTMLFormElement).onsubmit = (event) => {
-    event.preventDefault();
-    action();
-  };
+/** The repositories this person may read, and the one the console works with now. */
+function knownRepositories() {
+  const list = element('repository-options', HTMLDataListElement);
+  const names = [...list.options].map((option) => option.value);
+  return [...new Set([...names, value('repository')])].filter(Boolean);
 }
 
-type Confirmation = [MessageKey, Record<string, string>, MessageKey];
-type Change = (
-  confirmation: Confirmation | undefined,
-  action: () => Promise<void>,
-  done: MessageKey,
-  fields?: FieldMap,
-) => void;
-
-/** Destructive changes ask first; a declined confirmation leaves the forms untouched. */
-function changeRunner(
-  run: (action: () => Promise<void>) => void,
-  refresh: () => Promise<void>,
-  status: HTMLOutputElement,
-): Change {
-  return (confirmation, action, done, fields = {}) => {
-    run(
-      withFieldErrors(fields, async () => {
-        if (confirmation && !(await confirmAction(...confirmation))) return;
-        await action();
-        await refresh();
-        feedback(status, done, {}, 'success');
-      }),
-    );
-  };
+/** What the windows for something new share with the page. */
+interface AccessPage {
+  readonly client: ArkvoryClient;
+  readonly run: Run;
+  readonly status: HTMLOutputElement;
+  readonly state: () => AccessState;
+  readonly refresh: () => Promise<void>;
+  /** Whether the person who is signed in now is still there when the returned check is asked. */
+  readonly session: () => () => boolean;
 }
 
-export function installAdministration(
-  client: ArkvoryClient,
-  run: (action: () => Promise<void>) => void,
-) {
+export function installAdministration(client: ArkvoryClient, run: Run) {
   const nav = element('admin-nav', HTMLButtonElement);
   const rows = element('group-rows', HTMLTableSectionElement);
   const userRows = element('user-rows', HTMLTableSectionElement);
-  const status = element('admin-status', HTMLOutputElement);
+  const status = element('status', HTMLOutputElement);
+  let state: AccessState = { accounts: [], groups: [] };
   let generation = 0;
-  const clear = () => {
-    generation++;
-    dismissConfirmation();
-    nav.hidden = true;
-    rows.replaceChildren();
-    userRows.replaceChildren();
-    clearMessage(status);
-    for (const id of selects) options(id, []);
-  };
+  let people = 0;
   const refresh = async () => {
     const current = ++generation;
     const [accounts, groups] = await Promise.all([client.users(), client.accessGroups()]);
     if (current !== generation) return;
-    options('member-group', groups);
-    options('grant-group', groups);
-    options('member-user', accounts);
-    options('reset-user', accounts);
-    renderUsers(userRows, accounts, toggleUser);
-    renderGroups(rows, groups, accounts);
+    state = { accounts, groups };
+    renderUsers(userRows, state, (account) => {
+      dialogs.openPerson(account);
+    });
+    renderGroups(rows, state, (group) => {
+      dialogs.openGroup(group.id);
+    });
     tableState(userRows);
     tableState(rows);
+    dialogs.update(state);
   };
-  const change = changeRunner(run, refresh, status);
-  const toggleUser = (account: AccountResponse) => {
-    change(
-      account.enabled ? ['confirmDisableUser', { name: account.name }, 'disableUser'] : undefined,
-      () => client.updateUser(account.id, { enabled: !account.enabled }).then(() => undefined),
-      'accessSaved',
-    );
+  const dialogs = new AccessDialogs(client, run, refresh);
+  const page: AccessPage = {
+    client,
+    run,
+    status,
+    state: () => state,
+    refresh,
+    session: () => {
+      const person = people;
+      return () => person === people;
+    },
   };
+  const newPerson = installNewPerson(page);
+  const newGroup = installNewGroup(page, (id) => {
+    dialogs.openGroup(id);
+  });
   onViewOpen('administration', () => {
     run(refresh);
   });
-  onSubmit('create-user', () => {
-    change(
-      undefined,
-      async () => {
-        await client.createUser(
-          value('new-user-name'),
-          value('new-user-password'),
-          element('new-user-admin', HTMLInputElement).checked,
-        );
-        element('new-user-password', HTMLInputElement).value = '';
-      },
-      'userCreated',
-      {
-        '/name': accountNameField('new-user-name'),
-        '/password': newPasswordField('new-user-password'),
-      },
-    );
-  });
-  onSubmit('create-group', () => {
-    change(
-      undefined,
-      async () => {
-        await client.createAccessGroup(value('new-group-name'));
-        element('new-group-name', HTMLInputElement).value = '';
-      },
-      'groupCreated',
-      { '/name': 'new-group-name' },
-    );
-  });
-  onSubmit('reset-password', () => {
-    change(
-      undefined,
-      async () => {
-        await client.updateUser(choice('reset-user'), { password: value('reset-password-value') });
-        element('reset-password-value', HTMLInputElement).value = '';
-      },
-      'passwordChanged',
-      { '/password': newPasswordField('reset-password-value') },
-    );
-  });
-  installGroupForms(client, change);
   return {
-    clear,
+    clear: () => {
+      generation++;
+      people++;
+      dismissConfirmation();
+      nav.hidden = true;
+      state = { accounts: [], groups: [] };
+      rows.replaceChildren();
+      userRows.replaceChildren();
+      dialogs.clear();
+      newPerson.close();
+      newGroup.close();
+    },
     refresh,
     show: () => {
       nav.hidden = false;
@@ -139,51 +92,102 @@ export function installAdministration(
   };
 }
 
-function installGroupForms(client: ArkvoryClient, change: Change) {
-  const membership = (present: boolean) => {
-    change(
-      present
-        ? undefined
-        : [
-            'confirmRemoveMember',
-            { user: selectedName('member-user'), group: selectedName('member-group') },
-            'removeMember',
-          ],
-      () => client.setGroupMember(choice('member-group'), choice('member-user'), present),
-      'accessSaved',
-    );
-  };
-  onSubmit('group-member', () => {
-    membership(true);
+/** A failure that arrives after signing out concerns nobody who is on the page now. */
+const forPerson = (current: () => boolean, action: () => Promise<void>) => async () => {
+  try {
+    await action();
+  } catch (error) {
+    if (current()) throw error;
+  }
+};
+
+/** A window with a form that always opens empty. */
+function formDialog(name: string, form: string, output: string, open?: () => void) {
+  const dialog = installDialog(name);
+  const status = element(output, HTMLOutputElement);
+  let opening = 0;
+  dialog.addEventListener('close', () => {
+    opening++;
+    element(form, HTMLFormElement).reset();
+    clearMessage(status);
   });
-  element('remove-member', HTMLButtonElement).onclick = () => {
-    membership(false);
+  element(`${name}-open`, HTMLButtonElement).onclick = () => {
+    clearMessage(status);
+    open?.();
+    dialog.showModal();
   };
-  const grant = (present: boolean) => {
-    const access = choice('grant-access');
-    if (access !== 'read' && access !== 'write') return;
-    if (!present && !element('grant-repository', HTMLInputElement).reportValidity()) return;
-    change(
-      present
-        ? undefined
-        : [
-            'confirmRemoveGrant',
-            { group: selectedName('grant-group'), repository: value('grant-repository') },
-            'removeGrant',
-          ],
-      () =>
-        client.setGroupGrant(
-          choice('grant-group'),
-          value('grant-repository'),
-          present ? access : null,
-        ),
-      'accessSaved',
-    );
+  return {
+    dialog,
+    status,
+    /** Closes the window as it is open now, not one opened anew while an answer was on its way. */
+    closer: () => {
+      const own = opening;
+      return () => {
+        if (own === opening) dialog.close();
+      };
+    },
   };
-  onSubmit('group-grant', () => {
-    grant(true);
+}
+
+/** Name, password and access in one form: the account, its group and the rights follow. */
+function installNewPerson({ client, run, status: page, state, refresh, session }: AccessPage) {
+  const { dialog, status, closer } = formDialog('user-dialog', 'create-user', 'user-status', () => {
+    fillAccessChoices(state().groups, knownRepositories());
   });
-  element('remove-grant', HTMLButtonElement).onclick = () => {
-    grant(false);
-  };
+  onSubmit('create-user', async () => {
+    const name = value('new-user-name');
+    const choice = readAccessChoice(element('new-user-access', HTMLSelectElement).value);
+    if (!choice) return;
+    const current = session();
+    const close = closer();
+    const create = async () => {
+      const administrator = choice.kind === 'administrator';
+      const account = await client.createUser(name, value('new-user-password'), administrator);
+      const given = await giveAccess(client, state().groups, account, choice, current).then(
+        () => true,
+        () => false,
+      );
+      if (!current()) return;
+      close();
+      // The account exists already: a second try of the whole form would only say so.
+      if (given) feedback(page, 'userCreated', { name }, 'success');
+      else feedback(page, 'userCreatedNoAccess', { name }, 'error');
+      // The window is closed by now: a failure to read the tables again belongs on the page.
+      run(refresh);
+    };
+    await changeIn(run, status, forPerson(current, create), undefined, {
+      '/name': accountNameField('new-user-name'),
+      '/password': newPasswordField('new-user-password'),
+    });
+  });
+  return dialog;
+}
+
+/** A new group opens at once: who is in it and what it may do are the next questions. */
+function installNewGroup(
+  { client, run, refresh, session }: AccessPage,
+  open: (id: string) => void,
+) {
+  const { dialog, status, closer } = formDialog(
+    'new-group-dialog',
+    'create-group',
+    'new-group-status',
+  );
+  onSubmit('create-group', async () => {
+    const current = session();
+    const close = closer();
+    const create = async () => {
+      const group = await client.createAccessGroup(value('new-group-name'));
+      if (!current()) return;
+      close();
+      run(async () => {
+        await refresh();
+        if (current()) open(group.id);
+      });
+    };
+    await changeIn(run, status, forPerson(current, create), undefined, {
+      '/name': 'new-group-name',
+    });
+  });
+  return dialog;
 }

@@ -50,7 +50,10 @@ export class FleetOverviewPanel {
   private readonly map = svg('fleet-map');
 
   show(overview: FleetOverview, sites: readonly FleetSite[]) {
-    this.card.hidden = false;
+    const linked = overview.links.length > 0 || overview.external.length > 0;
+    // One site with nothing to report: an empty map and table would only push the start away.
+    this.card.hidden = sites.length === 0 && !linked && overview.alerts.length === 0;
+    element('fleet-links', HTMLElement).hidden = overview.links.length === 0;
     const self = t('fleetThisSite');
     const names = new Map<string, string>([['self', self]]);
     for (const site of sites) names.set(site.id, site.name);

@@ -93,13 +93,13 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 이 명령은 설치 루트의 `config/bootstrap-token.txt`에 있는 **복구 키**를 읽습니다. 이 파일은 비밀로 유지하고 삭제하지 마세요. 설치 및 업데이트 도구가 이 파일을 사용하며, 복구 키를 브라우저에 입력하는 일은 없습니다. [보안](../operate/security)을 참조하세요.
 
-소유자는 관리자이며 `releases` 리포지토리에 쓸 수 있습니다. 다른 리포지토리를 만들려면 [[ui:administration]] 섹션을 열고 [[ui:manageGrants]] 항목을 펼친 다음, `arkvory-owners` 그룹에 `builds` 같은 새 이름에 대한 [[ui:write]] 액세스를 부여하고 [[ui:saveGrant]] 버튼을 선택하세요. 리포지토리 이름에는 소문자 라틴 문자, 숫자, `-`, `_`를 사용할 수 있으며 최대 64자입니다.
+소유자는 관리자이며 `releases` 리포지토리에 쓸 수 있습니다. 다른 리포지토리를 만들려면 [[ui:administration]] 섹션을 열고 `arkvory-owners` 그룹의 행에서 [[ui:accessManage]] 버튼을 선택하세요. [[ui:grants]] 영역에 `builds` 같은 새 이름을 입력하고 [[ui:write]] 수준을 선택한 다음 [[ui:saveGrant]] 버튼을 선택하세요. 리포지토리 이름에는 소문자 라틴 문자, 숫자, `-`, `_`를 사용할 수 있으며 최대 64자입니다.
 
 ## 4단계. 도구용 키 만들기 {#step-4-create-a-key-for-your-tools}
 
 스크립트와 명령줄 클라이언트에는 키가 필요합니다. 처음 테스트할 때는 개인용 액세스 토큰을 사용하세요.
 
-1. [[ui:connection]] 카드에서 [[ui:personalAccessTokens]] 항목을 펼치세요.
+1. 사이드바 맨 아래에 있는 내 사용자 이름을 선택해 메뉴를 열고 [[ui:accountOpen]] 항목을 선택한 다음 [[ui:personalAccessTokens]] 영역을 찾으세요.
 2. [[ui:tokenName]] 필드에 이름을 입력하고, [[ui:tokenScope]] 목록에서 [[ui:tokenScopeReadWrite]] 옵션을 선택한 다음 [[ui:generateToken]] 버튼을 선택하세요.
 3. 토큰을 복사하세요. 토큰은 한 번만 표시됩니다.
 4. 본인만 읽을 수 있는 파일(예: `~/.arkvory/key`)에 저장하세요.

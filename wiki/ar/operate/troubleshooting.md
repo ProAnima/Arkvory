@@ -94,7 +94,7 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 **السبب.** الرسالة هي [[ui:signInFailed]] ‏(401 `invalid_credentials`). يقدم الخادم الاستجابة نفسها لاسم خاطئ وكلمة مرور خاطئة وحساب معطّل، كي لا يستطيع أحد معرفة الأسماء الموجودة.
 
-**الحل.** يستطيع المسؤول فحص الحساب في [[ui:administration]] واستخدام [[ui:enableUser]] إذا كان معطّلاً، أو [[ui:resetPassword]] لتعيين كلمة مرور جديدة.
+**الحل.** يستطيع المسؤول فتح الحساب باستخدام [[ui:accessManage]] في [[ui:administration]]، ثم استخدام [[ui:enableUser]] إذا كان معطّلاً، أو [[ui:resetPassword]] لتعيين كلمة مرور جديدة.
 
 ### محاولات أكثر من المسموح {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 1. اقرأ المفتاح من `config/bootstrap-token.txt` بصلاحيات root أو مسؤول.
 2. في وحدة التحكم، افتح [[ui:keySignIn]]، والصق المفتاح، واختر [[ui:connect]].
-3. افتح [[ui:administration]]. استخدم [[ui:resetPassword]] للحساب أو [[ui:createUser]] لإنشاء مسؤول جديد.
-4. اختر [[ui:disconnect]] وسجّل الدخول بالحساب.
+3. افتح [[ui:administration]]. اختر [[ui:accessManage]] في صف الحساب واستخدم [[ui:resetPassword]]، أو أنشئ مسؤولًا جديدًا باستخدام [[ui:createUser]].
+4. اختر [[ui:signOut]] في القائمة الموجودة في أسفل الشريط الجانبي وسجّل الدخول بالحساب.
 
 لا يعمل نموذج [[ui:welcomeOwner]] إلا عندما لا توجد أي حسابات على الخادم.
 
@@ -294,7 +294,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 
 **إرسال ملاحظات مع السجلات.**
 
-1. سجّل الدخول واختر [[ui:reportOpen]] في الشريط العلوي.
+1. سجّل الدخول وافتح قائمة حسابك واختر [[ui:reportOpen]].
 2. صف المشكلة وأضف معرّف الطلب. يمكنك إضافة حتى 6 لقطات شاشة.
 3. إذا كنت مسؤولاً، فعّل [[ui:reportServerLog]]. يرفق ذلك أحدث أسطر سجل API (نحو 1.5 MiB) وملخصاً للنظام دون عناوين وأسرار.
 4. اختر [[ui:reportShow]] لترى بدقة ما سيُرسل، ثم [[ui:reportSend]].

@@ -30,7 +30,7 @@ description: '什么是仓库，如何查看您可以使用哪些仓库，如何
 
 管理员会执行以下操作之一：
 
-- 授予组对新名称的访问权限。在控制台中，打开 [[ui:administration]]，展开 [[ui:manageGrants]]，选择组，在 [[ui:repository]] 中输入名称，选择 [[ui:read]] 或 [[ui:write]]，然后选择 [[ui:saveGrant]]。所有者所属的组 `arkvory-owners` 是第一次授权的好选择。参见[组与仓库访问](./accounts#groups)。
+- 授予组对新名称的访问权限。在控制台中，打开 [[ui:administration]]，在该组所在的行中选择 [[ui:accessManage]]，在 [[ui:grants]] 下输入名称，选择 [[ui:read]] 或 [[ui:write]]，然后选择 [[ui:saveGrant]]。所有者所属的组 `arkvory-owners` 是第一次授权的好选择。参见[组与仓库访问](./accounts#groups)。
 - 在服务账户的策略中指定仓库名称。参见[用于 CI 的服务账户和密钥](./accounts#service-accounts)。
 
 使用 API 时，`setGroupGrant` 和 `setServicePolicy` 完成同样的操作。输入错误会创建一个新的、错误的名称：请检查拼写。安装后名称 `releases` 就已存在，组 `arkvory-owners` 对它拥有写入权限。
@@ -42,7 +42,7 @@ description: '什么是仓库，如何查看您可以使用哪些仓库，如何
 在控制台中打开 [[ui:repositories]]。每张卡片显示仓库名称，并在 [[ui:repositoryRights]] 下显示您在其中拥有的操作。按钮有：
 
 - [[ui:repositoryOpen]] 打开仓库的目录。当您可以列出制品时它会出现。
-- [[ui:repositoryStorage]] 打开带存储设置的目录。当您可以读取存储策略或诊断信息时它会出现。
+- [[ui:repositoryStorage]] 在列表下方打开该仓库的存储设置。当您可以读取存储策略或诊断信息时它会出现。
 - [[ui:repositoryAccess]] 通向用户和服务管理。它对管理员和服务管理员显示。
 
 列表一次显示 50 个仓库；[[ui:managementMore]] 加载下一页，[[ui:managementReload]] 刷新它。镜像会显示 [[ui:mirrorBadge]] 徽章。
@@ -71,7 +71,7 @@ const card = await client.repository('releases');
 
 ## 在控制台中选择仓库 {#choose}
 
-[[ui:connection]] 卡片中有字段 [[ui:repository]]，其中列出您可以读取的仓库。该字段初始为 `releases`。登录后，如果您能读取它，控制台会保留它；否则会挑选您能读取的第一个仓库。要在另一个仓库中工作，请输入其名称或从列表中选择它。目录、包、上传和详细信息随后都会使用该仓库。卡片上的 [[ui:repositoryOpen]] 会为您填充该字段。
+选项卡旁边的 [[ui:repository]] 列表包含您可以读取的仓库。登录后，如果您能读取 `releases`，控制台会打开它；否则会打开您能读取的第一个仓库。要在另一个仓库中工作，请从列表中选择它：文件、包、历史记录和上传随后都会使用该仓库，当前打开的页面也会立即切换到该仓库。卡片上的 [[ui:repositoryOpen]] 作用相同，并会打开文件。
 
 控制台中制品的地址包含其仓库：`#/artifact/<repository>/<id>`。指向您无法读取的仓库中制品的链接会显示一条消息和目录。
 

@@ -5,8 +5,12 @@ import { ManagementConsole } from './management.js';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
 import { initializeLanguage } from './i18n.js';
-import { feedback } from './feedback.js';
-import { initializeShell, showView } from './shell.js';
+import { feedback, UiError } from './feedback.js';
+import { initializeShell, openView, showView } from './shell.js';
+import { showAccount } from './account-view.js';
+import { forgetPasswords } from './password-field.js';
+import { installCommandPalette } from './command-palette.js';
+import { isView } from './routes.js';
 import { installConnectionState } from './connection-state.js';
 import { installDeepLinks } from './deep-links.js';
 import { installAdministration } from './administration.js';
@@ -45,26 +49,35 @@ let authenticationGeneration = 0;
 // Bound after sign-in handling is installed; only password sessions can expire in place.
 let expireSession: (error: unknown) => boolean = () => false;
 const run = consoleRunner(output, (error) => expireSession(error));
+/** Another repository for every page of files; the person and their other pages stay. */
+function chooseRepository(id: string) {
+  repository.value = id;
+  repository.dispatchEvent(new Event('input', { bubbles: true }));
+}
 /** Opens a repository in the catalog, from Repositories (or its storage) and from Mirrors. */
 function openRepository(id: string, storage = false) {
   if (content.transfer()) return;
   run(async () => {
-    const administrator = !element('admin-nav', HTMLButtonElement).hidden;
     const identity = token.value;
-    repository.value = id;
-    repository.dispatchEvent(new Event('input', { bubbles: true }));
+    chooseRepository(id);
     await panels.connect(id);
     if (token.value !== identity || repository.value !== id) return;
     state.repository(true);
+    if (storage) {
+      content.showStorage();
+      return;
+    }
     showView('catalog');
-    if (storage) content.showStorage();
-    else await content.list();
-    if (token.value !== identity || repository.value !== id) return;
-    if (administrator) administration.show();
-    void connectSigned(administrator);
-    void management.connect();
-    void backups.connect();
+    await content.list();
   });
+}
+/** The list beside the tabs: a page of files stays on the screen and shows the other repository. */
+function switchRepository(id: string) {
+  if (content.transfer() || id === repository.value) return;
+  chooseRepository(id);
+  state.repository(true);
+  const { screen = '' } = document.documentElement.dataset;
+  if (isView(screen)) openView(screen, 'keep');
 }
 const installed = applications.map((application) =>
   application.install({
@@ -78,10 +91,11 @@ const installed = applications.map((application) =>
       state.repository(connected);
     },
     choose: openRepository,
+    change: switchRepository,
   }),
 );
 const content = contentOf(installed);
-/** The connection card, the list and the open item exist once, so one application fills them. */
+/** The list and the open item exist once, so one application fills them. */
 function contentOf(candidates: readonly InstalledApplication[]): ContentScreens {
   const [screens, ...others] = candidates.flatMap((application) => application.content ?? []);
   if (!screens || others.length > 0) throw new Error('Exactly one application shows content');
@@ -116,7 +130,9 @@ content.parts.afterDownloads();
 const repositoryOptions = element('repository-options', HTMLElement);
 const backups = installBackups(apiBaseUrl, token, (error) => expireSession(error));
 content.parts.afterBackups();
+/** Another person or nobody: nothing of the previous one stays on any page. */
 function clearCatalog() {
+  forgetPasswords();
   content.clear();
   administration.clear();
   updates.clear();
@@ -133,7 +149,7 @@ function clearCatalog() {
 }
 repository.addEventListener('input', () => {
   repositoryEdited = true;
-  clearCatalog();
+  content.clear();
 });
 token.addEventListener('input', () => {
   authenticationGeneration++;
@@ -151,11 +167,12 @@ const deepLinks = installDeepLinks({
   connected: () => state.credential() !== 'none',
   isOpen: (repo, id) => content.isOpen(repo, id),
   open: (repo, id) => content.open(repo, id),
-  reconnect: (repo) => {
-    repository.value = repo;
-    repository.dispatchEvent(new Event('input', { bubbles: true }));
-    element('connect', HTMLFormElement).requestSubmit();
+  choose: (repo) => {
+    if (content.transfer()) throw new UiError('uploadRunning');
+    chooseRepository(repo);
+    state.repository(true);
   },
+  list: () => content.list(),
 });
 const auth = installAuthConsole({
   client,
@@ -180,6 +197,10 @@ const auth = installAuthConsole({
   session: (credential) => {
     state.session(credential);
   },
+  account: (account) => {
+    content.signedIn(account.name);
+    showAccount(account);
+  },
   routes: deepLinks,
   getGeneration: () => authenticationGeneration,
   nextGeneration: () => ++authenticationGeneration,
@@ -195,4 +216,8 @@ expireSession = (error) => {
   return true;
 };
 content.parts.afterSignIn();
+installCommandPalette(
+  (text) => content.find(text),
+  () => state.credential() !== 'none',
+);
 deepLinks.start();

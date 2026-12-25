@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { LocalBlobStore, PostgresCatalog } from '@proanima/arkvory-infrastructure';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
+import { openPage, pagesOf } from './shell.mjs';
 
 /**
  * The connected repository is a mirror (ADR 0058): the server restarts with `releases` mirrored
@@ -52,7 +53,10 @@ export async function exerciseMirror(browser, f) {
     // No upload action in a mirror; artifact screens follow operation discovery, which offers
     // no change of a mirrored repository.
     assert.equal(await page.locator('#heading-upload').isVisible(), false);
-    assert.equal(await page.locator('[data-nav=upload]').isVisible(), false);
+    assert.equal((await pagesOf(page)).includes('upload'), false);
+    await page.locator('[data-section=transfers]').click();
+    assert.equal(await page.locator('#downloads-panel').isVisible(), true);
+    await openPage(page, 'catalog');
     await page.locator('#artifacts tr').first().waitFor();
     // The tooltip names the source; the server keeps the key, the console never sees it.
     await page.locator('#mirror-state .help-trigger').hover();
@@ -60,7 +64,7 @@ export async function exerciseMirror(browser, f) {
     await details.waitFor();
     assert.match(await details.textContent(), /“builds” from source\.example/);
     // The Mirrors page lists it in sync.
-    await page.locator('[data-nav=mirrors]').click();
+    await openPage(page, 'mirrors');
     const rows = page.locator('#mirrors-rows tr');
     await rows.first().waitFor();
     assert.equal(await rows.count(), 1);
@@ -82,7 +86,7 @@ export async function exerciseMirror(browser, f) {
       (await aside.locator('a').getAttribute('href')) ?? '',
       /\/Arkvory\/operate\/mirrors#conflicts$/,
     );
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await page.clock.fastForward(20_000);
     await page.locator('#mirror-conflicts .mirror-conflicts').waitFor();
     assert.equal(await page.locator('#mirror-state').getAttribute('data-state'), 'synced');
@@ -93,7 +97,7 @@ export async function exerciseMirror(browser, f) {
     // that fixes it is in view, on the catalog and on the Mirrors page; downloads keep working.
     await state(`UPDATE arkvory_mirror_state SET error_code='unauthorized', error_at=now()`);
     // A reload on #/mirrors would reopen that page after sign-in; the badge is on the catalog.
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await page.reload();
     await connectWithKey(page, f.headers.authorization.slice(7));
     await page.locator('#mirror-state[data-state=failing]').waitFor();
@@ -108,7 +112,7 @@ export async function exerciseMirror(browser, f) {
       (await problem.locator('a').getAttribute('href')) ?? '',
       /\/Arkvory\/operate\/mirrors#error-codes$/,
     );
-    await page.locator('[data-nav=mirrors]').click();
+    await openPage(page, 'mirrors');
     await page.locator('#mirrors-rows .mirror-badge[data-state=failing]').waitFor();
     assert.match(await rows.first().innerText(), /Sync error[\s\S]*no longer accepts/);
     // The page follows the server without a reload: a cleared failure shows within a refresh.
@@ -135,9 +139,9 @@ export async function exerciseMirror(browser, f) {
       },
       { times: 1 },
     );
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     const newer = page.waitForResponse('**/api/v1/mirrors');
-    await page.locator('[data-nav=mirrors]').click();
+    await openPage(page, 'mirrors');
     await page.clock.fastForward(20_000);
     await newer;
     const older = page.waitForResponse('**/api/v1/mirrors');
@@ -149,19 +153,19 @@ export async function exerciseMirror(browser, f) {
       'synced',
     );
     await state(`UPDATE arkvory_mirror_state SET error_code='mirror_unreachable', error_at=now()`);
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await page.clock.fastForward(20_000);
     await page.locator('#mirror-state[data-state=failing]').waitFor();
     assert.match(await problem.innerText(), /source\.example cannot be reached/);
     // Nothing wider than a phone in the stopped state.
     await page.setViewportSize({ width: 320, height: 800 });
     for (const view of ['catalog', 'mirrors']) {
-      await page.locator(`[data-nav=${view}]`).evaluate((node) => node.click());
+      await openPage(page, view);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(overflow <= 0, `${view} at 320px: ${String(overflow)}px wider`);
     }
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await chooseLanguage(page, 'ru');
     assert.equal((await badge.textContent()).trim(), 'Зеркало · ошибка синхронизации');
     assert.match(await problem.innerText(), /source\.example недоступен/);

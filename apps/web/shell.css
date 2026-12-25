@@ -46,24 +46,13 @@
   color: var(--color-sidebar-muted);
   line-height: var(--leading-tight);
 }
-nav {
+#workspace-navigation {
   display: grid;
+  align-content: start;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-3) 0;
 }
-.nav-group-label {
-  padding: var(--space-4) var(--space-3) var(--space-1);
-  color: var(--color-sidebar-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-.nav-group-label:first-child {
-  padding-top: 0;
-}
-nav button {
+#workspace-navigation button {
   justify-content: start;
   gap: var(--space-3);
   text-align: start;
@@ -75,27 +64,40 @@ nav button {
   min-height: var(--nav-height);
 }
 /* The chosen section: a quiet ground and the accent on its inline-start edge. */
-nav button[aria-current='page'] {
+#workspace-navigation button[aria-current='true'] {
   background: var(--color-sidebar-active);
   color: var(--color-sidebar-active-text);
   box-shadow: inset var(--indicator-width) 0 0 var(--color-sidebar-indicator);
 }
-:root[dir='rtl'] nav button[aria-current='page'] {
+:root[dir='rtl'] #workspace-navigation button[aria-current='true'] {
   box-shadow: inset calc(-1 * var(--indicator-width)) 0 0 var(--color-sidebar-indicator);
 }
-nav button[aria-current='page'] .nav-icon {
+#workspace-navigation button[aria-current='true'] .nav-icon {
   color: var(--color-sidebar-indicator);
 }
-nav button {
+#workspace-navigation button {
   min-width: 0;
 }
-nav button span[data-i18n] {
+#workspace-navigation button span[data-i18n] {
   min-width: 0;
   overflow-wrap: break-word;
 }
 .nav-icon {
   display: inline-flex;
   flex-shrink: 0;
+}
+/* The guides and the console's own settings stand apart, at the foot of the menu. */
+#workspace-navigation button[data-section='help'] {
+  margin-top: var(--space-4);
+}
+/* A mark that something waits on a page: the dot of the brand beside its name. */
+.nav-notice {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
 }
 @media (hover: hover) and (pointer: fine) {
   .sidebar button:hover:where(:not(:disabled)) {
@@ -105,7 +107,7 @@ nav button span[data-i18n] {
   .sidebar button.secondary:hover:where(:not(:disabled)) {
     border-color: var(--color-sidebar-border);
   }
-  nav button[aria-current='page']:hover {
+  #workspace-navigation button[aria-current='true']:hover {
     background: var(--color-sidebar-active);
     color: var(--color-sidebar-active-text);
   }
@@ -121,28 +123,11 @@ nav button span[data-i18n] {
   outline-color: var(--color-sidebar-focus);
 }
 .sidebar-bottom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-top: auto;
   padding: var(--space-4) var(--space-3) 0;
-  color: var(--color-sidebar-muted);
-  font-size: var(--text-xs);
-}
-.sidebar-bottom p {
-  margin: var(--space-4) 0 var(--space-2);
-  line-height: var(--leading-relaxed);
-}
-.environment {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  flex-wrap: wrap;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
-.environment small {
-  flex-basis: 100%;
-  color: var(--color-muted);
-  padding-inline-start: var(--space-4);
-  font-size: var(--text-xs);
 }
 .dot {
   width: var(--dot-size);
@@ -162,8 +147,7 @@ nav button span[data-i18n] {
 .topbar {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  border-bottom: var(--border-width) solid var(--color-border);
+  gap: var(--space-2);
   padding: calc(var(--space-2) + var(--pa-safe-top)) var(--page-gutter) var(--space-2);
   min-height: calc(var(--topbar-height) + var(--pa-safe-top));
 }
@@ -174,21 +158,6 @@ nav button span[data-i18n] {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.preferences {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.preferences label {
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-}
-.preferences select {
-  min-height: var(--control-small-height);
-  font-size: var(--text-sm);
-  padding-block: var(--space-1);
-  background: var(--color-surface);
-}
 main {
   padding: var(--space-4) var(--page-gutter) var(--space-6);
   width: 100%;
@@ -196,15 +165,6 @@ main {
   margin-inline: auto;
   flex: 1;
   min-width: 0;
-}
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: var(--space-3);
 }
 .heading-action {
   flex-shrink: 0;

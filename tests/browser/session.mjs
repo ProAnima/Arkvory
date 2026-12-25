@@ -3,6 +3,7 @@ import { launchBrowser } from './launch.mjs';
 import assert from 'node:assert/strict';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { chooseLanguage } from './language.mjs';
+import { entryOf, openAccountMenu, openPage, openSignIn, signedIn } from './shell.mjs';
 
 /** Internal terms that must not reach people in RU/EN copy (technical help keeps API names). */
 export const jargon =
@@ -10,8 +11,7 @@ export const jargon =
 
 /** Opens the secondary service-key form and types a key without connecting yet. */
 export async function fillKey(page, secret) {
-  const card = page.locator('#connection-card');
-  if (!(await card.evaluate((node) => node.open))) await card.locator(':scope > summary').click();
+  await openSignIn(page);
   const disclosure = page.locator('#token-login');
   if (!(await disclosure.evaluate((node) => node.open)))
     await disclosure.locator(':scope > summary').click();
@@ -24,38 +24,36 @@ export async function connectWithKey(page, secret) {
 }
 
 /**
- * Signed out, a screen with data is the sign-in page: one card of the brand's width in the middle
- * with the product lockup and nothing of the workspace. The two guides are readable without an
- * account and keep the plain card with its header.
+ * Signed out, a screen with data is the sign-in page: one card in the middle with the product,
+ * the studio and nothing of the workspace. The two guides are readable without an account and
+ * lead back to the card.
  */
 export async function exerciseSignInPage(page) {
-  const card = page.locator('#connection-card');
-  const header = card.locator(':scope > summary');
-  const lockup = card.locator('.sign-in-lockup');
-  for (const view of ['catalog', 'packages', 'upload']) {
-    await page.locator(`[data-nav=${view}]`).click();
+  const card = page.locator('#connection-card .sign-in-card');
+  const name = page.locator('#login-name');
+  for (const view of ['packages', 'upload', 'catalog']) {
+    await page.evaluate((next) => (location.hash = `#/${next}`), view);
+    await page.waitForFunction((next) => document.documentElement.dataset.screen === next, view);
     assert.equal(await page.locator('main > [data-view]:visible').count(), 0, view);
-    assert.equal(await header.isVisible(), false, view);
-    assert.equal(await lockup.isVisible(), true, view);
-    assert.equal(await page.locator('#login-name').isVisible(), true, view);
+    assert.equal(await name.isVisible(), true, view);
   }
-  assert.match(await lockup.textContent(), /Arkvorys*by ProAnima/);
+  assert.match(await card.textContent(), /Arkvory\s*by ProAnima/);
   const [box, main] = [await card.boundingBox(), await page.locator('#main').boundingBox()];
-  assert.equal(Math.round(box.width), 360);
   assert.ok(Math.abs(box.x + box.width / 2 - (main.x + main.width / 2)) <= 1, 'card is centred');
-  for (const view of ['onboarding', 'help']) {
-    await page.locator(`[data-nav=${view}]`).click();
+  // Nothing in the menu, the top bar or the tabs leads to a page that needs an account.
+  const visible = page.locator('[data-section]:visible, [data-nav]:visible');
+  assert.equal(await visible.count(), 0);
+  for (const id of ['account-open', 'palette-open', 'heading-upload'])
+    assert.equal(await page.locator(`#${id}`).isVisible(), false, id);
+  for (const view of ['help', 'onboarding']) {
+    await openPage(page, view);
     assert.equal(await page.locator(`#${view}-panel`).isVisible(), true);
-    assert.equal(await header.isVisible(), true, view);
-    assert.equal(await lockup.isVisible(), false, view);
+    assert.equal(await name.isVisible(), false, view);
+    await page.locator('#sign-in-open').click();
+    assert.equal(await name.isVisible(), true, view);
   }
-  // A card folded on a guide opens again on the sign-in page, which has no header to unfold it.
-  await header.click();
-  assert.equal(await page.locator('#login-name').isVisible(), false);
-  await page.locator('[data-nav=catalog]').click();
-  assert.equal(await page.locator('#login-name').isVisible(), true);
   console.log(
-    'PASS sign-in page: 360px card in the middle with the lockup, no workspace behind it, guides keep the plain card',
+    'PASS sign-in page: one card in the middle, no workspace behind it, guides lead back to it',
   );
 }
 
@@ -158,19 +156,21 @@ export async function exerciseSignIn(browser, origin, f, artifactId) {
   await page.locator('#login-password').fill('wrong-password-value');
   await page.locator('#login button.primary').click();
   await page.locator('#status[data-i18n=signInFailed][data-tone=error]').waitFor();
-  assert.equal(await page.locator('#connection-state').getAttribute('data-connected'), 'false');
+  await signedIn(page, false);
   await page.locator('#login-password').fill(account.password);
   await page.locator('#login button.primary').click();
-  await page.locator('#connection-state[data-connected=true]').waitFor();
+  await signedIn(page);
   // The deep link restores the artifact after sign-in; the URL carries no credential.
   await page.locator('#selected-name').waitFor();
   assert.equal(await page.locator('#selected-name').textContent(), 'artifact.upack');
   assert.equal(await page.evaluate(() => location.hash), link);
   assert.equal((await page.evaluate(() => location.href)).includes(account.password), false);
-  await page.locator('#connection-card > summary').click();
+  assert.equal(await page.locator('#connection-card').isVisible(), false);
+  assert.equal(await page.locator('#account-name').textContent(), account.name);
+  await openAccountMenu(page);
   assert.equal(await page.locator('#logout').isVisible(), true);
-  await page.locator('#connection-card > summary').click();
-  await page.locator('[data-nav=packages]').click();
+  await page.keyboard.press('Escape');
+  await openPage(page, 'packages');
   assert.equal(await page.evaluate(() => location.hash), '#/packages');
   await page.goBack();
   await page.locator('#metadata-panel').waitFor();
@@ -182,7 +182,7 @@ export async function exerciseSignIn(browser, origin, f, artifactId) {
   await page.evaluate(() => (location.hash = '#/administration'));
   await page.locator('#status[data-i18n=routeUnavailable]').waitFor();
   assert.equal(await page.locator('#administration-panel').isVisible(), false);
-  await page.locator('[data-nav=help]').click();
+  await openPage(page, 'help');
   assert.equal(await page.locator('#help-hint').getAttribute('data-i18n'), 'helpHintConnected');
   // A revoked session is reported as ended (not expired) and sign-in is offered again.
   const session = await page.locator('#token').inputValue();
@@ -191,11 +191,11 @@ export async function exerciseSignIn(browser, origin, f, artifactId) {
     url: '/api/v1/auth/logout',
     headers: { authorization: `Bearer ${session}` },
   });
-  await page.locator('[data-nav=catalog]').click();
+  await openPage(page, 'catalog');
   await page.locator('#search button').first().click();
   await page.locator('#status[data-i18n=sessionEnded]').waitFor();
-  assert.equal(await page.locator('#connection-state').getAttribute('data-connected'), 'false');
-  assert.equal(await page.locator('#logout').isVisible(), false);
+  await signedIn(page, false);
+  assert.equal(await page.locator('#account-open').isVisible(), false);
   assert.equal(
     await page.locator('#login-name').evaluate((node) => node === document.activeElement),
     true,
@@ -213,76 +213,13 @@ export async function exerciseSignIn(browser, origin, f, artifactId) {
 async function exerciseOwnerServices(page, f) {
   f.config.keys[0].principal.serviceAdministrator = true;
   await connectWithKey(page, f.headers.authorization.slice(7));
-  await page.locator('#services-nav').waitFor();
-  await page.locator('[data-nav=services]').click();
+  await entryOf(page, 'services');
+  await openPage(page, 'services');
   await page.locator('#service-account-list [data-i18n=serviceEmpty]').waitFor();
   // The owner-key explanation is a tooltip next to the empty state.
   await page
     .locator('#service-account-list [role=tooltip][data-i18n=serviceEmptyOwner]')
     .waitFor({ state: 'attached' });
-  await page.locator('[data-nav=help]').click();
+  await openPage(page, 'help');
   assert.equal(await page.locator('#help-hint').getAttribute('data-i18n'), 'helpHintConnected');
-}
-
-async function confirmDialog(page, accept) {
-  const dialog = page.locator('#action-confirm');
-  await dialog.waitFor();
-  assert.equal(
-    await page
-      .locator('#action-confirm-cancel')
-      .evaluate((node) => node === document.activeElement),
-    true,
-  );
-  await page.locator(accept ? '#action-confirm-proceed' : '#action-confirm-cancel').click();
-  await dialog.waitFor({ state: 'hidden' });
-}
-
-/** Disabling a user, removing a member and removing a grant all ask before acting. */
-export async function exerciseAdminConfirmations(page) {
-  const row = page.locator('#user-rows tr').filter({ hasText: 'ui-reviewer' });
-  await row.locator('button').click();
-  await confirmDialog(page, false);
-  assert.equal(await row.locator('td').nth(2).getAttribute('data-i18n'), 'enabled');
-  await row.locator('button').click();
-  assert.match(await page.locator('#action-confirm-text').textContent(), /ui-reviewer/);
-  await confirmDialog(page, true);
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('#user-rows tr')].some(
-      (tr) => tr.textContent.includes('ui-reviewer') && tr.querySelector('[data-i18n=disabled]'),
-    ),
-  );
-  await row.locator('button').click();
-  await row.locator('td[data-i18n=enabled]').waitFor();
-  await page.locator('summary[data-i18n=createGroup]').click();
-  await page.locator('#new-group-name').fill('ui-confirm');
-  await page.locator('#create-group button').click();
-  await page.getByRole('cell', { name: 'ui-confirm', exact: true }).waitFor();
-  await page.locator('summary[data-i18n=manageMembers]').click();
-  await page.locator('#member-group').selectOption({ label: 'ui-confirm' });
-  await page.locator('#member-user').selectOption({ label: 'ui-reviewer' });
-  await page.locator('#group-member button[data-i18n=addMember]').click();
-  const group = page.locator('#group-rows tr').filter({ hasText: 'ui-confirm' });
-  await group.filter({ hasText: 'ui-reviewer' }).waitFor();
-  await page.locator('#remove-member').click();
-  await confirmDialog(page, false);
-  assert.match(await group.textContent(), /ui-reviewer/);
-  await page.locator('#remove-member').click();
-  await confirmDialog(page, true);
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('#group-rows tr')].some(
-      (tr) => tr.textContent.includes('ui-confirm') && !tr.textContent.includes('ui-reviewer'),
-    ),
-  );
-  await page.locator('summary[data-i18n=manageGrants]').click();
-  await page.locator('#grant-group').selectOption({ label: 'ui-confirm' });
-  await page.locator('#grant-repository').fill('releases');
-  await page.locator('#group-grant button[data-i18n=saveGrant]').click();
-  await group.locator('[data-i18n=grantRepository]').waitFor();
-  await page.locator('#remove-grant').click();
-  assert.match(await page.locator('#action-confirm-text').textContent(), /releases/);
-  await confirmDialog(page, true);
-  await group.locator('[data-i18n=grantRepository]').waitFor({ state: 'detached' });
-  for (const summary of ['createGroup', 'manageMembers', 'manageGrants'])
-    await page.locator(`summary[data-i18n=${summary}]`).click();
-  console.log('PASS admin confirmations: disable user, remove member and remove grant ask first');
 }

@@ -2,7 +2,7 @@ import type { BackupJobResponse, BackupStatusResponse } from '@proanima/arkvory-
 import { element } from './dom.js';
 import { clearMessage, dateMessage, message, relativeMessage } from './i18n.js';
 import type { MessageKey } from './messages.js';
-import { helpText, node } from './management-dom.js';
+import { command, helpText, node } from './management-dom.js';
 import {
   nextRun,
   overallState,
@@ -72,6 +72,10 @@ export class BackupStatusView {
   private readonly progressBytes = element('backup-running-bytes', HTMLSpanElement);
   private readonly warnings = element('backup-warnings', HTMLUListElement);
   private signature = '';
+  /** May this person change the plan: the schedule warning then carries its remedy. */
+  planner = false;
+
+  constructor(private readonly turnOnSchedule: () => void) {}
 
   render(status: BackupStatusResponse, now: number) {
     const state = overallState(status.warnings);
@@ -116,8 +120,9 @@ export class BackupStatusView {
     else
       show(this.encryption, encryption === 'plain' ? 'backupVaultPlain' : 'backupVaultEncrypted');
     // A hint, not a warning: an unencrypted vault is a valid choice (ADR 0070).
-    if (encryption === 'plain') show(this.plainHint, 'backupVaultPlainHint');
-    else reset(this.plainHint);
+    if (encryption !== 'plain') this.plainHint.replaceChildren();
+    else if (!this.plainHint.childElementCount)
+      this.plainHint.append(helpText('backupVaultPlainHint', 'backupWarningHelpLabel'));
   }
 
   private renderVault(status: BackupStatusResponse) {
@@ -166,7 +171,7 @@ export class BackupStatusView {
   }
 
   private renderWarnings(warnings: BackupStatusResponse['warnings']) {
-    const signature = warnings.map((warning) => warning.code).join(',');
+    const signature = [this.planner, ...warnings.map((warning) => warning.code)].join(',');
     this.warnings.hidden = warnings.length === 0;
     if (signature === this.signature) return;
     this.signature = signature;
@@ -184,6 +189,9 @@ export class BackupStatusView {
         item.append(
           severity,
           node('span', keys.text),
+          ...(this.planner && warning.code === 'schedule_disabled'
+            ? [command('backupScheduleOn', this.turnOnSchedule, 'secondary small')]
+            : []),
           helpText(keys.action, 'backupWarningHelpLabel'),
         );
         return item;
@@ -196,7 +204,8 @@ export class BackupStatusView {
     show(this.state, 'backupStateLoading');
     for (const target of [this.newest, this.next, this.agent, this.vault]) blank(target);
     for (const target of [this.nextUtc, this.seen, this.version, this.progressBytes]) reset(target);
-    for (const target of [this.encryption, this.plainHint]) reset(target);
+    reset(this.encryption);
+    this.plainHint.replaceChildren();
     this.overdue.hidden = true;
     this.seenLabel.hidden = true;
     this.running.hidden = true;

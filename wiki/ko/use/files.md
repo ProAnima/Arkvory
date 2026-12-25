@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### 콘솔에서 {#put-console}
 
 1. [[ui:upload]]에서 파일을 업로드합니다. [업로드와 다운로드](./transfers)를 참조하세요.
-2. [[ui:open]]으로 [[ui:catalog]]에서 아티팩트를 엽니다.
-3. [[ui:assetTitle]]에서 [[ui:assetPath]]를 입력합니다. 예: `releases/current.upack`.
+2. 그곳에서 업로드한 파일의 이름을 선택해 파일 페이지를 엽니다. 나중에 [[ui:catalog]]에서 선택해도 됩니다.
+3. [[ui:settingsAdvanced]]을 엽니다. [[ui:assetTitle]]에서 [[ui:assetPath]]를 입력합니다. 예: `releases/current.upack`.
 4. [[ui:currentRevision]]을 입력합니다. 새 경로이면 `0`, 아니면 [[ui:history]]에 표시된 현재 리비전을 입력합니다.
 5. [[ui:assign]]을 선택합니다.
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## 리비전과 기록 {#history}
 
-콘솔에서 [[ui:history]]를 열고 [[ui:assetPath]]에 경로를 입력한 뒤 [[ui:historyLoad]]를 선택하세요. 표에는 [[ui:revision]], 시각([[ui:date]]), 작성자([[ui:actor]])와, 복원된 리비전의 경우 그 원본 리비전([[ui:source]])이 표시됩니다. 최신이 먼저입니다. [[ui:historyMore]]는 오래된 항목을 한 번에 50개씩 불러옵니다. 행의 [[ui:open]]은 해당 리비전의 아티팩트를 열며, 여기서 원본 콘텐츠를 다운로드할 수 있습니다.
+콘솔에서 [[ui:history]]을 열고 [[ui:assetPath]]에서 제안된 경로를 선택하거나 직접 입력한 뒤 [[ui:historyLoad]]를 선택하세요. 표에는 [[ui:revision]], 시각([[ui:date]]), 작성자([[ui:actor]])와, 복원된 리비전의 경우 그 원본 리비전([[ui:source]])이 표시됩니다. 최신이 먼저입니다. [[ui:historyMore]]은 오래된 항목을 한 번에 50개씩 불러옵니다. 행의 [[ui:open]]는 해당 리비전의 아티팩트를 열며, 여기서 원본 콘텐츠를 다운로드할 수 있습니다.
 
 API에서는 `getAssetHistory`(`…/asset/history?path=&before=`)가 페이지를 최신순으로 반환하며, `before`는 이전 페이지의 마지막 리비전입니다. `getAssetRevision`(`…/asset/revision?path=&revision=`)은 리비전 하나를 반환합니다. 기록이 이 정보를 남기기 전에 작성된 리비전은 작성자와 시각이 비어 있습니다. 읽기에는 `asset.read`가 필요합니다.
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 레이블은 자유 텍스트입니다. 액세스 권한을 부여하지 않으며 파일을 이동시키지도 않습니다. 콘솔은 [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`)를 제안하지만 어떤 레이블이든 유효하며, `relase`도 바로잡지 않습니다. 배포가 의존하는 승인에는 스테이지를 사용하세요([스테이지와 승격](./promotion)).
 
-**콘솔.** [[ui:metadata]]에서 아티팩트를 엽니다. [[ui:labels]]와 [[ui:collections]]를 쉼표로 구분해 입력하세요. [[ui:metadataFields]]에 필드를 추가하려면 [[ui:metadataAdd]]를 사용하세요: [[ui:metadataKey]]와 [[ui:metadataValue]]입니다. [[ui:metadataJson]]은 같은 데이터를 JSON으로 편집합니다. [[ui:save]]를 선택하세요.
+**콘솔.** 아티팩트를 엽니다. [[ui:labels]]와 [[ui:collections]]를 쉼표로 구분해 입력하세요. [[ui:metadataFields]]에 필드를 추가하려면 [[ui:metadataAdd]]를 사용하세요: [[ui:metadataKey]]와 [[ui:metadataValue]]입니다. [[ui:metadataJson]]은 같은 데이터를 JSON으로 편집합니다. [[ui:save]]를 선택하세요.
 
 **arkvoryctl.** 업로드할 때 `--label test`는 레이블 하나를 추가하고, `--file metadata.json`은 `labels`와 `metadata`를 지정합니다:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 읽으려면 `annotation.read`가, 쓰려면 `annotation.write`와 `artifact.read`가 필요합니다.
 
-**검색.** [[ui:catalog]]에서 [[ui:search]]에 텍스트를 입력하세요. 파일 이름과 메타데이터 값을 대소문자 구분 없이 일치시킵니다. [[ui:labelFilter]]는 레이블 하나를 표시합니다. [[ui:metadataFilter]]는 키와 값을 대소문자를 포함해 정확히 일치시킵니다. `arkvoryctl`에서는:
+**검색.** [[ui:catalog]]의 검색 필드에 텍스트를 입력하세요. 파일 이름과 메타데이터 값을 대소문자 구분 없이 일치시킵니다. [[ui:filters]]를 열면 조건을 더 지정할 수 있습니다. [[ui:labelFilter]]은 특정 레이블이 있는 파일만 표시하고, [[ui:metadataKey]]와 [[ui:metadataValue]]은 대소문자를 포함해 정확히 일치하는 항목을 찾습니다. `arkvoryctl`에서는:
 
 ```bash
 arkvoryctl search --query game --label release

@@ -1,12 +1,14 @@
 import { ArkvoryClient, ArkvoryHttpError } from '@proanima/arkvory-sdk';
 import { element } from './dom.js';
-import { errorKey, feedback, showFailure, UiError } from './feedback.js';
+import { errorKey, feedback, quietFeedback, showFailure, UiError } from './feedback.js';
 import { accountNameField, newPasswordField, withFieldErrors } from './field-errors.js';
 import type { Credential } from './feedback.js';
+import type { SignedAccount } from './account-view.js';
+import { message } from './i18n.js';
 import type { MessageKey } from './messages.js';
 import { offerRepositoryOptions } from './repository-options.js';
 import { readableRepositories } from './readable-repositories.js';
-import { showView } from './shell.js';
+import { openView, showView } from './shell.js';
 import { applyRegistrationOption, registrationEnabled } from './user-token-model.js';
 import { bindOwnerSetup, takeSetupCode } from './owner-setup-form.js';
 
@@ -22,13 +24,15 @@ export interface AuthConsoleContext {
   clearCatalog: () => void;
   resetHistory: () => void;
   downloads: { reset: () => void };
-  administration: { show: () => void; refresh: () => Promise<void> };
+  administration: { show: () => void };
   /** Settles once the screens that follow the role know whether their entries show. */
   updates: { connect: (admin: boolean) => Promise<void> };
   management: { connect: () => Promise<void> };
   backups: { connect: () => Promise<void> };
   userTokens: { show: () => void; hide: () => void; refresh: () => Promise<void> };
   session: (credential: Credential) => void;
+  /** Shows who is signed in. */
+  account: (account: SignedAccount) => void;
   routes: { pending: () => boolean; restore: (ready: Promise<void>) => Promise<void> };
   getGeneration: () => number;
   nextGeneration: () => number;
@@ -66,6 +70,34 @@ const passwordFields = {
   '/newPassword': newPasswordField('own-new-password'),
 };
 
+/**
+ * While the server checks, the button says so and takes no second press. Whoever corrects a field
+ * meanwhile may send the form again at once: the earlier answer is not waited for.
+ */
+function checking(formId: string, label: MessageKey, action: () => Promise<void>) {
+  return async () => {
+    const form = element(formId, HTMLFormElement);
+    const button = form.querySelector<HTMLButtonElement>('button:not([type="button"])');
+    const own = new AbortController();
+    const ready = () => {
+      if (!button || own.signal.aborted) return;
+      own.abort();
+      button.disabled = false;
+      message(button, label);
+    };
+    if (button) {
+      button.disabled = true;
+      message(button, 'signInChecking');
+      form.addEventListener('input', ready, { signal: own.signal });
+    }
+    try {
+      await action();
+    } finally {
+      ready();
+    }
+  };
+}
+
 /** Restricted screens appear once management, backup and role-following screens are known. */
 async function connectManagement(ctx: AuthConsoleContext, signed: Promise<void>): Promise<void> {
   await Promise.all([ctx.management.connect(), ctx.backups.connect(), signed]);
@@ -73,6 +105,8 @@ async function connectManagement(ctx: AuthConsoleContext, signed: Promise<void>)
 
 function signedOut(ctx: AuthConsoleContext) {
   ctx.downloads.reset();
+  // Nothing goes on under the credential of whoever signs in next.
+  ctx.getStopSignal()?.abort();
   ctx.token.value = '';
   ctx.userTokens.hide();
   ctx.setRepositoryEdited(false);
@@ -129,6 +163,7 @@ function createAuthSessionHandler(ctx: AuthConsoleContext): AuthHandler {
     const [me, readable] = await Promise.all([client.me(), readableRepositories(client)]);
     if (generation !== ctx.getGeneration()) return;
     ctx.session('session');
+    ctx.account({ ...session.account, credential: 'session' });
     const hasRepository = offerRepositoryOptions(
       readable,
       repository,
@@ -139,22 +174,34 @@ function createAuthSessionHandler(ctx: AuthConsoleContext): AuthHandler {
     element('change-password', HTMLFormElement).hidden = false;
     ctx.userTokens.show();
     void ctx.userTokens.refresh();
-    const linked = ctx.routes.pending();
-    if (session.account.administrator) {
-      ctx.administration.show();
-      if (!linked) showView('administration');
-      await ctx.administration.refresh();
-    }
-    if (hasRepository && (linked || !session.account.administrator)) await ctx.list();
+    if (me.administrator) ctx.administration.show();
+    await showFirstScreen(ctx, hasRepository, me.administrator);
     if (generation !== ctx.getGeneration()) return;
-    feedback(
-      output,
-      hasRepository || me.administrator ? successKey : 'noRepositoryAccess',
-      { name: session.account.name },
-      hasRepository || me.administrator ? 'success' : 'error',
-    );
+    if (successKey === 'accountRegistered') feedback(output, successKey, {}, 'success');
+    else if (hasRepository) quietFeedback(output, successKey, { name: session.account.name });
     await ctx.routes.restore(managed);
   };
+}
+
+/**
+ * Everyone starts with the files. Without a readable repository an administrator starts where
+ * access is given, and anybody else reads whom to ask.
+ */
+async function showFirstScreen(
+  ctx: AuthConsoleContext,
+  hasRepository: boolean,
+  administrator: boolean,
+) {
+  const linked = ctx.routes.pending();
+  if (hasRepository) {
+    if (!linked) showView('catalog');
+    await ctx.list();
+  } else if (administrator) {
+    if (!linked) openView('administration');
+  } else {
+    if (!linked) showView('catalog');
+    feedback(ctx.output, 'noRepositoryAccess', {}, 'error');
+  }
 }
 
 function bindSessionLifecycle(ctx: AuthConsoleContext): void {
@@ -162,12 +209,13 @@ function bindSessionLifecycle(ctx: AuthConsoleContext): void {
   element('connect', HTMLFormElement).onsubmit = (event) => {
     event.preventDefault();
     const generation = ctx.nextGeneration();
-    run(async () => {
+    const connect = async () => {
       const [me, readable] = await Promise.all([client.me(), readableRepositories(client)]);
       if (generation !== ctx.getGeneration()) return;
       // Password and token management need an interactive session, not a pasted token.
       const session = me.credential === 'session';
       ctx.session(session ? 'session' : 'key');
+      ctx.account({ name: undefined, ...me });
       if (me.administrator) ctx.administration.show();
       const managed = connectManagement(ctx, ctx.updates.connect(me.administrator));
       element('change-password', HTMLFormElement).hidden = !session;
@@ -175,14 +223,16 @@ function bindSessionLifecycle(ctx: AuthConsoleContext): void {
         ctx.userTokens.show();
         void ctx.userTokens.refresh();
       } else ctx.userTokens.hide();
-      if (offerRepositoryOptions(readable, repository, repositoryOptions, ctx.isRepositoryEdited()))
-        await ctx.list();
-      else if (me.administrator) {
-        if (!ctx.routes.pending()) showView('administration');
-        await ctx.administration.refresh();
-      } else feedback(output, 'noRepositoryAccess', {}, 'error');
+      const hasRepository = offerRepositoryOptions(
+        readable,
+        repository,
+        repositoryOptions,
+        ctx.isRepositoryEdited(),
+      );
+      await showFirstScreen(ctx, hasRepository, me.administrator);
       if (generation === ctx.getGeneration()) await ctx.routes.restore(managed);
-    });
+    };
+    run(checking('connect', 'connect', connect));
   };
 
   element('change-password', HTMLFormElement).onsubmit = (event) => {
@@ -235,28 +285,26 @@ function bindPasswordForms(ctx: AuthConsoleContext, handleAuthSession: AuthHandl
   element('login', HTMLFormElement).onsubmit = (event) => {
     event.preventDefault();
     const generation = ctx.nextGeneration();
-    run(
-      withFieldErrors(signInFields, async () => {
-        const name = element('login-name', HTMLInputElement).value;
-        const pwd = element('login-password', HTMLInputElement);
-        const session = await passwordAttempt(() => client.login(name, pwd.value), 'signInFailed');
-        pwd.value = '';
-        await handleAuthSession(session, generation, 'signedIn');
-      }),
-    );
+    const signIn = withFieldErrors(signInFields, async () => {
+      const name = element('login-name', HTMLInputElement).value;
+      const pwd = element('login-password', HTMLInputElement);
+      const session = await passwordAttempt(() => client.login(name, pwd.value), 'signInFailed');
+      pwd.value = '';
+      await handleAuthSession(session, generation, 'signedIn');
+    });
+    run(checking('login', 'signIn', signIn));
   };
 
   element('register', HTMLFormElement).onsubmit = (event) => {
     event.preventDefault();
     const generation = ctx.nextGeneration();
-    run(
-      withFieldErrors(registerFields, async () => {
-        const name = element('register-name', HTMLInputElement).value;
-        const pwd = element('register-password', HTMLInputElement);
-        const session = await client.register(name, pwd.value);
-        pwd.value = '';
-        await handleAuthSession(session, generation, 'accountRegistered');
-      }),
-    );
+    const register = withFieldErrors(registerFields, async () => {
+      const name = element('register-name', HTMLInputElement).value;
+      const pwd = element('register-password', HTMLInputElement);
+      const session = await client.register(name, pwd.value);
+      pwd.value = '';
+      await handleAuthSession(session, generation, 'accountRegistered');
+    });
+    run(checking('register', 'registerAccount', register));
   };
 }

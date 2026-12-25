@@ -12,6 +12,7 @@ import {
   startAgent,
 } from '../integration/backup-agent-fixture.mjs';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, openPage, pagesOf } from './shell.mjs';
 
 const isStatus = (request) => request.url().includes('/api/v1/backup/status');
 const two = (value) => String(value).padStart(2, '0');
@@ -62,6 +63,8 @@ async function initialState(page) {
   assert.equal(await page.locator('#backup-newest').innerText(), 'No backups yet');
   assert.equal(await page.locator('#backup-next').innerText(), 'Schedule is off');
   assert.equal(await page.locator('#backup-points-empty').isVisible(), true);
+  // What is rarely needed is folded: the jobs and the plan stay open once opened.
+  await page.locator('#backup-jobs-card > summary').click();
   assert.equal(await page.locator('#backup-jobs-empty').isVisible(), true);
   assert.match(await page.locator('.backup-restore').innerText(), /operator action/);
   assert.equal(await page.locator('#backups-panel button', { hasText: /restore/i }).count(), 0);
@@ -71,6 +74,7 @@ async function initialState(page) {
 async function planForm(page, f) {
   // Twelve hours away: the daily slot cannot fall due while the scenario runs.
   const hour = (new Date().getUTCHours() + 15) % 24;
+  await page.locator('#backup-plan-card > summary').click();
   await page.locator('#backup-enabled').check();
   await page.locator('#backup-time').fill(`${two(hour)}:30`);
   // The browser zone (Asia/Tokyo in this context) is offered, never applied silently.
@@ -137,14 +141,11 @@ async function queuedRun(page, f) {
     [['capture', 'queued']],
   );
   await page.waitForRequest(isStatus, { timeout: 8000 });
-  await page.locator('nav [data-nav=catalog]').click();
+  await openPage(page, 'catalog');
   let before = calls;
   await page.waitForTimeout(6000);
   assert.equal(calls, before, 'no polling on another screen');
-  await Promise.all([
-    page.waitForRequest(isStatus),
-    page.locator('nav [data-nav=backups]').click(),
-  ]);
+  await Promise.all([page.waitForRequest(isStatus), openPage(page, 'backups')]);
   await page.locator('#backup-summary:not([aria-busy])').waitFor();
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
@@ -294,7 +295,7 @@ async function layouts(page, paths) {
     for (const theme of ['light', 'dark'])
       for (const language of ['ru', 'en']) {
         await page.setViewportSize({ width, height: 900 });
-        await page.locator('#theme').selectOption(theme);
+        await chooseTheme(page, theme);
         await chooseLanguage(page, language);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth,
@@ -310,7 +311,7 @@ async function layouts(page, paths) {
           });
       }
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.locator('#theme').selectOption('light');
+  await chooseTheme(page, 'light');
   await chooseLanguage(page, 'en');
 }
 
@@ -327,6 +328,7 @@ async function touchTargets(browser, origin, f) {
     assert.equal(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), true);
     await connectWithKey(page, f.headers.authorization.slice(7));
     await page.locator('#backup-points tr').first().waitFor();
+    await page.locator('#backup-plan-card > summary').click();
     for (const selector of [
       '#backup-refresh',
       '#backup-run',
@@ -351,7 +353,7 @@ async function readerKey(context, origin, f) {
   await chooseLanguage(page, 'en');
   await connectWithKey(page, f.readerHeaders.authorization.slice(7));
   await page.locator('#status[data-i18n=routeUnavailable]').waitFor();
-  assert.equal(await page.locator('#backups-nav').isVisible(), false);
+  assert.equal((await pagesOf(page)).includes('backups'), false);
   assert.equal(await page.locator('#backups-panel').isVisible(), false);
   await page.close();
 }

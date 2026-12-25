@@ -38,7 +38,7 @@ You need a key on the source and one command on the mirror.
 The mirror needs a key that can only read the source repository. A write key is not needed.
 
 1. On the source, open [[ui:services]] with the recovery key or an operator key.
-2. Select [[ui:serviceCreate]], and in [[ui:servicePolicy]] add the repository. Select [[ui:bindingRead]] to fill the permissions that a mirror needs. They include `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` and `package.read`.
+2. Select [[ui:serviceCreate]] and enter the repository. Select [[ui:bindingRead]] to fill the permissions that a mirror needs. They include `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` and `package.read`.
 3. Select [[ui:keyIssue]], copy the secret, confirm [[ui:keySaved]] and select [[ui:keyActivate]]. A key that is not activated expires after 15 minutes.
 4. Save the secret in a file on the mirror server. The file holds only the key, on one line, 16 to 4000 printable characters. Only root or the Administrators group may read it.
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 When the source refuses the key, the command stops before it changes anything and says why: the key is not accepted (401), it may not read the repository (403), or the repository does not exist on the source (404). A repository that already mirrors one source refuses another source with the message `NAME mirrors another source; detach it first`.
 
-On the mirror installation, give people and tools access to the repository. A repository exists as soon as a grant or a service policy names it. Use [[ui:manageGrants]] in [[ui:administration]] for people, and a service policy for tools. The permissions of the source do not carry over.
+On the mirror installation, give people and tools access to the repository. A repository exists as soon as a grant or a service policy names it. For people, use [[ui:accessManage]] in the row of a group in [[ui:administration]]; for tools, a service policy. The permissions of the source do not carry over.
 
 ### HTTPS with your own certificate authority {#ca-file}
 

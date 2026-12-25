@@ -60,6 +60,10 @@
   vertical-align: top;
   overflow-wrap: anywhere;
 }
+/* The guide belongs to the empty state while there is no mirror to show. */
+#mirrors-empty:not([hidden]) ~ .page-guide {
+  text-align: center;
+}
 .mirrors-table td:first-child > button {
   white-space: nowrap;
 }

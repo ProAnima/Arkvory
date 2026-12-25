@@ -29,7 +29,7 @@ La versión anterior permanece en `releases/`. Todos los datos, claves y configu
 
 ## Comprobar si hay actualizaciones {#check}
 
-Inicie sesión en la consola como administrador y abra [[ui:updates]]. La página muestra [[ui:updateCurrent]], [[ui:updateLatest]] y [[ui:updateChecked]]. Seleccione [[ui:updateCheck]] para preguntar al hub ahora. Después de iniciar sesión, un banner con [[ui:updateOpen]] le avisa cuando existe una versión más reciente.
+Inicie sesión en la consola como administrador y abra [[ui:updates]]. La página indica primero si hay una versión más reciente lista y muestra [[ui:updateCurrent]], [[ui:updateLatest]] y [[ui:updateChecked]]. Seleccione [[ui:updateCheck]] para preguntar al hub ahora. En las demás páginas, un punto junto a [[ui:sectionServer]] le avisa cuando existe una versión más reciente.
 
 Si la comprobación falla o cambia el canal o el origen, el actualizador descarta la oferta anterior. Normalmente comprueba cada 6 horas. Seleccione [[ui:updateCheck]] para volver a intentarlo ahora.
 

@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-في وحدة التحكم، افتح [[ui:personalAccessTokens]] في بطاقة [[ui:connection]]، وأدخل [[ui:tokenName]]، واختر [[ui:tokenScope]] و[[ui:tokenExpiry]]، ثم اختر [[ui:generateToken]].
+في وحدة التحكم، افتح قائمة حسابك، واختر [[ui:accountOpen]]، وأدخل [[ui:tokenName]] تحت [[ui:personalAccessTokens]]، واختر [[ui:tokenScope]] و[[ui:tokenExpiry]]، ثم اختر [[ui:generateToken]].
 
 | الحقل       | القاعدة                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### منح المجموعات {#group-grants}
 
-يحصل الأشخاص على وصول إلى المستودعات عبر **المجموعات**. يمنح المسؤول مجموعة `read` أو `write` (يُعرض بوصفه «قراءة وكتابة») على مستودع ويضيف الحسابات إلى المجموعة. في وحدة التحكم: [[ui:administration]] ثم [[ui:manageGrants]] و[[ui:saveGrant]]. استدعاءات API هي `PUT /api/v1/access-groups/{id}/grants/{repository}` مع `{"access": "read"}` أو `{"access": "write"}`، و`PUT /api/v1/access-groups/{id}/members/{userId}`. تُعاد حساب الحقوق في كل طلب، فيسري التغيير فوراً.
+يحصل الأشخاص على وصول إلى المستودعات عبر **المجموعات**. يمنح المسؤول مجموعة `read` أو `write` (يُعرض بوصفه [[ui:write]]) على مستودع ويضيف الحسابات إلى المجموعة. في وحدة التحكم: [[ui:administration]] ثم [[ui:accessManage]] في صف المجموعة و[[ui:saveGrant]]. استدعاءات API هي `PUT /api/v1/access-groups/{id}/grants/{repository}` مع `{"access": "read"}` أو `{"access": "write"}`، و`PUT /api/v1/access-groups/{id}/members/{userId}`. يُعاد حساب الحقوق في كل طلب، فيسري التغيير فورًا.
 
 تمنح `read` الإجراءات التالية: `repository.read` و`artifact.read` و`artifact.list` و`content.read` و`package.read` و`asset.read` و`annotation.read`. وتضيف `write` الإجراءات `upload.create` و`upload.read` و`upload.write` و`upload.complete` و`upload.cancel` و`job.read` و`package.publish` و`asset.write` و`asset.restore` و`annotation.write` و`reference.write` و`artifact.promote` و`audit.read`. لا يمكن الحصول على الإجراءات `artifact.delete` و`storage.read` و`storage.manage` و`diagnostics.read` من مجموعة: لا يملكها إلا مفتاح خدمة.
 

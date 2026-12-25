@@ -93,13 +93,13 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 该命令读取安装根目录下 `config/bootstrap-token.txt` 中的**恢复密钥**。请对该文件保密，并且不要删除它：安装和更新工具会用到它，而且您永远不需要在浏览器中输入它。参见[安全](../operate/security)。
 
-所有者是管理员，可以写入仓库 `releases`。若要创建其他仓库，请打开 [[ui:administration]]，展开 [[ui:manageGrants]]，为 `arkvory-owners` 组授予对一个新名称（例如 `builds`）的 [[ui:write]] 访问权限，然后选择 [[ui:saveGrant]]。仓库名称使用小写拉丁字母、数字、`-` 和 `_`，最多 64 个字符。
+所有者是管理员，可以写入仓库 `releases`。若要创建其他仓库，请打开 [[ui:administration]]，并在 `arkvory-owners` 组所在的行中选择 [[ui:accessManage]]。在 [[ui:grants]] 下输入一个新名称（例如 `builds`），选择 [[ui:write]]，然后选择 [[ui:saveGrant]]。仓库名称使用小写拉丁字母、数字、`-` 和 `_`，最多 64 个字符。
 
 ## 步骤 4：为您的工具创建密钥 {#step-4-create-a-key-for-your-tools}
 
 脚本和命令行客户端需要密钥。首次测试时，可以使用个人访问令牌：
 
-1. 在 [[ui:connection]] 卡片中展开 [[ui:personalAccessTokens]]。
+1. 在侧边栏底部选择您的用户名，在打开的菜单中选择 [[ui:accountOpen]]，然后找到 [[ui:personalAccessTokens]]。
 2. 在 [[ui:tokenName]] 中输入一个名称，将 [[ui:tokenScope]] 设为 [[ui:tokenScopeReadWrite]]，然后选择 [[ui:generateToken]]。
 3. 复制令牌。它只显示一次。
 4. 把它保存到只有您能读取的文件中，例如 `~/.arkvory/key`。

@@ -30,7 +30,7 @@ No existe ningún comando que cree un repositorio. Un repositorio existe en cuan
 
 Un administrador hace una de estas cosas:
 
-- Concede a un grupo acceso al nombre nuevo. En la consola, abra [[ui:administration]], expanda [[ui:manageGrants]], elija el grupo, escriba el nombre en [[ui:repository]], elija [[ui:read]] o [[ui:write]] y seleccione [[ui:saveGrant]]. El grupo `arkvory-owners`, al que pertenece el propietario, es una buena opción para la primera concesión. Consulte [Grupos y acceso a los repositorios](./accounts#groups).
+- Concede a un grupo acceso al nombre nuevo. En la consola, abra [[ui:administration]], seleccione [[ui:accessManage]] en la fila del grupo, escriba el nombre en [[ui:grants]], elija [[ui:read]] o [[ui:write]] y seleccione [[ui:saveGrant]]. El grupo `arkvory-owners`, al que pertenece el propietario, es una buena opción para el primer acceso. Consulte [Grupos y acceso a los repositorios](./accounts#groups).
 - Nombra el repositorio en la política de una cuenta de servicio. Consulte [Cuentas de servicio y claves para CI](./accounts#service-accounts).
 
 Con la API, `setGroupGrant` y `setServicePolicy` hacen lo mismo. Un error al escribir crea un nombre nuevo y equivocado: compruebe la ortografía. El nombre `releases` existe después de la instalación, con acceso de escritura para el grupo `arkvory-owners`.
@@ -42,7 +42,7 @@ Solo ve los repositorios en los que su credencial tiene algún derecho. Un repos
 En la consola, abra [[ui:repositories]]. Cada tarjeta muestra el nombre del repositorio y, en [[ui:repositoryRights]], las acciones que usted tiene en él. Los botones son:
 
 - [[ui:repositoryOpen]] abre el catálogo del repositorio. Aparece cuando puede enumerar artefactos.
-- [[ui:repositoryStorage]] abre el catálogo con la configuración de almacenamiento. Aparece cuando puede leer la política de almacenamiento o los diagnósticos.
+- [[ui:repositoryStorage]] abre la configuración de almacenamiento del repositorio debajo de la lista. Aparece cuando puede leer la política de almacenamiento o los diagnósticos.
 - [[ui:repositoryAccess]] lleva a la administración de usuarios y de servicios. Aparece para los administradores y para los administradores de servicios.
 
 La lista muestra 50 repositorios cada vez; [[ui:managementMore]] carga la página siguiente y [[ui:managementReload]] la actualiza. Un espejo muestra la insignia [[ui:mirrorBadge]].
@@ -71,7 +71,7 @@ Una ficha contiene `id`, `formats` (siempre `upack` y `assets`) y `permissions`.
 
 ## Elegir un repositorio en la consola {#choose}
 
-La tarjeta [[ui:connection]] tiene el campo [[ui:repository]], con una lista de los repositorios que puede leer. El campo comienza con `releases`. Después de iniciar sesión, la consola lo conserva si puede leerlo y, si no, elige el primer repositorio que puede leer. Para trabajar en otro, escriba su nombre o elíjalo en la lista. El catálogo, los paquetes, las subidas y los detalles usan entonces ese repositorio. [[ui:repositoryOpen]], en una tarjeta, rellena el campo por usted.
+La lista [[ui:repository]], junto a las pestañas, contiene los repositorios que puede leer. Después de iniciar sesión, la consola abre `releases` si usted puede leerlo y, si no, el primer repositorio que puede leer. Para trabajar en otro, elíjalo en la lista: los archivos, los paquetes, el historial y las subidas usan entonces ese repositorio, y la página abierta lo muestra de inmediato. [[ui:repositoryOpen]], en una tarjeta, hace lo mismo y abre los archivos.
 
 La dirección de un artefacto en la consola contiene su repositorio: `#/artifact/<repository>/<id>`. Un enlace a un artefacto de un repositorio que no puede leer muestra un mensaje y el catálogo.
 

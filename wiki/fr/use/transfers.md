@@ -15,12 +15,12 @@ Voici les étapes d’un téléversement standard par parties. Le client calcule
 
 ### Dans la console {#upload-console}
 
-1. Sélectionnez [[ui:upload]] dans la barre latérale, ou [[ui:uploadFile]] dans la barre supérieure.
-2. Choisissez le fichier sous [[ui:chooseFile]]. La console lit le fichier entier une fois pour calculer sa somme de contrôle ([[ui:hashing]]). Pour un fichier de plusieurs dizaines de gigaoctets, cela prend un certain temps avant l’envoi du premier octet.
-3. Sélectionnez [[ui:startUpload]]. La barre sous [[ui:transferTitle]] affiche la progression.
-4. Quand le fichier est publié, son ID est affiché. Ouvrez [[ui:catalog]] pour le voir.
+1. Sélectionnez [[ui:uploadFile]] sur une page de fichiers, ou ouvrez [[ui:upload]].
+2. Déposez le fichier sur la page ou choisissez-le. Le téléversement commence aussitôt. La console lit d’abord le fichier entier pour calculer sa somme de contrôle ([[ui:hashing]]). Pour un fichier de plusieurs dizaines de gigaoctets, cela prend un certain temps avant l’envoi du premier octet. La barre affiche la progression.
+3. Le fichier terminé apparaît dans la liste en dessous. Sélectionnez son nom pour l’ouvrir. Un fichier UPack est enregistré automatiquement comme [paquet](./packages).
+4. Pour téléverser un autre fichier, déposez-le ou choisissez-le au même endroit. Vous pouvez choisir plusieurs fichiers à la fois : ils sont téléversés l’un après l’autre.
 
-[[ui:pause]] arrête le transfert et conserve les parties déjà reçues. Le navigateur vous avertit avant que vous quittiez la page pendant un téléversement. La console n’envoie ni étiquette ni métadonnées avec le fichier. Ajoutez-les ensuite dans [[ui:metadata]] ; voir [Fichiers par chemin](./files#labels).
+[[ui:pause]] arrête le transfert et conserve les parties déjà reçues. Le navigateur vous avertit avant que vous quittiez la page pendant un téléversement. La console n’envoie ni étiquette ni métadonnées avec le fichier. Ajoutez-les ensuite sur la page du fichier ; voir [Fichiers par chemin](./files#labels).
 
 ### Avec arkvoryctl {#upload-cli}
 
@@ -92,7 +92,7 @@ L’espace disque libre sur le serveur doit pouvoir contenir les parties et le f
 
 Une session de téléversement conserve ses parties après un échec. Pour continuer, donnez au client le même fichier et la même session.
 
-**Console.** Dans l’onglet ouvert, sélectionnez de nouveau [[ui:startUpload]] après [[ui:pause]]. Après avoir fermé l’onglet, conservez l’ID du téléversement. Développez [[ui:resumeTitle]] : le champ [[ui:uploadId]] affiche l’ID pendant le déroulement du téléversement. Plus tard, choisissez le même fichier, saisissez l’ID à cet endroit et sélectionnez [[ui:startUpload]]. La console compare les parties avec votre fichier. Si le fichier diffère, elle s’arrête et vous le signale. [[ui:newUpload]] efface les deux champs et démarre un nouveau téléversement.
+**Console.** Dans l’onglet ouvert, sélectionnez [[ui:uploadContinue]] après [[ui:pause]]. Après avoir fermé l’onglet, conservez l’ID du téléversement. Développez [[ui:resumeTitle]] : le champ [[ui:uploadId]] affiche l’ID pendant le déroulement du téléversement. Plus tard, saisissez d’abord l’ID à cet endroit, puis choisissez le même fichier : le téléversement reprend aussitôt. La console compare les parties avec votre fichier. Si le fichier diffère, elle s’arrête et vous le signale. [[ui:newUpload]] efface le formulaire et recommence depuis le début.
 
 Le champ [[ui:idempotency]] est un second moyen de revenir. La console le remplit d’elle-même. La même clé avec le même fichier renvoie la même session au lieu d’en créer une seconde.
 
@@ -182,7 +182,7 @@ Le SDK lit le contenu par plages de 8 MiB et vérifie chacune. Voir [SDK TypeScr
 
 Un lien de téléchargement permet à quelqu’un de récupérer un fichier sans aucune clé : un testeur, un client, une machine de build qui ne détient aucun identifiant. Le lien n’ouvre que cet artefact, pour `GET` et `HEAD`, jusqu’à son expiration. Il fonctionne avec `curl -C -` et avec les plages.
 
-Dans la console, ouvrez l’artefact dans [[ui:metadata]] et sélectionnez [[ui:downloadLink]]. La console copie le lien et l’affiche, avec son échéance. Le lien dure une heure. Le bouton n’apparaît que si vous pouvez télécharger le fichier.
+Dans la console, ouvrez l’artefact et sélectionnez [[ui:downloadLink]]. La console copie le lien et l’affiche, avec son échéance. Le lien dure une heure. Le bouton n’apparaît que si vous pouvez télécharger le fichier.
 
 ```bash
 arkvoryctl link 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 --ttl 900

@@ -17,7 +17,7 @@ Un nombre de etapa tiene de 1 a 32 caracteres: letras minúsculas, dígitos, `.`
 
 ## Añadir y quitar etapas {#stages}
 
-En la consola, abra el artefacto en [[ui:metadata]]. La sección [[ui:promotionTitle]] muestra [[ui:stagesTitle]] con las etapas de la compilación. Introduzca un [[ui:stageName]] y, si lo desea, un [[ui:stageComment]], y después seleccione [[ui:stageAdd]]. Cada etapa tiene un botón para quitarla, y la consola pide confirmación: los despliegues que pidan esta etapa elegirán otra versión.
+En la consola, abra el artefacto. La sección [[ui:stagesTitle]] muestra las etapas de la compilación. Introduzca una [[ui:stageName]] y, si lo desea, un [[ui:stageComment]], y después seleccione [[ui:stageAdd]]. Cada etapa tiene un botón para quitarla, y la consola pide confirmación: los despliegues que pidan esta etapa elegirán otra versión.
 
 Las etapas también se muestran en el catálogo, como chips en cada fila, y en la columna [[ui:packageStages]] de [[ui:packages]].
 

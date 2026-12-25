@@ -162,7 +162,7 @@ Las cuentas con contraseña y la clave de recuperación no tienen estos permisos
 3. En la consola, abra [[ui:keySignIn]], pegue la clave y seleccione [[ui:connect]].
 4. Abra [[ui:repositories]] y, en la tarjeta del repositorio, seleccione [[ui:repositoryStorage]].
 
-El panel [[ui:storageTitle]] aparece sobre el catálogo. Sin los permisos, el panel permanece oculto.
+El panel [[ui:storageTitle]] se abre debajo de la lista de repositorios. Sin los permisos, el panel permanece oculto.
 
 Una política de retención activada queda vinculada a la **clave que la activó**. Cada ejecución automática vuelve a comprobar que esa clave sigue activa, no ha caducado y conserva `storage.manage` y `artifact.delete`. Si revoca la clave o reduce sus permisos, la eliminación se detiene y aparece el evento `retention.failed`. Después de rotar la clave, guarde de nuevo la política con la clave nueva.
 
@@ -287,7 +287,7 @@ El período de gracia no es una papelera de reciclaje. Con el valor 0, un archiv
 
 Puede eliminar a mano un artefacto publicado. Necesita `artifact.delete` en el repositorio.
 
-1. Abra el artefacto en [[ui:metadata]] y busque [[ui:deletionTitle]].
+1. Abra el artefacto y busque [[ui:deletionTitle]].
 2. Seleccione [[ui:deletionInspect]]. La consola muestra qué sigue usando el artefacto. Si algo bloquea la eliminación, primero debe quitar esa dependencia.
 3. Pegue el ID del artefacto para confirmarlo y seleccione [[ui:deletionSubmit]].
 

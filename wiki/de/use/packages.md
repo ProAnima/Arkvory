@@ -35,9 +35,9 @@ Das Veröffentlichen ist ein Upload, gefolgt von einer Registrierung. Die Regist
 
 ### In der Konsole {#publish-console}
 
-1. Laden Sie das Archiv in [[ui:upload]] hoch. Siehe [Uploads und Downloads](./transfers).
-2. Öffnen Sie das Artefakt in [[ui:catalog]] mit [[ui:open]].
-3. Wählen Sie in [[ui:metadata]] [[ui:register]]. Die Konsole zeigt den Namen und die Version, die sie registriert hat.
+1. Laden Sie das Archiv in [[ui:upload]] hoch. Siehe [Uploads und Downloads](./transfers). Die Konsole registriert ein gültiges UPack-Paket automatisch und zeigt seinen Namen und seine Version.
+2. Um ein Archiv zu registrieren, das auf andere Weise hochgeladen wurde, wählen Sie seinen Namen in [[ui:catalog]].
+3. Wählen Sie unter [[ui:settingsAdvanced]] die Schaltfläche [[ui:register]]. Die Konsole zeigt den Namen und die Version, die sie registriert hat.
 
 Das Paket erscheint jetzt in [[ui:packages]].
 
@@ -68,7 +68,7 @@ Der Vorgang ist `registerPackage`. Ein beschädigtes Archiv, eine fehlende `upac
 
 ## Auflisten und filtern {#list}
 
-Öffnen Sie in der Konsole [[ui:packages]]. Geben Sie eine [[ui:packageGroup]] oder einen [[ui:packageName]] ein: Beide stimmen exakt überein, ohne Beachtung der Groß-/Kleinschreibung. Wählen Sie eine Spalte in [[ui:sortBy]], eine Reihenfolge in [[ui:direction]] ([[ui:ascending]] oder [[ui:descending]]) und eine Gruppierung in [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] oder [[ui:noGrouping]]) und wählen Sie dann [[ui:apply]]. [[ui:clearFilters]] setzt das Formular zurück. Die Tabelle zeigt die Gruppe, den Namen, die Version und die Stufen jeder Version. [[ui:open]] zeigt das Artefakt. [[ui:previousPage]] und [[ui:nextPage]] wechseln zwischen den Seiten.
+Öffnen Sie in der Konsole [[ui:packages]]. Geben Sie einen [[ui:packageName]] ein, oder öffnen Sie [[ui:filters]] und geben Sie eine [[ui:packageGroup]] ein: Beide müssen exakt übereinstimmen, ohne Beachtung der Groß-/Kleinschreibung. In den Filtern wählen Sie auch die Spalte in [[ui:sortBy]], die Reihenfolge in [[ui:direction]] ([[ui:ascending]] oder [[ui:descending]]) und die Gruppierung in [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] oder [[ui:noGrouping]]). Die Liste passt sich jeder Änderung an. [[ui:clearFilters]] setzt das Formular zurück. Die Tabelle zeigt den Namen, die Gruppe, die Version und die Stufen jeder Version. Wählen Sie den Namen, um das Artefakt zu öffnen. [[ui:previousPage]] und [[ui:nextPage]] wechseln zwischen den Seiten.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

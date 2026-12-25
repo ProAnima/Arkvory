@@ -35,9 +35,9 @@ La publication est un téléversement suivi d’un enregistrement. L’enregistr
 
 ### Dans la console {#publish-console}
 
-1. Téléversez l’archive dans [[ui:upload]]. Voir [Transferts](./transfers).
-2. Ouvrez l’artefact dans [[ui:catalog]] avec [[ui:open]].
-3. Dans [[ui:metadata]], sélectionnez [[ui:register]]. La console affiche le nom et la version enregistrés.
+1. Téléversez l’archive dans [[ui:upload]]. Voir [Transferts](./transfers). La console enregistre automatiquement un paquet UPack valide et affiche son nom et sa version.
+2. Pour enregistrer une archive téléversée d’une autre manière, sélectionnez son nom dans [[ui:catalog]].
+3. Sous [[ui:settingsAdvanced]], sélectionnez [[ui:register]]. La console affiche le nom et la version enregistrés.
 
 Le paquet apparaît maintenant dans [[ui:packages]].
 
@@ -68,7 +68,7 @@ L’opération est `registerPackage`. Une archive corrompue, un `upack.json` man
 
 ## Lister et filtrer {#list}
 
-Dans la console, ouvrez [[ui:packages]]. Saisissez un [[ui:packageGroup]] ou un [[ui:packageName]] : les deux doivent correspondre exactement, sans tenir compte de la casse. Choisissez une colonne dans [[ui:sortBy]], un ordre dans [[ui:direction]] ([[ui:ascending]] ou [[ui:descending]]) et un regroupement dans [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] ou [[ui:noGrouping]]), puis sélectionnez [[ui:apply]]. [[ui:clearFilters]] réinitialise le formulaire. Le tableau affiche le groupe, le nom, la version et les étapes de chaque version. [[ui:open]] affiche l’artefact. [[ui:previousPage]] et [[ui:nextPage]] changent de page.
+Dans la console, ouvrez [[ui:packages]]. Saisissez un [[ui:packageName]], ou ouvrez [[ui:filters]] et saisissez un [[ui:packageGroup]] : les deux doivent correspondre exactement, sans tenir compte de la casse. Les filtres permettent aussi de choisir la colonne dans [[ui:sortBy]], l’ordre dans [[ui:direction]] ([[ui:ascending]] ou [[ui:descending]]) et le regroupement dans [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] ou [[ui:noGrouping]]). La liste s’adapte à chaque modification. [[ui:clearFilters]] réinitialise le formulaire. Le tableau affiche le nom, le groupe, la version et les étapes de chaque version. Sélectionnez le nom pour ouvrir l’artefact. [[ui:previousPage]] et [[ui:nextPage]] changent de page.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### في وحدة التحكم {#put-console}
 
 1. ارفع الملف في [[ui:upload]]. راجع [الرفع والتنزيل](./transfers).
-2. افتح المُخرَج في [[ui:catalog]] باستخدام [[ui:open]].
-3. في [[ui:assetTitle]]، أدخل [[ui:assetPath]]، مثل `releases/current.upack`.
+2. لفتح صفحة الملف المرفوع، اختر اسمه هناك، أو لاحقًا في [[ui:catalog]].
+3. افتح [[ui:settingsAdvanced]]. في [[ui:assetTitle]]، أدخل [[ui:assetPath]]، مثل `releases/current.upack`.
 4. أدخل [[ui:currentRevision]]: القيمة `0` لمسار جديد، أو المراجعة الحالية المعروضة في [[ui:history]].
 5. اختر [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## المراجعات والمحفوظات {#history}
 
-في وحدة التحكم، افتح [[ui:history]]، واكتب المسار في [[ui:assetPath]] واختر [[ui:historyLoad]]. يعرض الجدول [[ui:revision]]، والوقت ([[ui:date]])، والكاتب ([[ui:actor]])، وللمراجعات المستعادة، المراجعة التي جاءت منها ([[ui:source]]). الأحدث أولًا. يحمّل [[ui:historyMore]] المراجعات الأقدم، 50 في كل مرة. يفتح [[ui:open]] في أحد الصفوف مُخرَج تلك المراجعة، ومنه يمكنك تنزيل محتواها الأصلي.
+في وحدة التحكم، افتح [[ui:history]]، واختر المسار في [[ui:assetPath]] من المسارات المقترحة أو اكتبه، ثم اختر [[ui:historyLoad]]. يعرض الجدول [[ui:revision]]، والوقت ([[ui:date]])، والكاتب ([[ui:actor]])، وللمراجعات المستعادة، المراجعة التي جاءت منها ([[ui:source]]). الأحدث أولًا. يحمّل [[ui:historyMore]] المراجعات الأقدم، 50 في كل مرة. يفتح [[ui:open]] في أحد الصفوف مُخرَج تلك المراجعة، ومنه يمكنك تنزيل محتواها الأصلي.
 
 في API، تعيد `getAssetHistory` (`…/asset/history?path=&before=`) الصفحات بدءًا بالأحدث، وتكون `before` آخر مراجعة في الصفحة السابقة. تعيد `getAssetRevision` (`…/asset/revision?path=&revision=`) مراجعة واحدة. يكون الكاتب والوقت فارغين للمراجعات التي كُتبت قبل أن تبدأ المحفوظات بتسجيلهما. تحتاج القراءة إلى `asset.read`.
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 التسميات نص حر. لا تمنح وصولًا ولا تنقل ملفًا. تقترح وحدة التحكم [[ui:labelPresets]] (`nightly` و`test` و`staging` و`release`)، لكن أي تسمية صالحة، ولا تُصحَّح `relase`. للحصول على اعتماد يستند إليه النشر، استخدم مرحلة ([المراحل والترقية](./promotion)).
 
-**وحدة التحكم.** افتح المُخرَج في [[ui:metadata]]. أدخل [[ui:labels]] و[[ui:collections]] مفصولة بفواصل. استخدم [[ui:metadataAdd]] لإضافة حقل في [[ui:metadataFields]]: [[ui:metadataKey]] و[[ui:metadataValue]]. يحرر [[ui:metadataJson]] البيانات نفسها بصيغة JSON. اختر [[ui:save]].
+**وحدة التحكم.** افتح المُخرَج. أدخل [[ui:labels]] و[[ui:collections]] مفصولة بفواصل. استخدم [[ui:metadataAdd]] لإضافة حقل في [[ui:metadataFields]]: [[ui:metadataKey]] و[[ui:metadataValue]]. يحرر [[ui:metadataJson]] البيانات نفسها بصيغة JSON. اختر [[ui:save]].
 
 **arkvoryctl.** عند الرفع، يضيف `--label test` تسمية واحدة، ويحدد `--file metadata.json` القيمتين `labels` و`metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 تحتاج إلى `annotation.read` للقراءة، وإلى `annotation.write` مع `artifact.read` للكتابة.
 
-**البحث.** في [[ui:catalog]]، اكتب نصًا في [[ui:search]]: يطابق اسم الملف وقيم بيانات التعريف مع تجاهل حالة الأحرف. يعرض [[ui:labelFilter]] تسمية واحدة. ويطابق [[ui:metadataFilter]] مفتاحًا وقيمةً تمامًا، بما في ذلك حالة الأحرف. باستخدام `arkvoryctl`:
+**البحث.** في [[ui:catalog]]، اكتب نصًا في حقل البحث: يطابق اسم الملف وقيم بيانات التعريف مع تجاهل حالة الأحرف. وتتيح [[ui:filters]] المزيد: يعرض [[ui:labelFilter]] تسمية واحدة، ويجب أن يتطابق كلٌّ من [[ui:metadataKey]] و[[ui:metadataValue]] تمامًا، بما في ذلك حالة الأحرف. باستخدام `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

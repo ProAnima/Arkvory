@@ -38,7 +38,7 @@ ID、パッケージ（バージョン、範囲、ステージ）、ファイル
 ミラーには、ソースのリポジトリを読み取ることだけができるキーが必要です。書き込みキーは不要です。
 
 1. ソースで、回復キーまたは運用担当者のキーを使って [[ui:services]] を開きます。
-2. [[ui:serviceCreate]] を選択し、[[ui:servicePolicy]] にリポジトリを追加します。[[ui:bindingRead]] を選択して、ミラーに必要な権限を入力します。`artifact.list`、`artifact.read`、`content.read`、`annotation.read`、`asset.read`、`package.read` が含まれます。
+2. [[ui:serviceCreate]] を選択し、リポジトリを入力します。[[ui:bindingRead]] を選択して、ミラーに必要な権限を入力します。`artifact.list`、`artifact.read`、`content.read`、`annotation.read`、`asset.read`、`package.read` が含まれます。
 3. [[ui:keyIssue]] を選択し、秘密情報をコピーして [[ui:keySaved]] を確認し、[[ui:keyActivate]] を選択します。有効化しないキーは 15 分後に失効します。
 4. ミラーサーバー上のファイルに秘密情報を保存します。ファイルにはキーだけを 1 行で記述します。印字可能な 16～4000 文字です。読み取れるのは root または Administrators グループだけにしてください。
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 ソースがキーを拒否すると、コマンドは何も変更せずに停止し、理由を示します。キーが受け付けられない場合は 401、リポジトリを読み取れない場合は 403、ソースにリポジトリが存在しない場合は 404 です。すでに別のソースをミラーしているリポジトリは、`NAME mirrors another source; detach it first` というメッセージで他のソースを拒否します。
 
-ミラー側のインストールで、利用者とツールにリポジトリへのアクセスを付与してください。権限付与またはサービスポリシーで名前を指定すると、リポジトリが存在するようになります。利用者には [[ui:administration]] の [[ui:manageGrants]]、ツールにはサービスポリシーを使います。ソースの権限は引き継がれません。
+ミラー側のインストールで、利用者とツールにリポジトリへのアクセスを付与してください。権限付与またはサービスポリシーで名前を指定すると、リポジトリが存在するようになります。利用者には [[ui:administration]] のグループの行にある [[ui:accessManage]]、ツールにはサービスポリシーを使います。ソースの権限は引き継がれません。
 
 ### 独自の認証局による HTTPS {#ca-file}
 

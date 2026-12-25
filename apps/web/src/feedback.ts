@@ -13,6 +13,19 @@ export function describeCredential(next: Credential) {
 export function errorKey(error: unknown): MessageKey {
   return describeError(error, credential);
 }
+/** How long a notice about something done stays; a failure stays until it is closed. */
+const NOTICE_MS = 6000;
+let leaving: ReturnType<typeof setTimeout> | undefined;
+function raise(bar: HTMLElement, passing: boolean) {
+  clearTimeout(leaving);
+  bar.hidden = false;
+  // In the sign-in card a notice says what to do next, so it waits with the form.
+  if (!passing || bar.closest('.sign-in')) return;
+  leaving = setTimeout(() => {
+    if (bar.matches(':hover, :focus-within')) raise(bar, true);
+    else bar.hidden = true;
+  }, NOTICE_MS);
+}
 /** Any new message replaces the previous error reference of the same node. */
 export function feedback(
   node: HTMLElement,
@@ -20,8 +33,8 @@ export function feedback(
   params: Readonly<Record<string, string | number>> = {},
   tone: 'info' | 'success' | 'error' = 'info',
 ) {
-  if (node.id === 'status' && node.parentElement) node.parentElement.hidden = false;
   node.dataset['tone'] = tone;
+  if (node.id === 'status' && node.parentElement) raise(node.parentElement, tone !== 'error');
   message(node, key, params);
   clearReference(node);
 }

@@ -93,13 +93,13 @@ The command prints the code and a console address that carries it. The code work
 
 The command reads the **recovery key** in `config/bootstrap-token.txt` of the installation root. Keep that file secret and do not delete it: installation and update tools use it, and you never enter it in the browser. See [Security](../operate/security).
 
-The owner is an administrator and can write to the repository `releases`. To create another repository, open [[ui:administration]], expand [[ui:manageGrants]], give the group `arkvory-owners` [[ui:write]] access to a new name, such as `builds`, and select [[ui:saveGrant]]. A repository name uses lowercase Latin letters, digits, `-` and `_`, and has at most 64 characters.
+The owner is an administrator and can write to the repository `releases`. To create another repository, open [[ui:administration]] and select [[ui:accessManage]] in the row of the group `arkvory-owners`. Under [[ui:grants]], type a new name, such as `builds`, choose [[ui:write]] and select [[ui:saveGrant]]. A repository name uses lowercase Latin letters, digits, `-` and `_`, and has at most 64 characters.
 
 ## Step 4. Create a key for your tools {#step-4-create-a-key-for-your-tools}
 
 Scripts and the command-line client need a key. For a first test, use a personal access token:
 
-1. Expand [[ui:personalAccessTokens]] in the [[ui:connection]] card.
+1. Open the menu with your name at the bottom of the sidebar, select [[ui:accountOpen]] and find [[ui:personalAccessTokens]].
 2. Enter a [[ui:tokenName]], set [[ui:tokenScope]] to [[ui:tokenScopeReadWrite]] and select [[ui:generateToken]].
 3. Copy the token. It is shown only once.
 4. Save it in a file that only you can read, for example `~/.arkvory/key`.

@@ -1,0 +1,143 @@
+/* The pages of a section as tabs under the title, and the repository its pages work with. The
+   underline of the chosen tab lies on the border of the bar (ProAnima Brand: Tabs). */
+.section-bar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-inline: var(--page-gutter);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.section-tabs {
+  min-width: 0;
+}
+.section-tabs > [data-tabs] {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.section-tabs > [data-single] {
+  display: none;
+}
+.section-tabs button {
+  flex: 0 0 auto;
+  min-height: max(var(--tab-height), var(--control-height));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-muted);
+  box-shadow: none;
+}
+.section-tabs button[aria-current='page'] {
+  color: var(--color-text);
+  box-shadow: inset 0 calc(-1 * var(--indicator-width)) 0 var(--color-accent);
+}
+.section-tabs button:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+@media (hover: hover) and (pointer: fine) {
+  .section-tabs button:hover:where(:not(:disabled)) {
+    background: transparent;
+    color: var(--color-text);
+  }
+}
+.repository-switch {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  /* No taller than the tabs, so the page does not move between sections with and without it. */
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--color-muted);
+  font-weight: var(--weight-normal);
+}
+.repository-switch > select {
+  width: auto;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+/* One search field, the buttons of the list after it, and rarely used filters below on request. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--panel-padding);
+}
+.toolbar-search {
+  flex: 1 1 var(--sign-in-field-min);
+}
+/* Nothing to reset: no button that does nothing. */
+.toolbar > .toolbar-reset:disabled {
+  display: none;
+}
+.toolbar-more {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  border: 0;
+}
+.toolbar-more > label {
+  flex: 1 1 var(--label-min);
+}
+.toolbar-more > .hint {
+  flex: 1 1 100%;
+}
+.toolbar > button[aria-expanded='true'] {
+  border-color: var(--color-border-strong);
+  background: var(--color-raised);
+}
+/* A notice about something done leaves by itself from the lower corner; a failure stays on top of
+   the page until it is closed. */
+main > .status-bar:not(:has([data-tone='error'])) {
+  position: fixed;
+  inset: auto var(--space-4) calc(var(--space-4) + var(--pa-safe-bottom)) auto;
+  inset-inline: auto calc(var(--space-4) + var(--pa-safe-x));
+  z-index: var(--z-tooltip);
+  width: min(var(--notice-width), calc(100vw - var(--space-8)));
+  margin: 0;
+  background: var(--color-tooltip);
+  color: var(--color-text);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+  animation: surface-enter var(--motion-normal) var(--motion-ease);
+}
+.status-bar > #status-close {
+  margin-inline-start: auto;
+}
+.sign-in .status-bar {
+  margin: 0;
+}
+.sign-in .status-bar > #status-close {
+  display: none;
+}
+@media (max-width: 760px) {
+  .section-bar {
+    flex-wrap: wrap;
+  }
+  .section-tabs {
+    flex: 1 1 100%;
+  }
+  .repository-switch {
+    order: -1;
+    flex: 1 1 100%;
+    padding-block: var(--space-1);
+  }
+  .repository-switch > select {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > .status-bar:not(:has([data-tone='error'])) {
+    animation: none;
+  }
+}

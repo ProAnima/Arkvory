@@ -93,13 +93,13 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 このコマンドは、インストールルートの `config/bootstrap-token.txt` にある**回復キー**を読み取ります。このファイルは秘密にし、削除しないでください。インストールと更新のツールがこのファイルを使用します。回復キーをブラウザーに入力することはありません。[セキュリティ](../operate/security)を参照してください。
 
-所有者は管理者であり、リポジトリ`releases`に書き込めます。別のリポジトリを作成するには、[[ui:administration]]を開き、[[ui:manageGrants]]を展開して、グループ`arkvory-owners`に、`builds`などの新しい名前に対する[[ui:write]]のアクセス権を付与し、[[ui:saveGrant]]を選択します。リポジトリ名には、小文字の英字（ラテン文字）、数字、`-`、`_`を使用でき、最大64文字です。
+所有者は管理者であり、リポジトリ`releases`に書き込めます。別のリポジトリを作成するには、[[ui:administration]]を開き、グループ`arkvory-owners`の行で[[ui:accessManage]]を選択します。[[ui:grants]]に`builds`などの新しい名前を入力し、[[ui:write]]を選んで[[ui:saveGrant]]を選択します。リポジトリ名には、小文字の英字（ラテン文字）、数字、`-`、`_`を使用でき、最大64文字です。
 
 ## ステップ4：ツール用のキーを作成する {#step-4-create-a-key-for-your-tools}
 
 スクリプトとコマンドラインクライアントにはキーが必要です。最初のテストでは、個人用アクセストークンを使います。
 
-1. [[ui:connection]]カードで[[ui:personalAccessTokens]]を展開します。
+1. サイドバーの下部にある自分のユーザー名を選んでメニューを開き、[[ui:accountOpen]]を選択して、[[ui:personalAccessTokens]]を探します。
 2. [[ui:tokenName]]を入力し、[[ui:tokenScope]]を[[ui:tokenScopeReadWrite]]に設定して、[[ui:generateToken]]を選択します。
 3. トークンをコピーします。表示されるのは1回だけです。
 4. 自分だけが読めるファイル（例：`~/.arkvory/key`）に保存します。

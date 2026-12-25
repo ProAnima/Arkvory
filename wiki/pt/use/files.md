@@ -45,8 +45,8 @@ A resposta tem `path`, `revision`, `created` e o `artifact` com seu `id`, `size`
 ### No console {#put-console}
 
 1. Envie o arquivo em [[ui:upload]]. Consulte [Uploads e downloads](./transfers).
-2. Abra o artefato em [[ui:catalog]] com [[ui:open]].
-3. Em [[ui:assetTitle]], informe o [[ui:assetPath]], por exemplo `releases/current.upack`.
+2. Para abrir a página do arquivo enviado, selecione o nome dele ali mesmo ou, mais tarde, em [[ui:catalog]].
+3. Abra [[ui:settingsAdvanced]]. Em [[ui:assetTitle]], informe o [[ui:assetPath]], por exemplo `releases/current.upack`.
 4. Informe a [[ui:currentRevision]]: `0` para um novo caminho, ou a revisão atual mostrada em [[ui:history]].
 5. Selecione [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Revisões e histórico {#history}
 
-No console, abra [[ui:history]], digite o caminho em [[ui:assetPath]] e selecione [[ui:historyLoad]]. A tabela mostra a [[ui:revision]], o horário ([[ui:date]]), o autor ([[ui:actor]]) e, para revisões restauradas, a revisão de onde vêm ([[ui:source]]). A mais recente vem primeiro. [[ui:historyMore]] carrega as mais antigas, 50 de cada vez. [[ui:open]] em uma linha abre o artefato daquela revisão, de onde você pode baixar seu conteúdo original.
+No console, abra [[ui:history]], escolha o caminho em [[ui:assetPath]] entre os sugeridos ou digite-o e selecione [[ui:historyLoad]]. A tabela mostra a [[ui:revision]], o horário ([[ui:date]]), o autor ([[ui:actor]]) e, para revisões restauradas, a revisão de onde vêm ([[ui:source]]). A mais recente vem primeiro. [[ui:historyMore]] carrega as mais antigas, 50 de cada vez. [[ui:open]] em uma linha abre o artefato daquela revisão, de onde você pode baixar seu conteúdo original.
 
 Com a API, `getAssetHistory` (`…/asset/history?path=&before=`) retorna as páginas, as mais recentes primeiro, e `before` é a última revisão da página anterior. `getAssetRevision` (`…/asset/revision?path=&revision=`) retorna uma revisão. Autor e horário ficam vazios para revisões escritas antes de o histórico registrá-los. A leitura precisa de `asset.read`.
 
@@ -116,7 +116,7 @@ Todo artefato carrega três tipos de anotações. Você pode alterá-las a qualq
 
 Rótulos são texto livre. Eles não dão acesso nem movem arquivos. O console sugere [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`), mas qualquer rótulo é válido, e `relase` não é corrigido. Para uma aprovação na qual as implantações confiem, use um estágio ([Estágios e promoção](./promotion)).
 
-**Console.** Abra o artefato em [[ui:metadata]]. Informe [[ui:labels]] e [[ui:collections]] separados por vírgulas. Use [[ui:metadataAdd]] para um campo em [[ui:metadataFields]]: uma [[ui:metadataKey]] e um [[ui:metadataValue]]. [[ui:metadataJson]] edita os mesmos dados como JSON. Selecione [[ui:save]].
+**Console.** Abra o artefato. Informe [[ui:labels]] e [[ui:collections]] separados por vírgulas. Use [[ui:metadataAdd]] para um campo em [[ui:metadataFields]]: uma [[ui:metadataKey]] e um [[ui:metadataValue]]. [[ui:metadataJson]] edita os mesmos dados como JSON. Selecione [[ui:save]].
 
 **arkvoryctl.** No momento do upload, `--label test` adiciona um rótulo, e `--file metadata.json` fornece `labels` e `metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 Você precisa de `annotation.read` para ler e de `annotation.write` com `artifact.read` para escrever.
 
-**Pesquisa.** Em [[ui:catalog]], digite texto em [[ui:search]]: ele corresponde ao nome do arquivo e aos valores de metadados, ignorando maiúsculas e minúsculas. [[ui:labelFilter]] mostra um rótulo. [[ui:metadataFilter]] corresponde exatamente a uma chave e um valor, incluindo maiúsculas e minúsculas. Com o `arkvoryctl`:
+**Pesquisa.** Em [[ui:catalog]], digite texto no campo de pesquisa: ele corresponde ao nome do arquivo e aos valores de metadados, ignorando maiúsculas e minúsculas. [[ui:filters]] abre mais opções: [[ui:labelFilter]] mostra os arquivos com um rótulo, e [[ui:metadataKey]] e [[ui:metadataValue]] devem corresponder exatamente, incluindo maiúsculas e minúsculas. Com o `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

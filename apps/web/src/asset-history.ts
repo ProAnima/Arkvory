@@ -4,6 +4,9 @@ import type { AssetRevisionResponse } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { message, dateMessage } from './i18n.js';
 import { feedback, showFailure } from './feedback.js';
+import { labelledCell } from './management-dom.js';
+import type { MessageKey } from './messages.js';
+import { installHistoryPaths } from './asset-history-paths.js';
 import { repositoryOperations } from './registry-rights.js';
 
 interface HistoryView {
@@ -46,18 +49,22 @@ function restoreButton(
 
 function historyRow(item: AssetRevisionResponse, snapshot: HistoryView, actions: HistoryActions) {
   const row = document.createElement('tr');
-  for (const [index, value] of [
-    String(item.revision),
-    item.createdAt ?? '—',
-    item.actor ?? '—',
-    item.sourceRevision === null ? '—' : String(item.sourceRevision),
-  ].entries()) {
-    const cell = document.createElement('td');
-    cell.textContent = value;
-    if (index === 1 && item.createdAt !== null) dateMessage(cell, item.createdAt);
-    row.append(cell);
-  }
+  const text = (label: MessageKey, value: string | number | null) =>
+    labelledCell(label, (node) => {
+      node.textContent = value === null ? '—' : String(value);
+    });
+  row.append(
+    text('revision', item.revision),
+    labelledCell('date', (node) => {
+      if (item.createdAt === null) node.textContent = '—';
+      else dateMessage(node, item.createdAt);
+    }),
+    text('actor', item.actor),
+    text('source', item.sourceRevision),
+  );
   const cell = document.createElement('td');
+  const buttons = document.createElement('div');
+  buttons.className = 'download-actions';
   const select = document.createElement('button');
   message(select, 'open');
   select.className = 'secondary';
@@ -66,8 +73,9 @@ function historyRow(item: AssetRevisionResponse, snapshot: HistoryView, actions:
       actions.open(snapshot.repository, item.artifactId, item.path.split('/').at(-1) ?? item.path),
     );
   };
-  cell.append(select);
-  if (snapshot.restorable) cell.append(restoreButton(item, snapshot, actions));
+  buttons.append(select);
+  if (snapshot.restorable) buttons.append(restoreButton(item, snapshot, actions));
+  cell.append(buttons);
   row.append(cell);
   return row;
 }
@@ -128,13 +136,15 @@ export function installAssetHistory(
   const rows = element('asset-history', HTMLTableSectionElement);
   const more = element('history-more', HTMLButtonElement);
   const status = element('history-status', HTMLOutputElement);
+  const table = element('history-table', HTMLElement);
   const state: HistoryState = { pending: undefined, view: undefined };
   const reset = () => {
     state.pending?.abort();
     state.pending = undefined;
     state.view = undefined;
     rows.replaceChildren();
-    more.disabled = true;
+    table.hidden = true;
+    more.hidden = true;
     feedback(status, 'historyEmpty');
   };
   for (const input of [path, repository, token]) input.addEventListener('input', reset);
@@ -173,13 +183,15 @@ export function installAssetHistory(
       if (!view) return;
       view.next = page.next;
       for (const item of page.items) rows.append(historyRow(item, view, actions));
+      table.hidden = rows.rows.length === 0;
       feedback(status, 'historyCount', { count: rows.rows.length, revision: view.revision });
     } catch (error) {
       if (!controller.signal.aborted) throw error;
     } finally {
       if (state.pending === controller) {
         state.pending = undefined;
-        more.disabled = state.view?.next === undefined || state.view.next === null;
+        more.disabled = false;
+        more.hidden = state.view?.next === undefined || state.view.next === null;
       }
     }
   }
@@ -190,5 +202,9 @@ export function installAssetHistory(
   more.onclick = () => {
     if (state.view?.next) run(() => load(state.view?.next ?? undefined));
   };
-  return reset;
+  const clearPaths = installHistoryPaths(client, repository);
+  return () => {
+    reset();
+    clearPaths();
+  };
 }

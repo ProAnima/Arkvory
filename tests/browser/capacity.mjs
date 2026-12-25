@@ -39,7 +39,10 @@ export async function exerciseCapacity(browser, origin, f) {
     await page.locator('#capacity-panel').waitFor();
     const row = page.locator('#capacity-rows tr', { hasText: 'releases' });
     await row.waitFor();
-    assert.equal(await page.locator('#page-title').innerText(), 'Storage overview');
+    assert.equal(
+      await page.locator('[data-nav][aria-current=page]').innerText(),
+      'Storage overview',
+    );
     assert.match(await page.locator('#capacity-count').innerText(), /^[1-9]\d*$/);
     assert.match(await page.locator('#capacity-total').innerText(), /\d/);
     const text = await row.innerText();
@@ -68,7 +71,10 @@ export async function exerciseCapacity(browser, origin, f) {
     assert.equal(await page.locator('#capacity-partial').isVisible(), false);
     await page.setViewportSize({ width: 390, height: 844 });
     await chooseLanguage(page, 'ar');
-    assert.equal(await page.locator('#page-title').innerText(), 'نظرة عامة على التخزين');
+    assert.equal(
+      await page.locator('[data-nav][aria-current=page]').innerText(),
+      'نظرة عامة على التخزين',
+    );
     // A language switch rewrites the sizes but keeps the bar next to them.
     assert.equal(await row.locator('progress').count(), 1);
     assert.equal(
@@ -78,12 +84,14 @@ export async function exerciseCapacity(browser, origin, f) {
     await chooseLanguage(page, 'en');
     await page.setViewportSize({ width: 1440, height: 900 });
     await row.getByRole('button', { name: 'releases' }).click();
-    // The repository connects first, then the catalog shows with its storage panel open.
+    // The repository connects first, then its storage settings show opened on their own page.
     await page.waitForFunction(
       () =>
-        !document.querySelector('#catalog-panel').hidden &&
+        !document.querySelector('#repositories-panel').hidden &&
         document.querySelector('#storage-panel').open,
     );
+    // Above the settings is the list of the page, though nobody has opened the page before.
+    await page.locator('[data-repository-id=releases]').waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await context.close();

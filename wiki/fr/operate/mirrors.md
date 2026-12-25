@@ -38,7 +38,7 @@ Il vous faut une clé sur la source et une commande sur le miroir.
 Le miroir a besoin d’une clé qui ne peut que lire le dépôt source. Une clé d’écriture n’est pas nécessaire.
 
 1. Sur la source, ouvrez [[ui:services]] avec la clé de récupération ou une clé d’opérateur.
-2. Sélectionnez [[ui:serviceCreate]], et dans [[ui:servicePolicy]] ajoutez le dépôt. Sélectionnez [[ui:bindingRead]] pour renseigner les autorisations dont un miroir a besoin. Elles incluent `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` et `package.read`.
+2. Sélectionnez [[ui:serviceCreate]] et saisissez le dépôt. Sélectionnez [[ui:bindingRead]] pour renseigner les autorisations dont un miroir a besoin. Elles incluent `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` et `package.read`.
 3. Sélectionnez [[ui:keyIssue]], copiez le secret, confirmez [[ui:keySaved]] et sélectionnez [[ui:keyActivate]]. Une clé non activée expire après 15 minutes.
 4. Enregistrez le secret dans un fichier sur le serveur miroir. Le fichier ne contient que la clé, sur une ligne, 16 à 4000 caractères imprimables. Seuls root ou le groupe Administrateurs peuvent le lire.
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 Lorsque la source refuse la clé, la commande s’arrête avant de modifier quoi que ce soit et indique pourquoi : la clé n’est pas acceptée (401), elle n’a pas le droit de lire le dépôt (403), ou le dépôt n’existe pas sur la source (404). Un dépôt qui met déjà en miroir une source refuse une autre source avec le message `NAME mirrors another source; detach it first`.
 
-Sur l’installation miroir, donnez aux personnes et aux outils l’accès au dépôt. Un dépôt existe dès qu’une autorisation ou une politique de service le nomme. Utilisez [[ui:manageGrants]] dans [[ui:administration]] pour les personnes, et une politique de service pour les outils. Les autorisations de la source ne sont pas transférées.
+Sur l’installation miroir, donnez aux personnes et aux outils l’accès au dépôt. Un dépôt existe dès qu’une autorisation ou une politique de service le nomme. Pour les personnes, utilisez [[ui:accessManage]] sur la ligne d’un groupe dans [[ui:administration]] ; pour les outils, une politique de service. Les autorisations de la source ne sont pas transférées.
 
 ### HTTPS avec votre propre autorité de certification {#ca-file}
 

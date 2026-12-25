@@ -37,11 +37,14 @@ Arkvory는 네 가지 자격 증명을 사용합니다. 사람은 비밀번호�
 콘솔에서 만드는 방법은 다음과 같습니다.
 
 1. 관리자로 로그인하고 [[ui:administration]] 섹션을 여세요.
-2. [[ui:createUser]] 항목을 펼치세요.
-3. [[ui:accountName]] 필드와 [[ui:password]] 필드에 값을 입력하세요. 사용자를 관리하는 사람에게만 [[ui:administrator]] 확인란을 선택하세요.
-4. [[ui:createUser]] 버튼을 선택하세요.
+2. [[ui:createUser]] 버튼을 선택하세요.
+3. [[ui:accountName]] 필드와 [[ui:password]] 필드에 값을 입력하세요.
+4. [[ui:access]] 항목에서 리포지토리 하나에 대한 읽기 또는 쓰기, 그룹, 관리자 권한 중 하나를 선택하세요. 사용자를 관리하는 사람만 관리자로 지정하세요.
+5. [[ui:createUser]] 버튼을 선택하세요. 그 사용자는 바로 작업을 시작할 수 있습니다.
 
-[[ui:accountsHeading]] 표에 계정이 나열됩니다. [[ui:disableUser]] 버튼은 계정을 차단합니다. 계정의 세션이 즉시 종료되고, [[ui:enableUser]] 버튼을 선택할 때까지 개인용 토큰이 작동하지 않습니다. 다른 사람의 비밀번호를 새로 설정하려면 [[ui:resetPassword]] 항목을 펼치세요. 이렇게 하면 해당 계정의 세션이 종료되고 모든 개인용 토큰이 폐기됩니다.
+파일에 대한 액세스는 항상 그룹을 통해 부여됩니다. 양식에서 리포지토리를 선택하면 콘솔은 정확히 그 액세스만 부여하는 그룹을 사용하고, 그런 그룹이 없으면 `releases-read` 같은 그룹을 만듭니다. 관리자도 파일을 보려면 그룹에 속해야 합니다.
+
+[[ui:accountsHeading]] 표에 계정과 각 계정의 액세스가 나열됩니다. [[ui:accessManage]] 버튼은 해당 계정의 창을 엽니다. [[ui:disableUser]] 버튼은 계정을 차단합니다. 계정의 세션이 즉시 종료되고, [[ui:enableUser]] 버튼을 선택할 때까지 개인용 토큰이 작동하지 않습니다. 다른 사람의 비밀번호를 새로 설정하려면 같은 창에 새 비밀번호를 입력하고 [[ui:resetPassword]] 버튼을 선택하세요. 이렇게 하면 해당 계정의 세션이 종료되고 모든 개인용 토큰이 폐기됩니다.
 
 API에서는 관리자 세션 또는 복구 키로 `createUser`, `updateUser`, `listUsers` 작업을 호출합니다.
 
@@ -73,11 +76,11 @@ await client.administration.users.create('anna', 'a long password here', false);
 
 콘솔에서 [[ui:administration]] 섹션을 여세요.
 
-1. [[ui:createGroup]] 항목을 펼치고 [[ui:accessGroup]] 이름(문자, 숫자, `.`, `_`, `-`로 이루어진 2~64자)을 입력한 다음 [[ui:createGroup]] 버튼을 선택하세요.
-2. [[ui:manageMembers]] 항목을 펼치고 그룹과 계정을 선택한 다음 [[ui:addMember]] 버튼을 선택하세요. [[ui:removeMember]] 버튼은 계정을 그룹에서 제거합니다.
-3. [[ui:manageGrants]] 항목을 펼치고 그룹을 선택하세요. [[ui:repository]] 필드에 리포지토리 이름을 입력하고 [[ui:access]] 수준을 선택한 다음 [[ui:saveGrant]] 버튼을 선택하세요. [[ui:removeGrant]] 버튼은 액세스를 제거합니다.
+1. [[ui:accessGroups]] 영역에서 [[ui:createGroup]] 버튼을 선택하고 [[ui:accessGroup]] 이름(문자, 숫자, `.`, `_`, `-`로 이루어진 2~64자)을 입력한 다음 [[ui:createGroup]] 버튼을 선택하세요. 그룹 창이 열립니다.
+2. [[ui:grants]] 영역의 [[ui:repository]] 필드에 리포지토리 이름을 입력하고 [[ui:access]] 수준을 선택한 다음 [[ui:saveGrant]] 버튼을 선택하세요. [[ui:removeGrant]] 버튼은 액세스를 제거합니다.
+3. [[ui:members]] 영역에서 그룹에 넣을 각 계정의 스위치를 켜세요. 스위치를 끄면 계정이 그룹에서 제거됩니다.
 
-양식 아래의 표에는 모든 그룹의 [[ui:members]] 정보와 [[ui:grants]] 정보가 표시됩니다. 구성원이나 부여된 권한을 제거하면 해당 계정의 다음 요청부터 적용됩니다. 파일은 그대로 남습니다.
+[[ui:accessGroups]] 표에는 모든 그룹의 구성원과 액세스가 표시되며, [[ui:accessManage]] 버튼을 선택하면 그룹 창이 다시 열립니다. 계정 창에도 계정이 속할 그룹을 정하는 같은 스위치가 있습니다. 구성원이나 액세스를 제거하면 해당 계정의 다음 요청부터 적용됩니다. 파일은 그대로 남습니다.
 
 설치 하나에는 그룹을 최대 100개, 구성원 관계를 총 10 000개, 부여된 권한을 총 10 000개까지 둘 수 있습니다.
 
@@ -135,9 +138,9 @@ await client.administration.groups.setGrant(groupId, 'builds', 'write');
 
 ## 비밀번호와 세션 {#passwords}
 
-[[ui:connection]] 카드에서 [[ui:accountName]] 필드와 [[ui:password]] 필드로 로그인하세요. 세션은 12시간 동안 유지됩니다. [[ui:disconnect]] 버튼은 세션을 종료합니다.
+[[ui:accountName]] 필드와 [[ui:password]] 필드로 로그인하세요. 세션은 12시간 동안 유지됩니다. 사이드바 맨 아래에 있는 내 사용자 이름을 선택하면 메뉴가 열리며, 이 메뉴의 [[ui:signOut]] 버튼은 세션을 종료합니다.
 
-내 비밀번호를 변경하려면 같은 카드의 [[ui:changeOwnPassword]] 항목을 사용하세요. [[ui:currentPassword]] 필드와 [[ui:newPassword]] 필드에 값을 입력합니다. 모든 세션과 개인용 토큰이 종료되므로, 다시 로그인하고 새 토큰을 만들어야 합니다. 관리자는 이전 비밀번호를 몰라도 다른 계정의 비밀번호를 재설정할 수 있습니다.
+내 비밀번호를 변경하려면 같은 메뉴에서 [[ui:accountOpen]] 항목을 선택하고 [[ui:changeOwnPassword]] 항목을 사용하세요. [[ui:currentPassword]] 필드와 [[ui:newPassword]] 필드에 값을 입력합니다. 모든 세션과 개인용 토큰이 종료되므로, 다시 로그인하고 새 토큰을 만들어야 합니다. 관리자는 이전 비밀번호를 몰라도 다른 계정의 비밀번호를 재설정할 수 있습니다.
 
 서버는 비밀번호 추측 시도를 늦춥니다.
 
@@ -160,12 +163,12 @@ curl -X POST "$ARKVORY/api/v1/auth/login" \
 토큰은 비밀번호 세션에서만 만들 수 있습니다. 토큰으로 다른 토큰을 만들 수 없으며 관리자 권한도 없습니다.
 
 1. 비밀번호로 로그인하세요.
-2. [[ui:connection]] 카드에서 [[ui:personalAccessTokens]] 항목을 펼치세요.
+2. 계정 메뉴에서 [[ui:accountOpen]] 항목을 선택하고 [[ui:personalAccessTokens]] 영역을 찾으세요.
 3. [[ui:tokenName]] 필드에 이름을 입력하세요. [[ui:tokenExpiry]] 목록에서 [[ui:tokenDays30]], [[ui:tokenDays90]], [[ui:tokenDays365]] 중 하나를 선택하세요.
 4. [[ui:tokenScope]] 목록에서 [[ui:tokenScopeRead]] 옵션 또는 [[ui:tokenScopeReadWrite]] 옵션을 선택하세요. 읽기 토큰은 모든 변경을 `403 read_only_token`으로 거부합니다.
 5. [[ui:generateToken]] 버튼을 선택한 다음 [[ui:copyToken]] 버튼을 선택하세요. 토큰은 한 번만 표시됩니다. 토큰은 `pat_`로 시작합니다.
 
-표의 [[ui:tokenPrefix]], [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]], [[ui:tokenStatus]] 열에 각 토큰의 정보가 표시됩니다. 상태는 [[ui:tokenActive]], [[ui:tokenExpired]], [[ui:tokenRevokedState]] 중 하나입니다. 토큰을 중지하려면 [[ui:revokeToken]] 버튼을 선택하고 [[ui:tokenRevokeConfirmSubmit]] 버튼으로 확인하세요. 해당 토큰을 사용하는 클라이언트는 즉시 액세스를 잃습니다.
+표에는 각 토큰의 이름과 처음 몇 글자가 표시되고, [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]], [[ui:tokenStatus]] 정보도 함께 표시됩니다. 상태는 [[ui:tokenActive]], [[ui:tokenExpired]], [[ui:tokenRevokedState]] 중 하나입니다. 토큰을 중지하려면 [[ui:revokeToken]] 버튼을 선택하고 [[ui:tokenRevokeConfirmSubmit]] 버튼으로 확인하세요. 해당 토큰을 사용하는 클라이언트는 즉시 액세스를 잃습니다.
 
 계정 하나에 활성 토큰을 50개까지 둘 수 있습니다. 관리자는 `listAccountTokens`와 `revokeAccountToken`으로 모든 계정의 토큰을 나열하고 폐기할 수 있습니다.
 
@@ -193,16 +196,16 @@ API의 기본 범위는 `read-write`입니다. 콘솔에서는 [[ui:tokenScopeRe
 
 서비스 액세스는 복구 키 또는 소유자가 권한을 위임한 운영자 키로 관리합니다. 콘솔에서는 다음과 같이 합니다.
 
-1. 로그인되어 있다면 [[ui:disconnect]] 버튼을 선택하세요. 그런 다음 [[ui:keySignIn]] 항목을 열고 복구 키를 [[ui:serviceKey]] 필드에 붙여 넣은 다음 [[ui:connect]] 버튼을 선택하세요.
+1. 로그인되어 있다면 [[ui:signOut]] 버튼을 선택하세요. 그런 다음 [[ui:keySignIn]] 항목을 열고 복구 키를 [[ui:serviceKey]] 필드에 붙여 넣은 다음 [[ui:connect]] 버튼을 선택하세요.
 2. [[ui:services]] 섹션을 여세요. 이 섹션은 복구 키와 운영자 키로 연결했을 때만 표시됩니다.
 
 ### 계정과 정책 만들기 {#service-policy}
 
-1. [[ui:services]] 섹션에서 [[ui:serviceCreate]] 항목을 펼치세요.
+1. [[ui:services]] 섹션에서 [[ui:serviceCreate]] 버튼을 선택하세요.
 2. [[ui:serviceName]] 필드에 이름(문자, 숫자, `.`, `_`, `-`로 이루어진 3~64자)을 입력하세요.
-3. [[ui:servicePolicy]] 항목에서 [[ui:bindingAdd]] 버튼을 선택하고 [[ui:repository]] 필드에 리포지토리 이름을 입력하세요.
+3. [[ui:repository]] 필드를 확인하세요. 양식은 현재 리포지토리를 제안합니다. 다른 리포지토리를 추가하려면 [[ui:bindingAdd]] 버튼을 선택하세요.
 4. 권한을 채우세요. [[ui:bindingRead]] 버튼과 [[ui:bindingPublish]] 버튼은 일반적인 권한 집합을 채우고, [[ui:bindingNone]] 버튼은 권한을 지우며, [[ui:bindingPermissions]] 항목에는 모든 작업이 나열됩니다. 리포지토리를 제거하려면 [[ui:bindingRemove]] 버튼을 선택하세요.
-5. [[ui:serviceCreate]] 버튼을 선택하세요.
+5. [[ui:serviceCreate]] 버튼을 선택하세요. 새 계정이 열리고 첫 번째 키를 만드는 양식이 표시됩니다.
 
 프리셋은 두 가지입니다.
 
@@ -217,9 +220,9 @@ API의 기본 범위는 `read-write`입니다. 콘솔에서는 [[ui:tokenScopeRe
 
 ### 키 발급, 저장, 활성화 {#service-key-issue}
 
-1. 계정을 열고 [[ui:serviceKeys]] 항목을 여세요.
-2. [[ui:keyIssue]] 항목을 펼치세요. [[ui:keyName]] 필드에 이름을 입력하세요. [[ui:keyExpiry]] 필드에 만료 시각을 설정하거나, 비워 두면 90일이 적용됩니다. 가장 긴 만료 기간은 365일입니다.
-3. 키에 계정보다 적은 권한이 필요하면 권한을 좁히세요. [[ui:keyIssue]] 버튼을 선택하세요.
+1. 새 계정은 이미 열려 있습니다. 다른 계정을 열려면 해당 계정의 행에서 [[ui:accessManage]] 버튼을 선택하세요.
+2. 키 양식의 [[ui:keyName]] 필드에 이름을 입력하세요. [[ui:keyExpiry]] 필드에 만료 시각을 설정하거나, 비워 두면 90일이 적용됩니다. 가장 긴 만료 기간은 365일입니다.
+3. 키에 계정보다 적은 권한이 필요하면 [[ui:keyRights]] 범위를 좁히세요. [[ui:keyIssue]] 버튼을 선택하세요.
 4. [[ui:keySecret]] 창에 시크릿이 한 번만 표시됩니다. [[ui:keyCopy]] 버튼을 선택하고 CI의 시크릿 저장소에 보관하세요. 시크릿은 `arkvory_`로 시작합니다.
 5. [[ui:keySaved]] 확인란을 선택한 다음 [[ui:keyActivate]] 버튼을 선택하세요.
 
@@ -324,10 +327,10 @@ const page = await client.administration.security.audit({ limit: 20 });
 
 1. 서버에서 키를 읽으세요. 설치 디렉터리의 `config/bootstrap-token.txt`입니다. 서버 관리자만 읽을 수 있습니다.
 2. 콘솔에서 [[ui:keySignIn]] 항목을 열고 키를 [[ui:serviceKey]] 필드에 붙여 넣은 다음 [[ui:connect]] 버튼을 선택하세요.
-3. [[ui:administration]] 섹션을 여세요. [[ui:resetPassword]] 항목을 펼치고 계정을 선택한 다음 [[ui:newPassword]] 필드에 비밀번호를 입력하고 [[ui:resetPassword]] 버튼을 선택하세요. 계정이 비활성화되어 있으면 [[ui:enableUser]] 버튼을 선택하세요.
+3. [[ui:administration]] 섹션을 여세요. 계정의 행에서 [[ui:accessManage]] 버튼을 선택하고 [[ui:newPassword]] 필드에 비밀번호를 입력한 다음 [[ui:resetPassword]] 버튼을 선택하세요. 계정이 비활성화되어 있으면 [[ui:enableUser]] 버튼을 선택하세요.
 4. 새 비밀번호로 로그인하세요.
 
-[[ui:createUser]] 버튼으로 새 관리자를 만들고 [[ui:administrator]] 확인란을 선택할 수도 있습니다.
+[[ui:createUser]] 버튼으로 새 관리자를 만들 수도 있습니다. [[ui:access]] 항목에서 관리자 권한을 선택하세요.
 
 [[ui:welcomeOwner]] 양식은 설치에 계정이 하나도 없는 동안에만 작동합니다. 그 이후에는 복구 키를 처음부터 다시 시작하는 데 쓰지 말고 계정을 복구하는 데 사용하세요.
 

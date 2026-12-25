@@ -15,8 +15,8 @@ const html = await readFile('apps/web/index.html', 'utf8');
 function present(selector) {
   const id = /^#([\w-]+)/.exec(selector);
   if (id) return html.includes(`id="${id[1]}"`);
-  const nav = /^\[data-nav="([\w-]+)"\]$/.exec(selector);
-  if (nav) return html.includes(`data-nav="${nav[1]}"`);
+  const nav = /^\[(data-nav|data-section)="([\w-]+)"\]$/.exec(selector);
+  if (nav) return html.includes(`${nav[1]}="${nav[2]}"`);
   const cls = /^\.([\w-]+)/.exec(selector);
   if (cls) return new RegExp(`class="[^"]*\\b${cls[1]}\\b`).test(html);
   return false;
@@ -53,8 +53,9 @@ test('every step points at a part the console has and says it in English and Rus
         assert.equal(typeof ru[key], 'string', `${id}: no Russian ${key}`);
       }
     }
-  // The first run ends at the button that brings a tour back.
-  assert.equal(TOURS.console.at(-1)?.target, '#tour-start');
+  // The first run ends at the account, whose menu holds the button that brings a tour back.
+  assert.equal(TOURS.console.at(-1)?.target, '#account-open');
+  assert.match(html, /id="account-menu"[\s\S]*id="tour-start"/);
 });
 
 test('tours are kept under the brand key `tours` and the console’s own list of finished ones', () => {

@@ -2,7 +2,7 @@ import { requestCurrent } from './management-task.js';
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { ApiKeyResponse, ServiceAccountResponse } from '@proanima/arkvory-contracts';
 import { BindingsEditor } from './bindings-editor.js';
-import { command, disclosure, field, node, submit } from './management-dom.js';
+import { command, disclosure, field, helpText, node, submit } from './management-dom.js';
 import { dateMessage, message } from './i18n.js';
 import type { ManagementTask } from './management-task.js';
 import type { ManagementDialogs } from './management-dialogs.js';
@@ -15,11 +15,15 @@ export class ServiceKeys {
   private readonly list = node('div', undefined, 'management-card-grid');
   private readonly form = node('form', undefined, 'management-stack');
   private readonly issue = disclosure('keyIssue');
+  private readonly narrow = disclosure('keyRights');
   private readonly name = field('service-key-name', 'keyName');
   private readonly expiry = field('service-key-expiry', 'keyExpiry', 'datetime-local');
   private readonly bindings = new BindingsEditor(64, () => this.allowedBindings());
   private readonly next = command('managementMore', () => {
     this.task.run((signal) => this.load(signal, this.cursor ?? undefined));
+  });
+  private readonly cancel = command('keyNew', () => {
+    this.resetIssue();
   });
   private readonly delegation: ServiceDelegations;
   private readonly rotation = node('p', 'keyRotationHint', 'hint');
@@ -37,37 +41,30 @@ export class ServiceKeys {
     this.name.input.required = true;
     this.name.input.pattern = '[a-zA-Z0-9_.-]{3,64}';
     this.form.id = 'service-key-form';
+    // A key gets every right of its account; fewer rights are a choice for the few who need it.
+    this.narrow.append(this.bindings.root);
+    const issueActions = node('div', undefined, 'management-actions');
+    issueActions.append(
+      submit('keyIssue'),
+      this.cancel,
+      helpText('keyRetryHint', 'keyRetryHelpLabel'),
+    );
     this.form.append(
+      this.rotation,
       this.name.label,
       this.expiry.label,
       node('p', 'keyExpiryHint', 'hint'),
-      this.bindings.root,
-      this.rotation,
-      node('p', 'keyRetryHint', 'hint'),
-      submit('keyIssue'),
-      command('keyNew', () => {
-        this.resetIssue();
-      }),
+      this.narrow,
+      issueActions,
     );
     this.form.onsubmit = (event) => {
       event.preventDefault();
       this.submit();
     };
     this.issue.append(this.form);
-    const actions = node('div', undefined, 'management-actions');
-    actions.append(
-      command('managementReload', () => {
-        this.task.run((signal) => this.load(signal));
-      }),
-      this.next,
-    );
-    this.root.append(
-      node('h3', 'serviceKeys'),
-      actions,
-      this.list,
-      this.issue,
-      this.delegation.root,
-    );
+    const heading = node('div', undefined, 'service-toolbar');
+    heading.append(node('h3', 'serviceKeys'), this.next);
+    this.root.append(heading, this.list, this.issue, this.delegation.root);
     this.root.hidden = true;
   }
   clear() {
@@ -90,12 +87,19 @@ export class ServiceKeys {
     this.resetIssue();
     if (!this.root.hidden) await this.load(signal);
   }
+  /** The first key of a new account: only the button is left to press. */
+  start(name: string) {
+    if (this.issue.hidden) return;
+    this.issue.open = true;
+    this.name.input.value = name;
+    this.task.continueAt(this.name.input);
+  }
   private async load(signal: AbortSignal, after?: string) {
     if (!this.account || !this.authority.allows(this.account.id, 'credential.read')) return;
     const result = await this.client.serviceKeys(this.account.id, after, signal);
     if (!requestCurrent(signal)) return;
     this.cursor = result.next;
-    this.next.disabled = !result.next;
+    this.next.hidden = !result.next;
     this.list.replaceChildren();
     for (const key of result.items) this.list.append(this.row(key));
     if (!result.items.length) this.list.append(node('p', 'managementEmpty', 'hint'));
@@ -105,6 +109,7 @@ export class ServiceKeys {
     row.dataset['keyId'] = key.id;
     const title = node('h4');
     title.textContent = key.name;
+    const heading = node('div', undefined, 'key-heading');
     const expired =
       Date.parse(key.expiresAt) <= Date.now() ||
       (key.state === 'pending' && Date.parse(key.activationExpiresAt) <= Date.now());
@@ -117,7 +122,10 @@ export class ServiceKeys {
           : key.state === 'active'
             ? 'keyActive'
             : 'keyPending',
+      'badge',
     );
+    if (!expired && key.state === 'active') state.dataset['tone'] = 'success';
+    heading.append(title, state);
     const time = node('time');
     dateMessage(time, key.expiresAt);
     const details = disclosure('keyDetails'),
@@ -170,7 +178,7 @@ export class ServiceKeys {
       );
     const expiry = node('p', undefined, 'hint');
     expiry.append(node('span', 'keyExpires'), document.createTextNode(' · '), time);
-    row.append(title, state, expiry, details, actions);
+    row.append(heading, expiry, actions, details);
     return row;
   }
   private rotate(key: ApiKeyResponse) {
@@ -180,7 +188,10 @@ export class ServiceKeys {
     this.name.input.value = `${key.name.slice(0, 59)}-next`;
     this.expiry.input.value = '';
     this.rotation.hidden = false;
+    this.cancel.hidden = false;
     this.issue.open = true;
+    // The replacement may do less than its key: the rights are shown for a look.
+    this.narrow.open = true;
     message(this.issue.querySelector('summary') ?? this.rotation, 'keyRotate');
     this.name.input.focus();
   }
@@ -206,6 +217,7 @@ export class ServiceKeys {
     this.request = undefined;
     this.form.reset();
     this.rotation.hidden = true;
+    this.cancel.hidden = true;
     message(this.issue.querySelector('summary') ?? this.rotation, 'keyIssue');
     this.bindings.set(this.account?.bindings ?? []);
   }
@@ -231,6 +243,7 @@ export class ServiceKeys {
       this.form.reset();
       this.issue.open = false;
       this.rotation.hidden = true;
+      this.cancel.hidden = true;
       message(this.issue.querySelector('summary') ?? this.rotation, 'keyIssue');
       this.bindings.set(this.account.bindings);
       if (result.secret)

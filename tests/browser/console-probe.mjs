@@ -224,7 +224,11 @@ export async function signIn(console_, secret) {
 }
 /** A click wherever the element is: what is on screen is the matter of the other scenarios. */
 export const press = (locator) => locator.evaluate((node) => node.click());
-export const view = (name) => (page) => press(page.locator(`[data-nav=${name}]`));
+/** Opens a page; that of a file has no entry in the menu, only an address. */
+export const view = (name) => (page) =>
+  name === 'metadata'
+    ? page.evaluate(() => (location.hash = '#/metadata'))
+    : press(page.locator(`[data-nav=${name}]`));
 export const openRow = (name) => (page) =>
   press(
     page
@@ -243,11 +247,10 @@ export async function assertCleared(page, message) {
       moreOff: at('more').disabled,
       done: at('more').parentElement.dataset.done,
       emptyHidden: at('catalog-empty').hidden,
-      texts: ['empty-title', 'empty-description'].map((id) => at(id).dataset.i18n),
       name: [at('selected-name').textContent, at('selected-name').hidden],
       fields: ['selected', 'labels', 'collections', 'metadata'].map((id) => at(id).value),
       editor: [at('editor').hidden, at('editor-empty').hidden],
-      connected: !at('connection-repository').hidden,
+      storage: [at('storage-fields').disabled, at('mirror-state').hidden],
     };
   });
   assert.deepEqual(
@@ -258,12 +261,11 @@ export async function assertCleared(page, message) {
       searchOff: false,
       moreOff: true,
       done: 'true',
-      emptyHidden: false,
-      texts: ['emptyTitle', 'emptyDescription'],
+      emptyHidden: true, // nothing is known yet, so nothing is said to be missing
       name: ['', true],
       fields: ['', '', '', '{}'],
       editor: [true, false],
-      connected: false,
+      storage: [true, true],
     },
     message,
   );

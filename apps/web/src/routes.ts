@@ -18,6 +18,7 @@ export const views = [
   'metadata',
   'onboarding',
   'help',
+  'account',
   'settings',
 ] as const;
 export type View = (typeof views)[number];

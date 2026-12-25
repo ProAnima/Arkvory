@@ -3,7 +3,7 @@ import { feedback } from './feedback.js';
 import type { MessageKey } from './messages.js';
 import { formatRoute, parseRoute, sameRoute } from './routes.js';
 import type { Route, View } from './routes.js';
-import { openView, showView } from './shell.js';
+import { currentNavigation, openView, showView } from './shell.js';
 
 // Screens whose navigation entry appears only for credentials with the matching permission.
 const restricted: Partial<Record<View, string>> = {
@@ -27,7 +27,10 @@ export interface DeepLinkContext {
   connected: () => boolean;
   isOpen: (repository: string, id: string) => boolean;
   open: (repository: string, id: string) => Promise<void>;
-  reconnect: (repository: string) => void;
+  /** Makes another repository the chosen one; throws while a transfer holds the current one. */
+  choose: (repository: string) => void;
+  /** Reads the list of the chosen repository. */
+  list: () => Promise<void>;
 }
 
 /**
@@ -51,11 +54,18 @@ export function installDeepLinks(ctx: DeepLinkContext) {
       return;
     }
     ctx.run(async () => {
+      const moved = repository !== ctx.repository.value;
+      if (moved) ctx.choose(repository);
       try {
         await ctx.open(repository, id);
       } catch {
-        if (sameRoute(parseRoute(location.hash), { kind: 'artifact', repository, id }))
-          fallback('routeArtifactMissing');
+        if (!sameRoute(parseRoute(location.hash), { kind: 'artifact', repository, id })) return;
+        showView('catalog', { history: 'replace' });
+        // The other repository has no list yet. It says what it found, so the reason comes last.
+        const navigation = currentNavigation();
+        if (moved) await ctx.list().catch(() => undefined);
+        if (navigation === currentNavigation())
+          feedback(ctx.output, 'routeArtifactMissing', {}, 'error');
       }
     });
   };
@@ -77,11 +87,10 @@ export function installDeepLinks(ctx: DeepLinkContext) {
       return;
     }
     if (route.kind === 'view') {
-      if (available(route.view)) openView(route.view, 'keep');
+      // The page of the open file takes the address of that file: it can be shared and reloaded.
+      if (available(route.view))
+        openView(route.view, route.view === 'metadata' ? 'replace' : 'keep');
       else fallback('routeUnavailable');
-    } else if (route.repository !== ctx.repository.value) {
-      pending = route;
-      ctx.reconnect(route.repository);
     } else artifact(route.repository, route.id);
   };
   window.addEventListener('hashchange', () => {

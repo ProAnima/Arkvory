@@ -256,8 +256,8 @@
     "text": "リポジトリ"
   },
   "services": {
-    "en": "Service access",
-    "text": "サービスアクセス"
+    "en": "Service keys",
+    "text": "サービスキー"
   },
   "managementReload": {
     "en": "Reload",
@@ -351,6 +351,18 @@
     "en": "Access is limited to assigned accounts and actions.",
     "text": "アクセスは、割り当てられたアカウントと操作に限定されています。"
   },
+  "serviceBack": {
+    "en": "All accounts",
+    "text": "すべてのアカウント"
+  },
+  "keyRights": {
+    "en": "Rights of the key",
+    "text": "キーの権限"
+  },
+  "keyRetryHelpLabel": {
+    "en": "If the network fails",
+    "text": "ネットワークが切れた場合"
+  },
   "bindingAdd": {
     "en": "Add repository",
     "text": "リポジトリを追加"
@@ -360,12 +372,12 @@
     "text": "個別の権限"
   },
   "bindingRead": {
-    "en": "Read preset",
-    "text": "読み取りプリセット"
+    "en": "Read",
+    "text": "読み取り"
   },
   "bindingPublish": {
-    "en": "Publish preset",
-    "text": "公開プリセット"
+    "en": "Read and publish",
+    "text": "読み取りと公開"
   },
   "bindingNone": {
     "en": "Clear permissions",
@@ -380,8 +392,8 @@
     "text": "リポジトリIDは重複しないように指定し、各リポジトリに少なくとも1つの権限を選択してください。"
   },
   "keyNew": {
-    "en": "New key / cancel rotation",
-    "text": "新しいキー / ローテーションをキャンセル"
+    "en": "Cancel rotation",
+    "text": "ローテーションをキャンセル"
   },
   "keyIssue": {
     "en": "Issue key",
@@ -664,8 +676,8 @@
     "text": "APIとCLI"
   },
   "welcomeAccess": {
-    "en": "01 · Sign in",
-    "text": "01 · サインイン"
+    "en": "Sign in",
+    "text": "サインイン"
   },
   "welcomeAccessBody": {
     "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
@@ -700,8 +712,8 @@
     "text": "所有者を作成し、サインインしました。回復キーはオフラインで保管してください。"
   },
   "welcomePublish": {
-    "en": "02 · Publish a file",
-    "text": "02 · ファイルを公開"
+    "en": "Publish a file",
+    "text": "ファイルを公開"
   },
   "welcomePublishBody": {
     "en": "Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.",
@@ -712,16 +724,16 @@
     "text": "アップロードを開く"
   },
   "welcomeConnect": {
-    "en": "03 · Connect your tools",
-    "text": "03 · ツールを接続"
+    "en": "Connect your tools",
+    "text": "ツールを接続"
   },
   "welcomeConnectBody": {
     "en": "Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.",
     "text": "連携ごとに専用のサービスアカウントを用意し、必要なリポジトリ操作だけを許可してください。自分が利用できる操作はAPIカタログで確認できます。"
   },
   "welcomeOperate": {
-    "en": "04 · Prepare production",
-    "text": "04 · 本番運用の準備"
+    "en": "Prepare production",
+    "text": "本番運用の準備"
   },
   "welcomeOperateBody": {
     "en": "Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.",
@@ -815,33 +827,17 @@
     "en": "No file selected",
     "text": "ファイルが選択されていません"
   },
-  "navLibrary": {
-    "en": "Library",
-    "text": "ライブラリ"
+  "filesSelected": {
+    "en": "Files chosen: {count}",
+    "text": "選択したファイル数: {count}"
   },
   "navTransfers": {
     "en": "Transfers",
     "text": "転送"
   },
-  "navResources": {
-    "en": "Resources",
-    "text": "リソース"
-  },
   "navStart": {
     "en": "Getting started",
     "text": "はじめに"
-  },
-  "keyHelpLabel": {
-    "en": "About service keys",
-    "text": "サービスキーについて"
-  },
-  "catalogHelpLabel": {
-    "en": "About artifacts",
-    "text": "アーティファクトについて"
-  },
-  "packageHelpLabel": {
-    "en": "About package filters",
-    "text": "パッケージフィルターについて"
   },
   "labelHelpLabel": {
     "en": "About build labels",
@@ -851,10 +847,6 @@
     "en": "About metadata",
     "text": "メタデータについて"
   },
-  "assetHelpLabel": {
-    "en": "About file links and versions",
-    "text": "ファイルリンクとバージョンについて"
-  },
   "attachmentHelpLabel": {
     "en": "About build attachments",
     "text": "ビルドの添付ファイルについて"
@@ -862,10 +854,6 @@
   "historyHelpLabel": {
     "en": "About file history",
     "text": "ファイル履歴について"
-  },
-  "adminHelpLabel": {
-    "en": "About access management",
-    "text": "アクセス管理について"
   },
   "cleanupTitle": {
     "en": "Physical cleanup",
@@ -939,10 +927,6 @@
     "en": "Arkvory {version} is available",
     "text": "Arkvory {version}を利用できます"
   },
-  "updateOpen": {
-    "en": "View update",
-    "text": "更新を表示"
-  },
   "updateCurrent": {
     "en": "Installed version",
     "text": "インストール済みのバージョン"
@@ -976,8 +960,8 @@
     "text": "メンテナンス時間帯（UTC）"
   },
   "updateSave": {
-    "en": "Save settings",
-    "text": "設定を保存"
+    "en": "Save",
+    "text": "保存"
   },
   "updateHub": {
     "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
@@ -996,8 +980,12 @@
     "text": "ホストのアップデーターからの報告が途絶えています。サーバー上のスケジューラーとインストールロックを確認してください。"
   },
   "updateIdle": {
-    "en": "Updater is ready",
-    "text": "アップデーターは準備完了です"
+    "en": "The latest version is installed",
+    "text": "最新バージョンがインストールされています"
+  },
+  "updateNotChecked": {
+    "en": "Updates have not been checked yet",
+    "text": "更新はまだ確認されていません"
   },
   "updateChecking": {
     "en": "Checking stable releases…",
@@ -1198,6 +1186,10 @@
   "backupWarningHelpLabel": {
     "en": "What to do",
     "text": "対処方法"
+  },
+  "backupScheduleOn": {
+    "en": "Turn on",
+    "text": "オンにする"
   },
   "backupWarningVaultNotConfigured": {
     "en": "Backup storage is not configured for the agent",
@@ -1443,10 +1435,6 @@
     "en": "Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.",
     "text": "ジョブはサーバー上のバックアップエージェントで1つずつ実行されます。このページを閉じても停止しません。各バックアップの後には、構造チェックと保持処理が行われます。"
   },
-  "backupJobsHelpLabel": {
-    "en": "About jobs",
-    "text": "ジョブについて"
-  },
   "backupJobsEmpty": {
     "en": "No backup jobs yet.",
     "text": "バックアップジョブはまだありません。"
@@ -1555,10 +1543,6 @@
     "en": "One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.",
     "text": "明示的に指定したタイムゾーンの、選択したローカル時刻に1日1回バックアップを作成します。時刻の切り替え（夏時間など）で存在しない時刻になる場合は、切り替えの時点で実行されます。停止していた期間の後は、実行できなかった分を1回だけ取り戻します。プランをオンにしても、すぐにバックアップが始まるわけではありません。"
   },
-  "backupPlanHelpLabel": {
-    "en": "About the plan",
-    "text": "プランについて"
-  },
   "backupEnabled": {
     "en": "Back up daily on schedule",
     "text": "スケジュールに従って毎日バックアップする"
@@ -1642,10 +1626,6 @@
   "copyFailed": {
     "en": "The browser did not allow copying. Select the value and copy it manually.",
     "text": "ブラウザーでコピーが許可されませんでした。値を選択して手動でコピーしてください。"
-  },
-  "promotionTitle": {
-    "en": "Promotion",
-    "text": "プロモーション"
   },
   "promotionHint": {
     "en": "Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.",
@@ -2275,13 +2255,9 @@
     "en": "Language: {value}",
     "text": "言語：{value}"
   },
-  "repositoryHint": {
-    "en": "After sign-in, the first repository available to you is selected.",
-    "text": "サインインすると、利用可能な最初のリポジトリが選択されます。"
-  },
   "keySignIn": {
-    "en": "Connect with a service or automation key",
-    "text": "サービスキーまたは自動化用のキーで接続"
+    "en": "Sign in with a service key",
+    "text": "サービスキーでサインイン"
   },
   "signInFailed": {
     "en": "Wrong username or password.",
@@ -2302,10 +2278,6 @@
   "idempotencyHint": {
     "en": "Prevents a retried upload from creating a second copy. It is sent as the Idempotency-Key of the request that creates the upload.",
     "text": "再試行したアップロードによって2つ目のコピーが作成されるのを防ぎます。アップロードを作成するリクエストのIdempotency-Keyとして送信されます。"
-  },
-  "idempotencyHelpLabel": {
-    "en": "About duplicate protection",
-    "text": "重複防止について"
   },
   "assetPathExample": {
     "en": "releases/current.upack",
@@ -2339,18 +2311,6 @@
     "en": "{group} / {name}",
     "text": "{group} / {name}"
   },
-  "repositoryHelpLabel": {
-    "en": "About repository selection",
-    "text": "リポジトリの選択について"
-  },
-  "metadataFilterHelpLabel": {
-    "en": "About exact metadata",
-    "text": "メタデータの完全一致について"
-  },
-  "resumeHelpLabel": {
-    "en": "About resuming",
-    "text": "再開について"
-  },
   "downloadHelpLabel": {
     "en": "About download recovery",
     "text": "ダウンロードの復旧について"
@@ -2358,10 +2318,6 @@
   "updatePolicyHelpLabel": {
     "en": "About update schedule",
     "text": "更新のスケジュールについて"
-  },
-  "uploadHelpLabel": {
-    "en": "About upload ID",
-    "text": "アップロードIDについて"
   },
   "repositoryModelHelpLabel": {
     "en": "About repositories",
@@ -2715,10 +2671,6 @@
     "en": "Add field",
     "text": "フィールドを追加"
   },
-  "metadataFilter": {
-    "en": "Exact metadata",
-    "text": "メタデータの完全一致"
-  },
   "metadataFilterHint": {
     "en": "Key and value match exactly, including case. An empty value matches an empty field.",
     "text": "キーと値は、大文字と小文字を区別して完全一致で比較されます。空の値は空のフィールドに一致します。"
@@ -2875,37 +2827,21 @@
     "en": "No downloads yet",
     "text": "ダウンロードはまだありません"
   },
-  "technicalDetails": {
-    "en": "File identifier",
-    "text": "ファイル識別子"
-  },
-  "manageMembers": {
-    "en": "Manage group members",
-    "text": "グループメンバーの管理"
-  },
-  "manageGrants": {
-    "en": "Manage repository access",
-    "text": "リポジトリアクセスの管理"
-  },
   "accountsHeading": {
     "en": "Accounts",
     "text": "アカウント"
-  },
-  "groupsHeading": {
-    "en": "Groups and permissions",
-    "text": "グループと権限"
   },
   "tableRegion": {
     "en": "Results table, scroll horizontally for more columns",
     "text": "結果の表。横にスクロールすると、ほかの列が表示されます"
   },
   "searchEmpty": {
-    "en": "This repository has no artifacts yet.",
-    "text": "このリポジトリにはまだアーティファクトがありません。"
+    "en": "This repository has no files. Upload the first one.",
+    "text": "このリポジトリにはファイルがありません。最初のファイルをアップロードしてください。"
   },
   "searchEmptyTitle": {
-    "en": "No artifacts",
-    "text": "アーティファクトなし"
+    "en": "Nothing here yet",
+    "text": "まだ何もありません"
   },
   "downloadCleanupFailed": {
     "en": "Saved. Temporary cleanup failed; use Remove finished to retry.",
@@ -3072,24 +3008,24 @@
     "text": "ワークスペースのナビゲーション"
   },
   "catalog": {
-    "en": "Artifacts",
-    "text": "アーティファクト"
+    "en": "All files",
+    "text": "すべてのファイル"
   },
   "packages": {
     "en": "Packages",
     "text": "パッケージ"
   },
   "administration": {
-    "en": "Users and access",
-    "text": "ユーザーとアクセス"
+    "en": "Users and groups",
+    "text": "ユーザーとグループ"
   },
   "upload": {
     "en": "Upload",
     "text": "アップロード"
   },
   "history": {
-    "en": "File history",
-    "text": "ファイル履歴"
+    "en": "History",
+    "text": "履歴"
   },
   "metadata": {
     "en": "Artifact details",
@@ -3115,10 +3051,6 @@
     "en": "Same as system",
     "text": "システムと同じ"
   },
-  "connection": {
-    "en": "Repository connection",
-    "text": "リポジトリへの接続"
-  },
   "repository": {
     "en": "Repository",
     "text": "リポジトリ"
@@ -3132,12 +3064,8 @@
     "text": "サービスキーまたは自動化用のキーを貼り付け"
   },
   "connect": {
-    "en": "Connect",
-    "text": "接続"
-  },
-  "disconnect": {
-    "en": "Disconnect",
-    "text": "切断"
+    "en": "Sign in with the key",
+    "text": "キーでサインイン"
   },
   "keyHint": {
     "en": "The key stays in this tab. It is never saved in browser storage.",
@@ -3155,10 +3083,6 @@
     "en": "Sign in",
     "text": "サインイン"
   },
-  "adminHint": {
-    "en": "Create accounts and grant repository access through groups.",
-    "text": "アカウントを作成し、グループを通じてリポジトリへのアクセス権を付与します。"
-  },
   "administrator": {
     "en": "Administrator",
     "text": "管理者"
@@ -3174,10 +3098,6 @@
   "createGroup": {
     "en": "Create group",
     "text": "グループを作成"
-  },
-  "addMember": {
-    "en": "Add to group",
-    "text": "グループに追加"
   },
   "removeMember": {
     "en": "Remove from group",
@@ -3196,8 +3116,8 @@
     "text": "読み取りと書き込み"
   },
   "saveGrant": {
-    "en": "Save access",
-    "text": "アクセス権を保存"
+    "en": "Give access",
+    "text": "アクセスを付与"
   },
   "removeGrant": {
     "en": "Remove access",
@@ -3259,10 +3179,6 @@
     "en": "Group and name are exact matches, ignoring letter case.",
     "text": "グループと名前は、大文字と小文字を区別せずに完全一致で検索されます。"
   },
-  "applyFilters": {
-    "en": "Apply the filters to see packages.",
-    "text": "パッケージを表示するには、フィルターを適用してください。"
-  },
   "apiAddressError": {
     "en": "The Arkvory API address is invalid. Contact the UI administrator.",
     "text": "ArkvoryのAPIアドレスが無効です。UIの管理者に問い合わせてください。"
@@ -3295,21 +3211,65 @@
     "en": "Access updated",
     "text": "アクセス権を更新しました"
   },
-  "userCreated": {
-    "en": "User created",
-    "text": "ユーザーを作成しました"
+  "pageLoading": {
+    "en": "Loading…",
+    "text": "読み込み中…"
   },
-  "groupCreated": {
-    "en": "Group created",
-    "text": "グループを作成しました"
+  "accessChoose": {
+    "en": "Choose access",
+    "text": "アクセスを選択"
+  },
+  "accessReadTo": {
+    "en": "{repository}: read only",
+    "text": "{repository}: 読み取りのみ"
+  },
+  "accessWriteTo": {
+    "en": "{repository}: read and write",
+    "text": "{repository}: 読み取りと書き込み"
+  },
+  "accessGroups": {
+    "en": "Groups",
+    "text": "グループ"
+  },
+  "accessOther": {
+    "en": "Other",
+    "text": "その他"
+  },
+  "accessAdministrator": {
+    "en": "Administrator: manages users and the server",
+    "text": "管理者: ユーザーとサーバーを管理"
+  },
+  "accessNone": {
+    "en": "No access yet",
+    "text": "まだアクセスなし"
+  },
+  "accessNobody": {
+    "en": "Nobody yet",
+    "text": "まだ誰もいません"
+  },
+  "accessManage": {
+    "en": "Manage",
+    "text": "管理"
+  },
+  "accessDone": {
+    "en": "Done",
+    "text": "完了"
+  },
+  "accessGroupHint": {
+    "en": "Access to files is given through groups, for administrators too. For a repository chosen here, a fitting group is used or created.",
+    "text": "ファイルへのアクセスは、管理者も含めてグループを通じて付与されます。ここで選んだリポジトリには、合うグループが使われるか新しく作られます。"
+  },
+  "userCreatedNoAccess": {
+    "en": "User {name} is created, but access was not given. Open “Manage” in the row and choose a group.",
+    "text": "ユーザー {name} は作成されましたが、アクセスは付与されていません。行の「管理」を開いてグループを選んでください。"
+  },
+  "userCreated": {
+    "en": "User {name} created",
+    "text": "ユーザー {name} を作成しました"
   },
   "signedIn": {
     "en": "Signed in as {name}",
     "text": "{name}としてサインインしました"
-  },
-  "accountStatus": {
-    "en": "Status",
-    "text": "状態"
   },
   "enabled": {
     "en": "Active",
@@ -3346,6 +3306,10 @@
   "resetPassword": {
     "en": "Reset password",
     "text": "パスワードをリセット"
+  },
+  "changePassword": {
+    "en": "Change password",
+    "text": "パスワードを変更"
   },
   "passwordChanged": {
     "en": "Password changed; active sessions revoked",
@@ -3431,10 +3395,6 @@
     "en": "Read and write",
     "text": "読み取りと書き込み"
   },
-  "tokenPrefix": {
-    "en": "Prefix",
-    "text": "プレフィックス"
-  },
   "tokenCreated": {
     "en": "Created",
     "text": "作成日時"
@@ -3487,13 +3447,9 @@
     "en": "Copy failed. The token is selected; copy it manually.",
     "text": "コピーに失敗しました。トークンが選択された状態なので、手動でコピーしてください。"
   },
-  "connected": {
-    "en": "Connected",
-    "text": "接続済み"
-  },
   "disconnected": {
-    "en": "Not connected",
-    "text": "未接続"
+    "en": "You are signed out.",
+    "text": "サインアウトしました。"
   },
   "uploadFile": {
     "en": "Upload file",
@@ -3535,41 +3491,25 @@
     "en": "{count} loaded",
     "text": "{count}件を読み込み済み"
   },
-  "emptyTitle": {
-    "en": "Not connected",
-    "text": "未接続"
-  },
-  "emptyDescription": {
-    "en": "Sign in with your username and password, or connect with a service key.",
-    "text": "ユーザー名とパスワードでサインインするか、サービスキーで接続してください。"
-  },
   "noResultsTitle": {
-    "en": "No matching artifacts",
-    "text": "一致するアーティファクトはありません"
+    "en": "Nothing found",
+    "text": "見つかりません"
   },
   "noResults": {
     "en": "Change your search or clear the filters.",
     "text": "検索条件を変更するか、フィルターをクリアしてください。"
   },
-  "catalogHint": {
-    "en": "Immutable content · Editable metadata",
-    "text": "不変のコンテンツ · 編集可能なメタデータ"
-  },
   "file": {
     "en": "Choose a file",
     "text": "ファイルを選択"
-  },
-  "chooseFile": {
-    "en": "File to upload",
-    "text": "アップロードするファイル"
   },
   "resumeTitle": {
     "en": "Resume an upload",
     "text": "アップロードを再開"
   },
   "resumeHint": {
-    "en": "Have an upload ID? Select the same file and enter the ID below.",
-    "text": "アップロードIDをお持ちですか？同じファイルを選択し、下にIDを入力してください。"
+    "en": "Have an upload ID? Enter it, then choose the same file: only the missing part is sent.",
+    "text": "アップロードIDをお持ちですか。入力してから同じファイルを選ぶと、足りない部分だけが送られます。"
   },
   "uploadId": {
     "en": "Upload ID",
@@ -3583,10 +3523,6 @@
     "en": "Generated automatically",
     "text": "自動生成"
   },
-  "startUpload": {
-    "en": "Upload / resume",
-    "text": "アップロード / 再開"
-  },
   "pause": {
     "en": "Pause",
     "text": "一時停止"
@@ -3594,10 +3530,6 @@
   "newUpload": {
     "en": "New upload",
     "text": "新しいアップロード"
-  },
-  "uploadHint": {
-    "en": "Keep your upload ID to resume after closing this tab.",
-    "text": "このタブを閉じた後でも再開できるよう、アップロードIDを控えておいてください。"
   },
   "transferTitle": {
     "en": "Transfer status",
@@ -3615,10 +3547,6 @@
     "en": "Uploading · {percent}%",
     "text": "アップロード中 · {percent}%"
   },
-  "published": {
-    "en": "File published · {id}",
-    "text": "ファイルを公開しました · {id}"
-  },
   "paused": {
     "en": "Transfer paused. You can resume it with the same file.",
     "text": "転送を一時停止しました。同じファイルで再開できます。"
@@ -3632,8 +3560,8 @@
     "text": "カタログまたは履歴でファイルを開いてください。"
   },
   "backCatalog": {
-    "en": "Back to artifacts",
-    "text": "アーティファクトに戻る"
+    "en": "Back to files",
+    "text": "ファイルに戻る"
   },
   "selected": {
     "en": "Artifact ID",
@@ -3842,10 +3770,6 @@
   "cancelled": {
     "en": "Operation cancelled.",
     "text": "操作をキャンセルしました。"
-  },
-  "publishedRefresh": {
-    "en": "File published, but the catalog could not refresh. Open Artifacts to refresh it.",
-    "text": "ファイルを公開しましたが、カタログを更新できませんでした。「アーティファクト」を開いて更新してください。"
   },
   "skip": {
     "en": "Skip to content",
@@ -5160,8 +5084,8 @@
     "text": "ガイドツアーを表示"
   },
   "settingsToursHint": {
-    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
-    "text": "主要な画面はそれぞれ一度だけツアーを表示します。上部バーの「ツアーを見る」でいつでも開けます。"
+    "en": "Each key screen shows its tour once; Take the tour in the account menu opens it at any time.",
+    "text": "主要な画面はそれぞれ一度だけツアーを表示します。アカウントメニューの「ツアーを見る」でいつでも開けます。"
   },
   "settingsToursSeen": {
     "en": "Finished tours",
@@ -5224,12 +5148,12 @@
     "text": "ツアーをもう一度表示"
   },
   "tourConsoleLibrary": {
-    "en": "Library",
-    "text": "ライブラリ"
+    "en": "Files",
+    "text": "ファイル"
   },
   "tourConsoleLibraryText": {
-    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
-    "text": "アーティファクト、UPack パッケージ、ファイル履歴、開いたアーティファクトの詳細です。"
+    "en": "Files and packages of the chosen repository, and the history of their versions.",
+    "text": "選んだリポジトリのファイルとパッケージ、そのバージョン履歴です。"
   },
   "tourConsoleTransfers": {
     "en": "Transfers",
@@ -5240,36 +5164,20 @@
     "text": "接続が切れても再開できるアップロードと、ダウンロードのキューです。"
   },
   "tourConsoleResources": {
-    "en": "Resources",
-    "text": "リソース"
+    "en": "Access",
+    "text": "アクセス"
   },
   "tourConsoleResourcesText": {
-    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
-    "text": "アクセス、リポジトリ、ミラー、サイト、アップデート、モジュール、バックアップです。権限のある方が対象です。"
+    "en": "Users, groups and service keys. Below it are the server and its sites, for those with the rights.",
+    "text": "ユーザー、グループ、サービスキーです。その下に、権限のある人向けのサーバーとサイトがあります。"
   },
   "tourConsoleConnection": {
-    "en": "Repository connection",
-    "text": "リポジトリへの接続"
+    "en": "Repository",
+    "text": "リポジトリ"
   },
   "tourConsoleConnectionText": {
-    "en": "The repository the screens work with and the state of the connection to the server.",
-    "text": "各画面が扱うリポジトリと、サーバーとの接続状態です。"
-  },
-  "tourConsoleFeedback": {
-    "en": "Feedback",
-    "text": "フィードバック"
-  },
-  "tourConsoleFeedbackText": {
-    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
-    "text": "問題やアイデアを ProAnima Studio にお送りください。フォームに表示される内容のみが送信されます。"
-  },
-  "tourConsoleLanguage": {
-    "en": "Language",
-    "text": "言語"
-  },
-  "tourConsoleLanguageText": {
-    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
-    "text": "コンソールの言語です。隣はライトまたはダークのテーマで、最初はどちらもシステムに従います。"
+    "en": "The repository whose files are on the screen. Choose another one here.",
+    "text": "画面に表示中のファイルがあるリポジトリです。ここで別のものを選べます。"
   },
   "tourConsoleSettings": {
     "en": "Settings",
@@ -5278,14 +5186,6 @@
   "tourConsoleSettingsText": {
     "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
     "text": "言語、テーマ、ツアー、ライセンス、プライバシー、この製品についてです。Ctrl+, でどの画面からでも開けます。"
-  },
-  "tourConsoleAgain": {
-    "en": "Tour of a screen",
-    "text": "画面のツアー"
-  },
-  "tourConsoleAgainText": {
-    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
-    "text": "このボタンは、今いる画面のツアーを表示します。ツアーは設定でオフにできます。"
   },
   "tourCatalogSearch": {
     "en": "Search",
@@ -5296,36 +5196,28 @@
     "text": "ファイル名またはメタデータの値で、それを持つアーティファクトを探せます。"
   },
   "tourCatalogLabel": {
-    "en": "Label",
-    "text": "ラベル"
+    "en": "Filters",
+    "text": "フィルター"
   },
   "tourCatalogLabelText": {
-    "en": "Keeps only the artifacts with the chosen label, such as release.",
-    "text": "release など、選んだラベルが付いたアーティファクトだけを表示します。"
-  },
-  "tourCatalogExact": {
-    "en": "Exact metadata",
-    "text": "メタデータの完全一致"
-  },
-  "tourCatalogExactText": {
-    "en": "Search by a key and its value when the whole value must match.",
-    "text": "値全体が一致する必要がある場合に、キーとその値で検索します。"
+    "en": "Keeps only files with a label, such as release, or with an exact metadata value.",
+    "text": "release などのラベル、または正確なメタデータ値を持つファイルだけを残します。"
   },
   "tourCatalogList": {
-    "en": "Artifacts",
-    "text": "アーティファクト"
+    "en": "All files",
+    "text": "すべてのファイル"
   },
   "tourCatalogListText": {
     "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
     "text": "各アーティファクトの名前、サイズ、日付、ラベルです。名前を選ぶと詳細が開きます。"
   },
   "tourCatalogActions": {
-    "en": "Open and download",
-    "text": "開くとダウンロード"
+    "en": "Download",
+    "text": "ダウンロード"
   },
   "tourCatalogActionsText": {
-    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
-    "text": "アーティファクトへのリンクと、ダウンロード画面のキューを通したダウンロードです。"
+    "en": "Puts the file into your download queue on the Downloads page.",
+    "text": "ファイルを「ダウンロード」ページのキューに入れます。"
   },
   "tourCatalogCount": {
     "en": "How many are shown",
@@ -5344,12 +5236,12 @@
     "text": "接続中のリポジトリへアップロードするための近道です。"
   },
   "tourPackagesGroup": {
-    "en": "Group",
-    "text": "グループ"
+    "en": "Filters and order",
+    "text": "フィルターと並び順"
   },
   "tourPackagesGroupText": {
-    "en": "Shows the UPack packages of one group.",
-    "text": "1つのグループの UPack パッケージを表示します。"
+    "en": "One group, the sorting and the grouping of the list. They apply as you choose.",
+    "text": "グループの指定、一覧の並べ替えとまとめ方です。選ぶとすぐに反映されます。"
   },
   "tourPackagesName": {
     "en": "Package name",
@@ -5358,22 +5250,6 @@
   "tourPackagesNameText": {
     "en": "Finds a package by its name.",
     "text": "名前でパッケージを探します。"
-  },
-  "tourPackagesSort": {
-    "en": "Order",
-    "text": "順序"
-  },
-  "tourPackagesSortText": {
-    "en": "Sorts by group, name or version, in either direction.",
-    "text": "グループ、名前、バージョンで、昇順でも降順でも並べ替えられます。"
-  },
-  "tourPackagesGroupBy": {
-    "en": "Grouping",
-    "text": "グループ化"
-  },
-  "tourPackagesGroupByText": {
-    "en": "Groups the list by package group or by package name.",
-    "text": "一覧をパッケージのグループまたはパッケージ名でまとめます。"
   },
   "tourPackagesList": {
     "en": "Packages",
@@ -5460,16 +5336,16 @@
     "text": "ファイル"
   },
   "tourUploadFileText": {
-    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
-    "text": "任意のサイズのファイルを選ぶかドロップします。ファイルは分割して送信され、メモリに丸ごと読み込まれることはありません。"
+    "en": "Drop a file or choose it: the upload starts at once.",
+    "text": "ファイルをドロップするか選択すると、すぐにアップロードが始まります。"
   },
   "tourUploadRepository": {
     "en": "Repository",
     "text": "リポジトリ"
   },
   "tourUploadRepositoryText": {
-    "en": "The file goes to the repository chosen in the connection.",
-    "text": "ファイルは、接続で選んだリポジトリに送られます。"
+    "en": "The file goes into the repository chosen here.",
+    "text": "ファイルは、ここで選んだリポジトリに送られます。"
   },
   "tourUploadResume": {
     "en": "Resume an upload",
@@ -5479,37 +5355,29 @@
     "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
     "text": "アップロードIDと同じファイルがあれば、中断したアップロードを止まった位置から続けられます。"
   },
-  "tourUploadStart": {
-    "en": "Upload",
-    "text": "アップロード"
-  },
-  "tourUploadStartText": {
-    "en": "Starts or resumes the transfer. The file is published once it is complete.",
-    "text": "転送を開始または再開します。ファイルは完全に受信されてから公開されます。"
-  },
   "tourUploadPause": {
     "en": "Pause",
     "text": "一時停止"
   },
   "tourUploadPauseText": {
-    "en": "Stops the transfer; Upload continues it.",
-    "text": "転送を止めます。「アップロード」で続行します。"
+    "en": "While a file uploads, Pause stops it and Continue resumes it.",
+    "text": "アップロード中は「一時停止」で止まり、「続ける」で再開します。"
   },
   "tourUploadNew": {
     "en": "New upload",
     "text": "新しいアップロード"
   },
   "tourUploadNewText": {
-    "en": "Clears the form for the next file.",
-    "text": "次のファイルのためにフォームをクリアします。"
+    "en": "After a file, New upload clears the page for the next one.",
+    "text": "ファイルの後は「新しいアップロード」で次のファイルのためにページをクリアします。"
   },
   "tourUploadState": {
     "en": "Transfer status",
     "text": "転送の状況"
   },
   "tourUploadStateText": {
-    "en": "Progress and the upload ID you need to resume after closing the tab.",
-    "text": "進行状況と、タブを閉じた後に再開するために必要なアップロードIDです。"
+    "en": "The progress appears here while a file uploads, with the upload ID you need to resume after closing the tab.",
+    "text": "アップロード中は、進行状況と、タブを閉じた後に再開するために必要なアップロードIDがここに表示されます。"
   },
   "tourDownloadsQueue": {
     "en": "Queue",
@@ -5564,32 +5432,40 @@
     "text": "始め方"
   },
   "tourDownloadsStartText": {
-    "en": "A download starts from Download next to a file in Artifacts.",
-    "text": "ダウンロードは、アーティファクトにあるファイルの横の「ダウンロード」から始まります。"
+    "en": "A download starts from Download next to a file in Files.",
+    "text": "ダウンロードは、「ファイル」にあるファイルの横の「ダウンロード」から始まります。"
   },
   "tourAdminCreate": {
     "en": "New user",
     "text": "新しいユーザー"
   },
   "tourAdminCreateText": {
-    "en": "Creates an account with a password; an administrator can be made here too.",
-    "text": "パスワード付きのアカウントを作成します。ここで管理者にすることもできます。"
+    "en": "Name, password and access in one window. An administrator can be made here too.",
+    "text": "名前、パスワード、アクセスを 1 つのウィンドウで設定します。管理者もここで作れます。"
   },
   "tourAdminUsers": {
     "en": "Users",
     "text": "ユーザー"
   },
   "tourAdminUsersText": {
-    "en": "Every account of the console and what it may do.",
-    "text": "コンソールのすべてのアカウントと、それぞれができることです。"
+    "en": "Everyone with an account and what they reach. “Manage” opens the groups, a new password and turning the account off.",
+    "text": "すべてのアカウントとそのアクセス。「管理」でグループ、新しいパスワード、アカウントの無効化を開きます。"
   },
-  "tourAdminReset": {
-    "en": "Reset a password",
-    "text": "パスワードをリセット"
+  "tourAdminPerson": {
+    "en": "One person",
+    "text": "1人の設定"
   },
-  "tourAdminResetText": {
-    "en": "Gives a user a new password when the old one is lost.",
-    "text": "古いパスワードを紛失したときに、ユーザーに新しいパスワードを設定します。"
+  "tourAdminPersonText": {
+    "en": "Groups, a new password and turning the account off are together in one window.",
+    "text": "グループ、新しいパスワード、アカウントの無効化を1つのウィンドウで行えます。"
+  },
+  "tourAdminGroupOpen": {
+    "en": "One group",
+    "text": "1つのグループ"
+  },
+  "tourAdminGroupOpenText": {
+    "en": "Choose the repositories it opens and the people in it.",
+    "text": "このグループで利用できるリポジトリとメンバーを選びます。"
   },
   "tourAdminGroup": {
     "en": "New group",
@@ -5598,22 +5474,6 @@
   "tourAdminGroupText": {
     "en": "Groups carry access, so rights are given once for many people.",
     "text": "アクセス権はグループに付与するため、多くの人への権限を一度で設定できます。"
-  },
-  "tourAdminMembers": {
-    "en": "Members",
-    "text": "メンバー"
-  },
-  "tourAdminMembersText": {
-    "en": "Adds people to a group and removes them.",
-    "text": "グループにユーザーを追加したり、削除したりします。"
-  },
-  "tourAdminGrants": {
-    "en": "Access",
-    "text": "アクセス"
-  },
-  "tourAdminGrantsText": {
-    "en": "Gives a group read or write access to a repository.",
-    "text": "グループにリポジトリへの読み取りまたは書き込みのアクセスを付与します。"
   },
   "tourAdminGroups": {
     "en": "Groups",
@@ -5898,5 +5758,145 @@
   "backupRetentionChanged": {
     "en": "Retention changed. Review the list again before confirming.",
     "text": "保持条件が変更されました。確定する前にリストを再確認してください。"
+  },
+  "sectionFiles": {
+    "en": "Files",
+    "text": "ファイル"
+  },
+  "sectionServer": {
+    "en": "Server",
+    "text": "サーバー"
+  },
+  "sectionHelp": {
+    "en": "Help",
+    "text": "ヘルプ"
+  },
+  "sectionTabs": {
+    "en": "Pages of the section",
+    "text": "このセクションのページ"
+  },
+  "sectionNotice": {
+    "en": "Needs attention",
+    "text": "確認が必要"
+  },
+  "paletteOpen": {
+    "en": "Quick search",
+    "text": "クイック検索"
+  },
+  "paletteShortcut": {
+    "en": "Ctrl K",
+    "text": "Ctrl K"
+  },
+  "paletteShortcutMac": {
+    "en": "⌘ K",
+    "text": "⌘ K"
+  },
+  "palettePlaceholder": {
+    "en": "Page, action or file name",
+    "text": "ページ、操作、ファイル名"
+  },
+  "paletteEmpty": {
+    "en": "Nothing found. Try another word.",
+    "text": "見つかりません。別の言葉をお試しください。"
+  },
+  "account": {
+    "en": "Account",
+    "text": "アカウント"
+  },
+  "accountOpen": {
+    "en": "Account and tokens",
+    "text": "アカウントとトークン"
+  },
+  "accountMember": {
+    "en": "User",
+    "text": "ユーザー"
+  },
+  "accountToken": {
+    "en": "Personal token",
+    "text": "個人用トークン"
+  },
+  "accountKeyNote": {
+    "en": "You signed in with a key. To change a password or create tokens, sign in with a name and password.",
+    "text": "キーでサインインしています。パスワードの変更やトークンの作成には、名前とパスワードでサインインしてください。"
+  },
+  "settingsConsole": {
+    "en": "Console settings",
+    "text": "コンソールの設定"
+  },
+  "signInTitle": {
+    "en": "Sign in to Arkvory",
+    "text": "Arkvory にサインイン"
+  },
+  "signInChecking": {
+    "en": "Checking",
+    "text": "確認中"
+  },
+  "signOut": {
+    "en": "Sign out",
+    "text": "サインアウト"
+  },
+  "passwordShow": {
+    "en": "Show the password",
+    "text": "パスワードを表示"
+  },
+  "capsLock": {
+    "en": "Caps Lock is on",
+    "text": "Caps Lock がオンです"
+  },
+  "filters": {
+    "en": "Filters",
+    "text": "フィルター"
+  },
+  "packageNameExact": {
+    "en": "Exact package name",
+    "text": "パッケージの正確な名前"
+  },
+  "uploadDrop": {
+    "en": "Drop files here or choose them",
+    "text": "ここにファイルをドロップするか、選択してください"
+  },
+  "uploadDropHint": {
+    "en": "The upload starts at once. A UPack file joins the packages by itself.",
+    "text": "アップロードはすぐに始まります。UPack ファイルは自動でパッケージに加わります。"
+  },
+  "uploadsLeft": {
+    "en": "Files left after this one: {count}",
+    "text": "このファイルの後に残るファイル数: {count}"
+  },
+  "uploadContinue": {
+    "en": "Continue",
+    "text": "続ける"
+  },
+  "uploadResults": {
+    "en": "Uploaded files",
+    "text": "アップロードしたファイル"
+  },
+  "uploadedFile": {
+    "en": "Uploaded",
+    "text": "アップロード済み"
+  },
+  "uploadedPackage": {
+    "en": "Uploaded as package {name} {version}",
+    "text": "パッケージ {name} {version} としてアップロードしました"
+  },
+  "uploadedNotPackage": {
+    "en": "Uploaded, but not added to the packages.",
+    "text": "アップロードしましたが、パッケージには追加されていません。"
+  },
+  "uploadedPlain": {
+    "en": "Uploaded as a file: it is not a valid UPack package.",
+    "text": "ファイルとしてアップロードしました。有効な UPack パッケージではありません。"
+  },
+  "tokensFor": {
+    "en": "For CI, the command line and other programs that work on your behalf.",
+    "text": "CI、コマンドライン、あなたに代わって動く他のプログラム用です。"
+  },
+  "tourConsoleSearchText": {
+    "en": "Ctrl+K finds a page, an action or a file from any screen.",
+    "text": "Ctrl+K で、どの画面からでもページ、操作、ファイルを探せます。"
+  },
+  "tourConsoleAccountText": {
+    "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
+    "text": "パスワードとトークン、テーマと言語、フィードバック、画面のツアー、サインアウトです。"
   }
 }

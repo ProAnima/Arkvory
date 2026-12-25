@@ -15,6 +15,16 @@
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-tight);
 }
+/* A step's number is its place: a step that is not shown leaves no gap. */
+.guide-steps {
+  counter-reset: step;
+}
+.guide-steps > .card:not([hidden]) {
+  counter-increment: step;
+}
+.guide-steps > .card > h3::before {
+  content: counter(step) '. ';
+}
 .guide-grid .card {
   padding: var(--panel-padding);
 }

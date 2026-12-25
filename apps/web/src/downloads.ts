@@ -7,7 +7,7 @@ import type { DownloadFile } from './download-view.js';
 import { chooseDestination, supportsDownloads } from './download-picker.js';
 import { element } from './dom.js';
 import { feedback, UiError, showFailure } from './feedback.js';
-import { showView } from './shell.js';
+import { currentNavigation, showView } from './shell.js';
 
 class Downloads {
   private readonly queue = new DownloadQueue();
@@ -206,7 +206,8 @@ class Downloads {
   async enqueue(repository: string, artifactId: string, name: string) {
     if (this.adding) return;
     const current = this.generation,
-      secret = this.token.value;
+      secret = this.token.value,
+      screen = currentNavigation();
     this.adding = true;
     try {
       const destination = await chooseDestination(name);
@@ -240,7 +241,8 @@ class Downloads {
         await journal.remove(receipt.id);
         throw error;
       }
-      showView('downloads');
+      // Who has gone to another page meanwhile stays there: the queue is one press away.
+      if (screen === currentNavigation()) showView('downloads');
       feedback(this.status, 'downloadAdded', {}, 'success');
     } finally {
       this.adding = false;

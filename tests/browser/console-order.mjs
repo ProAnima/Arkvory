@@ -100,7 +100,7 @@ async function exerciseLanguageFirst(browser, { origin }) {
   assert.equal(before.at(-1), dictionary);
   const after = await console_.letGo(0);
   assert.deepEqual(requests(after), ['GET auth/options']);
-  assert.ok(after.includes('part connection-card'));
+  assert.ok(after.includes('part connect'));
   await console_.close();
 }
 
@@ -112,7 +112,6 @@ const parts = [
   'part storage-panel',
   'part cleanup-panel',
   'part mirror-state',
-  'part connection-card',
   'part updates-nav',
   'part mirrors-nav',
   'part fleet-nav',
@@ -138,6 +137,8 @@ const parts = [
   'part asset-history',
   'listen repository',
   'listen token',
+  'part history-paths',
+  'listen repository',
   'part package-rows',
   'listen repository',
   'listen token',
@@ -149,6 +150,8 @@ const parts = [
   'part edit',
   'part register-package',
   'part asset',
+  'part repository-select', // the list beside the tabs shows what the others have settled on
+  'listen repository',
 ];
 
 async function exerciseStart(browser, { origin }) {
@@ -157,11 +160,10 @@ async function exerciseStart(browser, { origin }) {
   await console_.close();
 }
 
-/** What a changed repository or credential removes from the page, in this order. */
-const cleared = [
+/** What another repository removes from the page, in this order: everything about its files. */
+const files = [
   'dom artifacts',
   'dom catalog-count',
-  'dom connection-repository',
   'dom storage-panel',
   'dom cleanup-panel',
   'dom mirror-state',
@@ -174,6 +176,9 @@ const cleared = [
   'value selected',
   'dom editor',
   'dom package-rows',
+];
+/** What another credential removes besides: the pages of the role. */
+const role = [
   'dom admin-nav',
   'dom updates-nav',
   'dom mirrors-nav',
@@ -185,8 +190,8 @@ const cleared = [
   'dom repositories-nav',
   'dom backups-nav',
   'dom change-password',
-  'dom asset-history',
 ];
+const history = 'dom asset-history';
 
 /** Everything a person may have open at once: an artifact, packages and the history of a path. */
 async function fill(console_) {
@@ -224,7 +229,12 @@ async function exerciseClearing(browser, { origin, administrator, names }) {
 
   await fill(console_);
   const repository = await console_.after(type('repository', 'nightly'));
-  assertOrder(repository, cleared, 'another repository');
+  assertOrder(repository, [...files, history], 'another repository');
+  assert.equal(
+    repository.some((step) => role.includes(step)),
+    false,
+    'the person stays, and so do the pages of the role',
+  );
   assert.deepEqual(requests(repository), []);
   await assertCleared(page, 'another repository');
   // The address of the artifact is forgotten with it.
@@ -237,7 +247,7 @@ async function exerciseClearing(browser, { origin, administrator, names }) {
   const person = await console_.after(type('token', 'another'));
   assertOrder(
     person,
-    ['dom session-actions', 'dom repository-options', ...cleared],
+    ['dom account-name', 'dom repository-options', ...files, ...role, history],
     'another credential',
   );
   assert.deepEqual(requests(person), []);
@@ -253,8 +263,10 @@ async function exerciseClearing(browser, { origin, administrator, names }) {
       'value token',
       'dom personal-tokens',
       'dom repository-options',
-      ...cleared,
-      'dom session-actions',
+      ...files,
+      ...role,
+      history,
+      'dom account-name',
     ],
     'Disconnect',
   );
@@ -266,7 +278,9 @@ async function exerciseClearing(browser, { origin, administrator, names }) {
   await console_.after(view('administration'));
   assert.equal(await page.locator('#catalog-panel').isVisible(), false);
   await console_.after(type('repository', 'elsewhere'));
-  assert.equal(await page.locator('#catalog-panel').isVisible(), true);
+  assert.equal(await page.locator('#administration-panel').isVisible(), true);
+  await console_.after(type('token', 'another'));
+  assert.equal(await page.locator('html').getAttribute('data-screen'), 'catalog');
   await signIn(console_, administrator);
   assert.equal(await page.locator('#repository').inputValue(), 'elsewhere');
   await console_.close();
@@ -324,21 +338,12 @@ async function exerciseOpening(browser, { origin, editor, names }) {
   assert.deepEqual(requests(restored), details('releases', 'alpha'));
   assert.equal(await page.locator('#selected-name').textContent(), 'latest.upack');
 
-  // A link into another repository connects to it first and opens the artifact after the list.
+  // A link into another repository changes to it and opens the artifact; the person stays, and
+  // the list is read once somebody goes back to it.
   const linked = await console_.after(() =>
     page.evaluate((id) => (location.hash = `#/artifact/nightly/${id}`), names.gamma),
   );
   assert.deepEqual(requests(linked), [
-    'GET auth/me',
-    'GET repositories?limit=100',
-    'GET /health/ready',
-    'GET mirrors',
-    'GET repositories?limit=100',
-    'GET auth/permissions',
-    'GET capabilities',
-    'GET operations?surface=administration&limit=100',
-    ...listing('nightly'),
-    'GET api-keys/editor/delegations',
     'GET auth/permissions',
     'GET auth/permissions',
     'GET repositories/nightly/mirror',
@@ -346,6 +351,9 @@ async function exerciseOpening(browser, { origin, editor, names }) {
     ...details('nightly', 'gamma'),
   ]);
   assert.equal(await page.locator('#selected-name').textContent(), 'gamma.upack');
+  const back = await console_.after(() => press(page.locator('#artifact-back')));
+  assert.deepEqual(requests(back).slice(0, 2), listing('nightly'));
+  assert.deepEqual(await page.locator('.artifact-name').allTextContents(), ['gamma.upack']);
   await console_.close();
 }
 
@@ -414,7 +422,7 @@ async function exercisePaging(browser, { origin, editor, names }) {
   await console_.close();
 }
 
-/** Choosing a repository on another page: it answers first, then the screens of the role return. */
+/** Choosing a repository on another page: only its own data is asked for, the role stays. */
 async function exerciseChoosing(browser, { origin, administrator, editor, names }) {
   const console_ = await openConsole(browser, `${origin}/console/`, { names });
   const { page } = console_;
@@ -425,18 +433,11 @@ async function exerciseChoosing(browser, { origin, administrator, editor, names 
     `GET repositories/${repository}/mirror`,
   ];
   const listed = (repository) => [...listing(repository), `GET repositories/${repository}/mirror`];
-  const role = [
-    'GET mirrors',
-    'GET repositories?limit=100',
-    'GET auth/permissions',
-    'GET capabilities',
-    'GET operations?surface=administration&limit=100',
-  ];
-  const administration = ['GET /health/ready', 'GET system/updates', ...role];
-  const shown = async (repository, administers) => {
-    assert.equal(await page.locator('#connection-repository').textContent(), repository);
-    assert.equal(await page.locator('#catalog-panel').isVisible(), true);
-    assert.equal(await page.locator('#admin-nav').isVisible(), administers);
+  const shown = async (repository, panel, administers) => {
+    assert.equal(await page.locator('#repository-select').inputValue(), repository);
+    assert.equal(await page.locator(`#${panel}-panel`).isVisible(), true);
+    const entry = await page.locator('#admin-nav').getAttribute('hidden');
+    assert.equal(entry === null, administers);
   };
   const card = page.locator('[data-repository-id=releases]');
 
@@ -444,39 +445,43 @@ async function exerciseChoosing(browser, { origin, administrator, editor, names 
   await console_.after(view('mirrors'));
   const mirrored = page.locator('#mirrors-rows button', { hasText: 'nightly' });
   const imported = await console_.after(() => press(mirrored));
-  assert.deepEqual(requests(imported), [
-    ...connected('nightly'),
-    ...listed('nightly'),
-    ...administration,
-  ]);
-  await shown('nightly', true);
+  assert.deepEqual(requests(imported), [...connected('nightly'), ...listed('nightly')]);
+  await shown('nightly', 'catalog', true);
 
   await console_.after(view('repositories'));
   const opened = await console_.after(() => press(card.locator('[data-i18n=repositoryOpen]')));
-  assert.deepEqual(requests(opened), [
-    ...connected('releases'),
-    ...listed('releases'),
-    ...administration,
-  ]);
-  await shown('releases', true);
+  assert.deepEqual(requests(opened), [...connected('releases'), ...listed('releases')]);
+  await shown('releases', 'catalog', true);
   assert.equal(await page.locator('#artifacts tr').count(), 3);
   assert.equal(await page.locator('#storage-panel').evaluate((panel) => panel.open), false);
 
+  // The list beside the tabs changes the repository under the page that is open.
+  const select = page.locator('#repository-select');
+  const switched = await console_.after(() => select.selectOption('nightly'));
+  assert.deepEqual(
+    requests(switched).toSorted(),
+    [...connected('nightly'), ...listing('nightly')].toSorted(),
+  );
+  await shown('nightly', 'catalog', true);
+  assert.equal(await page.locator('#artifacts tr').count(), 1);
+
   // Its storage is asked for instead of its list; without administration nothing of it returns.
-  for (const [from, button] of [
-    ['repositories', card.locator('[data-i18n=repositoryStorage]')],
-    ['capacity', page.locator('#capacity-rows button', { hasText: 'releases' })],
+  // From another page the list of repositories, which is above the storage, is read as well.
+  for (const [from, button, list] of [
+    ['repositories', card.locator('[data-i18n=repositoryStorage]'), []],
+    [
+      'capacity',
+      page.locator('#capacity-rows button', { hasText: 'releases' }),
+      ['GET repositories?limit=50'],
+    ],
   ]) {
     await signIn(console_, editor);
     await console_.after(view(from));
     const stored = await console_.after(() => press(button));
     const own = requests(stored).filter((step) => !/storage|repository=releases/.test(step));
-    assert.deepEqual(
-      own,
-      [...connected('releases'), 'GET /health/ready', ...role, 'GET api-keys/editor/delegations'],
-      from,
-    );
-    await shown('releases', false);
+    assert.deepEqual(own, [...connected('releases'), ...list], from);
+    await card.waitFor();
+    await shown('releases', 'repositories', false);
     assert.equal(await page.locator('#artifacts tr').count(), 0);
     assert.equal(await page.locator('#storage-panel').evaluate((panel) => panel.open), true);
   }

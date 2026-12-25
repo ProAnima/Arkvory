@@ -38,7 +38,7 @@ Sie brauchen einen Schlüssel auf der Quelle und einen Befehl auf dem Spiegel.
 Der Spiegel braucht einen Schlüssel, der das Quellrepository nur lesen kann. Ein Schreibschlüssel ist nicht nötig.
 
 1. Öffnen Sie auf der Quelle [[ui:services]] mit dem Wiederherstellungsschlüssel oder einem Operator-Schlüssel.
-2. Wählen Sie [[ui:serviceCreate]] und fügen Sie in [[ui:servicePolicy]] das Repository hinzu. Wählen Sie [[ui:bindingRead]], um die Berechtigungen zu füllen, die ein Spiegel braucht. Dazu gehören `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` und `package.read`.
+2. Wählen Sie [[ui:serviceCreate]] und geben Sie das Repository ein. Wählen Sie [[ui:bindingRead]], um die Berechtigungen zu füllen, die ein Spiegel braucht. Dazu gehören `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` und `package.read`.
 3. Wählen Sie [[ui:keyIssue]], kopieren Sie das Geheimnis, bestätigen Sie [[ui:keySaved]] und wählen Sie [[ui:keyActivate]]. Ein nicht aktivierter Schlüssel läuft nach 15 Minuten ab.
 4. Speichern Sie das Geheimnis in einer Datei auf dem Spiegel-Server. Die Datei enthält nur den Schlüssel, in einer Zeile, 16 bis 4000 druckbare Zeichen. Nur root oder die Gruppe der Administratoren darf sie lesen.
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 Lehnt die Quelle den Schlüssel ab, bricht der Befehl ab, bevor er etwas ändert, und nennt den Grund: Der Schlüssel wird nicht akzeptiert (401), er darf das Repository nicht lesen (403), oder das Repository existiert auf der Quelle nicht (404). Ein Repository, das bereits eine Quelle spiegelt, lehnt eine andere Quelle mit der Meldung `NAME mirrors another source; detach it first` ab.
 
-Geben Sie auf der Spiegel-Installation Personen und Werkzeugen Zugriff auf das Repository. Ein Repository existiert, sobald eine Berechtigung oder eine Dienstrichtlinie es nennt. Verwenden Sie [[ui:manageGrants]] in [[ui:administration]] für Personen und eine Dienstrichtlinie für Werkzeuge. Die Berechtigungen der Quelle werden nicht übernommen.
+Geben Sie auf der Spiegel-Installation Personen und Werkzeugen Zugriff auf das Repository. Ein Repository existiert, sobald eine Berechtigung oder eine Dienstrichtlinie es nennt. Verwenden Sie für Personen [[ui:accessManage]] in der Zeile einer Gruppe in [[ui:administration]] und für Werkzeuge eine Dienstrichtlinie. Die Berechtigungen der Quelle werden nicht übernommen.
 
 ### HTTPS mit eigener Zertifizierungsstelle {#ca-file}
 

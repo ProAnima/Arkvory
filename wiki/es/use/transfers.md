@@ -15,12 +15,12 @@ Una subida estándar por partes funciona así. El cliente calcula el SHA-256 del
 
 ### En la consola {#upload-console}
 
-1. Seleccione [[ui:upload]] en la barra lateral, o [[ui:uploadFile]] en la barra superior.
-2. Elija el archivo en [[ui:chooseFile]]. La consola lee el archivo completo una vez para calcular su suma de comprobación ([[ui:hashing]]). Para un archivo de decenas de gigabytes, esto tarda un rato antes de que se envíe el primer byte.
-3. Seleccione [[ui:startUpload]]. La barra bajo [[ui:transferTitle]] muestra el progreso.
-4. Cuando se publica el archivo, se muestra su ID. Abra [[ui:catalog]] para verlo.
+1. Seleccione [[ui:uploadFile]] en una página de archivos, o abra [[ui:upload]].
+2. Suelte el archivo en la página o elíjalo. La subida empieza de inmediato. La consola lee primero el archivo completo para calcular su suma de comprobación ([[ui:hashing]]). Para un archivo de decenas de gigabytes, esto tarda un rato antes de que se envíe el primer byte. La barra muestra el progreso.
+3. El archivo terminado aparece en la lista de abajo. Seleccione su nombre para abrirlo. Un archivo UPack se registra automáticamente como [paquete](./packages).
+4. Para subir otro archivo, suéltelo o elíjalo en el mismo lugar. Puede elegir varios archivos a la vez: se suben uno tras otro.
 
-[[ui:pause]] detiene la transferencia y conserva las partes que llegaron. El navegador le avisa antes de que salga de la página durante una subida. La consola no envía etiquetas ni metadatos con el archivo. Agréguelos después en [[ui:metadata]]; consulte [Archivos por ruta](./files#labels).
+[[ui:pause]] detiene la transferencia y conserva las partes que llegaron. El navegador le avisa antes de que salga de la página durante una subida. La consola no envía etiquetas ni metadatos con el archivo. Agréguelos después en la página del archivo; consulte [Archivos por ruta](./files#labels).
 
 ### Con arkvoryctl {#upload-cli}
 
@@ -92,7 +92,7 @@ El espacio libre en disco del servidor debe contener las partes y el archivo ens
 
 Una sesión de subida conserva sus partes tras un fallo. Para continuar, proporcione al cliente el mismo archivo y la misma sesión.
 
-**Consola.** Dentro de la pestaña abierta, seleccione [[ui:startUpload]] de nuevo tras [[ui:pause]]. Después de cerrar la pestaña, conserve el ID de la subida. Expanda [[ui:resumeTitle]]: el campo [[ui:uploadId]] muestra el ID mientras se ejecuta la subida. Más tarde, elija el mismo archivo, introduzca allí el ID y seleccione [[ui:startUpload]]. La consola compara las partes con su archivo. Si el archivo difiere, se detiene y se lo indica. [[ui:newUpload]] borra ambos campos e inicia una subida nueva.
+**Consola.** Dentro de la pestaña abierta, seleccione [[ui:uploadContinue]] tras [[ui:pause]]. Después de cerrar la pestaña, conserve el ID de la subida. Expanda [[ui:resumeTitle]]: el campo [[ui:uploadId]] muestra el ID mientras se ejecuta la subida. Más tarde, introduzca allí primero el ID y después elija el mismo archivo: la subida continúa de inmediato. La consola compara las partes con su archivo. Si el archivo difiere, se detiene y se lo indica. [[ui:newUpload]] borra el formulario y empieza de nuevo.
 
 El campo [[ui:idempotency]] es una segunda forma de volver. La consola lo rellena por sí sola. La misma clave con el mismo archivo devuelve la misma sesión en lugar de una segunda.
 
@@ -182,7 +182,7 @@ El SDK lee el contenido en rangos de 8 MiB y verifica cada uno. Consulte el [SDK
 
 Un enlace de descarga permite a alguien obtener un archivo sin ninguna clave: un probador, un cliente, una máquina de compilación que no guarda credenciales. El enlace abre solo ese artefacto, para `GET` y `HEAD`, hasta que caduca. Funciona con `curl -C -` y con rangos.
 
-En la consola, abra el artefacto en [[ui:metadata]] y seleccione [[ui:downloadLink]]. La consola copia el enlace y lo muestra, con su caducidad. El enlace dura una hora. El botón aparece solo si puede descargar el archivo.
+En la consola, abra el artefacto y seleccione [[ui:downloadLink]]. La consola copia el enlace y lo muestra, con su caducidad. El enlace dura una hora. El botón aparece solo si puede descargar el archivo.
 
 ```bash
 arkvoryctl link 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 --ttl 900

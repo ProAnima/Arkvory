@@ -45,8 +45,8 @@ Die Antwort enthält `path`, `revision`, `created` und das `artifact` mit seiner
 ### In der Konsole {#put-console}
 
 1. Laden Sie die Datei in [[ui:upload]] hoch. Siehe [Uploads und Downloads](./transfers).
-2. Öffnen Sie das Artefakt in [[ui:catalog]] mit [[ui:open]].
-3. Geben Sie in [[ui:assetTitle]] den [[ui:assetPath]] ein, zum Beispiel `releases/current.upack`.
+2. Wählen Sie dort oder später in [[ui:catalog]] den Namen der hochgeladenen Datei, um ihre Seite zu öffnen.
+3. Öffnen Sie [[ui:settingsAdvanced]]. Geben Sie in [[ui:assetTitle]] den [[ui:assetPath]] ein, zum Beispiel `releases/current.upack`.
 4. Geben Sie die [[ui:currentRevision]] ein: `0` für einen neuen Pfad oder die aktuelle Revision, die in [[ui:history]] angezeigt wird.
 5. Wählen Sie [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Revisionen und Verlauf {#history}
 
-Öffnen Sie in der Konsole [[ui:history]], geben Sie den Pfad in [[ui:assetPath]] ein und wählen Sie [[ui:historyLoad]]. Die Tabelle zeigt die [[ui:revision]], die Zeit ([[ui:date]]), den Autor ([[ui:actor]]) und bei wiederhergestellten Revisionen die Revision, von der sie stammen ([[ui:source]]). Die neueste steht zuerst. [[ui:historyMore]] lädt ältere, je 50. [[ui:open]] in einer Zeile öffnet das Artefakt dieser Revision, von wo aus Sie ihren ursprünglichen Inhalt herunterladen können.
+Öffnen Sie in der Konsole [[ui:history]], wählen Sie in [[ui:assetPath]] einen der vorgeschlagenen Pfade oder geben Sie den Pfad ein, und wählen Sie [[ui:historyLoad]]. Die Tabelle zeigt die [[ui:revision]], die Zeit ([[ui:date]]), den Autor ([[ui:actor]]) und bei wiederhergestellten Revisionen die Revision, von der sie stammen ([[ui:source]]). Die neueste steht zuerst. [[ui:historyMore]] lädt ältere, je 50. [[ui:open]] in einer Zeile öffnet das Artefakt dieser Revision, von wo aus Sie ihren ursprünglichen Inhalt herunterladen können.
 
 Mit der API gibt `getAssetHistory` (`…/asset/history?path=&before=`) die Seiten zurück, neueste zuerst, und `before` ist die letzte Revision der vorherigen Seite. `getAssetRevision` (`…/asset/revision?path=&revision=`) gibt eine Revision zurück. Autor und Zeit sind leer bei Revisionen, die geschrieben wurden, bevor der Verlauf sie aufzeichnete. Das Lesen braucht `asset.read`.
 
@@ -116,7 +116,7 @@ Jedes Artefakt trägt drei Arten von Notizen. Sie können sie jederzeit ändern.
 
 Labels sind freier Text. Sie gewähren keinen Zugriff und verschieben keine Datei. Die Konsole schlägt [[ui:labelPresets]] vor (`nightly`, `test`, `staging`, `release`), aber jedes Label ist gültig, und `relase` wird nicht korrigiert. Für eine Freigabe, auf die sich Deployments verlassen, verwenden Sie eine Stufe ([Stufen und Hochstufung](./promotion)).
 
-**Konsole.** Öffnen Sie das Artefakt in [[ui:metadata]]. Geben Sie [[ui:labels]] und [[ui:collections]] durch Kommas getrennt ein. Verwenden Sie [[ui:metadataAdd]] für ein Feld in [[ui:metadataFields]]: einen [[ui:metadataKey]] und einen [[ui:metadataValue]]. [[ui:metadataJson]] bearbeitet dieselben Daten als JSON. Wählen Sie [[ui:save]].
+**Konsole.** Öffnen Sie das Artefakt. Geben Sie [[ui:labels]] und [[ui:collections]] durch Kommas getrennt ein. Verwenden Sie [[ui:metadataAdd]] für ein Feld in [[ui:metadataFields]]: einen [[ui:metadataKey]] und einen [[ui:metadataValue]]. [[ui:metadataJson]] bearbeitet dieselben Daten als JSON. Wählen Sie [[ui:save]].
 
 **arkvoryctl.** Beim Upload fügt `--label test` ein Label hinzu, und `--file metadata.json` liefert `labels` und `metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 Zum Lesen brauchen Sie `annotation.read`, zum Schreiben `annotation.write` mit `artifact.read`.
 
-**Suche.** Geben Sie in [[ui:catalog]] Text in [[ui:search]] ein: Er stimmt mit dem Dateinamen und den Metadatenwerten überein, ohne Beachtung der Groß-/Kleinschreibung. [[ui:labelFilter]] zeigt ein einzelnes Label. [[ui:metadataFilter]] stimmt exakt mit einem Schlüssel und einem Wert überein, einschließlich Groß-/Kleinschreibung. Mit `arkvoryctl`:
+**Suche.** Geben Sie in [[ui:catalog]] Text in das Suchfeld ein: Gesucht wird im Dateinamen und in den Metadatenwerten, ohne Beachtung der Groß-/Kleinschreibung. Unter [[ui:filters]] finden Sie mehr: [[ui:labelFilter]] zeigt ein einzelnes Label, und [[ui:metadataKey]] und [[ui:metadataValue]] müssen exakt übereinstimmen, einschließlich Groß-/Kleinschreibung. Mit `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

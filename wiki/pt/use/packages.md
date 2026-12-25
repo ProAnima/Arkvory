@@ -35,9 +35,9 @@ Publicar é um upload seguido de um registro. O registro lê `upack.json` e grav
 
 ### No console {#publish-console}
 
-1. Envie o arquivo em [[ui:upload]]. Consulte [Uploads e downloads](./transfers).
-2. Abra o artefato em [[ui:catalog]] com [[ui:open]].
-3. Em [[ui:metadata]], selecione [[ui:register]]. O console mostra o nome e a versão que registrou.
+1. Envie o arquivo em [[ui:upload]]. Consulte [Uploads e downloads](./transfers). O console registra automaticamente um pacote UPack válido e mostra o nome e a versão dele.
+2. Para registrar um arquivo que foi enviado de outra forma, selecione o nome dele em [[ui:catalog]].
+3. Em [[ui:settingsAdvanced]], selecione [[ui:register]]. O console mostra o nome e a versão que registrou.
 
 O pacote agora aparece em [[ui:packages]].
 
@@ -68,7 +68,7 @@ A operação é `registerPackage`. Um arquivo corrompido, um `upack.json` ausent
 
 ## Listar e filtrar {#list}
 
-No console, abra [[ui:packages]]. Digite um [[ui:packageGroup]] ou um [[ui:packageName]]: ambos correspondem exatamente, ignorando maiúsculas e minúsculas. Escolha uma coluna em [[ui:sortBy]], uma ordem em [[ui:direction]] ([[ui:ascending]] ou [[ui:descending]]) e um agrupamento em [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] ou [[ui:noGrouping]]) e depois selecione [[ui:apply]]. [[ui:clearFilters]] redefine o formulário. A tabela mostra o grupo, o nome, a versão e os estágios de cada versão. [[ui:open]] mostra o artefato. [[ui:previousPage]] e [[ui:nextPage]] navegam entre as páginas.
+No console, abra [[ui:packages]]. Digite um [[ui:packageName]] ou abra [[ui:filters]] e digite um [[ui:packageGroup]]: ambos devem corresponder exatamente, ignorando maiúsculas e minúsculas. Nos filtros você também escolhe a coluna em [[ui:sortBy]], a ordem em [[ui:direction]] ([[ui:ascending]] ou [[ui:descending]]) e o agrupamento em [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] ou [[ui:noGrouping]]). A lista é atualizada a cada alteração. [[ui:clearFilters]] redefine o formulário. A tabela mostra o nome, o grupo, a versão e os estágios de cada versão. Selecione o nome para abrir o artefato. [[ui:previousPage]] e [[ui:nextPage]] navegam entre as páginas.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

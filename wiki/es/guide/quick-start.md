@@ -93,13 +93,13 @@ El comando muestra el código y una dirección de la consola que ya lo incluye. 
 
 El comando lee la **clave de recuperación** de `config/bootstrap-token.txt`, dentro de la raíz de la instalación. Mantenga ese archivo en secreto y no lo elimine: las herramientas de instalación y de actualización lo usan, y la clave nunca se introduce en el navegador. Consulte [Seguridad](../operate/security).
 
-El propietario es administrador y puede escribir en el repositorio `releases`. Para crear otro repositorio, abra [[ui:administration]], expanda [[ui:manageGrants]], conceda al grupo `arkvory-owners` el acceso [[ui:write]] a un nombre nuevo, como `builds`, y seleccione [[ui:saveGrant]]. El nombre de un repositorio usa letras latinas minúsculas, dígitos, `-` y `_`, y tiene como máximo 64 caracteres.
+El propietario es administrador y puede escribir en el repositorio `releases`. Para crear otro repositorio, abra [[ui:administration]] y seleccione [[ui:accessManage]] en la fila del grupo `arkvory-owners`. En [[ui:grants]], escriba un nombre nuevo, como `builds`, elija [[ui:write]] y seleccione [[ui:saveGrant]]. El nombre de un repositorio usa letras latinas minúsculas, dígitos, `-` y `_`, y tiene como máximo 64 caracteres.
 
 ## Paso 4. Crear una clave para sus herramientas {#step-4-create-a-key-for-your-tools}
 
 Los scripts y el cliente de línea de comandos necesitan una clave. Para una primera prueba, use un token de acceso personal:
 
-1. Expanda [[ui:personalAccessTokens]] en la tarjeta [[ui:connection]].
+1. Abra el menú con su nombre, en la parte inferior de la barra lateral, seleccione [[ui:accountOpen]] y busque [[ui:personalAccessTokens]].
 2. Introduzca un nombre en [[ui:tokenName]], establezca [[ui:tokenScope]] en [[ui:tokenScopeReadWrite]] y seleccione [[ui:generateToken]].
 3. Copie el token. Solo se muestra una vez.
 4. Guárdelo en un archivo que solo usted pueda leer, por ejemplo `~/.arkvory/key`.

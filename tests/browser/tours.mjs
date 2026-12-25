@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { TOURS } from '../../apps/web/dist/tours.js';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
+import { openAccountMenu, openPage, pagesOf } from './shell.mjs';
 
 const card = '#tour';
 
@@ -13,6 +15,8 @@ async function step(page) {
   }));
 }
 
+const startTour = async (page) => (await openAccountMenu(page)).locator('#tour-start').click();
+
 async function seen(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('arkvory.tours.seen') ?? '[]'));
 }
@@ -23,7 +27,7 @@ async function walkFirstRun(page) {
   const first = await step(page);
   const total = Number(/of (\d+)/.exec(first.counter)?.[1]);
   assert.ok(total >= 6, `the first run has ${String(total)} steps`);
-  assert.equal(first.title, 'Library');
+  assert.equal(first.title, 'Files');
   for (let index = 1; index <= total; index++) {
     const now = await step(page);
     assert.equal(now.counter, `Step ${String(index)} of ${String(total)}`);
@@ -39,9 +43,9 @@ async function walkFirstRun(page) {
   assert.deepEqual(await seen(page), ['console']);
 }
 
-/** Tours that ended do not come back by themselves; the button in the top bar always works. */
+/** Tours that ended do not come back by themselves; the menu of the account always has them. */
 async function exerciseScreenTours(page, key) {
-  await page.locator('[data-nav=upload]').click();
+  await openPage(page, 'upload');
   await page.locator(card).waitFor();
   assert.match((await step(page)).counter, /^Step 1 of ([6-9]|\d{2,})$/);
   await page.keyboard.press('Escape');
@@ -53,15 +57,30 @@ async function exerciseScreenTours(page, key) {
   await page.locator('#upload-panel').waitFor();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator(card).isHidden(), true, 'a seen tour stays closed');
-  await page.locator('#tour-start').click();
+  await startTour(page);
   await page.locator(card).waitFor();
   await page.locator('#tour-skip').click();
   await page.locator(card).waitFor({ state: 'hidden' });
 }
 
-/** The brand's switch `tours` in General: off, no tour opens by itself; the button still works. */
+/**
+ * Every key screen has six stops or more, also on a server where nothing was done yet: the tour
+ * opens on the first visit, when the lists are still empty.
+ */
+async function exerciseTourLengths(page) {
+  for (const view of (await pagesOf(page)).filter((name) => Object.hasOwn(TOURS, name))) {
+    await openPage(page, view);
+    // On the first visit the tour opens by itself.
+    await page.locator(card).waitFor();
+    assert.match((await step(page)).counter, /^Step 1 of ([6-9]|\d{2,})$/, view);
+    await page.keyboard.press('Escape');
+    await page.locator(card).waitFor({ state: 'hidden' });
+  }
+}
+
+/** The brand's switch `tours` in General: off, no tour opens by itself; the menu still works. */
 async function exerciseTourSettings(page) {
-  await page.locator('[data-nav=settings]').click();
+  await openPage(page, 'settings');
   await page.locator(card).waitFor();
   await page.locator('#tour-skip').click();
   const toggle = page.locator('#settings-tours');
@@ -69,11 +88,11 @@ async function exerciseTourSettings(page) {
   // Off: the paywall below runs without a tour over it.
   await toggle.click();
   assert.equal(await page.evaluate(() => localStorage.getItem('tours')), 'false');
-  await page.locator('[data-nav=packages]').click();
+  await openPage(page, 'packages');
   await page.locator('#packages-panel').waitFor();
   await page.waitForTimeout(1200);
   assert.equal(await page.locator(card).isHidden(), true, 'tours are off');
-  await page.locator('#tour-start').click();
+  await startTour(page);
   await page.locator(card).waitFor();
   assert.match((await step(page)).counter, /^Step 1 of /);
   await page.locator('#tour-skip').click();
@@ -81,7 +100,7 @@ async function exerciseTourSettings(page) {
 
 /** "Show tours again" turns tours on and forgets every finished one, the first run included. */
 async function exerciseTourRestart(page) {
-  await page.locator('[data-nav=settings]').click();
+  await openPage(page, 'settings');
   await page.locator('#settings-tours-restart').click();
   assert.equal(await page.locator('#settings-tours').isChecked(), true);
   assert.deepEqual(await seen(page), []);
@@ -96,7 +115,7 @@ async function exerciseTourRestart(page) {
  * a click beside it does nothing, Escape and Not now close it, and it names no price.
  */
 async function exercisePaywall(page) {
-  await page.locator('[data-nav=modules]').click();
+  await openPage(page, 'modules');
   await page.locator('#pro-card').waitFor();
   assert.equal(await page.locator('#paywall').isVisible(), false, 'never by itself');
   await page.locator('#pro-open').click();
@@ -148,10 +167,10 @@ export async function exerciseTours(browser, origin, f) {
     await exerciseTourSettings(page);
     await exercisePaywall(page);
     await exerciseTourRestart(page);
+    await exerciseTourLengths(page);
     // A phone: the parts behind the menu are shown at the menu button, the card fits the screen.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('#navigation-toggle').click();
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await page.locator(card).waitFor();
     const box = await page.locator(card).boundingBox();
     assert.ok(box && box.x >= 0 && box.x + box.width <= 390, JSON.stringify(box));

@@ -140,7 +140,7 @@ sudo mount -t cifs //nas/arkvory /mnt/backup/arkvory \
 
 ### Den Zeitplan festlegen {#set-schedule}
 
-Öffnen Sie [[ui:backups]] und verwenden Sie [[ui:backupPlan]]. Sie brauchen das Recht, Backups zu verwalten. Ohne dieses Recht zeigt das Formular [[ui:backupReadOnly]].
+Öffnen Sie [[ui:backups]] und verwenden Sie [[ui:backupPlan]]. Solange der tägliche Zeitplan ausgeschaltet ist, weist die Seite darauf hin, und [[ui:backupScheduleOn]] neben der Warnung schaltet ihn mit den Werten unten ein. Sie brauchen das Recht, Backups zu verwalten. Ohne dieses Recht zeigt das Formular [[ui:backupReadOnly]].
 
 | Einstellung                                                   | Bedeutung                                                                                                                                        | Standard |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |

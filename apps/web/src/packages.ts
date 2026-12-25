@@ -1,9 +1,12 @@
-import { feedback } from './feedback.js';
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { PackageResponse } from '@proanima/arkvory-contracts';
+import type { ConsoleContext } from './application.js';
+import { afterTyping, installFilterToggle } from './catalog-filter.js';
 import { element } from './dom.js';
+import { feedback } from './feedback.js';
 import { clearMessage, message } from './i18n.js';
 import { decorateStages, packageRow } from './package-stages.js';
+import { repositoryOperations } from './registry-rights.js';
 import { onViewOpen } from './shell.js';
 
 type PackagePage = Awaited<ReturnType<ArkvoryClient['packages']>>;
@@ -45,13 +48,21 @@ function renderPackages(
   rows: HTMLTableSectionElement,
   result: PackagePage,
   open: (item: PackageResponse) => void,
+  download: ((item: PackageResponse) => void) | undefined,
 ) {
   rows.replaceChildren();
   const add = (item: PackageResponse) => {
     rows.append(
-      packageRow(item, () => {
-        open(item);
-      }),
+      packageRow(
+        item,
+        () => {
+          open(item);
+        },
+        download &&
+          (() => {
+            download(item);
+          }),
+      ),
     );
   };
   if (!result.groups.length) {
@@ -80,21 +91,17 @@ interface PagerState {
   next: string | null;
 }
 
-/** Cursor pagination shared by the top and bottom toolbars; a failed page keeps the old one. */
+/** Cursor pagination; a failed page keeps the old one, a single page shows no buttons. */
 function packagePager(run: (action: () => Promise<void>) => void, refresh: () => Promise<void>) {
-  const pageTop = element('package-page-top', HTMLSpanElement);
-  const previous = [
-    element('package-prev-top', HTMLButtonElement),
-    element('package-prev', HTMLButtonElement),
-  ];
-  const next = [
-    element('package-next-top', HTMLButtonElement),
-    element('package-next', HTMLButtonElement),
-  ];
+  const page = element('package-page', HTMLSpanElement);
+  const bar = element('package-pager', HTMLDivElement);
+  const previous = element('package-prev', HTMLButtonElement);
+  const next = element('package-next', HTMLButtonElement);
   const state: PagerState = { generation: 0, cursors: [undefined], page: 0, next: null };
   const controls = (busy: boolean) => {
-    for (const button of previous) button.disabled = busy || state.page === 0;
-    for (const button of next) button.disabled = busy || state.next === null;
+    previous.disabled = busy || state.page === 0;
+    next.disabled = busy || state.next === null;
+    if (!busy) bar.hidden = state.page === 0 && state.next === null;
   };
   const navigate = (target: number, cursor?: string) => {
     const before = state.page;
@@ -104,7 +111,7 @@ function packagePager(run: (action: () => Promise<void>) => void, refresh: () =>
       try {
         const current = state.generation + 1;
         await refresh();
-        if (current === state.generation) pageTop.focus({ preventScroll: false });
+        if (current === state.generation) page.focus({ preventScroll: false });
       } catch (error) {
         if (state.page === target) {
           state.page = before;
@@ -114,18 +121,16 @@ function packagePager(run: (action: () => Promise<void>) => void, refresh: () =>
       }
     });
   };
-  for (const button of previous)
-    button.onclick = () => {
-      if (state.page > 0) navigate(state.page - 1);
-    };
-  for (const button of next)
-    button.onclick = () => {
-      if (state.next) navigate(state.page + 1, state.next);
-    };
+  previous.onclick = () => {
+    if (state.page > 0) navigate(state.page - 1);
+  };
+  next.onclick = () => {
+    if (state.next) navigate(state.page + 1, state.next);
+  };
   return {
     state,
     controls,
-    pages: [pageTop, element('package-page', HTMLSpanElement)],
+    page,
     reset() {
       state.generation++;
       state.cursors = [undefined];
@@ -136,40 +141,47 @@ function packagePager(run: (action: () => Promise<void>) => void, refresh: () =>
   };
 }
 
-export function installPackageView(
-  client: ArkvoryClient,
-  repository: HTMLInputElement,
-  token: HTMLInputElement,
-  run: (action: () => Promise<void>) => void,
-  open: (id: string) => Promise<void>,
-) {
+export function installPackageView(context: ConsoleContext, open: (id: string) => Promise<void>) {
+  const { client, token, resource: repository, run, download } = context;
   const rows = element('package-rows', HTMLTableSectionElement);
   const status = element('package-status', HTMLOutputElement);
   const pager = packagePager(run, () => refresh());
-  const { state, pages } = pager;
+  const { state, page } = pager;
   const clear = () => {
     pager.reset();
     rows.replaceChildren();
     clearMessage(status);
-    for (const page of pages) clearMessage(page);
+    clearMessage(page);
   };
   for (const field of [repository, token]) field.addEventListener('input', clear);
   const refresh = async () => {
     const current = ++state.generation;
     pager.controls(true);
     const repo = repository.value;
-    let result;
+    let result, operations;
     try {
-      result = await client.packages(repo, packageQuery(state.cursors[state.page]));
+      [result, operations] = await Promise.all([
+        client.packages(repo, packageQuery(state.cursors[state.page])),
+        repositoryOperations(client, repo, 'transfers'),
+      ]);
     } catch (error) {
       if (current !== state.generation) return;
       pager.controls(false);
       throw error;
     }
     if (current !== state.generation || repo !== repository.value) return;
-    renderPackages(rows, result, (item) => {
-      run(() => open(item.artifactId));
-    });
+    renderPackages(
+      rows,
+      result,
+      (item) => {
+        run(() => open(item.artifactId));
+      },
+      operations.has('downloadArtifact')
+        ? (item) => {
+            run(() => download(repo, item.artifactId, `${item.name}-${item.version}.upack`));
+          }
+        : undefined,
+    );
     // Stage chips are decorative; a missing artifact.list permission leaves them empty.
     void decorateStages(client, repo, rows).catch(() => undefined);
     feedback(status, result.items.length ? 'packageCount' : 'noPackages', {
@@ -177,21 +189,26 @@ export function installPackageView(
     });
     state.next = result.next;
     pager.controls(false);
-    for (const page of pages) message(page, 'pageNumber', { page: state.page + 1 });
+    message(page, 'pageNumber', { page: state.page + 1 });
   };
+  const apply = () => {
+    pager.reset();
+    if (token.value) run(refresh);
+  };
+  const typing = afterTyping(apply);
   element('package-filter', HTMLFormElement).onsubmit = (event) => {
     event.preventDefault();
-    pager.reset();
-    run(refresh);
+    typing.stop();
+    apply();
   };
+  // Filters apply by themselves; the page keeps its rows until the new ones arrive.
   for (const id of filters)
-    element(id, HTMLElement).addEventListener('change', () => {
-      pager.reset();
-      rows.replaceChildren();
-      for (const page of pages) clearMessage(page);
-      feedback(status, 'applyFilters');
+    element(id, HTMLElement).addEventListener('input', () => {
+      typing.start();
     });
+  installFilterToggle('package-filters-toggle', 'package-filters');
   element('package-clear', HTMLButtonElement).onclick = () => {
+    typing.stop();
     resetFilterFields();
     pager.reset();
     if (token.value) run(refresh);

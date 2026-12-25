@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { connectWithKey } from './session.mjs';
 import { chooseLanguage } from './language.mjs';
+import { entryOf, openPage, pagesOf } from './shell.mjs';
 
 const peer = (name, connected, complete, witness = false) => ({
   name,
@@ -59,8 +60,8 @@ export async function exerciseCluster(browser, f) {
     await page.goto(`${origin}/console/`);
     await chooseLanguage(page, 'en');
     await connectWithKey(page, f.headers.authorization.slice(7));
-    await page.locator('#cluster-nav').waitFor();
-    await page.locator('[data-nav=cluster]').click();
+    await entryOf(page, 'cluster');
+    await openPage(page, 'cluster');
     const panel = page.locator('#cluster-panel');
     await page.locator('#cluster-peers tr').nth(1).waitFor();
     const text = await panel.innerText();
@@ -81,7 +82,7 @@ export async function exerciseCluster(browser, f) {
     // The peer is lost: the banner names it and leads to the page with the next step.
     answer = degraded;
     // From another screen: on the Cluster page itself the banner offers no way to it.
-    await page.locator('[data-nav=catalog]').click();
+    await openPage(page, 'catalog');
     await page.reload();
     await connectWithKey(page, f.headers.authorization.slice(7));
     await page.locator('#replication-banner').waitFor();
@@ -119,7 +120,7 @@ export async function exerciseCluster(browser, f) {
       /Uploads are paused while the server restores a copy/,
     );
     assert.equal(await reader.locator('#replication-open').isVisible(), false);
-    assert.equal(await reader.locator('#cluster-nav').isVisible(), false);
+    assert.equal((await pagesOf(reader)).includes('cluster'), false);
     assert.deepEqual(errors, []);
     console.log(
       'PASS cluster: nodes, copies, writes and the next step for administrators; banner to the page on a lost copy; readers see only the notice; 320px; RU/EN',

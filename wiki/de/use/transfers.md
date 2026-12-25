@@ -15,12 +15,12 @@ Ein normaler mehrteiliger Upload läuft wie folgt ab. Der Client berechnet den S
 
 ### In der Konsole {#upload-console}
 
-1. Wählen Sie [[ui:upload]] in der Seitenleiste oder [[ui:uploadFile]] in der oberen Leiste.
-2. Wählen Sie die Datei unter [[ui:chooseFile]]. Die Konsole liest die ganze Datei einmal, um ihre Prüfsumme zu berechnen ([[ui:hashing]]). Bei einer Datei von mehreren zehn Gigabyte dauert das eine Weile, bevor das erste Byte gesendet wird.
-3. Wählen Sie [[ui:startUpload]]. Der Balken unter [[ui:transferTitle]] zeigt den Fortschritt.
-4. Ist die Datei veröffentlicht, wird ihre ID angezeigt. Öffnen Sie [[ui:catalog]], um sie zu sehen.
+1. Wählen Sie [[ui:uploadFile]] auf einer Seite mit Dateien oder öffnen Sie [[ui:upload]].
+2. Ziehen Sie die Datei auf die Seite oder wählen Sie sie aus. Der Upload beginnt sofort. Die Konsole liest zuerst die ganze Datei, um ihre Prüfsumme zu berechnen ([[ui:hashing]]). Bei einer Datei von mehreren zehn Gigabyte dauert das eine Weile, bevor das erste Byte gesendet wird. Der Balken zeigt den Fortschritt.
+3. Die fertige Datei erscheint in der Liste darunter. Wählen Sie ihren Namen, um sie zu öffnen. Eine UPack-Datei wird automatisch als [Paket](./packages) registriert.
+4. Um eine weitere Datei hochzuladen, ziehen Sie sie an dieselbe Stelle oder wählen Sie sie dort aus. Sie können mehrere Dateien auf einmal auswählen: Sie werden nacheinander hochgeladen.
 
-[[ui:pause]] stoppt die Übertragung und behält die angekommenen Teile. Der Browser warnt Sie, bevor Sie die Seite während eines Uploads verlassen. Die Konsole sendet keine Labels oder Metadaten mit der Datei. Fügen Sie sie danach in [[ui:metadata]] hinzu; siehe [Dateien nach Pfad](./files#labels).
+[[ui:pause]] stoppt die Übertragung und behält die angekommenen Teile. Der Browser warnt Sie, bevor Sie die Seite während eines Uploads verlassen. Die Konsole sendet keine Labels oder Metadaten mit der Datei. Fügen Sie sie danach auf der Seite der Datei hinzu; siehe [Dateien nach Pfad](./files#labels).
 
 ### Mit arkvoryctl {#upload-cli}
 
@@ -92,7 +92,7 @@ Der freie Speicherplatz auf dem Server muss die Teile und die zusammengesetzte D
 
 Eine Upload-Sitzung behält ihre Teile nach einem Fehler. Geben Sie dem Client zum Fortsetzen dieselbe Datei und dieselbe Sitzung.
 
-**Konsole.** Wählen Sie im geöffneten Tab nach [[ui:pause]] erneut [[ui:startUpload]]. Behalten Sie nach dem Schließen des Tabs die Upload-ID. Erweitern Sie [[ui:resumeTitle]]: Das Feld [[ui:uploadId]] zeigt die ID, während der Upload läuft. Wählen Sie später dieselbe Datei, geben Sie die ID dort ein und wählen Sie [[ui:startUpload]]. Die Konsole vergleicht die Teile mit Ihrer Datei. Weicht die Datei ab, stoppt sie und sagt es Ihnen. [[ui:newUpload]] leert beide Felder und startet einen neuen Upload.
+**Konsole.** Wählen Sie im geöffneten Tab nach [[ui:pause]] die Schaltfläche [[ui:uploadContinue]]. Behalten Sie nach dem Schließen des Tabs die Upload-ID. Erweitern Sie [[ui:resumeTitle]]: Das Feld [[ui:uploadId]] zeigt die ID, während der Upload läuft. Später geben Sie dort zuerst die ID ein und wählen dann dieselbe Datei: Der Upload wird sofort fortgesetzt. Die Konsole vergleicht die Teile mit Ihrer Datei. Weicht die Datei ab, stoppt sie und sagt es Ihnen. [[ui:newUpload]] leert das Formular und beginnt von vorn.
 
 Das Feld [[ui:idempotency]] ist ein zweiter Weg zurück. Die Konsole füllt es selbst. Derselbe Schlüssel mit derselben Datei gibt dieselbe Sitzung statt einer zweiten zurück.
 
@@ -182,7 +182,7 @@ Das SDK liest den Inhalt in 8-MiB-Bereichen und prüft jeden einzelnen. Siehe [T
 
 Ein Download-Link lässt jemanden eine Datei ohne jeden Schlüssel abrufen: einen Tester, einen Kunden, einen Build-Rechner ohne Anmeldedaten. Der Link öffnet nur dieses Artefakt, für `GET` und `HEAD`, bis er abläuft. Er funktioniert mit `curl -C -` und mit Bereichen.
 
-Öffnen Sie in der Konsole das Artefakt in [[ui:metadata]] und wählen Sie [[ui:downloadLink]]. Die Konsole kopiert den Link und zeigt ihn mit seinem Ablauf an. Der Link hält eine Stunde. Die Schaltfläche erscheint nur, wenn Sie die Datei herunterladen dürfen.
+Öffnen Sie in der Konsole das Artefakt und wählen Sie [[ui:downloadLink]]. Die Konsole kopiert den Link und zeigt ihn mit seinem Ablauf an. Der Link hält eine Stunde. Die Schaltfläche erscheint nur, wenn Sie die Datei herunterladen dürfen.
 
 ```bash
 arkvoryctl link 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 --ttl 900

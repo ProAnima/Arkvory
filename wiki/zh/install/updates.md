@@ -29,7 +29,7 @@ ProAnima Studio 通过中心（hub）发布 Arkvory 的每个稳定版。您的�
 
 ## 检查更新 {#check}
 
-以管理员身份登录控制台并打开 [[ui:updates]]。该页面显示 [[ui:updateCurrent]]、[[ui:updateLatest]] 和 [[ui:updateChecked]]。选择 [[ui:updateCheck]] 立即询问中心。登录后，带有 [[ui:updateOpen]] 的横幅会告知您何时存在较新的发行版。
+以管理员身份登录控制台并打开 [[ui:updates]]。该页面首先说明是否有较新的发行版可用，并显示 [[ui:updateCurrent]]、[[ui:updateLatest]] 和 [[ui:updateChecked]]。选择 [[ui:updateCheck]] 立即询问中心。在其他页面上，存在较新的发行版时，[[ui:sectionServer]] 旁边会出现一个圆点。
 
 如果检查失败，或更新渠道、来源发生变化，更新程序会清除上次提供的版本。通常每 6 小时检查一次。要立即重试，请选择 [[ui:updateCheck]]。
 

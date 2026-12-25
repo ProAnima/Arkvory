@@ -1,7 +1,7 @@
 function actionControl(target: EventTarget | null) {
   return target instanceof Element
     ? target.closest<HTMLElement>(
-        '[data-icon-only], [data-navigation="compact"] [data-nav], .preferences select',
+        '[data-icon-only], [data-navigation="compact"] [data-section], .topbar .preferences select',
       )
     : null;
 }

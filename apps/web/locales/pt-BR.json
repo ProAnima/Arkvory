@@ -256,8 +256,8 @@
     "text": "Repositórios"
   },
   "services": {
-    "en": "Service access",
-    "text": "Acesso de serviços"
+    "en": "Service keys",
+    "text": "Chaves de serviço"
   },
   "managementReload": {
     "en": "Reload",
@@ -351,6 +351,18 @@
     "en": "Access is limited to assigned accounts and actions.",
     "text": "O acesso se limita às contas e ações atribuídas."
   },
+  "serviceBack": {
+    "en": "All accounts",
+    "text": "Todas as contas"
+  },
+  "keyRights": {
+    "en": "Rights of the key",
+    "text": "Permissões da chave"
+  },
+  "keyRetryHelpLabel": {
+    "en": "If the network fails",
+    "text": "Se a rede falhar"
+  },
   "bindingAdd": {
     "en": "Add repository",
     "text": "Adicionar repositório"
@@ -360,12 +372,12 @@
     "text": "Permissões individuais"
   },
   "bindingRead": {
-    "en": "Read preset",
-    "text": "Predefinição de leitura"
+    "en": "Read",
+    "text": "Leitura"
   },
   "bindingPublish": {
-    "en": "Publish preset",
-    "text": "Predefinição de publicação"
+    "en": "Read and publish",
+    "text": "Leitura e publicação"
   },
   "bindingNone": {
     "en": "Clear permissions",
@@ -380,8 +392,8 @@
     "text": "Use IDs de repositório únicos e selecione pelo menos uma permissão para cada repositório."
   },
   "keyNew": {
-    "en": "New key / cancel rotation",
-    "text": "Nova chave / cancelar rotação"
+    "en": "Cancel rotation",
+    "text": "Cancelar rotação"
   },
   "keyIssue": {
     "en": "Issue key",
@@ -664,8 +676,8 @@
     "text": "API e CLI"
   },
   "welcomeAccess": {
-    "en": "01 · Sign in",
-    "text": "01 · Entrar"
+    "en": "Sign in",
+    "text": "Entrar"
   },
   "welcomeAccessBody": {
     "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
@@ -700,8 +712,8 @@
     "text": "Proprietário criado, e você já entrou. Guarde a chave de recuperação offline."
   },
   "welcomePublish": {
-    "en": "02 · Publish a file",
-    "text": "02 · Publicar um arquivo"
+    "en": "Publish a file",
+    "text": "Publicar um arquivo"
   },
   "welcomePublishBody": {
     "en": "Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.",
@@ -712,16 +724,16 @@
     "text": "Abrir uploads"
   },
   "welcomeConnect": {
-    "en": "03 · Connect your tools",
-    "text": "03 · Conectar suas ferramentas"
+    "en": "Connect your tools",
+    "text": "Conectar suas ferramentas"
   },
   "welcomeConnectBody": {
     "en": "Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.",
     "text": "Dê a cada integração a própria conta de serviço e apenas as ações de repositório de que ela precisa. O catálogo da API mostra as operações disponíveis para você."
   },
   "welcomeOperate": {
-    "en": "04 · Prepare production",
-    "text": "04 · Preparar a produção"
+    "en": "Prepare production",
+    "text": "Preparar a produção"
   },
   "welcomeOperateBody": {
     "en": "Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.",
@@ -815,33 +827,17 @@
     "en": "No file selected",
     "text": "Nenhum arquivo selecionado"
   },
-  "navLibrary": {
-    "en": "Library",
-    "text": "Biblioteca"
+  "filesSelected": {
+    "en": "Files chosen: {count}",
+    "text": "Arquivos escolhidos: {count}"
   },
   "navTransfers": {
     "en": "Transfers",
     "text": "Transferências"
   },
-  "navResources": {
-    "en": "Resources",
-    "text": "Recursos"
-  },
   "navStart": {
     "en": "Getting started",
     "text": "Primeiros passos"
-  },
-  "keyHelpLabel": {
-    "en": "About service keys",
-    "text": "Sobre chaves de serviço"
-  },
-  "catalogHelpLabel": {
-    "en": "About artifacts",
-    "text": "Sobre artefatos"
-  },
-  "packageHelpLabel": {
-    "en": "About package filters",
-    "text": "Sobre filtros de pacotes"
   },
   "labelHelpLabel": {
     "en": "About build labels",
@@ -851,10 +847,6 @@
     "en": "About metadata",
     "text": "Sobre metadados"
   },
-  "assetHelpLabel": {
-    "en": "About file links and versions",
-    "text": "Sobre vínculos de arquivos e versões"
-  },
   "attachmentHelpLabel": {
     "en": "About build attachments",
     "text": "Sobre anexos de builds"
@@ -862,10 +854,6 @@
   "historyHelpLabel": {
     "en": "About file history",
     "text": "Sobre o histórico de arquivos"
-  },
-  "adminHelpLabel": {
-    "en": "About access management",
-    "text": "Sobre o gerenciamento de acesso"
   },
   "cleanupTitle": {
     "en": "Physical cleanup",
@@ -939,10 +927,6 @@
     "en": "Arkvory {version} is available",
     "text": "Arkvory {version} disponível"
   },
-  "updateOpen": {
-    "en": "View update",
-    "text": "Ver atualização"
-  },
   "updateCurrent": {
     "en": "Installed version",
     "text": "Versão instalada"
@@ -976,8 +960,8 @@
     "text": "Hora de manutenção (UTC)"
   },
   "updateSave": {
-    "en": "Save settings",
-    "text": "Salvar configurações"
+    "en": "Save",
+    "text": "Salvar"
   },
   "updateHub": {
     "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
@@ -996,8 +980,12 @@
     "text": "O atualizador do host parou de enviar relatórios. Verifique o agendador e o bloqueio de instalação no servidor."
   },
   "updateIdle": {
-    "en": "Updater is ready",
-    "text": "O atualizador está pronto"
+    "en": "The latest version is installed",
+    "text": "A versão mais recente está instalada"
+  },
+  "updateNotChecked": {
+    "en": "Updates have not been checked yet",
+    "text": "As atualizações ainda não foram verificadas"
   },
   "updateChecking": {
     "en": "Checking stable releases…",
@@ -1198,6 +1186,10 @@
   "backupWarningHelpLabel": {
     "en": "What to do",
     "text": "O que fazer"
+  },
+  "backupScheduleOn": {
+    "en": "Turn on",
+    "text": "Ativar"
   },
   "backupWarningVaultNotConfigured": {
     "en": "Backup storage is not configured for the agent",
@@ -1443,10 +1435,6 @@
     "en": "Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.",
     "text": "As tarefas são executadas pelo agente de backup no servidor, uma de cada vez; fechar esta página não as interrompe. Cada backup é seguido de uma verificação de estrutura e da retenção."
   },
-  "backupJobsHelpLabel": {
-    "en": "About jobs",
-    "text": "Sobre as tarefas"
-  },
   "backupJobsEmpty": {
     "en": "No backup jobs yet.",
     "text": "Ainda não há tarefas de backup."
@@ -1555,10 +1543,6 @@
     "en": "One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.",
     "text": "Um backup por dia, no horário local escolhido de um fuso horário explícito; um horário inexistente durante uma mudança de horário é executado no momento da mudança. Após uma indisponibilidade, uma execução perdida é recuperada. Ativar o plano não inicia um backup imediatamente."
   },
-  "backupPlanHelpLabel": {
-    "en": "About the plan",
-    "text": "Sobre o plano"
-  },
   "backupEnabled": {
     "en": "Back up daily on schedule",
     "text": "Fazer backup diário conforme o agendamento"
@@ -1642,10 +1626,6 @@
   "copyFailed": {
     "en": "The browser did not allow copying. Select the value and copy it manually.",
     "text": "O navegador não permitiu copiar. Selecione o valor e copie-o manualmente."
-  },
-  "promotionTitle": {
-    "en": "Promotion",
-    "text": "Promoção"
   },
   "promotionHint": {
     "en": "Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.",
@@ -2275,13 +2255,9 @@
     "en": "Language: {value}",
     "text": "Idioma: {value}"
   },
-  "repositoryHint": {
-    "en": "After sign-in, the first repository available to you is selected.",
-    "text": "Depois que você entra, o primeiro repositório disponível é selecionado."
-  },
   "keySignIn": {
-    "en": "Connect with a service or automation key",
-    "text": "Conectar com uma chave de serviço ou de automação"
+    "en": "Sign in with a service key",
+    "text": "Entrar com uma chave de serviço"
   },
   "signInFailed": {
     "en": "Wrong username or password.",
@@ -2302,10 +2278,6 @@
   "idempotencyHint": {
     "en": "Prevents a retried upload from creating a second copy. It is sent as the Idempotency-Key of the request that creates the upload.",
     "text": "Impede que um upload repetido crie uma segunda cópia. É enviada como Idempotency-Key da solicitação que cria o upload."
-  },
-  "idempotencyHelpLabel": {
-    "en": "About duplicate protection",
-    "text": "Sobre a proteção contra duplicatas"
   },
   "assetPathExample": {
     "en": "releases/current.upack",
@@ -2339,18 +2311,6 @@
     "en": "{group} / {name}",
     "text": "{group} / {name}"
   },
-  "repositoryHelpLabel": {
-    "en": "About repository selection",
-    "text": "Sobre a seleção de repositório"
-  },
-  "metadataFilterHelpLabel": {
-    "en": "About exact metadata",
-    "text": "Sobre metadados exatos"
-  },
-  "resumeHelpLabel": {
-    "en": "About resuming",
-    "text": "Sobre a retomada"
-  },
   "downloadHelpLabel": {
     "en": "About download recovery",
     "text": "Sobre a recuperação de downloads"
@@ -2358,10 +2318,6 @@
   "updatePolicyHelpLabel": {
     "en": "About update schedule",
     "text": "Sobre o agendamento de atualizações"
-  },
-  "uploadHelpLabel": {
-    "en": "About upload ID",
-    "text": "Sobre o ID do upload"
   },
   "repositoryModelHelpLabel": {
     "en": "About repositories",
@@ -2715,10 +2671,6 @@
     "en": "Add field",
     "text": "Adicionar campo"
   },
-  "metadataFilter": {
-    "en": "Exact metadata",
-    "text": "Metadados exatos"
-  },
   "metadataFilterHint": {
     "en": "Key and value match exactly, including case. An empty value matches an empty field.",
     "text": "A chave e o valor precisam coincidir exatamente, inclusive maiúsculas e minúsculas. Um valor vazio corresponde a um campo vazio."
@@ -2875,37 +2827,21 @@
     "en": "No downloads yet",
     "text": "Ainda não há downloads"
   },
-  "technicalDetails": {
-    "en": "File identifier",
-    "text": "Identificador do arquivo"
-  },
-  "manageMembers": {
-    "en": "Manage group members",
-    "text": "Gerenciar membros dos grupos"
-  },
-  "manageGrants": {
-    "en": "Manage repository access",
-    "text": "Gerenciar acesso a repositórios"
-  },
   "accountsHeading": {
     "en": "Accounts",
     "text": "Contas"
-  },
-  "groupsHeading": {
-    "en": "Groups and permissions",
-    "text": "Grupos e permissões"
   },
   "tableRegion": {
     "en": "Results table, scroll horizontally for more columns",
     "text": "Tabela de resultados, role na horizontal para ver mais colunas"
   },
   "searchEmpty": {
-    "en": "This repository has no artifacts yet.",
-    "text": "Este repositório ainda não tem artefatos."
+    "en": "This repository has no files. Upload the first one.",
+    "text": "Este repositório não tem arquivos. Envie o primeiro."
   },
   "searchEmptyTitle": {
-    "en": "No artifacts",
-    "text": "Nenhum artefato"
+    "en": "Nothing here yet",
+    "text": "Nada aqui ainda"
   },
   "downloadCleanupFailed": {
     "en": "Saved. Temporary cleanup failed; use Remove finished to retry.",
@@ -3072,24 +3008,24 @@
     "text": "Navegação do espaço de trabalho"
   },
   "catalog": {
-    "en": "Artifacts",
-    "text": "Artefatos"
+    "en": "All files",
+    "text": "Todos os arquivos"
   },
   "packages": {
     "en": "Packages",
     "text": "Pacotes"
   },
   "administration": {
-    "en": "Users and access",
-    "text": "Usuários e acesso"
+    "en": "Users and groups",
+    "text": "Usuários e grupos"
   },
   "upload": {
     "en": "Upload",
     "text": "Upload"
   },
   "history": {
-    "en": "File history",
-    "text": "Histórico de arquivos"
+    "en": "History",
+    "text": "Histórico"
   },
   "metadata": {
     "en": "Artifact details",
@@ -3115,10 +3051,6 @@
     "en": "Same as system",
     "text": "Igual ao sistema"
   },
-  "connection": {
-    "en": "Repository connection",
-    "text": "Conexão com o repositório"
-  },
   "repository": {
     "en": "Repository",
     "text": "Repositório"
@@ -3132,12 +3064,8 @@
     "text": "Cole uma chave de serviço ou de automação"
   },
   "connect": {
-    "en": "Connect",
-    "text": "Conectar"
-  },
-  "disconnect": {
-    "en": "Disconnect",
-    "text": "Desconectar"
+    "en": "Sign in with the key",
+    "text": "Entrar com a chave"
   },
   "keyHint": {
     "en": "The key stays in this tab. It is never saved in browser storage.",
@@ -3155,10 +3083,6 @@
     "en": "Sign in",
     "text": "Entrar"
   },
-  "adminHint": {
-    "en": "Create accounts and grant repository access through groups.",
-    "text": "Crie contas e conceda acesso a repositórios por meio de grupos."
-  },
   "administrator": {
     "en": "Administrator",
     "text": "Administrador"
@@ -3174,10 +3098,6 @@
   "createGroup": {
     "en": "Create group",
     "text": "Criar grupo"
-  },
-  "addMember": {
-    "en": "Add to group",
-    "text": "Adicionar ao grupo"
   },
   "removeMember": {
     "en": "Remove from group",
@@ -3196,8 +3116,8 @@
     "text": "Leitura e gravação"
   },
   "saveGrant": {
-    "en": "Save access",
-    "text": "Salvar acesso"
+    "en": "Give access",
+    "text": "Dar acesso"
   },
   "removeGrant": {
     "en": "Remove access",
@@ -3259,10 +3179,6 @@
     "en": "Group and name are exact matches, ignoring letter case.",
     "text": "Grupo e nome devem coincidir exatamente, sem diferenciar maiúsculas de minúsculas."
   },
-  "applyFilters": {
-    "en": "Apply the filters to see packages.",
-    "text": "Aplique os filtros para ver os pacotes."
-  },
   "apiAddressError": {
     "en": "The Arkvory API address is invalid. Contact the UI administrator.",
     "text": "O endereço da API do Arkvory é inválido. Entre em contato com o administrador da interface."
@@ -3295,21 +3211,65 @@
     "en": "Access updated",
     "text": "Acesso atualizado"
   },
-  "userCreated": {
-    "en": "User created",
-    "text": "Usuário criado"
+  "pageLoading": {
+    "en": "Loading…",
+    "text": "Carregando…"
   },
-  "groupCreated": {
-    "en": "Group created",
-    "text": "Grupo criado"
+  "accessChoose": {
+    "en": "Choose access",
+    "text": "Escolha o acesso"
+  },
+  "accessReadTo": {
+    "en": "{repository}: read only",
+    "text": "{repository}: somente leitura"
+  },
+  "accessWriteTo": {
+    "en": "{repository}: read and write",
+    "text": "{repository}: leitura e gravação"
+  },
+  "accessGroups": {
+    "en": "Groups",
+    "text": "Grupos"
+  },
+  "accessOther": {
+    "en": "Other",
+    "text": "Outro"
+  },
+  "accessAdministrator": {
+    "en": "Administrator: manages users and the server",
+    "text": "Administrador: gerencia usuários e o servidor"
+  },
+  "accessNone": {
+    "en": "No access yet",
+    "text": "Ainda sem acesso"
+  },
+  "accessNobody": {
+    "en": "Nobody yet",
+    "text": "Ninguém ainda"
+  },
+  "accessManage": {
+    "en": "Manage",
+    "text": "Gerenciar"
+  },
+  "accessDone": {
+    "en": "Done",
+    "text": "Concluído"
+  },
+  "accessGroupHint": {
+    "en": "Access to files is given through groups, for administrators too. For a repository chosen here, a fitting group is used or created.",
+    "text": "O acesso aos arquivos é dado por grupos, também para administradores. Para um repositório escolhido aqui, um grupo adequado é usado ou criado."
+  },
+  "userCreatedNoAccess": {
+    "en": "User {name} is created, but access was not given. Open “Manage” in the row and choose a group.",
+    "text": "O usuário {name} foi criado, mas o acesso não foi dado. Abra “Gerenciar” na linha e escolha um grupo."
+  },
+  "userCreated": {
+    "en": "User {name} created",
+    "text": "Usuário {name} criado"
   },
   "signedIn": {
     "en": "Signed in as {name}",
     "text": "Conectado como {name}"
-  },
-  "accountStatus": {
-    "en": "Status",
-    "text": "Status"
   },
   "enabled": {
     "en": "Active",
@@ -3346,6 +3306,10 @@
   "resetPassword": {
     "en": "Reset password",
     "text": "Redefinir senha"
+  },
+  "changePassword": {
+    "en": "Change password",
+    "text": "Alterar senha"
   },
   "passwordChanged": {
     "en": "Password changed; active sessions revoked",
@@ -3431,10 +3395,6 @@
     "en": "Read and write",
     "text": "Leitura e gravação"
   },
-  "tokenPrefix": {
-    "en": "Prefix",
-    "text": "Prefixo"
-  },
   "tokenCreated": {
     "en": "Created",
     "text": "Criado em"
@@ -3487,13 +3447,9 @@
     "en": "Copy failed. The token is selected; copy it manually.",
     "text": "Falha ao copiar. O token está selecionado; copie-o manualmente."
   },
-  "connected": {
-    "en": "Connected",
-    "text": "Conectado"
-  },
   "disconnected": {
-    "en": "Not connected",
-    "text": "Não conectado"
+    "en": "You are signed out.",
+    "text": "Você saiu."
   },
   "uploadFile": {
     "en": "Upload file",
@@ -3535,41 +3491,25 @@
     "en": "{count} loaded",
     "text": "Carregados: {count}"
   },
-  "emptyTitle": {
-    "en": "Not connected",
-    "text": "Não conectado"
-  },
-  "emptyDescription": {
-    "en": "Sign in with your username and password, or connect with a service key.",
-    "text": "Entre com seu nome de usuário e senha ou conecte-se com uma chave de serviço."
-  },
   "noResultsTitle": {
-    "en": "No matching artifacts",
-    "text": "Nenhum artefato correspondente"
+    "en": "Nothing found",
+    "text": "Nada encontrado"
   },
   "noResults": {
     "en": "Change your search or clear the filters.",
     "text": "Altere a pesquisa ou limpe os filtros."
   },
-  "catalogHint": {
-    "en": "Immutable content · Editable metadata",
-    "text": "Conteúdo imutável · Metadados editáveis"
-  },
   "file": {
     "en": "Choose a file",
     "text": "Escolha um arquivo"
-  },
-  "chooseFile": {
-    "en": "File to upload",
-    "text": "Arquivo para enviar"
   },
   "resumeTitle": {
     "en": "Resume an upload",
     "text": "Retomar um upload"
   },
   "resumeHint": {
-    "en": "Have an upload ID? Select the same file and enter the ID below.",
-    "text": "Tem um ID de upload? Selecione o mesmo arquivo e informe o ID abaixo."
+    "en": "Have an upload ID? Enter it, then choose the same file: only the missing part is sent.",
+    "text": "Tem um ID de upload? Digite-o e escolha o mesmo arquivo: só a parte que falta é enviada."
   },
   "uploadId": {
     "en": "Upload ID",
@@ -3583,10 +3523,6 @@
     "en": "Generated automatically",
     "text": "Gerada automaticamente"
   },
-  "startUpload": {
-    "en": "Upload / resume",
-    "text": "Enviar / retomar"
-  },
   "pause": {
     "en": "Pause",
     "text": "Pausar"
@@ -3594,10 +3530,6 @@
   "newUpload": {
     "en": "New upload",
     "text": "Novo upload"
-  },
-  "uploadHint": {
-    "en": "Keep your upload ID to resume after closing this tab.",
-    "text": "Guarde o ID do upload para retomar depois de fechar esta guia."
   },
   "transferTitle": {
     "en": "Transfer status",
@@ -3615,10 +3547,6 @@
     "en": "Uploading · {percent}%",
     "text": "Enviando · {percent}%"
   },
-  "published": {
-    "en": "File published · {id}",
-    "text": "Arquivo publicado · {id}"
-  },
   "paused": {
     "en": "Transfer paused. You can resume it with the same file.",
     "text": "Transferência pausada. Você pode retomá-la com o mesmo arquivo."
@@ -3632,8 +3560,8 @@
     "text": "Abra um arquivo no catálogo ou no histórico."
   },
   "backCatalog": {
-    "en": "Back to artifacts",
-    "text": "Voltar aos artefatos"
+    "en": "Back to files",
+    "text": "Voltar aos arquivos"
   },
   "selected": {
     "en": "Artifact ID",
@@ -3842,10 +3770,6 @@
   "cancelled": {
     "en": "Operation cancelled.",
     "text": "Operação cancelada."
-  },
-  "publishedRefresh": {
-    "en": "File published, but the catalog could not refresh. Open Artifacts to refresh it.",
-    "text": "Arquivo publicado, mas não foi possível atualizar o catálogo. Abra “Artefatos” para atualizá-lo."
   },
   "skip": {
     "en": "Skip to content",
@@ -5160,8 +5084,8 @@
     "text": "Mostrar tours guiados"
   },
   "settingsToursHint": {
-    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
-    "text": "Cada tela principal mostra seu tour uma vez; “Fazer o tour” na barra superior o abre a qualquer momento."
+    "en": "Each key screen shows its tour once; Take the tour in the account menu opens it at any time.",
+    "text": "Cada tela principal mostra seu tour uma vez; “Fazer o tour” no menu da conta o abre a qualquer momento."
   },
   "settingsToursSeen": {
     "en": "Finished tours",
@@ -5224,12 +5148,12 @@
     "text": "Mostrar os tours de novo"
   },
   "tourConsoleLibrary": {
-    "en": "Library",
-    "text": "Biblioteca"
+    "en": "Files",
+    "text": "Arquivos"
   },
   "tourConsoleLibraryText": {
-    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
-    "text": "Artefatos, pacotes UPack, histórico de arquivos e os detalhes do artefato aberto."
+    "en": "Files and packages of the chosen repository, and the history of their versions.",
+    "text": "Arquivos e pacotes do repositório escolhido e o histórico das versões."
   },
   "tourConsoleTransfers": {
     "en": "Transfers",
@@ -5240,36 +5164,20 @@
     "text": "Uploads que continuam após uma queda de conexão e a fila dos seus downloads."
   },
   "tourConsoleResources": {
-    "en": "Resources",
-    "text": "Recursos"
+    "en": "Access",
+    "text": "Acesso"
   },
   "tourConsoleResourcesText": {
-    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
-    "text": "Acesso, repositórios, espelhos, sites, atualizações, módulos e backups, para quem tem os direitos."
+    "en": "Users, groups and service keys. Below it are the server and its sites, for those with the rights.",
+    "text": "Usuários, grupos e chaves de serviço. Abaixo, o servidor e seus sites, para quem tem permissão."
   },
   "tourConsoleConnection": {
-    "en": "Repository connection",
-    "text": "Conexão com o repositório"
+    "en": "Repository",
+    "text": "Repositório"
   },
   "tourConsoleConnectionText": {
-    "en": "The repository the screens work with and the state of the connection to the server.",
-    "text": "O repositório com o qual as telas trabalham e o estado da conexão com o servidor."
-  },
-  "tourConsoleFeedback": {
-    "en": "Feedback",
-    "text": "Feedback"
-  },
-  "tourConsoleFeedbackText": {
-    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
-    "text": "Escreva à ProAnima Studio sobre um problema ou uma ideia. Somente o que o formulário mostra é enviado."
-  },
-  "tourConsoleLanguage": {
-    "en": "Language",
-    "text": "Idioma"
-  },
-  "tourConsoleLanguageText": {
-    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
-    "text": "O idioma do console. Ao lado, o tema claro ou escuro; no início, ambos seguem o sistema."
+    "en": "The repository whose files are on the screen. Choose another one here.",
+    "text": "O repositório cujos arquivos estão na tela. Escolha outro aqui."
   },
   "tourConsoleSettings": {
     "en": "Settings",
@@ -5278,14 +5186,6 @@
   "tourConsoleSettingsText": {
     "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
     "text": "Idioma, tema, tours, licença, privacidade e Sobre. Ctrl+, abre as configurações em qualquer tela."
-  },
-  "tourConsoleAgain": {
-    "en": "Tour of a screen",
-    "text": "Tour da tela"
-  },
-  "tourConsoleAgainText": {
-    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
-    "text": "Este botão mostra o tour da tela em que você está. Os tours podem ser desativados em Configurações."
   },
   "tourCatalogSearch": {
     "en": "Search",
@@ -5296,36 +5196,28 @@
     "text": "Um nome de arquivo ou um valor de metadados encontra os artefatos que o contêm."
   },
   "tourCatalogLabel": {
-    "en": "Label",
-    "text": "Rótulo"
+    "en": "Filters",
+    "text": "Filtros"
   },
   "tourCatalogLabelText": {
-    "en": "Keeps only the artifacts with the chosen label, such as release.",
-    "text": "Mantém apenas os artefatos com o rótulo escolhido, como release."
-  },
-  "tourCatalogExact": {
-    "en": "Exact metadata",
-    "text": "Metadados exatos"
-  },
-  "tourCatalogExactText": {
-    "en": "Search by a key and its value when the whole value must match.",
-    "text": "Pesquisa por uma chave e seu valor, quando o valor inteiro deve coincidir."
+    "en": "Keeps only files with a label, such as release, or with an exact metadata value.",
+    "text": "Mantém só arquivos com um rótulo, como release, ou com um valor exato de metadados."
   },
   "tourCatalogList": {
-    "en": "Artifacts",
-    "text": "Artefatos"
+    "en": "All files",
+    "text": "Todos os arquivos"
   },
   "tourCatalogListText": {
     "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
     "text": "Nome, tamanho, data e rótulos de cada artefato. Selecione um nome para abrir seus detalhes."
   },
   "tourCatalogActions": {
-    "en": "Open and download",
-    "text": "Abrir e baixar"
+    "en": "Download",
+    "text": "Baixar"
   },
   "tourCatalogActionsText": {
-    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
-    "text": "Um link para o artefato e um download pela sua fila na tela Downloads."
+    "en": "Puts the file into your download queue on the Downloads page.",
+    "text": "Coloca o arquivo na sua fila na página “Downloads”."
   },
   "tourCatalogCount": {
     "en": "How many are shown",
@@ -5344,12 +5236,12 @@
     "text": "O caminho curto para um upload no repositório da conexão."
   },
   "tourPackagesGroup": {
-    "en": "Group",
-    "text": "Grupo"
+    "en": "Filters and order",
+    "text": "Filtros e ordem"
   },
   "tourPackagesGroupText": {
-    "en": "Shows the UPack packages of one group.",
-    "text": "Mostra os pacotes UPack de um grupo."
+    "en": "One group, the sorting and the grouping of the list. They apply as you choose.",
+    "text": "Um grupo, a ordenação e o agrupamento da lista. Valem assim que você escolhe."
   },
   "tourPackagesName": {
     "en": "Package name",
@@ -5358,22 +5250,6 @@
   "tourPackagesNameText": {
     "en": "Finds a package by its name.",
     "text": "Encontra um pacote pelo nome."
-  },
-  "tourPackagesSort": {
-    "en": "Order",
-    "text": "Ordem"
-  },
-  "tourPackagesSortText": {
-    "en": "Sorts by group, name or version, in either direction.",
-    "text": "Ordena por grupo, nome ou versão, em qualquer direção."
-  },
-  "tourPackagesGroupBy": {
-    "en": "Grouping",
-    "text": "Agrupamento"
-  },
-  "tourPackagesGroupByText": {
-    "en": "Groups the list by package group or by package name.",
-    "text": "Agrupa a lista por grupo de pacotes ou por nome de pacote."
   },
   "tourPackagesList": {
     "en": "Packages",
@@ -5460,16 +5336,16 @@
     "text": "Arquivo"
   },
   "tourUploadFileText": {
-    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
-    "text": "Escolha ou solte um arquivo de qualquer tamanho. Ele é enviado em partes, nunca lido inteiro na memória."
+    "en": "Drop a file or choose it: the upload starts at once.",
+    "text": "Solte um arquivo ou escolha-o: o envio começa na hora."
   },
   "tourUploadRepository": {
     "en": "Repository",
     "text": "Repositório"
   },
   "tourUploadRepositoryText": {
-    "en": "The file goes to the repository chosen in the connection.",
-    "text": "O arquivo vai para o repositório escolhido na conexão."
+    "en": "The file goes into the repository chosen here.",
+    "text": "O arquivo vai para o repositório escolhido aqui."
   },
   "tourUploadResume": {
     "en": "Resume an upload",
@@ -5479,37 +5355,29 @@
     "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
     "text": "Com o ID do upload e o mesmo arquivo, um upload interrompido continua de onde parou."
   },
-  "tourUploadStart": {
-    "en": "Upload",
-    "text": "Upload"
-  },
-  "tourUploadStartText": {
-    "en": "Starts or resumes the transfer. The file is published once it is complete.",
-    "text": "Inicia ou retoma a transferência. O arquivo é publicado quando estiver completo."
-  },
   "tourUploadPause": {
     "en": "Pause",
     "text": "Pausar"
   },
   "tourUploadPauseText": {
-    "en": "Stops the transfer; Upload continues it.",
-    "text": "Interrompe a transferência; Upload a continua."
+    "en": "While a file uploads, Pause stops it and Continue resumes it.",
+    "text": "Durante o upload, Pausar o interrompe e Continuar o retoma."
   },
   "tourUploadNew": {
     "en": "New upload",
     "text": "Novo upload"
   },
   "tourUploadNewText": {
-    "en": "Clears the form for the next file.",
-    "text": "Limpa o formulário para o próximo arquivo."
+    "en": "After a file, New upload clears the page for the next one.",
+    "text": "Depois de um arquivo, Novo upload limpa a página para o próximo."
   },
   "tourUploadState": {
     "en": "Transfer status",
     "text": "Estado da transferência"
   },
   "tourUploadStateText": {
-    "en": "Progress and the upload ID you need to resume after closing the tab.",
-    "text": "O andamento e o ID do upload de que você precisa para retomar depois de fechar a aba."
+    "en": "The progress appears here while a file uploads, with the upload ID you need to resume after closing the tab.",
+    "text": "Durante o upload, o andamento aparece aqui com o ID de que você precisa para retomar depois de fechar a aba."
   },
   "tourDownloadsQueue": {
     "en": "Queue",
@@ -5564,32 +5432,40 @@
     "text": "Por onde começar"
   },
   "tourDownloadsStartText": {
-    "en": "A download starts from Download next to a file in Artifacts.",
-    "text": "Um download começa em Baixar, ao lado de um arquivo em Artefatos."
+    "en": "A download starts from Download next to a file in Files.",
+    "text": "Um download começa em Baixar, ao lado de um arquivo em Arquivos."
   },
   "tourAdminCreate": {
     "en": "New user",
     "text": "Novo usuário"
   },
   "tourAdminCreateText": {
-    "en": "Creates an account with a password; an administrator can be made here too.",
-    "text": "Cria uma conta com senha; também é possível criar um administrador aqui."
+    "en": "Name, password and access in one window. An administrator can be made here too.",
+    "text": "Nome, senha e acesso em uma só janela. Aqui também se cria um administrador."
   },
   "tourAdminUsers": {
     "en": "Users",
     "text": "Usuários"
   },
   "tourAdminUsersText": {
-    "en": "Every account of the console and what it may do.",
-    "text": "Todas as contas do console e o que cada uma pode fazer."
+    "en": "Everyone with an account and what they reach. “Manage” opens the groups, a new password and turning the account off.",
+    "text": "Todas as contas e o acesso delas. “Gerenciar” abre os grupos, uma nova senha e a desativação da conta."
   },
-  "tourAdminReset": {
-    "en": "Reset a password",
-    "text": "Redefinir senha"
+  "tourAdminPerson": {
+    "en": "One person",
+    "text": "Uma pessoa"
   },
-  "tourAdminResetText": {
-    "en": "Gives a user a new password when the old one is lost.",
-    "text": "Dá ao usuário uma nova senha quando a antiga foi perdida."
+  "tourAdminPersonText": {
+    "en": "Groups, a new password and turning the account off are together in one window.",
+    "text": "Os grupos, uma nova senha e a desativação da conta ficam juntos em uma janela."
+  },
+  "tourAdminGroupOpen": {
+    "en": "One group",
+    "text": "Um grupo"
+  },
+  "tourAdminGroupOpenText": {
+    "en": "Choose the repositories it opens and the people in it.",
+    "text": "Escolha os repositórios que ele abre e as pessoas que fazem parte dele."
   },
   "tourAdminGroup": {
     "en": "New group",
@@ -5598,22 +5474,6 @@
   "tourAdminGroupText": {
     "en": "Groups carry access, so rights are given once for many people.",
     "text": "O acesso é concedido a grupos, de modo que os direitos são dados uma só vez para várias pessoas."
-  },
-  "tourAdminMembers": {
-    "en": "Members",
-    "text": "Membros"
-  },
-  "tourAdminMembersText": {
-    "en": "Adds people to a group and removes them.",
-    "text": "Adiciona pessoas a um grupo e as remove."
-  },
-  "tourAdminGrants": {
-    "en": "Access",
-    "text": "Acesso"
-  },
-  "tourAdminGrantsText": {
-    "en": "Gives a group read or write access to a repository.",
-    "text": "Dá a um grupo acesso de leitura ou de escrita a um repositório."
   },
   "tourAdminGroups": {
     "en": "Groups",
@@ -5898,5 +5758,145 @@
   "backupRetentionChanged": {
     "en": "Retention changed. Review the list again before confirming.",
     "text": "A retenção mudou. Confira a lista novamente antes de confirmar."
+  },
+  "sectionFiles": {
+    "en": "Files",
+    "text": "Arquivos"
+  },
+  "sectionServer": {
+    "en": "Server",
+    "text": "Servidor"
+  },
+  "sectionHelp": {
+    "en": "Help",
+    "text": "Ajuda"
+  },
+  "sectionTabs": {
+    "en": "Pages of the section",
+    "text": "Páginas da seção"
+  },
+  "sectionNotice": {
+    "en": "Needs attention",
+    "text": "Precisa de atenção"
+  },
+  "paletteOpen": {
+    "en": "Quick search",
+    "text": "Busca rápida"
+  },
+  "paletteShortcut": {
+    "en": "Ctrl K",
+    "text": "Ctrl K"
+  },
+  "paletteShortcutMac": {
+    "en": "⌘ K",
+    "text": "⌘ K"
+  },
+  "palettePlaceholder": {
+    "en": "Page, action or file name",
+    "text": "Página, ação ou nome de arquivo"
+  },
+  "paletteEmpty": {
+    "en": "Nothing found. Try another word.",
+    "text": "Nada encontrado. Tente outra palavra."
+  },
+  "account": {
+    "en": "Account",
+    "text": "Conta"
+  },
+  "accountOpen": {
+    "en": "Account and tokens",
+    "text": "Conta e tokens"
+  },
+  "accountMember": {
+    "en": "User",
+    "text": "Usuário"
+  },
+  "accountToken": {
+    "en": "Personal token",
+    "text": "Token pessoal"
+  },
+  "accountKeyNote": {
+    "en": "You signed in with a key. To change a password or create tokens, sign in with a name and password.",
+    "text": "Você entrou com uma chave. Para mudar uma senha ou criar tokens, entre com nome e senha."
+  },
+  "settingsConsole": {
+    "en": "Console settings",
+    "text": "Configurações do console"
+  },
+  "signInTitle": {
+    "en": "Sign in to Arkvory",
+    "text": "Entrar no Arkvory"
+  },
+  "signInChecking": {
+    "en": "Checking",
+    "text": "Verificando"
+  },
+  "signOut": {
+    "en": "Sign out",
+    "text": "Sair"
+  },
+  "passwordShow": {
+    "en": "Show the password",
+    "text": "Mostrar a senha"
+  },
+  "capsLock": {
+    "en": "Caps Lock is on",
+    "text": "O Caps Lock está ativado"
+  },
+  "filters": {
+    "en": "Filters",
+    "text": "Filtros"
+  },
+  "packageNameExact": {
+    "en": "Exact package name",
+    "text": "Nome exato do pacote"
+  },
+  "uploadDrop": {
+    "en": "Drop files here or choose them",
+    "text": "Solte arquivos aqui ou escolha-os"
+  },
+  "uploadDropHint": {
+    "en": "The upload starts at once. A UPack file joins the packages by itself.",
+    "text": "O envio começa na hora. Um arquivo UPack entra sozinho nos pacotes."
+  },
+  "uploadsLeft": {
+    "en": "Files left after this one: {count}",
+    "text": "Arquivos restantes depois deste: {count}"
+  },
+  "uploadContinue": {
+    "en": "Continue",
+    "text": "Continuar"
+  },
+  "uploadResults": {
+    "en": "Uploaded files",
+    "text": "Arquivos enviados"
+  },
+  "uploadedFile": {
+    "en": "Uploaded",
+    "text": "Enviado"
+  },
+  "uploadedPackage": {
+    "en": "Uploaded as package {name} {version}",
+    "text": "Enviado como pacote {name} {version}"
+  },
+  "uploadedNotPackage": {
+    "en": "Uploaded, but not added to the packages.",
+    "text": "Enviado, mas não adicionado aos pacotes."
+  },
+  "uploadedPlain": {
+    "en": "Uploaded as a file: it is not a valid UPack package.",
+    "text": "Enviado como arquivo: não é um pacote UPack válido."
+  },
+  "tokensFor": {
+    "en": "For CI, the command line and other programs that work on your behalf.",
+    "text": "Para CI, a linha de comando e outros programas que trabalham em seu nome."
+  },
+  "tourConsoleSearchText": {
+    "en": "Ctrl+K finds a page, an action or a file from any screen.",
+    "text": "Ctrl+K encontra uma página, uma ação ou um arquivo de qualquer tela."
+  },
+  "tourConsoleAccountText": {
+    "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
+    "text": "Senha e tokens, tema e idioma, feedback, o tour de uma tela e a saída."
   }
 }

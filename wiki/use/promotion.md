@@ -17,7 +17,7 @@ A stage name has 1 to 32 characters: lowercase letters, digits, `.`, `_` or `-`,
 
 ## Add and remove stages {#stages}
 
-In the console, open the artifact in [[ui:metadata]]. The section [[ui:promotionTitle]] shows [[ui:stagesTitle]] with the stages of the build. Enter a [[ui:stageName]] and, if you like, a [[ui:stageComment]], then select [[ui:stageAdd]]. Each stage has a button to remove it, and the console asks to confirm: deployments that ask for this stage will pick another version.
+In the console, open the artifact. The section [[ui:stagesTitle]] shows the stages of the build. Enter a [[ui:stageName]] and, if you like, a [[ui:stageComment]], then select [[ui:stageAdd]]. Each stage has a button to remove it, and the console asks to confirm: deployments that ask for this stage will pick another version.
 
 The stages also show in the catalog, as chips in each row, and in the column [[ui:packageStages]] of [[ui:packages]].
 

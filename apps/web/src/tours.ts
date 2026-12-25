@@ -4,47 +4,47 @@ import type { View } from './routes.js';
 /**
  * Guided tours (ProAnima Brand: set-first-run, the Onboarding component): `console` is the first
  * run, one step for each main part of the window; every key screen has its own tour of at least
- * six stops. A stop whose part is not shown to this person is left out when the tour runs, so
- * administrators' parts may stand in any tour.
+ * six stops. A tour opens on the first visit, when most lists are still empty: a stop names the
+ * place where its part will appear as the fallback. A stop whose part is not shown to this person
+ * is left out when the tour runs, so administrators' parts may stand in any tour.
  */
 export const TOURS = {
   console: [
     {
-      target: '[data-nav="catalog"]',
+      target: '[data-section="files"]',
       fallback: '#navigation-toggle',
       title: 'tourConsoleLibrary',
       body: 'tourConsoleLibraryText',
     },
     {
-      target: '[data-nav="upload"]',
+      target: '[data-section="transfers"]',
       fallback: '#navigation-toggle',
       title: 'tourConsoleTransfers',
       body: 'tourConsoleTransfersText',
     },
     {
-      target: '[data-nav="administration"]',
+      target: '[data-section="access"]',
       title: 'tourConsoleResources',
       body: 'tourConsoleResourcesText',
     },
     {
-      target: '#connection-card',
+      target: '#repository-switch',
       title: 'tourConsoleConnection',
       body: 'tourConsoleConnectionText',
     },
-    { target: '#report-open', title: 'tourConsoleFeedback', body: 'tourConsoleFeedbackText' },
-    { target: '#language', title: 'tourConsoleLanguage', body: 'tourConsoleLanguageText' },
+    { target: '#palette-open', title: 'paletteOpen', body: 'tourConsoleSearchText' },
     {
-      target: '[data-nav="settings"]',
+      target: '[data-section="settings"]',
       fallback: '#navigation-toggle',
       title: 'tourConsoleSettings',
       body: 'tourConsoleSettingsText',
     },
-    { target: '#tour-start', title: 'tourConsoleAgain', body: 'tourConsoleAgainText' },
+    // The last stop holds the button that brings a tour back.
+    { target: '#account-open', title: 'account', body: 'tourConsoleAccountText' },
   ],
   catalog: [
     { target: '#query', title: 'tourCatalogSearch', body: 'tourCatalogSearchText' },
-    { target: '#filter-label', title: 'tourCatalogLabel', body: 'tourCatalogLabelText' },
-    { target: '.catalog-filter', title: 'tourCatalogExact', body: 'tourCatalogExactText' },
+    { target: '#filters-toggle', title: 'tourCatalogLabel', body: 'tourCatalogLabelText' },
     {
       target: '#artifacts tr',
       fallback: '#catalog-empty',
@@ -60,18 +60,31 @@ export const TOURS = {
     { target: '#heading-upload', title: 'tourCatalogUpload', body: 'tourCatalogUploadText' },
   ],
   packages: [
-    { target: '#package-group', title: 'tourPackagesGroup', body: 'tourPackagesGroupText' },
     { target: '#package-name', title: 'tourPackagesName', body: 'tourPackagesNameText' },
-    { target: '#package-sort', title: 'tourPackagesSort', body: 'tourPackagesSortText' },
-    { target: '#package-group-by', title: 'tourPackagesGroupBy', body: 'tourPackagesGroupByText' },
+    {
+      target: '#package-filters-toggle',
+      title: 'tourPackagesGroup',
+      body: 'tourPackagesGroupText',
+    },
+    { target: '#package-clear', title: 'tourPackagesClear', body: 'tourPackagesClearText' },
     {
       target: '#package-rows tr',
       fallback: '#package-status',
       title: 'tourPackagesList',
       body: 'tourPackagesListText',
     },
-    { target: '#package-page-top', title: 'tourPackagesPages', body: 'tourPackagesPagesText' },
-    { target: '#package-clear', title: 'tourPackagesClear', body: 'tourPackagesClearText' },
+    {
+      target: '#package-rows td:last-child',
+      fallback: '#package-status',
+      title: 'tourCatalogActions',
+      body: 'tourCatalogActionsText',
+    },
+    {
+      target: '#package-pager',
+      fallback: '#package-status',
+      title: 'tourPackagesPages',
+      body: 'tourPackagesPagesText',
+    },
   ],
   metadata: [
     { target: '#artifact-summary', title: 'tourDetailsSummary', body: 'tourDetailsSummaryText' },
@@ -80,20 +93,43 @@ export const TOURS = {
     { target: '#annotation-save', title: 'tourDetailsSave', body: 'tourDetailsSaveText' },
     { target: '#download', title: 'tourDetailsDownload', body: 'tourDetailsDownloadText' },
     { target: '#promotion-panel', title: 'tourDetailsStages', body: 'tourDetailsStagesText' },
-    { target: '#asset', title: 'tourDetailsHistory', body: 'tourDetailsHistoryText' },
+    { target: '#artifact-more', title: 'tourDetailsHistory', body: 'tourDetailsHistoryText' },
   ],
   upload: [
     { target: '#upload .file-picker', title: 'tourUploadFile', body: 'tourUploadFileText' },
-    { target: '#connection-card', title: 'tourUploadRepository', body: 'tourUploadRepositoryText' },
+    {
+      target: '#repository-switch',
+      title: 'tourUploadRepository',
+      body: 'tourUploadRepositoryText',
+    },
     { target: '#upload .resume-settings', title: 'tourUploadResume', body: 'tourUploadResumeText' },
-    { target: '#upload-submit', title: 'tourUploadStart', body: 'tourUploadStartText' },
-    { target: '#cancel', title: 'tourUploadPause', body: 'tourUploadPauseText' },
-    { target: '#new-upload', title: 'tourUploadNew', body: 'tourUploadNewText' },
-    { target: '.transfer-card', title: 'tourUploadState', body: 'tourUploadStateText' },
+    {
+      target: '#cancel',
+      fallback: '#upload .file-picker',
+      title: 'tourUploadPause',
+      body: 'tourUploadPauseText',
+    },
+    {
+      target: '#new-upload',
+      fallback: '#upload .file-picker',
+      title: 'tourUploadNew',
+      body: 'tourUploadNewText',
+    },
+    {
+      target: '.transfer-card',
+      fallback: '#upload .file-picker',
+      title: 'tourUploadState',
+      body: 'tourUploadStateText',
+    },
   ],
   downloads: [
-    { target: '#download-summary', title: 'tourDownloadsQueue', body: 'tourDownloadsQueueText' },
-    { target: '#download-policy', title: 'tourDownloadsLimits', body: 'tourDownloadsLimitsText' },
+    {
+      target: '#download-summary',
+      fallback: '#download-empty',
+      title: 'tourDownloadsQueue',
+      body: 'tourDownloadsQueueText',
+    },
+    { target: '.queue-settings', title: 'tourDownloadsLimits', body: 'tourDownloadsLimitsText' },
     {
       target: '#downloads-restore',
       title: 'tourDownloadsRestore',
@@ -108,51 +144,91 @@ export const TOURS = {
     },
     {
       target: '#downloads-clear-finished',
+      fallback: '#download-empty',
       title: 'tourDownloadsClear',
       body: 'tourDownloadsClearText',
     },
     {
-      target: '[data-nav="catalog"]',
+      target: '[data-section="files"]',
       fallback: '#navigation-toggle',
       title: 'tourDownloadsStart',
       body: 'tourDownloadsStartText',
     },
   ],
   administration: [
-    { target: '#create-user', title: 'tourAdminCreate', body: 'tourAdminCreateText' },
-    { target: '#user-rows', title: 'tourAdminUsers', body: 'tourAdminUsersText' },
-    { target: '#reset-password', title: 'tourAdminReset', body: 'tourAdminResetText' },
-    { target: '#create-group', title: 'tourAdminGroup', body: 'tourAdminGroupText' },
-    { target: '#group-member', title: 'tourAdminMembers', body: 'tourAdminMembersText' },
-    { target: '#group-grant', title: 'tourAdminGrants', body: 'tourAdminGrantsText' },
-    { target: '#group-rows', title: 'tourAdminGroups', body: 'tourAdminGroupsText' },
+    { target: '#user-dialog-open', title: 'tourAdminCreate', body: 'tourAdminCreateText' },
+    {
+      target: '#user-rows',
+      fallback: '#user-rows-empty',
+      title: 'tourAdminUsers',
+      body: 'tourAdminUsersText',
+    },
+    {
+      target: '#user-rows button',
+      fallback: '#user-rows-empty',
+      title: 'tourAdminPerson',
+      body: 'tourAdminPersonText',
+    },
+    { target: '#new-group-dialog-open', title: 'tourAdminGroup', body: 'tourAdminGroupText' },
+    {
+      target: '#group-rows',
+      fallback: '#group-rows-empty',
+      title: 'tourAdminGroups',
+      body: 'tourAdminGroupsText',
+    },
+    {
+      target: '#group-rows button',
+      fallback: '#group-rows-empty',
+      title: 'tourAdminGroupOpen',
+      body: 'tourAdminGroupOpenText',
+    },
   ],
   fleet: [
-    { target: '#fleet-overview', title: 'tourFleetOverview', body: 'tourFleetOverviewText' },
-    { target: '#fleet-alerts', title: 'tourFleetAlerts', body: 'tourFleetAlertsText' },
-    { target: '#fleet-map', title: 'tourFleetMap', body: 'tourFleetMapText' },
+    {
+      target: '#fleet-overview',
+      fallback: '#fleet-empty',
+      title: 'tourFleetOverview',
+      body: 'tourFleetOverviewText',
+    },
+    {
+      target: '#fleet-alerts',
+      fallback: '#fleet-empty',
+      title: 'tourFleetAlerts',
+      body: 'tourFleetAlertsText',
+    },
+    {
+      target: '#fleet-map',
+      fallback: '#fleet-empty',
+      title: 'tourFleetMap',
+      body: 'tourFleetMapText',
+    },
     {
       target: '#fleet-table',
       fallback: '#fleet-empty',
       title: 'tourFleetSites',
       body: 'tourFleetSitesText',
     },
-    { target: '#fleet-read-all', title: 'tourFleetRead', body: 'tourFleetReadText' },
     {
-      target: '[data-nav="mirrors"]',
-      fallback: '#navigation-toggle',
-      title: 'tourFleetMirrors',
-      body: 'tourFleetMirrorsText',
+      target: '#fleet-read-all',
+      fallback: '#fleet-empty',
+      title: 'tourFleetRead',
+      body: 'tourFleetReadText',
     },
+    { target: '[data-nav="mirrors"]', title: 'tourFleetMirrors', body: 'tourFleetMirrorsText' },
   ],
   backups: [
     { target: '#backup-state', title: 'tourBackupState', body: 'tourBackupStateText' },
     { target: '#backup-run', title: 'tourBackupRun', body: 'tourBackupRunText' },
     { target: '#backup-agent', title: 'tourBackupAgent', body: 'tourBackupAgentText' },
     { target: '#backup-vault', title: 'tourBackupVault', body: 'tourBackupVaultText' },
-    { target: '#backup-points', title: 'tourBackupPoints', body: 'tourBackupPointsText' },
-    { target: '#backup-jobs', title: 'tourBackupJobs', body: 'tourBackupJobsText' },
-    { target: '#backup-plan', title: 'tourBackupPlan', body: 'tourBackupPlanText' },
+    {
+      target: '#backup-points',
+      fallback: '#backup-points-empty',
+      title: 'tourBackupPoints',
+      body: 'tourBackupPointsText',
+    },
+    { target: '#backup-jobs-card', title: 'tourBackupJobs', body: 'tourBackupJobsText' },
+    { target: '#backup-plan-card', title: 'tourBackupPlan', body: 'tourBackupPlanText' },
   ],
   modules: [
     { target: '#modules-rows', title: 'tourModulesList', body: 'tourModulesListText' },
@@ -165,7 +241,12 @@ export const TOURS = {
     },
     { target: '#pro-card', title: 'tourModulesPro', body: 'tourModulesProText' },
     { target: '#modules-host', title: 'tourModulesHost', body: 'tourModulesHostText' },
-    { target: '#modules-guides', title: 'tourModulesGuides', body: 'tourModulesGuidesText' },
+    {
+      target: '#modules-guides',
+      fallback: '#modules-host',
+      title: 'tourModulesGuides',
+      body: 'tourModulesGuidesText',
+    },
   ],
   settings: [
     {

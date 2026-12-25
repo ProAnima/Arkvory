@@ -10,41 +10,51 @@ La consola usa la misma API HTTP que el [cliente de línea de comandos](../proto
 
 ## Disposición {#layout}
 
-La barra lateral agrupa las secciones. En una pantalla estrecha, la barra lateral pasa a ser el botón [[ui:navigationMenu]].
+La barra lateral muestra las secciones. Si una sección tiene varias páginas, estas aparecen como pestañas debajo del título. En una pantalla estrecha, las secciones se abren con el botón [[ui:navigationMenu]].
 
-| Grupo               | Secciones                                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [[ui:navLibrary]]   | [[ui:catalog]], [[ui:packages]], [[ui:history]], [[ui:metadata]]                                                          |
-| [[ui:navTransfers]] | [[ui:upload]], [[ui:downloads]]                                                                                           |
-| [[ui:navResources]] | [[ui:administration]], [[ui:repositories]], [[ui:services]], [[ui:updates]], [[ui:backups]], [[ui:navStart]], [[ui:help]] |
+| Sección              | Páginas                                                                        |
+| -------------------- | ------------------------------------------------------------------------------ |
+| [[ui:sectionFiles]]  | [[ui:catalog]], [[ui:packages]], [[ui:history]]                                |
+| [[ui:navTransfers]]  | [[ui:upload]], [[ui:downloads]]                                                |
+| [[ui:repositories]]  | [[ui:repositories]], [[ui:capacity]]                                           |
+| [[ui:access]]        | [[ui:administration]], [[ui:services]]                                         |
+| [[ui:sectionServer]] | [[ui:updates]], [[ui:backups]], [[ui:modules]], [[ui:cluster]], [[ui:privacy]] |
+| [[ui:fleet]]         | [[ui:fleet]], [[ui:mirrors]]                                                   |
+| [[ui:sectionHelp]]   | [[ui:navStart]], [[ui:help]]                                                   |
+| [[ui:settings]]      | [[ui:account]], [[ui:settingsConsole]]                                         |
 
-La barra superior muestra el título de la sección, el botón [[ui:uploadFile]], el botón [[ui:reportOpen]] y los controles de apariencia y de idioma.
+Las páginas de archivos trabajan con un solo repositorio. Elíjalo en la lista [[ui:repository]], junto a las pestañas: la página abierta pasa a mostrar el otro repositorio. El botón [[ui:uploadFile]] está en la parte superior de estas páginas.
 
-Cada sección tiene su propia dirección, como `#/catalog`, `#/packages` o `#/backups`. Un artefacto abierto tiene la dirección `#/artifact/<repository>/<id>`. Puede guardar estas direcciones como marcadores y enviarlas a otras personas. La dirección nunca contiene una contraseña, una clave ni un texto de búsqueda. Si abre un enlace antes de iniciar sesión, la consola lo abre después de que inicie sesión.
+[[ui:paletteOpen]], o Ctrl+K (Cmd+K en un Mac), abre una página, inicia una acción o encuentra un archivo por su nombre.
 
-Algunas secciones solo aparecen para determinados usuarios:
+Su nombre, en la parte inferior de la barra lateral, abre un menú: [[ui:accountOpen]], [[ui:settingsConsole]], la apariencia, el idioma, [[ui:tourStart]], [[ui:reportOpen]] y [[ui:signOut]]. En un teléfono, este menú está en la barra superior.
 
-| Sección               | Quién la ve                                                              |
-| --------------------- | ------------------------------------------------------------------------ |
-| [[ui:administration]] | Administradores                                                          |
-| [[ui:repositories]]   | Todos los que han iniciado sesión                                        |
-| [[ui:services]]       | La clave de recuperación y las claves de operador con derechos delegados |
-| [[ui:updates]]        | Administradores                                                          |
-| [[ui:backups]]        | Los administradores y la clave de recuperación                           |
+Cada página tiene su propia dirección, como `#/catalog`, `#/packages` o `#/backups`. Un artefacto abierto tiene la dirección `#/artifact/<repository>/<id>`. Puede guardar estas direcciones como marcadores y enviarlas a otras personas. La dirección nunca contiene una contraseña, una clave ni un texto de búsqueda. Si abre un enlace antes de iniciar sesión, la consola lo abre después de que inicie sesión.
+
+Usted solo ve las páginas que su cuenta o su clave puede usar:
+
+| Página                                                                              | Quién la ve                                                              |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [[ui:administration]], [[ui:updates]], [[ui:modules]], [[ui:privacy]], [[ui:fleet]] | Administradores                                                          |
+| [[ui:backups]]                                                                      | Los administradores y la clave de recuperación                           |
+| [[ui:services]]                                                                     | La clave de recuperación y las claves de operador con derechos delegados |
+| [[ui:cluster]]                                                                      | Los administradores de un [clúster](../operate/cluster)                  |
+
+Un punto junto a [[ui:sectionServer]] significa que algo allí requiere atención, por ejemplo una versión nueva.
 
 ## Inicio de sesión {#signing-in}
 
-Antes de iniciar sesión, la consola muestra una sola tarjeta de inicio de sesión en el centro de la página. Después de iniciar sesión, se pliega en la tarjeta [[ui:connection]], en la parte superior de la página.
+Antes de iniciar sesión, la consola muestra solo la tarjeta de inicio de sesión. Las dos páginas de [[ui:sectionHelp]] se pueden abrir sin una cuenta.
 
 1. Rellene los campos [[ui:accountName]] y [[ui:password]].
 2. Seleccione [[ui:signIn]]. Una sesión dura 12 horas.
-3. En el campo [[ui:repository]], la consola selecciona el primer repositorio que usted puede leer. Para trabajar en otro, escriba su nombre o elíjalo en la lista.
+3. La consola abre los archivos del primer repositorio que usted puede leer.
 
 Para conectarse con una clave en lugar de una contraseña, abra [[ui:keySignIn]], pegue la clave y seleccione [[ui:connect]]. La clave permanece en la memoria de esta pestaña del navegador. La consola nunca la guarda.
 
-El botón [[ui:signUp]] aparece solo cuando el administrador permite el autorregistro. El botón [[ui:disconnect]] cierra la conexión.
+El botón [[ui:signUp]] aparece solo cuando el administrador permite el autorregistro. [[ui:signOut]], en el menú de su cuenta, termina la sesión.
 
-Después de iniciar sesión con una contraseña, puede usar [[ui:changeOwnPassword]] y [[ui:personalAccessTokens]]. Un token de acceso personal es una clave para sus propias herramientas. Consulte [Cuentas y acceso](../use/accounts).
+Para cambiar su contraseña o crear un token de acceso personal, abra [[ui:accountOpen]] en el mismo menú. Un token de acceso personal es una clave para sus propias herramientas. Consulte [Cuentas y acceso](../use/accounts).
 
 ### El primer propietario {#the-first-owner}
 
@@ -56,77 +66,78 @@ Una instalación nueva no tiene cuentas. El instalador gráfico de Windows `Arkv
 
 Un código vale durante 24 horas y una sola vez; un código nuevo sustituye al anterior. El formulario funciona solo mientras no existan cuentas. La clave de recuperación nunca se introduce en el navegador. El propietario es administrador. Además, obtiene acceso de escritura al repositorio `releases` mediante el grupo `arkvory-owners`.
 
-## Biblioteca {#library}
+## Archivos {#library}
 
-### Artefactos {#artifacts}
+### Todos los archivos {#artifacts}
 
-La sección [[ui:catalog]] muestra los archivos publicados del repositorio. Busque por nombre o por un valor de metadatos. Use [[ui:labelFilter]] para mostrar una etiqueta y [[ui:metadataFilter]] para una clave y un valor exactos. Cada fila muestra el nombre, el tamaño, la hora de publicación, las etapas y las etiquetas. Seleccione [[ui:download]] para descargar un archivo o [[ui:open]] para ver sus detalles. El botón [[ui:more]] muestra la página siguiente.
+La página [[ui:catalog]] muestra los archivos publicados del repositorio. Busque por nombre o por un valor de metadatos. En [[ui:filters]] puede indicar además una etiqueta, y una clave y un valor exactos. Cada fila muestra el nombre, el tamaño, la hora de publicación, las etapas y las etiquetas. Seleccione el nombre para ver los detalles de un archivo, o [[ui:download]] para guardarlo. El botón [[ui:more]] muestra la página siguiente.
 
 ### Paquetes {#packages}
 
-La sección [[ui:packages]] muestra las versiones de UPack registradas. Filtre por [[ui:packageGroup]] y [[ui:packageName]], elija [[ui:sortBy]] y [[ui:groupBy]], y seleccione [[ui:apply]]. La columna de etapas muestra dónde se ha promovido cada versión. Consulte [Paquetes](../use/packages).
+La página [[ui:packages]] muestra las versiones de UPack registradas. Introduzca el [[ui:packageName]] exacto, o abra [[ui:filters]] para elegir [[ui:packageGroup]], [[ui:sortBy]] y [[ui:groupBy]]. La lista cambia al instante. La columna de etapas muestra dónde se ha promovido cada versión. Consulte [Paquetes](../use/packages).
 
 ### Historial de archivos {#file-history}
 
-Una ruta de archivo, como `builds/game/1.4/GameSetup.exe`, puede apuntar a contenido nuevo muchas veces. Cada cambio es una versión nueva. En [[ui:history]], introduzca una ruta y seleccione [[ui:historyLoad]]. Verá cada versión con su autor y su hora. Puede abrir cualquier versión para descargar su contenido original. Restaurar una versión antigua crea una versión nueva; no elimina nada. Consulte [Archivos y rutas](../use/files).
+Una ruta de archivo, como `builds/game/1.4/GameSetup.exe`, puede apuntar a contenido nuevo muchas veces. Cada cambio es una versión nueva. En [[ui:history]], elija una ruta de la lista o escríbala, y seleccione [[ui:historyLoad]]. Verá cada versión con su autor y su hora. Puede abrir cualquier versión para descargar su contenido original. Restaurar una versión antigua crea una versión nueva; no elimina nada. Consulte [Archivos y rutas](../use/files).
 
 ### Detalles del artefacto {#artifact-details}
 
-La sección [[ui:metadata]] muestra un artefacto:
+La página de un archivo empieza con su nombre y los botones [[ui:download]] y [[ui:downloadLink]]; este último crea un enlace que funciona durante una hora sin clave. Debajo aparecen:
 
 - **Resumen**: [[ui:summarySize]], [[ui:summaryCreated]] y [[ui:summaryHash]] con un botón [[ui:copyHash]].
+- [[ui:stagesTitle]]: [[ui:stageAdd]] marca el artefacto con una etapa, como `qa` o `release`. [[ui:promoteTitle]] lo publica en otro repositorio. Consulte [Promoción](../use/promotion).
 - **Propiedades**: [[ui:labels]], [[ui:collections]] y [[ui:metadataFields]]. Seleccione [[ui:save]] para guardarlos. El archivo en sí no cambia.
-- **Acciones**: [[ui:download]]; [[ui:downloadLink]] crea un enlace que funciona durante una hora sin clave; [[ui:register]] indexa un archivo UPack.
-- [[ui:assetTitle]]: [[ui:assign]] convierte este artefacto en el contenido actual de una ruta de archivo.
-- [[ui:promotionTitle]]: [[ui:stageAdd]] marca el artefacto con una etapa, como `qa` o `release`. [[ui:promoteSubmit]] lo publica en otro repositorio. Consulte [Promoción](../use/promotion).
 - [[ui:attachmentsTitle]]: [[ui:attachmentAdd]] vincula un manifiesto, un SBOM, una firma, un informe u otro archivo a esta compilación. [[ui:attachmentHistory]] muestra los conjuntos anteriores.
+- [[ui:settingsAdvanced]]: [[ui:register]] indexa un archivo UPack y [[ui:assign]] convierte este artefacto en el contenido actual de una ruta de archivo. Aquí está también el ID del artefacto.
 - [[ui:deletionTitle]]: [[ui:deletionInspect]] muestra qué sigue usando el artefacto. Para eliminarlo, pegue el ID del artefacto y seleccione [[ui:deletionSubmit]]. Eliminar requiere una clave de servicio con la acción `artifact.delete`: una sesión con contraseña, un token personal y la clave de recuperación no pueden eliminar.
 
 ## Transferencias {#transfers}
 
 ### Subida {#upload}
 
-En [[ui:upload]], elija un archivo y seleccione [[ui:startUpload]]. La consola calcula primero el SHA-256 del archivo y después lo envía en partes. El botón [[ui:pause]] detiene la transferencia y conserva las partes ya subidas.
+En [[ui:upload]], suelte un archivo en la página o elíjalo. La subida empieza de inmediato: la consola calcula el SHA-256 del archivo y después lo envía en partes. Un archivo UPack se registra automáticamente como paquete. Los archivos terminados aparecen en la lista de abajo; seleccione un nombre para abrir el archivo. Puede elegir varios archivos a la vez: se suben uno tras otro.
 
-Para continuar más tarde, conserve el ID de la subida. Abra [[ui:resumeTitle]], seleccione el mismo archivo e introduzca el valor de [[ui:uploadId]]. El navegador le avisa antes de que abandone la página durante una subida. Consulte [Transferencias](../use/transfers).
+[[ui:pause]] detiene la transferencia y conserva las partes ya subidas; [[ui:uploadContinue]] envía el resto. Para continuar más tarde, guarde el [[ui:uploadId]]: introdúzcalo en [[ui:resumeTitle]] y después elija el mismo archivo. El navegador le avisa antes de que abandone la página durante una subida. Consulte [Transferencias](../use/transfers).
 
 ### Descargas {#downloads}
 
-La sección [[ui:downloads]] es una cola de los archivos que descarga desde la consola. La consola comprueba el SHA-256 de cada archivo antes de guardar el archivo final.
+La página [[ui:downloads]] es una cola de los archivos que descarga desde la consola. La consola comprueba el SHA-256 de cada archivo antes de guardar el archivo final.
 
-- En [[ui:downloadSettings]] se establecen [[ui:downloadConcurrency]] (de 1 a 8), [[ui:downloadInterval]] y [[ui:downloadWait]].
 - Los botones [[ui:downloadsPause]], [[ui:downloadsResume]], [[ui:downloadsClearWaiting]], [[ui:downloadsCancel]] y [[ui:downloadsClearFinished]] controlan toda la cola.
+- En [[ui:downloadSettings]] se establecen [[ui:downloadConcurrency]] (de 1 a 8), [[ui:downloadInterval]] y [[ui:downloadWait]].
 - Tras recargar la página, vuelva a iniciar sesión y seleccione [[ui:downloadRestore]]. Después reanude cada archivo y elija dónde guardarlo.
 
 Las descargas grandes requieren Chrome o Edge en una dirección segura (HTTPS o el equipo local). Los datos temporales se quedan en el almacenamiento privado del navegador.
 
-## Recursos {#resources}
+## Repositorios, acceso y servidor {#resources}
 
 ### Usuarios y acceso {#users-and-access}
 
-Aquí los administradores gestionan las cuentas de las personas. [[ui:accountsHeading]] enumera las cuentas y [[ui:groupsHeading]] enumera los grupos. Use [[ui:createUser]], [[ui:resetPassword]], [[ui:createGroup]] y [[ui:manageMembers]]. En [[ui:manageGrants]], conceda a un grupo acceso [[ui:read]] o [[ui:write]] a un repositorio por su nombre. Un repositorio no tiene un paso de creación independiente: existe en cuanto lo nombra una concesión de acceso o una política de servicio.
+Los administradores gestionan las cuentas de las personas en [[ui:administration]]. [[ui:createUser]] pide un nombre, una contraseña y el acceso: lectura o escritura en un repositorio, un grupo o derechos de administrador. Con eso, la persona ya puede empezar a trabajar. [[ui:accessManage]], en la fila de una persona o de un grupo, reúne todo en una sola ventana: los grupos o los miembros, el acceso a los repositorios, una contraseña nueva y [[ui:disableUser]].
+
+Un repositorio no tiene un paso de creación independiente: existe en cuanto lo nombra un grupo o una política de servicio. Consulte [Cuentas y acceso](../use/accounts).
 
 ### Repositorios {#repositories}
 
-La sección [[ui:repositories]] muestra los repositorios que usted puede ver, con el apartado [[ui:repositoryRights]]. Cada tarjeta tiene [[ui:repositoryOpen]], [[ui:repositoryStorage]] (cuota, limpieza automática y limpieza física; requiere una clave de servicio con las acciones `storage.read` o `storage.manage`) y, para los administradores, [[ui:repositoryAccess]]. Un repositorio espejo muestra la insignia [[ui:mirrorBadge]]. Consulte [Repositorios](../use/repositories) y [Almacenamiento](../operate/storage).
+La página [[ui:repositories]] muestra los repositorios que usted puede ver, con el apartado [[ui:repositoryRights]]. Cada tarjeta tiene [[ui:repositoryOpen]], [[ui:repositoryStorage]] (cuota, limpieza automática y limpieza física, debajo de la lista; requiere una clave de servicio con las acciones `storage.read` o `storage.manage`) y, para los administradores, [[ui:repositoryAccess]]. Un repositorio espejo muestra la insignia [[ui:mirrorBadge]]. Consulte [Repositorios](../use/repositories) y [Almacenamiento](../operate/storage).
 
-### Acceso de servicios {#service-access}
+### Claves de servicio {#service-access}
 
-Aquí se crean cuentas para herramientas y sistemas de CI. Para ver esta sección, conéctese con la clave de recuperación o con una clave de operador. Seleccione [[ui:serviceCreate]] y después defina [[ui:servicePolicy]]. Los botones [[ui:bindingRead]] y [[ui:bindingPublish]] rellenan conjuntos de permisos habituales.
+La página [[ui:services]] reúne las cuentas de herramientas y sistemas de CI. Para ver esta página, conéctese con la clave de recuperación o con una clave de operador. Seleccione [[ui:serviceCreate]], introduzca un nombre y elija el repositorio y sus permisos: [[ui:bindingRead]] y [[ui:bindingPublish]] rellenan conjuntos habituales.
 
-Para emitir una clave, abra [[ui:serviceKeys]] y seleccione [[ui:keyIssue]]. El secreto se muestra una sola vez. Cópielo, confirme la opción [[ui:keySaved]] y seleccione [[ui:keyActivate]]. Una clave que no se activa caduca a los 15 minutos. Use [[ui:keyRotate]] para sustituir una clave por otra y [[ui:keyRevoke]] para cancelarla de forma definitiva. La sección [[ui:delegations]] permite al propietario conceder a un operador derechos administrativos limitados.
+La cuenta nueva se abre con el formulario de su primera clave. Seleccione [[ui:keyIssue]]. El secreto se muestra una sola vez: cópielo, confirme la opción [[ui:keySaved]] y seleccione [[ui:keyActivate]]. Una clave que no se activa caduca a los 15 minutos. Use [[ui:keyRotate]] para sustituir una clave por otra y [[ui:keyRevoke]] para cancelarla de forma definitiva. [[ui:delegations]] permite al propietario conceder a un operador derechos administrativos limitados.
 
 ### Actualizaciones {#updates}
 
-La sección [[ui:updates]] muestra la [[ui:updateCurrent]] y la [[ui:updateLatest]]. Seleccione [[ui:updateCheck]] o [[ui:updateInstall]]. En [[ui:updateSettings]], active [[ui:updateAutomatic]] y elija la [[ui:updateHour]]. Consulte [Actualizaciones](../install/updates).
+La página [[ui:updates]] indica primero si hay una versión nueva lista. Seleccione [[ui:updateCheck]] o [[ui:updateInstall]]. En [[ui:updateSettings]], active [[ui:updateAutomatic]] y elija la [[ui:updateHour]]. Consulte [Actualizaciones](../install/updates).
 
 ### Copias de seguridad {#backups}
 
-La sección [[ui:backups]] muestra si las copias de seguridad están en buen estado, la última copia, la próxima ejecución, el agente de copias de seguridad y el almacén de copias. Seleccione [[ui:backupRun]] para iniciar una copia. El apartado [[ui:backupPoints]] enumera los puntos de restauración; puede verificar cada byte de un punto o fijarlo. El apartado [[ui:backupPlan]] define la hora diaria, la zona horaria y cuántos puntos se conservan. La restauración es un comando que se ejecuta en el servidor. Consulte [Copias de seguridad](../operate/backups).
+La página [[ui:backups]] indica primero si las copias de seguridad están en buen estado y después muestra la última copia, la próxima ejecución, el agente de copias de seguridad y el almacén de copias. Cada aviso indica el paso siguiente; el botón [[ui:backupScheduleOn]] pone en marcha la programación diaria con un solo clic. Seleccione [[ui:backupRun]] para iniciar una copia. El apartado [[ui:backupPoints]] enumera los puntos de restauración; puede verificar cada byte de un punto o fijarlo. El apartado [[ui:backupPlan]] define la hora diaria, la zona horaria y cuántos puntos se conservan. La restauración es un comando que se ejecuta en el servidor. Consulte [Copias de seguridad](../operate/backups).
 
 ### Primeros pasos y referencia de la API {#getting-started-and-api-reference}
 
-La sección [[ui:navStart]] muestra los primeros pasos para un servidor nuevo. La sección [[ui:help]] enumera comandos de ejemplo. El botón [[ui:helpLoad]] muestra las operaciones de la API que puede invocar su cuenta o clave actual.
+La página [[ui:navStart]] muestra los primeros pasos para un servidor nuevo. La página [[ui:help]] enumera comandos de ejemplo. El botón [[ui:helpLoad]] muestra las operaciones de la API que puede invocar su cuenta o clave actual; si busca en la lista, se cargan solas.
 
 ## Comentarios {#feedback}
 
@@ -136,15 +147,15 @@ Después de iniciar sesión, el botón [[ui:reportOpen]] envía un mensaje a Pro
 
 El control [[ui:theme]] tiene tres opciones: [[ui:system]], [[ui:light]] y [[ui:dark]]. El control [[ui:language]] empieza por [[ui:languageSystem]], la opción predeterminada: la consola sigue los idiomas del navegador y, si ninguno coincide, recurre al inglés. Después enumera todos los idiomas de la consola con su propio nombre: Русский, English, Deutsch, Français, Español, Português (Brasil), 简体中文, 日本語, 한국어, हिन्दी y العربية. La página cambia al instante, sin recargarse y sin perder lo que haya escrito; en árabe se lee de derecha a izquierda. El botón [[ui:helpDocs]] de la sección [[ui:help]] abre esta documentación en el idioma de la consola. El navegador guarda solo el tema y el idioma, nada sobre su cuenta ni sobre sus repositorios.
 
-[[ui:settings]] se abre con Ctrl+, o Cmd+, y ordena estas opciones igual que los demás productos de ProAnima: [[ui:settingsGeneral]] (idioma), [[ui:settingsAppearance]] (tema), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] y [[ui:settingsAbout]]. Cada cambio se aplica al instante. Los administradores ven además enlaces a las páginas de licencia, actualizaciones y estadísticas. [[ui:settingsReset]] devuelve el idioma y el tema de este navegador a sus valores predeterminados. [[ui:settingsAbout]] muestra la versión a los administradores y enlaza el sitio del producto, las notas de versión, las licencias de terceros, la información legal y la privacidad; [[ui:aboutCopy]] copia lo que necesita un mensaje de comentarios.
+La página [[ui:settingsConsole]] se abre con Ctrl+, o Cmd+, y ordena estas opciones igual que los demás productos de ProAnima: [[ui:settingsGeneral]] (idioma), [[ui:settingsAppearance]] (tema), [[ui:settingsAccount]], [[ui:updates]], [[ui:privacy]], [[ui:settingsAdvanced]] y [[ui:settingsAbout]]. Cada cambio se aplica al instante. Los administradores ven además enlaces a las páginas de licencia, actualizaciones y estadísticas. [[ui:settingsReset]] devuelve el idioma y el tema de este navegador a sus valores predeterminados. [[ui:settingsAbout]] muestra la versión a los administradores y enlaza el sitio del producto, las notas de versión, las licencias de terceros, la información legal y la privacidad; [[ui:aboutCopy]] copia lo que necesita un mensaje de comentarios.
 
 ## Recorridos guiados {#guided-tours}
 
-Tras el primer inicio de sesión, un recorrido breve muestra las partes principales de la ventana: biblioteca, transferencias, recursos, conexión al repositorio, comentarios, idioma y configuración. Cada pantalla clave (artefactos, paquetes, detalles del artefacto, subida, descargas, usuarios y acceso, sitios, copias de seguridad, módulos y configuración) muestra su propio recorrido la primera vez que la abre. [[ui:tourSkip]] siempre está visible; [[ui:tourSkip]], Escape y [[ui:tourDone]] terminan un recorrido, y no vuelve a abrirse solo. [[ui:tourStart]] en la barra superior muestra en cualquier momento el recorrido de la pantalla actual. En [[ui:settings]] › [[ui:settingsGeneral]], desactive [[ui:settingsTours]] o elija [[ui:tourRestart]]; [[ui:settingsReset]] también vuelve a activar los recorridos. El navegador solo guarda qué recorridos ha terminado.
+Tras el primer inicio de sesión, un recorrido breve muestra las partes principales de la ventana: las secciones, la lista de repositorios, la búsqueda rápida, los ajustes y el menú de su cuenta. Cada pantalla clave (artefactos, paquetes, detalles del artefacto, subida, descargas, usuarios y acceso, sitios, copias de seguridad, módulos y ajustes) muestra su propio recorrido la primera vez que la abre. [[ui:tourSkip]] siempre está visible; [[ui:tourSkip]], Escape y [[ui:tourDone]] terminan un recorrido, y no vuelve a abrirse solo. [[ui:tourStart]], en el menú de su cuenta, muestra en cualquier momento el recorrido de la pantalla actual. En [[ui:settingsConsole]] › [[ui:settingsGeneral]], desactive [[ui:settingsTours]] o elija [[ui:tourRestart]]; [[ui:settingsReset]] también vuelve a activar los recorridos. El navegador solo guarda qué recorridos ha terminado.
 
 ## Arkvory Pro {#arkvory-pro}
 
-[[ui:proOpen]] en [[ui:modules]] y en [[ui:settings]] › [[ui:settingsAccount]] muestra lo que añaden los módulos de pago: deduplicación y transferencias delta; sin licencia, los datos siguen siendo legibles. La consola no vende Pro: desde la misma ventana puede escribir a ProAnima Studio, y [[ui:licenceHaveKey]] muestra el comando que activa una clave en el servidor. Consulte [Licencias](../operate/licenses).
+[[ui:proOpen]] en [[ui:modules]] y en [[ui:settingsConsole]] › [[ui:settingsAccount]] muestra lo que añaden los módulos de pago: deduplicación y transferencias delta; sin licencia, los datos siguen siendo legibles. La consola no vende Pro: desde la misma ventana puede escribir a ProAnima Studio, y [[ui:licenceHaveKey]] muestra el comando que activa una clave en el servidor. Consulte [Licencias](../operate/licenses).
 
 ## Páginas relacionadas {#related-pages}
 

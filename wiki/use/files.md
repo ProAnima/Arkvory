@@ -45,8 +45,8 @@ The answer has `path`, `revision`, `created` and the `artifact` with its `id`, `
 ### In the console {#put-console}
 
 1. Upload the file in [[ui:upload]]. See [Uploads and downloads](./transfers).
-2. Open the artifact in [[ui:catalog]] with [[ui:open]].
-3. In [[ui:assetTitle]] enter the [[ui:assetPath]], for example `releases/current.upack`.
+2. Select the name of the uploaded file there, or later in [[ui:catalog]], to open its page.
+3. Open [[ui:settingsAdvanced]]. In [[ui:assetTitle]] enter the [[ui:assetPath]], for example `releases/current.upack`.
 4. Enter the [[ui:currentRevision]]: `0` for a new path, or the current revision shown in [[ui:history]].
 5. Select [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Revisions and history {#history}
 
-In the console open [[ui:history]], type the path in [[ui:assetPath]] and select [[ui:historyLoad]]. The table shows the [[ui:revision]], the time ([[ui:date]]), the author ([[ui:actor]]) and, for restored revisions, the revision they come from ([[ui:source]]). The newest is first. [[ui:historyMore]] loads older ones, 50 at a time. [[ui:open]] on a row opens that revision's artifact, from where you can download its original content.
+In the console open [[ui:history]], choose the path in [[ui:assetPath]] from the suggested ones or type it, and select [[ui:historyLoad]]. The table shows the [[ui:revision]], the time ([[ui:date]]), the author ([[ui:actor]]) and, for restored revisions, the revision they come from ([[ui:source]]). The newest is first. [[ui:historyMore]] loads older ones, 50 at a time. [[ui:open]] on a row opens that revision's artifact, from where you can download its original content.
 
 With the API, `getAssetHistory` (`…/asset/history?path=&before=`) returns the pages, newest first, and `before` is the last revision of the previous page. `getAssetRevision` (`…/asset/revision?path=&revision=`) returns one revision. Author and time are empty for revisions written before the history recorded them. Reading needs `asset.read`.
 
@@ -116,7 +116,7 @@ Every artifact carries three kinds of notes. You can change them any time. The f
 
 Labels are free text. They give no access and move no file. The console suggests [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`), but any label is valid, and `relase` is not corrected. For an approval that deployments rely on, use a stage ([Stages and promotion](./promotion)).
 
-**Console.** Open the artifact in [[ui:metadata]]. Enter [[ui:labels]] and [[ui:collections]] separated by commas. Use [[ui:metadataAdd]] for a field in [[ui:metadataFields]]: a [[ui:metadataKey]] and a [[ui:metadataValue]]. [[ui:metadataJson]] edits the same data as JSON. Select [[ui:save]].
+**Console.** Open the artifact. Enter [[ui:labels]] and [[ui:collections]] separated by commas. Use [[ui:metadataAdd]] for a field in [[ui:metadataFields]]: a [[ui:metadataKey]] and a [[ui:metadataValue]]. [[ui:metadataJson]] edits the same data as JSON. Select [[ui:save]].
 
 **arkvoryctl.** At upload time, `--label test` adds one label, and `--file metadata.json` gives `labels` and `metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 You need `annotation.read` to read and `annotation.write` with `artifact.read` to write.
 
-**Search.** In [[ui:catalog]], type text in [[ui:search]]: it matches the file name and metadata values, ignoring case. [[ui:labelFilter]] shows one label. [[ui:metadataFilter]] matches a key and a value exactly, including case. With `arkvoryctl`:
+**Search.** In [[ui:catalog]], type text in the search field: it matches the file name and metadata values, ignoring case. [[ui:filters]] opens more: [[ui:labelFilter]] shows one label, and [[ui:metadataKey]] with [[ui:metadataValue]] match exactly, including case. With `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

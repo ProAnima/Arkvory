@@ -7,6 +7,7 @@ import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { setup } from '../integration/fixture.mjs';
 import { exerciseLostKeyResponse } from './management-failures.mjs';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, entryOf, openPage, pagesOf, signOut } from './shell.mjs';
 
 const cleanup = [],
   secret = randomUUID() + randomUUID();
@@ -37,38 +38,44 @@ try {
   });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const go = async (view) => {
-    if (!(await page.locator(`[data-nav=${view}]`).isVisible()))
-      await page.locator('#navigation-toggle').click();
-    await page.locator(`[data-nav=${view}]`).click();
-  };
   await page.goto(base + '/console/');
   await chooseLanguage(page, 'en');
   await fillKey(page, secret);
   await page.locator('#connect-submit').click();
-  await page.locator('#services-nav').waitFor();
-  await go('repositories');
+  await entryOf(page, 'services');
+  await openPage(page, 'repositories');
   await page.locator('[data-repository-id=releases]').waitFor();
   await page.locator('[data-repository-id=releases] button[data-i18n=repositoryOpen]').click();
-  await page.locator('#services-nav').waitFor();
+  await entryOf(page, 'services');
   assert.equal(await page.locator('#repository').inputValue(), 'releases');
-  await go('services');
+  await openPage(page, 'services');
   await page.locator('#service-account-list [data-i18n=serviceEmpty]').waitFor();
   await page
     .locator('#service-account-list [role=tooltip][data-i18n=serviceEmptyOwner]')
     .waitFor({ state: 'attached' });
-  await page.locator('summary[data-i18n=serviceCreate]').click();
+  await page.locator('#service-create-open').click();
+  // The usual account needs only a name: it reads the repository the console works with.
   await page.locator('#service-create-name').fill('browser-ci');
   const create = page.locator('#service-create-form');
-  await create.locator('[data-i18n=bindingAdd]').click();
-  await create.locator('.binding-row input').first().fill('releases');
-  await create.locator('[data-i18n=bindingRead]').click();
+  assert.equal(await create.locator('.binding-row input').first().inputValue(), 'releases');
+  assert.equal(
+    await create.locator('[data-i18n=bindingRead]').getAttribute('aria-pressed'),
+    'true',
+  );
   await create.locator('button[type=submit]').click();
   await page.locator('#service-selected').waitFor();
   const account = (await client.serviceAccounts()).items.find((a) => a.name === 'browser-ci');
   assert.ok(account);
-  await page.locator('summary[data-i18n=keyIssue]').click();
+  assert.deepEqual(
+    account.bindings.map((binding) => binding.resource.id),
+    ['releases'],
+  );
+  // An account without a key does nothing: the form for its key is open already.
+  await page.locator('#service-key-name').waitFor();
+  assert.equal(await page.locator('#service-key-name').inputValue(), 'browser-ci');
+  await page.waitForFunction(() => document.activeElement?.id === 'service-key-name');
   await page.locator('#service-key-name').fill('browser-key');
+  await page.locator('summary[data-i18n=keyRights]').click();
   assert.equal(
     await page.locator('#service-key-form input[data-permission="artifact.delete"]').isDisabled(),
     true,
@@ -158,10 +165,10 @@ try {
   await chooseLanguage(viewer, 'en');
   await fillKey(viewer, replacementSecret);
   await viewer.locator('#connect-submit').click();
-  await viewer.locator('#services-nav').waitFor();
-  await viewer.locator('#services-nav').click();
+  await entryOf(viewer, 'services');
+  await openPage(viewer, 'services');
   await viewer.locator(`[data-account-id="${target.id}"]`).waitFor();
-  assert.equal(await viewer.locator('summary[data-i18n=serviceCreate]').isVisible(), false);
+  assert.equal(await viewer.locator('#service-create-open').isVisible(), false);
   await viewer.locator(`[data-account-id="${target.id}"] button`).click();
   await viewer.locator('#service-selected').waitFor();
   assert.equal(await viewer.locator('#service-policy-form button[type=submit]').isDisabled(), true);
@@ -200,10 +207,10 @@ try {
     for (const theme of ['light', 'dark'])
       for (const language of ['ru', 'en']) {
         await page.setViewportSize({ width, height: 1000 });
-        await page.locator('#theme').selectOption(theme);
+        await chooseTheme(page, theme);
         await chooseLanguage(page, language);
         for (const view of ['services', 'repositories']) {
-          await go(view);
+          await openPage(page, view);
           assert.equal(
             await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
             false,
@@ -217,12 +224,11 @@ try {
         }
       }
   // Clearing the identity erases dynamic administration forms, including any issued secret.
-  await page.locator('#connection-card > summary').click();
-  await fillKey(page, '');
+  await signOut(page);
   await chooseLanguage(page, 'en');
   assert.equal(await page.locator('#services-controls').textContent(), '');
   assert.equal((await page.locator('#issued-secret').inputValue()).length, 0);
-  assert.equal(await page.locator('#services-nav').isVisible(), false);
+  assert.equal((await pagesOf(page)).includes('services'), false);
   const storage = await page.evaluate(() => JSON.stringify({ ...localStorage }));
   assert.equal(storage.includes(firstSecret) || storage.includes(replacementSecret), false);
   assert.deepEqual(errors, []);

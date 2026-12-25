@@ -3,6 +3,7 @@ import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { UserTokenResponse } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, dateMessage, message } from './i18n.js';
+import { labelledCell } from './management-dom.js';
 import type { MessageKey } from './messages.js';
 import { tokenLifetime, tokenRequest, tokenScopeChoice, tokenState } from './user-token-model.js';
 
@@ -12,17 +13,15 @@ const stateKeys = {
   expired: 'tokenExpired',
 } as const satisfies Record<string, MessageKey>;
 
-function cell(key?: MessageKey): HTMLTableCellElement {
-  const td = document.createElement('td');
-  if (key) message(td, key);
-  return td;
-}
-function dateCell(value: string | null, empty: MessageKey): HTMLTableCellElement {
-  const td = cell();
-  if (value) dateMessage(td, value);
-  else message(td, empty);
-  return td;
-}
+const wordCell = (label: MessageKey, word: MessageKey) =>
+  labelledCell(label, (node) => {
+    message(node, word);
+  });
+const dateCell = (label: MessageKey, value: string | null, empty: MessageKey) =>
+  labelledCell(label, (node) => {
+    if (value) dateMessage(node, value);
+    else message(node, empty);
+  });
 function button(key: MessageKey, className: string, onclick: () => void): HTMLButtonElement {
   const result = document.createElement('button');
   result.type = 'button';
@@ -52,22 +51,21 @@ function revokeControl(
 
 function tokenRow(token: UserTokenResponse, now: number, revoke: () => void) {
   const tr = document.createElement('tr');
-  const name = cell();
-  name.textContent = token.name;
-  const prefix = cell();
-  prefix.className = 'mono';
+  const name = document.createElement('td');
+  const prefix = document.createElement('div');
+  prefix.className = 'mono hint';
   prefix.textContent = token.prefix;
+  name.append(token.name, prefix);
   const state = tokenState(token, now);
-  const action = cell();
+  const action = document.createElement('td');
   if (state === 'active') action.append(revokeControl(token, action, revoke));
   tr.append(
     name,
-    prefix,
-    cell(token.scope === 'read' ? 'tokenScopeRead' : 'tokenScopeReadWrite'),
-    dateCell(token.createdAt, 'tokenNoExpiry'),
-    dateCell(token.expiresAt, 'tokenNoExpiry'),
-    dateCell(token.lastUsedAt, 'tokenNeverUsed'),
-    cell(stateKeys[state]),
+    wordCell('tokenScope', token.scope === 'read' ? 'tokenScopeRead' : 'tokenScopeReadWrite'),
+    dateCell('tokenCreated', token.createdAt, 'tokenNoExpiry'),
+    dateCell('tokenExpires', token.expiresAt, 'tokenNoExpiry'),
+    dateCell('tokenLastUsed', token.lastUsedAt, 'tokenNeverUsed'),
+    wordCell('tokenStatus', stateKeys[state]),
     action,
   );
   return tr;
@@ -91,7 +89,7 @@ export function installUserTokens(
   client: ArkvoryClient,
   run: (action: () => Promise<void>) => void,
 ) {
-  const panel = element('personal-tokens', HTMLDetailsElement);
+  const panel = element('personal-tokens', HTMLElement);
   const form = element('create-token-form', HTMLFormElement);
   const nameInput = element('new-token-name', HTMLInputElement);
   const expiry = element('new-token-expiry', HTMLSelectElement);
@@ -101,6 +99,9 @@ export function installUserTokens(
   const copyStatus = element('copy-token-status', HTMLOutputElement);
   const rows = element('user-token-rows', HTMLTableSectionElement);
   const emptyHint = element('user-tokens-empty', HTMLParagraphElement);
+  const table = element('user-tokens-table', HTMLElement);
+  // A token that arrives after its owner signed out is shown to nobody.
+  let person = 0;
   installCopy(resultValue, element('copy-token-button', HTMLButtonElement), copyStatus);
 
   const refresh = async () => {
@@ -114,6 +115,7 @@ export function installUserTokens(
     }
     const now = Date.now();
     emptyHint.hidden = tokens.length > 0;
+    table.hidden = tokens.length === 0;
     rows.replaceChildren(
       ...tokens.map((token) =>
         tokenRow(token, now, () => {
@@ -135,8 +137,10 @@ export function installUserTokens(
       tokenScopeChoice(scope.value),
       Date.now(),
     );
+    const owner = person;
     run(async () => {
       const created = await client.createToken(name, request);
+      if (owner !== person) return;
       nameInput.value = '';
       resultValue.value = created.token;
       clearMessage(copyStatus);
@@ -147,13 +151,14 @@ export function installUserTokens(
 
   return {
     show() {
+      person++;
       panel.hidden = false;
       resultCard.hidden = true;
       resultValue.value = '';
     },
     hide() {
+      person++;
       panel.hidden = true;
-      panel.open = false;
       resultCard.hidden = true;
       resultValue.value = '';
       rows.replaceChildren();

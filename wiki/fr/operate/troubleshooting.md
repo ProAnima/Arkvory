@@ -94,7 +94,7 @@ Pendant une mise à jour, la console se reconnecte d’elle-même. N’envoyez p
 
 **Cause.** Le message est [[ui:signInFailed]] (401 `invalid_credentials`). Le serveur donne la même réponse pour un nom incorrect, un mot de passe incorrect et un compte désactivé, afin que personne ne puisse découvrir quels noms existent.
 
-**Correction.** Un administrateur peut vérifier le compte dans [[ui:administration]] et utiliser [[ui:enableUser]] s’il est désactivé, ou [[ui:resetPassword]] pour définir un nouveau mot de passe.
+**Correction.** Un administrateur peut ouvrir le compte avec [[ui:accessManage]] dans [[ui:administration]] et utiliser [[ui:enableUser]] s’il est désactivé, ou [[ui:resetPassword]] pour définir un nouveau mot de passe.
 
 ### Trop de tentatives {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Pendant une mise à jour, la console se reconnecte d’elle-même. N’envoyez p
 
 1. Lisez la clé dans `config/bootstrap-token.txt` en tant que root ou Administrateur.
 2. Dans la console, ouvrez [[ui:keySignIn]], collez la clé et sélectionnez [[ui:connect]].
-3. Ouvrez [[ui:administration]]. Utilisez [[ui:resetPassword]] pour le compte, ou [[ui:createUser]] pour créer un nouvel administrateur.
-4. Sélectionnez [[ui:disconnect]] et connectez-vous avec le compte.
+3. Ouvrez [[ui:administration]]. Sélectionnez [[ui:accessManage]] sur la ligne du compte et utilisez [[ui:resetPassword]], ou créez un nouvel administrateur avec [[ui:createUser]].
+4. Sélectionnez [[ui:signOut]] dans le menu en bas de la barre latérale et connectez-vous avec le compte.
 
 Le formulaire [[ui:welcomeOwner]] ne fonctionne que tant que le serveur n’a aucun compte.
 
@@ -294,7 +294,7 @@ Relancez le programme d’installation graphique pour restaurer les types de dé
 
 **Envoyez des commentaires avec les journaux.**
 
-1. Connectez-vous et sélectionnez [[ui:reportOpen]] dans la barre supérieure.
+1. Connectez-vous, ouvrez le menu de votre compte et sélectionnez [[ui:reportOpen]].
 2. Décrivez le problème et ajoutez l’ID de requête. Vous pouvez ajouter jusqu’à 6 captures d’écran.
 3. Si vous êtes administrateur, activez [[ui:reportServerLog]]. Cela joint les dernières lignes de journal de l’API (environ 1,5 MiB) et un résumé du système sans adresses ni secrets.
 4. Sélectionnez [[ui:reportShow]] pour voir exactement ce qui sera envoyé, puis [[ui:reportSend]].

@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### 在控制台中 {#put-console}
 
 1. 在 [[ui:upload]] 中上传文件。参见[上传与下载](./transfers)。
-2. 使用 [[ui:open]] 在 [[ui:catalog]] 中打开该制品。
-3. 在 [[ui:assetTitle]] 中输入 [[ui:assetPath]]，例如 `releases/current.upack`。
+2. 在那里选择已上传文件的名称，打开它的页面。之后也可以在 [[ui:catalog]] 中选择。
+3. 打开 [[ui:settingsAdvanced]]。在 [[ui:assetTitle]] 中输入 [[ui:assetPath]]，例如 `releases/current.upack`。
 4. 输入 [[ui:currentRevision]]：新路径为 `0`，或 [[ui:history]] 中显示的当前修订版本。
 5. 选择 [[ui:assign]]。
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## 修订版本与历史记录 {#history}
 
-在控制台中打开 [[ui:history]]，在 [[ui:assetPath]] 中输入路径，然后选择 [[ui:historyLoad]]。表格显示 [[ui:revision]]、时间（[[ui:date]]）、作者（[[ui:actor]]），以及对于恢复的修订版本，它们来自哪个修订版本（[[ui:source]]）。最新的在前。[[ui:historyMore]] 每次加载 50 个较旧的修订版本。某一行上的 [[ui:open]] 会打开该修订版本的制品，您可以从中下载其原始内容。
+在控制台中打开 [[ui:history]]，在 [[ui:assetPath]] 中选择建议的路径或自行输入，然后选择 [[ui:historyLoad]]。表格显示 [[ui:revision]]、时间（[[ui:date]]）、作者（[[ui:actor]]），以及对于恢复的修订版本，它们来自哪个修订版本（[[ui:source]]）。最新的在前。[[ui:historyMore]] 每次加载 50 个较旧的修订版本。某一行上的 [[ui:open]] 会打开该修订版本的制品，您可以从中下载其原始内容。
 
 使用 API 时，`getAssetHistory`（`…/asset/history?path=&before=`）返回各页，最新的在前，`before` 是上一页的最后一个修订版本。`getAssetRevision`（`…/asset/revision?path=&revision=`）返回一个修订版本。对于在历史记录开始记录之前写入的修订版本，作者和时间为空。读取需要 `asset.read`。
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 标签是自由文本。它们不授予访问权限，也不移动文件。控制台会建议 [[ui:labelPresets]]（`nightly`、`test`、`staging`、`release`），但任何标签都有效，并且不会纠正 `relase`。对于部署所依赖的批准，请使用阶段（[阶段与晋级](./promotion)）。
 
-**控制台。** 在 [[ui:metadata]] 中打开该制品。输入以逗号分隔的 [[ui:labels]] 和 [[ui:collections]]。使用 [[ui:metadataAdd]] 在 [[ui:metadataFields]] 中添加字段：一个 [[ui:metadataKey]] 和一个 [[ui:metadataValue]]。[[ui:metadataJson]] 以 JSON 编辑相同的数据。选择 [[ui:save]]。
+**控制台。** 打开该制品。输入以逗号分隔的 [[ui:labels]] 和 [[ui:collections]]。使用 [[ui:metadataAdd]] 在 [[ui:metadataFields]] 中添加字段：一个 [[ui:metadataKey]] 和一个 [[ui:metadataValue]]。[[ui:metadataJson]] 以 JSON 编辑相同的数据。选择 [[ui:save]]。
 
 **arkvoryctl。** 在上传时，`--label test` 会添加一个标签，`--file metadata.json` 提供 `labels` 和 `metadata`：
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 读取需要 `annotation.read`，写入需要 `annotation.write` 和 `artifact.read`。
 
-**搜索。** 在 [[ui:catalog]] 中，在 [[ui:search]] 里输入文本：它会匹配文件名和元数据值，忽略大小写。[[ui:labelFilter]] 显示一个标签。[[ui:metadataFilter]] 精确匹配键和值，包括大小写。使用 `arkvoryctl`：
+**搜索。** 在 [[ui:catalog]] 的搜索框中输入文本：它会匹配文件名和元数据值，忽略大小写。[[ui:filters]] 提供更多条件：[[ui:labelFilter]] 只显示带有某个标签的文件，[[ui:metadataKey]] 和 [[ui:metadataValue]] 则精确匹配，包括大小写。使用 `arkvoryctl`：
 
 ```bash
 arkvoryctl search --query game --label release

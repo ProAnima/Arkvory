@@ -45,8 +45,8 @@ La respuesta tiene `path`, `revision`, `created` y el `artifact` con su `id`, `s
 ### En la consola {#put-console}
 
 1. Suba el archivo en [[ui:upload]]. Consulte [Subidas y descargas](./transfers).
-2. Abra el artefacto en [[ui:catalog]] con [[ui:open]].
-3. En [[ui:assetTitle]] introduzca la [[ui:assetPath]], por ejemplo `releases/current.upack`.
+2. Para abrir la página del archivo subido, seleccione su nombre allí mismo o, más tarde, en [[ui:catalog]].
+3. Abra [[ui:settingsAdvanced]]. En [[ui:assetTitle]] introduzca la [[ui:assetPath]], por ejemplo `releases/current.upack`.
 4. Introduzca la [[ui:currentRevision]]: `0` para una ruta nueva, o la revisión actual que se muestra en [[ui:history]].
 5. Seleccione [[ui:assign]].
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## Revisiones e historial {#history}
 
-En la consola abra [[ui:history]], escriba la ruta en [[ui:assetPath]] y seleccione [[ui:historyLoad]]. La tabla muestra la [[ui:revision]], el momento ([[ui:date]]), el autor ([[ui:actor]]) y, para las revisiones restauradas, la revisión de la que provienen ([[ui:source]]). La más reciente es la primera. [[ui:historyMore]] carga las más antiguas, 50 a la vez. [[ui:open]] en una fila abre el artefacto de esa revisión, desde donde puede descargar su contenido original.
+En la consola abra [[ui:history]], elija la ruta en [[ui:assetPath]] entre las sugeridas o escríbala, y seleccione [[ui:historyLoad]]. La tabla muestra la [[ui:revision]], el momento ([[ui:date]]), el autor ([[ui:actor]]) y, para las revisiones restauradas, la revisión de la que provienen ([[ui:source]]). La más reciente es la primera. [[ui:historyMore]] carga las más antiguas, 50 a la vez. [[ui:open]] en una fila abre el artefacto de esa revisión, desde donde puede descargar su contenido original.
 
 Con la API, `getAssetHistory` (`…/asset/history?path=&before=`) devuelve las páginas, de la más reciente a la más antigua, y `before` es la última revisión de la página anterior. `getAssetRevision` (`…/asset/revision?path=&revision=`) devuelve una revisión. El autor y el momento están vacíos para las revisiones escritas antes de que el historial los registrara. Leer necesita `asset.read`.
 
@@ -116,7 +116,7 @@ Cada artefacto lleva tres tipos de anotaciones. Puede cambiarlas en cualquier mo
 
 Las etiquetas son texto libre. No dan acceso ni mueven ningún archivo. La consola sugiere [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`), pero cualquier etiqueta es válida, y `relase` no se corrige. Para una aprobación en la que los despliegues confíen, use una etapa ([Etapas y promoción](./promotion)).
 
-**Consola.** Abra el artefacto en [[ui:metadata]]. Introduzca [[ui:labels]] y [[ui:collections]] separados por comas. Use [[ui:metadataAdd]] para un campo en [[ui:metadataFields]]: una [[ui:metadataKey]] y un [[ui:metadataValue]]. [[ui:metadataJson]] edita los mismos datos como JSON. Seleccione [[ui:save]].
+**Consola.** Abra el artefacto. Introduzca [[ui:labels]] y [[ui:collections]] separados por comas. Use [[ui:metadataAdd]] para un campo en [[ui:metadataFields]]: una [[ui:metadataKey]] y un [[ui:metadataValue]]. [[ui:metadataJson]] edita los mismos datos como JSON. Seleccione [[ui:save]].
 
 **arkvoryctl.** Al subir, `--label test` agrega una etiqueta, y `--file metadata.json` da `labels` y `metadata`:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 Necesita `annotation.read` para leer y `annotation.write` con `artifact.read` para escribir.
 
-**Búsqueda.** En [[ui:catalog]], escriba texto en [[ui:search]]: coincide con el nombre del archivo y los valores de metadatos, sin distinguir mayúsculas de minúsculas. [[ui:labelFilter]] muestra una etiqueta. [[ui:metadataFilter]] coincide con una clave y un valor exactamente, incluido el uso de mayúsculas. Con `arkvoryctl`:
+**Búsqueda.** En [[ui:catalog]], escriba texto en el campo de búsqueda: coincide con el nombre del archivo y los valores de metadatos, sin distinguir mayúsculas de minúsculas. [[ui:filters]] abre más opciones: [[ui:labelFilter]] muestra los archivos con una etiqueta, y [[ui:metadataKey]] y [[ui:metadataValue]] deben coincidir exactamente, incluido el uso de mayúsculas. Con `arkvoryctl`:
 
 ```bash
 arkvoryctl search --query game --label release

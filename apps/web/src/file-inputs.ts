@@ -16,8 +16,9 @@ export function initializeFileInputs() {
     selection.className = 'file-control-selection';
     selection.setAttribute('aria-live', 'polite');
     const refresh = () => {
-      const file = input.files?.[0];
-      if (file) {
+      const [file, ...others] = input.files ?? [];
+      if (others.length) message(selection, 'filesSelected', { count: others.length + 1 });
+      else if (file) {
         delete selection.dataset['i18n'];
         selection.textContent = file.name;
       } else message(selection, 'fileNotSelected');

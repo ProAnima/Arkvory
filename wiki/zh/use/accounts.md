@@ -37,11 +37,14 @@ Arkvory 识别四种凭据。人使用密码登录。他们自己的工具使用
 在控制台中：
 
 1. 以管理员身份登录，并打开 [[ui:administration]]。
-2. 展开 [[ui:createUser]]。
-3. 输入 [[ui:accountName]] 和 [[ui:password]]。仅为管理用户的人勾选 [[ui:administrator]]。
-4. 选择 [[ui:createUser]]。
+2. 选择 [[ui:createUser]]。
+3. 输入 [[ui:accountName]] 和 [[ui:password]]。
+4. 选择 [[ui:access]]：对一个仓库的读取或写入权限、一个组，或管理员权限。仅将管理用户的人设为管理员。
+5. 选择 [[ui:createUser]]。此人可以立即开始工作。
 
-表格 [[ui:accountsHeading]] 列出各个账户。[[ui:disableUser]] 会阻止某个账户：其会话立即结束，个人令牌停止工作，直到您选择 [[ui:enableUser]]。要为某人设置新密码，请展开 [[ui:resetPassword]]。这会结束该账户的会话并撤销其所有个人令牌。
+对文件的访问权限始终通过组获得。对于在表单中选择的仓库，控制台会使用恰好提供该访问权限的组；如果没有这样的组，就创建一个，例如 `releases-read`。管理员也需要加入组才能看到文件。
+
+表格 [[ui:accountsHeading]] 列出各个账户及其访问权限。[[ui:accessManage]] 会打开单个账户的窗口。[[ui:disableUser]] 会阻止该账户：其会话立即结束，个人令牌停止工作，直到您选择 [[ui:enableUser]]。要为某人设置新密码，请在该窗口中输入新密码，然后选择 [[ui:resetPassword]]。这会结束该账户的会话并撤销其所有个人令牌。
 
 使用 API 时，管理员会话或恢复密钥可以调用以下操作：`createUser`、`updateUser` 和 `listUsers`。
 
@@ -73,11 +76,11 @@ await client.administration.users.create('anna', 'a long password here', false);
 
 在控制台中，打开 [[ui:administration]]：
 
-1. 展开 [[ui:createGroup]]，输入 [[ui:accessGroup]] 名称（2 到 64 个字母、数字、`.`、`_` 或 `-`），然后选择 [[ui:createGroup]]。
-2. 展开 [[ui:manageMembers]]，选择组和账户，然后选择 [[ui:addMember]]。[[ui:removeMember]] 会将账户从组中移除。
-3. 展开 [[ui:manageGrants]]，选择组，输入 [[ui:repository]] 名称，选择 [[ui:access]] 级别，然后选择 [[ui:saveGrant]]。[[ui:removeGrant]] 会撤销访问权限。
+1. 在 [[ui:accessGroups]] 下选择 [[ui:createGroup]]，输入 [[ui:accessGroup]] 名称（2 到 64 个字母、数字、`.`、`_` 或 `-`），然后选择 [[ui:createGroup]]。该组的窗口随即打开。
+2. 在 [[ui:grants]] 下，输入 [[ui:repository]] 名称，选择 [[ui:access]] 级别，然后选择 [[ui:saveGrant]]。[[ui:removeGrant]] 会撤销访问权限。
+3. 在 [[ui:members]] 下，为属于该组的每个账户打开开关。关闭开关会将账户从组中移除。
 
-表单下方的表格显示每个组的 [[ui:members]] 和 [[ui:grants]]。移除成员或授权会在该账户的下一个请求时生效。文件保持原样。
+表格 [[ui:accessGroups]] 显示每个组的成员和访问权限，[[ui:accessManage]] 可以再次打开组的窗口。账户的窗口中也有同样的开关，用于选择该账户所属的组。移除成员或访问权限会在该账户的下一个请求时生效。文件保持原样。
 
 一个安装实例最多容纳 100 个组、10 000 个成员关系和总计 10 000 个授权。
 
@@ -135,9 +138,9 @@ await client.administration.groups.setGrant(groupId, 'builds', 'write');
 
 ## 密码与会话 {#passwords}
 
-在 [[ui:connection]] 卡片中使用 [[ui:accountName]] 和 [[ui:password]] 登录。会话持续 12 小时。[[ui:disconnect]] 会结束会话。
+使用 [[ui:accountName]] 和 [[ui:password]] 登录。会话持续 12 小时。在侧边栏底部选择您的用户名，会打开一个菜单，其中的 [[ui:signOut]] 会结束会话。
 
-要更改您自己的密码，请使用同一卡片中的 [[ui:changeOwnPassword]]。输入 [[ui:currentPassword]] 和 [[ui:newPassword]]。您的所有会话和个人令牌都会结束，因此您需要重新登录并创建新令牌。管理员可以在不知道旧密码的情况下重置另一个账户的密码。
+要更改您自己的密码，请在同一菜单中选择 [[ui:accountOpen]]，然后使用 [[ui:changeOwnPassword]]。输入 [[ui:currentPassword]] 和 [[ui:newPassword]]。您的所有会话和个人令牌都会结束，因此您需要重新登录并创建新令牌。管理员可以在不知道旧密码的情况下重置另一个账户的密码。
 
 服务器会减缓猜测：
 
@@ -160,12 +163,12 @@ curl -X POST "$ARKVORY/api/v1/auth/login" \
 只有密码会话可以创建令牌。令牌不能创建另一个令牌，也没有管理员权限。
 
 1. 使用您的密码登录。
-2. 在 [[ui:connection]] 卡片中，展开 [[ui:personalAccessTokens]]。
+2. 在您的账户菜单中，选择 [[ui:accountOpen]]，然后找到 [[ui:personalAccessTokens]]。
 3. 输入 [[ui:tokenName]]。选择 [[ui:tokenExpiry]]：[[ui:tokenDays30]]、[[ui:tokenDays90]] 或 [[ui:tokenDays365]]。
 4. 选择 [[ui:tokenScope]]：[[ui:tokenScopeRead]] 或 [[ui:tokenScopeReadWrite]]。只读令牌会以 `403 read_only_token` 拒绝任何更改。
 5. 选择 [[ui:generateToken]]，然后选择 [[ui:copyToken]]。令牌只显示一次。它以 `pat_` 开头。
 
-表格显示每个令牌的 [[ui:tokenPrefix]]、[[ui:tokenCreated]]、[[ui:tokenExpires]]、[[ui:tokenLastUsed]] 和 [[ui:tokenStatus]]：[[ui:tokenActive]]、[[ui:tokenExpired]] 或 [[ui:tokenRevokedState]]。要停止某个令牌，请选择 [[ui:revokeToken]] 并使用 [[ui:tokenRevokeConfirmSubmit]] 确认。使用该令牌的客户端会立即失去访问权限。
+表格显示每个令牌的名称和开头几个字符，以及 [[ui:tokenCreated]]、[[ui:tokenExpires]]、[[ui:tokenLastUsed]] 和 [[ui:tokenStatus]]：[[ui:tokenActive]]、[[ui:tokenExpired]] 或 [[ui:tokenRevokedState]]。要停止某个令牌，请选择 [[ui:revokeToken]] 并使用 [[ui:tokenRevokeConfirmSubmit]] 确认。使用该令牌的客户端会立即失去访问权限。
 
 一个账户最多可以拥有 50 个活动令牌。管理员可以使用 `listAccountTokens` 和 `revokeAccountToken` 列出并撤销任何账户的令牌。
 
@@ -193,16 +196,16 @@ API 的默认作用域是 `read-write`。控制台会预先选择 [[ui:tokenScop
 
 您可以使用恢复密钥，或所有者为其委派了权限的操作员密钥来管理服务访问。在控制台中：
 
-1. 如果您已登录，请选择 [[ui:disconnect]]。然后打开 [[ui:keySignIn]]，将恢复密钥粘贴到 [[ui:serviceKey]] 中，并选择 [[ui:connect]]。
+1. 如果您已登录，请选择 [[ui:signOut]]。然后打开 [[ui:keySignIn]]，将恢复密钥粘贴到 [[ui:serviceKey]] 中，并选择 [[ui:connect]]。
 2. 打开 [[ui:services]]。该区域仅对恢复密钥和操作员密钥显示。
 
 ### 创建账户及其策略 {#service-policy}
 
-1. 在 [[ui:services]] 中，展开 [[ui:serviceCreate]]。
+1. 在 [[ui:services]] 中，选择 [[ui:serviceCreate]]。
 2. 输入 [[ui:serviceName]]（3 到 64 个字母、数字、`.`、`_` 或 `-`）。
-3. 在 [[ui:servicePolicy]] 下选择 [[ui:bindingAdd]]，并输入 [[ui:repository]] 名称。
+3. 检查 [[ui:repository]]：表单会建议使用当前仓库。[[ui:bindingAdd]] 可以再添加一个仓库。
 4. 填写权限：[[ui:bindingRead]] 和 [[ui:bindingPublish]] 设置典型集合，[[ui:bindingNone]] 清除它们，[[ui:bindingPermissions]] 列出每个操作。选择 [[ui:bindingRemove]] 可移除仓库。
-5. 选择 [[ui:serviceCreate]]。
+5. 选择 [[ui:serviceCreate]]。新账户随即打开，并显示其第一个密钥的表单。
 
 两个预设是：
 
@@ -217,9 +220,9 @@ API 的默认作用域是 `read-write`。控制台会预先选择 [[ui:tokenScop
 
 ### 签发、保存并激活密钥 {#service-key-issue}
 
-1. 打开该账户及其 [[ui:serviceKeys]]。
-2. 展开 [[ui:keyIssue]]。输入 [[ui:keyName]]。在 [[ui:keyExpiry]] 中设置到期时间，或将其留空以使用 90 天。最长的到期时间为 365 天。
-3. 如果密钥需要的权限少于账户，请收窄权限。选择 [[ui:keyIssue]]。
+1. 新账户已经打开。要打开其他账户，请在其所在的行中选择 [[ui:accessManage]]。
+2. 在密钥表单中，输入 [[ui:keyName]]。在 [[ui:keyExpiry]] 中设置到期时间，或将其留空以使用 90 天。最长的到期时间为 365 天。
+3. 如果密钥需要的权限少于账户，请收窄 [[ui:keyRights]]。选择 [[ui:keyIssue]]。
 4. 窗口 [[ui:keySecret]] 会显示一次机密。选择 [[ui:keyCopy]] 并将其存储到您的 CI 机密存储中。机密以 `arkvory_` 开头。
 5. 勾选 [[ui:keySaved]] 并选择 [[ui:keyActivate]]。
 
@@ -324,10 +327,10 @@ const page = await client.administration.security.audit({ limit: 20 });
 
 1. 在服务器上读取密钥：安装目录中的 `config/bootstrap-token.txt`。只有服务器管理员才能这样做。
 2. 在控制台中打开 [[ui:keySignIn]]，将密钥粘贴到 [[ui:serviceKey]] 中并选择 [[ui:connect]]。
-3. 打开 [[ui:administration]]。展开 [[ui:resetPassword]]，选择账户，输入 [[ui:newPassword]] 并选择 [[ui:resetPassword]]。如果账户显示为已禁用，请选择 [[ui:enableUser]]。
+3. 打开 [[ui:administration]]。在该账户所在的行中选择 [[ui:accessManage]]，输入 [[ui:newPassword]] 并选择 [[ui:resetPassword]]。如果账户显示为已禁用，请选择 [[ui:enableUser]]。
 4. 使用新密码登录。
 
-您也可以使用 [[ui:createUser]] 创建新的管理员，并勾选 [[ui:administrator]]。
+您也可以使用 [[ui:createUser]] 创建新的管理员：在 [[ui:access]] 中选择管理员权限。
 
 表单 [[ui:welcomeOwner]] 仅在安装实例没有任何账户时可用。之后，请使用恢复密钥修复账户，而不是从头开始。
 

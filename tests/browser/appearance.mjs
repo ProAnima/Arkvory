@@ -3,11 +3,13 @@ import { mkdir } from 'node:fs/promises';
 import { nextFrame } from './frames.mjs';
 import { exerciseIconActions } from './icon-actions.mjs';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, openPage } from './shell.mjs';
 
 export async function exerciseAppearance(page) {
   await exerciseIconActions(page);
-  const trigger = page.getByRole('button', { name: 'About artifacts', exact: true });
-  const tip = page.locator('[role=tooltip][data-i18n=catalogHint]');
+  await openPage(page, 'history');
+  const trigger = page.getByRole('button', { name: 'About file history', exact: true });
+  const tip = page.locator('[role=tooltip][data-i18n=historyHint]');
   await trigger.focus();
   assert.equal(await tip.isVisible(), true);
   assert.equal(await trigger.getAttribute('aria-describedby'), await tip.getAttribute('id'));
@@ -26,13 +28,13 @@ export async function exerciseAppearance(page) {
   // trigger (choosing a language is an interaction elsewhere, so it closes the pinned tip).
   await chooseLanguage(page, 'ru');
   assert.equal(await tip.isVisible(), false);
-  const localized = page.getByRole('button', { name: 'Об артефактах', exact: true });
+  const localized = page.getByRole('button', { name: 'Об истории файлов', exact: true });
   assert.equal(await localized.count(), 1);
   await localized.click();
   assert.equal(await tip.isVisible(), true);
-  assert.match(await tip.textContent(), /Неизменяемые/);
+  assert.match(await tip.textContent(), /новую версию/);
   await chooseLanguage(page, 'en');
-  await page.locator('#theme').selectOption('dark');
+  await chooseTheme(page, 'dark');
   await page.setViewportSize({ width: 390, height: 844 });
   // A new size closes the explanation, so it has to arrive before the next one opens.
   await nextFrame(page);
@@ -59,7 +61,7 @@ export async function exerciseAppearance(page) {
   await trigger.focus();
   assert.equal(await tip.evaluate((n) => getComputedStyle(n).animationName), 'surface-enter');
   await page.keyboard.press('Escape');
-  await page.locator('[data-nav=upload]').click();
+  await openPage(page, 'upload');
   const upload = page.locator('#upload-panel');
   assert.equal(
     await upload.evaluate((node) => getComputedStyle(node).animationName),
@@ -82,7 +84,7 @@ export async function exerciseAppearance(page) {
     node.value = 'motion-draft';
   });
   await page.evaluate(() => {
-    for (const name of ['metadata', 'downloads', 'catalog', 'upload'])
+    for (const name of ['history', 'downloads', 'catalog', 'upload'])
       document.querySelector(`[data-nav=${name}]`).click();
   });
   assert.equal(await page.locator('[data-view]:visible').count(), 1);
@@ -99,7 +101,9 @@ export async function exerciseAppearance(page) {
     await page.evaluate(() => getComputedStyle(document.documentElement).transitionDuration),
     '0s, 0s, 0s',
   );
-  await page.locator('[data-nav=upload]').click();
+  await openPage(page, 'upload');
+  // A chosen file starts at once. The server is out of reach here, so the file has to stay chosen.
+  await page.route('**/uploads', (route) => route.abort());
   const file = page.locator('#file');
   await file.focus();
   const picker = page.waitForEvent('filechooser');
@@ -107,6 +111,7 @@ export async function exerciseAppearance(page) {
   await (
     await picker
   ).setFiles({ name: 'localization.txt', mimeType: 'text/plain', buffer: Buffer.from('UI') });
+  await page.locator('#transfer-status[data-tone=error]').waitFor();
   const selection = page.locator('#upload-panel .file-control-selection');
   assert.equal(await selection.textContent(), 'localization.txt');
   await chooseLanguage(page, 'ru');
@@ -115,12 +120,13 @@ export async function exerciseAppearance(page) {
     'Выбрать файл',
   );
   assert.equal(await selection.textContent(), 'localization.txt');
-  await file.evaluate((node) => node.form.reset());
+  await page.locator('#new-upload').click();
   await page.waitForFunction(() => document.querySelector('#file').files.length === 0);
   assert.equal(await selection.textContent(), 'Файл не выбран');
   await chooseLanguage(page, 'en');
   assert.equal(await selection.textContent(), 'No file selected');
-  await page.locator('[data-nav=catalog]').click();
+  await page.unroute('**/uploads');
+  await openPage(page, 'catalog');
   console.log(
     'PASS appearance: keyboard/hover/touch help, idempotent text, rapid navigation/draft preservation, finite motion, live reduced motion, RU/EN and file picker',
   );

@@ -110,7 +110,6 @@
   --panel-padding: 1rem;
   /* One rhythm between the cards and notices of a screen. */
   --section-gap: var(--space-3);
-  --aside-width: 21rem;
 
   /* Component sizes. */
   --management-card-min: 20rem;
@@ -151,11 +150,17 @@
   --field-caption: calc(var(--text-sm) * var(--leading-normal) + var(--space-1));
   --file-picker-height: 8rem;
   --upload-symbol-size: 1.5rem;
-  --promotion-column-min: 20rem;
   --sign-in-field-min: 12rem;
   /* The brand's sign-in page: one 360px card in the middle. */
   --sign-in-width: 22.5rem;
-  --sign-in-offset: clamp(var(--space-6), 12vh, var(--space-12));
+  --sign-in-lift: 8vh;
+  /* Tabs of a section, the brand's quick search window (560px) and the menu of the account. */
+  --tab-height: 2.25rem;
+  --palette-width: 35rem;
+  --palette-top: 12vh;
+  --palette-height: min(50vh, 26rem);
+  --account-menu-width: 15rem;
+  --notice-width: 24rem;
   --fact-min: 12rem;
   --backup-zone-width: 20rem;
   --confirm-details-max-height: 40dvh;

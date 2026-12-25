@@ -21,7 +21,7 @@ export const settingsEnglish = {
   settingsThemeHint: 'Same as system follows the light or dark mode of the device.',
   settingsTours: 'Show guided tours',
   settingsToursHint:
-    'Each key screen shows its tour once; Take the tour in the top bar opens it at any time.',
+    'Each key screen shows its tour once; Take the tour in the account menu opens it at any time.',
   settingsToursSeen: 'Finished tours',
   settingsToursSeenHint: 'Finished and skipped tours do not open by themselves.',
   settingsToursForgotten: 'Tours will open again on each screen.',
@@ -67,7 +67,7 @@ export const settingsRussian: Record<keyof typeof settingsEnglish, string> = {
   settingsThemeHint: '«Как в системе» следует светлому или тёмному режиму устройства.',
   settingsTours: 'Показывать туры знакомства',
   settingsToursHint:
-    'Каждый ключевой экран один раз показывает свой тур; «Показать тур» в шапке открывает его в любой момент.',
+    'Каждый ключевой экран показывает свой тур один раз; кнопка «Показать тур» в меню учётной записи откроет его в любой момент.',
   settingsToursSeen: 'Пройденные туры',
   settingsToursSeenHint: 'Пройденные и пропущенные туры сами не открываются.',
   settingsToursForgotten: 'Туры снова откроются на каждом экране.',

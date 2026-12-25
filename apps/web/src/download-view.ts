@@ -168,6 +168,7 @@ export class DownloadView {
       const control = element(id, HTMLButtonElement);
       control.hidden = control.disabled;
     }
+    element('download-summary', HTMLElement).hidden = snapshots.length === 0;
     element('downloads-pause', HTMLButtonElement).hidden = this.queue.paused;
     element('downloads-resume', HTMLButtonElement).hidden =
       !this.queue.paused && !hasState('paused', 'pausing');

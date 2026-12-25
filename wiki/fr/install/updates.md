@@ -29,7 +29,7 @@ L’ancienne version reste dans `releases/`. Toutes les données, les clés et l
 
 ## Rechercher des mises à jour {#check}
 
-Connectez-vous à la console en tant qu’administrateur et ouvrez [[ui:updates]]. La page affiche [[ui:updateCurrent]], [[ui:updateLatest]] et [[ui:updateChecked]]. Sélectionnez [[ui:updateCheck]] pour interroger le hub maintenant. Après votre connexion, une bannière avec [[ui:updateOpen]] vous signale l’existence d’une version plus récente.
+Connectez-vous à la console en tant qu’administrateur et ouvrez [[ui:updates]]. La page indique d’abord si une version plus récente est prête, et affiche [[ui:updateCurrent]], [[ui:updateLatest]] et [[ui:updateChecked]]. Sélectionnez [[ui:updateCheck]] pour interroger le hub maintenant. Sur les autres pages, un point à côté de [[ui:sectionServer]] vous signale l’existence d’une version plus récente.
 
 Si la vérification échoue ou si le canal ou la source change, l’offre précédente est effacée. La vérification a normalement lieu toutes les 6 heures. Sélectionnez [[ui:updateCheck]] pour réessayer tout de suite.
 

@@ -30,7 +30,7 @@ Es gibt keinen Befehl, der ein Repository erstellt. Ein Repository existiert, so
 
 Ein Administrator tut eines von beidem:
 
-- Einer Gruppe Zugriff auf den neuen Namen geben. Öffnen Sie in der Konsole [[ui:administration]], erweitern Sie [[ui:manageGrants]], wählen Sie die Gruppe, geben Sie den Namen in [[ui:repository]] ein, wählen Sie [[ui:read]] oder [[ui:write]] und wählen Sie [[ui:saveGrant]]. Die Gruppe `arkvory-owners`, zu der der Besitzer gehört, ist eine gute Wahl für die erste Berechtigung. Siehe [Gruppen und Repository-Zugriff](./accounts#groups).
+- Einer Gruppe Zugriff auf den neuen Namen geben. Öffnen Sie in der Konsole [[ui:administration]], wählen Sie [[ui:accessManage]] in der Zeile der Gruppe, geben Sie den Namen unter [[ui:grants]] ein, wählen Sie [[ui:read]] oder [[ui:write]] und wählen Sie [[ui:saveGrant]]. Die Gruppe `arkvory-owners`, zu der der Besitzer gehört, ist eine gute Wahl für den ersten Zugriff. Siehe [Gruppen und Repository-Zugriff](./accounts#groups).
 - Das Repository in der Richtlinie eines Dienstkontos benennen. Siehe [Dienstkonten und Schlüssel für CI](./accounts#service-accounts).
 
 Mit der API tun `setGroupGrant` und `setServicePolicy` dasselbe. Ein Tippfehler erstellt einen neuen, falschen Namen: Prüfen Sie die Schreibweise. Der Name `releases` existiert nach der Installation, mit Schreibzugriff für die Gruppe `arkvory-owners`.
@@ -42,7 +42,7 @@ Sie sehen nur die Repositorys, in denen Ihre Anmeldedaten ein Recht haben. Ein R
 Öffnen Sie in der Konsole [[ui:repositories]]. Jede Karte zeigt den Repository-Namen und unter [[ui:repositoryRights]] die Aktionen, die Sie dort besitzen. Die Schaltflächen sind:
 
 - [[ui:repositoryOpen]] öffnet den Katalog des Repositorys. Sie erscheint, wenn Sie Artefakte auflisten dürfen.
-- [[ui:repositoryStorage]] öffnet den Katalog mit den Speichereinstellungen. Sie erscheint, wenn Sie die Speicherrichtlinie oder die Diagnose lesen dürfen.
+- [[ui:repositoryStorage]] öffnet unter der Liste die Speichereinstellungen des Repositorys. Sie erscheint, wenn Sie die Speicherrichtlinie oder die Diagnose lesen dürfen.
 - [[ui:repositoryAccess]] führt zur Benutzer- und Dienstverwaltung. Sie erscheint für Administratoren und Dienstadministratoren.
 
 Die Liste zeigt 50 Repositorys auf einmal; [[ui:managementMore]] lädt die nächste Seite und [[ui:managementReload]] aktualisiert sie. Ein Spiegel zeigt das Badge [[ui:mirrorBadge]].
@@ -71,7 +71,7 @@ Eine Karte ist `id`, `formats` (immer `upack` und `assets`) und `permissions`. S
 
 ## Ein Repository in der Konsole auswählen {#choose}
 
-Die Karte [[ui:connection]] hat das Feld [[ui:repository]] mit einer Liste der Repositorys, die Sie lesen dürfen. Das Feld beginnt mit `releases`. Nach der Anmeldung behält die Konsole es, wenn Sie es lesen können, und wählt andernfalls das erste Repository, das Sie lesen können. Um in einem anderen zu arbeiten, geben Sie seinen Namen ein oder wählen Sie es aus der Liste. Katalog, Pakete, Uploads und Details verwenden dann dieses Repository. [[ui:repositoryOpen]] auf einer Karte füllt das Feld für Sie.
+Die Liste [[ui:repository]] neben den Tabs enthält die Repositorys, die Sie lesen dürfen. Nach der Anmeldung öffnet die Konsole `releases`, wenn Sie es lesen können, und andernfalls das erste Repository, das Sie lesen können. Um in einem anderen zu arbeiten, wählen Sie es aus der Liste: Dateien, Pakete, Verlauf und Uploads verwenden dann dieses Repository, und die geöffnete Seite zeigt es sofort. [[ui:repositoryOpen]] auf einer Karte tut dasselbe und öffnet die Dateien.
 
 Die Adresse eines Artefakts in der Konsole enthält sein Repository: `#/artifact/<repository>/<id>`. Ein Link zu einem Artefakt in einem Repository, das Sie nicht lesen können, zeigt eine Meldung und den Katalog.
 

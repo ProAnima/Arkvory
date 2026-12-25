@@ -7,6 +7,10 @@
 .binding-editor > button {
   justify-self: start;
 }
+/* A status with nothing to say takes no row, and stays in place for a screen reader. */
+.management-stack > output:empty {
+  position: absolute;
+}
 .management-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--management-card-min)), 1fr));
@@ -30,10 +34,6 @@ fieldset.management-stack {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
 }
-.management-account strong {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
 .binding-row {
   display: grid;
   gap: var(--space-3);
@@ -42,6 +42,18 @@ fieldset.management-stack {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
   overflow-wrap: anywhere;
+}
+.binding-row > h4,
+.key-heading > h4 {
+  margin: 0;
+}
+.binding-presets {
+  gap: var(--space-2);
+}
+.binding-presets button[aria-pressed='true'] {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 .binding-editor {
   display: grid;
@@ -84,6 +96,7 @@ dialog .management-actions {
 /* Repository list: a row per repository instead of a card; rights expand below the row. */
 #repository-list {
   display: grid;
+  gap: 0;
   border-top: var(--border-width) solid var(--color-border);
 }
 .repository-row {
@@ -94,6 +107,9 @@ dialog .management-actions {
   padding: var(--space-2) 0;
   border-bottom: var(--border-width) solid var(--color-border);
   overflow-wrap: anywhere;
+}
+.repository-row:last-child {
+  border-bottom: 0;
 }
 .repository-row > h3 {
   display: flex;
@@ -113,10 +129,161 @@ dialog .management-actions {
 }
 @media (max-width: 760px) {
   .repository-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-3);
   }
   .repository-row > .disclosure {
+    grid-row: 3;
+  }
+}
+/* Service accounts: the list with its one action, or one open account with its keys first. */
+.service-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.service-toolbar > .primary {
+  margin-inline-start: auto;
+}
+.service-toolbar > h3 {
+  margin-inline-end: auto;
+}
+.service-create {
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.service-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.service-heading > h3 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-end: auto;
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+.management-account > strong {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+.key-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+/* A window with one form, and the windows of a person and a group (page "Access"). */
+.form-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+.access-dialog {
+  width: min(var(--update-dialog-width), calc(100vw - var(--space-8)));
+}
+.access-dialog h3 {
+  font-size: var(--text-base);
+}
+.access-dialog .field-row > label {
+  flex: 1 1 var(--label-min);
+}
+.access-dialog .pa-group {
+  max-height: var(--confirm-details-max-height);
+  overflow-y: auto;
+}
+.access-dialog .pa-group:empty {
+  display: none;
+}
+.access-row {
+  flex-direction: row;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+#administration-panel {
+  display: grid;
+  gap: var(--section-gap);
+}
+#administration-panel[hidden] {
+  display: none;
+}
+/* On a phone a row of a table is a block: the name and its buttons, then the rest, each value
+   with its own name in place of the heading row. */
+.cell-label {
+  display: none;
+}
+/* A prefix and the one action of a token stay whole; the table scrolls inside its frame. */
+#user-tokens-table :is(.mono, button) {
+  white-space: nowrap;
+}
+#user-tokens-table td {
+  overflow-wrap: break-word;
+}
+#administration-panel .table-stack :is(th, td):last-child {
+  text-align: end;
+}
+@media (max-width: 760px) {
+  .table-stack table {
+    min-width: 0;
+  }
+  .table-stack thead {
+    display: none;
+  }
+  .table-stack tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .table-stack tr:last-child {
+    border-bottom: 0;
+  }
+  .table-stack td {
     grid-column: 1 / -1;
-    grid-row: 2;
+    height: auto;
+    padding: var(--space-1) 0;
+    border-bottom: 0;
+    color: var(--color-muted);
+  }
+  .table-stack td:first-child {
+    grid-column: 1;
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+  .table-stack td:last-child {
+    grid-area: 1 / 2;
+  }
+  /* A question in a row, such as "Revoke the token?", takes the whole width. */
+  .table-stack td:last-child:has(> span + button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    grid-area: auto / 1 / auto / -1;
+  }
+  /* The packages fill their card, so a row brings its own edge; a group is a row of its own. */
+  #packages-panel .table-stack tr:not(.group-row) {
+    padding-inline: var(--space-3);
+  }
+  .table-stack .group-row {
+    display: block;
+    padding: 0;
+  }
+  .table-stack .group-row th {
+    display: block;
+    height: auto;
+    padding: var(--space-2) var(--space-3);
+  }
+  .table-stack td:empty {
+    display: none;
+  }
+  .cell-label {
+    display: inline;
+  }
+  .cell-label::after {
+    content: ': ';
   }
 }

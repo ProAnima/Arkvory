@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-In der Konsole öffnen Sie [[ui:personalAccessTokens]] in der Karte [[ui:connection]], geben einen [[ui:tokenName]] ein, wählen [[ui:tokenScope]] und [[ui:tokenExpiry]] und wählen [[ui:generateToken]].
+In der Konsole öffnen Sie das Menü Ihres Kontos, wählen [[ui:accountOpen]], geben unter [[ui:personalAccessTokens]] einen [[ui:tokenName]] ein, wählen [[ui:tokenScope]] und [[ui:tokenExpiry]] und wählen [[ui:generateToken]].
 
 | Feld        | Regel                                                                                                                             |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ Jenseits der Zugriffsregel lehnt der Server auch eine Änderung in einem Reposit
 
 ### Gruppenzuweisungen {#group-grants}
 
-Personen erhalten Repository-Zugriff über **Gruppen**. Ein Administrator gewährt einer Gruppe `read` oder `write` (angezeigt als „Read and write“) auf einem Repository und fügt Konten zur Gruppe hinzu. In der Konsole: [[ui:administration]], dann [[ui:manageGrants]] und [[ui:saveGrant]]. Die API-Aufrufe sind `PUT /api/v1/access-groups/{id}/grants/{repository}` mit `{"access": "read"}` oder `{"access": "write"}` und `PUT /api/v1/access-groups/{id}/members/{userId}`. Rechte werden bei jeder Anfrage neu berechnet, sodass eine Änderung sofort wirkt.
+Personen erhalten Repository-Zugriff über **Gruppen**. Ein Administrator gewährt einer Gruppe `read` oder `write` (angezeigt als [[ui:write]]) auf einem Repository und fügt Konten zur Gruppe hinzu. In der Konsole: [[ui:administration]], dann [[ui:accessManage]] in der Zeile der Gruppe und [[ui:saveGrant]]. Die API-Aufrufe sind `PUT /api/v1/access-groups/{id}/grants/{repository}` mit `{"access": "read"}` oder `{"access": "write"}` und `PUT /api/v1/access-groups/{id}/members/{userId}`. Rechte werden bei jeder Anfrage neu berechnet, sodass eine Änderung sofort wirkt.
 
 Eine `read`-Zuweisung gibt diese Aktionen: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` und `annotation.read`. Eine `write`-Zuweisung fügt `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` und `audit.read` hinzu. Die Aktionen `artifact.delete`, `storage.read`, `storage.manage` und `diagnostics.read` können nicht aus einer Gruppe kommen: Nur ein Dienstschlüssel kann sie haben.
 

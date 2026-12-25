@@ -35,9 +35,9 @@ Publishing is an upload followed by a registration. The registration reads `upac
 
 ### In the console {#publish-console}
 
-1. Upload the archive in [[ui:upload]]. See [Uploads and downloads](./transfers).
-2. Open the artifact in [[ui:catalog]] with [[ui:open]].
-3. In [[ui:metadata]] select [[ui:register]]. The console shows the name and the version it registered.
+1. Upload the archive in [[ui:upload]]. See [Uploads and downloads](./transfers). The console registers a valid UPack package by itself and shows its name and version.
+2. To register an archive that was uploaded in another way, select its name in [[ui:catalog]].
+3. Under [[ui:settingsAdvanced]], select [[ui:register]]. The console shows the name and the version it registered.
 
 The package now appears in [[ui:packages]].
 
@@ -68,7 +68,7 @@ The operation is `registerPackage`. A broken archive, a missing `upack.json` or 
 
 ## List and filter {#list}
 
-In the console open [[ui:packages]]. Type a [[ui:packageGroup]] or a [[ui:packageName]]: both match exactly, ignoring letter case. Pick a column in [[ui:sortBy]], an order in [[ui:direction]] ([[ui:ascending]] or [[ui:descending]]) and a grouping in [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] or [[ui:noGrouping]]), then select [[ui:apply]]. [[ui:clearFilters]] resets the form. The table shows the group, the name, the version and the stages of each version. [[ui:open]] shows the artifact. [[ui:previousPage]] and [[ui:nextPage]] move between pages.
+In the console open [[ui:packages]]. Type a [[ui:packageName]], or open [[ui:filters]] and type a [[ui:packageGroup]]: both match exactly, ignoring letter case. The filters also have the column in [[ui:sortBy]], the order in [[ui:direction]] ([[ui:ascending]] or [[ui:descending]]) and the grouping in [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] or [[ui:noGrouping]]). The list follows each change. [[ui:clearFilters]] resets the form. The table shows the name, the group, the version and the stages of each version. Select the name to open the artifact. [[ui:previousPage]] and [[ui:nextPage]] move between pages.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

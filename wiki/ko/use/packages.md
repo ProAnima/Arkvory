@@ -35,9 +35,9 @@ UPack은 루트에 `upack.json` 파일이 있는 ZIP 파일입니다. 매니페�
 
 ### 콘솔에서 {#publish-console}
 
-1. [[ui:upload]]에서 아카이브를 업로드합니다. [업로드와 다운로드](./transfers)를 참조하세요.
-2. [[ui:open]]으로 [[ui:catalog]]에서 아티팩트를 엽니다.
-3. [[ui:metadata]]에서 [[ui:register]]를 선택합니다. 콘솔은 등록한 이름과 버전을 표시합니다.
+1. [[ui:upload]]에서 아카이브를 업로드합니다. [업로드와 다운로드](./transfers)를 참조하세요. 콘솔은 유효한 UPack 패키지를 자동으로 등록하고 이름과 버전을 표시합니다.
+2. 다른 방법으로 업로드한 아카이브를 등록하려면 [[ui:catalog]]에서 그 이름을 선택합니다.
+3. [[ui:settingsAdvanced]]에서 [[ui:register]]을 선택합니다. 콘솔은 등록한 이름과 버전을 표시합니다.
 
 이제 패키지가 [[ui:packages]]에 나타납니다.
 
@@ -68,7 +68,7 @@ console.log(entry.group, entry.name, entry.version);
 
 ## 나열과 필터링 {#list}
 
-콘솔에서 [[ui:packages]]를 엽니다. [[ui:packageGroup]] 또는 [[ui:packageName]]을 입력하세요. 둘 다 대소문자를 무시하고 정확히 일치합니다. [[ui:sortBy]]에서 열을, [[ui:direction]] ([[ui:ascending]] 또는 [[ui:descending]])에서 순서를, [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] 또는 [[ui:noGrouping]])에서 그룹화를 고른 뒤 [[ui:apply]]를 선택하세요. [[ui:clearFilters]]는 양식을 초기화합니다. 표에는 그룹, 이름, 버전과 각 버전의 스테이지가 표시됩니다. [[ui:open]]은 아티팩트를 보여 줍니다. [[ui:previousPage]]와 [[ui:nextPage]]는 페이지를 이동합니다.
+콘솔에서 [[ui:packages]]를 엽니다. [[ui:packageName]]을 입력하거나, [[ui:filters]]를 열고 [[ui:packageGroup]]을 입력하세요. 둘 다 대소문자를 무시하고 정확히 일치합니다. 필터에서는 [[ui:sortBy]]에서 열을, [[ui:direction]] ([[ui:ascending]] 또는 [[ui:descending]])에서 순서를, [[ui:groupBy]] ([[ui:packageGroup]], [[ui:packageName]] 또는 [[ui:noGrouping]])에서 그룹화를 고를 수도 있습니다. 목록은 변경할 때마다 바로 바뀝니다. [[ui:clearFilters]]는 양식을 초기화합니다. 표에는 이름, 그룹, 버전과 각 버전의 스테이지가 표시됩니다. 이름을 선택하면 아티팩트가 열립니다. [[ui:previousPage]]과 [[ui:nextPage]]으로 페이지를 이동합니다.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

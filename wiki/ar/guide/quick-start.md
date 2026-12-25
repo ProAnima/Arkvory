@@ -93,13 +93,13 @@ sudo arkvory owner-code --root /opt/proanima-arkvory
 
 يقرأ الأمر **مفتاح الاسترداد** من `config/bootstrap-token.txt` في جذر التثبيت. أبقِ هذا الملف سريًا ولا تحذفه: فأدوات التثبيت والتحديث تستخدمه، ولا تُدخله أبدًا في المتصفح. راجع [الأمان](../operate/security).
 
-المالك مسؤول، ويمكنه الكتابة في المستودع `releases`. ولإنشاء مستودع آخر، افتح [[ui:administration]]، ووسّع [[ui:manageGrants]]، وامنح المجموعة `arkvory-owners` الإذن [[ui:write]] على اسم جديد، مثل `builds`، ثم اختر [[ui:saveGrant]]. يتألف اسم المستودع من أحرف لاتينية صغيرة وأرقام و`-` و`_`، ولا يزيد على 64 حرفًا.
+المالك مسؤول، ويمكنه الكتابة في المستودع `releases`. ولإنشاء مستودع آخر، افتح [[ui:administration]] واختر [[ui:accessManage]] في صف المجموعة `arkvory-owners`. وتحت [[ui:grants]]، اكتب اسمًا جديدًا، مثل `builds`، واختر [[ui:write]]، ثم اختر [[ui:saveGrant]]. يتألف اسم المستودع من أحرف لاتينية صغيرة وأرقام و`-` و`_`، ولا يزيد على 64 حرفًا.
 
 ## الخطوة 4. أنشئ مفتاحًا لأدواتك {#step-4-create-a-key-for-your-tools}
 
 تحتاج النصوص البرمجية وعميل سطر الأوامر إلى مفتاح. وللتجربة الأولى، استخدم رمز وصول شخصيًا:
 
-1. وسّع [[ui:personalAccessTokens]] في بطاقة [[ui:connection]].
+1. افتح القائمة التي تحمل اسمك في أسفل الشريط الجانبي، واختر [[ui:accountOpen]]، ثم انتقل إلى [[ui:personalAccessTokens]].
 2. أدخل [[ui:tokenName]]، واضبط [[ui:tokenScope]] على [[ui:tokenScopeReadWrite]]، ثم اختر [[ui:generateToken]].
 3. انسخ الرمز. فهو يظهر مرة واحدة فقط.
 4. احفظه في ملف لا يستطيع قراءته غيرك، مثل `~/.arkvory/key`.

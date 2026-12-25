@@ -9,6 +9,7 @@ import { setup } from '../integration/fixture.mjs';
 import { removeTestDirectory } from '../helpers.mjs';
 import { initialUpdateSnapshot } from '../../apps/deploy/dist/update-monitor.js';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, openPage, pagesOf, signOut, signedIn } from './shell.mjs';
 
 const directory = await mkdtemp(join(tmpdir(), 'arkvory-update-browser-'));
 const cleanup = [];
@@ -41,8 +42,10 @@ try {
   };
   const connect = async () => {
     await signIn();
-    await page.locator('#update-banner').waitFor();
-    await page.locator('#update-banner button').click();
+    // The mark on the section says that something waits there; its first page is the update.
+    const section = page.locator('[data-section=server]');
+    await section.locator('.nav-notice').waitFor();
+    await section.click();
     await page.locator('#updates-panel').waitFor();
   };
   await connect();
@@ -52,7 +55,7 @@ try {
   for (const width of [1440, 390])
     for (const theme of ['dark', 'light']) {
       await page.setViewportSize({ width, height: 1000 });
-      await page.locator('#theme').selectOption(theme);
+      await chooseTheme(page, theme);
       await chooseLanguage(page, width === 390 ? 'ru' : 'en');
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
@@ -95,7 +98,7 @@ try {
   assert.match(await page.locator('#updates-status').innerText(), /fresh verified backup/);
   // After a new check the schema change is installable again: the server backs up first.
   // Older updaters do not report the hub or the statistics question: no question, no page.
-  assert.equal(await page.locator('#privacy-nav').isVisible(), false);
+  assert.equal((await pagesOf(page)).includes('privacy'), false);
   assert.equal(await page.locator('#statistics-consent').isVisible(), false);
   // ADR 0092: an updater that reports nobody has answered gets the question from an administrator.
   snapshot.revision++;
@@ -150,9 +153,9 @@ try {
   assert.match(await page.locator('#update-hub').innerText(), /stable/);
   assert.doesNotMatch(await page.locator('#update-hub').innerText(), /[Ss]tatistic/);
   // The switch lives on the Privacy page and acts at once, without a Save button.
-  await page.locator('#privacy-nav').click();
+  await openPage(page, 'privacy');
   await page.locator('#privacy-panel').waitFor();
-  assert.equal(await page.locator('#page-title').innerText(), 'Privacy');
+  assert.equal(await page.locator('[data-nav][aria-current=page]').innerText(), 'Privacy');
   const toggle = page.locator('#privacy-statistics');
   assert.equal(await toggle.isChecked(), false);
   assert.equal(await toggle.getAttribute('role'), 'switch');
@@ -172,7 +175,7 @@ try {
   assert.match(await page.locator('#updates-status').innerText(), /captures and verifies a backup/);
   await page.locator('#update-automatic').check();
   await page.locator('#update-hour').selectOption('22');
-  await page.locator('#update-settings button').click();
+  await page.locator('#update-save').click();
   await page.waitForFunction(
     () => document.querySelector('#updates-status').dataset.i18n === 'updatePending',
   );
@@ -181,21 +184,18 @@ try {
   assert.equal(policy.automatic, true);
   assert.equal(policy.hourUTC, 22);
   assert.equal('statistics' in policy, false, 'update settings no longer carry statistics');
-  await page.locator('#connection-card > summary').click();
-  await page.locator('#logout').click();
+  await signOut(page);
   // Logout clears local state after the server has acknowledged session revocation.
   await page.waitForFunction(() => document.querySelector('#token').value === '');
-  assert.equal(await page.locator('#updates-nav').isVisible(), false);
-  assert.equal(await page.locator('#privacy-nav').isVisible(), false);
+  assert.equal((await pagesOf(page)).includes('updates'), false);
+  assert.equal((await pagesOf(page)).includes('privacy'), false);
   assert.equal(await page.locator('#update-banner').isVisible(), false);
   assert.equal(await page.locator('#update-current').textContent(), '—');
   assert.equal(await page.locator('#update-automatic').isChecked(), false);
   await fillKey(page, f.readerHeaders.authorization.slice(7));
   await page.locator('#connect-submit').click();
-  await page.waitForFunction(
-    () => document.querySelector('#connection-state').dataset.connected === 'true',
-  );
-  assert.equal(await page.locator('#updates-nav').isVisible(), false);
+  await signedIn(page);
+  assert.equal((await pagesOf(page)).includes('updates'), false);
   assert.deepEqual(errors, []);
   console.log(
     'Update notifications, confirmation, queued settings, statistics consent, permissions and responsive themes passed',

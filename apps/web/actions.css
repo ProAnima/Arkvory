@@ -16,7 +16,9 @@ button[data-action-icon] {
   max-width: 100%;
 }
 /* Right to left, forward and back point the way the page reads. */
-:root[dir='rtl'] :is([data-action-icon='next'], [data-action-icon='back']) > .action-icon {
+:root[dir='rtl']
+  :is([data-action-icon='next'], [data-action-icon='back'], [data-action-icon='login'])
+  > .action-icon {
   transform: scaleX(-1);
 }
 .action-label {
@@ -49,42 +51,31 @@ button[data-icon-only] > .action-label {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.preferences label {
-  position: relative;
-  display: block;
-  flex: 0 0 auto;
-}
+/* Theme and language: two small controls of the sign-in page, two rows in the account menu. */
 .preferences {
   display: flex;
-  width: auto;
-  justify-content: flex-end;
-  margin-inline-start: auto;
+  align-items: center;
+  gap: var(--space-2);
 }
-.preferences select {
-  min-height: var(--control-height);
+.preferences .theme-control {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
 }
-/* Centered in its 32px button, in the same color as the icons beside it. */
 .preferences .preference-icon {
   position: absolute;
-  inset: 0;
+  inset-inline-start: var(--space-2);
   display: flex;
-  align-items: center;
-  justify-content: center;
   pointer-events: none;
-  color: var(--color-text);
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
 }
-/* Looks like the buttons beside it, not like a text field. */
 .preferences .theme-control select {
-  width: var(--control-height);
-  appearance: none;
-  color: transparent;
-  padding: 0;
+  width: auto;
+  padding-inline-start: var(--space-8);
   border-color: var(--color-border);
   background: var(--color-surface);
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 .theme-control option {
@@ -188,13 +179,16 @@ button[data-icon-only] > .action-label {
   width: var(--check-width);
   height: var(--check-width);
 }
-/* Under the button, lined up with its outer edge (the left one in a right-to-left page). */
+/* Under the button or, where there is more room, above it: in the menu of the account the button is
+   low on the screen. Never taller than that room; lined up with the button's outer edge. */
 @supports (position-area: bottom) {
   .lang-menu-list {
     position-anchor: --language-anchor;
     position-area: block-end span-inline-start;
+    position-try: most-block-size flip-block;
     inset: auto;
-    margin: var(--space-2) 0 0;
+    margin-block: var(--space-2);
+    max-height: min(var(--language-menu-height), 100% - var(--space-4));
   }
 }
 [data-action-anchor] {
@@ -235,7 +229,7 @@ button[data-icon-only] > .action-label {
 }
 @media (min-width: 761px) {
   /* The rail keeps room for a classic scrollbar in short windows without a horizontal one. */
-  [data-navigation='compact'] nav {
+  [data-navigation='compact'] #workspace-navigation {
     padding-inline: var(--space-2);
   }
   [data-navigation='compact'] .brand {
@@ -245,36 +239,30 @@ button[data-icon-only] > .action-label {
   [data-navigation='compact'] .brand > span {
     display: none;
   }
-  /* In the rail a group's name becomes a thin divider; screen readers still hear it. */
-  [data-navigation='compact'] .nav-group-label {
-    height: 0;
-    padding: 0;
-    margin: var(--space-2) var(--space-2);
-    overflow: hidden;
-    border-top: var(--border-width) solid var(--color-sidebar-border);
-  }
-  [data-navigation='compact'] .nav-group-label:first-child {
-    margin-block: 0;
-    border-top: 0;
-  }
-  [data-navigation='compact'] nav button {
+  [data-navigation='compact'] #workspace-navigation button {
+    position: relative;
     justify-content: center;
     padding-inline: 0;
   }
-  [data-navigation='compact'] nav button span[data-i18n] {
+  [data-navigation='compact'] #workspace-navigation button span[data-i18n] {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  [data-navigation='compact'] .sidebar-bottom {
-    padding-inline: 0;
-    align-self: center;
+  [data-navigation='compact'] #workspace-navigation .nav-notice {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    margin: 0;
   }
-  [data-navigation='compact'] .nav-group-label + button,
-  [data-navigation='compact'] nav > button:first-child {
-    margin-top: var(--space-1);
+  [data-navigation='compact'] .sidebar-bottom {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+  [data-navigation='compact'] .account-who {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

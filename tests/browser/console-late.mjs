@@ -131,8 +131,10 @@ async function lateChoice(browser, { origin, administrator, names }) {
       const steps = await letGo();
       assert.deepEqual(requests(steps), [], `${late}, another ${field}`);
       assert.equal(steps.includes('dom page-title'), false);
-      assert.equal(await page.locator('#connection-repository').getAttribute('hidden'), '');
-      assert.equal(await page.locator('#admin-nav').getAttribute('hidden'), '');
+      assert.equal(await page.locator('#mirror-state').getAttribute('hidden'), '');
+      // Another repository is still the same person: only the files have to go.
+      const entry = await page.locator('#admin-nav').getAttribute('hidden');
+      assert.equal(entry, field === 'token' ? '' : null, `${late}, another ${field}`);
     }
   await console_.close();
 }
@@ -143,14 +145,19 @@ async function lateSignIn(browser, { origin, administrator, names }) {
   const { page } = console_;
   const letGo = await console_.hold('GET auth/me');
   await signIn(console_, administrator);
+  const submit = page.locator('#connect-submit');
+  assert.equal(await submit.isDisabled(), true);
   await console_.after(type('token', 'another'));
+  assert.equal(await submit.isDisabled(), false, 'a corrected key can be sent at once');
   assert.deepEqual(requests(await letGo()), []);
-  assert.equal(await page.locator('#connection-state').getAttribute('data-connected'), 'false');
+  assert.equal(await page.locator('html').getAttribute('data-session'), 'none');
   assert.equal(await page.locator('#admin-nav').getAttribute('hidden'), '');
 
   const earlier = await console_.hold('GET auth/me');
   await signIn(console_, administrator);
-  const again = await console_.after(() => press(page.locator('#connect-submit')));
+  assert.deepEqual(requests(await console_.after(() => press(submit))), [], 'one press is enough');
+  await console_.after(type('token', administrator));
+  const again = await console_.after(() => press(submit));
   assert.equal(requests(again).filter((step) => step.includes('/search')).length, 1);
   assert.deepEqual(requests(await earlier()), []);
   await console_.close();
@@ -179,17 +186,17 @@ async function lateSave(browser, { origin, editor, names }) {
 async function runningUpload(browser, { origin, editor, names }) {
   const console_ = await openConsole(browser, `${origin}/console/`, { names });
   const { page } = console_;
-  const upload = async (name) => {
-    await page
+  // A chosen file starts by itself.
+  const upload = (name) =>
+    page
       .locator('#file')
       .setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(name) });
-    await press(page.locator('#upload-submit'));
-  };
   await signIn(console_, editor);
   const published = requests(await console_.after(() => upload('delta.txt')));
   const again = [...listing('releases'), `GET ${releases}/mirror`];
   assert.deepEqual(published.slice(-again.length), again, 'the list is read again');
-  assert.equal(await status(page), 'published');
+  const results = page.locator('#upload-results button');
+  assert.deepEqual(await results.allTextContents(), ['delta.txt']);
 
   await console_.after(view('repositories'));
   const letGo = await console_.hold(`PUT ${releases}/uploads/*`);
@@ -230,7 +237,9 @@ async function goneArtifacts(browser, { origin, editor, names }) {
 
   await console_.after(openRow('beta'));
   await page.locator('#promote-move').evaluate((box) => (box.checked = true));
-  const moved = await console_.after(() => press(page.locator('#promote-form button.primary')));
+  const moved = await console_.after(() =>
+    press(page.locator('#promote-form button[data-i18n=promoteSubmit]')),
+  );
   assert.deepEqual(requests(moved).slice(1), list);
   await left();
   await console_.close();

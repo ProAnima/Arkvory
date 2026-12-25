@@ -38,7 +38,7 @@ Clients मिरर किए गए रिपॉज़िटरी में �
 मिरर को ऐसी कुंजी चाहिए जो केवल स्रोत रिपॉज़िटरी पढ़ सके। write key की ज़रूरत नहीं है।
 
 1. स्रोत पर, recovery key या operator key के साथ [[ui:services]] खोलें।
-2. [[ui:serviceCreate]] चुनें, और [[ui:servicePolicy]] में रिपॉज़िटरी जोड़ें। मिरर को जिन अनुमतियों की ज़रूरत है उन्हें भरने के लिए [[ui:bindingRead]] चुनें। इनमें `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` और `package.read` शामिल हैं।
+2. [[ui:serviceCreate]] चुनें और रिपॉज़िटरी दर्ज करें। मिरर को जिन अनुमतियों की ज़रूरत है उन्हें भरने के लिए [[ui:bindingRead]] चुनें। इनमें `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read` और `package.read` शामिल हैं।
 3. [[ui:keyIssue]] चुनें, secret कॉपी करें, [[ui:keySaved]] पुष्टि करें और [[ui:keyActivate]] चुनें। सक्रिय न की गई कुंजी 15 मिनट में समाप्त हो जाती है।
 4. secret को मिरर सर्वर पर एक फ़ाइल में सहेजें। फ़ाइल में केवल कुंजी होती है, एक पंक्ति में, 16 से 4000 मुद्रण योग्य अक्षर। इसे केवल root या Administrators समूह पढ़ सकता है।
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 जब स्रोत कुंजी अस्वीकार करता है, तो कमांड कुछ भी बदलने से पहले रुक जाता है और कारण बताता है: कुंजी स्वीकार नहीं की गई (401), उसे रिपॉज़िटरी पढ़ने की अनुमति नहीं है (403), या रिपॉज़िटरी स्रोत पर मौजूद नहीं है (404)। जो रिपॉज़िटरी पहले से एक स्रोत को मिरर कर रही है वह दूसरे स्रोत को `NAME mirrors another source; detach it first` संदेश के साथ अस्वीकार कर देती है।
 
-मिरर इंस्टॉलेशन पर, लोगों और tools को रिपॉज़िटरी तक पहुँच दें। रिपॉज़िटरी उसी क्षण अस्तित्व में आती है जब कोई grant या service policy उसका नाम लेती है। लोगों के लिए [[ui:administration]] में [[ui:manageGrants]] इस्तेमाल करें, और tools के लिए service policy। स्रोत की अनुमतियाँ आगे नहीं जातीं।
+मिरर इंस्टॉलेशन पर, लोगों और tools को रिपॉज़िटरी तक पहुँच दें। रिपॉज़िटरी उसी क्षण अस्तित्व में आती है जब कोई grant या service policy उसका नाम लेती है। लोगों के लिए [[ui:administration]] में समूह की पंक्ति में [[ui:accessManage]] इस्तेमाल करें, और tools के लिए service policy। स्रोत की अनुमतियाँ आगे नहीं जातीं।
 
 ### अपने certificate authority के साथ HTTPS {#ca-file}
 

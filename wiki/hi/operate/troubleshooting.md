@@ -94,7 +94,7 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 **कारण।** संदेश [[ui:signInFailed]] है (401 `invalid_credentials`)। गलत नाम, गलत पासवर्ड और अक्षम खाते के लिए सर्वर एक ही जवाब देता है, ताकि कोई पता न लगा सके कि कौन-से नाम मौजूद हैं।
 
-**समाधान।** व्यवस्थापक [[ui:administration]] में खाता जाँच सकता है और अक्षम होने पर [[ui:enableUser]] इस्तेमाल कर सकता है, या नया पासवर्ड सेट करने के लिए [[ui:resetPassword]]।
+**समाधान।** व्यवस्थापक [[ui:administration]] में [[ui:accessManage]] से खाता खोल सकता है और अक्षम होने पर [[ui:enableUser]] इस्तेमाल कर सकता है, या नया पासवर्ड सेट करने के लिए [[ui:resetPassword]]।
 
 ### बहुत ज़्यादा प्रयास {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 1. रूट या Administrator के रूप में `config/bootstrap-token.txt` से कुंजी पढ़ें।
 2. कंसोल में [[ui:keySignIn]] खोलें, कुंजी पेस्ट करें और [[ui:connect]] चुनें।
-3. [[ui:administration]] खोलें। खाते के लिए [[ui:resetPassword]] इस्तेमाल करें, या नया व्यवस्थापक बनाने के लिए [[ui:createUser]]।
-4. [[ui:disconnect]] चुनें और उस खाते से साइन इन करें।
+3. [[ui:administration]] खोलें। खाते की पंक्ति में [[ui:accessManage]] चुनें और [[ui:resetPassword]] इस्तेमाल करें, या [[ui:createUser]] से नया व्यवस्थापक बनाएँ।
+4. साइडबार में सबसे नीचे के मेनू में [[ui:signOut]] चुनें और उस खाते से साइन इन करें।
 
 फ़ॉर्म [[ui:welcomeOwner]] केवल तब काम करता है जब सर्वर पर कोई खाता न हो।
 
@@ -294,7 +294,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 
 **लॉग के साथ फ़ीडबैक भेजें।**
 
-1. साइन इन करें और ऊपरी पट्टी में [[ui:reportOpen]] चुनें।
+1. साइन इन करें, अपने खाते का मेनू खोलें और [[ui:reportOpen]] चुनें।
 2. समस्या बताएँ और अनुरोध ID जोड़ें। आप अधिकतम 6 स्क्रीनशॉट जोड़ सकते हैं।
 3. अगर आप व्यवस्थापक हैं, तो [[ui:reportServerLog]] चालू करें। यह API की नवीनतम लॉग पंक्तियाँ (लगभग 1.5 MiB) और बिना पतों व सीक्रेट के सिस्टम का सारांश संलग्न करता है।
 4. यह देखने के लिए [[ui:reportShow]] चुनें कि ठीक क्या भेजा जाएगा, फिर [[ui:reportSend]]।

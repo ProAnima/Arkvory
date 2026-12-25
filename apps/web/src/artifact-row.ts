@@ -75,24 +75,21 @@ export function artifactRow(
 ): HTMLTableRowElement {
   const row = document.createElement('tr');
   const name = document.createElement('td');
-  const filename = document.createElement('span');
+  // The name opens the file: one target instead of a button beside it.
+  const filename = document.createElement('button');
+  filename.type = 'button';
   filename.textContent = item.name;
-  filename.className = 'artifact-name';
+  filename.className = 'link-button artifact-name';
+  filename.onclick = actions.open;
   filename.id = `artifact-name-${item.id}`;
-  const id = document.createElement('span');
-  id.textContent = item.id;
-  id.className = 'artifact-id';
-  // Two dense lines: name with stages/labels, then size, publication time and ID.
+  // Two dense lines: name with stages/labels, then size and publication time.
   const line = document.createElement('div');
   line.className = 'artifact-line';
   const labels = tags(item);
   line.append(filename, ...(labels ? [labels] : []));
-  const details = facts(item);
-  details.append(id);
-  name.append(line, details);
+  name.append(line, facts(item));
   const controls = document.createElement('div');
   controls.className = 'catalog-actions';
-  controls.append(actionButton('open', filename.id, actions.open));
   if (actions.download) controls.append(actionButton('download', filename.id, actions.download));
   const cell = document.createElement('td');
   cell.append(controls);

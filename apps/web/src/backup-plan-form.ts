@@ -105,6 +105,16 @@ export class BackupPlanForm {
     };
   }
 
+  /** Turns the daily schedule on as it stands; the open section shows what was turned on. */
+  turnOn(): boolean {
+    if (this.fields.disabled || this.revision === undefined) return false;
+    this.enabled.checked = true;
+    this.dirty = true;
+    const section = this.form.closest('details');
+    if (section) section.open = true;
+    return true;
+  }
+
   editable(allowed: boolean) {
     this.fields.disabled = !allowed;
     this.readOnly.hidden = allowed;

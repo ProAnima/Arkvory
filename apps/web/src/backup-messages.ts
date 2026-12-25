@@ -35,6 +35,7 @@ export const backupEnglish = {
   backupSeverityWarning: 'Warning',
   backupSeverityCritical: 'Critical',
   backupWarningHelpLabel: 'What to do',
+  backupScheduleOn: 'Turn on',
   backupWarningVaultNotConfigured: 'Backup storage is not configured for the agent',
   backupWarningAgentOffline: 'The backup agent is offline',
   backupWarningScheduleDisabled: 'The daily schedule is off',
@@ -109,7 +110,6 @@ export const backupEnglish = {
   backupJobs: 'Jobs',
   backupJobsHelp:
     'Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.',
-  backupJobsHelpLabel: 'About jobs',
   backupJobsEmpty: 'No backup jobs yet.',
   backupJobKind: 'Job',
   backupJobState: 'State',
@@ -138,7 +138,6 @@ export const backupEnglish = {
   backupPlan: 'Schedule and retention',
   backupPlanHelp:
     'One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.',
-  backupPlanHelpLabel: 'About the plan',
   backupEnabled: 'Back up daily on schedule',
   backupTime: 'Local time',
   backupTimezone: 'Time zone (IANA)',
@@ -194,6 +193,7 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupSeverityWarning: 'Внимание',
   backupSeverityCritical: 'Критично',
   backupWarningHelpLabel: 'Что делать',
+  backupScheduleOn: 'Включить',
   backupWarningVaultNotConfigured: 'Хранилище копий не задано агенту',
   backupWarningAgentOffline: 'Агент копирования не в сети',
   backupWarningScheduleDisabled: 'Ежедневное расписание выключено',
@@ -269,7 +269,6 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupJobs: 'Задания',
   backupJobsHelp:
     'Задания выполняет агент копирования на сервере, по одному; закрытие страницы их не останавливает. За каждой копией следуют проверка структуры и применение хранения.',
-  backupJobsHelpLabel: 'О заданиях',
   backupJobsEmpty: 'Заданий ещё не было.',
   backupJobKind: 'Задание',
   backupJobState: 'Состояние',
@@ -298,7 +297,6 @@ export const backupRussian: Record<keyof typeof backupEnglish, string> = {
   backupPlan: 'Расписание и хранение',
   backupPlanHelp:
     'Одна копия в день в выбранное местное время явного часового пояса; несуществующее время при переводе часов выполняется в момент перевода. После простоя догоняется один пропущенный запуск. Включение плана не запускает копию сразу.',
-  backupPlanHelpLabel: 'О плане',
   backupEnabled: 'Копировать ежедневно по расписанию',
   backupTime: 'Местное время',
   backupTimezone: 'Часовой пояс (IANA)',

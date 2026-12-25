@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-Dans la console, ouvrez [[ui:personalAccessTokens]] dans la carte [[ui:connection]], saisissez un [[ui:tokenName]], choisissez [[ui:tokenScope]] et [[ui:tokenExpiry]], puis sélectionnez [[ui:generateToken]].
+Dans la console, ouvrez le menu de votre compte, sélectionnez [[ui:accountOpen]], saisissez un [[ui:tokenName]] sous [[ui:personalAccessTokens]], choisissez [[ui:tokenScope]] et [[ui:tokenExpiry]], puis sélectionnez [[ui:generateToken]].
 
 | Champ       | Règle                                                                                                                        |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ Au-delà de la règle d’accès, le serveur refuse aussi une modification dans 
 
 ### Droits de groupe {#group-grants}
 
-Les personnes obtiennent l’accès aux dépôts par des **groupes**. Un administrateur accorde à un groupe `read` ou `write` (affiché « Read and write ») sur un dépôt, et ajoute des comptes au groupe. Dans la console : [[ui:administration]], puis [[ui:manageGrants]] et [[ui:saveGrant]]. Les appels d’API sont `PUT /api/v1/access-groups/{id}/grants/{repository}` avec `{"access": "read"}` ou `{"access": "write"}`, et `PUT /api/v1/access-groups/{id}/members/{userId}`. Les droits sont recalculés à chaque requête, une modification s’applique donc immédiatement.
+Les personnes obtiennent l’accès aux dépôts par des **groupes**. Un administrateur accorde à un groupe `read` ou `write` (affiché [[ui:write]]) sur un dépôt, et ajoute des comptes au groupe. Dans la console : [[ui:administration]], puis [[ui:accessManage]] sur la ligne du groupe et [[ui:saveGrant]]. Les appels d’API sont `PUT /api/v1/access-groups/{id}/grants/{repository}` avec `{"access": "read"}` ou `{"access": "write"}`, et `PUT /api/v1/access-groups/{id}/members/{userId}`. Les droits sont recalculés à chaque requête, une modification s’applique donc immédiatement.
 
 Un droit `read` donne ces actions : `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` et `annotation.read`. Un droit `write` ajoute `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` et `audit.read`. Les actions `artifact.delete`, `storage.read`, `storage.manage` et `diagnostics.read` ne peuvent pas venir d’un groupe : seule une clé de service peut les avoir.
 

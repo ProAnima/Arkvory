@@ -1,7 +1,7 @@
 export const guideEnglish = {
   onboarding: 'Welcome to Arkvory',
   help: 'API & CLI',
-  welcomeAccess: '01 · Sign in',
+  welcomeAccess: 'Sign in',
   welcomeAccessBody:
     'Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.',
   welcomeSignIn: 'Open sign in',
@@ -11,14 +11,14 @@ export const guideEnglish = {
   welcomePassword: 'Password · at least 10 characters',
   welcomeCreate: 'Create owner',
   welcomeCreated: 'Owner created, and you are signed in. Keep the recovery key offline.',
-  welcomePublish: '02 · Publish a file',
+  welcomePublish: 'Publish a file',
   welcomePublishBody:
     'Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.',
   welcomePublishAction: 'Open uploads',
-  welcomeConnect: '03 · Connect your tools',
+  welcomeConnect: 'Connect your tools',
   welcomeConnectBody:
     'Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.',
-  welcomeOperate: '04 · Prepare production',
+  welcomeOperate: 'Prepare production',
   welcomeOperateBody:
     'Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.',
   helpLoad: 'Load permitted API operations',
@@ -45,7 +45,7 @@ export const guideEnglish = {
 export const guideRussian: Record<keyof typeof guideEnglish, string> = {
   onboarding: 'Добро пожаловать в Arkvory',
   help: 'API и CLI',
-  welcomeAccess: '01 · Войдите',
+  welcomeAccess: 'Войдите',
   welcomeAccessBody:
     'Установщик открывает эту страницу с одноразовым кодом: задайте ниже имя и пароль владельца. На сервере без окна выполните arkvory owner-code от имени администратора и введите код, который он покажет.',
   welcomeSignIn: 'Открыть вход',
@@ -55,14 +55,14 @@ export const guideRussian: Record<keyof typeof guideEnglish, string> = {
   welcomePassword: 'Пароль · не менее 10 символов',
   welcomeCreate: 'Создать владельца',
   welcomeCreated: 'Владелец создан, вы вошли. Храните ключ восстановления вне сети.',
-  welcomePublish: '02 · Опубликуйте файл',
+  welcomePublish: 'Опубликуйте файл',
   welcomePublishBody:
     'Начните с небольшого файла в releases. Добавьте метки и метаданные; сборки UPack также поддерживают манифесты и вложения.',
   welcomePublishAction: 'Открыть загрузки',
-  welcomeConnect: '03 · Подключите инструменты',
+  welcomeConnect: 'Подключите инструменты',
   welcomeConnectBody:
     'Выдайте каждой интеграции отдельную сервисную учётную запись и только нужные права. Каталог API показывает доступные операции.',
-  welcomeOperate: '04 · Подготовьте эксплуатацию',
+  welcomeOperate: 'Подготовьте эксплуатацию',
   welcomeOperateBody:
     'Перед удалённым доступом настройте HTTPS, резервные копии и предупреждения о месте. Автообновления включаются отдельно. Локальное хранилище рассчитано на один сервер.',
   helpLoad: 'Загрузить доступные операции API',

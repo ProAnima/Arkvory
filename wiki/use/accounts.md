@@ -37,11 +37,14 @@ Only administrators create users. A name has 3 to 64 letters, digits, `.`, `_` o
 In the console:
 
 1. Sign in as an administrator and open [[ui:administration]].
-2. Expand [[ui:createUser]].
-3. Enter [[ui:accountName]] and [[ui:password]]. Tick [[ui:administrator]] only for people who manage users.
-4. Select [[ui:createUser]].
+2. Select [[ui:createUser]].
+3. Enter [[ui:accountName]] and [[ui:password]].
+4. Choose the [[ui:access]]: reading or writing in one repository, a group, or administrator rights. Make administrators only of people who manage users.
+5. Select [[ui:createUser]]. The person can work at once.
 
-The table [[ui:accountsHeading]] lists the accounts. [[ui:disableUser]] blocks an account: its sessions end at once and its personal tokens stop working until you select [[ui:enableUser]]. To set a new password for someone, expand [[ui:resetPassword]]. This ends the account's sessions and revokes all its personal tokens.
+Access to files always comes through groups. For a repository chosen in the form, the console uses the group that gives exactly this access, or creates one, such as `releases-read`. An administrator needs a group too to see files.
+
+The table [[ui:accountsHeading]] lists the accounts and their access. [[ui:accessManage]] opens the window of one account. [[ui:disableUser]] blocks it: its sessions end at once and its personal tokens stop working until you select [[ui:enableUser]]. To set a new password for someone, enter it there and select [[ui:resetPassword]]. This ends the account's sessions and revokes all its personal tokens.
 
 With the API, an administrator session or the recovery key calls these operations: `createUser`, `updateUser` and `listUsers`.
 
@@ -73,11 +76,11 @@ A repository has no separate create step. It exists as soon as a grant or a serv
 
 In the console, open [[ui:administration]]:
 
-1. Expand [[ui:createGroup]], enter an [[ui:accessGroup]] name (2 to 64 letters, digits, `.`, `_` or `-`) and select [[ui:createGroup]].
-2. Expand [[ui:manageMembers]], choose the group and the account, then select [[ui:addMember]]. [[ui:removeMember]] takes the account out of the group.
-3. Expand [[ui:manageGrants]], choose the group, type the [[ui:repository]] name, choose the [[ui:access]] level and select [[ui:saveGrant]]. [[ui:removeGrant]] takes the access away.
+1. Under [[ui:accessGroups]], select [[ui:createGroup]], enter an [[ui:accessGroup]] name (2 to 64 letters, digits, `.`, `_` or `-`) and select [[ui:createGroup]]. The window of the group opens.
+2. Under [[ui:grants]], type the [[ui:repository]] name, choose the [[ui:access]] level and select [[ui:saveGrant]]. [[ui:removeGrant]] takes the access away.
+3. Under [[ui:members]], turn on the switch of each account that belongs to the group. Turning it off takes the account out.
 
-The table below the forms shows the [[ui:members]] and [[ui:grants]] of every group. Removing a member or a grant takes effect at the next request of the account. The files stay where they are.
+The table [[ui:accessGroups]] shows the members and the access of every group, and [[ui:accessManage]] opens its window again. The window of an account has the same switches for its groups. Removing a member or an access takes effect at the next request of the account. The files stay where they are.
 
 An installation holds at most 100 groups, 10 000 memberships and 10 000 grants in total.
 
@@ -135,9 +138,9 @@ A mirror is a read-only copy of another repository ([Mirrors](../operate/mirrors
 
 ## Passwords and sessions {#passwords}
 
-Sign in with [[ui:accountName]] and [[ui:password]] in the [[ui:connection]] card. A session lasts 12 hours. [[ui:disconnect]] ends it.
+Sign in with [[ui:accountName]] and [[ui:password]]. A session lasts 12 hours. Your name at the bottom of the sidebar opens a menu, where [[ui:signOut]] ends the session.
 
-To change your own password, use [[ui:changeOwnPassword]] in the same card. Enter the [[ui:currentPassword]] and the [[ui:newPassword]]. All your sessions and personal tokens end, so you sign in again and create new tokens. An administrator can reset the password of another account without knowing the old one.
+To change your own password, select [[ui:accountOpen]] in the same menu and use [[ui:changeOwnPassword]]. Enter the [[ui:currentPassword]] and the [[ui:newPassword]]. All your sessions and personal tokens end, so you sign in again and create new tokens. An administrator can reset the password of another account without knowing the old one.
 
 The server slows down guessing:
 
@@ -160,12 +163,12 @@ A personal access token is a key for your own tools: a script on your computer, 
 Only a password session creates tokens. A token cannot create another token and has no administrator rights.
 
 1. Sign in with your password.
-2. In the [[ui:connection]] card, expand [[ui:personalAccessTokens]].
+2. In the menu of your account, select [[ui:accountOpen]] and find [[ui:personalAccessTokens]].
 3. Enter a [[ui:tokenName]]. Choose [[ui:tokenExpiry]]: [[ui:tokenDays30]], [[ui:tokenDays90]] or [[ui:tokenDays365]].
 4. Choose [[ui:tokenScope]]: [[ui:tokenScopeRead]] or [[ui:tokenScopeReadWrite]]. A read token refuses every change with `403 read_only_token`.
 5. Select [[ui:generateToken]], then [[ui:copyToken]]. The token is shown once. It starts with `pat_`.
 
-The table shows each token's [[ui:tokenPrefix]], [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] and [[ui:tokenStatus]]: [[ui:tokenActive]], [[ui:tokenExpired]] or [[ui:tokenRevokedState]]. To stop a token, select [[ui:revokeToken]] and confirm with [[ui:tokenRevokeConfirmSubmit]]. Clients that use it lose access at once.
+The table shows each token's name with its first characters, [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] and [[ui:tokenStatus]]: [[ui:tokenActive]], [[ui:tokenExpired]] or [[ui:tokenRevokedState]]. To stop a token, select [[ui:revokeToken]] and confirm with [[ui:tokenRevokeConfirmSubmit]]. Clients that use it lose access at once.
 
 An account may hold 50 active tokens. An administrator can list and revoke the tokens of any account with `listAccountTokens` and `revokeAccountToken`.
 
@@ -193,16 +196,16 @@ A service account is an identity for a tool, not for a person. It has a **policy
 
 You manage service access with the recovery key, or with an operator key that the owner delegated rights to. In the console:
 
-1. Select [[ui:disconnect]] if you are signed in. Then open [[ui:keySignIn]], paste the recovery key into [[ui:serviceKey]] and select [[ui:connect]].
+1. Select [[ui:signOut]] if you are signed in. Then open [[ui:keySignIn]], paste the recovery key into [[ui:serviceKey]] and select [[ui:connect]].
 2. Open [[ui:services]]. The section appears only for the recovery key and for operator keys.
 
 ### Create an account and its policy {#service-policy}
 
-1. In [[ui:services]], expand [[ui:serviceCreate]].
+1. In [[ui:services]], select [[ui:serviceCreate]].
 2. Enter a [[ui:serviceName]] (3 to 64 letters, digits, `.`, `_` or `-`).
-3. Under [[ui:servicePolicy]] select [[ui:bindingAdd]] and type the [[ui:repository]] name.
+3. Check the [[ui:repository]]: the form suggests the current one. [[ui:bindingAdd]] adds another.
 4. Fill in the permissions: [[ui:bindingRead]] and [[ui:bindingPublish]] set typical sets, [[ui:bindingNone]] clears them, and [[ui:bindingPermissions]] lists every action. Select [[ui:bindingRemove]] to drop a repository.
-5. Select [[ui:serviceCreate]].
+5. Select [[ui:serviceCreate]]. The new account opens with the form of its first key.
 
 The two presets are:
 
@@ -217,9 +220,9 @@ A policy has at most 64 repositories and an installation at most 1000 service ac
 
 ### Issue, save and activate a key {#service-key-issue}
 
-1. Open the account and its [[ui:serviceKeys]].
-2. Expand [[ui:keyIssue]]. Enter a [[ui:keyName]]. Set the expiry in [[ui:keyExpiry]] or leave it empty for 90 days. The longest expiry is 365 days.
-3. Narrow the permissions if the key needs less than the account. Select [[ui:keyIssue]].
+1. A new account is open already. To open another, select [[ui:accessManage]] in its row.
+2. In the form of the key, enter a [[ui:keyName]]. Set the expiry in [[ui:keyExpiry]] or leave it empty for 90 days. The longest expiry is 365 days.
+3. Narrow [[ui:keyRights]] if the key needs less than the account. Select [[ui:keyIssue]].
 4. The window [[ui:keySecret]] shows the secret once. Select [[ui:keyCopy]] and store it in your CI secret store. The secret starts with `arkvory_`.
 5. Tick [[ui:keySaved]] and select [[ui:keyActivate]].
 
@@ -324,10 +327,10 @@ When nobody can sign in as an administrator, use the recovery key:
 
 1. Read the key on the server: `config/bootstrap-token.txt` in the installation directory. Only a server administrator can do this.
 2. In the console, open [[ui:keySignIn]], paste the key into [[ui:serviceKey]] and select [[ui:connect]].
-3. Open [[ui:administration]]. Expand [[ui:resetPassword]], choose the account, enter a [[ui:newPassword]] and select [[ui:resetPassword]]. If the account shows as disabled, select [[ui:enableUser]].
+3. Open [[ui:administration]]. Select [[ui:accessManage]] in the row of the account, enter a [[ui:newPassword]] and select [[ui:resetPassword]]. If the account shows as disabled, select [[ui:enableUser]].
 4. Sign in with the new password.
 
-You can also create a new administrator with [[ui:createUser]] and tick [[ui:administrator]].
+You can also create a new administrator with [[ui:createUser]]: choose administrator rights as the [[ui:access]].
 
 The form [[ui:welcomeOwner]] works only while the installation has no accounts. Later, use the recovery key to repair accounts, not to start over.
 

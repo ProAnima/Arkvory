@@ -29,7 +29,7 @@ The old version stays in `releases/`. All data, keys and configuration stay as t
 
 ## Check for updates {#check}
 
-Sign in to the console as an administrator and open [[ui:updates]]. The page shows [[ui:updateCurrent]], [[ui:updateLatest]] and [[ui:updateChecked]]. Select [[ui:updateCheck]] to ask the hub now. After you sign in, a banner with [[ui:updateOpen]] tells you when a newer release exists.
+Sign in to the console as an administrator and open [[ui:updates]]. The page says first whether a newer release is ready, and shows [[ui:updateCurrent]], [[ui:updateLatest]] and [[ui:updateChecked]]. Select [[ui:updateCheck]] to ask the hub now. On the other pages, a dot beside [[ui:sectionServer]] tells you when a newer release exists.
 
 If a check fails or the update channel or source changes, the updater clears the previous offer. Checks normally run every 6 hours. Select [[ui:updateCheck]] to try again now.
 

@@ -43,6 +43,14 @@ export class BindingsEditor {
     for (const value of values) this.append(value);
     this.add.disabled = values.length >= this.limit;
   }
+  /** One row to start from: this repository, for reading. */
+  suggest(repository: string) {
+    this.set(
+      repository
+        ? [{ resource: { kind: 'repository', id: repository }, actions: readPermissions }]
+        : [],
+    );
+  }
   read(): readonly ServiceBindingResponse[] {
     const bindings: ServiceBindingResponse[] = [];
     for (const row of this.rows.children) {
@@ -99,21 +107,49 @@ export class BindingsEditor {
     };
     repository.input.addEventListener('input', updateAllowed);
     updateAllowed();
-    const preset = (permissions: readonly Permission[]) => {
+    const presets: (readonly [HTMLButtonElement, readonly Permission[]])[] = [];
+    // The pressed button says which set the row holds; single rights chosen by hand press none.
+    const showPreset = () => {
+      for (const [button, permissions] of presets)
+        button.setAttribute(
+          'aria-pressed',
+          String(
+            [...checks].every(
+              ([permission, check]) =>
+                check.checked === (!check.disabled && permissions.includes(permission)),
+            ) && [...checks.values()].some((check) => check.checked),
+          ),
+        );
+    };
+    const preset = (key: 'bindingRead' | 'bindingPublish', permissions: readonly Permission[]) => {
+      const button = command(
+        key,
+        () => {
+          apply(permissions);
+        },
+        'secondary small',
+      );
+      presets.push([button, permissions]);
+      return button;
+    };
+    const apply = (permissions: readonly Permission[]) => {
       for (const [permission, check] of checks)
         check.checked = !check.disabled && permissions.includes(permission);
+      showPreset();
     };
+    grid.addEventListener('change', showPreset);
+    repository.input.addEventListener('input', showPreset);
     const actions = node('div', undefined, 'management-actions');
     actions.append(
-      command('bindingRead', () => {
-        preset(readPermissions);
-      }),
-      command('bindingPublish', () => {
-        preset(publishPermissions);
-      }),
-      command('bindingNone', () => {
-        preset([]);
-      }),
+      preset('bindingRead', readPermissions),
+      preset('bindingPublish', publishPermissions),
+      command(
+        'bindingNone',
+        () => {
+          apply([]);
+        },
+        'ghost small',
+      ),
       command(
         'bindingRemove',
         () => {
@@ -121,9 +157,11 @@ export class BindingsEditor {
           this.add.disabled = false;
           this.add.focus();
         },
-        'ghost',
+        'ghost small',
       ),
     );
+    actions.classList.add('binding-presets');
+    showPreset();
     row.append(repository.label, actions, choices);
     this.rows.append(row);
     this.add.disabled = this.rows.childElementCount >= this.limit;

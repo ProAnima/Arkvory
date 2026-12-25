@@ -17,6 +17,7 @@ const noAccess: Access = { read: false, manage: false, remove: false, events: fa
 function storageElements() {
   return {
     panel: element('storage-panel', HTMLDetailsElement),
+    name: element('storage-repository', HTMLSpanElement),
     form: element('storage-form', HTMLFormElement),
     fields: element('storage-fields', HTMLFieldSetElement),
     output: element('storage-status', HTMLOutputElement),
@@ -196,11 +197,23 @@ export function installStoragePolicy(client: ArkvoryClient) {
     void operate(ctx, load);
   };
   ui.panel.addEventListener('toggle', () => {
-    if (ui.panel.open && !state.loaded) void operate(ctx, load);
+    if (!ui.panel.open) return;
+    void (state.loaded ? Promise.resolve() : operate(ctx, load)).then(() => {
+      if (ui.panel.contains(document.activeElement)) ui.panel.scrollIntoView({ block: 'start' });
+    });
   });
   ui.form.addEventListener('input', () => {
     ui.preview.replaceChildren();
   });
+  // A closed section must not hide the field the browser refuses.
+  ui.form.addEventListener(
+    'invalid',
+    (event) => {
+      const section = event.target instanceof Element && event.target.closest('details');
+      if (section) section.open = true;
+    },
+    true,
+  );
   ui.form.onsubmit = (event) => {
     event.preventDefault();
     void operate(ctx, (...args) => saveStorage(ctx, ...args));
@@ -232,6 +245,7 @@ export function installStoragePolicy(client: ArkvoryClient) {
       if (state.repository === repo) return;
       clearStorage(ctx);
       state.repository = repo;
+      ui.name.textContent = repo;
       const version = state.generation;
       try {
         const access = await permittedActions(client, repo, state.controller.signal);

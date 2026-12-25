@@ -93,13 +93,13 @@ Der Befehl gibt den Code und eine Konsolenadresse aus, die ihn bereits enthält.
 
 Der Befehl liest den **Wiederherstellungsschlüssel** in `config/bootstrap-token.txt` im Installationsverzeichnis. Halten Sie diese Datei geheim und löschen Sie sie nicht: Installations- und Update-Tools verwenden sie, und Sie geben den Schlüssel nie im Browser ein. Siehe [Sicherheit](../operate/security).
 
-Der Besitzer ist ein Administrator und kann in das Repository `releases` schreiben. Um ein weiteres Repository zu erstellen, öffnen Sie [[ui:administration]], erweitern Sie [[ui:manageGrants]], geben Sie der Gruppe `arkvory-owners` den Zugriff [[ui:write]] auf einen neuen Namen, etwa `builds`, und wählen Sie [[ui:saveGrant]]. Ein Repository-Name besteht aus lateinischen Kleinbuchstaben, Ziffern, `-` und `_` und hat höchstens 64 Zeichen.
+Der Besitzer ist ein Administrator und kann in das Repository `releases` schreiben. Um ein weiteres Repository zu erstellen, öffnen Sie [[ui:administration]] und wählen Sie [[ui:accessManage]] in der Zeile der Gruppe `arkvory-owners`. Geben Sie unter [[ui:grants]] einen neuen Namen ein, etwa `builds`, wählen Sie [[ui:write]] und dann [[ui:saveGrant]]. Ein Repository-Name besteht aus lateinischen Kleinbuchstaben, Ziffern, `-` und `_` und hat höchstens 64 Zeichen.
 
 ## Schritt 4: Schlüssel für Ihre Tools erstellen {#step-4-create-a-key-for-your-tools}
 
 Skripte und der Kommandozeilen-Client benötigen einen Schlüssel. Verwenden Sie für einen ersten Test ein persönliches Zugriffstoken:
 
-1. Erweitern Sie [[ui:personalAccessTokens]] in der Karte [[ui:connection]].
+1. Öffnen Sie das Menü mit Ihrem Namen unten in der Seitenleiste, wählen Sie [[ui:accountOpen]] und gehen Sie zu [[ui:personalAccessTokens]].
 2. Geben Sie einen [[ui:tokenName]] ein, setzen Sie [[ui:tokenScope]] auf [[ui:tokenScopeReadWrite]] und wählen Sie [[ui:generateToken]].
 3. Kopieren Sie das Token. Es wird nur einmal angezeigt.
 4. Speichern Sie es in einer Datei, die nur Sie lesen können, zum Beispiel `~/.arkvory/key`.

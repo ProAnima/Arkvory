@@ -162,7 +162,7 @@ Accounts with a password and the recovery key do not have these rights by themse
 3. In the console, open [[ui:keySignIn]], paste the key and select [[ui:connect]].
 4. Open [[ui:repositories]], and on the card of the repository select [[ui:repositoryStorage]].
 
-The panel [[ui:storageTitle]] appears above the catalog. Without the rights, the panel stays hidden.
+The panel [[ui:storageTitle]] opens below the list of repositories. Without the rights, the panel stays hidden.
 
 An enabled retention policy is tied to the **key that enabled it**. Each automatic run checks again that this key is still active, not expired, and still has `storage.manage` and `artifact.delete`. If you revoke the key or narrow its rights, deletion stops and the event `retention.failed` appears. After you rotate the key, save the policy again with the new key.
 
@@ -287,7 +287,7 @@ The grace period is not a recycle bin. With the value 0, a file can go right aft
 
 You can delete one published artifact by hand. You need `artifact.delete` on the repository.
 
-1. Open the artifact in [[ui:metadata]], and find [[ui:deletionTitle]].
+1. Open the artifact and find [[ui:deletionTitle]].
 2. Select [[ui:deletionInspect]]. The console shows what still uses the artifact. If something blocks the deletion, you must remove that dependency first.
 3. Paste the ID of the artifact to confirm it, then select [[ui:deletionSubmit]].
 

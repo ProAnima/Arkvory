@@ -37,11 +37,14 @@ Arkvory には 4 種類の認証情報があります。利用者はパスワー
 コンソールでは、次の手順で作成します。
 
 1. 管理者としてサインインし、[[ui:administration]] を開きます。
-2. [[ui:createUser]] を展開します。
-3. [[ui:accountName]] と [[ui:password]] を入力します。ユーザーを管理する人に限り、[[ui:administrator]] にチェックを付けます。
-4. [[ui:createUser]] を選択します。
+2. [[ui:createUser]] を選択します。
+3. [[ui:accountName]] と [[ui:password]] を入力します。
+4. [[ui:access]] を選びます。1 つのリポジトリの読み取りまたは書き込み、グループ、管理者権限のいずれかです。管理者にするのは、ユーザーを管理する人だけにしてください。
+5. [[ui:createUser]] を選択します。そのユーザーはすぐに作業を始められます。
 
-[[ui:accountsHeading]] の表にアカウントが表示されます。[[ui:disableUser]] はアカウントを無効にします。セッションは直ちに終了し、[[ui:enableUser]] を選択するまで個人用トークンも使えなくなります。他の利用者に新しいパスワードを設定するには、[[ui:resetPassword]] を展開します。この操作はそのアカウントのセッションを終了し、すべての個人用トークンを取り消します。
+ファイルへのアクセスは、常にグループを通じて付与されます。フォームでリポジトリを選ぶと、コンソールはそのアクセスだけを付与するグループを使い、該当するグループがなければ `releases-read` のようなグループを作成します。管理者も、ファイルを見るにはグループに入る必要があります。
+
+[[ui:accountsHeading]] の表に、アカウントとそのアクセスが表示されます。[[ui:accessManage]] を選択すると、そのアカウントのウィンドウが開きます。[[ui:disableUser]] はアカウントを無効にします。セッションは直ちに終了し、[[ui:enableUser]] を選択するまで個人用トークンも使えなくなります。他の利用者に新しいパスワードを設定するには、同じウィンドウで新しいパスワードを入力し、[[ui:resetPassword]] を選択します。この操作はそのアカウントのセッションを終了し、すべての個人用トークンを取り消します。
 
 API では、管理者セッションまたは回復キーで `createUser`、`updateUser`、`listUsers` を呼び出します。
 
@@ -73,11 +76,11 @@ await client.administration.users.create('anna', 'a long password here', false);
 
 コンソールで [[ui:administration]] を開きます。
 
-1. [[ui:createGroup]] を展開し、[[ui:accessGroup]] の名前（英字、数字、`.`、`_`、`-` の 2～64 文字）を入力して、[[ui:createGroup]] を選択します。
-2. [[ui:manageMembers]] を展開し、グループとアカウントを選んで [[ui:addMember]] を選択します。[[ui:removeMember]] はアカウントをグループから外します。
-3. [[ui:manageGrants]] を展開し、グループを選び、[[ui:repository]] の名前を入力し、[[ui:access]] のレベルを選んで [[ui:saveGrant]] を選択します。[[ui:removeGrant]] はアクセスを取り消します。
+1. [[ui:accessGroups]] で [[ui:createGroup]] を選択し、[[ui:accessGroup]] の名前（英字、数字、`.`、`_`、`-` の 2～64 文字）を入力して、[[ui:createGroup]] を選択します。グループのウィンドウが開きます。
+2. [[ui:grants]] で [[ui:repository]] の名前を入力し、[[ui:access]] のレベルを選んで [[ui:saveGrant]] を選択します。[[ui:removeGrant]] はアクセスを取り消します。
+3. [[ui:members]] で、グループに入れる各アカウントのスイッチをオンにします。オフにすると、アカウントはグループから外れます。
 
-フォームの下の表には、各グループの [[ui:members]] と [[ui:grants]] が表示されます。メンバーまたは権限付与の削除は、そのアカウントの次のリクエストから反映されます。ファイルはそのまま残ります。
+[[ui:accessGroups]] の表には、各グループのメンバーとアクセスが表示されます。[[ui:accessManage]] を選択すると、グループのウィンドウをもう一度開けます。アカウントのウィンドウにも、所属するグループを選ぶ同じスイッチがあります。メンバーまたはアクセスの削除は、そのアカウントの次のリクエストから反映されます。ファイルはそのまま残ります。
 
 1 つのインストールには、合計で最大 100 グループ、10,000 件のメンバー所属、10,000 件の権限付与を登録できます。
 
@@ -135,9 +138,9 @@ await client.administration.groups.setGrant(groupId, 'builds', 'write');
 
 ## パスワードとセッション {#passwords}
 
-[[ui:connection]] カードの [[ui:accountName]] と [[ui:password]] でサインインします。セッションの有効期間は 12 時間です。[[ui:disconnect]] で終了します。
+[[ui:accountName]] と [[ui:password]] でサインインします。セッションの有効期間は 12 時間です。サイドバーの下部にある自分のユーザー名を選ぶとメニューが開き、[[ui:signOut]] でセッションを終了できます。
 
-自分のパスワードを変更するには、同じカードの [[ui:changeOwnPassword]] を使います。[[ui:currentPassword]] と [[ui:newPassword]] を入力します。すべてのセッションと個人用トークンが無効になるため、サインインし直して新しいトークンを作成してください。管理者は、古いパスワードを知らなくても、他のアカウントのパスワードをリセットできます。
+自分のパスワードを変更するには、同じメニューで [[ui:accountOpen]] を選択し、[[ui:changeOwnPassword]] を使います。[[ui:currentPassword]] と [[ui:newPassword]] を入力します。すべてのセッションと個人用トークンが無効になるため、サインインし直して新しいトークンを作成してください。管理者は、古いパスワードを知らなくても、他のアカウントのパスワードをリセットできます。
 
 サーバーはパスワードの推測を遅らせます。
 
@@ -160,12 +163,12 @@ curl -X POST "$ARKVORY/api/v1/auth/login" \
 トークンを作成できるのはパスワードセッションだけです。トークンは別のトークンを作成できず、管理者権限も持ちません。
 
 1. パスワードでサインインします。
-2. [[ui:connection]] カードで [[ui:personalAccessTokens]] を展開します。
+2. アカウントのメニューで [[ui:accountOpen]] を選択し、[[ui:personalAccessTokens]] を探します。
 3. [[ui:tokenName]] を入力します。[[ui:tokenExpiry]] を [[ui:tokenDays30]]、[[ui:tokenDays90]]、[[ui:tokenDays365]] から選びます。
 4. [[ui:tokenScope]] を [[ui:tokenScopeRead]] または [[ui:tokenScopeReadWrite]] から選びます。読み取り用トークンは、すべての変更を `403 read_only_token` で拒否します。
 5. [[ui:generateToken]]、続いて [[ui:copyToken]] を選択します。トークンは 1 度だけ表示され、`pat_` で始まります。
 
-表には各トークンの [[ui:tokenPrefix]]、[[ui:tokenCreated]]、[[ui:tokenExpires]]、[[ui:tokenLastUsed]]、[[ui:tokenStatus]] が表示されます。状態は [[ui:tokenActive]]、[[ui:tokenExpired]]、[[ui:tokenRevokedState]] です。トークンを停止するには [[ui:revokeToken]] を選択し、[[ui:tokenRevokeConfirmSubmit]] で確認します。そのトークンを使うクライアントは直ちにアクセスできなくなります。
+表には各トークンの名前と先頭の数文字、[[ui:tokenCreated]]、[[ui:tokenExpires]]、[[ui:tokenLastUsed]]、[[ui:tokenStatus]] が表示されます。状態は [[ui:tokenActive]]、[[ui:tokenExpired]]、[[ui:tokenRevokedState]] です。トークンを停止するには [[ui:revokeToken]] を選択し、[[ui:tokenRevokeConfirmSubmit]] で確認します。そのトークンを使うクライアントは直ちにアクセスできなくなります。
 
 1 アカウントで有効なトークンを 50 個保持できます。管理者は、`listAccountTokens` と `revokeAccountToken` で任意のアカウントのトークンを一覧表示し、取り消すことができます。
 
@@ -193,16 +196,16 @@ API の既定スコープは `read-write` です。コンソールでは [[ui:to
 
 サービスアクセスは、回復キー、または所有者が権限を委任した運用担当者のキーで管理します。コンソールでは、次の手順で開きます。
 
-1. サインイン中なら [[ui:disconnect]] を選択します。次に [[ui:keySignIn]] を開き、[[ui:serviceKey]] に回復キーを貼り付け、[[ui:connect]] を選択します。
+1. サインイン中なら [[ui:signOut]] を選択します。次に [[ui:keySignIn]] を開き、[[ui:serviceKey]] に回復キーを貼り付け、[[ui:connect]] を選択します。
 2. [[ui:services]] を開きます。このセクションは回復キーと運用担当者のキーでのみ表示されます。
 
 ### アカウントとポリシーの作成 {#service-policy}
 
-1. [[ui:services]] で [[ui:serviceCreate]] を展開します。
+1. [[ui:services]] で [[ui:serviceCreate]] を選択します。
 2. [[ui:serviceName]] を入力します（英字、数字、`.`、`_`、`-` の 3～64 文字）。
-3. [[ui:servicePolicy]] で [[ui:bindingAdd]] を選択し、[[ui:repository]] の名前を入力します。
+3. [[ui:repository]] を確認します。フォームには現在のリポジトリが候補として表示されます。[[ui:bindingAdd]] で別のリポジトリを追加できます。
 4. 権限を設定します。[[ui:bindingRead]] と [[ui:bindingPublish]] は標準的な権限セットを設定し、[[ui:bindingNone]] は選択を解除します。[[ui:bindingPermissions]] にすべての操作が表示されます。リポジトリを外すには [[ui:bindingRemove]] を選択します。
-5. [[ui:serviceCreate]] を選択します。
+5. [[ui:serviceCreate]] を選択します。新しいアカウントが開き、最初のキーのフォームが表示されます。
 
 2 つのプリセットは次のとおりです。
 
@@ -217,9 +220,9 @@ API の既定スコープは `read-write` です。コンソールでは [[ui:to
 
 ### キーの発行、保存、有効化 {#service-key-issue}
 
-1. アカウントを開き、[[ui:serviceKeys]] を開きます。
-2. [[ui:keyIssue]] を展開します。[[ui:keyName]] を入力します。[[ui:keyExpiry]] に有効期限を設定します。空欄の場合は 90 日です。最長の有効期間は 365 日です。
-3. キーにアカウントより少ない権限を与える場合は、権限を制限します。[[ui:keyIssue]] を選択します。
+1. 新しいアカウントはすでに開いています。別のアカウントを開くには、その行で [[ui:accessManage]] を選択します。
+2. キーのフォームで [[ui:keyName]] を入力します。[[ui:keyExpiry]] に有効期限を設定します。空欄の場合は 90 日です。最長の有効期間は 365 日です。
+3. キーにアカウントより少ない権限を与える場合は、[[ui:keyRights]] を制限します。[[ui:keyIssue]] を選択します。
 4. [[ui:keySecret]] ウィンドウに秘密情報が 1 度だけ表示されます。[[ui:keyCopy]] を選択し、CI のシークレットストアに保存します。秘密情報は `arkvory_` で始まります。
 5. [[ui:keySaved]] にチェックを付け、[[ui:keyActivate]] を選択します。
 
@@ -324,10 +327,10 @@ const page = await client.administration.security.audit({ limit: 20 });
 
 1. サーバー上でキーを読み取ります。インストールディレクトリ内の `config/bootstrap-token.txt` です。サーバー管理者だけがこの操作を行えます。
 2. コンソールで [[ui:keySignIn]] を開き、[[ui:serviceKey]] にキーを貼り付け、[[ui:connect]] を選択します。
-3. [[ui:administration]] を開きます。[[ui:resetPassword]] を展開し、アカウントを選び、[[ui:newPassword]] を入力して [[ui:resetPassword]] を選択します。無効なアカウントとして表示される場合は、[[ui:enableUser]] を選択します。
+3. [[ui:administration]] を開きます。アカウントの行で [[ui:accessManage]] を選択し、[[ui:newPassword]] を入力して [[ui:resetPassword]] を選択します。無効なアカウントとして表示される場合は、[[ui:enableUser]] を選択します。
 4. 新しいパスワードでサインインします。
 
-[[ui:createUser]] で新しい管理者を作成し、[[ui:administrator]] にチェックを付けることもできます。
+[[ui:createUser]] で新しい管理者を作成することもできます。[[ui:access]] で管理者権限を選びます。
 
 [[ui:welcomeOwner]] フォームは、インストールにアカウントが 1 つもない間だけ使えます。それ以降は回復キーでアカウントを修復してください。最初からやり直すためのものではありません。
 

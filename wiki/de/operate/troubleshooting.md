@@ -94,7 +94,7 @@ Während eines Updates verbindet sich die Konsole von selbst neu. Senden Sie die
 
 **Ursache.** Die Meldung ist [[ui:signInFailed]] (401 `invalid_credentials`). Der Server gibt dieselbe Antwort für einen falschen Namen, ein falsches Passwort und ein deaktiviertes Konto, damit niemand herausfinden kann, welche Namen existieren.
 
-**Korrektur.** Ein Administrator kann das Konto in [[ui:administration]] prüfen und [[ui:enableUser]] verwenden, wenn es deaktiviert ist, oder [[ui:resetPassword]], um ein neues Passwort zu setzen.
+**Korrektur.** Ein Administrator kann das Konto in [[ui:administration]] mit [[ui:accessManage]] öffnen und [[ui:enableUser]] verwenden, wenn es deaktiviert ist, oder [[ui:resetPassword]], um ein neues Passwort zu setzen.
 
 ### Zu viele Versuche {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Während eines Updates verbindet sich die Konsole von selbst neu. Senden Sie die
 
 1. Lesen Sie den Schlüssel als root oder Administrator aus `config/bootstrap-token.txt`.
 2. Öffnen Sie in der Konsole [[ui:keySignIn]], fügen Sie den Schlüssel ein und wählen Sie [[ui:connect]].
-3. Öffnen Sie [[ui:administration]]. Verwenden Sie [[ui:resetPassword]] für das Konto oder [[ui:createUser]], um einen neuen Administrator zu erstellen.
-4. Wählen Sie [[ui:disconnect]] und melden Sie sich mit dem Konto an.
+3. Öffnen Sie [[ui:administration]]. Wählen Sie [[ui:accessManage]] in der Zeile des Kontos und verwenden Sie [[ui:resetPassword]], oder erstellen Sie mit [[ui:createUser]] einen neuen Administrator.
+4. Wählen Sie [[ui:signOut]] im Menü unten in der Seitenleiste und melden Sie sich mit dem Konto an.
 
 Das Formular [[ui:welcomeOwner]] funktioniert nur, solange der Server überhaupt keine Konten hat.
 
@@ -294,7 +294,7 @@ Führen Sie den grafischen Installer erneut aus, um die Starttypen und die Wiede
 
 **Senden Sie Feedback mit Logs.**
 
-1. Melden Sie sich an und wählen Sie [[ui:reportOpen]] in der oberen Leiste.
+1. Melden Sie sich an, öffnen Sie das Menü Ihres Kontos und wählen Sie [[ui:reportOpen]].
 2. Beschreiben Sie das Problem und fügen Sie die Anfrage-ID hinzu. Sie können bis zu 6 Screenshots hinzufügen.
 3. Wenn Sie Administrator sind, schalten Sie [[ui:reportServerLog]] ein. Dies hängt die neuesten Logzeilen der API (etwa 1,5 MiB) und eine Zusammenfassung des Systems ohne Adressen und Geheimnisse an.
 4. Wählen Sie [[ui:reportShow]], um genau zu sehen, was gesendet wird, dann [[ui:reportSend]].

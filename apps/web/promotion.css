@@ -1,3 +1,7 @@
+.promotion > * + *,
+.promotion > details > * + * {
+  margin-top: var(--space-4);
+}
 .artifact-summary {
   display: flex;
   flex-wrap: wrap;
@@ -31,11 +35,6 @@
   justify-content: flex-start;
   align-items: center;
   gap: var(--space-3);
-}
-.promotion-layout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--promotion-column-min)), 1fr));
-  gap: var(--space-4) var(--space-8);
 }
 .stage-list {
   display: flex;

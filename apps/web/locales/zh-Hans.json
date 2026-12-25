@@ -256,8 +256,8 @@
     "text": "仓库"
   },
   "services": {
-    "en": "Service access",
-    "text": "服务访问"
+    "en": "Service keys",
+    "text": "服务密钥"
   },
   "managementReload": {
     "en": "Reload",
@@ -351,6 +351,18 @@
     "en": "Access is limited to assigned accounts and actions.",
     "text": "访问权限仅限于分配给您的账户和操作。"
   },
+  "serviceBack": {
+    "en": "All accounts",
+    "text": "所有账户"
+  },
+  "keyRights": {
+    "en": "Rights of the key",
+    "text": "密钥权限"
+  },
+  "keyRetryHelpLabel": {
+    "en": "If the network fails",
+    "text": "网络中断时"
+  },
   "bindingAdd": {
     "en": "Add repository",
     "text": "添加仓库"
@@ -360,12 +372,12 @@
     "text": "单项权限"
   },
   "bindingRead": {
-    "en": "Read preset",
-    "text": "读取预设"
+    "en": "Read",
+    "text": "读取"
   },
   "bindingPublish": {
-    "en": "Publish preset",
-    "text": "发布预设"
+    "en": "Read and publish",
+    "text": "读取和发布"
   },
   "bindingNone": {
     "en": "Clear permissions",
@@ -380,8 +392,8 @@
     "text": "请使用不重复的仓库 ID，并为每个仓库至少选择一项权限。"
   },
   "keyNew": {
-    "en": "New key / cancel rotation",
-    "text": "新建密钥 / 取消轮换"
+    "en": "Cancel rotation",
+    "text": "取消轮换"
   },
   "keyIssue": {
     "en": "Issue key",
@@ -664,8 +676,8 @@
     "text": "API 与 CLI"
   },
   "welcomeAccess": {
-    "en": "01 · Sign in",
-    "text": "01 · 登录"
+    "en": "Sign in",
+    "text": "登录"
   },
   "welcomeAccessBody": {
     "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
@@ -700,8 +712,8 @@
     "text": "所有者已创建，您已登录。请离线保管恢复密钥。"
   },
   "welcomePublish": {
-    "en": "02 · Publish a file",
-    "text": "02 · 发布文件"
+    "en": "Publish a file",
+    "text": "发布文件"
   },
   "welcomePublishBody": {
     "en": "Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.",
@@ -712,16 +724,16 @@
     "text": "打开上传"
   },
   "welcomeConnect": {
-    "en": "03 · Connect your tools",
-    "text": "03 · 连接您的工具"
+    "en": "Connect your tools",
+    "text": "连接您的工具"
   },
   "welcomeConnectBody": {
     "en": "Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.",
     "text": "为每个集成分配单独的服务账户，并只授予它所需的仓库操作权限。API 目录会显示您可用的操作。"
   },
   "welcomeOperate": {
-    "en": "04 · Prepare production",
-    "text": "04 · 准备生产环境"
+    "en": "Prepare production",
+    "text": "准备生产环境"
   },
   "welcomeOperateBody": {
     "en": "Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.",
@@ -815,33 +827,17 @@
     "en": "No file selected",
     "text": "未选择文件"
   },
-  "navLibrary": {
-    "en": "Library",
-    "text": "库"
+  "filesSelected": {
+    "en": "Files chosen: {count}",
+    "text": "已选择文件数：{count}"
   },
   "navTransfers": {
     "en": "Transfers",
     "text": "传输"
   },
-  "navResources": {
-    "en": "Resources",
-    "text": "资源"
-  },
   "navStart": {
     "en": "Getting started",
     "text": "入门"
-  },
-  "keyHelpLabel": {
-    "en": "About service keys",
-    "text": "关于服务密钥"
-  },
-  "catalogHelpLabel": {
-    "en": "About artifacts",
-    "text": "关于制品"
-  },
-  "packageHelpLabel": {
-    "en": "About package filters",
-    "text": "关于包筛选"
   },
   "labelHelpLabel": {
     "en": "About build labels",
@@ -851,10 +847,6 @@
     "en": "About metadata",
     "text": "关于元数据"
   },
-  "assetHelpLabel": {
-    "en": "About file links and versions",
-    "text": "关于文件链接和版本"
-  },
   "attachmentHelpLabel": {
     "en": "About build attachments",
     "text": "关于构建附件"
@@ -862,10 +854,6 @@
   "historyHelpLabel": {
     "en": "About file history",
     "text": "关于文件历史记录"
-  },
-  "adminHelpLabel": {
-    "en": "About access management",
-    "text": "关于访问管理"
   },
   "cleanupTitle": {
     "en": "Physical cleanup",
@@ -939,10 +927,6 @@
     "en": "Arkvory {version} is available",
     "text": "Arkvory {version} 现已推出"
   },
-  "updateOpen": {
-    "en": "View update",
-    "text": "查看更新"
-  },
   "updateCurrent": {
     "en": "Installed version",
     "text": "已安装版本"
@@ -976,8 +960,8 @@
     "text": "维护时段（UTC）"
   },
   "updateSave": {
-    "en": "Save settings",
-    "text": "保存设置"
+    "en": "Save",
+    "text": "保存"
   },
   "updateHub": {
     "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
@@ -996,8 +980,12 @@
     "text": "主机更新程序已停止上报。请检查服务器上的计划任务和安装锁。"
   },
   "updateIdle": {
-    "en": "Updater is ready",
-    "text": "更新程序已就绪"
+    "en": "The latest version is installed",
+    "text": "已安装最新版本"
+  },
+  "updateNotChecked": {
+    "en": "Updates have not been checked yet",
+    "text": "尚未检查更新"
   },
   "updateChecking": {
     "en": "Checking stable releases…",
@@ -1198,6 +1186,10 @@
   "backupWarningHelpLabel": {
     "en": "What to do",
     "text": "处理方法"
+  },
+  "backupScheduleOn": {
+    "en": "Turn on",
+    "text": "开启"
   },
   "backupWarningVaultNotConfigured": {
     "en": "Backup storage is not configured for the agent",
@@ -1443,10 +1435,6 @@
     "en": "Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.",
     "text": "任务由服务器上的备份代理逐个执行；关闭此页面不会停止任务。每次备份之后都会进行结构检查并应用保留规则。"
   },
-  "backupJobsHelpLabel": {
-    "en": "About jobs",
-    "text": "关于任务"
-  },
   "backupJobsEmpty": {
     "en": "No backup jobs yet.",
     "text": "还没有备份任务。"
@@ -1555,10 +1543,6 @@
     "en": "One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.",
     "text": "每天在指定时区的所选本地时间备份一次；如果该时间因时钟调整而不存在，则在调整时刻运行。停机后会补跑一次错过的备份。启用计划不会立即开始备份。"
   },
-  "backupPlanHelpLabel": {
-    "en": "About the plan",
-    "text": "关于计划"
-  },
   "backupEnabled": {
     "en": "Back up daily on schedule",
     "text": "按计划每日备份"
@@ -1642,10 +1626,6 @@
   "copyFailed": {
     "en": "The browser did not allow copying. Select the value and copy it manually.",
     "text": "浏览器不允许复制。请选中该值并手动复制。"
-  },
-  "promotionTitle": {
-    "en": "Promotion",
-    "text": "晋级"
   },
   "promotionHint": {
     "en": "Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.",
@@ -2275,13 +2255,9 @@
     "en": "Language: {value}",
     "text": "语言：{value}"
   },
-  "repositoryHint": {
-    "en": "After sign-in, the first repository available to you is selected.",
-    "text": "登录后，将自动选择您可访问的第一个仓库。"
-  },
   "keySignIn": {
-    "en": "Connect with a service or automation key",
-    "text": "使用服务密钥或自动化密钥连接"
+    "en": "Sign in with a service key",
+    "text": "使用服务密钥登录"
   },
   "signInFailed": {
     "en": "Wrong username or password.",
@@ -2302,10 +2278,6 @@
   "idempotencyHint": {
     "en": "Prevents a retried upload from creating a second copy. It is sent as the Idempotency-Key of the request that creates the upload.",
     "text": "防止重试的上传产生第二份副本。该键会作为创建上传的请求的 Idempotency-Key 发送。"
-  },
-  "idempotencyHelpLabel": {
-    "en": "About duplicate protection",
-    "text": "关于防重复"
   },
   "assetPathExample": {
     "en": "releases/current.upack",
@@ -2339,18 +2311,6 @@
     "en": "{group} / {name}",
     "text": "{group} / {name}"
   },
-  "repositoryHelpLabel": {
-    "en": "About repository selection",
-    "text": "关于仓库选择"
-  },
-  "metadataFilterHelpLabel": {
-    "en": "About exact metadata",
-    "text": "关于精确元数据"
-  },
-  "resumeHelpLabel": {
-    "en": "About resuming",
-    "text": "关于续传"
-  },
   "downloadHelpLabel": {
     "en": "About download recovery",
     "text": "关于下载恢复"
@@ -2358,10 +2318,6 @@
   "updatePolicyHelpLabel": {
     "en": "About update schedule",
     "text": "关于更新计划"
-  },
-  "uploadHelpLabel": {
-    "en": "About upload ID",
-    "text": "关于上传 ID"
   },
   "repositoryModelHelpLabel": {
     "en": "About repositories",
@@ -2715,10 +2671,6 @@
     "en": "Add field",
     "text": "添加字段"
   },
-  "metadataFilter": {
-    "en": "Exact metadata",
-    "text": "精确元数据"
-  },
   "metadataFilterHint": {
     "en": "Key and value match exactly, including case. An empty value matches an empty field.",
     "text": "键和值必须完全匹配，区分大小写。空值匹配空字段。"
@@ -2875,37 +2827,21 @@
     "en": "No downloads yet",
     "text": "还没有下载"
   },
-  "technicalDetails": {
-    "en": "File identifier",
-    "text": "文件标识符"
-  },
-  "manageMembers": {
-    "en": "Manage group members",
-    "text": "管理组成员"
-  },
-  "manageGrants": {
-    "en": "Manage repository access",
-    "text": "管理仓库访问权限"
-  },
   "accountsHeading": {
     "en": "Accounts",
     "text": "账户"
-  },
-  "groupsHeading": {
-    "en": "Groups and permissions",
-    "text": "组与权限"
   },
   "tableRegion": {
     "en": "Results table, scroll horizontally for more columns",
     "text": "结果表格（可水平滚动查看更多列）"
   },
   "searchEmpty": {
-    "en": "This repository has no artifacts yet.",
-    "text": "此仓库还没有制品。"
+    "en": "This repository has no files. Upload the first one.",
+    "text": "此仓库中没有文件。请上传第一个文件。"
   },
   "searchEmptyTitle": {
-    "en": "No artifacts",
-    "text": "没有制品"
+    "en": "Nothing here yet",
+    "text": "暂无内容"
   },
   "downloadCleanupFailed": {
     "en": "Saved. Temporary cleanup failed; use Remove finished to retry.",
@@ -3072,24 +3008,24 @@
     "text": "工作区导航"
   },
   "catalog": {
-    "en": "Artifacts",
-    "text": "制品"
+    "en": "All files",
+    "text": "所有文件"
   },
   "packages": {
     "en": "Packages",
     "text": "包"
   },
   "administration": {
-    "en": "Users and access",
-    "text": "用户与访问"
+    "en": "Users and groups",
+    "text": "用户和组"
   },
   "upload": {
     "en": "Upload",
     "text": "上传"
   },
   "history": {
-    "en": "File history",
-    "text": "文件历史"
+    "en": "History",
+    "text": "历史"
   },
   "metadata": {
     "en": "Artifact details",
@@ -3115,10 +3051,6 @@
     "en": "Same as system",
     "text": "跟随系统"
   },
-  "connection": {
-    "en": "Repository connection",
-    "text": "仓库连接"
-  },
   "repository": {
     "en": "Repository",
     "text": "仓库"
@@ -3132,12 +3064,8 @@
     "text": "粘贴服务密钥或自动化密钥"
   },
   "connect": {
-    "en": "Connect",
-    "text": "连接"
-  },
-  "disconnect": {
-    "en": "Disconnect",
-    "text": "断开连接"
+    "en": "Sign in with the key",
+    "text": "使用密钥登录"
   },
   "keyHint": {
     "en": "The key stays in this tab. It is never saved in browser storage.",
@@ -3155,10 +3083,6 @@
     "en": "Sign in",
     "text": "登录"
   },
-  "adminHint": {
-    "en": "Create accounts and grant repository access through groups.",
-    "text": "创建账户，并通过组授予仓库访问权限。"
-  },
   "administrator": {
     "en": "Administrator",
     "text": "管理员"
@@ -3174,10 +3098,6 @@
   "createGroup": {
     "en": "Create group",
     "text": "创建组"
-  },
-  "addMember": {
-    "en": "Add to group",
-    "text": "添加到组"
   },
   "removeMember": {
     "en": "Remove from group",
@@ -3196,8 +3116,8 @@
     "text": "读写"
   },
   "saveGrant": {
-    "en": "Save access",
-    "text": "保存访问权限"
+    "en": "Give access",
+    "text": "授予访问权限"
   },
   "removeGrant": {
     "en": "Remove access",
@@ -3259,10 +3179,6 @@
     "en": "Group and name are exact matches, ignoring letter case.",
     "text": "组和名称须完全匹配，不区分大小写。"
   },
-  "applyFilters": {
-    "en": "Apply the filters to see packages.",
-    "text": "应用筛选条件以查看包。"
-  },
   "apiAddressError": {
     "en": "The Arkvory API address is invalid. Contact the UI administrator.",
     "text": "Arkvory API 地址无效。请联系界面管理员。"
@@ -3295,21 +3211,65 @@
     "en": "Access updated",
     "text": "访问权限已更新"
   },
-  "userCreated": {
-    "en": "User created",
-    "text": "用户已创建"
+  "pageLoading": {
+    "en": "Loading…",
+    "text": "正在加载…"
   },
-  "groupCreated": {
-    "en": "Group created",
-    "text": "组已创建"
+  "accessChoose": {
+    "en": "Choose access",
+    "text": "选择访问权限"
+  },
+  "accessReadTo": {
+    "en": "{repository}: read only",
+    "text": "{repository}：只读"
+  },
+  "accessWriteTo": {
+    "en": "{repository}: read and write",
+    "text": "{repository}：读写"
+  },
+  "accessGroups": {
+    "en": "Groups",
+    "text": "用户组"
+  },
+  "accessOther": {
+    "en": "Other",
+    "text": "其他"
+  },
+  "accessAdministrator": {
+    "en": "Administrator: manages users and the server",
+    "text": "管理员：管理用户和服务器"
+  },
+  "accessNone": {
+    "en": "No access yet",
+    "text": "暂无访问权限"
+  },
+  "accessNobody": {
+    "en": "Nobody yet",
+    "text": "暂无成员"
+  },
+  "accessManage": {
+    "en": "Manage",
+    "text": "管理"
+  },
+  "accessDone": {
+    "en": "Done",
+    "text": "完成"
+  },
+  "accessGroupHint": {
+    "en": "Access to files is given through groups, for administrators too. For a repository chosen here, a fitting group is used or created.",
+    "text": "文件访问权限通过用户组授予，管理员也不例外。在此选择存储库时，会使用或创建合适的用户组。"
+  },
+  "userCreatedNoAccess": {
+    "en": "User {name} is created, but access was not given. Open “Manage” in the row and choose a group.",
+    "text": "用户 {name} 已创建，但未授予访问权限。请在该行中打开“管理”并选择用户组。"
+  },
+  "userCreated": {
+    "en": "User {name} created",
+    "text": "已创建用户 {name}"
   },
   "signedIn": {
     "en": "Signed in as {name}",
     "text": "已登录为 {name}"
-  },
-  "accountStatus": {
-    "en": "Status",
-    "text": "状态"
   },
   "enabled": {
     "en": "Active",
@@ -3346,6 +3306,10 @@
   "resetPassword": {
     "en": "Reset password",
     "text": "重置密码"
+  },
+  "changePassword": {
+    "en": "Change password",
+    "text": "更改密码"
   },
   "passwordChanged": {
     "en": "Password changed; active sessions revoked",
@@ -3431,10 +3395,6 @@
     "en": "Read and write",
     "text": "读写"
   },
-  "tokenPrefix": {
-    "en": "Prefix",
-    "text": "前缀"
-  },
   "tokenCreated": {
     "en": "Created",
     "text": "创建时间"
@@ -3487,13 +3447,9 @@
     "en": "Copy failed. The token is selected; copy it manually.",
     "text": "复制失败。令牌已选中，请手动复制。"
   },
-  "connected": {
-    "en": "Connected",
-    "text": "已连接"
-  },
   "disconnected": {
-    "en": "Not connected",
-    "text": "未连接"
+    "en": "You are signed out.",
+    "text": "您已退出登录。"
   },
   "uploadFile": {
     "en": "Upload file",
@@ -3535,41 +3491,25 @@
     "en": "{count} loaded",
     "text": "已加载 {count} 个"
   },
-  "emptyTitle": {
-    "en": "Not connected",
-    "text": "未连接"
-  },
-  "emptyDescription": {
-    "en": "Sign in with your username and password, or connect with a service key.",
-    "text": "请使用用户名和密码登录，或使用服务密钥连接。"
-  },
   "noResultsTitle": {
-    "en": "No matching artifacts",
-    "text": "没有匹配的制品"
+    "en": "Nothing found",
+    "text": "未找到结果"
   },
   "noResults": {
     "en": "Change your search or clear the filters.",
     "text": "请修改搜索条件或清除筛选条件。"
   },
-  "catalogHint": {
-    "en": "Immutable content · Editable metadata",
-    "text": "内容不可变 · 元数据可编辑"
-  },
   "file": {
     "en": "Choose a file",
     "text": "选择文件"
-  },
-  "chooseFile": {
-    "en": "File to upload",
-    "text": "要上传的文件"
   },
   "resumeTitle": {
     "en": "Resume an upload",
     "text": "继续上传"
   },
   "resumeHint": {
-    "en": "Have an upload ID? Select the same file and enter the ID below.",
-    "text": "已有上传 ID？请选择同一个文件，并在下方输入该 ID。"
+    "en": "Have an upload ID? Enter it, then choose the same file: only the missing part is sent.",
+    "text": "有上传 ID 吗？请先输入它，再选择同一文件：只会发送缺少的部分。"
   },
   "uploadId": {
     "en": "Upload ID",
@@ -3583,10 +3523,6 @@
     "en": "Generated automatically",
     "text": "自动生成"
   },
-  "startUpload": {
-    "en": "Upload / resume",
-    "text": "上传 / 续传"
-  },
   "pause": {
     "en": "Pause",
     "text": "暂停"
@@ -3594,10 +3530,6 @@
   "newUpload": {
     "en": "New upload",
     "text": "新建上传"
-  },
-  "uploadHint": {
-    "en": "Keep your upload ID to resume after closing this tab.",
-    "text": "请记下上传 ID，以便关闭此标签页后继续上传。"
   },
   "transferTitle": {
     "en": "Transfer status",
@@ -3615,10 +3547,6 @@
     "en": "Uploading · {percent}%",
     "text": "正在上传 · {percent}%"
   },
-  "published": {
-    "en": "File published · {id}",
-    "text": "文件已发布 · {id}"
-  },
   "paused": {
     "en": "Transfer paused. You can resume it with the same file.",
     "text": "传输已暂停。您可以使用同一个文件继续。"
@@ -3632,8 +3560,8 @@
     "text": "在目录或历史记录中打开一个文件。"
   },
   "backCatalog": {
-    "en": "Back to artifacts",
-    "text": "返回制品列表"
+    "en": "Back to files",
+    "text": "返回文件"
   },
   "selected": {
     "en": "Artifact ID",
@@ -3842,10 +3770,6 @@
   "cancelled": {
     "en": "Operation cancelled.",
     "text": "操作已取消。"
-  },
-  "publishedRefresh": {
-    "en": "File published, but the catalog could not refresh. Open Artifacts to refresh it.",
-    "text": "文件已发布，但目录未能刷新。请打开“制品”进行刷新。"
   },
   "skip": {
     "en": "Skip to content",
@@ -5160,8 +5084,8 @@
     "text": "显示引导导览"
   },
   "settingsToursHint": {
-    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
-    "text": "每个关键页面只自动显示一次导览；顶栏中的“开始导览”可随时打开。"
+    "en": "Each key screen shows its tour once; Take the tour in the account menu opens it at any time.",
+    "text": "每个关键页面只自动显示一次导览；账户菜单中的“开始导览”可随时打开。"
   },
   "settingsToursSeen": {
     "en": "Finished tours",
@@ -5224,12 +5148,12 @@
     "text": "重新显示导览"
   },
   "tourConsoleLibrary": {
-    "en": "Library",
-    "text": "库"
+    "en": "Files",
+    "text": "文件"
   },
   "tourConsoleLibraryText": {
-    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
-    "text": "制品、UPack 包、文件历史，以及所打开制品的详细信息。"
+    "en": "Files and packages of the chosen repository, and the history of their versions.",
+    "text": "所选仓库的文件和包，以及它们的版本历史。"
   },
   "tourConsoleTransfers": {
     "en": "Transfers",
@@ -5240,36 +5164,20 @@
     "text": "连接中断后可继续的上传，以及您的下载队列。"
   },
   "tourConsoleResources": {
-    "en": "Resources",
-    "text": "资源"
+    "en": "Access",
+    "text": "访问权限"
   },
   "tourConsoleResourcesText": {
-    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
-    "text": "访问权限、仓库、镜像、站点、更新、模块和备份，面向拥有相应权限的用户。"
+    "en": "Users, groups and service keys. Below it are the server and its sites, for those with the rights.",
+    "text": "用户、组和服务密钥。其下是服务器及其站点，供有权限的人使用。"
   },
   "tourConsoleConnection": {
-    "en": "Repository connection",
-    "text": "仓库连接"
+    "en": "Repository",
+    "text": "仓库"
   },
   "tourConsoleConnectionText": {
-    "en": "The repository the screens work with and the state of the connection to the server.",
-    "text": "各界面所使用的仓库，以及与服务器的连接状态。"
-  },
-  "tourConsoleFeedback": {
-    "en": "Feedback",
-    "text": "反馈"
-  },
-  "tourConsoleFeedbackText": {
-    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
-    "text": "向 ProAnima Studio 反馈问题或想法。只会发送表单中显示的内容。"
-  },
-  "tourConsoleLanguage": {
-    "en": "Language",
-    "text": "语言"
-  },
-  "tourConsoleLanguageText": {
-    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
-    "text": "控制台的语言。旁边是浅色或深色主题；起初两者都跟随系统。"
+    "en": "The repository whose files are on the screen. Choose another one here.",
+    "text": "屏幕上显示的文件所属的仓库。可在此选择其他仓库。"
   },
   "tourConsoleSettings": {
     "en": "Settings",
@@ -5278,14 +5186,6 @@
   "tourConsoleSettingsText": {
     "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
     "text": "语言、主题、导览、许可证、隐私和关于。在任意界面按 Ctrl+, 即可打开。"
-  },
-  "tourConsoleAgain": {
-    "en": "Tour of a screen",
-    "text": "界面导览"
-  },
-  "tourConsoleAgainText": {
-    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
-    "text": "此按钮显示您当前所在界面的导览。可在设置中关闭导览。"
   },
   "tourCatalogSearch": {
     "en": "Search",
@@ -5296,36 +5196,28 @@
     "text": "输入文件名或元数据值，即可找到包含它们的制品。"
   },
   "tourCatalogLabel": {
-    "en": "Label",
-    "text": "标签"
+    "en": "Filters",
+    "text": "筛选"
   },
   "tourCatalogLabelText": {
-    "en": "Keeps only the artifacts with the chosen label, such as release.",
-    "text": "仅保留带有所选标签的制品，例如 release。"
-  },
-  "tourCatalogExact": {
-    "en": "Exact metadata",
-    "text": "精确元数据"
-  },
-  "tourCatalogExactText": {
-    "en": "Search by a key and its value when the whole value must match.",
-    "text": "按键及其值搜索，要求值完全匹配。"
+    "en": "Keeps only files with a label, such as release, or with an exact metadata value.",
+    "text": "只保留带有某个标签（例如 release）或具有完全匹配的元数据值的文件。"
   },
   "tourCatalogList": {
-    "en": "Artifacts",
-    "text": "制品"
+    "en": "All files",
+    "text": "所有文件"
   },
   "tourCatalogListText": {
     "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
     "text": "每个制品的名称、大小、日期和标签。选择名称即可打开其详细信息。"
   },
   "tourCatalogActions": {
-    "en": "Open and download",
-    "text": "打开和下载"
+    "en": "Download",
+    "text": "下载"
   },
   "tourCatalogActionsText": {
-    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
-    "text": "指向制品的链接，以及通过“下载”界面中您的队列进行下载。"
+    "en": "Puts the file into your download queue on the Downloads page.",
+    "text": "将文件加入“下载”页面中的下载队列。"
   },
   "tourCatalogCount": {
     "en": "How many are shown",
@@ -5344,12 +5236,12 @@
     "text": "上传到当前连接所用仓库的快捷入口。"
   },
   "tourPackagesGroup": {
-    "en": "Group",
-    "text": "组"
+    "en": "Filters and order",
+    "text": "筛选和排序"
   },
   "tourPackagesGroupText": {
-    "en": "Shows the UPack packages of one group.",
-    "text": "显示某一组的 UPack 包。"
+    "en": "One group, the sorting and the grouping of the list. They apply as you choose.",
+    "text": "选择某个组、列表的排序和分组方式，选择后立即生效。"
   },
   "tourPackagesName": {
     "en": "Package name",
@@ -5358,22 +5250,6 @@
   "tourPackagesNameText": {
     "en": "Finds a package by its name.",
     "text": "按名称查找包。"
-  },
-  "tourPackagesSort": {
-    "en": "Order",
-    "text": "顺序"
-  },
-  "tourPackagesSortText": {
-    "en": "Sorts by group, name or version, in either direction.",
-    "text": "按组、名称或版本排序，可正序或倒序。"
-  },
-  "tourPackagesGroupBy": {
-    "en": "Grouping",
-    "text": "分组"
-  },
-  "tourPackagesGroupByText": {
-    "en": "Groups the list by package group or by package name.",
-    "text": "按包的组或包名称对列表分组。"
   },
   "tourPackagesList": {
     "en": "Packages",
@@ -5460,16 +5336,16 @@
     "text": "文件"
   },
   "tourUploadFileText": {
-    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
-    "text": "选择或拖入任意大小的文件。文件分块发送，不会整个读入内存。"
+    "en": "Drop a file or choose it: the upload starts at once.",
+    "text": "拖入或选择文件，上传会立即开始。"
   },
   "tourUploadRepository": {
     "en": "Repository",
     "text": "仓库"
   },
   "tourUploadRepositoryText": {
-    "en": "The file goes to the repository chosen in the connection.",
-    "text": "文件会发送到连接中所选的仓库。"
+    "en": "The file goes into the repository chosen here.",
+    "text": "文件会发送到此处所选的仓库。"
   },
   "tourUploadResume": {
     "en": "Resume an upload",
@@ -5479,37 +5355,29 @@
     "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
     "text": "凭上传 ID 和同一个文件，中断的上传可从停止处继续。"
   },
-  "tourUploadStart": {
-    "en": "Upload",
-    "text": "上传"
-  },
-  "tourUploadStartText": {
-    "en": "Starts or resumes the transfer. The file is published once it is complete.",
-    "text": "开始或继续传输。文件在完整接收后发布。"
-  },
   "tourUploadPause": {
     "en": "Pause",
     "text": "暂停"
   },
   "tourUploadPauseText": {
-    "en": "Stops the transfer; Upload continues it.",
-    "text": "停止传输；点击“上传”可继续。"
+    "en": "While a file uploads, Pause stops it and Continue resumes it.",
+    "text": "上传时，“暂停”会停止传输，“继续”会恢复传输。"
   },
   "tourUploadNew": {
     "en": "New upload",
     "text": "新建上传"
   },
   "tourUploadNewText": {
-    "en": "Clears the form for the next file.",
-    "text": "清空表单，以便上传下一个文件。"
+    "en": "After a file, New upload clears the page for the next one.",
+    "text": "一个文件完成后，“新建上传”会清空页面，以便上传下一个。"
   },
   "tourUploadState": {
     "en": "Transfer status",
     "text": "传输状态"
   },
   "tourUploadStateText": {
-    "en": "Progress and the upload ID you need to resume after closing the tab.",
-    "text": "传输进度，以及关闭标签页后继续上传所需的上传 ID。"
+    "en": "The progress appears here while a file uploads, with the upload ID you need to resume after closing the tab.",
+    "text": "上传时，这里显示进度，以及关闭标签页后继续上传所需的上传 ID。"
   },
   "tourDownloadsQueue": {
     "en": "Queue",
@@ -5564,32 +5432,40 @@
     "text": "从哪里开始"
   },
   "tourDownloadsStartText": {
-    "en": "A download starts from Download next to a file in Artifacts.",
-    "text": "下载从制品中文件旁边的“下载”开始。"
+    "en": "A download starts from Download next to a file in Files.",
+    "text": "下载从“文件”中文件旁边的“下载”开始。"
   },
   "tourAdminCreate": {
     "en": "New user",
     "text": "新建用户"
   },
   "tourAdminCreateText": {
-    "en": "Creates an account with a password; an administrator can be made here too.",
-    "text": "创建带密码的账户；也可在此设置管理员。"
+    "en": "Name, password and access in one window. An administrator can be made here too.",
+    "text": "在一个窗口中填写名称、密码和访问权限，也可以在这里创建管理员。"
   },
   "tourAdminUsers": {
     "en": "Users",
     "text": "用户"
   },
   "tourAdminUsersText": {
-    "en": "Every account of the console and what it may do.",
-    "text": "控制台的所有账户及其可执行的操作。"
+    "en": "Everyone with an account and what they reach. “Manage” opens the groups, a new password and turning the account off.",
+    "text": "所有帐户及其访问权限。“管理”中可设置用户组、新密码和停用帐户。"
   },
-  "tourAdminReset": {
-    "en": "Reset a password",
-    "text": "重置密码"
+  "tourAdminPerson": {
+    "en": "One person",
+    "text": "单个用户"
   },
-  "tourAdminResetText": {
-    "en": "Gives a user a new password when the old one is lost.",
-    "text": "在旧密码丢失时为用户设置新密码。"
+  "tourAdminPersonText": {
+    "en": "Groups, a new password and turning the account off are together in one window.",
+    "text": "群组、新密码和停用账户都在同一个窗口中。"
+  },
+  "tourAdminGroupOpen": {
+    "en": "One group",
+    "text": "单个群组"
+  },
+  "tourAdminGroupOpenText": {
+    "en": "Choose the repositories it opens and the people in it.",
+    "text": "选择它可访问的仓库以及其中的成员。"
   },
   "tourAdminGroup": {
     "en": "New group",
@@ -5598,22 +5474,6 @@
   "tourAdminGroupText": {
     "en": "Groups carry access, so rights are given once for many people.",
     "text": "访问权限授予组，因此只需为多人一次性分配权限。"
-  },
-  "tourAdminMembers": {
-    "en": "Members",
-    "text": "成员"
-  },
-  "tourAdminMembersText": {
-    "en": "Adds people to a group and removes them.",
-    "text": "将人员添加到组或从组中移除。"
-  },
-  "tourAdminGrants": {
-    "en": "Access",
-    "text": "访问权限"
-  },
-  "tourAdminGrantsText": {
-    "en": "Gives a group read or write access to a repository.",
-    "text": "授予组对仓库的读取或写入权限。"
   },
   "tourAdminGroups": {
     "en": "Groups",
@@ -5898,5 +5758,145 @@
   "backupRetentionChanged": {
     "en": "Retention changed. Review the list again before confirming.",
     "text": "保留条件已更改。请重新核对列表后再确认。"
+  },
+  "sectionFiles": {
+    "en": "Files",
+    "text": "文件"
+  },
+  "sectionServer": {
+    "en": "Server",
+    "text": "服务器"
+  },
+  "sectionHelp": {
+    "en": "Help",
+    "text": "帮助"
+  },
+  "sectionTabs": {
+    "en": "Pages of the section",
+    "text": "此栏目的页面"
+  },
+  "sectionNotice": {
+    "en": "Needs attention",
+    "text": "需要处理"
+  },
+  "paletteOpen": {
+    "en": "Quick search",
+    "text": "快速搜索"
+  },
+  "paletteShortcut": {
+    "en": "Ctrl K",
+    "text": "Ctrl K"
+  },
+  "paletteShortcutMac": {
+    "en": "⌘ K",
+    "text": "⌘ K"
+  },
+  "palettePlaceholder": {
+    "en": "Page, action or file name",
+    "text": "页面、操作或文件名"
+  },
+  "paletteEmpty": {
+    "en": "Nothing found. Try another word.",
+    "text": "未找到结果。请换一个词。"
+  },
+  "account": {
+    "en": "Account",
+    "text": "账户"
+  },
+  "accountOpen": {
+    "en": "Account and tokens",
+    "text": "账户和令牌"
+  },
+  "accountMember": {
+    "en": "User",
+    "text": "用户"
+  },
+  "accountToken": {
+    "en": "Personal token",
+    "text": "个人令牌"
+  },
+  "accountKeyNote": {
+    "en": "You signed in with a key. To change a password or create tokens, sign in with a name and password.",
+    "text": "您使用密钥登录。要更改密码或创建令牌，请使用用户名和密码登录。"
+  },
+  "settingsConsole": {
+    "en": "Console settings",
+    "text": "控制台设置"
+  },
+  "signInTitle": {
+    "en": "Sign in to Arkvory",
+    "text": "登录 Arkvory"
+  },
+  "signInChecking": {
+    "en": "Checking",
+    "text": "正在验证"
+  },
+  "signOut": {
+    "en": "Sign out",
+    "text": "退出登录"
+  },
+  "passwordShow": {
+    "en": "Show the password",
+    "text": "显示密码"
+  },
+  "capsLock": {
+    "en": "Caps Lock is on",
+    "text": "大写锁定已开启"
+  },
+  "filters": {
+    "en": "Filters",
+    "text": "筛选"
+  },
+  "packageNameExact": {
+    "en": "Exact package name",
+    "text": "完整的包名称"
+  },
+  "uploadDrop": {
+    "en": "Drop files here or choose them",
+    "text": "将文件拖放到此处或选择文件"
+  },
+  "uploadDropHint": {
+    "en": "The upload starts at once. A UPack file joins the packages by itself.",
+    "text": "上传会立即开始。UPack 文件会自动加入包列表。"
+  },
+  "uploadsLeft": {
+    "en": "Files left after this one: {count}",
+    "text": "此文件之后还剩文件数：{count}"
+  },
+  "uploadContinue": {
+    "en": "Continue",
+    "text": "继续"
+  },
+  "uploadResults": {
+    "en": "Uploaded files",
+    "text": "已上传的文件"
+  },
+  "uploadedFile": {
+    "en": "Uploaded",
+    "text": "已上传"
+  },
+  "uploadedPackage": {
+    "en": "Uploaded as package {name} {version}",
+    "text": "已作为包 {name} {version} 上传"
+  },
+  "uploadedNotPackage": {
+    "en": "Uploaded, but not added to the packages.",
+    "text": "已上传，但未加入包列表。"
+  },
+  "uploadedPlain": {
+    "en": "Uploaded as a file: it is not a valid UPack package.",
+    "text": "已作为文件上传：它不是有效的 UPack 包。"
+  },
+  "tokensFor": {
+    "en": "For CI, the command line and other programs that work on your behalf.",
+    "text": "用于 CI、命令行和代表您工作的其他程序。"
+  },
+  "tourConsoleSearchText": {
+    "en": "Ctrl+K finds a page, an action or a file from any screen.",
+    "text": "在任意页面按 Ctrl+K 即可查找页面、操作或文件。"
+  },
+  "tourConsoleAccountText": {
+    "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
+    "text": "密码和令牌、主题和语言、反馈、页面导览以及退出登录。"
   }
 }

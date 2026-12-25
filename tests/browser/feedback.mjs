@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { mkdir } from 'node:fs/promises';
 import { setup } from '../integration/fixture.mjs';
 import { connectWithKey, jargon } from './session.mjs';
+import { openAccountMenu, signOut, signedIn } from './shell.mjs';
 
 const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
@@ -44,13 +45,14 @@ try {
   const connect = async (secret) => {
     await page.goto(base + '/console/');
     await connectWithKey(page, secret);
-    await page.waitForFunction(
-      () => document.querySelector('#connection-state').dataset.connected === 'true',
-    );
+    await signedIn(page);
+  };
+  const openReport = async () => {
+    await (await openAccountMenu(page)).locator('#report-open').click();
   };
   await connect(f.headers.authorization.slice(7));
-  await page.locator('#report-open').waitFor({ state: 'visible', timeout: 10000 });
-  await page.locator('#report-open').click();
+  await page.waitForFunction(() => !document.querySelector('#report-open').hidden);
+  await openReport();
   await page.locator('#report-dialog').waitFor();
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'report-message');
 
@@ -154,22 +156,22 @@ try {
 
   // Another key, without administration: no server log; signed out: no form.
   await connect(f.readerHeaders.authorization.slice(7));
-  await page.locator('#report-open').click();
+  await openReport();
   assert.equal(await page.locator('#report-server-field').isVisible(), false);
   await page.keyboard.type('draft');
   await page.keyboard.press('Escape');
   await page.locator('#unsaved-discard').click();
   await page.locator('#report-dialog').waitFor({ state: 'hidden' });
-  await page.locator('#report-open').click();
+  await openReport();
   assert.equal(await page.locator('#report-message').inputValue(), '', 'discarded text is gone');
   // An unchanged form closes on Escape without a question.
   await page.keyboard.press('Escape');
   await page.locator('#report-dialog').waitFor({ state: 'hidden' });
   assert.equal(await page.locator('#unsaved-confirm').isVisible(), false);
-  await page.locator('#connection-card > summary').click();
-  await page.locator('#logout').click();
-  await page.waitForFunction(() => document.querySelector('#token').value === '');
-  assert.equal(await page.locator('#report-open').isVisible(), false);
+  await signOut(page);
+  assert.equal(await page.locator('#token').inputValue(), '');
+  assert.equal(await page.locator('#account-open').isVisible(), false);
+  assert.notEqual(await page.locator('#report-open').getAttribute('hidden'), null);
   assert.deepEqual(errors, []);
   console.log(
     'PASS feedback: paste/choose/remove screenshots, type refusal, attachment preview, server log for administrators only, sent form, backdrop does nothing, Escape asks before typed text is lost, RU/EN, light/dark, 390px/1440px',

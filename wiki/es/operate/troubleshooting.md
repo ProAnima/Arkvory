@@ -94,7 +94,7 @@ Durante una actualización, la consola se reconecta por sí sola. No envíe la s
 
 **Causa.** El mensaje es [[ui:signInFailed]] (401 `invalid_credentials`). El servidor da la misma respuesta para un nombre incorrecto, una contraseña incorrecta y una cuenta desactivada, para que nadie pueda averiguar qué nombres existen.
 
-**Solución.** Un administrador puede comprobar la cuenta en [[ui:administration]] y usar [[ui:enableUser]] si está desactivada, o [[ui:resetPassword]] para establecer una contraseña nueva.
+**Solución.** Un administrador puede abrir la cuenta con [[ui:accessManage]] en [[ui:administration]] y usar [[ui:enableUser]] si está desactivada, o [[ui:resetPassword]] para establecer una contraseña nueva.
 
 ### Demasiados intentos {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Durante una actualización, la consola se reconecta por sí sola. No envíe la s
 
 1. Lea la clave de `config/bootstrap-token.txt` como root o Administrador.
 2. En la consola, abra [[ui:keySignIn]], pegue la clave y seleccione [[ui:connect]].
-3. Abra [[ui:administration]]. Use [[ui:resetPassword]] para la cuenta, o [[ui:createUser]] para crear un administrador nuevo.
-4. Seleccione [[ui:disconnect]] e inicie sesión con la cuenta.
+3. Abra [[ui:administration]]. Seleccione [[ui:accessManage]] en la fila de la cuenta y use [[ui:resetPassword]], o cree un administrador nuevo con [[ui:createUser]].
+4. Seleccione [[ui:signOut]] en el menú de la parte inferior de la barra lateral e inicie sesión con la cuenta.
 
 El formulario [[ui:welcomeOwner]] solo funciona mientras el servidor no tiene ninguna cuenta.
 
@@ -294,7 +294,7 @@ Ejecute de nuevo el instalador gráfico para restaurar los tipos de inicio y las
 
 **Envíe comentarios con registros.**
 
-1. Inicie sesión y seleccione [[ui:reportOpen]] en la barra superior.
+1. Inicie sesión, abra el menú de su cuenta y seleccione [[ui:reportOpen]].
 2. Describa el problema y añada el ID de solicitud. Puede añadir hasta 6 capturas.
 3. Si es administrador, active [[ui:reportServerLog]]. Esto adjunta las líneas de registro más recientes de la API (unos 1.5 MiB) y un resumen del sistema sin direcciones ni secretos.
 4. Seleccione [[ui:reportShow]] para ver exactamente lo que se enviará, y después [[ui:reportSend]].

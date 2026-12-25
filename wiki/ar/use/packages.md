@@ -35,9 +35,9 @@ UPack ملف ZIP يحتوي على ملف `upack.json` في جذره. يحدد �
 
 ### في وحدة التحكم {#publish-console}
 
-1. ارفع الأرشيف في [[ui:upload]]. راجع [الرفع والتنزيل](./transfers).
-2. افتح المُخرَج في [[ui:catalog]] باستخدام [[ui:open]].
-3. في [[ui:metadata]]، اختر [[ui:register]]. تعرض وحدة التحكم الاسم والإصدار اللذين سجّلتهما.
+1. ارفع الأرشيف في [[ui:upload]]. راجع [الرفع والتنزيل](./transfers). تسجّل وحدة التحكم حزمة UPack الصالحة تلقائيًا وتعرض اسمها وإصدارها.
+2. لتسجيل أرشيف رُفع بطريقة أخرى، اختر اسمه في [[ui:catalog]].
+3. تحت [[ui:settingsAdvanced]]، اختر [[ui:register]]. تعرض وحدة التحكم الاسم والإصدار اللذين سجّلتهما.
 
 تظهر الحزمة الآن في [[ui:packages]].
 
@@ -68,7 +68,7 @@ console.log(entry.group, entry.name, entry.version);
 
 ## السرد والتصفية {#list}
 
-في وحدة التحكم، افتح [[ui:packages]]. اكتب [[ui:packageGroup]] أو [[ui:packageName]]: كلاهما يطابق تمامًا مع تجاهل حالة الأحرف. اختر عمودًا في [[ui:sortBy]]، وترتيبًا في [[ui:direction]] ([[ui:ascending]] أو [[ui:descending]])، وتجميعًا في [[ui:groupBy]] ([[ui:packageGroup]] أو [[ui:packageName]] أو [[ui:noGrouping]])، ثم اختر [[ui:apply]]. يعيد [[ui:clearFilters]] ضبط النموذج. يعرض الجدول المجموعة والاسم والإصدار ومراحل كل إصدار. يعرض [[ui:open]] المُخرَج. وينقلك [[ui:previousPage]] و[[ui:nextPage]] بين الصفحات.
+في وحدة التحكم، افتح [[ui:packages]]. اكتب [[ui:packageName]]، أو افتح [[ui:filters]] واكتب [[ui:packageGroup]]: كلاهما يطابق تمامًا مع تجاهل حالة الأحرف. وتضم عوامل التصفية أيضًا العمود في [[ui:sortBy]]، والترتيب في [[ui:direction]] ([[ui:ascending]] أو [[ui:descending]])، والتجميع في [[ui:groupBy]] ([[ui:packageGroup]] أو [[ui:packageName]] أو [[ui:noGrouping]]). وتتجدد القائمة مع كل تغيير. يعيد [[ui:clearFilters]] ضبط النموذج. يعرض الجدول الاسم والمجموعة والإصدار ومراحل كل إصدار. اختر الاسم لفتح المُخرَج. وينقلك [[ui:previousPage]] و[[ui:nextPage]] بين الصفحات.
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

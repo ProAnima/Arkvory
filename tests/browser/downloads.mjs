@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { setup, create, base } from '../integration/fixture.mjs';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, openPage, signedIn } from './shell.mjs';
 const cleanup = [];
 const browser = await launchBrowser();
 try {
@@ -68,7 +69,7 @@ try {
     await activate(unavailable.locator('#artifacts button').first());
     await unavailable.locator('#editor').waitFor();
     assert.equal(
-      await unavailable.locator('#editor [data-i18n=saveUnsupported]').isVisible(),
+      await unavailable.locator('#metadata-panel [data-i18n=saveUnsupported]').isVisible(),
       true,
     );
     assert.equal(await unavailable.locator('#download').isDisabled(), true);
@@ -79,7 +80,10 @@ try {
       );
       await unavailable.evaluate(() => (location.hash = '#/downloads'));
       await unavailable.locator('#downloads-panel').waitFor();
-    } else await unavailable.locator('[data-nav=downloads]').press('Enter');
+    } else {
+      await unavailable.locator('[data-section=transfers]').press('Enter');
+      await unavailable.locator('[data-nav=downloads]').press('Enter');
+    }
     assert.equal(
       await unavailable.locator('#downloads-panel [data-i18n=saveUnsupported]').isVisible(),
       true,
@@ -121,9 +125,10 @@ try {
   await chooseLanguage(page, 'en');
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
+  await signedIn(page);
   await page.locator('#artifacts button').first().click();
   // Keyboard presses can target a hidden element while annotations and permissions load.
-  await page.locator('#editor #download').waitFor({ state: 'visible' });
+  await page.locator('#artifact-actions #download').waitFor({ state: 'visible' });
   assert.equal(await page.locator('#download').isEnabled(), true);
   assert.equal(await page.locator('#editor [data-i18n=saveUnsupported]').isVisible(), false);
   await page.evaluate(() => (window.cancelSave = true));
@@ -189,14 +194,15 @@ try {
   // Same browser storage must not disclose another principal's saved queue.
   await fillKey(page, f.readerHeaders.authorization.slice(7));
   await page.locator('#connect-submit').click();
-  await page.locator('[data-nav=downloads]').click();
+  await signedIn(page);
+  await openPage(page, 'downloads');
   await page.locator('#downloads-restore').click();
   await page.locator('#download-status[data-i18n=downloadRestoreEmpty]').waitFor();
   assert.equal(await page.locator('#download-rows tr').count(), 0);
-  await page.locator('#connection-card > summary').click();
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
-  await page.locator('[data-nav=downloads]').click();
+  await signedIn(page);
+  await openPage(page, 'downloads');
   await page.locator('#downloads-restore').click();
   await page.locator('#download-status[data-i18n=downloadRestoreReady]').waitFor();
   assert.equal(
@@ -236,14 +242,15 @@ try {
     'Clearing completed rows keeps focus in the queue toolbar',
   );
   // Reload an active transfer without pausing: only closed segments may be recovered.
-  await page.locator('[data-nav=catalog]').click();
+  await openPage(page, 'catalog');
   await page.locator('#artifacts button').first().click();
   await page.locator('#download').click();
   await page.getByRole('cell', { name: '8 MiB written', exact: true }).waitFor({ timeout: 15000 });
   await page.reload();
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
-  await page.locator('[data-nav=downloads]').click();
+  await signedIn(page);
+  await openPage(page, 'downloads');
   await page.locator('#downloads-restore').click();
   await page.locator('#download-status[data-i18n=downloadRestoreReady]').waitFor();
   await page.getByRole('cell', { name: '8 MiB written', exact: true }).waitFor();
@@ -266,7 +273,7 @@ try {
   assert.equal(recoveredHash, createHash('sha256').update(bytes).digest('hex'));
   await page.locator('#downloads-clear-finished').click();
   await page.locator('#download-empty').waitFor();
-  await page.locator('[data-nav=catalog]').click();
+  await openPage(page, 'catalog');
   // Hold a real annotation request until the user has left the catalog. A late response
   // should prepare the selection for Metadata without pulling focus out of Downloads.
   const release = Promise.withResolvers();
@@ -282,7 +289,7 @@ try {
     const loading = page.waitForRequest('**/annotations');
     await page.locator('#artifacts button').first().click();
     await loading;
-    await page.locator('[data-nav=downloads]').click();
+    await openPage(page, 'downloads');
     await page.locator('#downloads-pause').focus();
   } finally {
     release.resolve();
@@ -292,10 +299,24 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'downloads-pause');
   // Hold an empty queue, enqueue two selected files, then cancel only waiting entries.
   await page.locator('#downloads-pause').click();
-  for (let i = 0; i < 2; i++) {
-    await page.locator('[data-nav=metadata]').click();
-    await page.locator('#download').click();
-  }
+  const queued = (count) =>
+    page.waitForFunction(
+      (rows) => document.querySelectorAll('#download-rows tr').length === rows,
+      count,
+    );
+  await openPage(page, 'metadata');
+  await page.locator('#download').click();
+  await page.locator('#downloads-panel').waitFor();
+  await queued(1);
+  // The queue opens by itself, but not over a page the person has gone to meanwhile.
+  await openPage(page, 'metadata');
+  await page.evaluate(() => {
+    document.querySelector('#download').click();
+    document.querySelector('[data-nav=history]').click();
+  });
+  await queued(2);
+  assert.equal(await page.locator('#history-panel').isVisible(), true);
+  await openPage(page, 'downloads');
   // New jobs respect the explicitly paused queue.
   assert.equal(await page.locator('#downloads-pause').isDisabled(), true);
   await page.waitForFunction(
@@ -308,7 +329,7 @@ try {
     ),
   );
   for (const theme of ['light', 'dark']) {
-    await page.locator('#theme').selectOption(theme);
+    await chooseTheme(page, theme);
     for (const language of ['en', 'ru']) {
       await chooseLanguage(page, language);
       await page.setViewportSize({ width: language === 'en' ? 1440 : 390, height: 1000 });
@@ -353,9 +374,9 @@ try {
     await other.locator('#connect-submit').click();
     await other.locator('#artifacts button').first().click();
     await other.locator('#editor').waitFor();
-    await other.locator('[data-nav=downloads]').click();
+    await openPage(other, 'downloads');
     await other.locator('#downloads-pause').click();
-    await other.locator('[data-nav=metadata]').click();
+    await openPage(other, 'metadata');
     await other.locator('#download').click();
     await other.getByRole('cell', { name: 'Waiting', exact: true }).waitFor();
     return other;

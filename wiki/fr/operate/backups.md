@@ -140,7 +140,7 @@ sudo mount -t cifs //nas/arkvory /mnt/backup/arkvory \
 
 ### Définir le plan {#set-schedule}
 
-Ouvrez [[ui:backups]] et utilisez [[ui:backupPlan]]. Il vous faut le droit de gérer les sauvegardes. Sans lui, le formulaire affiche [[ui:backupReadOnly]].
+Ouvrez [[ui:backups]] et utilisez [[ui:backupPlan]]. Tant que le plan quotidien est désactivé, la page l’indique, et [[ui:backupScheduleOn]], à côté de l’avertissement, l’active avec les valeurs ci-dessous. Il vous faut le droit de gérer les sauvegardes. Sans lui, le formulaire affiche [[ui:backupReadOnly]].
 
 | Paramètre                                                     | Signification                                                                                                                             | Valeur par défaut |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |

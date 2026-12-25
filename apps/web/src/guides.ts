@@ -17,6 +17,8 @@ function labelledValue(label: 'helpRetry' | 'helpActions', value: string) {
 /** The API help changes its hint with the connection instead of asking to sign in again. */
 export function showGuideConnection(connected: boolean) {
   message(element('help-hint', HTMLParagraphElement), connected ? 'helpHintConnected' : 'helpHint');
+  // Signed in, the first steps start with the files.
+  element('welcome-access', HTMLElement).hidden = connected;
 }
 
 function operationCard(operation: OperationDescriptor) {
@@ -55,9 +57,12 @@ export function initializeGuides() {
   let operations: readonly OperationDescriptor[] = [];
   let generation = 0;
   let pending: AbortController | undefined;
+  /** Typing asks for the operations by itself, once for every sign-in and repository. */
+  let asked = false;
   const reset = () => {
     generation++;
     pending?.abort();
+    asked = false;
     operations = [];
     list.replaceChildren();
     clearMessage(status);
@@ -79,9 +84,13 @@ export function initializeGuides() {
       list.append(empty);
     }
   };
-  search.addEventListener('input', render);
+  search.addEventListener('input', () => {
+    if (asked) render();
+    else load.click();
+  });
   load.onclick = () => {
     reset();
+    asked = true;
     const current = generation;
     const controller = new AbortController();
     pending = controller;
@@ -115,10 +124,9 @@ export function initializeGuides() {
   for (const id of ['connect', 'login', 'change-password'])
     element(id, HTMLFormElement).addEventListener('submit', reset, true);
   element('logout', HTMLButtonElement).addEventListener('click', reset, true);
-  element('welcome-sign-in', HTMLButtonElement).onclick = () => {
-    element('connection-card', HTMLDetailsElement).open = true;
-    element('register', HTMLFormElement).hidden = true;
-    element('login', HTMLFormElement).hidden = false;
-    element('login-name', HTMLInputElement).focus();
-  };
+  for (const id of ['welcome-sign-in', 'sign-in-open'])
+    element(id, HTMLButtonElement).addEventListener('click', () => {
+      element('register', HTMLFormElement).hidden = true;
+      element('login', HTMLFormElement).hidden = false;
+    });
 }

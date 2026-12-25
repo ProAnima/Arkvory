@@ -3,7 +3,7 @@ import type { SystemLicense, SystemModule } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, dateMessage, message } from './i18n.js';
 import type { MessageKey } from './messages.js';
-import { showFailure } from './feedback.js';
+import { quietFeedback, showFailure } from './feedback.js';
 import { onViewOpen, showView } from './shell.js';
 import { licenceBadge, type Tone } from './licence-states.js';
 
@@ -36,9 +36,12 @@ function cell(...children: Node[]) {
   return td;
 }
 
-/** A word the server sends (a module id, an extension point): data, shown as it is. */
+/**
+ * A word the server sends (a module id, an extension point): data, shown as it is and in its own
+ * direction, so `1.5.0-rc.1` reads the same in Arabic.
+ */
 function data(text: string, className = '') {
-  const node = document.createElement('span');
+  const node = document.createElement('bdi');
   if (className) node.className = className;
   node.textContent = text;
   return node;
@@ -128,7 +131,7 @@ export class ModulesPage {
     this.forget();
     if (!element('modules-panel', HTMLElement).hidden) showView('catalog');
   }
-  /** Nothing of an earlier account or load stays on screen, and no licence state is guessed. */
+  /** Nothing of an earlier account or a failed load stays on screen, and no licence state is guessed. */
   private forget() {
     clearMessage(element('modules-api', HTMLElement));
     element('modules-rows', HTMLTableSectionElement).replaceChildren();
@@ -138,8 +141,9 @@ export class ModulesPage {
   }
   private async load() {
     const generation = ++this.generation;
-    this.status.hidden = true;
-    this.forget();
+    this.status.hidden = false;
+    // What this account saw a moment ago stays until the answer: the page does not jump.
+    quietFeedback(this.status, 'pageLoading');
     try {
       const [modules, licences] = await Promise.all([
         this.client.system.modules(),
@@ -157,9 +161,10 @@ export class ModulesPage {
       );
       element('licence-table', HTMLElement).hidden = licences.licenses.length === 0;
       element('licence-none', HTMLElement).hidden = licences.licenses.length > 0;
+      this.status.hidden = true;
     } catch (error) {
       if (generation !== this.generation) return;
-      this.status.hidden = false;
+      this.forget();
       showFailure(this.status, error);
     }
   }

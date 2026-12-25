@@ -35,9 +35,9 @@ UPack पैकेज एक ZIP आर्काइव है जिसका �
 
 ### कंसोल में {#publish-console}
 
-1. [[ui:upload]] में आर्काइव अपलोड करें। [अपलोड और डाउनलोड](./transfers) देखें।
-2. आर्टिफ़ैक्ट को [[ui:catalog]] में [[ui:open]] से खोलें।
-3. [[ui:metadata]] में [[ui:register]] चुनें। कंसोल वह नाम और संस्करण दिखाता है जिसे उसने पंजीकृत किया।
+1. [[ui:upload]] में आर्काइव अपलोड करें। [अपलोड और डाउनलोड](./transfers) देखें। कंसोल मान्य UPack पैकेज को अपने-आप पंजीकृत करता है और उसका नाम और संस्करण दिखाता है।
+2. किसी दूसरे तरीके से अपलोड किए गए आर्काइव को पंजीकृत करने के लिए [[ui:catalog]] में उसका नाम चुनें।
+3. [[ui:settingsAdvanced]] के अंतर्गत [[ui:register]] चुनें। कंसोल वह नाम और संस्करण दिखाता है जिसे उसने पंजीकृत किया।
 
 पैकेज अब [[ui:packages]] में दिखता है।
 
@@ -68,7 +68,7 @@ console.log(entry.group, entry.name, entry.version);
 
 ## सूची और फ़िल्टर {#list}
 
-कंसोल में [[ui:packages]] खोलें। एक [[ui:packageGroup]] या [[ui:packageName]] टाइप करें: दोनों ठीक-ठीक मेल खाते हैं, अक्षर केस की उपेक्षा करते हुए। [[ui:sortBy]] में एक कॉलम चुनें, [[ui:direction]] में एक क्रम ([[ui:ascending]] या [[ui:descending]]) और [[ui:groupBy]] में एक समूहन ([[ui:packageGroup]], [[ui:packageName]] या [[ui:noGrouping]]), फिर [[ui:apply]] चुनें। [[ui:clearFilters]] फ़ॉर्म रीसेट करता है। तालिका प्रत्येक संस्करण का समूह, नाम, संस्करण और स्टेज दिखाती है। [[ui:open]] आर्टिफ़ैक्ट दिखाता है। [[ui:previousPage]] और [[ui:nextPage]] पेजों के बीच ले जाते हैं।
+कंसोल में [[ui:packages]] खोलें। एक [[ui:packageName]] टाइप करें, या [[ui:filters]] खोलकर [[ui:packageGroup]] टाइप करें: दोनों ठीक-ठीक मेल खाते हैं, अक्षर केस की उपेक्षा करते हुए। वहीं [[ui:sortBy]] में कॉलम, [[ui:direction]] में क्रम ([[ui:ascending]] या [[ui:descending]]) और [[ui:groupBy]] में समूहन ([[ui:packageGroup]], [[ui:packageName]] या [[ui:noGrouping]]) भी चुना जाता है। सूची हर बदलाव के साथ अपडेट होती है। [[ui:clearFilters]] फ़ॉर्म रीसेट करता है। तालिका प्रत्येक संस्करण का नाम, समूह, संस्करण और स्टेज दिखाती है। आर्टिफ़ैक्ट खोलने के लिए नाम चुनें। [[ui:previousPage]] और [[ui:nextPage]] पेजों के बीच ले जाते हैं।
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client

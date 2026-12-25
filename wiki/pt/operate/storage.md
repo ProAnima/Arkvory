@@ -162,7 +162,7 @@ Contas com senha e a chave de recuperação não têm esses direitos por si só.
 3. No console, abra [[ui:keySignIn]], cole a chave e selecione [[ui:connect]].
 4. Abra [[ui:repositories]] e selecione [[ui:repositoryStorage]] no cartão do repositório.
 
-O painel [[ui:storageTitle]] aparece acima do catálogo. Sem os direitos, fica oculto.
+O painel [[ui:storageTitle]] se abre abaixo da lista de repositórios. Sem os direitos, fica oculto.
 
 Uma política de retenção ativada está vinculada à **chave que a ativou**. Cada execução automática verifica se a chave ainda está ativa, não expirou e ainda tem `storage.manage` e `artifact.delete`. Se você revogar a chave ou restringir seus direitos, a exclusão para e aparece `retention.failed`. Após rotacionar a chave, salve novamente a política com a nova chave.
 
@@ -287,7 +287,7 @@ O período de carência não é uma lixeira. Com 0, um arquivo pode sair logo ap
 
 É possível excluir manualmente um artefato publicado. Você precisa de `artifact.delete` no repositório.
 
-1. Abra o artefato em [[ui:metadata]] e encontre [[ui:deletionTitle]].
+1. Abra o artefato e encontre [[ui:deletionTitle]].
 2. Selecione [[ui:deletionInspect]]. O console mostra o que ainda usa o artefato. Se algo bloqueia a exclusão, remova primeiro a dependência.
 3. Cole o ID para confirmar e selecione [[ui:deletionSubmit]].
 

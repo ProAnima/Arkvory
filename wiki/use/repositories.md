@@ -30,7 +30,7 @@ There is no command that creates a repository. A repository exists as soon as ac
 
 An administrator does one of these:
 
-- Give a group access to the new name. In the console, open [[ui:administration]], expand [[ui:manageGrants]], choose the group, type the name in [[ui:repository]], choose [[ui:read]] or [[ui:write]] and select [[ui:saveGrant]]. The group `arkvory-owners`, to which the owner belongs, is a good choice for the first grant. See [Groups and repository access](./accounts#groups).
+- Give a group access to the new name. In the console, open [[ui:administration]], select [[ui:accessManage]] in the row of the group, type the name under [[ui:grants]], choose [[ui:read]] or [[ui:write]] and select [[ui:saveGrant]]. The group `arkvory-owners`, to which the owner belongs, is a good choice for the first access. See [Groups and repository access](./accounts#groups).
 - Name the repository in the policy of a service account. See [Service accounts and keys for CI](./accounts#service-accounts).
 
 With the API, `setGroupGrant` and `setServicePolicy` do the same. A typing error creates a new, wrong name: check the spelling. The name `releases` exists after installation, with write access for the group `arkvory-owners`.
@@ -42,7 +42,7 @@ You see only the repositories your credential has a right in. A repository you h
 In the console, open [[ui:repositories]]. Each card shows the repository name and, under [[ui:repositoryRights]], the actions you hold there. The buttons are:
 
 - [[ui:repositoryOpen]] opens the catalog of the repository. It appears when you may list artifacts.
-- [[ui:repositoryStorage]] opens the catalog with the storage settings. It appears when you may read the storage policy or diagnostics.
+- [[ui:repositoryStorage]] opens the storage settings of the repository below the list. It appears when you may read the storage policy or diagnostics.
 - [[ui:repositoryAccess]] leads to user and service administration. It appears for administrators and service administrators.
 
 The list shows 50 repositories at a time; [[ui:managementMore]] loads the next page and [[ui:managementReload]] refreshes it. A mirror shows the [[ui:mirrorBadge]] badge.
@@ -71,7 +71,7 @@ A card is `id`, `formats` (always `upack` and `assets`) and `permissions`. It te
 
 ## Choose a repository in the console {#choose}
 
-The [[ui:connection]] card has the field [[ui:repository]] with a list of the repositories you may read. The field starts with `releases`. After you sign in, the console keeps it if you can read it, and otherwise picks the first repository you can read. To work in another one, type its name or choose it from the list. The catalog, packages, uploads and details then use that repository. [[ui:repositoryOpen]] on a card fills the field for you.
+The [[ui:repository]] list beside the tabs holds the repositories you may read. After you sign in, the console opens `releases` if you can read it, and otherwise the first repository you can read. To work in another one, choose it from the list: files, packages, history and uploads then use that repository, and the open page shows it at once. [[ui:repositoryOpen]] on a card does the same and opens the files.
 
 The address of an artifact in the console contains its repository: `#/artifact/<repository>/<id>`. A link to an artifact in a repository you cannot read shows a message and the catalog.
 

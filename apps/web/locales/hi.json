@@ -256,8 +256,8 @@
     "text": "रिपॉज़िटरी"
   },
   "services": {
-    "en": "Service access",
-    "text": "सेवा एक्सेस"
+    "en": "Service keys",
+    "text": "सेवा कुंजियाँ"
   },
   "managementReload": {
     "en": "Reload",
@@ -351,6 +351,18 @@
     "en": "Access is limited to assigned accounts and actions.",
     "text": "एक्सेस केवल असाइन किए गए खातों और कार्रवाइयों तक सीमित है।"
   },
+  "serviceBack": {
+    "en": "All accounts",
+    "text": "सभी खाते"
+  },
+  "keyRights": {
+    "en": "Rights of the key",
+    "text": "कुंजी के अधिकार"
+  },
+  "keyRetryHelpLabel": {
+    "en": "If the network fails",
+    "text": "नेटवर्क टूटने पर"
+  },
   "bindingAdd": {
     "en": "Add repository",
     "text": "रिपॉज़िटरी जोड़ें"
@@ -360,12 +372,12 @@
     "text": "अलग-अलग अनुमतियाँ"
   },
   "bindingRead": {
-    "en": "Read preset",
-    "text": "पढ़ने का प्रीसेट"
+    "en": "Read",
+    "text": "पढ़ना"
   },
   "bindingPublish": {
-    "en": "Publish preset",
-    "text": "प्रकाशन का प्रीसेट"
+    "en": "Read and publish",
+    "text": "पढ़ना और प्रकाशित करना"
   },
   "bindingNone": {
     "en": "Clear permissions",
@@ -380,8 +392,8 @@
     "text": "अद्वितीय रिपॉज़िटरी ID का उपयोग करें और हर रिपॉज़िटरी के लिए कम से कम एक अनुमति चुनें।"
   },
   "keyNew": {
-    "en": "New key / cancel rotation",
-    "text": "नई कुंजी / रोटेशन रद्द करें"
+    "en": "Cancel rotation",
+    "text": "रोटेशन रद्द करें"
   },
   "keyIssue": {
     "en": "Issue key",
@@ -664,8 +676,8 @@
     "text": "API और CLI"
   },
   "welcomeAccess": {
-    "en": "01 · Sign in",
-    "text": "01 · साइन इन करें"
+    "en": "Sign in",
+    "text": "साइन इन करें"
   },
   "welcomeAccessBody": {
     "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
@@ -700,8 +712,8 @@
     "text": "स्वामी बन गया और आप साइन इन हैं। पुनर्प्राप्ति कुंजी को ऑफ़लाइन रखें।"
   },
   "welcomePublish": {
-    "en": "02 · Publish a file",
-    "text": "02 · फ़ाइल प्रकाशित करें"
+    "en": "Publish a file",
+    "text": "फ़ाइल प्रकाशित करें"
   },
   "welcomePublishBody": {
     "en": "Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.",
@@ -712,16 +724,16 @@
     "text": "अपलोड खोलें"
   },
   "welcomeConnect": {
-    "en": "03 · Connect your tools",
-    "text": "03 · अपने टूल कनेक्ट करें"
+    "en": "Connect your tools",
+    "text": "अपने टूल कनेक्ट करें"
   },
   "welcomeConnectBody": {
     "en": "Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.",
     "text": "हर इंटीग्रेशन को उसका अपना सेवा खाता दें और केवल वही रिपॉज़िटरी कार्रवाइयाँ दें जिनकी उसे ज़रूरत है। API कैटलॉग आपके लिए उपलब्ध ऑपरेशन दिखाता है।"
   },
   "welcomeOperate": {
-    "en": "04 · Prepare production",
-    "text": "04 · प्रोडक्शन की तैयारी करें"
+    "en": "Prepare production",
+    "text": "प्रोडक्शन की तैयारी करें"
   },
   "welcomeOperateBody": {
     "en": "Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.",
@@ -815,33 +827,17 @@
     "en": "No file selected",
     "text": "कोई फ़ाइल नहीं चुनी गई"
   },
-  "navLibrary": {
-    "en": "Library",
-    "text": "लाइब्रेरी"
+  "filesSelected": {
+    "en": "Files chosen: {count}",
+    "text": "चुनी गई फ़ाइलें: {count}"
   },
   "navTransfers": {
     "en": "Transfers",
     "text": "ट्रांसफ़र"
   },
-  "navResources": {
-    "en": "Resources",
-    "text": "संसाधन"
-  },
   "navStart": {
     "en": "Getting started",
     "text": "शुरुआत"
-  },
-  "keyHelpLabel": {
-    "en": "About service keys",
-    "text": "सेवा कुंजियों के बारे में"
-  },
-  "catalogHelpLabel": {
-    "en": "About artifacts",
-    "text": "आर्टिफ़ैक्ट के बारे में"
-  },
-  "packageHelpLabel": {
-    "en": "About package filters",
-    "text": "पैकेज फ़िल्टर के बारे में"
   },
   "labelHelpLabel": {
     "en": "About build labels",
@@ -851,10 +847,6 @@
     "en": "About metadata",
     "text": "मेटाडेटा के बारे में"
   },
-  "assetHelpLabel": {
-    "en": "About file links and versions",
-    "text": "फ़ाइल लिंक और संस्करणों के बारे में"
-  },
   "attachmentHelpLabel": {
     "en": "About build attachments",
     "text": "बिल्ड अटैचमेंट के बारे में"
@@ -862,10 +854,6 @@
   "historyHelpLabel": {
     "en": "About file history",
     "text": "फ़ाइल इतिहास के बारे में"
-  },
-  "adminHelpLabel": {
-    "en": "About access management",
-    "text": "एक्सेस प्रबंधन के बारे में"
   },
   "cleanupTitle": {
     "en": "Physical cleanup",
@@ -939,10 +927,6 @@
     "en": "Arkvory {version} is available",
     "text": "Arkvory {version} उपलब्ध है"
   },
-  "updateOpen": {
-    "en": "View update",
-    "text": "अपडेट देखें"
-  },
   "updateCurrent": {
     "en": "Installed version",
     "text": "इंस्टॉल किया गया संस्करण"
@@ -976,8 +960,8 @@
     "text": "रखरखाव का घंटा (UTC)"
   },
   "updateSave": {
-    "en": "Save settings",
-    "text": "सेटिंग्स सहेजें"
+    "en": "Save",
+    "text": "सहेजें"
   },
   "updateHub": {
     "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
@@ -996,8 +980,12 @@
     "text": "होस्ट अपडेटर ने रिपोर्ट करना बंद कर दिया है। सर्वर पर शेड्यूलर और इंस्टॉलेशन लॉक जाँचें।"
   },
   "updateIdle": {
-    "en": "Updater is ready",
-    "text": "अपडेटर तैयार है"
+    "en": "The latest version is installed",
+    "text": "नवीनतम संस्करण स्थापित है"
+  },
+  "updateNotChecked": {
+    "en": "Updates have not been checked yet",
+    "text": "अपडेट अभी तक नहीं जाँचे गए"
   },
   "updateChecking": {
     "en": "Checking stable releases…",
@@ -1198,6 +1186,10 @@
   "backupWarningHelpLabel": {
     "en": "What to do",
     "text": "क्या करें"
+  },
+  "backupScheduleOn": {
+    "en": "Turn on",
+    "text": "चालू करें"
   },
   "backupWarningVaultNotConfigured": {
     "en": "Backup storage is not configured for the agent",
@@ -1443,10 +1435,6 @@
     "en": "Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.",
     "text": "कार्य सर्वर पर बैकअप एजेंट में एक-एक करके चलते हैं; यह पेज बंद करने से वे नहीं रुकते। हर बैकअप के बाद संरचना जाँच और प्रतिधारण होता है।"
   },
-  "backupJobsHelpLabel": {
-    "en": "About jobs",
-    "text": "कार्यों के बारे में"
-  },
   "backupJobsEmpty": {
     "en": "No backup jobs yet.",
     "text": "अभी तक कोई बैकअप कार्य नहीं।"
@@ -1555,10 +1543,6 @@
     "en": "One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.",
     "text": "किसी स्पष्ट समय क्षेत्र के चुने गए स्थानीय समय पर दिन में एक बैकअप; घड़ी बदलने के दौरान जो समय होता ही नहीं, उस दिन बैकअप बदलाव के क्षण में चलता है। डाउनटाइम के बाद छूटा हुआ एक रन पूरा किया जाता है। योजना चालू करने से बैकअप तुरंत शुरू नहीं होता।"
   },
-  "backupPlanHelpLabel": {
-    "en": "About the plan",
-    "text": "योजना के बारे में"
-  },
   "backupEnabled": {
     "en": "Back up daily on schedule",
     "text": "शेड्यूल के अनुसार रोज़ बैकअप लें"
@@ -1642,10 +1626,6 @@
   "copyFailed": {
     "en": "The browser did not allow copying. Select the value and copy it manually.",
     "text": "ब्राउज़र ने कॉपी करने की अनुमति नहीं दी। मान को चुनें और मैन्युअल रूप से कॉपी करें।"
-  },
-  "promotionTitle": {
-    "en": "Promotion",
-    "text": "प्रमोशन"
   },
   "promotionHint": {
     "en": "Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.",
@@ -2275,13 +2255,9 @@
     "en": "Language: {value}",
     "text": "भाषा: {value}"
   },
-  "repositoryHint": {
-    "en": "After sign-in, the first repository available to you is selected.",
-    "text": "साइन इन करने के बाद आपके लिए उपलब्ध पहली रिपॉज़िटरी चुनी जाती है।"
-  },
   "keySignIn": {
-    "en": "Connect with a service or automation key",
-    "text": "सेवा या ऑटोमेशन कुंजी से कनेक्ट करें"
+    "en": "Sign in with a service key",
+    "text": "सेवा कुंजी से साइन इन करें"
   },
   "signInFailed": {
     "en": "Wrong username or password.",
@@ -2302,10 +2278,6 @@
   "idempotencyHint": {
     "en": "Prevents a retried upload from creating a second copy. It is sent as the Idempotency-Key of the request that creates the upload.",
     "text": "दोबारा किए गए अपलोड को दूसरी कॉपी बनाने से रोकता है। इसे अपलोड बनाने वाले अनुरोध के Idempotency-Key के रूप में भेजा जाता है।"
-  },
-  "idempotencyHelpLabel": {
-    "en": "About duplicate protection",
-    "text": "दोहराव से सुरक्षा के बारे में"
   },
   "assetPathExample": {
     "en": "releases/current.upack",
@@ -2339,18 +2311,6 @@
     "en": "{group} / {name}",
     "text": "{group} / {name}"
   },
-  "repositoryHelpLabel": {
-    "en": "About repository selection",
-    "text": "रिपॉज़िटरी चुनने के बारे में"
-  },
-  "metadataFilterHelpLabel": {
-    "en": "About exact metadata",
-    "text": "सटीक मेटाडेटा के बारे में"
-  },
-  "resumeHelpLabel": {
-    "en": "About resuming",
-    "text": "अपलोड जारी रखने के बारे में"
-  },
   "downloadHelpLabel": {
     "en": "About download recovery",
     "text": "डाउनलोड की पुनर्प्राप्ति के बारे में"
@@ -2358,10 +2318,6 @@
   "updatePolicyHelpLabel": {
     "en": "About update schedule",
     "text": "अपडेट शेड्यूल के बारे में"
-  },
-  "uploadHelpLabel": {
-    "en": "About upload ID",
-    "text": "अपलोड ID के बारे में"
   },
   "repositoryModelHelpLabel": {
     "en": "About repositories",
@@ -2715,10 +2671,6 @@
     "en": "Add field",
     "text": "फ़ील्ड जोड़ें"
   },
-  "metadataFilter": {
-    "en": "Exact metadata",
-    "text": "सटीक मेटाडेटा"
-  },
   "metadataFilterHint": {
     "en": "Key and value match exactly, including case. An empty value matches an empty field.",
     "text": "कुंजी और मान अक्षरों के केस सहित पूरी तरह मेल खाने चाहिए। खाली मान खाली फ़ील्ड से मेल खाता है।"
@@ -2875,37 +2827,21 @@
     "en": "No downloads yet",
     "text": "अभी कोई डाउनलोड नहीं"
   },
-  "technicalDetails": {
-    "en": "File identifier",
-    "text": "फ़ाइल पहचानकर्ता"
-  },
-  "manageMembers": {
-    "en": "Manage group members",
-    "text": "समूह के सदस्य प्रबंधित करें"
-  },
-  "manageGrants": {
-    "en": "Manage repository access",
-    "text": "रिपॉज़िटरी एक्सेस प्रबंधित करें"
-  },
   "accountsHeading": {
     "en": "Accounts",
     "text": "खाते"
-  },
-  "groupsHeading": {
-    "en": "Groups and permissions",
-    "text": "समूह और अनुमतियाँ"
   },
   "tableRegion": {
     "en": "Results table, scroll horizontally for more columns",
     "text": "परिणाम तालिका, और कॉलम देखने के लिए क्षैतिज रूप से स्क्रॉल करें"
   },
   "searchEmpty": {
-    "en": "This repository has no artifacts yet.",
-    "text": "इस रिपॉज़िटरी में अभी कोई आर्टिफ़ैक्ट नहीं है।"
+    "en": "This repository has no files. Upload the first one.",
+    "text": "इस रिपॉज़िटरी में कोई फ़ाइल नहीं है। पहली फ़ाइल अपलोड करें।"
   },
   "searchEmptyTitle": {
-    "en": "No artifacts",
-    "text": "कोई आर्टिफ़ैक्ट नहीं"
+    "en": "Nothing here yet",
+    "text": "यहाँ अभी कुछ नहीं है"
   },
   "downloadCleanupFailed": {
     "en": "Saved. Temporary cleanup failed; use Remove finished to retry.",
@@ -3072,24 +3008,24 @@
     "text": "वर्कस्पेस नेविगेशन"
   },
   "catalog": {
-    "en": "Artifacts",
-    "text": "आर्टिफ़ैक्ट"
+    "en": "All files",
+    "text": "सभी फ़ाइलें"
   },
   "packages": {
     "en": "Packages",
     "text": "पैकेज"
   },
   "administration": {
-    "en": "Users and access",
-    "text": "उपयोगकर्ता और एक्सेस"
+    "en": "Users and groups",
+    "text": "उपयोगकर्ता और समूह"
   },
   "upload": {
     "en": "Upload",
     "text": "अपलोड"
   },
   "history": {
-    "en": "File history",
-    "text": "फ़ाइल इतिहास"
+    "en": "History",
+    "text": "इतिहास"
   },
   "metadata": {
     "en": "Artifact details",
@@ -3115,10 +3051,6 @@
     "en": "Same as system",
     "text": "सिस्टम के अनुसार"
   },
-  "connection": {
-    "en": "Repository connection",
-    "text": "रिपॉज़िटरी कनेक्शन"
-  },
   "repository": {
     "en": "Repository",
     "text": "रिपॉज़िटरी"
@@ -3132,12 +3064,8 @@
     "text": "सेवा या ऑटोमेशन कुंजी पेस्ट करें"
   },
   "connect": {
-    "en": "Connect",
-    "text": "कनेक्ट करें"
-  },
-  "disconnect": {
-    "en": "Disconnect",
-    "text": "डिस्कनेक्ट करें"
+    "en": "Sign in with the key",
+    "text": "कुंजी से साइन इन करें"
   },
   "keyHint": {
     "en": "The key stays in this tab. It is never saved in browser storage.",
@@ -3155,10 +3083,6 @@
     "en": "Sign in",
     "text": "साइन इन करें"
   },
-  "adminHint": {
-    "en": "Create accounts and grant repository access through groups.",
-    "text": "खाते बनाएँ और समूहों के ज़रिए रिपॉज़िटरी एक्सेस दें।"
-  },
   "administrator": {
     "en": "Administrator",
     "text": "व्यवस्थापक"
@@ -3174,10 +3098,6 @@
   "createGroup": {
     "en": "Create group",
     "text": "समूह बनाएँ"
-  },
-  "addMember": {
-    "en": "Add to group",
-    "text": "समूह में जोड़ें"
   },
   "removeMember": {
     "en": "Remove from group",
@@ -3196,8 +3116,8 @@
     "text": "पढ़ना और लिखना"
   },
   "saveGrant": {
-    "en": "Save access",
-    "text": "एक्सेस सहेजें"
+    "en": "Give access",
+    "text": "एक्सेस दें"
   },
   "removeGrant": {
     "en": "Remove access",
@@ -3259,10 +3179,6 @@
     "en": "Group and name are exact matches, ignoring letter case.",
     "text": "समूह और नाम पूरी तरह मेल खाने चाहिए; अक्षरों का केस अनदेखा किया जाता है।"
   },
-  "applyFilters": {
-    "en": "Apply the filters to see packages.",
-    "text": "पैकेज देखने के लिए फ़िल्टर लागू करें।"
-  },
   "apiAddressError": {
     "en": "The Arkvory API address is invalid. Contact the UI administrator.",
     "text": "Arkvory API का पता अमान्य है। UI व्यवस्थापक से संपर्क करें।"
@@ -3295,21 +3211,65 @@
     "en": "Access updated",
     "text": "एक्सेस अपडेट हो गया"
   },
-  "userCreated": {
-    "en": "User created",
-    "text": "उपयोगकर्ता बनाया गया"
+  "pageLoading": {
+    "en": "Loading…",
+    "text": "लोड हो रहा है…"
   },
-  "groupCreated": {
-    "en": "Group created",
-    "text": "समूह बनाया गया"
+  "accessChoose": {
+    "en": "Choose access",
+    "text": "एक्सेस चुनें"
+  },
+  "accessReadTo": {
+    "en": "{repository}: read only",
+    "text": "{repository}: केवल पढ़ना"
+  },
+  "accessWriteTo": {
+    "en": "{repository}: read and write",
+    "text": "{repository}: पढ़ना और लिखना"
+  },
+  "accessGroups": {
+    "en": "Groups",
+    "text": "समूह"
+  },
+  "accessOther": {
+    "en": "Other",
+    "text": "अन्य"
+  },
+  "accessAdministrator": {
+    "en": "Administrator: manages users and the server",
+    "text": "व्यवस्थापक: उपयोगकर्ताओं और सर्वर का प्रबंधन"
+  },
+  "accessNone": {
+    "en": "No access yet",
+    "text": "अभी कोई एक्सेस नहीं"
+  },
+  "accessNobody": {
+    "en": "Nobody yet",
+    "text": "अभी कोई नहीं"
+  },
+  "accessManage": {
+    "en": "Manage",
+    "text": "प्रबंधित करें"
+  },
+  "accessDone": {
+    "en": "Done",
+    "text": "हो गया"
+  },
+  "accessGroupHint": {
+    "en": "Access to files is given through groups, for administrators too. For a repository chosen here, a fitting group is used or created.",
+    "text": "फ़ाइलों का एक्सेस समूहों के ज़रिए दिया जाता है, व्यवस्थापकों को भी। यहाँ चुनी गई रिपॉज़िटरी के लिए उपयुक्त समूह इस्तेमाल होता है या नया बनता है।"
+  },
+  "userCreatedNoAccess": {
+    "en": "User {name} is created, but access was not given. Open “Manage” in the row and choose a group.",
+    "text": "उपयोगकर्ता {name} बन गया, लेकिन एक्सेस नहीं दिया गया। पंक्ति में “प्रबंधित करें” खोलें और समूह चुनें।"
+  },
+  "userCreated": {
+    "en": "User {name} created",
+    "text": "उपयोगकर्ता {name} बनाया गया"
   },
   "signedIn": {
     "en": "Signed in as {name}",
     "text": "{name} के रूप में साइन इन किया गया"
-  },
-  "accountStatus": {
-    "en": "Status",
-    "text": "स्थिति"
   },
   "enabled": {
     "en": "Active",
@@ -3346,6 +3306,10 @@
   "resetPassword": {
     "en": "Reset password",
     "text": "पासवर्ड रीसेट करें"
+  },
+  "changePassword": {
+    "en": "Change password",
+    "text": "पासवर्ड बदलें"
   },
   "passwordChanged": {
     "en": "Password changed; active sessions revoked",
@@ -3431,10 +3395,6 @@
     "en": "Read and write",
     "text": "पढ़ना और लिखना"
   },
-  "tokenPrefix": {
-    "en": "Prefix",
-    "text": "प्रीफ़िक्स"
-  },
   "tokenCreated": {
     "en": "Created",
     "text": "बनाया गया"
@@ -3487,13 +3447,9 @@
     "en": "Copy failed. The token is selected; copy it manually.",
     "text": "कॉपी नहीं हो सका। टोकन चुना हुआ है; इसे मैन्युअल रूप से कॉपी करें।"
   },
-  "connected": {
-    "en": "Connected",
-    "text": "कनेक्ट है"
-  },
   "disconnected": {
-    "en": "Not connected",
-    "text": "कनेक्ट नहीं है"
+    "en": "You are signed out.",
+    "text": "आप साइन आउट हो गए हैं।"
   },
   "uploadFile": {
     "en": "Upload file",
@@ -3535,41 +3491,25 @@
     "en": "{count} loaded",
     "text": "लोड किए गए: {count}"
   },
-  "emptyTitle": {
-    "en": "Not connected",
-    "text": "कनेक्ट नहीं है"
-  },
-  "emptyDescription": {
-    "en": "Sign in with your username and password, or connect with a service key.",
-    "text": "अपने उपयोगकर्ता नाम और पासवर्ड से साइन इन करें, या सेवा कुंजी से कनेक्ट करें।"
-  },
   "noResultsTitle": {
-    "en": "No matching artifacts",
-    "text": "कोई मेल खाता आर्टिफ़ैक्ट नहीं"
+    "en": "Nothing found",
+    "text": "कुछ नहीं मिला"
   },
   "noResults": {
     "en": "Change your search or clear the filters.",
     "text": "अपनी खोज बदलें या फ़िल्टर साफ़ करें।"
   },
-  "catalogHint": {
-    "en": "Immutable content · Editable metadata",
-    "text": "अपरिवर्तनीय सामग्री · संपादन योग्य मेटाडेटा"
-  },
   "file": {
     "en": "Choose a file",
     "text": "फ़ाइल चुनें"
-  },
-  "chooseFile": {
-    "en": "File to upload",
-    "text": "अपलोड करने के लिए फ़ाइल"
   },
   "resumeTitle": {
     "en": "Resume an upload",
     "text": "अपलोड जारी रखें"
   },
   "resumeHint": {
-    "en": "Have an upload ID? Select the same file and enter the ID below.",
-    "text": "क्या आपके पास अपलोड ID है? वही फ़ाइल चुनें और नीचे ID दर्ज करें।"
+    "en": "Have an upload ID? Enter it, then choose the same file: only the missing part is sent.",
+    "text": "अपलोड ID है? उसे दर्ज करें, फिर वही फ़ाइल चुनें: केवल बचा हुआ हिस्सा भेजा जाएगा।"
   },
   "uploadId": {
     "en": "Upload ID",
@@ -3583,10 +3523,6 @@
     "en": "Generated automatically",
     "text": "अपने-आप बनाई जाती है"
   },
-  "startUpload": {
-    "en": "Upload / resume",
-    "text": "अपलोड करें / जारी रखें"
-  },
   "pause": {
     "en": "Pause",
     "text": "रोकें"
@@ -3594,10 +3530,6 @@
   "newUpload": {
     "en": "New upload",
     "text": "नया अपलोड"
-  },
-  "uploadHint": {
-    "en": "Keep your upload ID to resume after closing this tab.",
-    "text": "यह टैब बंद करने के बाद जारी रखने के लिए अपनी अपलोड ID संभालकर रखें।"
   },
   "transferTitle": {
     "en": "Transfer status",
@@ -3615,10 +3547,6 @@
     "en": "Uploading · {percent}%",
     "text": "अपलोड हो रहा है · {percent}%"
   },
-  "published": {
-    "en": "File published · {id}",
-    "text": "फ़ाइल प्रकाशित हुई · {id}"
-  },
   "paused": {
     "en": "Transfer paused. You can resume it with the same file.",
     "text": "ट्रांसफ़र रुका हुआ है। आप इसे उसी फ़ाइल के साथ जारी रख सकते हैं।"
@@ -3632,8 +3560,8 @@
     "text": "कैटलॉग या इतिहास में कोई फ़ाइल खोलें।"
   },
   "backCatalog": {
-    "en": "Back to artifacts",
-    "text": "आर्टिफ़ैक्ट पर वापस जाएँ"
+    "en": "Back to files",
+    "text": "फ़ाइलों पर वापस"
   },
   "selected": {
     "en": "Artifact ID",
@@ -3842,10 +3770,6 @@
   "cancelled": {
     "en": "Operation cancelled.",
     "text": "ऑपरेशन रद्द किया गया।"
-  },
-  "publishedRefresh": {
-    "en": "File published, but the catalog could not refresh. Open Artifacts to refresh it.",
-    "text": "फ़ाइल प्रकाशित हो गई, लेकिन कैटलॉग रीफ़्रेश नहीं हो सका। इसे रीफ़्रेश करने के लिए “आर्टिफ़ैक्ट” खोलें।"
   },
   "skip": {
     "en": "Skip to content",
@@ -5160,8 +5084,8 @@
     "text": "गाइडेड टूर दिखाएँ"
   },
   "settingsToursHint": {
-    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
-    "text": "हर मुख्य स्क्रीन अपना टूर एक बार दिखाती है; ऊपरी पट्टी में \"टूर देखें\" से इसे कभी भी खोलें।"
+    "en": "Each key screen shows its tour once; Take the tour in the account menu opens it at any time.",
+    "text": "हर मुख्य स्क्रीन अपना टूर एक बार दिखाती है; खाता मेन्यू में \"टूर देखें\" से इसे कभी भी खोलें।"
   },
   "settingsToursSeen": {
     "en": "Finished tours",
@@ -5224,12 +5148,12 @@
     "text": "टूर फिर से दिखाएँ"
   },
   "tourConsoleLibrary": {
-    "en": "Library",
-    "text": "लाइब्रेरी"
+    "en": "Files",
+    "text": "फ़ाइलें"
   },
   "tourConsoleLibraryText": {
-    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
-    "text": "आर्टिफ़ैक्ट, UPack पैकेज, फ़ाइल इतिहास और आपके खोले गए आर्टिफ़ैक्ट का विवरण।"
+    "en": "Files and packages of the chosen repository, and the history of their versions.",
+    "text": "चुनी हुई रिपॉज़िटरी की फ़ाइलें और पैकेज, और उनके संस्करणों का इतिहास।"
   },
   "tourConsoleTransfers": {
     "en": "Transfers",
@@ -5240,36 +5164,20 @@
     "text": "कनेक्शन टूटने के बाद भी जारी रहने वाले अपलोड और आपके डाउनलोड की कतार।"
   },
   "tourConsoleResources": {
-    "en": "Resources",
-    "text": "संसाधन"
+    "en": "Access",
+    "text": "एक्सेस"
   },
   "tourConsoleResourcesText": {
-    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
-    "text": "अधिकार रखने वालों के लिए एक्सेस, रिपॉज़िटरी, मिरर, साइटें, अपडेट, मॉड्यूल और बैकअप।"
+    "en": "Users, groups and service keys. Below it are the server and its sites, for those with the rights.",
+    "text": "उपयोगकर्ता, समूह और सेवा कुंजियाँ। इसके नीचे सर्वर और उसकी साइटें हैं, अधिकार वालों के लिए।"
   },
   "tourConsoleConnection": {
-    "en": "Repository connection",
-    "text": "रिपॉज़िटरी कनेक्शन"
+    "en": "Repository",
+    "text": "रिपॉज़िटरी"
   },
   "tourConsoleConnectionText": {
-    "en": "The repository the screens work with and the state of the connection to the server.",
-    "text": "वह रिपॉज़िटरी जिसके साथ स्क्रीन काम करती हैं और सर्वर से कनेक्शन की स्थिति।"
-  },
-  "tourConsoleFeedback": {
-    "en": "Feedback",
-    "text": "फ़ीडबैक"
-  },
-  "tourConsoleFeedbackText": {
-    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
-    "text": "ProAnima Studio को किसी समस्या या विचार के बारे में बताएँ। केवल वही भेजा जाता है जो फ़ॉर्म में दिखता है।"
-  },
-  "tourConsoleLanguage": {
-    "en": "Language",
-    "text": "भाषा"
-  },
-  "tourConsoleLanguageText": {
-    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
-    "text": "कंसोल की भाषा। उसके बगल में लाइट या डार्क थीम है; शुरू में दोनों सिस्टम के अनुसार चलती हैं।"
+    "en": "The repository whose files are on the screen. Choose another one here.",
+    "text": "वह रिपॉज़िटरी जिसकी फ़ाइलें स्क्रीन पर हैं। दूसरी यहाँ चुनें।"
   },
   "tourConsoleSettings": {
     "en": "Settings",
@@ -5278,14 +5186,6 @@
   "tourConsoleSettingsText": {
     "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
     "text": "भाषा, थीम, टूर, लाइसेंस, गोपनीयता और परिचय। Ctrl+, इन्हें किसी भी स्क्रीन से खोलता है।"
-  },
-  "tourConsoleAgain": {
-    "en": "Tour of a screen",
-    "text": "स्क्रीन का टूर"
-  },
-  "tourConsoleAgainText": {
-    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
-    "text": "यह बटन आपकी वर्तमान स्क्रीन का टूर दिखाता है। टूर सेटिंग्स में बंद किए जा सकते हैं।"
   },
   "tourCatalogSearch": {
     "en": "Search",
@@ -5296,36 +5196,28 @@
     "text": "फ़ाइल का नाम या मेटाडेटा का मान उन आर्टिफ़ैक्ट को ढूँढता है जिनमें वह है।"
   },
   "tourCatalogLabel": {
-    "en": "Label",
-    "text": "लेबल"
+    "en": "Filters",
+    "text": "फ़िल्टर"
   },
   "tourCatalogLabelText": {
-    "en": "Keeps only the artifacts with the chosen label, such as release.",
-    "text": "केवल चुने गए लेबल वाले आर्टिफ़ैक्ट रखता है, जैसे release।"
-  },
-  "tourCatalogExact": {
-    "en": "Exact metadata",
-    "text": "सटीक मेटाडेटा"
-  },
-  "tourCatalogExactText": {
-    "en": "Search by a key and its value when the whole value must match.",
-    "text": "कुंजी और उसके मान से खोजें, जब पूरा मान मेल खाना चाहिए।"
+    "en": "Keeps only files with a label, such as release, or with an exact metadata value.",
+    "text": "केवल वे फ़ाइलें रखता है जिन पर release जैसा लेबल हो या मेटाडेटा का मान ठीक वही हो।"
   },
   "tourCatalogList": {
-    "en": "Artifacts",
-    "text": "आर्टिफ़ैक्ट"
+    "en": "All files",
+    "text": "सभी फ़ाइलें"
   },
   "tourCatalogListText": {
     "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
     "text": "हर आर्टिफ़ैक्ट का नाम, आकार, तारीख़ और लेबल। विवरण खोलने के लिए नाम चुनें।"
   },
   "tourCatalogActions": {
-    "en": "Open and download",
-    "text": "खोलें और डाउनलोड करें"
+    "en": "Download",
+    "text": "डाउनलोड"
   },
   "tourCatalogActionsText": {
-    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
-    "text": "आर्टिफ़ैक्ट का लिंक, और डाउनलोड स्क्रीन पर आपकी कतार के ज़रिए डाउनलोड।"
+    "en": "Puts the file into your download queue on the Downloads page.",
+    "text": "फ़ाइल को \"डाउनलोड\" पृष्ठ की आपकी कतार में डालता है।"
   },
   "tourCatalogCount": {
     "en": "How many are shown",
@@ -5344,12 +5236,12 @@
     "text": "कनेक्शन की रिपॉज़िटरी में अपलोड करने का छोटा रास्ता।"
   },
   "tourPackagesGroup": {
-    "en": "Group",
-    "text": "समूह"
+    "en": "Filters and order",
+    "text": "फ़िल्टर और क्रम"
   },
   "tourPackagesGroupText": {
-    "en": "Shows the UPack packages of one group.",
-    "text": "एक समूह के UPack पैकेज दिखाता है।"
+    "en": "One group, the sorting and the grouping of the list. They apply as you choose.",
+    "text": "एक समूह, सूची का क्रम और समूहन। चुनते ही लागू होते हैं।"
   },
   "tourPackagesName": {
     "en": "Package name",
@@ -5358,22 +5250,6 @@
   "tourPackagesNameText": {
     "en": "Finds a package by its name.",
     "text": "नाम से पैकेज ढूँढता है।"
-  },
-  "tourPackagesSort": {
-    "en": "Order",
-    "text": "क्रम"
-  },
-  "tourPackagesSortText": {
-    "en": "Sorts by group, name or version, in either direction.",
-    "text": "समूह, नाम या संस्करण के अनुसार, किसी भी दिशा में क्रमबद्ध करता है।"
-  },
-  "tourPackagesGroupBy": {
-    "en": "Grouping",
-    "text": "समूहीकरण"
-  },
-  "tourPackagesGroupByText": {
-    "en": "Groups the list by package group or by package name.",
-    "text": "सूची को पैकेज समूह या पैकेज के नाम के अनुसार समूहित करता है।"
   },
   "tourPackagesList": {
     "en": "Packages",
@@ -5460,16 +5336,16 @@
     "text": "फ़ाइल"
   },
   "tourUploadFileText": {
-    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
-    "text": "किसी भी आकार की फ़ाइल चुनें या छोड़ें। वह हिस्सों में भेजी जाती है, पूरी मेमोरी में कभी नहीं पढ़ी जाती।"
+    "en": "Drop a file or choose it: the upload starts at once.",
+    "text": "फ़ाइल छोड़ें या चुनें: अपलोड तुरंत शुरू होता है।"
   },
   "tourUploadRepository": {
     "en": "Repository",
     "text": "रिपॉज़िटरी"
   },
   "tourUploadRepositoryText": {
-    "en": "The file goes to the repository chosen in the connection.",
-    "text": "फ़ाइल कनेक्शन में चुनी गई रिपॉज़िटरी में जाती है।"
+    "en": "The file goes into the repository chosen here.",
+    "text": "फ़ाइल यहाँ चुनी गई रिपॉज़िटरी में जाती है।"
   },
   "tourUploadResume": {
     "en": "Resume an upload",
@@ -5479,37 +5355,29 @@
     "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
     "text": "अपलोड ID और वही फ़ाइल देने पर रुका हुआ अपलोड वहीं से आगे बढ़ता है जहाँ रुका था।"
   },
-  "tourUploadStart": {
-    "en": "Upload",
-    "text": "अपलोड"
-  },
-  "tourUploadStartText": {
-    "en": "Starts or resumes the transfer. The file is published once it is complete.",
-    "text": "ट्रांसफ़र शुरू करता है या फिर शुरू करता है। फ़ाइल पूरी होने पर ही प्रकाशित होती है।"
-  },
   "tourUploadPause": {
     "en": "Pause",
     "text": "रोकें"
   },
   "tourUploadPauseText": {
-    "en": "Stops the transfer; Upload continues it.",
-    "text": "ट्रांसफ़र रोकता है; अपलोड उसे जारी रखता है।"
+    "en": "While a file uploads, Pause stops it and Continue resumes it.",
+    "text": "अपलोड के दौरान “रोकें” उसे रोकता है और “जारी रखें” उसे फिर शुरू करता है।"
   },
   "tourUploadNew": {
     "en": "New upload",
     "text": "नया अपलोड"
   },
   "tourUploadNewText": {
-    "en": "Clears the form for the next file.",
-    "text": "अगली फ़ाइल के लिए फ़ॉर्म खाली करता है।"
+    "en": "After a file, New upload clears the page for the next one.",
+    "text": "एक फ़ाइल के बाद “नया अपलोड” अगली फ़ाइल के लिए पेज खाली करता है।"
   },
   "tourUploadState": {
     "en": "Transfer status",
     "text": "ट्रांसफ़र की स्थिति"
   },
   "tourUploadStateText": {
-    "en": "Progress and the upload ID you need to resume after closing the tab.",
-    "text": "प्रगति और वह अपलोड ID जो टैब बंद करने के बाद फिर शुरू करने के लिए चाहिए।"
+    "en": "The progress appears here while a file uploads, with the upload ID you need to resume after closing the tab.",
+    "text": "अपलोड के दौरान यहाँ प्रगति और वह अपलोड ID दिखती है जो टैब बंद करने के बाद फिर शुरू करने के लिए चाहिए।"
   },
   "tourDownloadsQueue": {
     "en": "Queue",
@@ -5564,32 +5432,40 @@
     "text": "कहाँ से शुरू करें"
   },
   "tourDownloadsStartText": {
-    "en": "A download starts from Download next to a file in Artifacts.",
-    "text": "डाउनलोड आर्टिफ़ैक्ट में फ़ाइल के बगल के डाउनलोड करें से शुरू होता है।"
+    "en": "A download starts from Download next to a file in Files.",
+    "text": "डाउनलोड “फ़ाइलें” में फ़ाइल के बगल के “डाउनलोड करें” से शुरू होता है।"
   },
   "tourAdminCreate": {
     "en": "New user",
     "text": "नया उपयोगकर्ता"
   },
   "tourAdminCreateText": {
-    "en": "Creates an account with a password; an administrator can be made here too.",
-    "text": "पासवर्ड के साथ खाता बनाता है; यहाँ प्रशासक भी बनाया जा सकता है।"
+    "en": "Name, password and access in one window. An administrator can be made here too.",
+    "text": "नाम, पासवर्ड और एक्सेस एक ही विंडो में। व्यवस्थापक भी यहीं बनाया जा सकता है।"
   },
   "tourAdminUsers": {
     "en": "Users",
     "text": "उपयोगकर्ता"
   },
   "tourAdminUsersText": {
-    "en": "Every account of the console and what it may do.",
-    "text": "कंसोल का हर खाता और वह क्या कर सकता है।"
+    "en": "Everyone with an account and what they reach. “Manage” opens the groups, a new password and turning the account off.",
+    "text": "सभी खाते और उनका एक्सेस। “प्रबंधित करें” से समूह, नया पासवर्ड और खाता बंद करना खुलता है।"
   },
-  "tourAdminReset": {
-    "en": "Reset a password",
-    "text": "पासवर्ड रीसेट करें"
+  "tourAdminPerson": {
+    "en": "One person",
+    "text": "एक व्यक्ति"
   },
-  "tourAdminResetText": {
-    "en": "Gives a user a new password when the old one is lost.",
-    "text": "पुराना पासवर्ड खो जाने पर उपयोगकर्ता को नया पासवर्ड देता है।"
+  "tourAdminPersonText": {
+    "en": "Groups, a new password and turning the account off are together in one window.",
+    "text": "ग्रुप, नया पासवर्ड और खाता बंद करना एक ही विंडो में हैं।"
+  },
+  "tourAdminGroupOpen": {
+    "en": "One group",
+    "text": "एक ग्रुप"
+  },
+  "tourAdminGroupOpenText": {
+    "en": "Choose the repositories it opens and the people in it.",
+    "text": "वे रिपॉज़िटरी चुनें जिन्हें यह खोलता है, और इसके सदस्य।"
   },
   "tourAdminGroup": {
     "en": "New group",
@@ -5598,22 +5474,6 @@
   "tourAdminGroupText": {
     "en": "Groups carry access, so rights are given once for many people.",
     "text": "समूह एक्सेस रखते हैं, इसलिए अधिकार कई लोगों को एक बार में दिए जाते हैं।"
-  },
-  "tourAdminMembers": {
-    "en": "Members",
-    "text": "सदस्य"
-  },
-  "tourAdminMembersText": {
-    "en": "Adds people to a group and removes them.",
-    "text": "समूह में लोगों को जोड़ता और हटाता है।"
-  },
-  "tourAdminGrants": {
-    "en": "Access",
-    "text": "एक्सेस"
-  },
-  "tourAdminGrantsText": {
-    "en": "Gives a group read or write access to a repository.",
-    "text": "किसी समूह को रिपॉज़िटरी का पढ़ने या लिखने का एक्सेस देता है।"
   },
   "tourAdminGroups": {
     "en": "Groups",
@@ -5898,5 +5758,145 @@
   "backupRetentionChanged": {
     "en": "Retention changed. Review the list again before confirming.",
     "text": "प्रतिधारण की शर्तें बदल गई हैं। पुष्टि करने से पहले सूची फिर से जाँचें।"
+  },
+  "sectionFiles": {
+    "en": "Files",
+    "text": "फ़ाइलें"
+  },
+  "sectionServer": {
+    "en": "Server",
+    "text": "सर्वर"
+  },
+  "sectionHelp": {
+    "en": "Help",
+    "text": "सहायता"
+  },
+  "sectionTabs": {
+    "en": "Pages of the section",
+    "text": "इस अनुभाग के पृष्ठ"
+  },
+  "sectionNotice": {
+    "en": "Needs attention",
+    "text": "ध्यान दें"
+  },
+  "paletteOpen": {
+    "en": "Quick search",
+    "text": "त्वरित खोज"
+  },
+  "paletteShortcut": {
+    "en": "Ctrl K",
+    "text": "Ctrl K"
+  },
+  "paletteShortcutMac": {
+    "en": "⌘ K",
+    "text": "⌘ K"
+  },
+  "palettePlaceholder": {
+    "en": "Page, action or file name",
+    "text": "पृष्ठ, कार्य या फ़ाइल का नाम"
+  },
+  "paletteEmpty": {
+    "en": "Nothing found. Try another word.",
+    "text": "कुछ नहीं मिला। कोई और शब्द आज़माएँ।"
+  },
+  "account": {
+    "en": "Account",
+    "text": "खाता"
+  },
+  "accountOpen": {
+    "en": "Account and tokens",
+    "text": "खाता और टोकन"
+  },
+  "accountMember": {
+    "en": "User",
+    "text": "उपयोगकर्ता"
+  },
+  "accountToken": {
+    "en": "Personal token",
+    "text": "व्यक्तिगत टोकन"
+  },
+  "accountKeyNote": {
+    "en": "You signed in with a key. To change a password or create tokens, sign in with a name and password.",
+    "text": "आपने कुंजी से साइन इन किया है। पासवर्ड बदलने या टोकन बनाने के लिए नाम और पासवर्ड से साइन इन करें।"
+  },
+  "settingsConsole": {
+    "en": "Console settings",
+    "text": "कंसोल सेटिंग्स"
+  },
+  "signInTitle": {
+    "en": "Sign in to Arkvory",
+    "text": "Arkvory में साइन इन करें"
+  },
+  "signInChecking": {
+    "en": "Checking",
+    "text": "जाँच हो रही है"
+  },
+  "signOut": {
+    "en": "Sign out",
+    "text": "साइन आउट करें"
+  },
+  "passwordShow": {
+    "en": "Show the password",
+    "text": "पासवर्ड दिखाएँ"
+  },
+  "capsLock": {
+    "en": "Caps Lock is on",
+    "text": "Caps Lock चालू है"
+  },
+  "filters": {
+    "en": "Filters",
+    "text": "फ़िल्टर"
+  },
+  "packageNameExact": {
+    "en": "Exact package name",
+    "text": "पैकेज का सटीक नाम"
+  },
+  "uploadDrop": {
+    "en": "Drop files here or choose them",
+    "text": "फ़ाइलें यहाँ छोड़ें या चुनें"
+  },
+  "uploadDropHint": {
+    "en": "The upload starts at once. A UPack file joins the packages by itself.",
+    "text": "अपलोड तुरंत शुरू होता है। UPack फ़ाइल अपने आप पैकेजों में जुड़ जाती है।"
+  },
+  "uploadsLeft": {
+    "en": "Files left after this one: {count}",
+    "text": "इस फ़ाइल के बाद शेष फ़ाइलें: {count}"
+  },
+  "uploadContinue": {
+    "en": "Continue",
+    "text": "जारी रखें"
+  },
+  "uploadResults": {
+    "en": "Uploaded files",
+    "text": "अपलोड की गई फ़ाइलें"
+  },
+  "uploadedFile": {
+    "en": "Uploaded",
+    "text": "अपलोड हो गई"
+  },
+  "uploadedPackage": {
+    "en": "Uploaded as package {name} {version}",
+    "text": "पैकेज {name} {version} के रूप में अपलोड हो गई"
+  },
+  "uploadedNotPackage": {
+    "en": "Uploaded, but not added to the packages.",
+    "text": "अपलोड हो गई, पर पैकेजों में नहीं जुड़ी।"
+  },
+  "uploadedPlain": {
+    "en": "Uploaded as a file: it is not a valid UPack package.",
+    "text": "फ़ाइल के रूप में अपलोड हुई: यह मान्य UPack पैकेज नहीं है।"
+  },
+  "tokensFor": {
+    "en": "For CI, the command line and other programs that work on your behalf.",
+    "text": "CI, कमांड लाइन और आपकी ओर से काम करने वाले दूसरे प्रोग्रामों के लिए।"
+  },
+  "tourConsoleSearchText": {
+    "en": "Ctrl+K finds a page, an action or a file from any screen.",
+    "text": "Ctrl+K किसी भी स्क्रीन से पृष्ठ, कार्य या फ़ाइल खोजता है।"
+  },
+  "tourConsoleAccountText": {
+    "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
+    "text": "पासवर्ड और टोकन, थीम और भाषा, फ़ीडबैक, स्क्रीन का टूर और साइन आउट।"
   }
 }

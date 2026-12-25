@@ -6,16 +6,21 @@ import { command, disclosure, field, helpText, node, submit } from './management
 import { ManagementTask } from './management-task.js';
 import type { ManagementDialogs } from './management-dialogs.js';
 import type { ServiceAuthority } from './service-authority.js';
+import { ServiceAudit } from './service-audit.js';
 import { ServiceKeys } from './service-keys.js';
-import { dateMessage, message } from './i18n.js';
+import { message } from './i18n.js';
+import { element } from './dom.js';
 import { feedback } from './feedback.js';
 
 export class ServiceConsole {
   private readonly task: ManagementTask;
   private readonly list = node('div', undefined, 'management-stack');
+  /** The list and creation; an open account takes their place until "All accounts". */
+  private readonly overview = node('div', undefined, 'management-stack');
   private readonly selected = node('section', undefined, 'management-stack');
   private readonly title = node('h3');
-  private readonly state = node('p');
+  private readonly state = node('p', undefined, 'hint');
+  private readonly off = node('span', 'disabled', 'badge');
   private readonly policy = new BindingsEditor();
   private readonly policyControls = node('fieldset', undefined, 'management-stack');
   private readonly toggle = command('serviceDisable', () => {
@@ -24,15 +29,10 @@ export class ServiceConsole {
   private readonly next = command('managementMore', () => {
     this.task.run((signal) => this.load(signal, this.cursor ?? undefined));
   });
-  private readonly auditRows = node('div', undefined, 'management-stack');
-  private readonly auditMore = command('managementMore', () => {
-    this.task.run((signal) => this.audit(signal, this.auditCursor));
-  });
-  private readonly auditSection = disclosure('serviceAudit');
   private readonly keys: ServiceKeys;
+  private readonly audit: ServiceAudit;
   private account: ServiceAccountResponse | undefined;
   private cursor: string | null = null;
-  private auditCursor = '0';
   constructor(
     private readonly client: ArkvoryClient,
     controls: HTMLFieldSetElement,
@@ -42,30 +42,42 @@ export class ServiceConsole {
   ) {
     this.task = new ManagementTask(controls, output);
     this.keys = new ServiceKeys(client, this.task, authority, dialogs);
+    this.audit = new ServiceAudit(client, this.task);
     this.selected.hidden = true;
     this.selected.id = 'service-selected';
     this.list.id = 'service-account-list';
-    const actions = node('div', undefined, 'management-actions');
+    const create = this.createForm();
+    const actions = node('div', undefined, 'management-actions service-toolbar');
     actions.append(
       command('managementReload', () => {
         this.reload();
       }),
       this.next,
+      create.open,
     );
-    this.next.disabled = true;
-    const selectedActions = node('div', undefined, 'management-actions');
-    selectedActions.append(
+    this.next.hidden = true;
+    const heading = node('div', undefined, 'service-heading');
+    heading.append(
+      command(
+        'serviceBack',
+        () => {
+          this.back();
+        },
+        'ghost',
+      ),
+      this.title,
+      this.off,
       this.toggle,
       command('serviceRefresh', () => {
         this.refreshSelected();
       }),
     );
-    this.selected.append(this.title, this.state, selectedActions);
+    this.selected.append(heading, this.keys.root);
     this.installPolicy();
-    this.installAudit();
-    this.selected.append(this.keys.root);
-    controls.replaceChildren(actions, this.list, this.createForm(), this.selected);
-    if (!authority.bootstrap) controls.prepend(node('p', 'serviceDelegated', 'hint'));
+    this.selected.append(this.audit.root, this.state);
+    this.overview.append(actions, create.form, this.list);
+    controls.replaceChildren(this.overview, this.selected);
+    if (!authority.bootstrap) this.overview.prepend(node('p', 'serviceDelegated', 'hint'));
     if (authority.delegations.length) {
       const own = disclosure('delegationOwn');
       for (const grant of authority.delegations) {
@@ -76,7 +88,7 @@ export class ServiceConsole {
         });
         own.append(row, node('span', grant.enabled ? 'enabled' : 'disabled'));
       }
-      controls.append(own);
+      this.overview.append(own);
     }
   }
   clear() {
@@ -84,26 +96,63 @@ export class ServiceConsole {
     this.dialogs.clear();
     this.account = undefined;
     this.keys.clear();
+    this.audit.clear();
     this.selected.hidden = true;
+    this.overview.hidden = false;
     this.list.replaceChildren();
   }
   reload() {
     this.task.run((signal) => this.load(signal));
   }
+  /** Back to the list, with the focus on the account that was open. */
+  private back() {
+    const id = this.account?.id;
+    this.account = undefined;
+    this.keys.clear();
+    this.audit.clear();
+    this.selected.hidden = true;
+    this.overview.hidden = false;
+    this.list.querySelector<HTMLButtonElement>(`[data-account-id="${id ?? ''}"] button`)?.focus();
+  }
+  /** The main action of the page opens the form in its place; the form closes itself. */
   private createForm() {
-    const details = disclosure('serviceCreate');
-    details.hidden = !this.authority.bootstrap || !this.authority.writable;
-    const form = node('form', undefined, 'management-stack'),
+    const form = node('form', undefined, 'management-stack service-create'),
       name = field('service-create-name', 'serviceName'),
       bindings = new BindingsEditor();
+    const show = (visible: boolean) => {
+      form.hidden = !visible;
+      open.hidden = visible;
+      if (!visible) return;
+      form.reset();
+      // The usual account works with the repository on the screen and reads it.
+      bindings.suggest(element('repository', HTMLInputElement).value);
+      name.input.focus();
+    };
+    const open = command(
+      'serviceCreate',
+      () => {
+        show(true);
+      },
+      'primary',
+    );
+    open.id = 'service-create-open';
     form.id = 'service-create-form';
+    form.hidden = true;
     name.input.required = true;
     name.input.pattern = '[a-zA-Z0-9_.-]{3,64}';
+    const actions = node('div', undefined, 'management-actions');
+    actions.append(
+      submit('serviceCreate'),
+      command('confirmCancel', () => {
+        show(false);
+        open.focus();
+      }),
+    );
     form.append(
       name.label,
       helpText('servicePolicyHint', 'servicePolicyHelpLabel'),
       bindings.root,
-      submit('serviceCreate'),
+      actions,
     );
     form.onsubmit = (event) => {
       event.preventDefault();
@@ -114,15 +163,16 @@ export class ServiceConsole {
           signal,
         );
         if (!requestCurrent(signal)) return;
-        form.reset();
-        bindings.set([]);
-        details.open = false;
+        show(false);
         await this.load(signal);
-        if (requestCurrent(signal)) await this.open(result, signal);
+        if (!requestCurrent(signal)) return;
+        await this.open(result, signal);
+        // An account without a key does nothing: the next step is on the screen already.
+        if (requestCurrent(signal)) this.keys.start(result.name);
       });
     };
-    details.append(form);
-    return details;
+    if (!this.authority.bootstrap || !this.authority.writable) open.hidden = true;
+    return { open, form };
   }
   private installPolicy() {
     const form = node('form', undefined, 'management-stack');
@@ -148,32 +198,27 @@ export class ServiceConsole {
     details.append(helpText('servicePolicyHint', 'servicePolicyHelpLabel'), form);
     this.selected.append(details);
   }
-  private installAudit() {
-    this.auditSection.append(
-      command('managementReload', () => {
-        this.task.run((signal) => this.audit(signal));
-      }),
-      this.auditRows,
-      this.auditMore,
-    );
-    this.auditMore.disabled = true;
-    this.selected.append(this.auditSection);
-  }
   private async load(signal: AbortSignal, after?: string) {
     const result = await this.client.serviceAccounts(after, signal);
     if (!requestCurrent(signal)) return;
     this.cursor = result.next;
-    this.next.disabled = !result.next;
+    this.next.hidden = !result.next;
     this.list.replaceChildren();
     for (const account of result.items) {
       const row = node('article', undefined, 'management-account');
       const name = node('strong');
       name.textContent = account.name;
-      const open = command('open', () => {
-        this.task.run((current) => this.open(account, current));
-      });
+      const open = command(
+        'accessManage',
+        () => {
+          this.task.run((current) => this.open(account, current));
+        },
+        'secondary small',
+      );
       row.dataset['accountId'] = account.id;
-      row.append(name, node('span', account.enabled ? 'enabled' : 'disabled'), open);
+      name.id = `service-${account.id}`;
+      open.setAttribute('aria-describedby', name.id);
+      row.append(name, ...(account.enabled ? [] : [node('span', 'disabled', 'badge')]), open);
       this.list.append(row);
     }
     // The file-based owner key administers access but is not itself a service account.
@@ -193,6 +238,8 @@ export class ServiceConsole {
     this.title.textContent = account.name;
     this.title.tabIndex = -1;
     this.selected.hidden = false;
+    this.overview.hidden = true;
+    this.off.hidden = account.enabled;
     this.title.focus();
     message(this.state, 'managementAccountInfo', { id: account.id, revision: account.revision });
     message(this.toggle, account.enabled ? 'serviceDisable' : 'serviceEnable');
@@ -203,10 +250,7 @@ export class ServiceConsole {
     this.policyControls.disabled =
       !this.authority.allows(account.id, 'policy.manage') ||
       !this.authority.covers(account.id, account.bindings);
-    this.auditRows.replaceChildren();
-    this.auditCursor = '0';
-    this.auditMore.disabled = true;
-    this.auditSection.hidden = !this.authority.allows(account.id, 'service-audit.read');
+    this.audit.open(account.id, this.authority.allows(account.id, 'service-audit.read'));
     await this.keys.open(account, signal);
   }
   private refreshSelected() {
@@ -238,27 +282,5 @@ export class ServiceConsole {
       await this.load(signal);
       if (requestCurrent(signal)) await this.open(updated, signal);
     });
-  }
-  private async audit(signal: AbortSignal, after = '0') {
-    if (!this.account) return;
-    const records = await this.client.serviceAudit(this.account.id, after, signal);
-    if (!requestCurrent(signal)) return;
-    this.auditRows.replaceChildren();
-    this.auditMore.disabled = records.length < 100;
-    this.auditCursor = records.at(-1)?.sequence ?? after;
-    for (const record of records) {
-      const row = node('div', undefined, 'binding-row'),
-        time = node('time'),
-        detail = node('p');
-      dateMessage(time, record.occurredAt);
-      message(detail, 'serviceAuditLine', {
-        action: record.action,
-        actor: record.actor,
-        key: record.keyId ?? '—',
-      });
-      row.append(time, detail);
-      this.auditRows.append(row);
-    }
-    if (!records.length) this.auditRows.append(node('p', 'serviceAuditEmpty', 'hint'));
   }
 }

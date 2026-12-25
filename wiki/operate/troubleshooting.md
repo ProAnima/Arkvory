@@ -94,7 +94,7 @@ During an update, the console reconnects by itself. Do not send the installation
 
 **Cause.** The message is [[ui:signInFailed]] (401 `invalid_credentials`). The server gives the same answer for a wrong name, a wrong password and a disabled account, so that nobody can find out which names exist.
 
-**Fix.** An administrator can check the account in [[ui:administration]] and use [[ui:enableUser]] if it is disabled, or [[ui:resetPassword]] to set a new password.
+**Fix.** An administrator can open the account with [[ui:accessManage]] in [[ui:administration]] and use [[ui:enableUser]] if it is disabled, or [[ui:resetPassword]] to set a new password.
 
 ### Too many attempts {#too-many-attempts}
 
@@ -116,8 +116,8 @@ During an update, the console reconnects by itself. Do not send the installation
 
 1. Read the key from `config/bootstrap-token.txt` as root or Administrator.
 2. In the console open [[ui:keySignIn]], paste the key and select [[ui:connect]].
-3. Open [[ui:administration]]. Use [[ui:resetPassword]] for the account, or [[ui:createUser]] to create a new administrator.
-4. Select [[ui:disconnect]] and sign in with the account.
+3. Open [[ui:administration]]. Select [[ui:accessManage]] in the row of the account and use [[ui:resetPassword]], or create a new administrator with [[ui:createUser]].
+4. Select [[ui:signOut]] in the menu at the bottom of the sidebar and sign in with the account.
 
 The form [[ui:welcomeOwner]] works only while the server has no accounts at all.
 
@@ -294,7 +294,7 @@ Run the graphical installer again to restore the start types and the recovery ac
 
 **Send feedback with logs.**
 
-1. Sign in and select [[ui:reportOpen]] in the top bar.
+1. Sign in, open the menu of your account and select [[ui:reportOpen]].
 2. Describe the problem and add the request ID. You can add up to 6 screenshots.
 3. If you are an administrator, turn on [[ui:reportServerLog]]. This attaches the newest log lines of the API (about 1.5 MiB) and a summary of the system without addresses and secrets.
 4. Select [[ui:reportShow]] to see exactly what will be sent, then [[ui:reportSend]].

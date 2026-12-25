@@ -32,6 +32,8 @@ export class RegistrySelection {
   private selected: Selected | undefined;
   /** Grows with every opening and clearing: an answer for an earlier artifact is dropped. */
   private generation = 0;
+  /** The labels and metadata as the server has them, to tell unsaved changes. */
+  private saved = '';
   private readonly downloadLink = part(() =>
     installDownloadLink(this.context.client, () => this.selected),
   );
@@ -94,7 +96,17 @@ export class RegistrySelection {
   uploading() {
     return this.attachments().isUploading();
   }
+  /** Labels and metadata as they are on the screen now. */
+  private draft() {
+    const texts = ['labels', 'collections'].map((id) => element(id, HTMLInputElement).value);
+    return JSON.stringify([...texts, this.annotationEditor().draft()]);
+  }
+  /** Reads an artifact anew, unless it is open with unsaved changes or a file on its way. */
   async open(repo: string, id: string, knownName?: string): Promise<void> {
+    if (this.isOpen(repo, id) && (this.uploading() || this.draft() !== this.saved)) {
+      showView('metadata');
+      return;
+    }
     this.clear();
     const { client, output, resource: repository } = this.context;
     const generation = ++this.generation;
@@ -137,12 +149,14 @@ export class RegistrySelection {
     this.generation++;
     this.selected = undefined;
     setArtifactRoute(undefined);
-    element('selected-name', HTMLParagraphElement).textContent = '';
-    element('selected-name', HTMLParagraphElement).hidden = true;
+    element('selected-name', HTMLHeadingElement).textContent = '';
+    element('selected-name', HTMLHeadingElement).hidden = true;
     for (const id of ['selected', 'labels', 'collections'])
       element(id, HTMLInputElement).value = '';
     element('metadata', HTMLTextAreaElement).value = '{}';
-    element('editor', HTMLDivElement).hidden = true;
+    for (const id of ['editor', 'artifact-actions', 'artifact-more'])
+      element(id, HTMLElement).hidden = true;
+    element('artifact-more', HTMLDetailsElement).open = false;
     element('editor-empty', HTMLDivElement).hidden = false;
   }
   /** Fills the editor and shows only what the credential may do with this artifact. */
@@ -152,19 +166,21 @@ export class RegistrySelection {
     operations: ReadonlySet<string>,
   ) {
     const editable = operations.has('setAnnotations');
-    element('selected-name', HTMLParagraphElement).textContent = artifact.name;
-    element('selected-name', HTMLParagraphElement).hidden = false;
+    element('selected-name', HTMLHeadingElement).textContent = artifact.name;
+    element('selected-name', HTMLHeadingElement).hidden = false;
     element('selected', HTMLInputElement).value = artifact.id;
     element('labels', HTMLInputElement).value = annotations.labels.join(', ');
     element('collections', HTMLInputElement).value = annotations.collections.join(', ');
     this.annotationEditor().set(annotations.metadata, editable);
     for (const id of ['labels', 'collections']) element(id, HTMLInputElement).disabled = !editable;
+    this.saved = this.draft();
     element('annotation-save', HTMLButtonElement).disabled = !editable;
     element('download', HTMLButtonElement).hidden = !operations.has('downloadArtifact');
     this.downloadLink().open(operations.has('createDownloadLink'));
     element('register-package', HTMLButtonElement).hidden = !operations.has('registerPackage');
     element('asset', HTMLFormElement).hidden = !operations.has('setAsset');
-    element('editor', HTMLDivElement).hidden = false;
+    for (const id of ['editor', 'artifact-actions', 'artifact-more'])
+      element(id, HTMLElement).hidden = false;
     element('editor-empty', HTMLDivElement).hidden = true;
   }
   private current(): Selected {
@@ -194,6 +210,7 @@ export class RegistrySelection {
     const save = element('annotation-save', HTMLButtonElement);
     if (save.disabled) return;
     save.disabled = true;
+    const sent = this.draft();
     try {
       const next = await client.annotate(artifact.repository, artifact.id, artifact.revision, {
         labels: split('labels'),
@@ -202,6 +219,7 @@ export class RegistrySelection {
       });
       if (this.selected !== artifact) return;
       artifact.revision = next.revision;
+      this.saved = sent;
       // Keep any new text entered while the request was in flight.
       feedback(output, 'saved', { revision: next.revision }, 'success');
     } finally {

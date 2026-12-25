@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### कंसोल में {#put-console}
 
 1. [[ui:upload]] में फ़ाइल अपलोड करें। [अपलोड और डाउनलोड](./transfers) देखें।
-2. आर्टिफ़ैक्ट को [[ui:catalog]] में [[ui:open]] से खोलें।
-3. [[ui:assetTitle]] में [[ui:assetPath]] दर्ज करें, उदाहरण के लिए `releases/current.upack`।
+2. अपलोड की गई फ़ाइल का पेज खोलने के लिए वहीं, या बाद में [[ui:catalog]] में, उसका नाम चुनें।
+3. [[ui:settingsAdvanced]] खोलें। [[ui:assetTitle]] में [[ui:assetPath]] दर्ज करें, उदाहरण के लिए `releases/current.upack`।
 4. [[ui:currentRevision]] दर्ज करें: नए पथ के लिए `0`, या [[ui:history]] में दिखाया गया वर्तमान संशोधन।
 5. [[ui:assign]] चुनें।
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## संशोधन और इतिहास {#history}
 
-कंसोल में [[ui:history]] खोलें, [[ui:assetPath]] में पथ टाइप करें और [[ui:historyLoad]] चुनें। तालिका [[ui:revision]], समय ([[ui:date]]), लेखक ([[ui:actor]]) और, पुनर्स्थापित संशोधनों के लिए, वह संशोधन जिससे वे आए ([[ui:source]]) दिखाती है। सबसे नया पहले। [[ui:historyMore]] पुराने वाले लोड करता है, एक बार में 50। किसी पंक्ति पर [[ui:open]] उस संशोधन का आर्टिफ़ैक्ट खोलता है, जहाँ से आप उसकी मूल सामग्री डाउनलोड कर सकते हैं।
+कंसोल में [[ui:history]] खोलें, [[ui:assetPath]] में सुझाए गए पथों में से कोई पथ चुनें या उसे टाइप करें, और [[ui:historyLoad]] चुनें। तालिका [[ui:revision]], समय ([[ui:date]]), लेखक ([[ui:actor]]) और, पुनर्स्थापित संशोधनों के लिए, वह संशोधन जिससे वे आए ([[ui:source]]) दिखाती है। सबसे नया पहले। [[ui:historyMore]] पुराने वाले लोड करता है, एक बार में 50। किसी पंक्ति पर [[ui:open]] उस संशोधन का आर्टिफ़ैक्ट खोलता है, जहाँ से आप उसकी मूल सामग्री डाउनलोड कर सकते हैं।
 
 API के साथ, `getAssetHistory` (`…/asset/history?path=&before=`) पेज लौटाता है, सबसे नया पहले, और `before` पिछले पेज का अंतिम संशोधन होता है। `getAssetRevision` (`…/asset/revision?path=&revision=`) एक संशोधन लौटाता है। जो संशोधन इतिहास के रिकॉर्ड करने से पहले लिखे गए, उनके लिए लेखक और समय खाली होते हैं। पढ़ने के लिए `asset.read` चाहिए।
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 लेबल मुक्त पाठ हैं। वे कोई एक्सेस नहीं देते और कोई फ़ाइल नहीं हिलाते। कंसोल [[ui:labelPresets]] (`nightly`, `test`, `staging`, `release`) सुझाता है, लेकिन कोई भी लेबल मान्य है, और `relase` ठीक नहीं किया जाता। जिस अनुमोदन पर डिप्लॉयमेंट निर्भर करते हैं, उसके लिए स्टेज इस्तेमाल करें ([स्टेज और प्रमोशन](./promotion))।
 
-**कंसोल।** आर्टिफ़ैक्ट को [[ui:metadata]] में खोलें। [[ui:labels]] और [[ui:collections]] को कॉमा से अलग करके दर्ज करें। [[ui:metadataFields]] में किसी फ़ील्ड के लिए [[ui:metadataAdd]] इस्तेमाल करें: एक [[ui:metadataKey]] और एक [[ui:metadataValue]]। [[ui:metadataJson]] उसी डेटा को JSON के रूप में संपादित करता है। [[ui:save]] चुनें।
+**कंसोल।** आर्टिफ़ैक्ट खोलें। [[ui:labels]] और [[ui:collections]] को कॉमा से अलग करके दर्ज करें। [[ui:metadataFields]] में किसी फ़ील्ड के लिए [[ui:metadataAdd]] इस्तेमाल करें: एक [[ui:metadataKey]] और एक [[ui:metadataValue]]। [[ui:metadataJson]] उसी डेटा को JSON के रूप में संपादित करता है। [[ui:save]] चुनें।
 
 **arkvoryctl।** अपलोड के समय, `--label test` एक लेबल जोड़ता है, और `--file metadata.json` `labels` और `metadata` देता है:
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 पढ़ने के लिए `annotation.read` और लिखने के लिए `artifact.read` के साथ `annotation.write` चाहिए।
 
-**खोज।** [[ui:catalog]] में, [[ui:search]] में टेक्स्ट टाइप करें: यह फ़ाइल नाम और मेटाडेटा मानों से मेल खाता है, केस की उपेक्षा करते हुए। [[ui:labelFilter]] एक लेबल दिखाता है। [[ui:metadataFilter]] किसी कुंजी और मान से ठीक-ठीक मेल खाता है, केस सहित। `arkvoryctl` के साथ:
+**खोज।** [[ui:catalog]] में, खोज फ़ील्ड में टेक्स्ट टाइप करें: यह फ़ाइल नाम और मेटाडेटा मानों से मेल खाता है, केस की उपेक्षा करते हुए। [[ui:filters]] में और विकल्प हैं: [[ui:labelFilter]] एक लेबल दिखाता है, और [[ui:metadataKey]] व [[ui:metadataValue]] दोनों का मिलान ठीक-ठीक होता है, केस सहित। `arkvoryctl` के साथ:
 
 ```bash
 arkvoryctl search --query game --label release

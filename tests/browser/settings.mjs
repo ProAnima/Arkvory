@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, pagesOf } from './shell.mjs';
 
 /**
  * The Settings page (brand rules set-order, set-apply, set-shortcut, set-keys, about-content):
@@ -29,16 +30,13 @@ export async function exerciseSettings(page) {
     brandOrder.filter((key) => headings.includes(key)),
     'brand order',
   );
-  for (const [section, nav] of [
-    ['#settings-account', '#modules-nav'],
-    ['#settings-updates', '#updates-nav'],
-    ['#settings-privacy-admin', '#privacy-nav'],
+  const pages = await pagesOf(page);
+  for (const [section, view] of [
+    ['#settings-account', 'modules'],
+    ['#settings-updates', 'updates'],
+    ['#settings-privacy-admin', 'privacy'],
   ])
-    assert.equal(
-      await page.locator(section).isHidden(),
-      await page.locator(nav).isHidden(),
-      `${section} follows ${nav}`,
-    );
+    assert.equal(await page.locator(section).isVisible(), pages.includes(view), section);
   // A choice applies without a Save button and is stored under the brand's keys.
   await page.locator('#settings-language').selectOption('de');
   await page.waitForFunction(() => document.documentElement.lang === 'de');
@@ -98,5 +96,5 @@ export async function exerciseSettings(page) {
   await tours.click();
   assert.equal(await page.evaluate(() => localStorage.getItem('tours')), 'false');
   await chooseLanguage(page, 'en');
-  await page.locator('#theme').selectOption('light');
+  await chooseTheme(page, 'light');
 }

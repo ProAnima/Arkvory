@@ -26,6 +26,7 @@ class UpdateConsole {
     const v = this.view;
     v.form.addEventListener('input', () => {
       this.dirty = true;
+      v.save.hidden = false;
     });
     v.check.onclick = () => {
       if (this.snapshot && !this.busy)

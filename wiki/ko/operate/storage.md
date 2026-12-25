@@ -162,7 +162,7 @@ Arkvory는 각 볼륨에 inode 100 000개도 비워 둡니다(`ARKVORY_STORAGE_R
 3. 콘솔에서 [[ui:keySignIn]]을 열고 키를 붙여 넣은 다음 [[ui:connect]]를 선택합니다.
 4. [[ui:repositories]]를 열고 리포지토리 카드에서 [[ui:repositoryStorage]]를 선택합니다.
 
-카탈로그 위에 [[ui:storageTitle]] 패널이 나타납니다. 권한이 없으면 패널은 숨겨진 상태로 유지됩니다.
+리포지토리 목록 아래에 [[ui:storageTitle]] 패널이 열립니다. 권한이 없으면 패널은 숨겨진 상태로 유지됩니다.
 
 활성화된 보존 정책은 **이를 활성화한 키**에 연결됩니다. 자동 실행마다 이 키가 아직 활성 상태이고 만료되지 않았으며 여전히 `storage.manage`와 `artifact.delete`를 가지고 있는지 다시 확인합니다. 키를 폐기하거나 권한을 축소하면 삭제가 중단되고 `retention.failed` 이벤트가 나타납니다. 키를 교체한 후에는 새 키로 정책을 다시 저장하세요.
 
@@ -287,7 +287,7 @@ API 작업 [runStoragePolicy](../api/reference/storage#runStoragePolicy)로 배�
 
 게시된 아티팩트 하나를 직접 삭제할 수 있습니다. 리포지토리에 대한 `artifact.delete`가 필요합니다.
 
-1. [[ui:metadata]]에서 아티팩트를 열고 [[ui:deletionTitle]]을 찾습니다.
+1. 아티팩트를 열고 [[ui:deletionTitle]]을 찾습니다.
 2. [[ui:deletionInspect]]를 선택합니다. 콘솔은 아티팩트를 아직 사용하는 것을 보여 줍니다. 삭제를 막는 것이 있으면 먼저 그 의존성을 제거해야 합니다.
 3. 확인을 위해 아티팩트의 ID를 붙여 넣은 다음 [[ui:deletionSubmit]]을 선택합니다.
 

@@ -1,23 +1,45 @@
 import type { ArkvoryClient } from '@proanima/arkvory-sdk';
 import type { PackageResponse } from '@proanima/arkvory-contracts';
+import { supportsDownloads } from './download-picker.js';
 import { message } from './i18n.js';
 
-export function packageRow(item: PackageResponse, open: () => void): HTMLTableRowElement {
+export function packageRow(
+  item: PackageResponse,
+  open: () => void,
+  download: (() => void) | undefined,
+): HTMLTableRowElement {
   const row = document.createElement('tr');
-  for (const value of [item.group, item.name, item.version]) {
+  const name = document.createElement('td');
+  const link = document.createElement('button');
+  link.type = 'button';
+  link.className = 'link-button';
+  link.textContent = item.name;
+  link.id = `package-name-${item.artifactId}`;
+  link.onclick = open;
+  name.append(link);
+  row.append(name);
+  for (const value of [item.group, item.version]) {
     const cell = document.createElement('td');
-    cell.textContent = value;
+    // `1.5.0-rc.1` keeps its order between Arabic words; an empty group leaves the cell empty.
+    const text = document.createElement('bdi');
+    text.textContent = value;
+    if (value) cell.append(text);
     row.append(cell);
   }
   const stages = document.createElement('td');
   stages.className = 'package-stages';
   stages.dataset['artifactId'] = item.artifactId;
   const action = document.createElement('td');
-  const button = document.createElement('button');
-  button.className = 'secondary small';
-  message(button, 'open');
-  button.onclick = open;
-  action.append(button);
+  if (download) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'secondary small';
+    message(button, 'download');
+    button.disabled = !supportsDownloads();
+    button.setAttribute('aria-describedby', link.id);
+    button.onclick = download;
+    action.append(button);
+  }
   row.append(stages, action);
   return row;
 }

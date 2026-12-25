@@ -5,7 +5,6 @@ export const promotionEnglish = {
   copyHash: 'Copy',
   hashCopied: 'SHA-256 copied to the clipboard.',
   copyFailed: 'The browser did not allow copying. Select the value and copy it manually.',
-  promotionTitle: 'Promotion',
   promotionHint:
     'Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.',
   stagesTitle: 'Stages',
@@ -55,7 +54,6 @@ export const promotionRussian: Record<keyof typeof promotionEnglish, string> = {
   copyHash: 'Копировать',
   hashCopied: 'SHA-256 скопирован в буфер обмена.',
   copyFailed: 'Браузер не разрешил копирование. Выделите значение и скопируйте вручную.',
-  promotionTitle: 'Продвижение',
   promotionHint:
     'Стадии показывают, где сборка одобрена. Продвижение публикует сборку в другом репозитории без повторной загрузки.',
   stagesTitle: 'Стадии',

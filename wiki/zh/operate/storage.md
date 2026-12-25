@@ -162,7 +162,7 @@ Arkvory 还会在每个卷上保留 100 000 个空闲 inode（`ARKVORY_STORAGE_R
 3. 在控制台中打开 [[ui:keySignIn]]，粘贴密钥并选择 [[ui:connect]]。
 4. 打开 [[ui:repositories]]，在仓库卡片上选择 [[ui:repositoryStorage]]。
 
-面板 [[ui:storageTitle]] 会出现在目录上方。没有权限时，该面板保持隐藏。
+面板 [[ui:storageTitle]] 会在仓库列表下方打开。没有权限时，该面板保持隐藏。
 
 已启用的保留策略与**启用它的密钥**绑定。每次自动运行都会再次检查该密钥是否仍然有效、未过期，并且仍具有 `storage.manage` 和 `artifact.delete`。如果你撤销该密钥或收窄其权限，删除会停止并出现事件 `retention.failed`。轮换密钥后，请使用新密钥再次保存该策略。
 
@@ -287,7 +287,7 @@ Arkvory 还会在每个卷上保留 100 000 个空闲 inode（`ARKVORY_STORAGE_R
 
 你可以手动删除一个已发布的制品。你需要对该仓库具有 `artifact.delete`。
 
-1. 在 [[ui:metadata]] 中打开该制品，找到 [[ui:deletionTitle]]。
+1. 打开该制品，找到 [[ui:deletionTitle]]。
 2. 选择 [[ui:deletionInspect]]。控制台会显示仍有谁在使用该制品。如果有东西阻止删除，你必须先移除该依赖。
 3. 粘贴该制品的 ID 以确认，然后选择 [[ui:deletionSubmit]]。
 

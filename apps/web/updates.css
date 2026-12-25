@@ -40,28 +40,26 @@
   color: var(--color-muted);
 }
 .update-facts dd {
-  margin: var(--space-2) 0 var(--space-4);
+  margin: var(--space-1) 0 0;
   font-weight: var(--weight-semibold);
 }
 .update-settings {
   display: grid;
   gap: var(--space-4);
-  justify-items: start;
 }
-.update-settings .check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-direction: row;
+.update-settings > button {
+  justify-self: start;
 }
 #updates-panel {
   display: grid;
   gap: var(--section-gap);
 }
-/* The check sits at the card's end, beside what it refreshes. */
-#updates-panel > .card:first-child > .section-heading {
-  justify-content: flex-end;
-  margin-bottom: 0;
+/* What the updater says stands first, the actions at the end of the same line. */
+.update-card output:not(:empty) {
+  flex: 1 1 var(--fact-min);
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
 }
 #update-confirm,
 #statistics-consent {
@@ -113,14 +111,15 @@
   display: grid;
   gap: var(--space-2);
 }
-.settings-section .pa-group {
+:is(.settings-section, .update-settings) .pa-group {
   background: var(--color-surface);
 }
-.settings-section .pa-row-text {
+:is(.settings-section, .update-settings) .pa-row-text {
   flex: 1 1 auto;
 }
 #settings-licence-state:not([hidden]) {
   display: grid;
+  justify-items: start;
   gap: var(--space-2);
   margin-block-start: var(--space-2);
   overflow-wrap: anywhere;
@@ -133,8 +132,9 @@
 .licence-counts .badge {
   white-space: normal;
 }
-.settings-section .pa-row > select {
+:is(.settings-section, .update-settings) .pa-row > select {
   flex: 0 1 auto;
+  width: auto;
   max-width: 50%;
 }
 .settings-section .pa-row > button {

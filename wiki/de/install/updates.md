@@ -29,7 +29,7 @@ Die alte Version bleibt in `releases/`. Alle Daten, Schlüssel und die Konfigura
 
 ## Auf Updates prüfen {#check}
 
-Melden Sie sich als Administrator in der Konsole an und öffnen Sie [[ui:updates]]. Die Seite zeigt [[ui:updateCurrent]], [[ui:updateLatest]] und [[ui:updateChecked]]. Wählen Sie [[ui:updateCheck]], um jetzt den Hub zu fragen. Nachdem Sie sich angemeldet haben, zeigt Ihnen ein Banner mit [[ui:updateOpen]], wann ein neueres Release existiert.
+Melden Sie sich als Administrator in der Konsole an und öffnen Sie [[ui:updates]]. Die Seite sagt zuerst, ob ein neueres Release bereitsteht, und zeigt [[ui:updateCurrent]], [[ui:updateLatest]] und [[ui:updateChecked]]. Wählen Sie [[ui:updateCheck]], um jetzt den Hub zu fragen. Auf den anderen Seiten zeigt Ihnen ein Punkt neben [[ui:sectionServer]], dass ein neueres Release existiert.
 
 Nach einer fehlgeschlagenen Prüfung oder einem Wechsel von Kanal oder Quelle verwirft der Updater das bisherige Angebot. Normalerweise prüft er alle 6 Stunden. Für eine sofortige Prüfung wählen Sie [[ui:updateCheck]].
 

@@ -41,3 +41,18 @@ export function submit(key: MessageKey) {
   result.type = 'submit';
   return result;
 }
+
+/**
+ * A table cell that names itself where the heading row is gone: on a phone a row is a block
+ * (`.table-stack`). The value has its own node, so a translation never rewrites the name.
+ */
+export function labelledCell(label: MessageKey, fill: (value: HTMLElement) => void) {
+  const cell = document.createElement('td');
+  const name = document.createElement('span');
+  name.className = 'cell-label';
+  message(name, label);
+  const value = document.createElement('span');
+  fill(value);
+  cell.append(name, value);
+  return cell;
+}

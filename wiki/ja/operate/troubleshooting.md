@@ -94,7 +94,7 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 **原因。** メッセージは[[ui:signInFailed]]（401 `invalid_credentials`）です。存在する名前を特定されないよう、サーバーは名前の誤り、パスワードの誤り、無効なアカウントに同じ応答を返します。
 
-**対処。** 管理者は[[ui:administration]]でアカウントを確認し、無効なら[[ui:enableUser]]を使い、または[[ui:resetPassword]]で新しいパスワードを設定できます。
+**対処。** 管理者は[[ui:administration]]の[[ui:accessManage]]でアカウントを開き、無効なら[[ui:enableUser]]を使い、または[[ui:resetPassword]]で新しいパスワードを設定できます。
 
 ### 試行回数が多すぎる {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 1. rootまたはAdministratorとして`config/bootstrap-token.txt`からキーを読み取ります。
 2. コンソールで[[ui:keySignIn]]を開き、キーを貼り付けて[[ui:connect]]を選択します。
-3. [[ui:administration]]を開きます。アカウントの[[ui:resetPassword]]を使うか、[[ui:createUser]]で新しい管理者を作成します。
-4. [[ui:disconnect]]を選択し、アカウントでサインインします。
+3. [[ui:administration]]を開きます。アカウントの行で[[ui:accessManage]]を選択して[[ui:resetPassword]]を使うか、[[ui:createUser]]で新しい管理者を作成します。
+4. サイドバーの下部にあるメニューで[[ui:signOut]]を選択し、そのアカウントでサインインします。
 
 [[ui:welcomeOwner]]フォームは、サーバーにアカウントが1つもない間だけ利用できます。
 
@@ -294,7 +294,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 
 **ログ付きでフィードバックを送る。**
 
-1. サインインし、上部バーの[[ui:reportOpen]]を選択します。
+1. サインインし、アカウントのメニューを開いて[[ui:reportOpen]]を選択します。
 2. 問題を説明し、リクエストIDを追加します。スクリーンショットは最大6枚追加できます。
 3. 管理者の場合、[[ui:reportServerLog]]を有効にします。APIの最新ログ行（約1.5 MiB）と、アドレスや秘密情報を含まないシステム概要を添付します。
 4. [[ui:reportShow]]で送信内容を正確に確認してから、[[ui:reportSend]]を選択します。

@@ -1,67 +1,99 @@
-/* Signed out, a screen with data is the brand's sign-in page: one 360px card in the middle of
-   the canvas with the product lockup, and nothing of the workspace behind it. The two guides
-   (getting started, API & CLI) are readable without an account and keep the plain card. */
-.sign-in-lockup {
+/* Signed out, a screen with data is the brand's sign-in page: one card in the middle of the
+   canvas and nothing of the workspace behind it. The two guides (getting started, API & CLI) are
+   readable without an account and keep the menu. */
+.sign-in {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+:root[data-session='active'] .sign-in,
+:root:is([data-screen='onboarding'], [data-screen='help']) .sign-in,
+:root:not([data-session='none']:is([data-screen='onboarding'], [data-screen='help']))
+  #sign-in-open {
   display: none;
 }
+.sign-in-form,
+.connection-fields {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sign-in-card .key-login {
+  padding-bottom: 0;
+}
+.key-login > .sign-in-form {
+  margin-top: var(--space-4);
+}
+.sign-in-feedback:not(:has(> .status-bar:not([hidden]))) {
+  display: none;
+}
+.sign-in-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+}
 :root[data-session='none']:not([data-screen='onboarding'], [data-screen='help']) {
-  & main > [data-view],
-  & #heading-upload,
-  & .connection > summary {
+  & :is(.sidebar, .section-bar, .palette-open, .heading-action),
+  & main > [data-view] {
     display: none;
   }
-  & .connection {
-    width: 100%;
-    max-width: var(--sign-in-width);
-    margin: var(--sign-in-offset) auto var(--section-gap);
-    padding: var(--space-6);
+  & .workspace {
+    margin-inline-start: 0;
+    padding-inline-start: var(--pa-safe-x);
   }
-  & .connection-body {
-    gap: var(--space-4);
-    margin-top: 0;
+  & #page-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  & .sign-in-lockup {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-2);
+  & .topbar {
+    justify-content: flex-end;
   }
-  & .sign-in-lockup strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--text-brand);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
+  & main {
+    display: grid;
+    align-content: center;
+    padding-bottom: var(--sign-in-lift);
   }
-  & .sign-in-lockup small {
-    display: block;
-    color: var(--color-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-tight);
+  & footer {
+    justify-content: center;
   }
-  /* One column: every field and every button takes the card's width. */
-  & :is(.sign-in-form, .connection-fields) > :is(label, .hint, .help-tooltip, button),
-  & .sign-in-actions,
-  & .sign-in-actions > button {
+}
+/* Signed out on a guide: only the guides are in the menu. */
+:root[data-session='none'] #workspace-navigation button:not([data-section='help']) {
+  display: none;
+}
+:root[data-session='none'] :is(.palette-open, .heading-action) {
+  display: none;
+}
+@media (max-width: 760px) {
+  :root[data-session='none'] .topbar > h1 {
     flex: 1 1 100%;
   }
-  /* With a mouse the help of a field sits at the end of its label line instead of taking a row
-     of its own; touch keeps the row, where a 44px target does not cover the field. */
-  @media (pointer: fine) {
-    & #connection-fields,
-    & .key-login > form {
-      position: relative;
-    }
-    & :is(#connection-fields, .key-login > form) > :is(.hint, .help-tooltip) {
-      position: absolute;
-      inset-block-start: calc(var(--space-1) * -1);
-      inset-inline-end: 0;
-    }
-  }
-  /* A message about the sign-in stays with the card, not across the whole page. */
-  & .status-bar {
-    max-width: var(--sign-in-width);
-    margin-inline: auto;
-  }
+}
+/* A password field keeps the button that shows it inside, at its end. */
+.password-field {
+  position: relative;
+  display: block;
+}
+.password-field > input {
+  padding-inline-end: var(--space-10);
+}
+.password-field > .password-show {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: var(--control-height);
+  padding: 0;
+}
+.password-caps {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-warning);
+  font-size: var(--text-xs);
 }

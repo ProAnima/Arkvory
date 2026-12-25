@@ -15,12 +15,12 @@ The standard multipart upload works as follows. The client computes the SHA-256 
 
 ### In the console {#upload-console}
 
-1. Select [[ui:upload]] in the sidebar, or [[ui:uploadFile]] in the top bar.
-2. Choose the file under [[ui:chooseFile]]. The console reads the whole file once to compute its checksum ([[ui:hashing]]). For a file of tens of gigabytes, this takes a while before the first byte is sent.
-3. Select [[ui:startUpload]]. The bar under [[ui:transferTitle]] shows the progress.
-4. When the file is published, its ID is shown. Open [[ui:catalog]] to see it.
+1. Select [[ui:uploadFile]] on a page of files, or open [[ui:upload]].
+2. Drop the file on the page or choose it. The upload starts at once. The console first reads the whole file to compute its checksum ([[ui:hashing]]). For a file of tens of gigabytes, this takes a while before the first byte is sent. The bar shows the progress.
+3. The finished file appears in the list below. Select its name to open it. A UPack file is registered as a [package](./packages) by itself.
+4. To upload another file, drop or choose it in the same place. You can choose several files at once: they go one after another.
 
-[[ui:pause]] stops the transfer and keeps the parts that arrived. The browser warns you before you leave the page during an upload. The console sends no labels or metadata with the file. Add them afterwards in [[ui:metadata]]; see [Files by path](./files#labels).
+[[ui:pause]] stops the transfer and keeps the parts that arrived. The browser warns you before you leave the page during an upload. The console sends no labels or metadata with the file. Add them afterwards on the page of the file; see [Files by path](./files#labels).
 
 ### With arkvoryctl {#upload-cli}
 
@@ -92,7 +92,7 @@ Free disk space on the server must hold the parts and the assembled file for a w
 
 An upload session keeps its parts after a failure. To continue, give the client the same file and the same session.
 
-**Console.** Within the open tab, select [[ui:startUpload]] again after [[ui:pause]]. After closing the tab, keep the upload ID. Expand [[ui:resumeTitle]]: the field [[ui:uploadId]] shows the ID while the upload runs. Later, choose the same file, enter the ID there and select [[ui:startUpload]]. The console compares the parts with your file. If the file differs, it stops and tells you. [[ui:newUpload]] clears both fields and starts a new upload.
+**Console.** Within the open tab, select [[ui:uploadContinue]] after [[ui:pause]]. To continue after closing the tab, keep the upload ID. Expand [[ui:resumeTitle]]: the field [[ui:uploadId]] shows the ID while the upload runs. Later, enter the ID there first, then choose the same file: the upload continues at once. The console compares the parts with your file. If the file differs, it stops and tells you. [[ui:newUpload]] clears the form and starts over.
 
 The field [[ui:idempotency]] is a second way back. The console fills it by itself. The same key with the same file returns the same session instead of a second one.
 
@@ -182,7 +182,7 @@ The SDK reads the content in 8 MiB ranges and verifies each one. See [TypeScript
 
 A download link lets someone fetch one file without any key: a tester, a customer, a build machine that holds no credential. The link opens only that artifact, for `GET` and `HEAD`, until it expires. It works with `curl -C -` and with ranges.
 
-In the console, open the artifact in [[ui:metadata]] and select [[ui:downloadLink]]. The console copies the link and shows it, with its expiry. The link lasts one hour. The button appears only if you may download the file.
+In the console, open the artifact and select [[ui:downloadLink]]. The console copies the link and shows it, with its expiry. The link lasts one hour. The button appears only if you may download the file.
 
 ```bash
 arkvoryctl link 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 --ttl 900

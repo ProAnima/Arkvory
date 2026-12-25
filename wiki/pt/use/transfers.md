@@ -15,12 +15,12 @@ O upload padrão em partes funciona assim. O cliente calcula o SHA-256 do arquiv
 
 ### No console {#upload-console}
 
-1. Selecione [[ui:upload]] na barra lateral ou [[ui:uploadFile]] na barra superior.
-2. Escolha o arquivo em [[ui:chooseFile]]. O console lê o arquivo inteiro uma vez para calcular sua soma de verificação ([[ui:hashing]]). Para dezenas de gigabytes, isso leva um tempo antes de enviar o primeiro byte.
-3. Selecione [[ui:startUpload]]. A barra em [[ui:transferTitle]] mostra o progresso.
-4. Quando o arquivo é publicado, seu ID aparece. Abra [[ui:catalog]] para vê-lo.
+1. Selecione [[ui:uploadFile]] em uma página de arquivos ou abra [[ui:upload]].
+2. Solte o arquivo na página ou escolha-o. O upload começa imediatamente. O console primeiro lê o arquivo inteiro para calcular sua soma de verificação ([[ui:hashing]]). Para um arquivo de dezenas de gigabytes, isso leva um tempo antes de enviar o primeiro byte. A barra mostra o progresso.
+3. O arquivo concluído aparece na lista abaixo. Selecione o nome dele para abri-lo. Um arquivo UPack é registrado automaticamente como [pacote](./packages).
+4. Para enviar outro arquivo, solte-o ou escolha-o no mesmo lugar. Você pode escolher vários arquivos de uma vez: eles são enviados um após o outro.
 
-[[ui:pause]] interrompe a transferência e mantém as partes recebidas. O navegador avisa antes de você sair da página durante um upload. O console não envia rótulos nem metadados com o arquivo. Acrescente-os depois em [[ui:metadata]]; consulte [Arquivos por caminho](./files#labels).
+[[ui:pause]] interrompe a transferência e mantém as partes recebidas. O navegador avisa antes de você sair da página durante um upload. O console não envia rótulos nem metadados com o arquivo. Acrescente-os depois na página do arquivo; consulte [Arquivos por caminho](./files#labels).
 
 ### Com arkvoryctl {#upload-cli}
 
@@ -92,7 +92,7 @@ O espaço livre no servidor deve comportar as partes e o arquivo montado por um 
 
 A sessão mantém suas partes após uma falha. Para continuar, forneça ao cliente o mesmo arquivo e a mesma sessão.
 
-**Console.** Na aba aberta, selecione [[ui:startUpload]] novamente após [[ui:pause]]. Depois de fechar a aba, guarde o ID do upload. Expanda [[ui:resumeTitle]]: [[ui:uploadId]] mostra o ID durante o upload. Depois, escolha o mesmo arquivo, informe o ID e selecione [[ui:startUpload]]. O console compara as partes com seu arquivo. Se diferirem, ele para e avisa. [[ui:newUpload]] limpa ambos os campos e inicia um novo upload.
+**Console.** Na aba aberta, selecione [[ui:uploadContinue]] após [[ui:pause]]. Depois de fechar a aba, guarde o ID do upload. Expanda [[ui:resumeTitle]]: [[ui:uploadId]] mostra o ID durante o upload. Mais tarde, informe ali primeiro o ID e depois escolha o mesmo arquivo: o upload continua imediatamente. O console compara as partes com seu arquivo. Se diferirem, ele para e avisa. [[ui:newUpload]] limpa o formulário e recomeça.
 
 O campo [[ui:idempotency]] é outra forma de retomar. O console o preenche sozinho. A mesma chave com o mesmo arquivo retorna a mesma sessão, em vez de criar outra.
 
@@ -182,7 +182,7 @@ O SDK lê em intervalos de 8 MiB e verifica cada um. Consulte [SDK TypeScript](.
 
 Um link permite baixar um arquivo sem chave: um testador, um cliente ou uma máquina de build sem credenciais. Abre somente esse artefato, para `GET` e `HEAD`, até expirar. Funciona com `curl -C -` e intervalos.
 
-No console, abra o artefato em [[ui:metadata]] e selecione [[ui:downloadLink]]. O console copia e mostra o link com sua validade. Dura uma hora. O botão aparece somente se você pode baixar o arquivo.
+No console, abra o artefato e selecione [[ui:downloadLink]]. O console copia e mostra o link com sua validade. Dura uma hora. O botão aparece somente se você pode baixar o arquivo.
 
 ```bash
 arkvoryctl link 3b0c0b8e-6a4e-4f5f-9d3b-5a6c1c9b0f11 --ttl 900

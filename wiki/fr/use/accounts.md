@@ -37,11 +37,14 @@ Seuls les administrateurs créent des utilisateurs. Un nom compte 3 à 64 lettre
 Dans la console :
 
 1. Connectez-vous en tant qu’administrateur et ouvrez [[ui:administration]].
-2. Développez [[ui:createUser]].
-3. Saisissez [[ui:accountName]] et [[ui:password]]. Cochez [[ui:administrator]] uniquement pour les personnes qui gèrent les utilisateurs.
-4. Sélectionnez [[ui:createUser]].
+2. Sélectionnez [[ui:createUser]].
+3. Saisissez [[ui:accountName]] et [[ui:password]].
+4. Choisissez l’[[ui:access]] : lecture ou écriture dans un dépôt, un groupe, ou des droits d’administrateur. Ne donnez les droits d’administrateur qu’aux personnes qui gèrent les utilisateurs.
+5. Sélectionnez [[ui:createUser]]. La personne peut travailler aussitôt.
 
-Le tableau [[ui:accountsHeading]] liste les comptes. [[ui:disableUser]] bloque un compte : ses sessions prennent fin immédiatement et ses jetons personnels cessent de fonctionner jusqu’à ce que vous sélectionniez [[ui:enableUser]]. Pour définir un nouveau mot de passe pour quelqu’un, développez [[ui:resetPassword]]. Cela met fin aux sessions du compte et révoque tous ses jetons personnels.
+L’accès aux fichiers passe toujours par les groupes. Pour un dépôt choisi dans le formulaire, la console utilise le groupe qui donne exactement cet accès, ou en crée un, par exemple `releases-read`. Un administrateur a lui aussi besoin d’un groupe pour voir les fichiers.
+
+Le tableau [[ui:accountsHeading]] liste les comptes et leurs accès. [[ui:accessManage]] ouvre la fenêtre d’un compte. [[ui:disableUser]] bloque ce compte : ses sessions prennent fin immédiatement et ses jetons personnels cessent de fonctionner jusqu’à ce que vous sélectionniez [[ui:enableUser]]. Pour définir un nouveau mot de passe pour quelqu’un, saisissez-le dans cette fenêtre et sélectionnez [[ui:resetPassword]]. Cela met fin aux sessions du compte et révoque tous ses jetons personnels.
 
 Avec l’API, une session d’administrateur ou la clé de récupération appelle ces opérations : `createUser`, `updateUser` et `listUsers`.
 
@@ -73,11 +76,11 @@ Un dépôt n’a pas d’étape de création distincte. Il existe dès qu’une 
 
 Dans la console, ouvrez [[ui:administration]] :
 
-1. Développez [[ui:createGroup]], saisissez un nom [[ui:accessGroup]] (2 à 64 lettres, chiffres, `.`, `_` ou `-`) et sélectionnez [[ui:createGroup]].
-2. Développez [[ui:manageMembers]], choisissez le groupe et le compte, puis sélectionnez [[ui:addMember]]. [[ui:removeMember]] retire le compte du groupe.
-3. Développez [[ui:manageGrants]], choisissez le groupe, saisissez le nom [[ui:repository]], choisissez le niveau [[ui:access]] et sélectionnez [[ui:saveGrant]]. [[ui:removeGrant]] retire l’accès.
+1. Sous [[ui:accessGroups]], sélectionnez [[ui:createGroup]], saisissez un nom dans [[ui:accessGroup]] (2 à 64 lettres, chiffres, `.`, `_` ou `-`) et sélectionnez [[ui:createGroup]]. La fenêtre du groupe s’ouvre.
+2. Sous [[ui:grants]], saisissez le nom du dépôt dans [[ui:repository]], choisissez le niveau dans [[ui:access]] et sélectionnez [[ui:saveGrant]]. [[ui:removeGrant]] retire l’accès.
+3. Sous [[ui:members]], activez l’interrupteur de chaque compte qui appartient au groupe. Désactivez-le pour retirer le compte du groupe.
 
-Le tableau sous les formulaires affiche les [[ui:members]] et les [[ui:grants]] de chaque groupe. Le retrait d’un membre ou d’une autorisation prend effet à la prochaine requête du compte. Les fichiers restent où ils sont.
+Le tableau [[ui:accessGroups]] affiche les membres et les accès de chaque groupe, et [[ui:accessManage]] ouvre de nouveau la fenêtre du groupe. La fenêtre d’un compte contient les mêmes interrupteurs pour ses groupes. Le retrait d’un membre ou d’un accès prend effet à la prochaine requête du compte. Les fichiers restent où ils sont.
 
 Une installation contient au plus 100 groupes, 10 000 appartenances et 10 000 autorisations au total.
 
@@ -135,9 +138,9 @@ Un miroir est une copie en lecture seule d’un autre dépôt ([Miroirs](../oper
 
 ## Mots de passe et sessions {#passwords}
 
-Connectez-vous avec [[ui:accountName]] et [[ui:password]] dans la carte [[ui:connection]]. Une session dure 12 heures. [[ui:disconnect]] y met fin.
+Connectez-vous avec [[ui:accountName]] et [[ui:password]]. Une session dure 12 heures. Votre nom, en bas de la barre latérale, ouvre un menu où [[ui:signOut]] met fin à la session.
 
-Pour changer votre propre mot de passe, utilisez [[ui:changeOwnPassword]] dans la même carte. Saisissez le [[ui:currentPassword]] et le [[ui:newPassword]]. Toutes vos sessions et tous vos jetons personnels prennent fin ; vous vous reconnectez donc et créez de nouveaux jetons. Un administrateur peut réinitialiser le mot de passe d’un autre compte sans connaître l’ancien.
+Pour changer votre propre mot de passe, sélectionnez [[ui:accountOpen]] dans le même menu et utilisez [[ui:changeOwnPassword]]. Saisissez le [[ui:currentPassword]] et le [[ui:newPassword]]. Toutes vos sessions et tous vos jetons personnels prennent fin ; vous vous reconnectez donc et créez de nouveaux jetons. Un administrateur peut réinitialiser le mot de passe d’un autre compte sans connaître l’ancien.
 
 Le serveur ralentit les tentatives :
 
@@ -160,12 +163,12 @@ Un jeton d’accès personnel est une clé pour vos propres outils : un script s
 Seule une session par mot de passe crée des jetons. Un jeton ne peut pas créer un autre jeton et n’a aucun droit d’administrateur.
 
 1. Connectez-vous avec votre mot de passe.
-2. Dans la carte [[ui:connection]], développez [[ui:personalAccessTokens]].
+2. Dans le menu de votre compte, sélectionnez [[ui:accountOpen]] et allez à [[ui:personalAccessTokens]].
 3. Saisissez un [[ui:tokenName]]. Choisissez [[ui:tokenExpiry]] : [[ui:tokenDays30]], [[ui:tokenDays90]] ou [[ui:tokenDays365]].
 4. Choisissez [[ui:tokenScope]] : [[ui:tokenScopeRead]] ou [[ui:tokenScopeReadWrite]]. Un jeton en lecture refuse toute modification avec `403 read_only_token`.
 5. Sélectionnez [[ui:generateToken]], puis [[ui:copyToken]]. Le jeton est affiché une seule fois. Il commence par `pat_`.
 
-Le tableau affiche pour chaque jeton [[ui:tokenPrefix]], [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] et [[ui:tokenStatus]] : [[ui:tokenActive]], [[ui:tokenExpired]] ou [[ui:tokenRevokedState]]. Pour arrêter un jeton, sélectionnez [[ui:revokeToken]] et confirmez avec [[ui:tokenRevokeConfirmSubmit]]. Les clients qui l’utilisent perdent l’accès immédiatement.
+Le tableau affiche pour chaque jeton son nom et ses premiers caractères, [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] et [[ui:tokenStatus]] : [[ui:tokenActive]], [[ui:tokenExpired]] ou [[ui:tokenRevokedState]]. Pour arrêter un jeton, sélectionnez [[ui:revokeToken]] et confirmez avec [[ui:tokenRevokeConfirmSubmit]]. Les clients qui l’utilisent perdent l’accès immédiatement.
 
 Un compte peut détenir 50 jetons actifs. Un administrateur peut lister et révoquer les jetons de n’importe quel compte avec `listAccountTokens` et `revokeAccountToken`.
 
@@ -193,16 +196,16 @@ Un compte de service est une identité pour un outil, pas pour une personne. Il 
 
 Vous gérez l’accès des services avec la clé de récupération, ou avec une clé d’opérateur à laquelle le propriétaire a délégué des droits. Dans la console :
 
-1. Sélectionnez [[ui:disconnect]] si vous êtes connecté. Ouvrez ensuite [[ui:keySignIn]], collez la clé de récupération dans [[ui:serviceKey]] et sélectionnez [[ui:connect]].
+1. Sélectionnez [[ui:signOut]] si vous êtes connecté. Ouvrez ensuite [[ui:keySignIn]], collez la clé de récupération dans [[ui:serviceKey]] et sélectionnez [[ui:connect]].
 2. Ouvrez [[ui:services]]. Cette section n’apparaît que pour la clé de récupération et pour les clés d’opérateur.
 
 ### Créer un compte et sa politique {#service-policy}
 
-1. Dans [[ui:services]], développez [[ui:serviceCreate]].
+1. Dans [[ui:services]], sélectionnez [[ui:serviceCreate]].
 2. Saisissez un [[ui:serviceName]] (3 à 64 lettres, chiffres, `.`, `_` ou `-`).
-3. Sous [[ui:servicePolicy]], sélectionnez [[ui:bindingAdd]] et saisissez le nom [[ui:repository]].
+3. Vérifiez le [[ui:repository]] : le formulaire propose le dépôt actuel. [[ui:bindingAdd]] en ajoute un autre.
 4. Remplissez les autorisations : [[ui:bindingRead]] et [[ui:bindingPublish]] définissent des ensembles types, [[ui:bindingNone]] les efface, et [[ui:bindingPermissions]] liste chaque action. Sélectionnez [[ui:bindingRemove]] pour retirer un dépôt.
-5. Sélectionnez [[ui:serviceCreate]].
+5. Sélectionnez [[ui:serviceCreate]]. Le nouveau compte s’ouvre avec le formulaire de sa première clé.
 
 Les deux préréglages sont :
 
@@ -217,9 +220,9 @@ Une politique compte au plus 64 dépôts et une installation au plus 1000 compte
 
 ### Émettre, enregistrer et activer une clé {#service-key-issue}
 
-1. Ouvrez le compte et ses [[ui:serviceKeys]].
-2. Développez [[ui:keyIssue]]. Saisissez un [[ui:keyName]]. Définissez l’expiration dans [[ui:keyExpiry]] ou laissez-la vide pour 90 jours. L’expiration maximale est de 365 jours.
-3. Restreignez les autorisations si la clé a besoin de moins que le compte. Sélectionnez [[ui:keyIssue]].
+1. Un nouveau compte est déjà ouvert. Pour en ouvrir un autre, sélectionnez [[ui:accessManage]] sur sa ligne.
+2. Dans le formulaire de la clé, saisissez un [[ui:keyName]]. Définissez l’expiration dans [[ui:keyExpiry]] ou laissez-la vide pour 90 jours. L’expiration maximale est de 365 jours.
+3. Restreignez les [[ui:keyRights]] si la clé a besoin de moins que le compte. Sélectionnez [[ui:keyIssue]].
 4. La fenêtre [[ui:keySecret]] affiche le secret une seule fois. Sélectionnez [[ui:keyCopy]] et conservez-le dans votre magasin de secrets de CI. Le secret commence par `arkvory_`.
 5. Cochez [[ui:keySaved]] et sélectionnez [[ui:keyActivate]].
 
@@ -324,10 +327,10 @@ Quand personne ne peut se connecter en tant qu’administrateur, utilisez la cl�
 
 1. Lisez la clé sur le serveur : `config/bootstrap-token.txt` dans le répertoire d’installation. Seul un administrateur du serveur peut le faire.
 2. Dans la console, ouvrez [[ui:keySignIn]], collez la clé dans [[ui:serviceKey]] et sélectionnez [[ui:connect]].
-3. Ouvrez [[ui:administration]]. Développez [[ui:resetPassword]], choisissez le compte, saisissez un [[ui:newPassword]] et sélectionnez [[ui:resetPassword]]. Si le compte apparaît comme désactivé, sélectionnez [[ui:enableUser]].
+3. Ouvrez [[ui:administration]]. Sélectionnez [[ui:accessManage]] sur la ligne du compte, saisissez un [[ui:newPassword]] et sélectionnez [[ui:resetPassword]]. Si le compte apparaît comme désactivé, sélectionnez [[ui:enableUser]].
 4. Connectez-vous avec le nouveau mot de passe.
 
-Vous pouvez aussi créer un nouvel administrateur avec [[ui:createUser]] et cocher [[ui:administrator]].
+Vous pouvez aussi créer un nouvel administrateur avec [[ui:createUser]] : sous [[ui:access]], choisissez les droits d’administrateur.
 
 Le formulaire [[ui:welcomeOwner]] ne fonctionne que tant que l’installation n’a aucun compte. Ensuite, utilisez la clé de récupération pour réparer les comptes, pas pour repartir de zéro.
 

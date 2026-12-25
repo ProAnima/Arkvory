@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-कंसोल में [[ui:connection]] कार्ड में [[ui:personalAccessTokens]] खोलें, [[ui:tokenName]] दर्ज करें, [[ui:tokenScope]] और [[ui:tokenExpiry]] चुनें, और [[ui:generateToken]] चुनें।
+कंसोल में अपने खाते का मेनू खोलें, [[ui:accountOpen]] चुनें, [[ui:personalAccessTokens]] के अंतर्गत [[ui:tokenName]] दर्ज करें, [[ui:tokenScope]] और [[ui:tokenExpiry]] चुनें, और [[ui:generateToken]] चुनें।
 
 | फ़ील्ड        | नियम                                                                                                  |
 | ----------- | ----------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### समूह अनुदान {#group-grants}
 
-लोगों को **समूहों** के माध्यम से रिपॉज़िटरी एक्सेस मिलता है। व्यवस्थापक किसी समूह को किसी रिपॉज़िटरी पर `read` या `write` अनुदान देता है ("Read and write" के रूप में दिखाया जाता है), और समूह में खाते जोड़ता है। कंसोल में: [[ui:administration]], फिर [[ui:manageGrants]] और [[ui:saveGrant]]। API कॉल `PUT /api/v1/access-groups/{id}/grants/{repository}` हैं, `{"access": "read"}` या `{"access": "write"}` के साथ, और `PUT /api/v1/access-groups/{id}/members/{userId}`। अधिकार हर अनुरोध पर फिर से गणना किए जाते हैं, इसलिए बदलाव तुरंत लागू होता है।
+लोगों को **समूहों** के माध्यम से रिपॉज़िटरी एक्सेस मिलता है। व्यवस्थापक किसी समूह को किसी रिपॉज़िटरी पर `read` या `write` अनुदान देता है ([[ui:write]] के रूप में दिखाया जाता है), और समूह में खाते जोड़ता है। कंसोल में: [[ui:administration]], फिर समूह की पंक्ति में [[ui:accessManage]] और [[ui:saveGrant]]। API कॉल `PUT /api/v1/access-groups/{id}/grants/{repository}` हैं, `{"access": "read"}` या `{"access": "write"}` के साथ, और `PUT /api/v1/access-groups/{id}/members/{userId}`। अधिकार हर अनुरोध पर फिर से गणना किए जाते हैं, इसलिए बदलाव तुरंत लागू होता है।
 
 `read` अनुदान ये कार्रवाइयाँ देता है: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` और `annotation.read`। `write` अनुदान इन्हें जोड़ता है: `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` और `audit.read`। कार्रवाइयाँ `artifact.delete`, `storage.read`, `storage.manage` और `diagnostics.read` समूह से नहीं आ सकतीं: केवल सेवा कुंजी के पास ही हो सकती हैं।
 

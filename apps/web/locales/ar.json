@@ -256,8 +256,8 @@
     "text": "المستودعات"
   },
   "services": {
-    "en": "Service access",
-    "text": "وصول الخدمات"
+    "en": "Service keys",
+    "text": "مفاتيح الخدمة"
   },
   "managementReload": {
     "en": "Reload",
@@ -351,6 +351,18 @@
     "en": "Access is limited to assigned accounts and actions.",
     "text": "يقتصر الوصول على الحسابات والإجراءات المعيّنة لك."
   },
+  "serviceBack": {
+    "en": "All accounts",
+    "text": "كل الحسابات"
+  },
+  "keyRights": {
+    "en": "Rights of the key",
+    "text": "صلاحيات المفتاح"
+  },
+  "keyRetryHelpLabel": {
+    "en": "If the network fails",
+    "text": "عند انقطاع الشبكة"
+  },
   "bindingAdd": {
     "en": "Add repository",
     "text": "إضافة مستودع"
@@ -360,12 +372,12 @@
     "text": "أذونات فردية"
   },
   "bindingRead": {
-    "en": "Read preset",
-    "text": "إعداد مسبق للقراءة"
+    "en": "Read",
+    "text": "قراءة"
   },
   "bindingPublish": {
-    "en": "Publish preset",
-    "text": "إعداد مسبق للنشر"
+    "en": "Read and publish",
+    "text": "قراءة ونشر"
   },
   "bindingNone": {
     "en": "Clear permissions",
@@ -380,8 +392,8 @@
     "text": "استخدم معرّفات مستودعات غير مكرّرة واختر إذنًا واحدًا على الأقل لكل مستودع."
   },
   "keyNew": {
-    "en": "New key / cancel rotation",
-    "text": "مفتاح جديد / إلغاء التدوير"
+    "en": "Cancel rotation",
+    "text": "إلغاء التدوير"
   },
   "keyIssue": {
     "en": "Issue key",
@@ -664,8 +676,8 @@
     "text": "API و CLI"
   },
   "welcomeAccess": {
-    "en": "01 · Sign in",
-    "text": "01 · سجّل الدخول"
+    "en": "Sign in",
+    "text": "سجّل الدخول"
   },
   "welcomeAccessBody": {
     "en": "Setup opens this page with a one-time code: choose the owner name and password below. On a server without a window, run arkvory owner-code as an administrator and enter the code it shows.",
@@ -700,8 +712,8 @@
     "text": "تم إنشاء المالك وتسجيل دخولك. واحتفظ بمفتاح الاسترداد بعيدًا عن الشبكة."
   },
   "welcomePublish": {
-    "en": "02 · Publish a file",
-    "text": "02 · انشر ملفًا"
+    "en": "Publish a file",
+    "text": "انشر ملفًا"
   },
   "welcomePublishBody": {
     "en": "Start with a small file in releases. Add labels and metadata; UPack builds can also carry manifests and attachments.",
@@ -712,16 +724,16 @@
     "text": "فتح عمليات الرفع"
   },
   "welcomeConnect": {
-    "en": "03 · Connect your tools",
-    "text": "03 · اربط أدواتك"
+    "en": "Connect your tools",
+    "text": "اربط أدواتك"
   },
   "welcomeConnectBody": {
     "en": "Give each integration its own service account and only the repository actions it needs. The API catalog shows the operations available to you.",
     "text": "خصّص لكل تكامل حساب خدمة مستقلًا، ولا تمنحه إلا إجراءات المستودع التي يحتاجها. ويعرض فهرس API العمليات المتاحة لك."
   },
   "welcomeOperate": {
-    "en": "04 · Prepare production",
-    "text": "04 · استعد للإنتاج"
+    "en": "Prepare production",
+    "text": "استعد للإنتاج"
   },
   "welcomeOperateBody": {
     "en": "Before remote access: configure HTTPS, backups and disk alerts. Updates are opt-in. Local storage is a single-server profile.",
@@ -815,33 +827,17 @@
     "en": "No file selected",
     "text": "لم يتم اختيار ملف"
   },
-  "navLibrary": {
-    "en": "Library",
-    "text": "المكتبة"
+  "filesSelected": {
+    "en": "Files chosen: {count}",
+    "text": "الملفات المختارة: {count}"
   },
   "navTransfers": {
     "en": "Transfers",
     "text": "النقل"
   },
-  "navResources": {
-    "en": "Resources",
-    "text": "الموارد"
-  },
   "navStart": {
     "en": "Getting started",
     "text": "البدء"
-  },
-  "keyHelpLabel": {
-    "en": "About service keys",
-    "text": "حول مفاتيح الخدمة"
-  },
-  "catalogHelpLabel": {
-    "en": "About artifacts",
-    "text": "حول المُخرَجات"
-  },
-  "packageHelpLabel": {
-    "en": "About package filters",
-    "text": "حول عوامل تصفية الحزم"
   },
   "labelHelpLabel": {
     "en": "About build labels",
@@ -851,10 +847,6 @@
     "en": "About metadata",
     "text": "حول بيانات التعريف"
   },
-  "assetHelpLabel": {
-    "en": "About file links and versions",
-    "text": "حول روابط الملفات وإصداراتها"
-  },
   "attachmentHelpLabel": {
     "en": "About build attachments",
     "text": "حول مرفقات نسخ البناء"
@@ -862,10 +854,6 @@
   "historyHelpLabel": {
     "en": "About file history",
     "text": "حول محفوظات الملفات"
-  },
-  "adminHelpLabel": {
-    "en": "About access management",
-    "text": "حول إدارة الوصول"
   },
   "cleanupTitle": {
     "en": "Physical cleanup",
@@ -939,10 +927,6 @@
     "en": "Arkvory {version} is available",
     "text": "يتوفر Arkvory {version}"
   },
-  "updateOpen": {
-    "en": "View update",
-    "text": "عرض التحديث"
-  },
   "updateCurrent": {
     "en": "Installed version",
     "text": "الإصدار المثبَّت"
@@ -976,8 +960,8 @@
     "text": "ساعة الصيانة (UTC)"
   },
   "updateSave": {
-    "en": "Save settings",
-    "text": "حفظ الإعدادات"
+    "en": "Save",
+    "text": "حفظ"
   },
   "updateHub": {
     "en": "Channel: {channel}. Versions are approved in the ProAnima Studio hub; GitHub is used only when the hub cannot be reached.",
@@ -996,8 +980,12 @@
     "text": "توقفت أداة التحديث على المضيف عن إرسال تقاريرها. تحقّق من المجدول وقفل التثبيت على الخادم."
   },
   "updateIdle": {
-    "en": "Updater is ready",
-    "text": "أداة التحديث جاهزة"
+    "en": "The latest version is installed",
+    "text": "أحدث إصدار مثبَّت"
+  },
+  "updateNotChecked": {
+    "en": "Updates have not been checked yet",
+    "text": "لم يُتحقق من التحديثات بعد"
   },
   "updateChecking": {
     "en": "Checking stable releases…",
@@ -1198,6 +1186,10 @@
   "backupWarningHelpLabel": {
     "en": "What to do",
     "text": "ما الذي يجب فعله"
+  },
+  "backupScheduleOn": {
+    "en": "Turn on",
+    "text": "تشغيل"
   },
   "backupWarningVaultNotConfigured": {
     "en": "Backup storage is not configured for the agent",
@@ -1443,10 +1435,6 @@
     "en": "Jobs run in the backup agent on the server, one at a time; closing this page does not stop them. Every backup is followed by a structure check and retention.",
     "text": "تعمل المهام في وكيل النسخ الاحتياطي على الخادم، واحدة تلو الأخرى، ولا يؤدي إغلاق هذه الصفحة إلى إيقافها. تعقب كل نسخة احتياطية فحصٌ للبنية وتطبيقٌ للاحتفاظ."
   },
-  "backupJobsHelpLabel": {
-    "en": "About jobs",
-    "text": "حول المهام"
-  },
   "backupJobsEmpty": {
     "en": "No backup jobs yet.",
     "text": "لا توجد مهام نسخ احتياطي بعد."
@@ -1555,10 +1543,6 @@
     "en": "One backup per day at the chosen local time of an explicit time zone; a nonexistent time during a clock change runs at the change. After downtime one missed run is caught up. Turning the plan on does not start a backup immediately.",
     "text": "نسخة احتياطية واحدة يوميًا في الوقت المحلي المختار ضمن منطقة زمنية محددة صراحةً؛ وإذا لم يكن ذلك الوقت موجودًا بسبب تغيير الساعة، فيجري التشغيل لحظة التغيير. بعد فترة توقف يُعوَّض تشغيل فائت واحد فقط. لا يؤدي تشغيل الخطة إلى بدء نسخة احتياطية فورًا."
   },
-  "backupPlanHelpLabel": {
-    "en": "About the plan",
-    "text": "حول الخطة"
-  },
   "backupEnabled": {
     "en": "Back up daily on schedule",
     "text": "نسخ احتياطي يومي وفق الجدول"
@@ -1642,10 +1626,6 @@
   "copyFailed": {
     "en": "The browser did not allow copying. Select the value and copy it manually.",
     "text": "لم يسمح المتصفح بالنسخ. حدّد القيمة وانسخها يدويًا."
-  },
-  "promotionTitle": {
-    "en": "Promotion",
-    "text": "الترقية"
   },
   "promotionHint": {
     "en": "Stages mark where a build is approved. Promotion publishes the build in another repository without uploading it again.",
@@ -2275,13 +2255,9 @@
     "en": "Language: {value}",
     "text": "اللغة: {value}"
   },
-  "repositoryHint": {
-    "en": "After sign-in, the first repository available to you is selected.",
-    "text": "بعد تسجيل الدخول، يُحدَّد أول مستودع متاح لك."
-  },
   "keySignIn": {
-    "en": "Connect with a service or automation key",
-    "text": "الاتصال بمفتاح خدمة أو أتمتة"
+    "en": "Sign in with a service key",
+    "text": "تسجيل الدخول بمفتاح خدمة"
   },
   "signInFailed": {
     "en": "Wrong username or password.",
@@ -2302,10 +2278,6 @@
   "idempotencyHint": {
     "en": "Prevents a retried upload from creating a second copy. It is sent as the Idempotency-Key of the request that creates the upload.",
     "text": "يمنع إعادة محاولة الرفع من إنشاء نسخة ثانية. يُرسل بوصفه Idempotency-Key في الطلب الذي ينشئ عملية الرفع."
-  },
-  "idempotencyHelpLabel": {
-    "en": "About duplicate protection",
-    "text": "حول الحماية من التكرار"
   },
   "assetPathExample": {
     "en": "releases/current.upack",
@@ -2339,18 +2311,6 @@
     "en": "{group} / {name}",
     "text": "{group} / {name}"
   },
-  "repositoryHelpLabel": {
-    "en": "About repository selection",
-    "text": "حول اختيار المستودع"
-  },
-  "metadataFilterHelpLabel": {
-    "en": "About exact metadata",
-    "text": "حول المطابقة التامة لبيانات التعريف"
-  },
-  "resumeHelpLabel": {
-    "en": "About resuming",
-    "text": "حول الاستئناف"
-  },
   "downloadHelpLabel": {
     "en": "About download recovery",
     "text": "حول استرداد التنزيلات"
@@ -2358,10 +2318,6 @@
   "updatePolicyHelpLabel": {
     "en": "About update schedule",
     "text": "حول جدول التحديثات"
-  },
-  "uploadHelpLabel": {
-    "en": "About upload ID",
-    "text": "حول معرّف الرفع"
   },
   "repositoryModelHelpLabel": {
     "en": "About repositories",
@@ -2715,10 +2671,6 @@
     "en": "Add field",
     "text": "إضافة حقل"
   },
-  "metadataFilter": {
-    "en": "Exact metadata",
-    "text": "مطابقة بيانات التعريف"
-  },
   "metadataFilterHint": {
     "en": "Key and value match exactly, including case. An empty value matches an empty field.",
     "text": "يُطابَق المفتاح والقيمة تمامًا، بما في ذلك حالة الأحرف. والقيمة الفارغة تطابق حقلًا فارغًا."
@@ -2875,37 +2827,21 @@
     "en": "No downloads yet",
     "text": "لا توجد تنزيلات بعد"
   },
-  "technicalDetails": {
-    "en": "File identifier",
-    "text": "معرّف الملف"
-  },
-  "manageMembers": {
-    "en": "Manage group members",
-    "text": "إدارة أعضاء المجموعات"
-  },
-  "manageGrants": {
-    "en": "Manage repository access",
-    "text": "إدارة الوصول إلى المستودعات"
-  },
   "accountsHeading": {
     "en": "Accounts",
     "text": "الحسابات"
-  },
-  "groupsHeading": {
-    "en": "Groups and permissions",
-    "text": "المجموعات والأذونات"
   },
   "tableRegion": {
     "en": "Results table, scroll horizontally for more columns",
     "text": "جدول النتائج، مرّر أفقيًا لرؤية المزيد من الأعمدة"
   },
   "searchEmpty": {
-    "en": "This repository has no artifacts yet.",
-    "text": "لا توجد مُخرَجات في هذا المستودع بعد."
+    "en": "This repository has no files. Upload the first one.",
+    "text": "لا توجد ملفات في هذا المستودع. ارفع أول ملف."
   },
   "searchEmptyTitle": {
-    "en": "No artifacts",
-    "text": "لا توجد مُخرَجات"
+    "en": "Nothing here yet",
+    "text": "لا يوجد شيء هنا بعد"
   },
   "downloadCleanupFailed": {
     "en": "Saved. Temporary cleanup failed; use Remove finished to retry.",
@@ -3072,24 +3008,24 @@
     "text": "التنقل في مساحة العمل"
   },
   "catalog": {
-    "en": "Artifacts",
-    "text": "المُخرَجات"
+    "en": "All files",
+    "text": "كل الملفات"
   },
   "packages": {
     "en": "Packages",
     "text": "الحزم"
   },
   "administration": {
-    "en": "Users and access",
-    "text": "المستخدمون والوصول"
+    "en": "Users and groups",
+    "text": "المستخدمون والمجموعات"
   },
   "upload": {
     "en": "Upload",
     "text": "الرفع"
   },
   "history": {
-    "en": "File history",
-    "text": "محفوظات الملفات"
+    "en": "History",
+    "text": "المحفوظات"
   },
   "metadata": {
     "en": "Artifact details",
@@ -3115,10 +3051,6 @@
     "en": "Same as system",
     "text": "مثل النظام"
   },
-  "connection": {
-    "en": "Repository connection",
-    "text": "الاتصال بالمستودع"
-  },
   "repository": {
     "en": "Repository",
     "text": "المستودع"
@@ -3132,12 +3064,8 @@
     "text": "الصق مفتاح خدمة أو أتمتة"
   },
   "connect": {
-    "en": "Connect",
-    "text": "اتصال"
-  },
-  "disconnect": {
-    "en": "Disconnect",
-    "text": "قطع الاتصال"
+    "en": "Sign in with the key",
+    "text": "تسجيل الدخول بالمفتاح"
   },
   "keyHint": {
     "en": "The key stays in this tab. It is never saved in browser storage.",
@@ -3155,10 +3083,6 @@
     "en": "Sign in",
     "text": "تسجيل الدخول"
   },
-  "adminHint": {
-    "en": "Create accounts and grant repository access through groups.",
-    "text": "أنشئ الحسابات وامنح الوصول إلى المستودعات عبر المجموعات."
-  },
   "administrator": {
     "en": "Administrator",
     "text": "مسؤول"
@@ -3174,10 +3098,6 @@
   "createGroup": {
     "en": "Create group",
     "text": "إنشاء مجموعة"
-  },
-  "addMember": {
-    "en": "Add to group",
-    "text": "إضافة إلى المجموعة"
   },
   "removeMember": {
     "en": "Remove from group",
@@ -3196,8 +3116,8 @@
     "text": "قراءة وكتابة"
   },
   "saveGrant": {
-    "en": "Save access",
-    "text": "حفظ الوصول"
+    "en": "Give access",
+    "text": "منح الوصول"
   },
   "removeGrant": {
     "en": "Remove access",
@@ -3259,10 +3179,6 @@
     "en": "Group and name are exact matches, ignoring letter case.",
     "text": "تُطابَق المجموعة والاسم تمامًا، مع تجاهل حالة الأحرف."
   },
-  "applyFilters": {
-    "en": "Apply the filters to see packages.",
-    "text": "طبّق عوامل التصفية لعرض الحزم."
-  },
   "apiAddressError": {
     "en": "The Arkvory API address is invalid. Contact the UI administrator.",
     "text": "عنوان Arkvory API غير صالح. اتصل بمسؤول الواجهة."
@@ -3295,21 +3211,65 @@
     "en": "Access updated",
     "text": "تم تحديث الوصول"
   },
-  "userCreated": {
-    "en": "User created",
-    "text": "تم إنشاء المستخدم"
+  "pageLoading": {
+    "en": "Loading…",
+    "text": "جارٍ التحميل…"
   },
-  "groupCreated": {
-    "en": "Group created",
-    "text": "تم إنشاء المجموعة"
+  "accessChoose": {
+    "en": "Choose access",
+    "text": "اختر الوصول"
+  },
+  "accessReadTo": {
+    "en": "{repository}: read only",
+    "text": "{repository}: قراءة فقط"
+  },
+  "accessWriteTo": {
+    "en": "{repository}: read and write",
+    "text": "{repository}: قراءة وكتابة"
+  },
+  "accessGroups": {
+    "en": "Groups",
+    "text": "المجموعات"
+  },
+  "accessOther": {
+    "en": "Other",
+    "text": "أخرى"
+  },
+  "accessAdministrator": {
+    "en": "Administrator: manages users and the server",
+    "text": "مسؤول: يدير المستخدمين والخادم"
+  },
+  "accessNone": {
+    "en": "No access yet",
+    "text": "لا وصول بعد"
+  },
+  "accessNobody": {
+    "en": "Nobody yet",
+    "text": "لا أحد بعد"
+  },
+  "accessManage": {
+    "en": "Manage",
+    "text": "إدارة"
+  },
+  "accessDone": {
+    "en": "Done",
+    "text": "تم"
+  },
+  "accessGroupHint": {
+    "en": "Access to files is given through groups, for administrators too. For a repository chosen here, a fitting group is used or created.",
+    "text": "يُمنح الوصول إلى الملفات عبر المجموعات، للمسؤولين أيضًا. للمستودع المختار هنا تُستخدم مجموعة مناسبة أو تُنشأ مجموعة جديدة."
+  },
+  "userCreatedNoAccess": {
+    "en": "User {name} is created, but access was not given. Open “Manage” in the row and choose a group.",
+    "text": "تم إنشاء المستخدم {name}، لكن لم يُمنح الوصول. افتح «إدارة» في صفه واختر مجموعة."
+  },
+  "userCreated": {
+    "en": "User {name} created",
+    "text": "تم إنشاء المستخدم {name}"
   },
   "signedIn": {
     "en": "Signed in as {name}",
     "text": "تم تسجيل الدخول باسم {name}"
-  },
-  "accountStatus": {
-    "en": "Status",
-    "text": "الحالة"
   },
   "enabled": {
     "en": "Active",
@@ -3346,6 +3306,10 @@
   "resetPassword": {
     "en": "Reset password",
     "text": "إعادة تعيين كلمة المرور"
+  },
+  "changePassword": {
+    "en": "Change password",
+    "text": "تغيير كلمة المرور"
   },
   "passwordChanged": {
     "en": "Password changed; active sessions revoked",
@@ -3431,10 +3395,6 @@
     "en": "Read and write",
     "text": "قراءة وكتابة"
   },
-  "tokenPrefix": {
-    "en": "Prefix",
-    "text": "البادئة"
-  },
   "tokenCreated": {
     "en": "Created",
     "text": "تاريخ الإنشاء"
@@ -3487,13 +3447,9 @@
     "en": "Copy failed. The token is selected; copy it manually.",
     "text": "فشل النسخ. الرمز محدد؛ انسخه يدويًا."
   },
-  "connected": {
-    "en": "Connected",
-    "text": "متصل"
-  },
   "disconnected": {
-    "en": "Not connected",
-    "text": "غير متصل"
+    "en": "You are signed out.",
+    "text": "تم تسجيل خروجك."
   },
   "uploadFile": {
     "en": "Upload file",
@@ -3535,41 +3491,25 @@
     "en": "{count} loaded",
     "text": "المحمَّل: {count}"
   },
-  "emptyTitle": {
-    "en": "Not connected",
-    "text": "غير متصل"
-  },
-  "emptyDescription": {
-    "en": "Sign in with your username and password, or connect with a service key.",
-    "text": "سجّل الدخول باسم المستخدم وكلمة المرور، أو اتصل بمفتاح خدمة."
-  },
   "noResultsTitle": {
-    "en": "No matching artifacts",
-    "text": "لا توجد مُخرَجات مطابقة"
+    "en": "Nothing found",
+    "text": "لا توجد نتائج"
   },
   "noResults": {
     "en": "Change your search or clear the filters.",
     "text": "غيّر عبارة البحث أو امسح عوامل التصفية."
   },
-  "catalogHint": {
-    "en": "Immutable content · Editable metadata",
-    "text": "محتوى غير قابل للتغيير · بيانات تعريف قابلة للتحرير"
-  },
   "file": {
     "en": "Choose a file",
     "text": "اختر ملفًا"
-  },
-  "chooseFile": {
-    "en": "File to upload",
-    "text": "الملف المراد رفعه"
   },
   "resumeTitle": {
     "en": "Resume an upload",
     "text": "استئناف عملية رفع"
   },
   "resumeHint": {
-    "en": "Have an upload ID? Select the same file and enter the ID below.",
-    "text": "هل لديك معرّف رفع؟ اختر الملف نفسه وأدخل المعرّف أدناه."
+    "en": "Have an upload ID? Enter it, then choose the same file: only the missing part is sent.",
+    "text": "هل لديك معرّف رفع؟ أدخله ثم اختر الملف نفسه: يُرسَل الجزء الناقص فقط."
   },
   "uploadId": {
     "en": "Upload ID",
@@ -3583,10 +3523,6 @@
     "en": "Generated automatically",
     "text": "يُنشأ تلقائيًا"
   },
-  "startUpload": {
-    "en": "Upload / resume",
-    "text": "رفع / استئناف"
-  },
   "pause": {
     "en": "Pause",
     "text": "إيقاف مؤقت"
@@ -3594,10 +3530,6 @@
   "newUpload": {
     "en": "New upload",
     "text": "عملية رفع جديدة"
-  },
-  "uploadHint": {
-    "en": "Keep your upload ID to resume after closing this tab.",
-    "text": "احتفظ بمعرّف الرفع لتتمكن من الاستئناف بعد إغلاق علامة التبويب هذه."
   },
   "transferTitle": {
     "en": "Transfer status",
@@ -3615,10 +3547,6 @@
     "en": "Uploading · {percent}%",
     "text": "جارٍ الرفع · {percent}%"
   },
-  "published": {
-    "en": "File published · {id}",
-    "text": "تم نشر الملف · {id}"
-  },
   "paused": {
     "en": "Transfer paused. You can resume it with the same file.",
     "text": "النقل متوقف مؤقتًا. يمكنك استئنافه بالملف نفسه."
@@ -3632,8 +3560,8 @@
     "text": "افتح ملفًا من الفهرس أو المحفوظات."
   },
   "backCatalog": {
-    "en": "Back to artifacts",
-    "text": "العودة إلى المُخرَجات"
+    "en": "Back to files",
+    "text": "العودة إلى الملفات"
   },
   "selected": {
     "en": "Artifact ID",
@@ -3842,10 +3770,6 @@
   "cancelled": {
     "en": "Operation cancelled.",
     "text": "أُلغيت العملية."
-  },
-  "publishedRefresh": {
-    "en": "File published, but the catalog could not refresh. Open Artifacts to refresh it.",
-    "text": "تم نشر الملف، لكن تعذّر تحديث الفهرس. افتح «المُخرَجات» لتحديثه."
   },
   "skip": {
     "en": "Skip to content",
@@ -5160,8 +5084,8 @@
     "text": "إظهار الجولات الإرشادية"
   },
   "settingsToursHint": {
-    "en": "Each key screen shows its tour once; Take the tour in the top bar opens it at any time.",
-    "text": "تعرض كل شاشة رئيسية جولتها مرة واحدة؛ ويفتحها «ابدأ الجولة» في الشريط العلوي في أي وقت."
+    "en": "Each key screen shows its tour once; Take the tour in the account menu opens it at any time.",
+    "text": "تعرض كل شاشة رئيسية جولتها مرة واحدة؛ ويفتحها «ابدأ الجولة» في قائمة الحساب في أي وقت."
   },
   "settingsToursSeen": {
     "en": "Finished tours",
@@ -5224,12 +5148,12 @@
     "text": "إظهار الجولات مجددًا"
   },
   "tourConsoleLibrary": {
-    "en": "Library",
-    "text": "المكتبة"
+    "en": "Files",
+    "text": "الملفات"
   },
   "tourConsoleLibraryText": {
-    "en": "Artifacts, UPack packages, file history and the details of the artifact you opened.",
-    "text": "المُخرَجات وحزم UPack ومحفوظات الملفات وتفاصيل المُخرَج الذي فتحته."
+    "en": "Files and packages of the chosen repository, and the history of their versions.",
+    "text": "ملفات المستودع المختار وحزمه، ومحفوظات إصداراتها."
   },
   "tourConsoleTransfers": {
     "en": "Transfers",
@@ -5240,36 +5164,20 @@
     "text": "عمليات الرفع التي تُستأنف بعد انقطاع الاتصال، وقائمة انتظار تنزيلاتك."
   },
   "tourConsoleResources": {
-    "en": "Resources",
-    "text": "الموارد"
+    "en": "Access",
+    "text": "الوصول"
   },
   "tourConsoleResourcesText": {
-    "en": "Access, repositories, mirrors, sites, updates, modules and backups, for those with the rights.",
-    "text": "الوصول والمستودعات والمرايا والمواقع والتحديثات والوحدات والنسخ الاحتياطية، لمن يملك الصلاحيات."
+    "en": "Users, groups and service keys. Below it are the server and its sites, for those with the rights.",
+    "text": "المستخدمون والمجموعات ومفاتيح الخدمة. وتحتها الخادم ومواقعه لمن لديهم الصلاحيات."
   },
   "tourConsoleConnection": {
-    "en": "Repository connection",
-    "text": "الاتصال بالمستودع"
+    "en": "Repository",
+    "text": "المستودع"
   },
   "tourConsoleConnectionText": {
-    "en": "The repository the screens work with and the state of the connection to the server.",
-    "text": "المستودع الذي تعمل معه الشاشات وحالة الاتصال بالخادم."
-  },
-  "tourConsoleFeedback": {
-    "en": "Feedback",
-    "text": "الملاحظات"
-  },
-  "tourConsoleFeedbackText": {
-    "en": "Tell ProAnima Studio about a problem or an idea. Only what the form shows is sent.",
-    "text": "أخبر ProAnima Studio عن مشكلة أو فكرة. لا يُرسل إلا ما يعرضه النموذج."
-  },
-  "tourConsoleLanguage": {
-    "en": "Language",
-    "text": "اللغة"
-  },
-  "tourConsoleLanguageText": {
-    "en": "The language of the console. Beside it, the light or dark theme; both follow the system at first.",
-    "text": "لغة وحدة التحكم. وبجانبها السمة الفاتحة أو الداكنة؛ وكلتاهما تتبعان النظام في البداية."
+    "en": "The repository whose files are on the screen. Choose another one here.",
+    "text": "المستودع الذي تظهر ملفاته على الشاشة. اختر غيره من هنا."
   },
   "tourConsoleSettings": {
     "en": "Settings",
@@ -5278,14 +5186,6 @@
   "tourConsoleSettingsText": {
     "en": "Language, theme, tours, licence, privacy and About. Ctrl+, opens them from any screen.",
     "text": "اللغة والسمة والجولات والترخيص والخصوصية وحول. يفتحها Ctrl+, من أي شاشة."
-  },
-  "tourConsoleAgain": {
-    "en": "Tour of a screen",
-    "text": "جولة الشاشة"
-  },
-  "tourConsoleAgainText": {
-    "en": "This button shows the tour of the screen you are on. Tours can be turned off in Settings.",
-    "text": "يعرض هذا الزر جولة الشاشة التي أنت فيها. ويمكن إيقاف الجولات من الإعدادات."
   },
   "tourCatalogSearch": {
     "en": "Search",
@@ -5296,36 +5196,28 @@
     "text": "اسم ملف أو قيمة من بيانات التعريف يعثر على المُخرَجات التي تحتوي عليها."
   },
   "tourCatalogLabel": {
-    "en": "Label",
-    "text": "التسمية"
+    "en": "Filters",
+    "text": "عوامل التصفية"
   },
   "tourCatalogLabelText": {
-    "en": "Keeps only the artifacts with the chosen label, such as release.",
-    "text": "يُبقي فقط المُخرَجات ذات التسمية المختارة، مثل release."
-  },
-  "tourCatalogExact": {
-    "en": "Exact metadata",
-    "text": "مطابقة بيانات التعريف"
-  },
-  "tourCatalogExactText": {
-    "en": "Search by a key and its value when the whole value must match.",
-    "text": "ابحث بمفتاح وقيمته عندما يجب أن تتطابق القيمة كاملة."
+    "en": "Keeps only files with a label, such as release, or with an exact metadata value.",
+    "text": "يُبقي فقط الملفات التي تحمل تسمية مثل release أو قيمة بيانات وصفية مطابقة تمامًا."
   },
   "tourCatalogList": {
-    "en": "Artifacts",
-    "text": "المُخرَجات"
+    "en": "All files",
+    "text": "كل الملفات"
   },
   "tourCatalogListText": {
     "en": "Name, size, date and labels of each artifact. Select a name to open its details.",
     "text": "اسم كل مُخرَج وحجمه وتاريخه وتسمياته. اختر اسمًا لفتح تفاصيله."
   },
   "tourCatalogActions": {
-    "en": "Open and download",
-    "text": "الفتح والتنزيل"
+    "en": "Download",
+    "text": "التنزيل"
   },
   "tourCatalogActionsText": {
-    "en": "A link to the artifact, and a download through your queue on the Downloads screen.",
-    "text": "رابط إلى المُخرَج، وتنزيل عبر قائمة الانتظار في شاشة التنزيلات."
+    "en": "Puts the file into your download queue on the Downloads page.",
+    "text": "يضع الملف في قائمة انتظارك في صفحة «التنزيلات»."
   },
   "tourCatalogCount": {
     "en": "How many are shown",
@@ -5344,12 +5236,12 @@
     "text": "الطريق المختصر للرفع إلى مستودع الاتصال."
   },
   "tourPackagesGroup": {
-    "en": "Group",
-    "text": "المجموعة"
+    "en": "Filters and order",
+    "text": "التصفية والترتيب"
   },
   "tourPackagesGroupText": {
-    "en": "Shows the UPack packages of one group.",
-    "text": "يعرض حزم UPack لمجموعة واحدة."
+    "en": "One group, the sorting and the grouping of the list. They apply as you choose.",
+    "text": "مجموعة واحدة، وفرز القائمة وتجميعها. تُطبَّق فور الاختيار."
   },
   "tourPackagesName": {
     "en": "Package name",
@@ -5358,22 +5250,6 @@
   "tourPackagesNameText": {
     "en": "Finds a package by its name.",
     "text": "يعثر على حزمة باسمها."
-  },
-  "tourPackagesSort": {
-    "en": "Order",
-    "text": "الترتيب"
-  },
-  "tourPackagesSortText": {
-    "en": "Sorts by group, name or version, in either direction.",
-    "text": "يرتّب حسب المجموعة أو الاسم أو الإصدار، في أي اتجاه."
-  },
-  "tourPackagesGroupBy": {
-    "en": "Grouping",
-    "text": "التجميع"
-  },
-  "tourPackagesGroupByText": {
-    "en": "Groups the list by package group or by package name.",
-    "text": "يجمّع القائمة حسب مجموعة الحزمة أو اسمها."
   },
   "tourPackagesList": {
     "en": "Packages",
@@ -5460,16 +5336,16 @@
     "text": "الملف"
   },
   "tourUploadFileText": {
-    "en": "Choose or drop a file of any size. It is sent in parts, never read whole into memory.",
-    "text": "اختر ملفًا بأي حجم أو أفلته هنا. يُرسل على أجزاء ولا يُقرأ كاملًا في الذاكرة أبدًا."
+    "en": "Drop a file or choose it: the upload starts at once.",
+    "text": "أفلت ملفًا أو اختره: يبدأ الرفع فورًا."
   },
   "tourUploadRepository": {
     "en": "Repository",
     "text": "المستودع"
   },
   "tourUploadRepositoryText": {
-    "en": "The file goes to the repository chosen in the connection.",
-    "text": "يذهب الملف إلى المستودع المختار في الاتصال."
+    "en": "The file goes into the repository chosen here.",
+    "text": "يذهب الملف إلى المستودع المختار هنا."
   },
   "tourUploadResume": {
     "en": "Resume an upload",
@@ -5479,37 +5355,29 @@
     "en": "With its upload ID and the same file, an interrupted upload goes on where it stopped.",
     "text": "بمعرّف الرفع والملف نفسه تتابع عملية الرفع المقطوعة من حيث توقفت."
   },
-  "tourUploadStart": {
-    "en": "Upload",
-    "text": "الرفع"
-  },
-  "tourUploadStartText": {
-    "en": "Starts or resumes the transfer. The file is published once it is complete.",
-    "text": "يبدأ النقل أو يستأنفه. ويُنشر الملف عند اكتماله."
-  },
   "tourUploadPause": {
     "en": "Pause",
     "text": "إيقاف مؤقت"
   },
   "tourUploadPauseText": {
-    "en": "Stops the transfer; Upload continues it.",
-    "text": "يوقف النقل؛ ويتابعه زر الرفع."
+    "en": "While a file uploads, Pause stops it and Continue resumes it.",
+    "text": "أثناء الرفع يوقفه زر «إيقاف مؤقت» ويستأنفه زر «متابعة»."
   },
   "tourUploadNew": {
     "en": "New upload",
     "text": "عملية رفع جديدة"
   },
   "tourUploadNewText": {
-    "en": "Clears the form for the next file.",
-    "text": "يفرّغ النموذج للملف التالي."
+    "en": "After a file, New upload clears the page for the next one.",
+    "text": "بعد الملف يفرّغ زر «عملية رفع جديدة» الصفحة للملف التالي."
   },
   "tourUploadState": {
     "en": "Transfer status",
     "text": "حالة النقل"
   },
   "tourUploadStateText": {
-    "en": "Progress and the upload ID you need to resume after closing the tab.",
-    "text": "التقدّم ومعرّف الرفع الذي تحتاجه للاستئناف بعد إغلاق علامة التبويب."
+    "en": "The progress appears here while a file uploads, with the upload ID you need to resume after closing the tab.",
+    "text": "أثناء الرفع يظهر هنا التقدّم ومعرّف الرفع الذي تحتاجه للاستئناف بعد إغلاق علامة التبويب."
   },
   "tourDownloadsQueue": {
     "en": "Queue",
@@ -5564,32 +5432,40 @@
     "text": "من أين تبدأ"
   },
   "tourDownloadsStartText": {
-    "en": "A download starts from Download next to a file in Artifacts.",
-    "text": "يبدأ التنزيل من زر تنزيل بجانب الملف في المُخرَجات."
+    "en": "A download starts from Download next to a file in Files.",
+    "text": "يبدأ التنزيل من زر «تنزيل» بجانب الملف في قسم «الملفات»."
   },
   "tourAdminCreate": {
     "en": "New user",
     "text": "مستخدم جديد"
   },
   "tourAdminCreateText": {
-    "en": "Creates an account with a password; an administrator can be made here too.",
-    "text": "ينشئ حسابًا بكلمة مرور؛ ويمكن هنا أيضًا جعل المستخدم مسؤولًا."
+    "en": "Name, password and access in one window. An administrator can be made here too.",
+    "text": "الاسم وكلمة المرور والوصول في نافذة واحدة. ويمكن إنشاء مسؤول هنا أيضًا."
   },
   "tourAdminUsers": {
     "en": "Users",
     "text": "المستخدمون"
   },
   "tourAdminUsersText": {
-    "en": "Every account of the console and what it may do.",
-    "text": "كل حسابات وحدة التحكم وما يُسمح لها به."
+    "en": "Everyone with an account and what they reach. “Manage” opens the groups, a new password and turning the account off.",
+    "text": "كل الحسابات وما تصل إليه. يفتح «إدارة» المجموعات وكلمة مرور جديدة وتعطيل الحساب."
   },
-  "tourAdminReset": {
-    "en": "Reset a password",
-    "text": "إعادة تعيين كلمة المرور"
+  "tourAdminPerson": {
+    "en": "One person",
+    "text": "شخص واحد"
   },
-  "tourAdminResetText": {
-    "en": "Gives a user a new password when the old one is lost.",
-    "text": "يمنح المستخدم كلمة مرور جديدة عند فقدان القديمة."
+  "tourAdminPersonText": {
+    "en": "Groups, a new password and turning the account off are together in one window.",
+    "text": "المجموعات وكلمة مرور جديدة وتعطيل الحساب كلها في نافذة واحدة."
+  },
+  "tourAdminGroupOpen": {
+    "en": "One group",
+    "text": "مجموعة واحدة"
+  },
+  "tourAdminGroupOpenText": {
+    "en": "Choose the repositories it opens and the people in it.",
+    "text": "اختر المستودعات التي تفتحها والأشخاص المنتمين إليها."
   },
   "tourAdminGroup": {
     "en": "New group",
@@ -5598,22 +5474,6 @@
   "tourAdminGroupText": {
     "en": "Groups carry access, so rights are given once for many people.",
     "text": "تحمل المجموعات الوصول، فتُمنح الصلاحيات مرة واحدة لعدد من الأشخاص."
-  },
-  "tourAdminMembers": {
-    "en": "Members",
-    "text": "الأعضاء"
-  },
-  "tourAdminMembersText": {
-    "en": "Adds people to a group and removes them.",
-    "text": "يضيف الأشخاص إلى مجموعة ويزيلهم منها."
-  },
-  "tourAdminGrants": {
-    "en": "Access",
-    "text": "الوصول"
-  },
-  "tourAdminGrantsText": {
-    "en": "Gives a group read or write access to a repository.",
-    "text": "يمنح مجموعة وصولًا للقراءة أو للكتابة إلى مستودع."
   },
   "tourAdminGroups": {
     "en": "Groups",
@@ -5898,5 +5758,145 @@
   "backupRetentionChanged": {
     "en": "Retention changed. Review the list again before confirming.",
     "text": "تغيّرت شروط الاحتفاظ. راجع القائمة مرة أخرى قبل التأكيد."
+  },
+  "sectionFiles": {
+    "en": "Files",
+    "text": "الملفات"
+  },
+  "sectionServer": {
+    "en": "Server",
+    "text": "الخادم"
+  },
+  "sectionHelp": {
+    "en": "Help",
+    "text": "المساعدة"
+  },
+  "sectionTabs": {
+    "en": "Pages of the section",
+    "text": "صفحات القسم"
+  },
+  "sectionNotice": {
+    "en": "Needs attention",
+    "text": "يحتاج إلى انتباه"
+  },
+  "paletteOpen": {
+    "en": "Quick search",
+    "text": "بحث سريع"
+  },
+  "paletteShortcut": {
+    "en": "Ctrl K",
+    "text": "Ctrl K"
+  },
+  "paletteShortcutMac": {
+    "en": "⌘ K",
+    "text": "⌘ K"
+  },
+  "palettePlaceholder": {
+    "en": "Page, action or file name",
+    "text": "صفحة أو إجراء أو اسم ملف"
+  },
+  "paletteEmpty": {
+    "en": "Nothing found. Try another word.",
+    "text": "لا توجد نتائج. جرّب كلمة أخرى."
+  },
+  "account": {
+    "en": "Account",
+    "text": "الحساب"
+  },
+  "accountOpen": {
+    "en": "Account and tokens",
+    "text": "الحساب والرموز"
+  },
+  "accountMember": {
+    "en": "User",
+    "text": "مستخدم"
+  },
+  "accountToken": {
+    "en": "Personal token",
+    "text": "رمز شخصي"
+  },
+  "accountKeyNote": {
+    "en": "You signed in with a key. To change a password or create tokens, sign in with a name and password.",
+    "text": "سجّلت الدخول بمفتاح. لتغيير كلمة مرور أو إنشاء رموز، سجّل الدخول بالاسم وكلمة المرور."
+  },
+  "settingsConsole": {
+    "en": "Console settings",
+    "text": "إعدادات وحدة التحكم"
+  },
+  "signInTitle": {
+    "en": "Sign in to Arkvory",
+    "text": "تسجيل الدخول إلى Arkvory"
+  },
+  "signInChecking": {
+    "en": "Checking",
+    "text": "جارٍ التحقق"
+  },
+  "signOut": {
+    "en": "Sign out",
+    "text": "تسجيل الخروج"
+  },
+  "passwordShow": {
+    "en": "Show the password",
+    "text": "إظهار كلمة المرور"
+  },
+  "capsLock": {
+    "en": "Caps Lock is on",
+    "text": "مفتاح Caps Lock مفعّل"
+  },
+  "filters": {
+    "en": "Filters",
+    "text": "عوامل التصفية"
+  },
+  "packageNameExact": {
+    "en": "Exact package name",
+    "text": "اسم الحزمة بالضبط"
+  },
+  "uploadDrop": {
+    "en": "Drop files here or choose them",
+    "text": "أفلت الملفات هنا أو اخترها"
+  },
+  "uploadDropHint": {
+    "en": "The upload starts at once. A UPack file joins the packages by itself.",
+    "text": "يبدأ الرفع فورًا. ينضم ملف UPack إلى الحزم تلقائيًا."
+  },
+  "uploadsLeft": {
+    "en": "Files left after this one: {count}",
+    "text": "الملفات المتبقية بعد هذا الملف: {count}"
+  },
+  "uploadContinue": {
+    "en": "Continue",
+    "text": "متابعة"
+  },
+  "uploadResults": {
+    "en": "Uploaded files",
+    "text": "الملفات المرفوعة"
+  },
+  "uploadedFile": {
+    "en": "Uploaded",
+    "text": "تم الرفع"
+  },
+  "uploadedPackage": {
+    "en": "Uploaded as package {name} {version}",
+    "text": "تم الرفع كحزمة {name} {version}"
+  },
+  "uploadedNotPackage": {
+    "en": "Uploaded, but not added to the packages.",
+    "text": "تم الرفع، لكنه لم يُضف إلى الحزم."
+  },
+  "uploadedPlain": {
+    "en": "Uploaded as a file: it is not a valid UPack package.",
+    "text": "تم الرفع كملف: ليس حزمة UPack صالحة."
+  },
+  "tokensFor": {
+    "en": "For CI, the command line and other programs that work on your behalf.",
+    "text": "لأنظمة CI وسطر الأوامر والبرامج الأخرى التي تعمل نيابةً عنك."
+  },
+  "tourConsoleSearchText": {
+    "en": "Ctrl+K finds a page, an action or a file from any screen.",
+    "text": "يعثر Ctrl+K على صفحة أو إجراء أو ملف من أي شاشة."
+  },
+  "tourConsoleAccountText": {
+    "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
+    "text": "كلمة المرور والرموز، والمظهر واللغة، والملاحظات، وجولة الشاشة، وتسجيل الخروج."
   }
 }

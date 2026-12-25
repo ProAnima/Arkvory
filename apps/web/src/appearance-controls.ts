@@ -17,7 +17,7 @@ export function initializeAppearanceControls() {
     );
     const nativeHelp = typeof HTMLElement.prototype.showPopover !== 'function';
     theme.title = nativeHelp ? (theme.getAttribute('aria-label') ?? t('theme')) : '';
-    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-nav]'))
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-section]'))
       button.title = nativeHelp ? button.textContent.trim() : '';
   };
   theme.addEventListener('change', update);

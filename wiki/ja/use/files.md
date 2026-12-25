@@ -45,8 +45,8 @@ curl -T ./GameSetup.exe -H "Authorization: Bearer $ARKVORY_KEY" \
 ### コンソールでの保存 {#put-console}
 
 1. [[ui:upload]] でファイルをアップロードします。[アップロードとダウンロード](./transfers)を参照してください。
-2. [[ui:catalog]] で [[ui:open]] を使ってアーティファクトを開きます。
-3. [[ui:assetTitle]] で [[ui:assetPath]] を入力します。例は `releases/current.upack` です。
+2. そこでアップロードしたファイルの名前を選択して、ファイルのページを開きます。後から [[ui:catalog]] で選択することもできます。
+3. [[ui:settingsAdvanced]] を開きます。[[ui:assetTitle]] で [[ui:assetPath]] を入力します。例は `releases/current.upack` です。
 4. [[ui:currentRevision]] を入力します。新しいパスには `0`、既存のパスには [[ui:history]] に表示される現在のリビジョンを指定します。
 5. [[ui:assign]] を選択します。
 
@@ -82,7 +82,7 @@ const page = await releases.assets.list({ prefix: 'builds/game/', limit: 100 });
 
 ## リビジョンと履歴 {#history}
 
-コンソールで [[ui:history]] を開き、[[ui:assetPath]] にパスを入力して [[ui:historyLoad]] を選択します。表には [[ui:revision]]、時刻（[[ui:date]]）、作成者（[[ui:actor]]）、復元されたリビジョンの場合は復元元（[[ui:source]]）が表示されます。新しいものが先頭です。[[ui:historyMore]] は古いものを 50 件ずつ読み込みます。行の [[ui:open]] は、そのリビジョンのアーティファクトを開き、そこから当時の内容をダウンロードできます。
+コンソールで [[ui:history]] を開き、[[ui:assetPath]] で候補からパスを選ぶか直接入力して、[[ui:historyLoad]] を選択します。表には [[ui:revision]]、時刻（[[ui:date]]）、作成者（[[ui:actor]]）、復元されたリビジョンの場合は復元元（[[ui:source]]）が表示されます。新しいものが先頭です。[[ui:historyMore]] は古いものを 50 件ずつ読み込みます。行の [[ui:open]] は、そのリビジョンのアーティファクトを開き、そこから当時の内容をダウンロードできます。
 
 API の `getAssetHistory`（`…/asset/history?path=&before=`）は新しい順のページを返します。`before` は前のページの最後のリビジョンです。`getAssetRevision`（`…/asset/revision?path=&revision=`）は 1 つのリビジョンを返します。作成者と時刻の記録を始める前に書き込まれたリビジョンでは、これらの値は空です。読み取りには `asset.read` が必要です。
 
@@ -116,7 +116,7 @@ await releases.assets.restore('builds/game/1.4/GameSetup.exe', 3, 5);
 
 ラベルは自由なテキストです。アクセスを付与せず、ファイルを移動しません。コンソールは [[ui:labelPresets]]（`nightly`、`test`、`staging`、`release`）を候補として表示しますが、任意のラベルを使え、`relase` も修正されません。デプロイが依拠する承認にはステージを使ってください（[ステージとプロモーション](./promotion)）。
 
-**コンソール。** [[ui:metadata]] でアーティファクトを開きます。[[ui:labels]] と [[ui:collections]] はカンマ区切りで入力します。[[ui:metadataFields]] のフィールドには [[ui:metadataAdd]] を使い、[[ui:metadataKey]] と [[ui:metadataValue]] を指定します。[[ui:metadataJson]] では同じデータを JSON として編集できます。[[ui:save]] を選択します。
+**コンソール。** アーティファクトを開きます。[[ui:labels]] と [[ui:collections]] はカンマ区切りで入力します。[[ui:metadataFields]] のフィールドには [[ui:metadataAdd]] を使い、[[ui:metadataKey]] と [[ui:metadataValue]] を指定します。[[ui:metadataJson]] では同じデータを JSON として編集できます。[[ui:save]] を選択します。
 
 **arkvoryctl。** アップロード時に `--label test` はラベルを 1 つ追加し、`--file metadata.json` は `labels` と `metadata` を指定します。
 
@@ -144,7 +144,7 @@ await releases.annotations.update(id, current.revision, {
 
 読み取りには `annotation.read`、書き込みには `annotation.write` と `artifact.read` が必要です。
 
-**検索。** [[ui:catalog]] の [[ui:search]] にテキストを入力します。大文字と小文字を区別せずに、ファイル名とメタデータの値を検索します。[[ui:labelFilter]] は 1 つのラベルで絞り込みます。[[ui:metadataFilter]] は、大文字と小文字を含めてキーと値の両方が完全一致するものを探します。`arkvoryctl` では次を実行します。
+**検索。** [[ui:catalog]] の検索欄にテキストを入力します。大文字と小文字を区別せずに、ファイル名とメタデータの値を検索します。[[ui:filters]] を開くと、さらに条件を指定できます。[[ui:labelFilter]] は 1 つのラベルで絞り込みます。[[ui:metadataKey]] と [[ui:metadataValue]] は、大文字と小文字を含めて完全一致するものを探します。`arkvoryctl` では次を実行します。
 
 ```bash
 arkvoryctl search --query game --label release

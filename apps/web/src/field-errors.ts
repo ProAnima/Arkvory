@@ -60,7 +60,8 @@ function markField(input: Control, problem: string, rule?: MessageKey) {
     note = document.createElement('span');
     note.id = errorId(input);
     note.className = 'field-error';
-    input.after(note);
+    // A password shares its frame with the button that shows it; the message goes under both.
+    (input.closest('.password-field') ?? input).after(note);
   }
   note.hidden = false;
   const known = problemKeys[problem] ?? 'fieldInvalid';

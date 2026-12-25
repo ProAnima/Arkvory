@@ -181,7 +181,8 @@ export function errorReference(error: unknown): {
   readonly requestId?: string;
   readonly retryAfterSeconds?: number;
 } {
-  if (!(error instanceof ArkvoryHttpError)) return {};
+  // A mistyped password needs another try, not a number to quote.
+  if (!(error instanceof ArkvoryHttpError) || error.reason === 'invalid_credentials') return {};
   const seconds = error.retryAfterSeconds;
   return {
     ...(error.requestId ? { requestId: error.requestId } : {}),

@@ -38,7 +38,7 @@ ID, 패키지(버전, 범위, 스테이지), 파일 경로로 하는 다운로�
 미러에는 원본 리포지토리를 읽기만 할 수 있는 키가 필요합니다. 쓰기 키는 필요하지 않습니다.
 
 1. 원본에서 복구 키 또는 운영자 키로 연결하고 [[ui:services]] 섹션을 여세요.
-2. [[ui:serviceCreate]] 버튼을 선택하고, [[ui:servicePolicy]] 항목에서 리포지토리를 추가하세요. [[ui:bindingRead]] 버튼을 선택하면 미러에 필요한 권한이 채워집니다. 여기에는 `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read`, `package.read`가 포함됩니다.
+2. [[ui:serviceCreate]] 버튼을 선택하고 리포지토리를 입력하세요. [[ui:bindingRead]] 버튼을 선택하면 미러에 필요한 권한이 채워집니다. 여기에는 `artifact.list`, `artifact.read`, `content.read`, `annotation.read`, `asset.read`, `package.read`가 포함됩니다.
 3. [[ui:keyIssue]] 버튼을 선택하고, 시크릿을 복사한 뒤 [[ui:keySaved]] 확인란을 선택하고 [[ui:keyActivate]] 버튼을 선택하세요. 활성화하지 않은 키는 15분 후에 만료됩니다.
 4. 시크릿을 미러 서버의 파일에 저장하세요. 파일에는 키만 한 줄로 들어가며, 출력 가능한 문자 16~4000자여야 합니다. root 또는 Administrators 그룹만 읽을 수 있어야 합니다.
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 원본이 키를 거부하면 명령은 아무것도 바꾸기 전에 멈추고 이유를 알려 줍니다. 키가 허용되지 않음(401), 키에 리포지토리 읽기 권한이 없음(403), 또는 원본에 리포지토리가 없음(404)입니다. 이미 한 원본을 미러링하는 리포지토리에 다른 원본을 지정하면 `NAME mirrors another source; detach it first` 메시지와 함께 거부됩니다.
 
-미러 설치 환경에서 사람과 도구가 리포지토리에 접근할 수 있게 하세요. 권한 부여나 서비스 정책에 이름이 지정되는 즉시 리포지토리가 존재합니다. 사람에게는 [[ui:administration]] 섹션의 [[ui:manageGrants]] 항목을, 도구에는 서비스 정책을 사용하세요. 원본의 권한은 이어지지 않습니다.
+미러 설치 환경에서 사람과 도구가 리포지토리에 접근할 수 있게 하세요. 권한 부여나 서비스 정책에 이름이 지정되는 즉시 리포지토리가 존재합니다. 사람에게는 [[ui:administration]] 섹션에서 그룹의 행에 있는 [[ui:accessManage]] 버튼을, 도구에는 서비스 정책을 사용하세요. 원본의 권한은 이어지지 않습니다.
 
 ### 자체 인증 기관을 사용하는 HTTPS {#ca-file}
 

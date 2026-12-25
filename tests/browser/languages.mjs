@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { LANGUAGES, preferredLanguage } from '../../apps/web/dist/languages.js';
 import { chooseLanguage } from './language.mjs';
+import { openAccountMenu } from './shell.mjs';
 
 // Each language's own script: a fetched dictionary really replaced the English on the screen.
 const SCRIPT = {
@@ -21,6 +22,23 @@ const VIEWS = [
   'help',
   'settings',
 ];
+
+/** On a phone the tabs scroll sideways, but the chosen one is whole on the screen. */
+const tabInView = (page) =>
+  page.evaluate(() => {
+    const tab = document.querySelector('[data-nav][aria-current=page]');
+    if (!tab?.checkVisibility()) return true;
+    const [box, bar] = [tab, tab.closest('nav')].map((node) => node.getBoundingClientRect());
+    return box.left >= bar.left - 1 && box.right <= bar.right + 1;
+  });
+
+/** A table that turns its rows into blocks needs no scrolling sideways at any width. */
+const stacksFit = (page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('.table-stack')].every(
+      (table) => !table.checkVisibility() || table.scrollWidth <= table.clientWidth + 1,
+    ),
+  );
 
 /**
  * Every language the console fetches (English and Russian are checked with every width and
@@ -50,6 +68,8 @@ export async function exerciseLanguages(page, go) {
         if (overflow > 0)
           await page.screenshot({ path: `test-results/console-${code}-${view}-${width}.png` });
         assert.ok(overflow <= 0, `${code}/${view}/${width}: ${String(overflow)}px wider`);
+        assert.equal(await tabInView(page), true, `${code}/${view}/${width}: the tab is cut`);
+        assert.equal(await stacksFit(page), true, `${code}/${view}/${width}: a table scrolls`);
         const blank = await page.evaluate(() =>
           [...document.querySelectorAll('main [data-i18n]')]
             .filter((node) => node.checkVisibility() && node.textContent.trim() === '')
@@ -81,6 +101,8 @@ export async function exerciseLanguages(page, go) {
 export async function exerciseLanguageMenu(page) {
   const button = page.locator('#language');
   const list = page.locator('#language-list');
+  // Signed in, the languages are in the menu of the account, which stays open around the list.
+  await openAccountMenu(page);
   const loaded = (selector) =>
     page
       .locator(selector)

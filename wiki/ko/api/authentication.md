@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-콘솔에서 [[ui:personalAccessTokens]]를 열고, [[ui:connection]] 카드에서 [[ui:tokenName]]을 입력한 뒤 [[ui:tokenScope]]와 [[ui:tokenExpiry]]를 선택하고 [[ui:generateToken]]을 선택합니다.
+콘솔에서 계정 메뉴를 열고 [[ui:accountOpen]]을 선택합니다. [[ui:personalAccessTokens]]에서 [[ui:tokenName]]을 입력한 뒤 [[ui:tokenScope]]와 [[ui:tokenExpiry]]을 선택하고 [[ui:generateToken]]을 선택합니다.
 
 | 필드        | 규칙                                                                                                              |
 | ----------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ rm reset.json
 
 ### 그룹 권한 {#group-grants}
 
-사용자는 **그룹**을 통해 리포지토리 액세스를 얻습니다. 관리자가 그룹에 리포지토리의 `read` 또는 `write`("읽기 및 쓰기"로 표시)를 부여하고 그룹에 계정을 추가합니다. 콘솔에서: [[ui:administration]], 그다음 [[ui:manageGrants]]와 [[ui:saveGrant]]. API 호출은 `{"access": "read"}` 또는 `{"access": "write"}`와 함께 `PUT /api/v1/access-groups/{id}/grants/{repository}`, 그리고 `PUT /api/v1/access-groups/{id}/members/{userId}`입니다. 권한은 모든 요청에서 다시 계산되므로 변경이 즉시 적용됩니다.
+사용자는 **그룹**을 통해 리포지토리 액세스를 얻습니다. 관리자가 그룹에 리포지토리의 `read` 또는 `write`([[ui:write]]로 표시)를 부여하고 그룹에 계정을 추가합니다. 콘솔에서는 [[ui:administration]]을 열고 그룹의 행에서 [[ui:accessManage]]를 선택한 다음 [[ui:saveGrant]]를 선택합니다. API 호출은 `{"access": "read"}` 또는 `{"access": "write"}`와 함께 `PUT /api/v1/access-groups/{id}/grants/{repository}`, 그리고 `PUT /api/v1/access-groups/{id}/members/{userId}`입니다. 권한은 모든 요청에서 다시 계산되므로 변경이 즉시 적용됩니다.
 
 `read` 권한은 다음 작업을 부여합니다: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read`, `annotation.read`. `write` 권한은 `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote`, `audit.read`를 추가합니다. `artifact.delete`, `storage.read`, `storage.manage`, `diagnostics.read` 작업은 그룹에서 나올 수 없습니다: 서비스 키만 가질 수 있습니다.
 

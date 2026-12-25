@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { create, base } from '../integration/fixture.mjs';
 import { chooseLanguage } from './language.mjs';
+import { fileRow, openPage, signOut, signedIn } from './shell.mjs';
 
 // A stage set elsewhere appears in the catalog row before the labels; removed afterwards so later
 // scenarios do not meet a retention blocker.
@@ -15,11 +16,11 @@ async function exerciseCatalogStages(page, f, id) {
     });
   const added = await stage('PUT');
   assert.ok(added.statusCode < 300, added.body);
-  await page.locator('[data-nav=catalog]').click();
+  await openPage(page, 'catalog');
   await page.locator('#search').evaluate((form) => {
     form.requestSubmit();
   });
-  const row = page.locator('#artifacts tr').filter({ hasText: id });
+  const row = fileRow(page, id);
   await row.locator('.artifact-stage', { hasText: 'smoke' }).waitFor();
   assert.deepEqual(await row.locator('.artifact-tags .badge').allTextContents(), [
     'smoke',
@@ -45,9 +46,10 @@ export async function exercisePromotion(page, f) {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await chooseLanguage(page, 'en');
   await fillKey(page, f.headers.authorization.slice(7));
-  await page.locator('[data-nav=catalog]').click();
   await page.locator('#connect-submit').click();
-  const row = page.locator('#artifacts tr').filter({ hasText: id });
+  await signedIn(page);
+  await openPage(page, 'catalog');
+  const row = fileRow(page, id);
   await row.waitFor();
   // Search rows carry size, publication time and current labels without opening the artifact.
   assert.match(await row.locator('.artifact-facts').textContent(), /23\s*B/);
@@ -73,7 +75,9 @@ export async function exercisePromotion(page, f) {
   await page.locator('#stage-comment').fill('smoke passed');
   await page.locator('#stage-form button').click();
   await page.locator('#stage-list li', { hasText: 'qa' }).waitFor();
+  await page.locator('#promotion-panel summary[data-i18n=promotionHistory]').click();
   await page.locator('#promotion-history li', { hasText: 'added stage qa' }).waitFor();
+  await page.locator('#promote-more > summary').click();
   await page.locator('#promote-form').waitFor();
   assert.deepEqual(await page.locator('#promote-target option').allTextContents(), ['prod']);
   // The move checkbox sits before its label on the same row in both languages.
@@ -90,7 +94,7 @@ export async function exercisePromotion(page, f) {
   );
   await page.locator('#promote-stages').fill('release, canary');
   await page.locator('#promote-comment').fill('ui release');
-  await page.locator('#promote-form button.primary').click();
+  await page.locator('#promote-form button[data-i18n=promoteSubmit]').click();
   await page.locator('#promotion-status', { hasText: 'Published in prod' }).waitFor();
   const staged = await f.app.inject({
     url: '/api/v1/repositories/prod/stages?stage=release',
@@ -102,7 +106,7 @@ export async function exercisePromotion(page, f) {
   await page.locator('#stage-list li', { hasText: 'qa' }).locator('button').click();
   await page.locator('#stage-empty').waitFor();
   await chooseLanguage(page, 'ru');
-  assert.equal(await page.locator('#promotion-title').textContent(), 'Продвижение');
+  assert.equal(await page.locator('#promotion-title').textContent(), 'Стадии');
   assert.match(await page.locator('#summary-size').textContent(), /23\s*Б/);
   for (const width of [390, 768]) {
     await page.setViewportSize({ width, height: 900 });
@@ -115,8 +119,7 @@ export async function exercisePromotion(page, f) {
   await chooseLanguage(page, 'en');
   await page.setViewportSize({ width: 1440, height: 1000 });
   await exerciseCatalogStages(page, f, id);
-  await page.locator('#connection-card summary').first().click();
-  await page.locator('#logout').click();
+  await signOut(page);
   await page.waitForFunction(() => document.querySelector('#token').value === '');
   f.config.keys[0].principal.repositories = ['releases'];
   console.log(

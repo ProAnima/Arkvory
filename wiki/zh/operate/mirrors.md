@@ -38,7 +38,7 @@ description: 在第二个安装上保留仓库的只读副本，查看它的同�
 镜像端需要一个只能读取源仓库的密钥，不需要写入密钥。
 
 1. 在源上，使用恢复密钥或运维密钥打开 [[ui:services]]。
-2. 选择 [[ui:serviceCreate]]，并在 [[ui:servicePolicy]] 中添加该仓库。选择 [[ui:bindingRead]]，填入镜像端所需的权限，包括 `artifact.list`、`artifact.read`、`content.read`、`annotation.read`、`asset.read` 和 `package.read`。
+2. 选择 [[ui:serviceCreate]]，并输入该仓库。选择 [[ui:bindingRead]]，填入镜像端所需的权限，包括 `artifact.list`、`artifact.read`、`content.read`、`annotation.read`、`asset.read` 和 `package.read`。
 3. 选择 [[ui:keyIssue]]，复制机密，勾选 [[ui:keySaved]]，然后选择 [[ui:keyActivate]]。未激活的密钥会在 15 分钟后过期。
 4. 把机密保存到镜像端服务器上的一个文件中。文件只包含密钥，占一行，长度为 16 到 4000 个可打印字符。只有 root 或 Administrators 组可以读取它。
 
@@ -87,7 +87,7 @@ sudo arkvory configure --root /opt/proanima-arkvory \
 
 如果源拒绝该密钥，命令会在做出任何更改之前停止，并说明原因：密钥不被接受（401）、密钥无权读取该仓库（403），或该仓库在源上不存在（404）。已经在镜像某个源的仓库，会拒绝另一个源，并给出消息 `NAME mirrors another source; detach it first`。
 
-在镜像端，请为人员和工具授予对该仓库的访问权限。只要有授权或服务策略提到某个仓库，它就存在了。人员使用 [[ui:administration]] 中的 [[ui:manageGrants]]，工具使用服务策略。源上的权限不会带过来。
+在镜像端，请为人员和工具授予对该仓库的访问权限。只要有授权或服务策略提到某个仓库，它就存在了。对于人员，请在 [[ui:administration]] 中相应组所在的行选择 [[ui:accessManage]]；对于工具，请使用服务策略。源上的权限不会带过来。
 
 ### 使用自有证书颁发机构的 HTTPS {#ca-file}
 

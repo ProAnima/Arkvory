@@ -129,8 +129,21 @@
   width: 100%;
   justify-content: center;
 }
-.pro-card h2 {
+.pro-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+.pro-card h3 {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  font-size: var(--text-base);
+}
+.pro-card > .hint {
+  flex: 1 1 var(--fact-min);
 }

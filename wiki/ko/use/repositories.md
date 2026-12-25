@@ -30,7 +30,7 @@ description: 리포지토리란 무엇인지, 사용할 수 있는 리포지토�
 
 관리자가 다음 중 하나를 수행합니다.
 
-- 새 이름에 대해 그룹에 액세스를 부여합니다. 콘솔에서 [[ui:administration]] 섹션을 열고 [[ui:manageGrants]] 항목을 펼친 다음, 그룹을 선택하고 [[ui:repository]] 필드에 이름을 입력하세요. 그리고 [[ui:read]] 수준 또는 [[ui:write]] 수준을 선택하고 [[ui:saveGrant]] 버튼을 선택하세요. 첫 번째 부여에는 소유자가 속한 `arkvory-owners` 그룹이 좋은 선택입니다. [그룹과 리포지토리 액세스](./accounts#groups)를 참조하세요.
+- 새 이름에 대해 그룹에 액세스를 부여합니다. 콘솔에서 [[ui:administration]] 섹션을 열고 그룹의 행에서 [[ui:accessManage]] 버튼을 선택한 다음, [[ui:grants]] 영역에 이름을 입력하세요. 그리고 [[ui:read]] 수준 또는 [[ui:write]] 수준을 선택하고 [[ui:saveGrant]] 버튼을 선택하세요. 첫 번째 액세스 부여에는 소유자가 속한 `arkvory-owners` 그룹이 좋은 선택입니다. [그룹과 리포지토리 액세스](./accounts#groups)를 참조하세요.
 - 서비스 계정의 정책에 리포지토리 이름을 지정합니다. [CI용 서비스 계정과 키](./accounts#service-accounts)를 참조하세요.
 
 API에서는 `setGroupGrant`와 `setServicePolicy`가 같은 일을 합니다. 오타를 입력하면 잘못된 이름의 새 리포지토리가 만들어지므로 철자를 확인하세요. 설치 후에는 `arkvory-owners` 그룹에 쓰기 액세스가 부여된 `releases` 리포지토리가 존재합니다.
@@ -42,7 +42,7 @@ API에서는 `setGroupGrant`와 `setServicePolicy`가 같은 일을 합니다. �
 콘솔에서 [[ui:repositories]] 섹션을 여세요. 각 카드에는 리포지토리 이름이 표시되고, [[ui:repositoryRights]] 정보 아래에 해당 리포지토리에서 보유한 작업이 나옵니다. 버튼은 다음과 같습니다.
 
 - [[ui:repositoryOpen]] 버튼은 리포지토리의 카탈로그를 엽니다. 아티팩트를 나열할 수 있을 때 표시됩니다.
-- [[ui:repositoryStorage]] 버튼은 스토리지 설정이 있는 카탈로그를 엽니다. 스토리지 정책이나 진단 정보를 읽을 수 있을 때 표시됩니다.
+- [[ui:repositoryStorage]] 버튼은 목록 아래에 해당 리포지토리의 스토리지 설정을 엽니다. 스토리지 정책이나 진단 정보를 읽을 수 있을 때 표시됩니다.
 - [[ui:repositoryAccess]] 버튼은 사용자 및 서비스 관리로 이동합니다. 관리자와 서비스 관리자에게 표시됩니다.
 
 목록에는 한 번에 리포지토리 50개가 표시됩니다. [[ui:managementMore]] 버튼은 다음 페이지를 불러오고 [[ui:managementReload]] 버튼은 목록을 새로 고칩니다. 미러에는 [[ui:mirrorBadge]] 배지가 표시됩니다.
@@ -71,7 +71,7 @@ const card = await client.repository('releases');
 
 ## 콘솔에서 리포지토리 선택 {#choose}
 
-[[ui:connection]] 카드에는 읽을 수 있는 리포지토리 목록이 있는 [[ui:repository]] 필드가 있습니다. 이 필드는 처음에 `releases`로 시작합니다. 로그인하면 콘솔은 그 리포지토리를 읽을 수 있을 경우 그대로 유지하고, 그렇지 않으면 읽을 수 있는 첫 번째 리포지토리를 선택합니다. 다른 리포지토리에서 작업하려면 이름을 입력하거나 목록에서 선택하세요. 그러면 카탈로그, 패키지, 업로드, 세부 정보가 해당 리포지토리를 사용합니다. 카드의 [[ui:repositoryOpen]] 버튼은 이 필드를 자동으로 채웁니다.
+탭 옆의 [[ui:repository]] 목록에는 읽을 수 있는 리포지토리가 표시됩니다. 로그인하면 콘솔은 `releases`를 읽을 수 있을 경우 이 리포지토리를 열고, 그렇지 않으면 읽을 수 있는 첫 번째 리포지토리를 엽니다. 다른 리포지토리에서 작업하려면 목록에서 선택하세요. 그러면 파일, 패키지, 기록, 업로드가 해당 리포지토리를 사용하고, 열려 있는 페이지도 바로 그 리포지토리로 바뀝니다. 카드의 [[ui:repositoryOpen]] 버튼도 똑같이 리포지토리를 바꾸고 파일을 엽니다.
 
 콘솔에서 아티팩트의 주소에는 리포지토리가 포함됩니다: `#/artifact/<repository>/<id>`. 읽을 수 없는 리포지토리에 있는 아티팩트의 링크를 열면 메시지와 카탈로그가 표시됩니다.
 

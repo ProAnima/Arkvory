@@ -140,7 +140,7 @@ sudo mount -t cifs //nas/arkvory /mnt/backup/arkvory \
 
 ### Establecer la programación {#set-schedule}
 
-Abra [[ui:backups]] y use [[ui:backupPlan]]. Necesita el permiso para administrar las copias de seguridad. Sin él, el formulario muestra [[ui:backupReadOnly]].
+Abra [[ui:backups]] y use [[ui:backupPlan]]. Mientras la programación diaria está desactivada, la página lo indica, y el botón [[ui:backupScheduleOn]], junto al aviso, la pone en marcha con los valores que se indican más abajo. Necesita el permiso para administrar las copias de seguridad. Sin él, el formulario muestra el mensaje [[ui:backupReadOnly]]
 
 | Ajuste                                                        | Significado                                                                                                                          | Valor predeterminado |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |

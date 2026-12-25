@@ -37,11 +37,14 @@ Nur Administratoren erstellen Benutzer. Ein Name hat 3 bis 64 Buchstaben, Ziffer
 In der Konsole:
 
 1. Melden Sie sich als Administrator an und öffnen Sie [[ui:administration]].
-2. Erweitern Sie [[ui:createUser]].
-3. Geben Sie [[ui:accountName]] und [[ui:password]] ein. Kreuzen Sie [[ui:administrator]] nur für Personen an, die Benutzer verwalten.
-4. Wählen Sie [[ui:createUser]].
+2. Wählen Sie [[ui:createUser]].
+3. Geben Sie [[ui:accountName]] und [[ui:password]] ein.
+4. Legen Sie den [[ui:access]] fest: Lesen oder Schreiben in einem Repository, eine Gruppe oder Administratorrechte. Machen Sie nur Personen zu Administratoren, die Benutzer verwalten.
+5. Wählen Sie [[ui:createUser]]. Die Person kann sofort arbeiten.
 
-Die Tabelle [[ui:accountsHeading]] listet die Konten auf. [[ui:disableUser]] sperrt ein Konto: Seine Sitzungen enden sofort, und seine persönlichen Token funktionieren nicht mehr, bis Sie [[ui:enableUser]] wählen. Um für jemanden ein neues Passwort festzulegen, erweitern Sie [[ui:resetPassword]]. Das beendet die Sitzungen des Kontos und widerruft alle seine persönlichen Token.
+Der Zugriff auf Dateien läuft immer über Gruppen. Für ein Repository, das Sie im Formular wählen, verwendet die Konsole die Gruppe, die genau diesen Zugriff gibt, oder erstellt eine, etwa `releases-read`. Auch ein Administrator braucht eine Gruppe, um Dateien zu sehen.
+
+Die Tabelle [[ui:accountsHeading]] listet die Konten und ihren Zugriff auf. [[ui:accessManage]] öffnet das Fenster eines Kontos. [[ui:disableUser]] sperrt das Konto: Seine Sitzungen enden sofort, und seine persönlichen Token funktionieren nicht mehr, bis Sie [[ui:enableUser]] wählen. Um für jemanden ein neues Passwort festzulegen, geben Sie es dort ein und wählen Sie [[ui:resetPassword]]. Das beendet die Sitzungen des Kontos und widerruft alle seine persönlichen Token.
 
 Mit der API rufen eine Administrator-Sitzung oder der Wiederherstellungsschlüssel diese Vorgänge auf: `createUser`, `updateUser` und `listUsers`.
 
@@ -73,11 +76,11 @@ Ein Repository hat keinen eigenen Erstellungsschritt. Es existiert, sobald eine 
 
 Öffnen Sie in der Konsole [[ui:administration]]:
 
-1. Erweitern Sie [[ui:createGroup]], geben Sie einen Namen für [[ui:accessGroup]] ein (2 bis 64 Buchstaben, Ziffern, `.`, `_` oder `-`) und wählen Sie [[ui:createGroup]].
-2. Erweitern Sie [[ui:manageMembers]], wählen Sie die Gruppe und das Konto, und wählen Sie dann [[ui:addMember]]. [[ui:removeMember]] nimmt das Konto aus der Gruppe.
-3. Erweitern Sie [[ui:manageGrants]], wählen Sie die Gruppe, geben Sie den Namen [[ui:repository]] ein, wählen Sie die Stufe [[ui:access]] und wählen Sie [[ui:saveGrant]]. [[ui:removeGrant]] nimmt den Zugriff weg.
+1. Wählen Sie unter [[ui:accessGroups]] die Schaltfläche [[ui:createGroup]], geben Sie einen Namen für [[ui:accessGroup]] ein (2 bis 64 Buchstaben, Ziffern, `.`, `_` oder `-`) und wählen Sie [[ui:createGroup]]. Das Fenster der Gruppe öffnet sich.
+2. Geben Sie unter [[ui:grants]] den Namen in [[ui:repository]] ein, wählen Sie die Stufe in [[ui:access]] und wählen Sie [[ui:saveGrant]]. [[ui:removeGrant]] nimmt den Zugriff weg.
+3. Schalten Sie unter [[ui:members]] den Schalter jedes Kontos ein, das zur Gruppe gehört. Wenn Sie ihn ausschalten, wird das Konto aus der Gruppe entfernt.
 
-Die Tabelle unter den Formularen zeigt die [[ui:members]] und [[ui:grants]] jeder Gruppe. Das Entfernen eines Mitglieds oder einer Berechtigung wirkt bei der nächsten Anfrage des Kontos. Die Dateien bleiben, wo sie sind.
+Die Tabelle [[ui:accessGroups]] zeigt die Mitglieder und den Zugriff jeder Gruppe, und [[ui:accessManage]] öffnet das Fenster der Gruppe erneut. Das Fenster eines Kontos hat dieselben Schalter für seine Gruppen. Das Entfernen eines Mitglieds oder eines Zugriffs wirkt bei der nächsten Anfrage des Kontos. Die Dateien bleiben, wo sie sind.
 
 Eine Installation fasst höchstens 100 Gruppen, 10 000 Mitgliedschaften und 10 000 Berechtigungen insgesamt.
 
@@ -135,9 +138,9 @@ Ein Spiegel ist eine schreibgeschützte Kopie eines anderen Repositorys ([Spiege
 
 ## Passwörter und Sitzungen {#passwords}
 
-Melden Sie sich mit [[ui:accountName]] und [[ui:password]] in der Karte [[ui:connection]] an. Eine Sitzung dauert 12 Stunden. [[ui:disconnect]] beendet sie.
+Melden Sie sich mit [[ui:accountName]] und [[ui:password]] an. Eine Sitzung dauert 12 Stunden. Ihr Name unten in der Seitenleiste öffnet ein Menü, in dem [[ui:signOut]] die Sitzung beendet.
 
-Um Ihr eigenes Passwort zu ändern, verwenden Sie [[ui:changeOwnPassword]] in derselben Karte. Geben Sie [[ui:currentPassword]] und [[ui:newPassword]] ein. Alle Ihre Sitzungen und persönlichen Token enden, Sie melden sich also erneut an und erstellen neue Token. Ein Administrator kann das Passwort eines anderen Kontos zurücksetzen, ohne das alte zu kennen.
+Um Ihr eigenes Passwort zu ändern, wählen Sie im selben Menü [[ui:accountOpen]] und verwenden Sie [[ui:changeOwnPassword]]. Geben Sie [[ui:currentPassword]] und [[ui:newPassword]] ein. Alle Ihre Sitzungen und persönlichen Token enden, Sie melden sich also erneut an und erstellen neue Token. Ein Administrator kann das Passwort eines anderen Kontos zurücksetzen, ohne das alte zu kennen.
 
 Der Server verlangsamt das Raten:
 
@@ -160,12 +163,12 @@ Ein persönliches Zugriffstoken ist ein Schlüssel für Ihre eigenen Werkzeuge: 
 Nur eine Passwort-Sitzung erstellt Token. Ein Token kann kein weiteres Token erstellen und hat keine Administratorrechte.
 
 1. Melden Sie sich mit Ihrem Passwort an.
-2. Erweitern Sie in der Karte [[ui:connection]] den Bereich [[ui:personalAccessTokens]].
+2. Wählen Sie im Menü Ihres Kontos [[ui:accountOpen]] und gehen Sie zu [[ui:personalAccessTokens]].
 3. Geben Sie einen [[ui:tokenName]] ein. Wählen Sie [[ui:tokenExpiry]]: [[ui:tokenDays30]], [[ui:tokenDays90]] oder [[ui:tokenDays365]].
 4. Wählen Sie [[ui:tokenScope]]: [[ui:tokenScopeRead]] oder [[ui:tokenScopeReadWrite]]. Ein Lese-Token lehnt jede Änderung mit `403 read_only_token` ab.
 5. Wählen Sie [[ui:generateToken]], dann [[ui:copyToken]]. Das Token wird einmal angezeigt. Es beginnt mit `pat_`.
 
-Die Tabelle zeigt für jedes Token [[ui:tokenPrefix]], [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] und [[ui:tokenStatus]]: [[ui:tokenActive]], [[ui:tokenExpired]] oder [[ui:tokenRevokedState]]. Um ein Token zu stoppen, wählen Sie [[ui:revokeToken]] und bestätigen mit [[ui:tokenRevokeConfirmSubmit]]. Clients, die es verwenden, verlieren sofort den Zugriff.
+Die Tabelle zeigt für jedes Token den Namen mit den ersten Zeichen des Tokens, [[ui:tokenCreated]], [[ui:tokenExpires]], [[ui:tokenLastUsed]] und [[ui:tokenStatus]]: [[ui:tokenActive]], [[ui:tokenExpired]] oder [[ui:tokenRevokedState]]. Um ein Token zu stoppen, wählen Sie [[ui:revokeToken]] und bestätigen mit [[ui:tokenRevokeConfirmSubmit]]. Clients, die es verwenden, verlieren sofort den Zugriff.
 
 Ein Konto darf 50 aktive Token halten. Ein Administrator kann die Token jedes Kontos mit `listAccountTokens` und `revokeAccountToken` auflisten und widerrufen.
 
@@ -193,16 +196,16 @@ Ein Dienstkonto ist eine Identität für ein Werkzeug, nicht für eine Person. E
 
 Sie verwalten den Dienstzugriff mit dem Wiederherstellungsschlüssel oder mit einem Operator-Schlüssel, dem der Besitzer Rechte delegiert hat. In der Konsole:
 
-1. Wählen Sie [[ui:disconnect]], wenn Sie angemeldet sind. Öffnen Sie dann [[ui:keySignIn]], fügen Sie den Wiederherstellungsschlüssel in [[ui:serviceKey]] ein und wählen Sie [[ui:connect]].
+1. Wählen Sie [[ui:signOut]], wenn Sie angemeldet sind. Öffnen Sie dann [[ui:keySignIn]], fügen Sie den Wiederherstellungsschlüssel in [[ui:serviceKey]] ein und wählen Sie [[ui:connect]].
 2. Öffnen Sie [[ui:services]]. Der Bereich erscheint nur für den Wiederherstellungsschlüssel und für Operator-Schlüssel.
 
 ### Ein Konto und seine Richtlinie erstellen {#service-policy}
 
-1. Erweitern Sie in [[ui:services]] den Bereich [[ui:serviceCreate]].
+1. Wählen Sie in [[ui:services]] die Schaltfläche [[ui:serviceCreate]].
 2. Geben Sie einen [[ui:serviceName]] ein (3 bis 64 Buchstaben, Ziffern, `.`, `_` oder `-`).
-3. Wählen Sie unter [[ui:servicePolicy]] [[ui:bindingAdd]] und geben Sie den Namen [[ui:repository]] ein.
+3. Prüfen Sie das [[ui:repository]]: Das Formular schlägt das aktuelle vor. [[ui:bindingAdd]] fügt ein weiteres hinzu.
 4. Füllen Sie die Berechtigungen aus: [[ui:bindingRead]] und [[ui:bindingPublish]] setzen typische Sätze, [[ui:bindingNone]] löscht sie, und [[ui:bindingPermissions]] listet jede Aktion. Wählen Sie [[ui:bindingRemove]], um ein Repository zu entfernen.
-5. Wählen Sie [[ui:serviceCreate]].
+5. Wählen Sie [[ui:serviceCreate]]. Das neue Konto öffnet sich mit dem Formular für seinen ersten Schlüssel.
 
 Die beiden Voreinstellungen sind:
 
@@ -217,9 +220,9 @@ Eine Richtlinie hat höchstens 64 Repositorys, und eine Installation hat höchst
 
 ### Einen Schlüssel ausstellen, speichern und aktivieren {#service-key-issue}
 
-1. Öffnen Sie das Konto und seine [[ui:serviceKeys]].
-2. Erweitern Sie [[ui:keyIssue]]. Geben Sie einen [[ui:keyName]] ein. Legen Sie den Ablauf in [[ui:keyExpiry]] fest, oder lassen Sie das Feld für 90 Tage leer. Der längste Ablauf ist 365 Tage.
-3. Verengen Sie die Berechtigungen, wenn der Schlüssel weniger als das Konto braucht. Wählen Sie [[ui:keyIssue]].
+1. Ein neues Konto ist bereits geöffnet. Um ein anderes zu öffnen, wählen Sie [[ui:accessManage]] in seiner Zeile.
+2. Geben Sie im Formular des Schlüssels einen [[ui:keyName]] ein. Legen Sie den Ablauf in [[ui:keyExpiry]] fest, oder lassen Sie das Feld für 90 Tage leer. Der längste Ablauf ist 365 Tage.
+3. Schränken Sie die [[ui:keyRights]] ein, wenn der Schlüssel weniger als das Konto braucht. Wählen Sie [[ui:keyIssue]].
 4. Das Fenster [[ui:keySecret]] zeigt das Geheimnis einmal. Wählen Sie [[ui:keyCopy]] und speichern Sie es in Ihrem CI-Secret-Speicher. Das Geheimnis beginnt mit `arkvory_`.
 5. Kreuzen Sie [[ui:keySaved]] an und wählen Sie [[ui:keyActivate]].
 
@@ -324,10 +327,10 @@ Wenn sich niemand als Administrator anmelden kann, verwenden Sie den Wiederherst
 
 1. Lesen Sie den Schlüssel auf dem Server: `config/bootstrap-token.txt` im Installationsverzeichnis. Nur ein Serveradministrator kann das.
 2. Öffnen Sie in der Konsole [[ui:keySignIn]], fügen Sie den Schlüssel in [[ui:serviceKey]] ein und wählen Sie [[ui:connect]].
-3. Öffnen Sie [[ui:administration]]. Erweitern Sie [[ui:resetPassword]], wählen Sie das Konto, geben Sie ein [[ui:newPassword]] ein und wählen Sie [[ui:resetPassword]]. Wird das Konto als deaktiviert angezeigt, wählen Sie [[ui:enableUser]].
+3. Öffnen Sie [[ui:administration]]. Wählen Sie [[ui:accessManage]] in der Zeile des Kontos, geben Sie ein [[ui:newPassword]] ein und wählen Sie [[ui:resetPassword]]. Wird das Konto als deaktiviert angezeigt, wählen Sie [[ui:enableUser]].
 4. Melden Sie sich mit dem neuen Passwort an.
 
-Sie können auch einen neuen Administrator mit [[ui:createUser]] erstellen und [[ui:administrator]] ankreuzen.
+Sie können auch einen neuen Administrator mit [[ui:createUser]] erstellen: Wählen Sie als [[ui:access]] die Administratorrechte.
 
 Das Formular [[ui:welcomeOwner]] funktioniert nur, solange die Installation keine Konten hat. Verwenden Sie den Wiederherstellungsschlüssel später, um Konten zu reparieren, nicht um von vorn zu beginnen.
 

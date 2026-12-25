@@ -2,6 +2,7 @@ import { fillKey, jargon } from './session.mjs';
 import assert from 'node:assert/strict';
 import { ArkvoryClient } from '@proanima/arkvory-sdk';
 import { chooseLanguage } from './language.mjs';
+import { chooseTheme, openPage, signedIn } from './shell.mjs';
 
 export async function exerciseStoragePolicy(page, f) {
   f.config.keys[0].principal.serviceAdministrator = true;
@@ -26,16 +27,17 @@ export async function exerciseStoragePolicy(page, f) {
   await client.activateServiceKey();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await chooseLanguage(page, 'en');
-  await page.locator('#connection-card').evaluate((e) => {
-    e.open = true;
-  });
   await fillKey(page, issued.secret);
-  await page.locator('[data-nav=catalog]').click();
   await page.locator('#connect-submit').click();
+  await signedIn(page);
+  // How long files are kept is a matter of the repository: its settings are on that page.
+  await openPage(page, 'repositories');
   await page.locator('#storage-panel').waitFor();
   await page.locator('#storage-panel > summary').click();
   await page.waitForFunction(() => !document.querySelector('#storage-save').disabled);
   assert.equal(await page.locator('#storage-enabled').isChecked(), false);
+  // The usual questions are how much and how many; the rest waits under Advanced.
+  await page.locator('#storage-form details > summary').click();
   await page.locator('#storage-grouping').selectOption('repository');
   await page.locator('#storage-keep').fill('7');
   await page.locator('#storage-quota').fill('0.5');
@@ -90,7 +92,7 @@ export async function exerciseStoragePolicy(page, f) {
   ]) {
     await page.setViewportSize({ width, height: 1000 });
     await chooseLanguage(page, language);
-    await page.locator('#theme').selectOption(theme);
+    await chooseTheme(page, theme);
     assert.equal(await page.locator('#storage-keep').inputValue(), '9');
     assert.doesNotMatch(await page.locator('#storage-panel').innerText(), jargon, language);
     assert.equal(
@@ -122,15 +124,12 @@ export async function exerciseStoragePolicy(page, f) {
       fullPage: true,
     });
   }
-  await page.locator('#connection-card').evaluate((e) => {
-    e.open = true;
-  });
   await fillKey(page, f.headers.authorization.slice(7));
   assert.equal(await page.locator('#storage-panel').isVisible(), false);
   await page.locator('#connect-submit').click();
   await page.waitForFunction(
     () =>
-      document.querySelector('#connection-state').dataset.connected === 'true' &&
+      document.documentElement.dataset.session === 'active' &&
       document.querySelector('#catalog-panel').getAttribute('aria-busy') !== 'true',
   );
   assert.equal(await page.locator('#storage-panel').isVisible(), false);

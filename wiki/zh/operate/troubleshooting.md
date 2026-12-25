@@ -94,7 +94,7 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 **原因。** 消息是 [[ui:signInFailed]]（401 `invalid_credentials`）。对于错误的名称、错误的密码和已禁用的账户，服务器给出相同的应答，这样没有人能查出哪些名称存在。
 
-**修复。** 管理员可以在 [[ui:administration]] 中检查该账户，如果它已被禁用则使用 [[ui:enableUser]]，或使用 [[ui:resetPassword]] 设置新密码。
+**修复。** 管理员可以在 [[ui:administration]] 中用 [[ui:accessManage]] 打开该账户，如果它已被禁用则使用 [[ui:enableUser]]，或使用 [[ui:resetPassword]] 设置新密码。
 
 ### 尝试次数过多 {#too-many-attempts}
 
@@ -116,8 +116,8 @@ Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, OwningProcess
 
 1. 以 root 或 Administrator 身份从 `config/bootstrap-token.txt` 读取密钥。
 2. 在控制台中打开 [[ui:keySignIn]]，粘贴密钥并选择 [[ui:connect]]。
-3. 打开 [[ui:administration]]。对该账户使用 [[ui:resetPassword]]，或使用 [[ui:createUser]] 创建新的管理员。
-4. 选择 [[ui:disconnect]] 并使用该账户登录。
+3. 打开 [[ui:administration]]。在该账户所在的行中选择 [[ui:accessManage]] 并使用 [[ui:resetPassword]]，或使用 [[ui:createUser]] 创建新的管理员。
+4. 在侧边栏底部的菜单中选择 [[ui:signOut]]，然后使用该账户登录。
 
 表单 [[ui:welcomeOwner]] 只在服务器完全没有账户时可用。
 
@@ -294,7 +294,7 @@ docker logs --tail 100 proanima-arkvory-api-1
 
 **随日志发送反馈。**
 
-1. 登录并选择顶部栏中的 [[ui:reportOpen]]。
+1. 登录，打开您的账户菜单，然后选择 [[ui:reportOpen]]。
 2. 描述问题并添加请求 ID。你可以添加最多 6 张截图。
 3. 如果你是管理员，请开启 [[ui:reportServerLog]]。这会附上 API 的最新日志行（约 1.5 MiB）和一份不含地址与密钥的系统摘要。
 4. 选择 [[ui:reportShow]] 查看将发送的确切内容，然后选择 [[ui:reportSend]]。

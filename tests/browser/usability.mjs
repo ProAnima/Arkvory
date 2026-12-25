@@ -12,23 +12,19 @@ const settle = (page) =>
 export async function exerciseCatalogUsability(page, go) {
   const credential = await page.locator('#token').inputValue();
   const timeOrigin = await page.evaluate(() => performance.timeOrigin);
-  await go('upload');
-  await page.locator('#file').setInputFiles({
-    name: 'retained-draft.txt',
-    mimeType: 'text/plain',
-    buffer: Buffer.from('draft'),
-  });
+  await go('history');
+  await page.locator('#history-path').fill('retained/draft.upack');
   await page.locator('.brand').focus();
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#catalog-panel').isVisible(), true);
   assert.equal(await page.evaluate(() => performance.timeOrigin), timeOrigin);
   assert.equal(await page.locator('#token').inputValue(), credential);
-  assert.equal(await page.locator('#file').evaluate((n) => n.files[0]?.name), 'retained-draft.txt');
+  assert.equal(await page.locator('#history-path').inputValue(), 'retained/draft.upack');
   assert.equal(
     await page.locator('#page-title').evaluate((n) => n === document.activeElement),
     true,
   );
-  await page.locator('#file').setInputFiles([]);
+  await page.locator('#history-path').evaluate((field) => (field.value = ''));
 
   await page.evaluate(() => {
     const picker = window.showSaveFilePicker;
@@ -70,37 +66,21 @@ export async function exerciseCatalogUsability(page, go) {
   await page.unroute(stale);
 }
 
-export async function exerciseAdministrationLoading(page, go) {
-  const counts = { '/api/v1/users': 0, '/api/v1/access-groups': 0 };
-  const observe = (request) => {
-    const path = new URL(request.url()).pathname;
-    if (request.method() === 'GET' && path in counts) counts[path]++;
-  };
-  page.on('request', observe);
-  await go('administration');
-  await page.locator('#user-rows-empty').waitFor();
-  await page.locator('#group-rows-empty').waitFor();
-  await settle(page);
-  page.off('request', observe);
-  assert.deepEqual(counts, { '/api/v1/users': 1, '/api/v1/access-groups': 1 });
-  assert.equal(await page.locator('#reset-password button').isDisabled(), true);
-  assert.equal(await page.locator('#remove-member').isDisabled(), true);
-  assert.equal(await page.locator('#remove-grant').isDisabled(), true);
-}
-
 export async function exerciseClearedMessages(page) {
   for (const language of ['en', 'ru']) {
     await chooseLanguage(page, language);
     for (const id of [
-      'admin-status',
+      'account-name',
+      'person-groups',
+      'group-members',
+      'group-grants',
+      'user-rows',
+      'group-rows',
       'package-status',
       'package-page',
-      'package-page-top',
       'updates-status',
     ]) {
       assert.equal(await page.locator(`#${id}`).textContent(), '', `${id}/${language}`);
     }
-    for (const id of ['member-group', 'grant-group', 'member-user', 'reset-user'])
-      assert.equal(await page.locator(`#${id} option`).count(), 0, id);
   }
 }

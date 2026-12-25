@@ -93,7 +93,7 @@ curl -fsS -X POST "$ARKVORY_URL/api/v1/auth/tokens" \
   -d '{"name":"laptop-cli","scope":"read-write","expiresAt":"2026-12-31T00:00:00Z"}'
 ```
 
-In the console, open [[ui:personalAccessTokens]] in the [[ui:connection]] card, enter a [[ui:tokenName]], choose [[ui:tokenScope]] and [[ui:tokenExpiry]], and select [[ui:generateToken]].
+In the console, open the menu of your account, select [[ui:accountOpen]], enter a [[ui:tokenName]] under [[ui:personalAccessTokens]], choose [[ui:tokenScope]] and [[ui:tokenExpiry]], and select [[ui:generateToken]].
 
 | Field       | Rule                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ Beyond the access rule, the server also refuses a change in a repository that is
 
 ### Group grants {#group-grants}
 
-People get repository access through **groups**. An administrator grants a group `read` or `write` (shown as "Read and write") on a repository, and adds accounts to the group. In the console: [[ui:administration]], then [[ui:manageGrants]] and [[ui:saveGrant]]. The API calls are `PUT /api/v1/access-groups/{id}/grants/{repository}` with `{"access": "read"}` or `{"access": "write"}`, and `PUT /api/v1/access-groups/{id}/members/{userId}`. Rights are recomputed on every request, so a change applies at once.
+People get repository access through **groups**. An administrator grants a group `read` or `write` (shown as [[ui:write]]) on a repository, and adds accounts to the group. In the console: [[ui:administration]], then [[ui:accessManage]] in the row of the group and [[ui:saveGrant]]. The API calls are `PUT /api/v1/access-groups/{id}/grants/{repository}` with `{"access": "read"}` or `{"access": "write"}`, and `PUT /api/v1/access-groups/{id}/members/{userId}`. Rights are recomputed on every request, so a change applies at once.
 
 A `read` grant gives these actions: `repository.read`, `artifact.read`, `artifact.list`, `content.read`, `package.read`, `asset.read` and `annotation.read`. A `write` grant adds `upload.create`, `upload.read`, `upload.write`, `upload.complete`, `upload.cancel`, `job.read`, `package.publish`, `asset.write`, `asset.restore`, `annotation.write`, `reference.write`, `artifact.promote` and `audit.read`. The actions `artifact.delete`, `storage.read`, `storage.manage` and `diagnostics.read` cannot come from a group: only a service key can have them.
 

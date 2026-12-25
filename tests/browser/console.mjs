@@ -1,19 +1,9 @@
 import { launchBrowser } from './launch.mjs';
-import {
-  exerciseAdminConfirmations,
-  exerciseSignIn,
-  exerciseSignInPage,
-  fillKey,
-  jargon,
-} from './session.mjs';
+import { exerciseSignIn, exerciseSignInPage, fillKey, jargon } from './session.mjs';
 import { exerciseStoragePolicy } from './storage-policy.mjs';
 import { exerciseGuides } from './guides.mjs';
 import { exerciseAppearance } from './appearance.mjs';
-import {
-  exerciseCatalogUsability,
-  exerciseAdministrationLoading,
-  exerciseClearedMessages,
-} from './usability.mjs';
+import { exerciseCatalogUsability, exerciseClearedMessages } from './usability.mjs';
 // Browser gate against real API/database. Only the OS save picker is substituted.
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
@@ -32,7 +22,15 @@ import { exerciseCapacity } from './capacity.mjs';
 import { exerciseLanguageMenu, exerciseLanguages } from './languages.mjs';
 import { exerciseSettings } from './settings.mjs';
 import { exerciseTours } from './tours.mjs';
+import { exerciseUpload } from './upload.mjs';
+import { exerciseHandover } from './handover.mjs';
 import { chooseLanguage } from './language.mjs';
+import {
+  exerciseAdminConfirmations,
+  exerciseAdministrationLoading,
+  exerciseNewPerson,
+} from './access.mjs';
+import { chooseTheme, openPage, signOut } from './shell.mjs';
 const browser = await launchBrowser();
 const cleanup = [];
 try {
@@ -67,9 +65,7 @@ try {
       (await navigator.storage.getDirectory()).getFileHandle('ui-download', { create: true });
   });
   const go = async (view) => {
-    const nav = page.locator(`[data-nav=${view}]`);
-    if (!(await nav.isVisible())) await page.locator('#navigation-toggle').click();
-    await nav.click();
+    await openPage(page, view);
     assert.equal(await page.locator(`#${view}-panel`).isVisible(), true);
     assert.equal(
       await page.locator('#page-title').evaluate((n) => n === document.activeElement),
@@ -82,11 +78,11 @@ try {
   await exerciseSignInPage(page);
   assert.equal(await page.locator('#login-name').isVisible(), true);
   assert.equal(await page.locator('#token').isVisible(), false);
-  assert.equal(await page.locator('#logout').isVisible(), false);
+  assert.equal(await page.locator('#account-open').isVisible(), false);
   await fillKey(page, f.headers.authorization.slice(7));
   await page.locator('#connect-submit').click();
   await page.locator('#artifacts tr').waitFor();
-  assert.equal(await page.locator('#connection-card').getAttribute('open'), null);
+  assert.equal(await page.locator('#connection-card').isVisible(), false);
   // The workspace is behind the sign-in page: its appearance is exercised once connected.
   await exerciseAppearance(page);
   await page.locator('#artifacts tr').waitFor();
@@ -123,11 +119,11 @@ try {
   assert.equal(await page.locator('#artifact-deletion').isVisible(), false);
   await page.locator('#metadata-advanced summary').click();
   await page.locator('#metadata').fill('{invalid');
-  await page.locator('#edit button.primary').click();
+  await page.locator('#annotation-save').click();
   await page.locator('#status[data-tone=error]').waitFor();
   await page.locator('#metadata').fill('{"release":"candidate"}');
   await page.locator('#labels').fill('reviewed, stable');
-  await page.locator('#edit button.primary').click();
+  await page.locator('#annotation-save').click();
   await page.locator('#status[data-tone=success]').waitFor();
   await go('catalog');
   await page.locator('#query').fill('CANDIDATE');
@@ -137,9 +133,7 @@ try {
       document.querySelector('#artifacts').rows.length === 1 &&
       !document.querySelector('#catalog-panel').hasAttribute('aria-busy'),
   );
-  await page
-    .locator('#filter-metadata-key')
-    .evaluate((node) => (node.closest('details').open = true));
+  await page.locator('#filters-toggle').click();
   await page.locator('#filter-metadata-key').fill('release');
   await page.locator('#filter-metadata-value').fill('missing');
   await page.locator('#search button').first().click();
@@ -158,6 +152,7 @@ try {
   assert.equal(await page.locator('#filter-metadata-value').inputValue(), '');
   await go('metadata');
   await exerciseBuildDetails(page, f, id);
+  await page.locator('#artifact-more > summary').click();
   await page.locator('#asset-path').fill('releases/latest.upack');
   await page.locator('#asset button').click();
   await page.waitForFunction(() => document.querySelector('#asset-revision').value === '1');
@@ -166,123 +161,9 @@ try {
   await page.locator('#history button[data-i18n=historyLoad]').click();
   await page.locator('#asset-history tr').waitFor();
   await exerciseAdministrationLoading(page, go);
-  await page.locator('summary[data-i18n=createUser]').click();
-  await page.locator('#new-user-name').fill('ui-reviewer');
-  await page.locator('#new-user-password').fill('acceptance-fixture-password');
-  await page.locator('#create-user button').click();
-  await page.getByRole('cell', { name: 'ui-reviewer', exact: true }).waitFor();
-  assert.equal(await page.locator('#new-user-password').inputValue(), '');
-  await page.locator('summary[data-i18n=createUser]').click();
+  await exerciseNewPerson(page, f);
   await exerciseAdminConfirmations(page);
-  await go('upload');
-  await page.locator('#file').setInputFiles({
-    name: 'ui-upload.txt',
-    mimeType: 'text/plain',
-    buffer: Buffer.from('uploaded through console'),
-  });
-  // Delay the real request, without mocking its response, to inspect the in-flight UI.
-  let releaseUpload;
-  const uploadGate = new Promise((resolve) => {
-    releaseUpload = resolve;
-  });
-  let finishInterception;
-  const interceptionFinished = new Promise((resolve) => {
-    finishInterception = resolve;
-  });
-  await page.route('**/uploads/*/parts/0', async (route) => {
-    await uploadGate;
-    await route.abort('aborted');
-    finishInterception();
-  });
-  await Promise.all([
-    page.waitForRequest(
-      (request) => request.method() === 'PUT' && request.url().endsWith('/parts/0'),
-    ),
-    page.locator('#upload-submit').click(),
-  ]);
-  assert.equal(await page.locator('#login-name').isDisabled(), true);
-  assert.equal(await page.locator('#login button[data-i18n=signIn]').isDisabled(), true);
-  assert.equal(await page.locator('#cancel').isEnabled(), true);
-  assert.equal(
-    await page.evaluate(() => {
-      const event = new Event('beforeunload', { cancelable: true });
-      window.dispatchEvent(event);
-      return event.defaultPrevented;
-    }),
-    true,
-    'Active upload protects against accidentally leaving the page',
-  );
-  const pausedUpload = await page.locator('#upload-id').inputValue();
-  await page.locator('#cancel').click();
-  await page.locator('#transfer-status[data-i18n=paused][data-tone=info]').waitFor();
-  assert.equal(await page.locator('#upload-id').inputValue(), pausedUpload);
-  assert.notEqual(pausedUpload, '');
-  releaseUpload();
-  await interceptionFinished;
-  await page.unroute('**/uploads/*/parts/0');
-  await page.locator('#upload-submit').click();
-  await page.locator('#transfer-status[data-tone=success]').waitFor();
-  // Publication succeeds before the catalog refresh releases the connection controls.
-  await page.waitForFunction(() => !document.querySelector('#login-name').disabled);
-  assert.equal(await page.locator('#login-name').isEnabled(), true);
-  assert.equal(await page.locator('#upload-id').inputValue(), '');
-  assert.equal(await page.locator('#idempotency').inputValue(), '');
-  const keys = new Set();
-  const ids = new Set();
-  for (const [name, content] of [
-    ['A.txt', 'abc'],
-    ['B.txt', 'xyz'],
-    ['B.txt', 'XYZ'],
-    ['empty.txt', ''],
-  ]) {
-    const buffer = Buffer.from(content);
-    await page.locator('#file').setInputFiles({ name, mimeType: 'text/plain', buffer });
-    const [created] = await Promise.all([
-      page.waitForResponse(
-        (response) => response.request().method() === 'POST' && response.url().endsWith('/uploads'),
-      ),
-      page.locator('#upload-submit').click(),
-    ]);
-    const { id } = await created.json();
-    const key = await created.request().headerValue('idempotency-key');
-    assert.ok(key && !keys.has(key));
-    keys.add(key);
-    assert.ok(id && !ids.has(id));
-    ids.add(id);
-    await page.waitForFunction(
-      (id) =>
-        !document.querySelector('#upload-submit').disabled &&
-        document.querySelector('#transfer-status').textContent.includes(id),
-      id,
-    );
-    assert.equal(await page.locator('#upload-id').inputValue(), '');
-    assert.equal(await page.locator('#idempotency').inputValue(), '');
-    const downloaded = await f.app.inject({
-      method: 'GET',
-      url: `${base}/artifacts/${id}/content`,
-      headers: f.headers,
-    });
-    assert.equal(downloaded.statusCode, 200);
-    assert.deepEqual(downloaded.rawPayload, buffer);
-  }
-  await page
-    .locator('#file')
-    .setInputFiles({ name: 'A.txt', mimeType: 'text/plain', buffer: Buffer.from('xyz') });
-  await page.locator('#upload .resume-settings summary').click();
-  await page.locator('#upload-id').fill([...ids][0]);
-  await page.locator('#upload-submit').click();
-  await page.locator('#transfer-status[data-i18n=mismatch]').waitFor();
-  await page.locator('#new-upload').click();
-  await page.locator('#upload .resume-settings summary').click();
-  assert.equal(
-    await page.evaluate(() => {
-      const event = new Event('beforeunload', { cancelable: true });
-      window.dispatchEvent(event);
-      return event.defaultPrevented;
-    }),
-    false,
-    'Completed transfers do not trap navigation',
-  );
+  await exerciseUpload(page, f, go);
   // Appearance changes and navigation must preserve unsaved form fields.
   await go('metadata');
   await page.locator('#labels').fill('unsaved-label');
@@ -291,7 +172,7 @@ try {
     for (const theme of ['light', 'dark'])
       for (const language of ['ru', 'en']) {
         await page.setViewportSize({ width, height: 1000 });
-        await page.locator('#theme').selectOption(theme);
+        await chooseTheme(page, theme);
         await chooseLanguage(page, language);
         for (const view of [
           'catalog',
@@ -344,7 +225,7 @@ try {
   assert.equal(await page.locator('#labels').inputValue(), 'unsaved-label');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#navigation-toggle').click();
-  await page.locator('[data-nav=catalog]').focus();
+  await page.locator('[data-section=files]').focus();
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#navigation-toggle').getAttribute('aria-expanded'), 'false');
   assert.equal(
@@ -352,13 +233,13 @@ try {
     true,
   );
   // Disconnect clears private views, while preferences remain usable.
-  await page.locator('#connection-card summary').first().click();
-  await page.locator('#logout').click();
-  await page.waitForFunction(() => document.querySelector('#token').value === '');
+  await signOut(page);
+  assert.equal(await page.locator('#token').inputValue(), '');
   assert.equal(await page.locator('#selected-name').isVisible(), false);
   await exerciseClearedMessages(page);
-  assert.equal(await page.locator('#logout').isVisible(), false);
+  assert.equal(await page.locator('#account-open').isVisible(), false);
   await exerciseSignIn(browser, origin, f, id);
+  await exerciseHandover(browser, origin, f, id);
   await exercisePromotion(page, f);
   await exerciseDeletion(page, f);
   await exerciseStoragePolicy(page, f);

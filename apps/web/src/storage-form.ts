@@ -32,6 +32,11 @@ export function installStorageForm() {
     if (label) label.hidden = grouping.value !== 'package-channel';
   };
   grouping.addEventListener('change', channelVisibility);
+  // Consent is asked only for what deletes by itself.
+  const consent = () => {
+    element('storage-ack-line', HTMLLabelElement).hidden = !input('enabled').checked;
+  };
+  input('enabled').addEventListener('change', consent);
   const quota = () => {
     const text = input('quota').value.trim();
     if (text === loaded.text) return loaded.bytes;
@@ -49,6 +54,7 @@ export function installStorageForm() {
       input('enabled').checked = policy.enabled;
       grouping.value = policy.grouping;
       channelVisibility();
+      consent();
       loaded = {
         text: policy.quotaBytes === null ? '' : quotaGib(policy.quotaBytes),
         bytes: policy.quotaBytes,

@@ -35,9 +35,9 @@ UPack は、ルートに `upack.json` を含む ZIP ファイルです。この�
 
 ### コンソールでの公開 {#publish-console}
 
-1. [[ui:upload]] でアーカイブをアップロードします。[アップロードとダウンロード](./transfers)を参照してください。
-2. [[ui:catalog]] で [[ui:open]] を使ってアーティファクトを開きます。
-3. [[ui:metadata]] で [[ui:register]] を選択します。コンソールに登録した名前とバージョンが表示されます。
+1. [[ui:upload]] でアーカイブをアップロードします。[アップロードとダウンロード](./transfers)を参照してください。有効な UPack パッケージはコンソールが自動的に登録し、その名前とバージョンを表示します。
+2. 別の方法でアップロードしたアーカイブを登録するには、[[ui:catalog]] でその名前を選択します。
+3. [[ui:settingsAdvanced]] で [[ui:register]] を選択します。コンソールに登録した名前とバージョンが表示されます。
 
 パッケージが [[ui:packages]] に表示されるようになります。
 
@@ -68,7 +68,7 @@ console.log(entry.group, entry.name, entry.version);
 
 ## 一覧表示と絞り込み {#list}
 
-コンソールで [[ui:packages]] を開きます。[[ui:packageGroup]] または [[ui:packageName]] を入力します。どちらも大文字と小文字を区別しない完全一致です。[[ui:sortBy]] で列、[[ui:direction]] で順序（[[ui:ascending]] または [[ui:descending]]）、[[ui:groupBy]] でグループ化（[[ui:packageGroup]]、[[ui:packageName]]、[[ui:noGrouping]]）を選び、[[ui:apply]] を選択します。[[ui:clearFilters]] はフォームをリセットします。表には各バージョンのグループ、名前、バージョン、ステージが表示されます。[[ui:open]] はアーティファクトを開きます。[[ui:previousPage]] と [[ui:nextPage]] でページを移動します。
+コンソールで [[ui:packages]] を開きます。[[ui:packageName]] を入力するか、[[ui:filters]] を開いて [[ui:packageGroup]] を入力します。どちらも大文字と小文字を区別しない完全一致です。フィルターでは、[[ui:sortBy]] で列、[[ui:direction]] で順序（[[ui:ascending]] または [[ui:descending]]）、[[ui:groupBy]] でグループ化（[[ui:packageGroup]]、[[ui:packageName]]、[[ui:noGrouping]]）も選べます。一覧は変更のたびに更新されます。[[ui:clearFilters]] はフォームをリセットします。表には各バージョンの名前、グループ、バージョン、ステージが表示されます。名前を選択すると、アーティファクトが開きます。[[ui:previousPage]] と [[ui:nextPage]] でページを移動します。
 
 ```bash
 arkvoryctl packages list --group acme/game --name game-client
