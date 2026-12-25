@@ -138,8 +138,6 @@
     "package-lock.json",
     "scripts/adr.mjs",
     "scripts/brand-*.mjs",
-    "scripts/build-brand.mjs",
-    "scripts/render-brand.ps1",
     "scripts/ci/linux.Dockerfile",
     "scripts/wiki.mjs",
     "scripts/wiki/**"
