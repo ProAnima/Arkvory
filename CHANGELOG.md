@@ -8,3 +8,8 @@ Entries for the next release, copied into its GitHub release notes when it is pu
 
 - One mark everywhere: the README, both Windows installers, the Linux packages, Remote Setup and the documentation site show the current Arkvory mark, the layers with an amber core that the console already has. The blue tile with the letter A is gone. The command-line client and Remote Setup no longer have icons of their own; their names tell them apart.
 - Remote Setup and the documentation site have the colours of the console: a neutral ground with an amber accent in the light and the dark theme. The blue palette is gone.
+
+**Fixed**
+
+- Console: the list of sites shows every button of a site at every width. In most languages the last buttons were cut off on a screen of 1280 pixels.
+- Console: a cluster with a copy to spare no longer says "3 of 2 required". It names the complete copies and how many a write needs.

@@ -2004,8 +2004,8 @@
     "text": "النسخ المكتملة"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "{copies} من {required} مطلوبة"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies}، وتحتاج الكتابة إلى {required}"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "بوابة قراءة"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "النسخ: {copies} من {required}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "النسخ: {copies}، وتحتاج الكتابة إلى {required}"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "عنقود HA"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "العقدة النشطة: {node}. النسخ: {copies} من {required}."
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "العقدة النشطة: {node}. النسخ: {copies}، وتحتاج الكتابة إلى {required}."
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",

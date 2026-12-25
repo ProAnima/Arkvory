@@ -2004,8 +2004,8 @@
     "text": "완전한 복사본"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "필요한 {required}개 중 {copies}개"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies}개, 쓰기에는 {required}개 필요"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "읽기 게이트웨이"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "사본: {copies}/{required}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "사본: {copies}개, 쓰기에는 {required}개 필요"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "HA 클러스터"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "활성 노드: {node}. 사본: {copies}/{required}."
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "활성 노드: {node}. 사본: {copies}개, 쓰기에는 {required}개 필요."
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",

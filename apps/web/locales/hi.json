@@ -2004,8 +2004,8 @@
     "text": "पूर्ण प्रतियाँ"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "आवश्यक {required} में से {copies}"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies}, लेखन के लिए {required} ज़रूरी"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "रीड गेटवे"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "प्रतियाँ: {required} में से {copies}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "प्रतियाँ: {copies}, लेखन के लिए {required} ज़रूरी"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "HA क्लस्टर"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "सक्रिय नोड: {node}। प्रतियाँ: {required} में से {copies}।"
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "सक्रिय नोड: {node}। प्रतियाँ: {copies}, लेखन के लिए {required} ज़रूरी।"
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",

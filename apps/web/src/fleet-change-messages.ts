@@ -62,7 +62,7 @@ export const fleetChangeEnglish = {
   fleetMirrorInvalid:
     'Check the fields: an HTTPS address of the source, repository names and up to 16 stages.',
   fleetCluster: 'HA cluster',
-  fleetClusterState: 'Active node: {node}. Copies: {copies} of {required}.',
+  fleetClusterState: 'Active node: {node}. Copies: {copies}, a write needs {required}.',
   fleetSwitchoverNode: 'Move to node',
   fleetSwitchoverConfirm: 'Node name again',
   fleetSwitchover: 'Switch over',
@@ -173,7 +173,7 @@ export const fleetChangeRussian: Record<keyof typeof fleetChangeEnglish, string>
   fleetMirrorMirror: 'Зеркало',
   fleetMirrorInvalid: 'Проверьте поля: HTTPS-адрес источника, имена репозиториев и до 16 стадий.',
   fleetCluster: 'Кластер HA',
-  fleetClusterState: 'Активный узел: {node}. Копий: {copies} из {required}.',
+  fleetClusterState: 'Активный узел: {node}. Копий: {copies}, для записи нужно {required}.',
   fleetSwitchoverNode: 'Перевести на узел',
   fleetSwitchoverConfirm: 'Имя узла ещё раз',
   fleetSwitchover: 'Переключить',

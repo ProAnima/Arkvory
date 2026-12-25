@@ -2004,8 +2004,8 @@
     "text": "Copies complètes"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "{copies} sur {required} requises"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies}, une écriture en exige {required}"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "passerelle de lecture"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "Copies : {copies} sur {required}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "Copies : {copies}, une écriture en exige {required}"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "Cluster HA"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "Nœud actif : {node}. Copies : {copies} sur {required}."
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "Nœud actif : {node}. Copies : {copies}, une écriture en exige {required}."
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",

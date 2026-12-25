@@ -95,6 +95,17 @@ export async function exerciseFleet(browser, f, cleanup) {
     ])
       assert.ok(text.includes(expected), `${expected} in ${text}`);
     assert.equal(await row.locator('.fleet-badge').getAttribute('data-state'), 'ok');
+    // Every button of a site stays inside its frame, also with the longest words.
+    for (const language of ['ru', 'fr', 'en']) {
+      await chooseLanguage(page, language);
+      for (const width of [1024, 1280, 1366, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const cut = await page
+          .locator('#fleet-table')
+          .evaluate((table) => table.scrollWidth - table.clientWidth);
+        assert.ok(cut <= 1, `the sites are cut by ${String(cut)}px at ${width} ${language}`);
+      }
+    }
     // The site key never reaches the page.
     assert.doesNotMatch(await page.content(), /afk_/);
     // The state of the cluster: nothing to attend to, both sites on the map, no links yet.

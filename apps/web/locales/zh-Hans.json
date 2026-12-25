@@ -2004,8 +2004,8 @@
     "text": "完整副本"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "{copies} / 所需 {required}"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies}，写入需要 {required}"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "只读网关"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "副本：{copies}/{required}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "副本：{copies}，写入需要 {required}"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "HA 集群"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "活动节点：{node}。副本：{copies}/{required}。"
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "活动节点：{node}。副本：{copies}，写入需要 {required}。"
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",

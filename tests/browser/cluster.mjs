@@ -68,7 +68,7 @@ export async function exerciseCluster(browser, f) {
     for (const expected of [
       'Two data nodes and a witness',
       'node-a',
-      '2 of 2 required',
+      '2, a write needs 2',
       'Accepted',
       'Witness (votes, holds no data)',
     ])

@@ -98,6 +98,48 @@ body:has(#cluster-panel:not([hidden])) #replication-open {
 .fleet-table td:first-child > strong {
   overflow-wrap: normal;
 }
+/* A site says more than one line of the widest content holds: its name and its buttons stand over
+   its values. In a narrow window it is a card like any other row of .table-cards. */
+@container rows (min-width: 60rem) {
+  #fleet-table :is(table, tbody) {
+    display: block;
+    min-width: 0;
+  }
+  #fleet-table thead {
+    display: none;
+  }
+  #fleet-table tr {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4) var(--panel-padding);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  #fleet-table tr:last-child {
+    border-bottom: 0;
+  }
+  #fleet-table td {
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  #fleet-table td:first-child {
+    grid-column: 1 / 3;
+  }
+  #fleet-table td:nth-child(2) {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  #fleet-table td:last-child {
+    grid-area: 1 / 3 / auto / -1;
+    justify-self: end;
+  }
+  #fleet-table .cell-label {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+}
 .fleet-url {
   font-family: var(--font-mono);
   overflow-wrap: anywhere;

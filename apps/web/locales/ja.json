@@ -2004,8 +2004,8 @@
     "text": "完全なコピー"
   },
   "clusterCopiesValue": {
-    "en": "{copies} of {required} required",
-    "text": "必要な {required} 個のうち {copies} 個"
+    "en": "{copies}, a write needs {required}",
+    "text": "{copies} 個（書き込みには {required} 個必要）"
   },
   "clusterWrites": {
     "en": "Writes",
@@ -3924,8 +3924,8 @@
     "text": "読み取りゲートウェイ"
   },
   "fleetCopiesValue": {
-    "en": "Copies: {copies} of {required}",
-    "text": "コピー：{copies}/{required}"
+    "en": "Copies: {copies}, a write needs {required}",
+    "text": "コピー：{copies} 個（書き込みには {required} 個必要）"
   },
   "fleetCopiesNone": {
     "en": "One server",
@@ -4416,8 +4416,8 @@
     "text": "HA クラスター"
   },
   "fleetClusterState": {
-    "en": "Active node: {node}. Copies: {copies} of {required}.",
-    "text": "アクティブノード：{node}。コピー：{copies}/{required}。"
+    "en": "Active node: {node}. Copies: {copies}, a write needs {required}.",
+    "text": "アクティブノード：{node}。コピー：{copies} 個（書き込みには {required} 個必要）。"
   },
   "fleetSwitchoverNode": {
     "en": "Move to node",
