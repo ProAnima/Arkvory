@@ -1,7 +1,8 @@
 import { createInterface } from 'node:readline/promises';
 import { hubSettings, recordStatistics } from './hub-settings.js';
+import type { HubSettings } from './hub-settings.js';
 import { report } from './output.js';
-import { statisticsChoice } from './statistics-consent.js';
+import { statisticsChoice, statisticsId } from './statistics-consent.js';
 
 /** A terminal the question can be asked in; `question` gives null when the input has ended. */
 export interface StatisticsTerminal {
@@ -14,7 +15,7 @@ export interface StatisticsTerminal {
 const QUESTION = [
   '',
   'Help improve Arkvory?',
-  'Arkvory can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.',
+  'Arkvory can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.',
   'Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.',
   'Change it later in the console (Privacy) or with: arkvory configure --statistics on|off',
   '',
@@ -90,6 +91,49 @@ export async function settleStatisticsOption(
   if (answer !== null) options.set('statistics', answer ? 'on' : 'off');
 }
 
+// The shared strings `settings.install_id.*` of ProAnima Brand, word for word (English).
+const NUMBER_HINT =
+  "The studio uses it to find this install's data if you ask for it to be deleted.";
+const OLD_NUMBER_HINT =
+  'To have the data already sent deleted, email this number to info@proanima.net. It will not be shown here again.';
+
+/** Where a person sees a line and nothing keeps it. */
+export type NumberTerminal = Pick<StatisticsTerminal, 'write'>;
+
+/** The terminal of this command, or null when its output goes to a file, a pipe or a journal. */
+export function numberTerminal(
+  streams: readonly NodeJS.WriteStream[] = [process.stdout, process.stderr],
+): NumberTerminal | null {
+  const stream = streams.find((candidate) => candidate.isTTY);
+  return stream ? { write: (text) => stream.write(`${text}\n`) } : null;
+}
+
+/**
+ * An administrator's answer given on the command line. Turning statistics off forgets the install
+ * number, and the studio finds the data already sent only by it, so the previous number is shown
+ * here, once (brand rules stat-number, stat-number-old). It goes to a terminal directly, never
+ * through `report`: a script's output may be a log, and no number is kept in one.
+ */
+export async function answerStatisticsCommand(
+  root: string,
+  enabled: boolean,
+  terminal: NumberTerminal | null = numberTerminal(),
+): Promise<HubSettings> {
+  const before = statisticsId((await hubSettings(root)).statistics);
+  const next = await recordStatistics(root, enabled);
+  const current = statisticsId(next.statistics);
+  if (before !== null && before !== current) {
+    if (terminal) terminal.write(`Previous install number: ${before}\n${OLD_NUMBER_HINT}`);
+    else
+      report(
+        'info',
+        'The previous install number is not printed: this output is not a terminal and may be kept as a log',
+      );
+  }
+  if (current !== null) terminal?.write(`Install number: ${current}\n${NUMBER_HINT}`);
+  return next;
+}
+
 /** Stores the installer's answer, if one was given; `configure` stores its own. */
 export async function recordStatisticsOption(
   root: string,
@@ -98,6 +142,6 @@ export async function recordStatisticsOption(
   const value = options.get('statistics');
   if (value === undefined) return;
   const enabled = statisticsChoice(value, '--statistics');
-  await recordStatistics(root, enabled);
+  await answerStatisticsCommand(root, enabled);
   report('info', `Anonymous statistics ${enabled ? 'on' : 'off'}`);
 }

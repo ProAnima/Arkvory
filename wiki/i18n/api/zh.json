@@ -955,10 +955,10 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the random install number statistics are sent with (`statisticsInstallId`, null while they are off; absent from an older updater and for a fleet key), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "获取更新状态",
-      "description": "返回主机更新程序报告的信息：已安装的版本和数据库架构（schema）、发现的最新发布（`latest`）、自动更新设置（`automatic`、`hourUTC`、`pin`、`channel`）、统计回答（`statistics`，以及在没有管理员回答之前为 null 的 `statisticsAsked`）、`phase`（`idle`、`checking`、`updating`、`failed`）、上一次 `error`、上次心跳和设置的 `revision`，以及仍在更新程序邮箱中等待的请求（`pending`）。没有连接主机更新程序时，`snapshot` 为 null。把 `revision` 传给 `requestSystemUpdate`。"
+      "description": "返回主机更新程序报告的信息：已安装的版本和数据库架构（schema）、发现的最新发布（`latest`）、自动更新设置（`automatic`、`hourUTC`、`pin`、`channel`）、统计回答（`statistics`，以及在没有管理员回答之前为 null 的 `statisticsAsked`）、随统计发送的随机安装编号（`statisticsInstallId`，统计关闭时为 null；较旧的更新程序不提供，控制站点的密钥也不会得到）、`phase`（`idle`、`checking`、`updating`、`failed`）、上一次 `error`、上次心跳和设置的 `revision`，以及仍在更新程序邮箱中等待的请求（`pending`）。没有连接主机更新程序时，`snapshot` 为 null。把 `revision` 传给 `requestSystemUpdate`。"
     },
     "requestSystemUpdate": {
       "en": {

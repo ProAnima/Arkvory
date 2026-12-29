@@ -34,6 +34,8 @@ export interface HubView {
   readonly statistics: boolean;
   /** When an administrator answered the statistics question; null until someone did. */
   readonly statisticsAsked: string | null;
+  /** The number statistics are sent with; null while they are off. */
+  readonly statisticsInstallId?: string | null;
   readonly source?: string;
   readonly channel: 'stable' | 'beta';
 }
@@ -101,8 +103,10 @@ function synchronize(
       snapshot.channel !== undefined
     )
       snapshot.revision++;
-    showHub(snapshot, hub);
   }
+  // The install number has no say above: it only changes together with an answer, and an updater
+  // that reports it for the first time changes nothing a console showed.
+  if (hub) showHub(snapshot, hub);
   if (
     snapshot.currentVersion !== state.current.version ||
     snapshot.currentSchema !== state.current.schema ||
@@ -120,6 +124,8 @@ function synchronize(
 function showHub(snapshot: UpdateSnapshot, hub: HubView) {
   snapshot.statistics = hub.statistics;
   snapshot.statisticsAsked = hub.statisticsAsked;
+  if (hub.statisticsInstallId === undefined) delete snapshot.statisticsInstallId;
+  else snapshot.statisticsInstallId = hub.statisticsInstallId;
   if (hub.source === undefined) delete snapshot.source;
   else snapshot.source = hub.source;
   snapshot.channel = hub.channel;

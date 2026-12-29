@@ -29,6 +29,12 @@ export interface UpdateSnapshot {
    * absent from older updaters. The console asks an administrator while it is null.
    */
   statisticsAsked?: string | null;
+  /**
+   * The random number statistics are sent with (`install_id`), shown to administrators so that
+   * they can ask the studio to erase its data; null while statistics are off, absent from older
+   * updaters. The licence id of `config/install-id` is another number and never comes here.
+   */
+  statisticsInstallId?: string | null;
   /** The hub's update channel of this installation; absent from older updaters. */
   /** Opaque identity of the configured update feed, without its address or credentials. */
   source?: string;
@@ -138,6 +144,12 @@ export function readUpdateSnapshot(value: unknown): UpdateSnapshot {
     ...('channel' in r ? { channel: channelOf(r['channel']) } : {}),
     ...('statisticsAsked' in r
       ? { statisticsAsked: r['statisticsAsked'] === null ? null : date(r['statisticsAsked']) }
+      : {}),
+    ...('statisticsInstallId' in r
+      ? {
+          statisticsInstallId:
+            r['statisticsInstallId'] === null ? null : id(r['statisticsInstallId']),
+        }
       : {}),
   };
 }

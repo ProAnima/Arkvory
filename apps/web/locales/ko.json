@@ -4952,8 +4952,8 @@
     "text": "사용 통계 보내기"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 포함되지 않습니다."
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "버전, 시스템, 실행 횟수, 세션 길이와 임의의 설치 번호. 파일, 이름, 주소는 포함되지 않습니다."
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "{product} 개선에 도움을 주시겠습니까?"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "{product}은(는) 익명 통계를 스튜디오에 보낼 수 있습니다: 버전, 시스템, 실행 횟수, 세션 길이. 파일, 이름, 주소는 절대 보내지 않습니다. 이 선택은 설정에서 바꿀 수 있습니다."
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product}은(는) 익명 통계를 스튜디오에 보낼 수 있습니다: 버전, 시스템, 아키텍처, 업데이트 채널, 실행 횟수, 세션 길이와 임의의 설치 번호. 파일, 이름, 주소는 절대 보내지 않습니다. 이 선택은 설정에서 바꿀 수 있습니다."
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "비밀번호와 토큰, 테마와 언어, 피드백, 화면 둘러보기, 로그아웃이 있습니다."
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "설치 번호"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "데이터 삭제를 요청하시면 스튜디오가 이 번호로 이 설치의 데이터를 찾습니다."
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "복사"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "번호를 복사했습니다"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "이전 설치 번호"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "이미 보낸 데이터를 삭제하려면 이 번호를 {email}(으)로 보내 주세요. 이 번호는 나중에 여기에 다시 표시되지 않습니다."
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "닫기"
   }
 }

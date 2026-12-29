@@ -1,6 +1,7 @@
 import type { UpdateSnapshot } from '@proanima/arkvory-contracts';
 import { element } from './dom.js';
 import { clearMessage, message } from './i18n.js';
+import { InstallNumberView } from './privacy-install-number.js';
 import { showView } from './shell.js';
 import { afterTour } from './tour.js';
 
@@ -18,6 +19,7 @@ const STALE_MS = 5 * 60000;
 export class PrivacyConsole {
   readonly nav = element('privacy-nav', HTMLButtonElement);
   private readonly toggle = element('privacy-statistics', HTMLInputElement);
+  private readonly number = new InstallNumberView(this.toggle);
   private readonly output = element('privacy-status', HTMLOutputElement);
   private readonly dialog = element('statistics-consent', HTMLDialogElement);
   private answering = false;
@@ -58,6 +60,7 @@ export class PrivacyConsole {
     // Updaters before ADR 0092 do not report the question: nothing to show or change.
     if (!snapshot || snapshot.statisticsAsked === undefined) {
       this.nav.hidden = true;
+      this.number.render(null);
       this.close();
       return;
     }
@@ -66,6 +69,7 @@ export class PrivacyConsole {
     const waiting = pending || stale || this.answering;
     if (!this.answering) this.toggle.checked = snapshot.statistics === true;
     this.toggle.disabled = waiting;
+    this.number.render(snapshot);
     if (stale) message(this.output, 'updateStale');
     else if (pending) message(this.output, 'updatePending');
     else clearMessage(this.output);
@@ -100,6 +104,7 @@ export class PrivacyConsole {
     this.close();
     this.toggle.checked = false;
     this.toggle.disabled = true;
+    this.number.clear();
     clearMessage(this.output);
     if (!element('privacy-panel', HTMLElement).hidden) showView('catalog');
   }

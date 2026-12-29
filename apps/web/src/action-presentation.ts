@@ -35,6 +35,7 @@ const compact: Partial<Record<MessageKey, IconName>> = {
   navigationExpand: 'expand',
   navigationCollapse: 'collapse',
   paywallClose: 'close',
+  installNumberClose: 'close',
   fleetContent: 'folder',
   fleetSettings: 'settings',
   fleetReadSite: 'refresh',

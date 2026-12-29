@@ -10,6 +10,7 @@ import { parseInstallation } from './model.js';
 import { selectRelease } from './staging.js';
 import { hubSettings, recordStatistics } from './hub-settings.js';
 import type { HubSettings } from './hub-settings.js';
+import { statisticsId } from './statistics-consent.js';
 import type { HubView } from './update-monitor.js';
 import { monitorUpdates } from './update-monitor.js';
 import { checkJournal } from './journal.js';
@@ -46,6 +47,7 @@ async function acceptRequest(root: string): Promise<UpdateRequest | null | 'drop
 const hubView = (hub: HubSettings): HubView => ({
   statistics: hub.statistics.enabled,
   statisticsAsked: hub.statistics.asked,
+  statisticsInstallId: statisticsId(hub.statistics),
   channel: hub.channel,
   source: createHash('sha256')
     .update(JSON.stringify([hub.url, hub.project]))

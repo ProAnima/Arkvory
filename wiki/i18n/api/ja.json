@@ -955,10 +955,10 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the random install number statistics are sent with (`statisticsInstallId`, null while they are off; absent from an older updater and for a fleet key), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "アップデート状態の取得",
-      "description": "ホストのアップデーターが報告する内容を返します。内容は、インストール済みのバージョンとスキーマ、見つかった最新のリリース（`latest`）、自動アップデートの設定（`automatic`、`hourUTC`、`pin`、`channel`）、統計への回答（`statistics`と、管理者がまだ回答していない間はnullの`statisticsAsked`）、`phase`（`idle`、`checking`、`updating`、`failed`）、最後の`error`、最後のハートビート、設定の`revision`、そしてアップデーターのメールボックスで待機中のリクエスト（`pending`）です。ホストのアップデーターが接続されていない場合、`snapshot`はnullです。`revision`を`requestSystemUpdate`に渡してください。"
+      "description": "ホストのアップデーターが報告する内容を返します。内容は、インストール済みのバージョンとスキーマ、見つかった最新のリリース（`latest`）、自動アップデートの設定（`automatic`、`hourUTC`、`pin`、`channel`）、統計への回答（`statistics`と、管理者がまだ回答していない間はnullの`statisticsAsked`）、統計とともに送信されるランダムなインストール番号（`statisticsInstallId`。統計が無効の間はnull。古いアップデーターの場合とフリートキーには含まれません）、`phase`（`idle`、`checking`、`updating`、`failed`）、最後の`error`、最後のハートビート、設定の`revision`、そしてアップデーターのメールボックスで待機中のリクエスト（`pending`）です。ホストのアップデーターが接続されていない場合、`snapshot`はnullです。`revision`を`requestSystemUpdate`に渡してください。"
     },
     "requestSystemUpdate": {
       "en": {

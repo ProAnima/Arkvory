@@ -169,7 +169,7 @@ Arkvory fragt einmal, dort, wo ein Administrator es zuerst einrichtet, und sende
 - **Befehlszeile.** `arkvory configure` stellt in einem Terminal dieselbe Frage, solange niemand sie beantwortet hat. `--statistics on` oder `--statistics off` beantwortet sie in einem Skript.
 - **Installation ohne Fragen.** `install.sh`, `install.ps1`, die Pakete und das Setup fragen nie. Statistiken bleiben ausgeschaltet, es sei denn, Sie übergeben `--statistics on` an `arkvory install` oder setzen die Umgebungsvariable `ARKVORY_STATISTICS=on`.
 
-Jedes Mal, wenn Statistiken ausgeschaltet werden, wird die Installations-ID gelöscht. Erneutes Einschalten erzeugt eine neue, sodass der Hub die beiden Zeiträume nicht verbinden kann. Diese ID ist getrennt von der Lizenz-ID in `config/install-id`, die nie mit Statistiken gesendet wird.
+Jedes Mal, wenn Statistiken ausgeschaltet werden, wird die Installations-ID gelöscht. Erneutes Einschalten erzeugt eine neue, sodass der Hub die beiden Zeiträume nicht verbinden kann. Diese ID ist getrennt von der Lizenz-ID in `config/install-id`, die nie mit Statistiken gesendet wird. Administratoren sehen die ID der Statistiken auf der Seite [[ui:privacy]] als [[ui:installNumber]]. Wenn Sie Statistiken in der Konsole oder mit `arkvory configure --statistics off` in einem Terminal ausschalten, wird die bisherige ID ein letztes Mal angezeigt: Senden Sie sie an info@proanima.net, damit bereits gesendete Daten gelöscht werden.
 
 In Version 0.7 und früher waren Statistiken standardmäßig eingeschaltet. Solche Installationen werden nach dem Update erneut gefragt: Dieser Standard zählt nicht als Antwort. Wenn Sie Statistiken ausgeschaltet hatten, bleiben sie aus, und Sie werden nicht gefragt.
 

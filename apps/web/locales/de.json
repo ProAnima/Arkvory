@@ -4952,8 +4952,8 @@
     "text": "Nutzungsstatistiken senden"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "Version, System, Starts und Sitzungsdauer. Keine Dateien, Namen oder Adressen."
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "Version, System, Starts und Sitzungsdauer mit einer zufälligen Installationsnummer. Keine Dateien, Namen oder Adressen."
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "Möchten Sie helfen, {product} zu verbessern?"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "{product} kann anonyme Statistiken an das Studio senden: Version, System, Starts und Sitzungsdauer. Dateien, Namen und Adressen werden nie gesendet. Sie können das in den Einstellungen ändern."
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} kann anonyme Statistiken an das Studio senden: Version, System, Architektur, Update-Kanal, Starts und Sitzungsdauer, mit einer zufälligen Installationsnummer. Dateien, Namen und Adressen werden nie gesendet. Sie können das in den Einstellungen ändern."
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "Passwort und Token, Design und Sprache, Feedback, die Tour eines Bildschirms und Abmelden."
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "Installationsnummer"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "Damit findet das Studio die Daten dieser Installation, wenn Sie um ihre Löschung bitten."
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "Kopieren"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "Nummer kopiert"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "Bisherige Installationsnummer"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "Damit das Studio bereits Gesendetes löscht, senden Sie diese Nummer an {email}. Später wird sie hier nicht mehr angezeigt."
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "Schließen"
   }
 }

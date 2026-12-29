@@ -78,6 +78,67 @@
 .privacy-card > .hint {
   margin-top: var(--space-3);
 }
+.privacy-card > output:empty {
+  display: none;
+}
+/* The number statistics are sent with (the brand's InstallNumber): a row under the switch and,
+   once statistics are off, the previous number in its place until a person closes it. */
+.install-number {
+  flex-wrap: wrap;
+}
+.privacy-card .install-number > .pa-row-text {
+  flex: 1 1 var(--fact-min);
+}
+/* As wide as its text: left to right in itself, at the reading edge of the page. */
+.install-number-value {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.install-number-old {
+  padding-block: var(--space-2) var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  border-width: var(--border-width) 0 0;
+  border-color: var(--color-border);
+  border-radius: 0;
+  background: var(--color-info-bg);
+}
+/* The dot stands on the line of the heading, which is as high as its buttons. */
+.install-number-old::before {
+  margin-top: calc((var(--control-height) - var(--space-2)) / 2);
+}
+.install-number-old > div {
+  flex: 1;
+  min-width: 0;
+}
+.install-number-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+.install-number-head > b {
+  display: grid;
+  flex: 1 1 var(--label-min);
+  align-content: center;
+  min-height: var(--control-height);
+  font-weight: var(--weight-medium);
+}
+.install-number-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.install-number-old :is(.install-number-value, .hint) {
+  margin-top: var(--space-1);
+}
 @media (max-width: 760px) {
   /* The icon stays beside the message; the action takes its own full row. */
   .update-banner {
@@ -99,10 +160,10 @@
   display: grid;
   gap: var(--space-2);
 }
-:is(.settings-section, .update-settings) .pa-group {
+:is(.settings-section, .update-settings, .privacy-card) .pa-group {
   background: var(--color-surface);
 }
-:is(.settings-section, .update-settings) .pa-row-text {
+:is(.settings-section, .update-settings, .privacy-card) .pa-row-text {
   flex: 1 1 auto;
 }
 #settings-licence-state:not([hidden]) {
