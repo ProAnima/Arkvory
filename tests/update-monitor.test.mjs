@@ -289,6 +289,58 @@ test('the hub settings reach the snapshot and an administrator answers the stati
   assert.equal(host.channel, 'beta');
   assert.equal(host.statistics, true);
 });
+test('the snapshot names the install number while statistics are on, and only then', async () => {
+  const [A, B] = ['a', 'b'].map((digit) => `${digit.repeat(8)}-0000-4000-8000-000000000000`);
+  const view = (id) => ({
+    statistics: id !== null,
+    statisticsAsked: now,
+    statisticsInstallId: id,
+    channel: 'stable',
+  });
+  const poll = (previous, hub, request = null, port = fixture().port) =>
+    monitorUpdates(state, previous, request, now, port, hub);
+  const answer = (enabled, expectedRevision) =>
+    readUpdateRequest({ kind: 'statistics', id: randomUUID(), expectedRevision, enabled });
+  // The snapshot an older updater left: every field but the number.
+  const { statisticsInstallId: _, ...older } = view(A);
+  const before = await poll(fixture().snapshot, older);
+  assert.equal('statisticsInstallId' in before, false);
+  assert.deepEqual(readUpdateSnapshot(before), before);
+  const first = await poll(before, view(A));
+  assert.equal(first.statisticsInstallId, A);
+  assert.equal(first.revision, before.revision, 'naming the number is no change of a setting');
+  assert.deepEqual(readUpdateSnapshot(first), first);
+  // Off: the number leaves the snapshot with the answer.
+  const f = fixture();
+  f.port.statistics = async (enabled) => view(enabled ? B : null);
+  const off = await poll(first, view(A), answer(false, first.revision), f.port);
+  assert.deepEqual([off.statistics, off.statisticsInstallId], [false, null]);
+  assert.deepEqual(readUpdateSnapshot(off), off);
+  assert.doesNotMatch(JSON.stringify(off), new RegExp(A));
+  const on = await poll(off, view(null), answer(true, off.revision), f.port);
+  assert.equal(on.statisticsInstallId, B);
+  // A change on the host, and a failure to turn off: the number stays what the settings hold.
+  assert.equal((await poll(on, view(null))).statisticsInstallId, null);
+  f.port.statistics = async () => {
+    throw new Error('disk full');
+  };
+  const failed = await poll(on, view(B), answer(false, on.revision), f.port);
+  assert.equal(failed.error, 'update_failed');
+  assert.deepEqual([failed.statistics, failed.statisticsInstallId], [true, B]);
+});
+test('a reader takes the install number as an optional field and refuses what is no number', async () => {
+  const hub = { statistics: true, statisticsAsked: now, channel: 'stable' };
+  const snapshot = await monitorUpdates(state, fixture().snapshot, null, now, fixture().port, hub);
+  const id = randomUUID();
+  assert.equal(
+    readUpdateSnapshot({ ...snapshot, statisticsInstallId: id }).statisticsInstallId,
+    id,
+  );
+  for (const damaged of ['', 'x', 7, id.toUpperCase(), `${id}\n`])
+    assert.throws(() => readUpdateSnapshot({ ...snapshot, statisticsInstallId: damaged }));
+  // How an older reader meets this field: a field it does not know is dropped, not refused.
+  assert.deepEqual(readUpdateSnapshot({ ...snapshot, addedLater: id }), snapshot);
+});
 test('changing the channel, source or pin invalidates the previously approved release', async () => {
   const active = { ...state, automatic: true };
   const hub = { statistics: false, statisticsAsked: null, channel: 'beta', source: '1'.repeat(64) };

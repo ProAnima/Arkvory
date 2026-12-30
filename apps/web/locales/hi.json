@@ -4952,8 +4952,8 @@
     "text": "उपयोग के आंकड़े भेजें"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते नहीं।"
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "संस्करण, सिस्टम, लॉन्च और सत्र की अवधि, एक रैंडम इंस्टॉल नंबर के साथ। फ़ाइलें, नाम और पते नहीं।"
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "क्या आप {product} को बेहतर बनाने में मदद करेंगे?"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "{product} स्टूडियो को गुमनाम आंकड़े भेज सकता है: संस्करण, सिस्टम, लॉन्च और सत्र की अवधि। फ़ाइलें, नाम और पते कभी नहीं भेजे जाते। आप इसे सेटिंग्स में बदल सकते हैं।"
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} स्टूडियो को गुमनाम आंकड़े भेज सकता है: संस्करण, सिस्टम, आर्किटेक्चर, अपडेट चैनल, लॉन्च और सत्र की अवधि, साथ में एक रैंडम इंस्टॉल नंबर। फ़ाइलें, नाम और पते कभी नहीं भेजे जाते। आप इसे सेटिंग्स में बदल सकते हैं।"
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "पासवर्ड और टोकन, थीम और भाषा, फ़ीडबैक, स्क्रीन का टूर और साइन आउट।"
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "इंस्टॉल नंबर"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "अगर आप डेटा हटाने का अनुरोध करते हैं, तो स्टूडियो इसी नंबर से इस इंस्टॉल का डेटा खोजता है।"
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "कॉपी करें"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "नंबर कॉपी हो गया"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "पिछला इंस्टॉल नंबर"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "पहले भेजा गया डेटा हटवाने के लिए यह नंबर {email} पर भेजें। बाद में यह यहां नहीं दिखेगा।"
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "बंद करें"
   }
 }

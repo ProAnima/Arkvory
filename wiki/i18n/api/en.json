@@ -958,7 +958,7 @@
         "description": ""
       },
       "summary": "Get the update state",
-      "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+      "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the random install number statistics are sent with (`statisticsInstallId`, null while they are off; absent from an older updater and for a fleet key), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
     },
     "requestSystemUpdate": {
       "en": {

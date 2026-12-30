@@ -4952,8 +4952,8 @@
     "text": "发送使用统计"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "版本、系统、启动次数和会话时长。不含文件、姓名和地址。"
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "版本、系统、启动次数和会话时长，附随机安装编号。不含文件、姓名和地址。"
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "帮助改进 {product}？"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "{product} 可以向工作室发送匿名统计：版本、系统、启动次数和会话时长。绝不发送文件、姓名和地址。您可以在设置中更改此选项。"
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "{product} 可以向工作室发送匿名统计：版本、系统、架构、更新通道、启动次数和会话时长，并附带一个随机安装编号。绝不发送文件、姓名和地址。您可以在设置中更改此选项。"
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "密码和令牌、主题和语言、反馈、页面导览以及退出登录。"
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "安装编号"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "如果您要求删除数据，工作室会凭此编号找到本次安装的数据。"
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "复制"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "编号已复制"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "之前的安装编号"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "如需工作室删除已发送的数据，请将此编号发送至 {email}。此编号之后不会再显示。"
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "关闭"
   }
 }

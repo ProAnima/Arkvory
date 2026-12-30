@@ -955,10 +955,10 @@
     "getSystemUpdates": {
       "en": {
         "summary": "Get the update state",
-        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
+        "description": "Returns what the host updater reports: the installed version and schema, the newest release found (`latest`), the automatic update settings (`automatic`, `hourUTC`, `pin`, `channel`), the statistics answer (`statistics`, and `statisticsAsked`, null while no administrator has answered), the random install number statistics are sent with (`statisticsInstallId`, null while they are off; absent from an older updater and for a fleet key), the `phase` (`idle`, `checking`, `updating`, `failed`), the last `error`, the last heartbeat and the settings `revision`, plus the request still waiting in the updater's mailbox (`pending`). `snapshot` is null when no host updater is connected. Pass `revision` to `requestSystemUpdate`."
       },
       "summary": "업데이트 상태 조회",
-      "description": "호스트 업데이터가 보고하는 내용을 반환합니다. 설치된 버전과 스키마, 발견된 최신 릴리스(`latest`), 자동 업데이트 설정(`automatic`, `hourUTC`, `pin`, `channel`), 통계 답변(`statistics`와, 아직 관리자가 답하지 않았으면 null인 `statisticsAsked`), `phase`(`idle`, `checking`, `updating`, `failed`), 마지막 `error`, 마지막 하트비트, 설정 `revision`이 있으며, 업데이터의 메일박스에서 아직 대기 중인 요청(`pending`)도 포함됩니다. 호스트 업데이터가 연결되어 있지 않으면 `snapshot`은 null입니다. `revision`은 `requestSystemUpdate`에 전달합니다."
+      "description": "호스트 업데이터가 보고하는 내용을 반환합니다. 설치된 버전과 스키마, 발견된 최신 릴리스(`latest`), 자동 업데이트 설정(`automatic`, `hourUTC`, `pin`, `channel`), 통계 답변(`statistics`와, 아직 관리자가 답하지 않았으면 null인 `statisticsAsked`), 통계와 함께 전송되는 임의의 설치 번호(`statisticsInstallId`, 통계가 꺼져 있으면 null, 이전 버전의 업데이터이거나 플릿 키이면 없음), `phase`(`idle`, `checking`, `updating`, `failed`), 마지막 `error`, 마지막 하트비트, 설정 `revision`이 있으며, 업데이터의 메일박스에서 아직 대기 중인 요청(`pending`)도 포함됩니다. 호스트 업데이터가 연결되어 있지 않으면 `snapshot`은 null입니다. `revision`은 `requestSystemUpdate`에 전달합니다."
     },
     "requestSystemUpdate": {
       "en": {

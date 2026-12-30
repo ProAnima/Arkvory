@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pollUpdates } from '../apps/deploy/dist/update-control.js';
+import { licenceInstallId, recordStatistics } from '../apps/deploy/dist/hub-settings.js';
 import { removeTestDirectory } from './helpers.mjs';
 
 const requestId = '00000000-0000-4000-8000-000000000001';
@@ -104,4 +105,52 @@ test('a readable request left accepted blocks until reset; an unreadable one is 
   await pollUpdates(root);
   assert.ok(!(await readdir(root)).includes('update-request.json'));
   assert.equal((await snapshot(root)).error, 'update_failed');
+});
+
+/** Everything the installation keeps, and what the updater said meanwhile. */
+async function kept(root) {
+  const files = await readdir(root, { recursive: true, withFileTypes: true });
+  const texts = files
+    .filter((file) => file.isFile())
+    .map((file) => readFile(join(file.parentPath, file.name), 'utf8'));
+  return (await Promise.all(texts)).join('\n');
+}
+
+test('the updater reports the statistics number, never the licence id, and forgets it when off', async (t) => {
+  const root = await site(t);
+  await mkdir(join(root, 'config'));
+  const said = [];
+  for (const stream of [process.stdout, process.stderr]) {
+    const write = stream.write.bind(stream);
+    t.mock.method(stream, 'write', (chunk, ...rest) => {
+      said.push(String(chunk));
+      return write(chunk, ...rest);
+    });
+  }
+  const licence = await licenceInstallId(root);
+  await pollUpdates(root);
+  assert.equal((await snapshot(root)).statisticsInstallId, null, 'nobody has answered');
+  const { statistics } = await recordStatistics(root, true);
+  await pollUpdates(root);
+  const on = await snapshot(root);
+  assert.equal(on.statisticsInstallId, statistics.installId);
+  assert.notEqual(on.statisticsInstallId, licence);
+  await writeFile(
+    join(root, 'updates/inbox/request.json'),
+    JSON.stringify({
+      id: requestId,
+      expectedRevision: on.revision,
+      kind: 'statistics',
+      enabled: false,
+    }),
+  );
+  await pollUpdates(root);
+  const off = await snapshot(root);
+  assert.deepEqual([off.statistics, off.statisticsInstallId, off.error], [false, null, null]);
+  assert.ok(
+    !(await kept(root)).includes(statistics.installId),
+    'the previous number is in no file',
+  );
+  assert.ok((await kept(root)).includes(licence), 'the licence id is untouched');
+  assert.ok(!said.join('').includes(statistics.installId), 'and in no log line');
 });

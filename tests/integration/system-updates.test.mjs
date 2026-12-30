@@ -64,6 +64,42 @@ test('system update API protects the host mailbox and round-trips through SDK', 
   await writeFile(join(directory, 'status/snapshot.json'), JSON.stringify(snapshot));
   await assert.rejects(client.updates.request({ ...request, id: randomUUID() }), { status: 503 });
 });
+test('only an administrator reads the install number, and only from the update state', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'arkvory-updates-'));
+  t.after(() => removeTestDirectory(directory));
+  await mkdir(join(directory, 'status'));
+  await mkdir(join(directory, 'inbox'));
+  const now = new Date().toISOString();
+  const number = randomUUID();
+  await writeFile(
+    join(directory, 'status/snapshot.json'),
+    JSON.stringify({
+      ...initialUpdateSnapshot(
+        { automatic: false, pin: null, current: { version: '1.0.0', schema: 15 } },
+        now,
+      ),
+      statistics: true,
+      statisticsAsked: now,
+      statisticsInstallId: number,
+      channel: 'stable',
+    }),
+  );
+  const f = await setup(t, { updateControlDirectory: directory });
+  const read = (url, headers) => f.app.inject({ url, headers });
+  const url = '/api/v1/system/updates';
+  assert.equal((await read(url, f.headers)).json().snapshot.statisticsInstallId, number);
+  for (const headers of [f.readerHeaders, {}])
+    assert.ok(!(await read(url, headers)).body.includes(number));
+  const client = new ArkvoryClient(await f.listen(), () => f.headers.authorization.slice(7));
+  assert.equal((await client.updates.status()).snapshot.statisticsInstallId, number);
+  // What is built from the same state for a fleet and for a feedback message leaves it out.
+  for (const other of ['/api/v1/system/topology', '/api/v1/feedback/attachments']) {
+    const answer = await read(other, f.headers);
+    assert.equal(answer.statusCode, 200, answer.body);
+    assert.match(answer.body, /1\.0\.0/, other);
+    assert.ok(!answer.body.includes(number), other);
+  }
+});
 test('an unmanaged installation reports no updater without exposing local configuration', async (t) => {
   const f = await setup(t);
   const response = await f.app.inject({ url: '/api/v1/system/updates', headers: f.headers });

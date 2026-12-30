@@ -4952,8 +4952,8 @@
     "text": "Enviar estatísticas de uso"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "Versão, sistema, inicializações e duração das sessões. Sem arquivos, nomes ou endereços."
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "Versão, sistema, inicializações e duração das sessões, com um número de instalação aleatório. Sem arquivos, nomes ou endereços."
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "Quer ajudar a melhorar o {product}?"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "O {product} pode enviar estatísticas anônimas ao estúdio: versão, sistema, inicializações e duração das sessões. Arquivos, nomes e endereços nunca são enviados. Você pode mudar isso nas configurações."
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "O {product} pode enviar estatísticas anônimas ao estúdio: versão, sistema, arquitetura, canal de atualizações, inicializações e duração das sessões, com um número de instalação aleatório. Arquivos, nomes e endereços nunca são enviados. Você pode mudar isso nas configurações."
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "Senha e tokens, tema e idioma, feedback, o tour de uma tela e a saída."
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "Número de instalação"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "Com ele, o estúdio encontra os dados desta instalação se você pedir que sejam excluídos."
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "Copiar"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "Número copiado"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "Número de instalação anterior"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "Para que o estúdio exclua o que já foi enviado, mande este número para {email}. Depois ele não aparecerá mais aqui."
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "Fechar"
   }
 }

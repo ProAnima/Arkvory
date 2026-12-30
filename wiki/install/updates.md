@@ -169,7 +169,7 @@ Arkvory asks once, where an administrator first sets it up, and sends nothing to
 - **Command line.** `arkvory configure` in a terminal asks the same question while nobody has answered it. `--statistics on` or `--statistics off` answers it in a script.
 - **Installation without questions.** `install.sh`, `install.ps1`, the packages and Setup never ask. Statistics stay off unless you pass `--statistics on` to `arkvory install` or set the environment variable `ARKVORY_STATISTICS=on`.
 
-Each time statistics are turned off, the installation ID is deleted. Turning them on again creates a new one, so the hub cannot connect the two periods. This ID is separate from the licence ID in `config/install-id`, which never goes with statistics.
+Each time statistics are turned off, the installation ID is deleted. Turning them on again creates a new one, so the hub cannot connect the two periods. This ID is separate from the licence ID in `config/install-id`, which never goes with statistics. Administrators see the ID of statistics on the page [[ui:privacy]] as [[ui:installNumber]]. When you turn statistics off in the console or with `arkvory configure --statistics off` in a terminal, the previous ID is shown one last time: email it to info@proanima.net to have the data already sent deleted.
 
 Version 0.7 and earlier had statistics on by default. Such installations are asked again after the update: that default does not count as an answer. If you had turned statistics off, they stay off and you are not asked.
 

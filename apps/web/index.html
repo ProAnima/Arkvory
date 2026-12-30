@@ -542,15 +542,88 @@
         </section>
         <section id="privacy-panel" data-view="privacy" aria-labelledby="page-title" hidden>
           <div class="card padded privacy-card">
-            <label class="check"
-              ><input id="privacy-statistics" type="checkbox" role="switch" disabled /><span
-                data-i18n="privacyStatistics"
-                >Send usage statistics</span
-              ></label
-            >
-            <p class="hint" data-i18n="privacyStatisticsHint">
-              Version, system, launches and session length. No files, names or addresses.
-            </p>
+            <div class="pa-group">
+              <div class="pa-row">
+                <label class="pa-row-text" for="privacy-statistics"
+                  ><b data-i18n="privacyStatistics">Send usage statistics</b
+                  ><span data-i18n="privacyStatisticsHint"
+                    >Version, system, launches and session length, with a random install number. No
+                    files, names or addresses.</span
+                  ></label
+                ><input
+                  id="privacy-statistics"
+                  type="checkbox"
+                  class="pa-toggle"
+                  role="switch"
+                  disabled
+                />
+              </div>
+              <div id="install-number" class="pa-row install-number" hidden>
+                <div class="pa-row-text">
+                  <b id="install-number-label" data-i18n="installNumber">Install number</b
+                  ><bdi id="install-number-value" class="install-number-value" dir="ltr"></bdi
+                  ><span data-i18n="installNumberHint"
+                    >The studio uses it to find this install's data if you ask for it to be
+                    deleted.</span
+                  >
+                </div>
+                <button
+                  id="install-number-copy"
+                  type="button"
+                  class="secondary"
+                  data-i18n="installNumberCopy"
+                  aria-labelledby="install-number-copy install-number-label"
+                >
+                  Copy
+                </button>
+              </div>
+              <div
+                id="install-number-old"
+                class="pa-banner pa-banner--info install-number-old"
+                role="group"
+                aria-labelledby="install-number-old-label"
+                hidden
+              >
+                <div>
+                  <div class="install-number-head">
+                    <b id="install-number-old-label" data-i18n="installNumberOld"
+                      >Previous install number</b
+                    >
+                    <div class="install-number-actions">
+                      <button
+                        id="install-number-old-copy"
+                        type="button"
+                        class="secondary"
+                        data-i18n="installNumberCopy"
+                        aria-labelledby="install-number-old-copy install-number-old-label"
+                      >
+                        Copy</button
+                      ><button
+                        id="install-number-old-close"
+                        type="button"
+                        class="ghost"
+                        data-i18n="installNumberClose"
+                        aria-labelledby="install-number-old-close install-number-old-label"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                  <bdi id="install-number-old-value" class="install-number-value" dir="ltr"></bdi>
+                  <p
+                    id="install-number-old-hint"
+                    class="hint"
+                    data-i18n="installNumberOldHint"
+                    data-param-email="info@proanima.net"
+                  >
+                    To have the data already sent deleted, email this number to info@proanima.net.
+                    It will not be shown here again.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div id="install-number-said" class="sr-only" role="status"></div>
+            <output id="install-number-failure" class="hint" aria-live="polite"></output>
             <p class="hint" data-i18n="privacyUpdates"></p>
             <output id="privacy-status" class="hint" aria-live="polite"></output>
           </div>

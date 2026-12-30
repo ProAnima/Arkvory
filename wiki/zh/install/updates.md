@@ -169,7 +169,7 @@ Arkvory 只询问一次，在管理员首次设置它的地方询问，并且在
 - **命令行。** 只要还没有人回答，在终端中运行 `arkvory configure` 就会提出同样的问题。在脚本中用 `--statistics on` 或 `--statistics off` 回答。
 - **无提问的安装。** `install.sh`、`install.ps1`、软件包和安装程序从不询问。除非向 `arkvory install` 传入 `--statistics on` 或设置环境变量 `ARKVORY_STATISTICS=on`，否则统计保持关闭。
 
-每次关闭统计时，安装 ID 都会被删除。再次开启会创建一个新的 ID，因此中心无法将两个时间段关联起来。此 ID 与 `config/install-id` 中的许可证 ID 相互独立，后者从不随统计发送。
+每次关闭统计时，安装 ID 都会被删除。再次开启会创建一个新的 ID，因此中心无法将两个时间段关联起来。此 ID 与 `config/install-id` 中的许可证 ID 相互独立，后者从不随统计发送。管理员可以在 [[ui:privacy]] 页面上看到统计使用的 ID，名称为 [[ui:installNumber]]。在控制台中或在终端中用 `arkvory configure --statistics off` 关闭统计时，会最后一次显示之前的 ID：将它发送到 info@proanima.net，即可删除已发送的数据。
 
 0.7 及更早版本默认开启统计。这类安装在更新后会被再次询问：那个默认值不算作回答。如果您曾关闭统计，它会保持关闭，也不会再询问您。
 

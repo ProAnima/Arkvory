@@ -75,6 +75,7 @@ const snapshot = optional(
     source: hash,
     channel: { type: 'string', enum: ['stable', 'beta'] },
     statisticsAsked: { ...time, nullable: true },
+    statisticsInstallId: { ...id, nullable: true },
   },
 );
 export const updatePaths = {

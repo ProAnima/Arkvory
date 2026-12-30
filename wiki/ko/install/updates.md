@@ -169,7 +169,7 @@ Arkvory는 관리자가 처음 설정하는 곳에서 한 번 묻고, 답변 전
 - **명령줄.** 아직 아무도 답하지 않았다면 터미널의 `arkvory configure`가 같은 질문을 합니다. 스크립트에서는 `--statistics on` 또는 `--statistics off`로 답합니다.
 - **질문 없는 설치.** `install.sh`, `install.ps1`, 패키지, Setup은 묻지 않습니다. `arkvory install`에 `--statistics on`을 전달하거나 환경 변수 `ARKVORY_STATISTICS=on`을 설정하지 않는 한 통계는 꺼진 상태로 유지됩니다.
 
-통계를 끌 때마다 설치 ID가 삭제됩니다. 다시 켜면 새 ID가 만들어지므로 허브는 두 기간을 연결할 수 없습니다. 이 ID는 `config/install-id`의 라이선스 ID와 별개이며, 라이선스 ID는 통계와 함께 전송되지 않습니다.
+통계를 끌 때마다 설치 ID가 삭제됩니다. 다시 켜면 새 ID가 만들어지므로 허브는 두 기간을 연결할 수 없습니다. 이 ID는 `config/install-id`의 라이선스 ID와 별개이며, 라이선스 ID는 통계와 함께 전송되지 않습니다. 관리자는 [[ui:privacy]] 페이지에서 통계 ID를 [[ui:installNumber]] 항목으로 볼 수 있습니다. 콘솔에서 또는 터미널의 `arkvory configure --statistics off` 명령으로 통계를 끄면 이전 ID가 마지막으로 한 번 표시됩니다. 이미 전송된 데이터를 삭제하려면 이 ID를 info@proanima.net으로 보내세요.
 
 버전 0.7 이하에서는 통계가 기본으로 켜져 있었습니다. 이런 설치는 업데이트 후 다시 질문을 받습니다. 그 기본값은 답변으로 간주되지 않습니다. 통계를 꺼 두었다면 꺼진 상태로 유지되며 질문하지 않습니다.
 

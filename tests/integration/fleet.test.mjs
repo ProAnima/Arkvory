@@ -8,6 +8,7 @@ import { PostgresFleetRegistry } from '@proanima/arkvory-infrastructure';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { initialUpdateSnapshot } from '../../apps/deploy/dist/update-monitor.js';
 
 test('an installation describes itself to the fleet console; only its administrator may read it (ADR 0077)', async (t) => {
   const f = await setup(t, { siteName: 'Main site' });
@@ -412,6 +413,32 @@ test('a controller queues a mirror change for the agent of a site; the key goes 
   });
   assert.equal(typo.statusCode, 400);
   assert.deepEqual((await readdir(join(mailbox, 'inbox'))).sort(), [`${id}.key`, 'change.json']);
+  // The update state of the site, without the number its statistics are sent with (ADR 0092):
+  // that one is for the administrators of the site itself.
+  const at = new Date().toISOString();
+  const number = '00000000-0000-4000-8000-0000000000ac';
+  await writeFile(
+    join(mailbox, 'status/snapshot.json'),
+    JSON.stringify({
+      ...initialUpdateSnapshot(
+        { automatic: false, pin: null, current: { version: '1.0.0', schema: 15 } },
+        at,
+      ),
+      statistics: true,
+      statisticsAsked: at,
+      statisticsInstallId: number,
+      channel: 'stable',
+    }),
+  );
+  const own = await site.app.inject({ url: '/api/v1/system/updates', headers: site.headers });
+  assert.equal(own.json().snapshot.statisticsInstallId, number);
+  const fleet = await controller.app.inject({
+    url: `/api/v1/fleet/sites/${managed.id}/read?path=${encodeURIComponent('/api/v1/system/updates')}`,
+    headers: controller.headers,
+  });
+  assert.equal(fleet.statusCode, 200, fleet.body);
+  assert.equal(fleet.json().snapshot.statisticsAsked, at);
+  assert.ok(!fleet.body.includes(number));
 });
 
 test('the controller sums up its sites: alerts, links and fleet gauges (ADR 0077, F4)', async (t) => {

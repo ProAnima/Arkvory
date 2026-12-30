@@ -16,7 +16,11 @@ export function registerUpdateRoutes(
   };
   app.get('/api/v1/system/updates', async (r) => {
     authorize(r);
-    return control.status();
+    const status = await control.status();
+    // A controller (ADR 0077) acts with a key of its own and shows no install number of its
+    // sites: the number stays with the administrators of this installation.
+    if (principal(r).credential === 'fleet-key') delete status.snapshot?.statisticsInstallId;
+    return status;
   });
   app.post('/api/v1/system/updates/requests', async (r, reply) => {
     authorize(r);

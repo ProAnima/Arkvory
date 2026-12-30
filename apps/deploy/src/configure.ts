@@ -10,14 +10,9 @@ import { Services } from './services.js';
 import { configureTls } from './tls-setup.js';
 import { configureMirror } from './mirror-setup.js';
 import { configureWebhook } from './webhook-setup.js';
-import {
-  hubSettings,
-  hubUrl,
-  recordStatistics,
-  saveHubSettings,
-  writeRuntimeHub,
-} from './hub-settings.js';
+import { hubSettings, hubUrl, saveHubSettings, writeRuntimeHub } from './hub-settings.js';
 import { statisticsChoice } from './statistics-consent.js';
+import { answerStatisticsCommand } from './statistics-setup.js';
 import { clusterChange, configureCluster } from './cluster-setup.js';
 
 const clusterOptions = ['cluster', 'cluster-resource'];
@@ -200,7 +195,7 @@ async function configureHub(root: string, options: Map<string, string>) {
   const enabled =
     statistics === undefined ? undefined : statisticsChoice(statistics, '--statistics');
   const current =
-    enabled === undefined ? await hubSettings(root) : await recordStatistics(root, enabled);
+    enabled === undefined ? await hubSettings(root) : await answerStatisticsCommand(root, enabled);
   const next = {
     ...current,
     url: options.has('hub-off') ? null : url === undefined ? current.url : hubUrl(url),

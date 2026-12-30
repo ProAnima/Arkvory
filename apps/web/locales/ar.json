@@ -4952,8 +4952,8 @@
     "text": "إرسال إحصاءات الاستخدام"
   },
   "privacyStatisticsHint": {
-    "en": "Version, system, launches and session length. No files, names or addresses.",
-    "text": "الإصدار والنظام ومرات التشغيل ومدة الجلسات. من دون ملفات أو أسماء أو عناوين."
+    "en": "Version, system, launches and session length, with a random install number. No files, names or addresses.",
+    "text": "الإصدار والنظام ومرات التشغيل ومدة الجلسات مع رقم تثبيت عشوائي. من دون ملفات أو أسماء أو عناوين."
   },
   "privacyUpdates": {
     "en": "Update checks work separately and send the version, the system and the update channel. Without statistics a version arrives only when it is rolled out to everyone.",
@@ -4964,8 +4964,8 @@
     "text": "المساعدة في تحسين {product}؟"
   },
   "consentBody": {
-    "en": "{product} can send anonymous statistics to the studio: version, system, launches and session length. Files, names and addresses are never sent. You can change this in settings.",
-    "text": "يمكن لـ {product} إرسال إحصاءات مجهولة الهوية إلى الاستوديو: الإصدار والنظام ومرات التشغيل ومدة الجلسات. لا تُرسَل الملفات والأسماء والعناوين أبدًا. يمكن تغيير ذلك من الإعدادات."
+    "en": "{product} can send anonymous statistics to the studio: version, system, architecture, update channel, launches and session length, with a random install number. Files, names and addresses are never sent. You can change this in settings.",
+    "text": "يمكن لـ {product} إرسال إحصاءات مجهولة الهوية إلى الاستوديو: الإصدار والنظام والبنية وقناة التحديث ومرات التشغيل ومدة الجلسات، مع رقم تثبيت عشوائي. لا تُرسَل الملفات والأسماء والعناوين أبدًا. يمكن تغيير ذلك من الإعدادات."
   },
   "consentYes": {
     "en": "Send statistics",
@@ -5950,5 +5950,33 @@
   "tourConsoleAccountText": {
     "en": "Password and tokens, theme and language, feedback, the tour of a screen and signing out.",
     "text": "كلمة المرور والرموز، والمظهر واللغة، والملاحظات، وجولة الشاشة، وتسجيل الخروج."
+  },
+  "installNumber": {
+    "en": "Install number",
+    "text": "رقم التثبيت"
+  },
+  "installNumberHint": {
+    "en": "The studio uses it to find this install's data if you ask for it to be deleted.",
+    "text": "يعثر الاستوديو من خلاله على بيانات هذا التثبيت إذا طلبت حذفها."
+  },
+  "installNumberCopy": {
+    "en": "Copy",
+    "text": "نسخ"
+  },
+  "installNumberCopied": {
+    "en": "Number copied",
+    "text": "تم نسخ الرقم"
+  },
+  "installNumberOld": {
+    "en": "Previous install number",
+    "text": "رقم التثبيت السابق"
+  },
+  "installNumberOldHint": {
+    "en": "To have the data already sent deleted, email this number to {email}. It will not be shown here again.",
+    "text": "لحذف ما أُرسل من قبل، أرسل هذا الرقم إلى {email}. لن يظهر هنا لاحقًا."
+  },
+  "installNumberClose": {
+    "en": "Close",
+    "text": "إغلاق"
   }
 }

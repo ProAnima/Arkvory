@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { setup } from '../integration/fixture.mjs';
 import { removeTestDirectory } from '../helpers.mjs';
 import { initialUpdateSnapshot } from '../../apps/deploy/dist/update-monitor.js';
+import { exerciseInstallNumber } from './install-number.mjs';
 import { chooseLanguage } from './language.mjs';
 import { chooseTheme, openPage, pagesOf, signOut, signedIn } from './shell.mjs';
 
@@ -197,8 +198,12 @@ try {
   await signedIn(page);
   assert.equal((await pagesOf(page)).includes('updates'), false);
   assert.deepEqual(errors, []);
+  // One server at a time has the test database: the next scenario starts its own.
+  await page.close();
+  for (const fn of cleanup.splice(0).reverse()) await fn();
+  await exerciseInstallNumber(browser, cleanup);
   console.log(
-    'Update notifications, confirmation, queued settings, statistics consent, permissions and responsive themes passed',
+    'Update notifications, confirmation, queued settings, statistics consent, the install number, permissions and responsive themes passed',
   );
 } finally {
   await browser?.close();
